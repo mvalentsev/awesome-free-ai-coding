@@ -18,6 +18,7 @@ from .history import EventType, deleted_row_problem, deleted_rows, jsonl_lines, 
 from .models import (utc_today, Entry, FreePart, domain_of, entry_id_family, is_archived, is_blocked,
                      is_connectable, lane_ids, load_blocklist, load_dismissed, load_registry,
                      load_sources, load_watchlist, prose_names, save_registry, under)
+from .source_urls import source_url_key
 
 __all__ = ["check", "check_repository", "registry_form_problems", "main"]
 
@@ -75,7 +76,7 @@ def _source_key(url: str) -> str:
     parts = [p for p in parsed.path.split("/") if p]
     if host in _GITHUB_HOSTS and len(parts) >= 2:
         return f"github:{parts[0].lower()}/{parts[1].lower().removesuffix('.git')}"
-    return f"{host}{parsed.path.rstrip('/')}".lower()
+    return source_url_key(url)
 
 
 def check(root: Path, today: date | None = None, *,

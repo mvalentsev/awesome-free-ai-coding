@@ -39,21 +39,24 @@ def test_a_sentence_that_states_a_constant_is_held_to_it(tmp_path):
 
 def test_contributing_writer_generates_rule_values_from_the_registered_truth(tmp_path, monkeypatch):
     from freetier_radar import claims
-    from freetier_radar.render import MAP_BEGIN, MAP_END, render_contributing
+    from freetier_radar.render import FEED_URL, MAP_BEGIN, MAP_END, render_contributing
 
     sentence = "A verdict is retained and it expires after {} days, at which point the scout\n"
     root = _root(tmp_path, sentence.format(90) + sentence.format(30) +
                           "The vendor's historical offer lasted 30 days.\n" +
                           "Without an answering id, a first-id 401/403 fails the probe unless `api.notice` holds it.\n" +
+                          "published as an [Atom feed](https://old.example/site/feed.xml).\n" +
                           f"{MAP_BEGIN}\nold map\n{MAP_END}\n")
-    rules = tuple(c for c in CLAIMS if c.source in {"models.WATCH_RECHECK_DAYS", "prober.KEYLESS_REFUSED"})
+    rules = tuple(c for c in CLAIMS if c.file == "CONTRIBUTING.md" and c.source in
+                  {"models.WATCH_RECHECK_DAYS", "prober.KEYLESS_REFUSED", "render.FEED_URL"})
     monkeypatch.setattr(claims, "WATCH_RECHECK_DAYS", 90)
     monkeypatch.setattr(claims, "KEYLESS_REFUSED", (401, 403, 407))
-    assert len(check_claims(root, rules, scheduled=())) == 2
+    assert len(check_claims(root, rules, scheduled=())) == 3
     text = render_contributing(root / "CONTRIBUTING.md", root / "CONTRIBUTING.md")
     assert text.count("expires after 90 days") == 2
     assert "The vendor's historical offer lasted 30 days." in text
     assert "a first-id 401/403/407 fails the probe" in text
+    assert f"[Atom feed]({FEED_URL})" in text
     assert check_claims(root, rules, scheduled=()) == []
 
 
@@ -225,14 +228,16 @@ def test_browse_and_pages_settings_follow_their_shared_rules(tmp_path, monkeypat
 
     monkeypatch.setattr(claims, 'PROVISIONAL_PROMOTE_DAYS', 21)
     monkeypatch.setattr(claims, 'PAGES_URL', 'https://new.example/new-path')
+    monkeypatch.setattr(claims, 'BROWSE_URL', 'https://new.example/new-path/catalog.html')
+    monkeypatch.setattr(claims, 'FEED_URL', 'https://new.example/new-path/changes.xml')
     monkeypatch.setattr(claims, 'REPO_URL', 'https://git.example/owner/project')
     monkeypatch.setattr(claims, 'BROWSE_COMPARE_LIMIT', 2)
     browse = (ROOT / 'browse.html').read_text()
     config = (ROOT / '_config.yml').read_text()
 
     actual = claims.render_claims(browse, 'browse.html', tmp_path)
-    assert 'href="https://new.example/new-path/browse.html"' in actual
-    assert 'href="https://new.example/new-path/feed.xml"' in actual
+    assert 'href="https://new.example/new-path/catalog.html"' in actual
+    assert 'href="https://new.example/new-path/changes.xml"' in actual
     assert actual.count('href="https://git.example/owner/project"') == 2
     assert 'https://mvalentsev.github.io/awesome-free-ai-coding' not in actual
     assert 'listed for less than three weeks' in actual

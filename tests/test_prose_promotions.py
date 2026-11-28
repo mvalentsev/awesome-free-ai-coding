@@ -1,11 +1,12 @@
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import httpx
 import pytest
 from pydantic import ValidationError
 
-from freetier_radar.models import Entry, expire_entries, load_registry, save_registry
+from freetier_radar.history import EventType, load_history
+from freetier_radar.models import Entry, expire_entries, is_archived, load_registry, save_registry
 from freetier_radar.prober import ProbeStatus, probe_entry
 from freetier_radar.render import build_index, build_model_page, build_provider_page, model_pages, render_repository
 
@@ -65,6 +66,27 @@ def test_one_ended_prose_promotion_preserves_another_free_family():
     row = expire_entries([entry(steady=True)], datetime(2026, 12, 4, 18, tzinfo=timezone.utc))[0]
     assert [m.family for m in row.models] == ['steady']
     assert row.free_part.value == 'models' and row.retired_on is None
+
+
+def test_expiry_keeps_the_offer_with_a_free_model_awaiting_qualification(tmp_path):
+    after = datetime(2026, 12, 4, 18, tzinfo=timezone.utc)
+    before = after - timedelta(days=1)
+    data = entry(remaining=False).model_dump(mode='json')
+    data['newcomers'] = [{'family': 'next-model', 'on': before.date(), 'source': SOURCE}]
+    path = tmp_path / 'registry.yaml'
+    original = Entry.model_validate(data)
+    save_registry(path, [original])
+    render_repository(path, Path('templates'), tmp_path, now=before)
+    render_repository(path, Path('templates'), tmp_path, now=after)
+
+    (row,) = load_registry(path)
+    assert not is_archived(row, after.date())
+    assert row.free_part.value == 'models' and not row.models
+    assert [model.family for model in row.newcomers] == ['next-model']
+    assert row.expired_models == ['preview-medium']
+    assert row.probe == original.probe
+    events = load_history(tmp_path / 'history.jsonl')
+    assert [event.event for event in events] == [EventType.ADDED, EventType.MODELS]
 
 
 def test_model_specific_deadline_does_not_leak_onto_an_unaffected_peer_page():

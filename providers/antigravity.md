@@ -3,7 +3,7 @@ layout: default
 title: 'Google Antigravity free tier: limits, free models, verified 2026-11-26'
 description: 'Google''s agent-first IDE and CLI, with a $0 Individual plan serving Gemini and third-party agent models. Free models: gpt-oss-120b, claude-opus-4.6, claude-sonnet-4.6, gemini-3.8-flash. Follow the Free & Google AI Plus column of the model table; Enterprise-only Gemini models are outside this…'
 permalink: /providers/antigravity/
-last_modified_at: 2026-11-26
+last_modified_at: 2026-11-28
 crumb: Google Antigravity
 model_sort: true
 ---
@@ -51,7 +51,7 @@ What you send may be used to train or improve models unless you turn that off. I
 
 ## Evidence
 
-- Probe: the page at <https://antigravity.google/docs/models>, anchored on `Free & Google AI Plus`, `Gemini 3.8 Flash`
+- Probe: the page at <https://antigravity.google/docs/models>, anchored on `Choose a model`, `Free & Google AI Plus`
 - Source: <https://antigravity.google/pricing>
 - Source: <https://antigravity.google/docs/plans>
 - Source: <https://antigravity.google/docs/models>

@@ -187,3 +187,11 @@ def test_existing_literal_absolute_source_urls_survive_code_examples():
     result = collect_leads({source: '<a href="/privacy">Privacy</a>\n<pre><code>\n'
         '[Model comparisons directory]: https://unknown.example/free\n</code></pre>'}, {'vendor.example'})
     assert [(r['url'], r['kind']) for r in result] == [('https://unknown.example/free', 'link')]
+
+
+def test_html_literal_leads_keep_query_data_without_encoded_markup():
+    source = 'https://vendor.example/pricing'
+    body = ('<!doctype html><template>{% button '
+            'href=&quot;https://directory.example/models?plan=free&amp;sort=new&not=off&quot; %}</template>')
+    result = collect_leads({source: body}, set(), content_types={source: 'text/html'})
+    assert [row['url'] for row in result] == ['https://directory.example/models?plan=free&sort=new&not=off']

@@ -6283,8 +6283,8 @@
         "type": "page-keywords",
         "endpoint": "https://antigravity.google/docs/models",
         "keywords": [
-          "Free & Google AI Plus",
-          "Gemini 3.8 Flash"
+          "Choose a model",
+          "Free & Google AI Plus"
         ],
         "free_marker": "",
         "require_zero_price": false,

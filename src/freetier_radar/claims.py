@@ -28,7 +28,7 @@ from .announce import MAX_AGE_DAYS, POSTS_PER_RUN
 from .bars import BAR_DAYS
 from .gate import EARNED
 from .history import EventType
-from .layout import ATOM_FEED, BROWSE_PAGE, CI_WORKFLOW, INDEXNOW_WORKFLOW, MAP, PROJECT_FILE, Kind
+from .layout import BROWSE_PAGE, CI_WORKFLOW, INDEXNOW_WORKFLOW, MAP, PROJECT_FILE, Kind
 from .models import ApiInfo, ArchiveReview, CatalogCondition, Category, ClientLane, FreeAccess, RemainingFree, ModelBinding, ModelFamily, ModelLimits, ModelTableExclusion, Newcomer, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD, PageModel, Probe, SessionEligibility, utc_today
 from .page_dates import MODIFIED
 from .models import (ANCHOR_PHRASE_WORDS, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAILURES,
@@ -37,7 +37,7 @@ from .models import (ANCHOR_PHRASE_WORDS, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAIL
                      load_registry, probe_cron, probe_frequency)
 from .prober import ROUTE_GONE, KEYLESS_IDS_TRIED, KEYLESS_REFUSED, PROVISIONAL_PROMOTE_DAYS, ProbeStatus, UA
 from .quotes import MIN_WORDS
-from .render import (BROWSE_COMPARE_LIMIT, CATEGORY_TITLES, CODEX_SINCE, LITELLM_BRIDGE_SINCE,
+from .render import (BROWSE_COMPARE_LIMIT, BROWSE_URL, CATEGORY_TITLES, CODEX_SINCE, FEED_URL, LITELLM_BRIDGE_SINCE,
                      MODEL_PAGE_ROWS, MODEL_ORDER_FIELDS, MODEL_SORT, PAGES_URL, REPO_URL,
                      QUICKSTART_USER_AGENT, README_BUDGET, README_MODELS, README_PICKS,
                      README_STARTERS, README_COMPARISON, _site_client_configs)
@@ -649,9 +649,6 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r"`api\.(model_bindings)\[ID\]` or `client_lane\.(model_bindings)\[ID\]`",
           lambda root: tuple("model_bindings" for kind in (ApiInfo, ClientLane) if "model_bindings" in kind.model_fields),
           "models.entry_id_family; tests/test_model_bindings.py covers HTTP identity drift, distinct gateways, model pages and expiry"),
-    Claim("CONTRIBUTING.md", r"last-offer checks in `(historical_checks)`",
-          lambda root: ("historical_checks",),
-          "review.sources; same changed HTTP quota fails an active row and remains a visible historical mismatch for a delisted row"),
     Claim("CONTRIBUTING.md", r"`probe\.(model_prices)` binds",
           lambda root: tuple(k for k in ("model_prices",) if k in Probe.model_fields),
           "models.ModelPriceTable and prober.unevidenced_families; paid-input/free-output HTTP-boundary regression"),
@@ -792,6 +789,8 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           "validate.PROSE_LIMITS", generated=True),
     Claim("CONTRIBUTING.md", r"`freetier-check` caps `README.md` at ([\d,]+) UTF-8 bytes",
           lambda root: (f"{README_BUDGET:,}",), "render.README_BUDGET", generated=True),
+    Claim("CONTRIBUTING.md", r"\[Atom feed\]\(([^)]+)\)",
+          lambda root: (FEED_URL,), "render.FEED_URL", generated=True),
     Claim("CONTRIBUTING.md", r"The first (\w+) no-card agents are also the top of the README",
           lambda root: (_word(README_STARTERS),), "render.README_STARTERS", generated=True),
     Claim("CONTRIBUTING.md", r"read (\w+) names deep per section",
@@ -877,9 +876,9 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           "render.BROWSE_COMPARE_LIMIT; Browse reads this value when restoring and editing comparisons",
           generated=True),
     Claim(BROWSE_PAGE, r'<link rel="canonical" href="([^"]+)">',
-          lambda root: (f"{PAGES_URL}/{BROWSE_PAGE}",), "render.PAGES_URL and layout.BROWSE_PAGE", generated=True),
+          lambda root: (BROWSE_URL,), "render.BROWSE_URL", generated=True),
     Claim(BROWSE_PAGE, r'<link rel="alternate" type="application/atom\+xml"[^>]* href="([^"]+)">',
-          lambda root: (f"{PAGES_URL}/{ATOM_FEED}",), "render.PAGES_URL and layout.ATOM_FEED", generated=True),
+          lambda root: (FEED_URL,), "render.FEED_URL", generated=True),
     Claim("browse.html", r'<a class="github-link" href="([^"]+)" aria-label="Star on GitHub">',
           lambda root: (REPO_URL,), "render.REPO_URL", generated=True),
     Claim("browse.html", r'<footer>Generated from <a href="([^"]+)">the registry</a>',

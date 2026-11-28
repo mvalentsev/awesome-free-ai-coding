@@ -3207,8 +3207,8 @@ entries:
     type: page-keywords
     endpoint: https://antigravity.google/docs/models
     keywords:
+    - Choose a model
     - Free & Google AI Plus
-    - Gemini 3.8 Flash
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []

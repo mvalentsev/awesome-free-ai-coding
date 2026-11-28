@@ -2161,7 +2161,8 @@ def expire_entries(entries: list[Entry], now: datetime) -> list[Entry]:
             surviving = [m for m in e.models if m.family not in expired]
             updates = {'models': surviving,
                        'expired_models': list(dict.fromkeys([*e.expired_models, *sorted(expired)]))}
-            if not surviving and e.free_part is FreePart.MODELS:
+            # A sourced newcomer is already free while its listing waits.
+            if not (surviving or e.newcomers) and e.free_part is FreePart.MODELS:
                 if e.remaining_free:
                     updates.update(free_part=e.remaining_free.free_part, access=e.remaining_free.access,
                                    probe=Probe(type=ProbeType.PAGE_KEYWORDS, endpoint=e.remaining_free.source,

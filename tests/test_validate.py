@@ -378,13 +378,21 @@ def test_a_source_verdict_needs_a_way_back(tmp_path: Path):
 
 
 def test_the_same_source_may_not_be_read_and_declined_twice(tmp_path: Path):
-    root = build(tmp_path, sources=[SOURCE, {**SOURCE, "checked_on": "2026-08-10"}])
-    assert any("duplicate source" in p for p in check(root, TODAY))
+    clone = SOURCE["url"] + ".git"
+    root = build(tmp_path, sources=[SOURCE, {**SOURCE, "checked_on": "2026-08-10"},
+                                   {**SOURCE, "url": clone}])
+    assert check(root, TODAY) == [f"sources: duplicate source {url}" for url in (SOURCE["url"], clone)]
 
 
-def test_a_github_clone_url_is_the_same_source_as_its_repository(tmp_path: Path):
-    root = build(tmp_path, sources=[SOURCE, {**SOURCE, "url": SOURCE["url"] + ".git"}])
-    assert any("duplicate source" in p for p in check(root, TODAY))
+def test_source_verdicts_distinguish_query_parameters_and_case_sensitive_paths(tmp_path: Path):
+    urls = [
+        "https://directory.example/models?plan=free",
+        "https://directory.example/models?plan=paid",
+        "https://directory.example/Models?plan=free",
+        "https://www.directory.example/models/?plan=free#details",
+    ]
+    root = build(tmp_path, sources=[{**SOURCE, "url": url} for url in urls])
+    assert check(root, TODAY) == [f"sources: duplicate source {urls[-1]}"]
 
 
 def test_a_missing_sources_file_is_not_a_problem(tmp_path: Path):

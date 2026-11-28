@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import re
 from datetime import date
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
@@ -12,8 +13,8 @@ import yaml
 from markdown_it import MarkdownIt
 
 from . import git
-from .models import (Source, Watched, is_covered, is_source_current, is_watch_current,
-                     site_of, valid_source_url)
+from .models import Source, Watched, is_covered, is_source_current, is_watch_current, site_of
+from .source_urls import source_url_key, valid_source_url
 
 _ASSET = re.compile(r'\.(?:png|jpe?g|gif|webp|svg|ico|woff2?|ttf|css|js|mjs|mp[34]|zip|gz)$', re.I)
 _COMPARISON = re.compile(
@@ -34,6 +35,7 @@ _DATA_SUFFIXES = {'.js', '.mjs', '.cjs', '.ts', '.tsx', '.jsx', '.json', '.py', 
                   '.yaml', '.yml', '.toml', '.xml', '.csv'}
 _HTML_TYPES = {'text/html', 'application/xhtml+xml'}
 _MARKDOWN_TYPES = {'text/markdown', 'text/x-markdown', 'application/markdown'}
+_HTML_ENTITY = re.compile(r'&(?:#[0-9]+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]+);')
 _SOCIAL = {'x.com', 'twitter.com', 'linkedin.com', 'youtube.com', 'youtu.be',
            'facebook.com', 'instagram.com', 'discord.com', 'discord.gg', 't.me',
            'telegram.org', 'bsky.app', 'reddit.com'}
@@ -129,12 +131,15 @@ def _links(body: str, *, source: str = '', content_type: str = '',
              if document and not literal_only else [])
     # Existing literal absolute-URL discovery remains available in source/code data.
     # Relative targets and names come from parsed Markdown links, not code or HTML literals.
-    links.extend((href, '') for href in re.findall(r'\[[^\]]+\]\((https?://[^\s)]+)\)', body))
-    links.extend((href, '') for href in re.findall(r'(?m)^\s*\[[^\]]+\]:\s*<?(https?://[^\s<>]+)', body))
+    # HTML can embed link markup as escaped text. Decode complete entities so
+    # a literal query parameter such as &not=on remains part of the URL.
+    literal = _HTML_ENTITY.sub(lambda match: unescape(match[0]), body) if document else body
+    links.extend((href, '') for href in re.findall(r'\[[^\]]+\]\((https?://[^\s)]+)\)', literal))
+    links.extend((href, '') for href in re.findall(r'(?m)^\s*\[[^\]]+\]:\s*<?(https?://[^\s<>]+)', literal))
     if not literal_only and not document:
         links.extend(_markdown_links(body))
     if not parser.links:
-        links.extend((href, '') for href in re.findall(r'https?://[^\s<>"\x27`\\)\]]+', body))
+        links.extend((href, '') for href in re.findall(r'https?://[^\s<>"\x27`\\)\]]+', literal))
     if not source:
         return links
     reference = source if base_url is None else base_url
@@ -183,14 +188,8 @@ def answered_sites(repo: Path, sha: str, today: date) -> set[str]:
                 if is_source_current(row, today):
                     # A directory verdict names a URL, not every repository
                     # published by its host or owner.
-                    known.add(row.url.rstrip('/'))
+                    known.add(row.url)
     return known
-
-
-def _url_key(url: str) -> str:
-    parts = urlsplit(url)
-    return urlunsplit((parts.scheme.lower(), parts.netloc.lower().removeprefix('www.'),
-                      parts.path.rstrip('/'), parts.query, ''))
 
 
 def collect_leads(bodies: dict[str, str], known: set[str], *,
@@ -201,17 +200,17 @@ def collect_leads(bodies: dict[str, str], known: set[str], *,
     These are review candidates, not assertions of a free offer or a guessed
     vendor domain. There is no recursive fetch or sign-up here.
     """
-    exact = {_url_key(url) for url in known if valid_source_url(url)}
+    exact = {source_url_key(url) for url in known if valid_source_url(url)}
     operators = {site for site in known if '://' not in site}
     leads = {}
     for source, body in sorted(bodies.items()):
         if not valid_source_url(source):
             continue
         reference = (base_urls or {}).get(source, source)
-        self_keys = {_url_key(source)}
+        self_keys = {source_url_key(source)}
         publisher = ''
         if valid_source_url(reference):
-            self_keys.add(_url_key(reference))
+            self_keys.add(source_url_key(reference))
             publisher = site_of(reference)
         for href, label in _links(body, source=source, content_type=(content_types or {}).get(source, ''),
                                   base_url=reference):
@@ -228,7 +227,7 @@ def collect_leads(bodies: dict[str, str], known: set[str], *,
             own_navigation = not parts.query and publisher and is_covered(url, {publisher}) and (
                 not parts.path.strip('/') or _NAVIGATION.fullmatch(parts.path)
                 or _REVISION_COMPARE.search(parts.path))
-            key = _url_key(url)
+            key = source_url_key(url)
             if not comparison and (key in exact or key in self_keys
                     or own_navigation or is_covered(url, operators) or is_covered(url, _SOCIAL)):
                 continue

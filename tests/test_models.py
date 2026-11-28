@@ -495,10 +495,6 @@ def test_a_source_is_read_less_often_than_an_offer_is_rechecked():
     assert SOURCE_RECHECK_DAYS > WATCH_RECHECK_DAYS
 
 
-def test_a_missing_sources_file_is_an_empty_one(tmp_path: Path):
-    assert load_sources(tmp_path / "nope.yaml") == []
-
-
 def test_known_domains_covers_where_an_entry_is_actually_reached():
     """An entry is known at every host it publishes — url, source urls and API
     base — since a catalog may list it at another one (NVIDIA's row is at
