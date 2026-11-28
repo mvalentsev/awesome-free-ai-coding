@@ -269,18 +269,16 @@ def test_payment_is_disclosed_even_when_the_family_has_no_callable_id():
     assert "Callable ids: the row lists none for this model" in page
 
 
-def test_bars_reports_an_unlisted_dated_promotion_without_waiting_two_weeks():
+def test_bars_reports_an_unlisted_dated_promotion_immediately_until_expiry():
     from freetier_radar.bars import waiting
     row = entry(models=[{"family": "steady"}])
     pending = waiting([row], {}, DAY)
     assert len(pending) == 1 and pending[0].model_id == "preview"
     assert pending[0].due_on == DAY
-
-
-def test_bars_never_promotes_an_expired_id_before_the_publication_writer_runs():
-    from freetier_radar.bars import waiting
-    row = entry(models=[{"family": "steady"}])
-    assert waiting([row], {}, date(2026, 10, 7)) == []
+    deadline = row.api.model_access["preview"].ends_at
+    assert [w.model_id for w in waiting([row], {}, deadline.date(),
+                                        now=deadline - datetime.resolution)] == ["preview"]
+    assert waiting([row], {}, deadline.date(), now=deadline) == []
 
 
 def test_access_sources_are_reread_and_deduplicated():

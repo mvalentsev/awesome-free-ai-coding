@@ -4623,7 +4623,7 @@ entries:
         kind: paid
         note: These models require a paid plan for newer accounts; earlier accounts
           retain eligible selections until retirement.
-        reviewed_on: '2026-11-14'
+        reviewed_on: '2026-11-28'
         source: https://freebuff.com/plans
       terra:
         kind: paid
@@ -4633,7 +4633,7 @@ entries:
         kind: wallet
         note: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker
           lists it.
-        reviewed_on: '2026-11-14'
+        reviewed_on: '2026-11-28'
         source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts
       specialist:
         kind: specialist
@@ -4708,6 +4708,7 @@ entries:
       first_free:
         'on': '2026-11-14'
         source: https://freebuff.com/llms.txt
+      listed: true
     - name: Nemotron 3.5 Lightning
       model:
         family: nemotron-3.5-lightning
@@ -4717,6 +4718,7 @@ entries:
       first_free:
         'on': '2026-11-14'
         source: https://freebuff.com/llms.txt
+      listed: true
     - name: Glyph Cluster
       limited: true
       condition: glyph-cluster
@@ -4802,7 +4804,7 @@ entries:
     - Daily hours refill at midnight in your local timezone and unused daily hours
       do not carry over.
     - Older app versions show the same balance as Freebucks, five to an hour.
-    reviewed_on: '2026-11-14'
+    reviewed_on: '2026-11-28'
   data_use:
     trains: 'yes'
     quote: 'DeepSeek V4.1 Flash: The same DeepSeek model at a steady speed, for fewer
@@ -4816,8 +4818,8 @@ entries:
     type: page-keywords
     endpoint: https://freebuff.com/llms.txt
     keywords:
-    - Free access is supported by ads.
-    - 6 one-hour sessions per day
+    - you don’t need a plan, a card or an API key
+    - Ads pay for it
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []

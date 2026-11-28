@@ -30,59 +30,68 @@ import httpx
 import yaml
 
 from . import git
-from .models import (Entry, FreePart, expire_entries, family_access, entry_id_family, id_access,
-                     is_archived, lane_ids, load_registry, withdrawal_rule)
+from .models import (Entry, FreeAccess, FreePart, expire_entries, family_access, entry_id_family,
+                     id_access, is_archived, lane_ids, load_registry, withdrawal_rule)
 from .prober import TIMEOUT, UA, free_list_dates
 from .words import weeks
 from .models import QUALIFICATION_DAYS as BAR_DAYS
 from .yaml_data import load_yaml
 
-__all__ = ["BAR_DAYS", "Waiting", "arrivals", "vendor_dates", "waiting", "report", "main"]
+__all__ = ["BAR_DAYS", "Waiting", "arrivals", "family_due_on", "vendor_dates", "waiting", "report", "main"]
 
 
-def _published_lanes(rows: list, through: date) -> dict[tuple[str, str], str]:
+def _published_lanes(rows: list, through: datetime) -> dict[tuple[str, str], str]:
     lanes = {}
+    day = through.astimezone(timezone.utc).date()
     for row in rows:
         if not isinstance(row, dict) or row.get("free_part") != FreePart.MODELS.value:
             continue
         retired_on = row.get("retired_on")
         if isinstance(retired_on, str):
             retired_on = date.fromisoformat(retired_on)
-        if withdrawal_rule(row.get("delisted") is not None, retired_on, through):
+        if withdrawal_rule(row.get("delisted") is not None, retired_on, day):
             continue
         field = "api" if row.get("api") is not None else "client_lane"
-        for model_id in (row.get(field) or {}).get("model_ids") or []:
+        lane = row.get(field) or {}
+        conditions = lane.get("model_access") or {}
+        for model_id in lane.get("model_ids") or []:
+            access = conditions.get(model_id) or {}
+            if access.get("until") is not None and FreeAccess.model_validate(access).ends_at <= through:
+                continue
             lanes[(row["id"], model_id)] = field
     return lanes
 
 
 def arrivals(repo: Path, path: str = "registry.yaml", *,
              lanes: dict[tuple[str, str], str] | None = None,
-             today: date | None = None) -> dict[tuple[str, str], date]:
+             today: date | None = None, now: datetime | None = None) -> dict[tuple[str, str], date]:
     """Date each exact ID from its uninterrupted run in the same named Free lane.
 
     Read the first-parent history backward, stopping at each ID's first gap.
     Callers can supply the current lanes they need, including uncommitted IDs.
-    A dated shutdown can break continuity between two registry commits.
+    A dated shutdown or model promotion can end between two registry commits.
     """
     if lanes == {}:
         return {}
     since: dict[tuple[str, str], date] = {}
-    through = today
+    through = now
+    if through is None and today is not None:
+        through = datetime.combine(today, time.min, timezone.utc)
     for sha, stamp in git.commits(repo, "--first-parent", "HEAD", "--", path, field="%ct", check=True):
-        day = datetime.fromtimestamp(int(stamp), timezone.utc).date()
+        made = datetime.fromtimestamp(int(stamp), timezone.utc)
         try:
             data = load_yaml(git.show(repo, sha, path) or "") or {}
         except yaml.YAMLError:
             raise ValueError(f"cannot read {path} in {sha}") from None
         rows = (data.get("entries") or []) if isinstance(data, dict) else []
-        present = _published_lanes(rows, max(day, through) if through else day)
+        present = _published_lanes(rows, max(made, through) if through else made)
         lanes = present if lanes is None else {key: field for key, field in lanes.items()
                                                 if present.get(key) == field}
         if not lanes:
             break
-        since.update(dict.fromkeys(lanes, day))
-        through = day
+        since.update(dict.fromkeys(lanes, made.date()))
+        # A replacement published at the exact expiry keeps the access continuous.
+        through = made - datetime.resolution
     return since
 
 
@@ -114,7 +123,11 @@ class Waiting:
 
     @property
     def due_on(self) -> date:
-        return self.since if self.until else self.since + timedelta(days=BAR_DAYS)
+        return family_due_on(self.since, self.until)
+
+
+def family_due_on(first_free: date, until: datetime | date | None) -> date:
+    return first_free if until is not None else first_free + timedelta(days=BAR_DAYS)
 
 
 def vendor_dates(entries: list[Entry], fetch: Callable[[str], httpx.Response],
@@ -233,7 +246,7 @@ def main(argv: list[str] | None = None) -> int:
     at = now if args.today == now.date() else None
     lanes = {(w.row, w.model_id): w.field for w in waiting(entries, {}, args.today, now=at)
              if w.field != "newcomers"}
-    since = arrivals(args.repo, args.registry, lanes=lanes, today=args.today)
+    since = arrivals(args.repo, args.registry, lanes=lanes, today=args.today, now=at)
     with httpx.Client(headers=UA, timeout=TIMEOUT, follow_redirects=True) as client:
         vendor, unread = vendor_dates(entries, client.get, args.today)
     print(report(entries, since, args.today, vendor, unread, now=at), end="")

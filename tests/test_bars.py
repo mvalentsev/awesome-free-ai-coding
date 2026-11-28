@@ -47,37 +47,46 @@ def _commit(repo: Path, rows: dict[str, list[str]], day: str,
     _git(repo, "commit", "-q", "-m", day, day=day)
 
 
-def test_an_id_is_dated_from_the_commit_after_which_it_never_left(tmp_path):
-    """The registry's history is the record of when each id was read in a lane:
-    an id is added on the read that finds it and taken out when the run says it
-    left. So the bar counts from the last time it came in."""
-    _git(tmp_path, "init", "-q")
-    _commit(tmp_path, {"gw": ["a"]}, "2026-08-01")
-    _commit(tmp_path, {"gw": ["a", "b"]}, "2026-08-05")
-    _commit(tmp_path, {"gw": ["b"]}, "2026-08-10")
-    _commit(tmp_path, {"gw": ["a", "b"], "other": ["b"]}, "2026-08-20")
-    since = arrivals(tmp_path)
-    assert since[("gw", "a")] == date(2026, 8, 20)
-    assert since[("gw", "b")] == date(2026, 8, 5)
-    assert since[("other", "b")] == date(2026, 8, 20)
-
-
 def test_age_restarts_when_the_advertised_lane_ends_or_changes(tmp_path):
     _git(tmp_path, "init", "-q")
     rows = {rid: ["same-id"] for rid in ("delisted", "retired", "switched", "peer")}
-    _commit(tmp_path, rows, "2026-08-01")
-    _commit(tmp_path, rows, "2026-08-05", row_fields={
+    deadlines = {
+        "calendar-ended": "2026-08-19",
+        "timed-ended": "2026-08-20T14:59:59+03:00",
+        "renewed-today": "2026-08-20",
+        "renewed-at-deadline": "2026-08-20T15:00:00+03:00",
+    }
+    initial_ids = [*deadlines, "missing"]
+    final_ids = [*initial_ids, "introduced"]
+    client_ids = ["client-ended", "client-continuous"]
+    source = "https://x.ai/pricing"
+    _commit(tmp_path, rows | {"gateway": initial_ids, "client": []}, "2026-08-01", row_fields={
+        "client": {"api": None, "client_lane": {"model_ids": client_ids}},
+    })
+    _commit(tmp_path, rows | {"gateway": [], "client": []}, "2026-08-05", row_fields={
         "delisted": {"delisted": {"on": date(2026, 8, 5)}},
         "retired": {"retired_on": date(2026, 8, 10)},
+        "gateway": {"api": {"model_ids": [*deadlines, "introduced"], "model_access": {
+            model_id: {"source": source, "until": until} for model_id, until in deadlines.items()
+        }}},
+        "client": {"api": None, "client_lane": {"model_ids": client_ids, "model_access": {
+            "client-ended": {"source": source, "until": "2026-08-19"},
+        }}},
     })
-    _commit(tmp_path, rows, "2026-08-20", row_fields={
+    _commit(tmp_path, rows | {"gateway": final_ids, "client": [], "other": ["same-id"]},
+            "2026-08-20", row_fields={
         "switched": {"api": None, "client_lane": {"model_ids": ["same-id"]}},
+        "client": {"api": None, "client_lane": {"model_ids": client_ids}},
     })
+    initial, restored = date(2026, 8, 1), date(2026, 8, 20)
     assert arrivals(tmp_path) == {
-        ("delisted", "same-id"): date(2026, 8, 20),
-        ("retired", "same-id"): date(2026, 8, 20),
-        ("switched", "same-id"): date(2026, 8, 20),
-        ("peer", "same-id"): date(2026, 8, 1),
+        ("delisted", "same-id"): restored, ("retired", "same-id"): restored,
+        ("switched", "same-id"): restored, ("peer", "same-id"): initial,
+        ("other", "same-id"): restored, ("gateway", "missing"): restored,
+        ("gateway", "introduced"): date(2026, 8, 5),
+        ("gateway", "calendar-ended"): restored, ("gateway", "timed-ended"): restored,
+        ("gateway", "renewed-today"): initial, ("gateway", "renewed-at-deadline"): initial,
+        ("client", "client-ended"): restored, ("client", "client-continuous"): initial,
     }
 
 

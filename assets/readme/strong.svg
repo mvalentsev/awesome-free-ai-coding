@@ -89,7 +89,7 @@
 <text class="t label" x="396.5" y="732" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19">nemotron-3.5-lightning</text>
 <rect class="bar" x="416.5" y="717" width="66.5" height="18" rx="4"/>
 <text class="t score" x="1000" y="732" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700">5.5</text>
-<text class="m offers" x="1120" y="732" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="400">9</text>
+<text class="m offers" x="1120" y="732" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="400">10</text>
 <text class="t label" x="396.5" y="764" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19">gemma-4-e4b</text>
 <rect class="bar" x="416.5" y="749" width="58.0" height="18" rx="4"/>
 <text class="t score" x="1000" y="764" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700">4.8</text>

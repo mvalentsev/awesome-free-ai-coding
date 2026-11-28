@@ -203,8 +203,7 @@ def check(root: Path, today: date | None = None, *,
         # record goes once the family is in the column.
         named = {m.family for m in e.models}
         if e.page_catalog:
-            from .bars import BAR_DAYS
-            from datetime import timedelta
+            from .bars import family_due_on
             from .page_catalog import check_model_eligibility
             for finding in check_model_eligibility(e.page_catalog, {}):
                 if "has no model/plan binding" in finding:
@@ -218,7 +217,7 @@ def check(root: Path, today: date | None = None, *,
                 access = e.page_catalog.model_access.get(m.name)
                 if m.listed and m.first_free.on > today:
                     problems.append(f"registry: {e.id} page_catalog dates {m.name} after today")
-                elif m.listed and not (access and access.until) and today < m.first_free.on + timedelta(days=BAR_DAYS):
+                elif m.listed and today < family_due_on(m.first_free.on, access.until if access else None):
                     problems.append(f"registry: {e.id} page_catalog lists {m.name} before its free-family bar")
         for n in e.newcomers:
             if n.family in named:

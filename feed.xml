@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-11-27T08:51:02Z</updated>
+  <updated>2026-11-28T20:40:56Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/freebuff/20261128T204056Z</id>
+    <title>Free models changed: Freebuff</title>
+    <link rel="alternate" href="https://freebuff.com"/>
+    <updated>2026-11-28T20:40:56Z</updated>
+    <summary type="text">added beam-1.0, nemotron-3.5-lightning · free models: solar-pro-4, solar-mini-4, mimo-v2.6-flash, deepseek-v4.1-flash-1017, beam-1.0, nemotron-3.5-lightning</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/aihubmix/20261127T085102Z</id>
     <title>Free models changed: AIHubMix (free models)</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://llmtr.com"/>
     <updated>2026-11-09T17:22:02Z</updated>
     <summary type="text">added qwen3.8-max · free models: nemotron-3-ultra, agnes-3.0-flash, agnes-2.5-flash, qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b, qwen3.8-max</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/novita/20261109T172202Z</id>
-    <title>Free models changed: Novita AI</title>
-    <link rel="alternate" href="https://novita.ai/"/>
-    <updated>2026-11-09T17:22:02Z</updated>
-    <summary type="text">added apodex-1.1-mini · free models: apodex-1.1-mini</summary>
   </entry>
 </feed>
