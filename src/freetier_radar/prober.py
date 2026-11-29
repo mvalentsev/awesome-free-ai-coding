@@ -13,6 +13,7 @@ from datetime import date, datetime, timedelta, timezone
 from enum import Enum
 from html.parser import HTMLParser
 from pathlib import Path
+from typing import Protocol
 
 import httpx
 
@@ -34,6 +35,9 @@ UA = {"User-Agent": "freetier-radar/0.2"}
 ATTEMPTS = 3
 BACKOFF_SECONDS = 2.0
 CONCURRENCY = 8
+
+class SourceReader(Protocol):
+    async def __call__(self, url: str, *, page: bool = True) -> tuple[httpx.Response | None, str]: ...
 
 
 class ProbeStatus(str, Enum):
@@ -133,6 +137,7 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
             and any(family_named(resp, entry, m.family) for m in entry.models)):
         column, detail = detail, None
     if detail is None:
+        read_source = _source_reader(client, entry, page, attempts, backoff)
         # A row published as keyless is only as live as a call without a
         # key, and one the vendor prints a key for as a call with that key:
         # its catalog answering says the models exist, not that anyone may
@@ -187,7 +192,7 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
             if catalog.status_code == httpx.codes.UNAUTHORIZED:
                 catalog = None  # The page's Free model table still supplies eligibility.
         elif entry.probe.catalog:
-            catalog, failure = await _fetch_catalog(client, entry.probe.catalog, attempts, backoff)
+            catalog, failure = _catalog_result(*await read_source(entry.probe.catalog))
             if catalog is None:
                 return verdict(_catalog_note_status(entry, False),
                                f"api.model_ids could not be checked: catalog "
@@ -216,7 +221,7 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
         # A key handed to everyone is the vendor's only while the vendor's
         # page prints it — see public_key_unprinted.
         if entry.api and entry.api.public_key:
-            unprinted = await public_key_unprinted(client, entry, page, attempts, backoff)
+            unprinted = await public_key_unprinted(entry, read_source)
             if unprinted:
                 return verdict(ProbeStatus.STALE_IDS, unprinted)
         # The data-use sentence (see data_use_moved) and the border (see
@@ -237,7 +242,7 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
                 sources.extend(router.source for mid, router in entry.api.free_routers.items()
                                if mid in entry.api.model_ids)
             for source in dict.fromkeys(sources):
-                response,_ = await _page_beside(client,source,entry,page,attempts,backoff)
+                response, _ = await read_source(source)
                 if response is not None:
                     bodies[source] = response.text
             moved.extend(model_binding_changes(entry, bodies))
@@ -246,11 +251,10 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
         if entry.quotas:
             from .quotas import quota_moved
             moved.extend(await quota_moved(client, entry, page, attempts, backoff,
-                                          today, indices=indices))
+                                          today, indices=indices, read_source=read_source))
         if entry.remaining_free:
             from .quotes import remaining_free_finding
-            response, _ = await _page_beside(client, entry.remaining_free.source,
-                                            entry, page, attempts, backoff)
+            response, _ = await read_source(entry.remaining_free.source)
             finding = remaining_free_finding(
                 entry.remaining_free, response.text if response is not None else None)
             if finding:
@@ -259,7 +263,7 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
             from .page_catalog import check_page_catalog, check_model_eligibility, catalog_sources
             condition_bodies={}
             for source in catalog_sources(entry.page_catalog):
-                response,_ = await _page_beside(client,source,entry,page,attempts,backoff)
+                response, _ = await read_source(source)
                 if response is not None:condition_bodies[source]=response.text
             changes = check_page_catalog(page.text, entry.page_catalog, condition_bodies, today=today)
             eligibility = check_model_eligibility(entry.page_catalog,
@@ -269,9 +273,9 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
             if changes:
                 moved.append("page_catalog: " + "; ".join(changes))
         if entry.data_use is not None:
-            moved.append(await data_use_moved(client, entry, page, attempts, backoff))
+            moved.append(await data_use_moved(entry, read_source))
         if entry.border is not None:
-            moved.append(await border_moved(client, entry, page, attempts, backoff))
+            moved.append(await border_moved(client, entry, read_source, attempts, backoff))
         if any(moved):
             return verdict(ProbeStatus.STALE_IDS, " | ".join(m for m in moved if m))
         if keyless is not None:
@@ -1074,8 +1078,7 @@ async def _bearer_drift(client: httpx.AsyncClient, entry: Entry, url: str, model
     return None
 
 
-async def public_key_unprinted(client: httpx.AsyncClient, entry: Entry, probed: httpx.Response,
-                               attempts: int, backoff: float) -> str | None:
+async def public_key_unprinted(entry: Entry, read_source: SourceReader) -> str | None:
     """Why the key a row publishes as the vendor's own is not to be trusted as
     that, or None while the vendor's page still prints it.
 
@@ -1088,7 +1091,7 @@ async def public_key_unprinted(client: httpx.AsyncClient, entry: Entry, probed: 
     it is read once.
     """
     url = entry.api.key_url
-    page, failure = await _page_beside(client, url, entry, probed, attempts, backoff)
+    page, failure = await read_source(url)
     if page is None:
         return f"api.public_key could not be checked against {url}: {failure}"
     if entry.api.public_key in page.text:
@@ -1097,8 +1100,7 @@ async def public_key_unprinted(client: httpx.AsyncClient, entry: Entry, probed: 
             "publishes now")
 
 
-async def data_use_moved(client: httpx.AsyncClient, entry: Entry, probed: httpx.Response,
-                         attempts: int, backoff: float) -> str | None:
+async def data_use_moved(entry: Entry, read_source: SourceReader) -> str | None:
     """Why the row's word on training no longer stands, or None while the
     vendor's page still says it.
 
@@ -1109,7 +1111,7 @@ async def data_use_moved(client: httpx.AsyncClient, entry: Entry, probed: httpx.
     every quote. A page that cannot be read is said so rather than skipped."""
     from .quotes import page_texts, quote_found  # quotes reads pages through this module
     url = entry.data_use.url
-    page, failure = await _page_beside(client, url, entry, probed, attempts, backoff)
+    page, failure = await read_source(url)
     if page is None:
         return f"data_use could not be checked against {url}: {failure}"
     if quote_found(entry.data_use.quote, page_texts(page.text)):
@@ -1122,7 +1124,7 @@ async def data_use_moved(client: httpx.AsyncClient, entry: Entry, probed: httpx.
 BORDER_REREAD = "read the vendor's territory words again"
 
 
-async def border_moved(client: httpx.AsyncClient, entry: Entry, probed: httpx.Response,
+async def border_moved(client: httpx.AsyncClient, entry: Entry, read_source: SourceReader,
                        attempts: int, backoff: float) -> str | None:
     """Why the row's border no longer reads as it was recorded, or None while it
     does.
@@ -1148,7 +1150,7 @@ async def border_moved(client: httpx.AsyncClient, entry: Entry, probed: httpx.Re
         # there is nothing on its page to hold the border to.
         return None
     url = border.source
-    page, failure = await _page_beside(client, url, entry, probed, attempts, backoff)
+    page, failure = await read_source(url)
     if page is None:
         return f"border could not be checked against {url}: {failure}"
     return border_changes(page.text, border)
@@ -1282,18 +1284,24 @@ async def _fetch_page(client: httpx.AsyncClient, url: str, attempts: int,
     return resp, ""
 
 
-async def _page_beside(client: httpx.AsyncClient, url: str, entry: Entry,
-                       probed: httpx.Response, attempts: int,
-                       backoff: float, *, page: bool = True) -> tuple[httpx.Response | None, str]:
-    """The page a check beside the probe reads at `url`: the page the probe
-    has just read where `url` is that page — one read, not two — else
-    `_fetch_page`'s, or why it could not be read."""
-    if ((url == entry.probe.endpoint and entry.probe.follow is None)
-            or (entry.probe.follow and probed is not None and url == str(probed.url))):
-        return probed, ""
+def _source_reader(client: httpx.AsyncClient, entry: Entry, probed: httpx.Response | None,
+                   attempts: int, backoff: float) -> SourceReader:
+    """Share each exact source and its retry outcome within the same HTTP policy."""
     from .quotes import catalog_urls
-    page = page and url not in catalog_urls(entry)
-    return await _fetch_page(client, url, attempts, backoff, page=page)
+    catalogs = catalog_urls(entry)
+    reads = {}
+    if probed is not None:
+        url = str(probed.url) if entry.probe.follow else entry.probe.endpoint
+        reads[(url, entry.probe.type is ProbeType.PAGE_KEYWORDS)] = (probed, "")
+
+    async def read(url: str, *, page: bool = True) -> tuple[httpx.Response | None, str]:
+        page = page and url not in catalogs
+        key = (url, page)
+        if key not in reads:
+            reads[key] = await _fetch_page(client, url, attempts, backoff, page=page)
+        return reads[key]
+
+    return read
 
 
 async def _fetch_catalog(client: httpx.AsyncClient, url: str, attempts: int,
@@ -1303,8 +1311,11 @@ async def _fetch_catalog(client: httpx.AsyncClient, url: str, attempts: int,
     same patience as the page itself, and anything that is not a JSON list of
     models — a 401, a bot wall, an HTML shell — is reported rather than read as
     an empty catalog, which would call every id dead."""
-    resp, failure = await _fetch_page(client, url, attempts, backoff, page=False,
-                                      accept_key_refusal=accept_key_refusal)
+    return _catalog_result(*await _fetch_page(client, url, attempts, backoff, page=False,
+                                               accept_key_refusal=accept_key_refusal))
+
+
+def _catalog_result(resp: httpx.Response | None, failure: str) -> tuple[httpx.Response | None, str]:
     if resp is None:
         return None, failure
     if resp.status_code == httpx.codes.UNAUTHORIZED:

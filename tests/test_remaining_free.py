@@ -31,16 +31,23 @@ def entry():
 @pytest.mark.parametrize('state', ['current', 'changed', 'unreadable'])
 @respx.mock
 async def test_continuing_eligibility_quote_is_checked_at_http_boundary(state):
-    row = entry()
+    raw = entry().model_dump(mode='json')
+    quota_quote = 'The API includes 100 requests per month.'
+    raw['quotas'] = [{'source': SOURCE, 'quote': quota_quote, 'amount': 100,
+                     'unit': 'requests', 'period': 'month', 'scope': 'account'}]
+    row = Entry.model_validate(raw)
     respx.get(row.probe.endpoint).respond(200, json={'data': [
         {'id': 'science-flash', 'pricing': {'input': 0, 'output': 0}}]})
-    respx.get(SOURCE).respond(503 if state == 'unreadable' else 200,
-                             text=QUOTE if state == 'current' else 'The benefit has ended.')
+    body = QUOTE if state == 'current' else 'The benefit has ended.'
+    terms = respx.get(SOURCE).respond(503 if state == 'unreadable' else 200,
+                                     text=f'{quota_quote} {body}')
     async with httpx.AsyncClient() as client:
         result = await probe_entry(client, row, attempts=1, backoff=0)
     assert result.status is (ProbeStatus.PASS if state == 'current' else ProbeStatus.STALE_IDS)
     if state != 'current':
         assert 'remaining free offer' in result.detail
+    assert ('quotas[0] could not be checked' in result.detail) is (state == 'unreadable')
+    assert terms.call_count == 1
 
 
 def test_last_model_expiry_preserves_the_other_mode_payment_and_sources(tmp_path):

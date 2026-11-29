@@ -536,15 +536,17 @@ async def test_a_current_document_release_overrides_a_still_readable_old_allowan
 async def test_catalog_rates_cannot_borrow_a_paid_tier_or_another_models_cap():
     q={**QUOTA,'amount':5,'period':'minute','read':'catalog-field','model_ids':['coding-model'],
        'quote':'"L0"','catalog_field':{'collection':'tiers','where':{'tier_id':'L0'},'field':'rpm'}}
-    e=Entry.model_validate({**BASE,'quotas':[q]})
+    e=Entry.model_validate({**BASE,'probe':{**BASE['probe'],'catalog':q['source']},
+                            'api':{'model_ids':['coding-model']},'quotas':[q]})
     respx.get(e.probe.endpoint).respond(200,text=BASE['probe']['keywords'][0])
-    respx.get(q['source']).respond(200,json={'data':[
+    catalog=respx.get(q['source']).respond(200,json={'data':[
         {'id':'coding-model','tiers':[{'tier_id':'L0','rpm':0},{'tier_id':'L1','rpm':5}]},
         {'id':'other-model','tiers':[{'tier_id':'L0','rpm':5}]}]})
     async with httpx.AsyncClient() as client:
         result=await probe_entry(client,e,attempts=1,backoff=0)
     assert result.status is ProbeStatus.STALE_IDS
     assert 'coding-model' in result.detail and 'rpm' in result.detail
+    assert catalog.call_count == 1
 
 
 def test_ended_model_quota_retains_evidence_without_advertising_current_allowance(tmp_path):

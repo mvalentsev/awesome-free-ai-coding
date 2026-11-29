@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 if TYPE_CHECKING:
     import httpx
     from .models import Entry
+    from .prober import SourceReader
 
 UNKNOWN_RECHECK_DAYS = 7
 # Shared model tables can have columns beyond the selected binding. Keep their
@@ -537,18 +538,17 @@ def resolved_quota_entry(entry: Entry, indices: dict[str, httpx.Response | None]
 
 
 async def quota_moved(client, entry: Entry, probed, attempts: int, backoff: float, today: date,
-                     *, indices=None) -> list[str]:
-    from .prober import _page_beside, read_indices
-    pages, notes = {}, []
+                     *, indices=None, read_source: SourceReader | None = None) -> list[str]:
+    from .prober import _source_reader, read_indices
+    read_source = read_source or _source_reader(client, entry, probed, attempts, backoff)
+    notes = []
     indices = await read_indices(client, source_index_urls(entry), attempts, backoff, indices)
     entry = resolved_quota_entry(entry, indices)
     for i, q in active_quotas(entry):
         if q.follow:
             notes.extend(f'quotas[{i}]: {n}' for n in quota_changes('', q))
         else:
-            if q.source not in pages:
-                pages[q.source] = await _page_beside(client, q.source, entry, probed, attempts, backoff)
-            page, failure = pages[q.source]
+            page, failure = await read_source(q.source, page=not q.is_catalog)
             if page is None:
                 notes.append(f'quotas[{i}] could not be checked against {q.source}: {failure}')
             else:

@@ -2142,6 +2142,28 @@ def preferred_ids(entry: Entry) -> list[str]:
         bool(a and a.until))) if lane else []
 
 
+def _ended_access(conditions: Mapping[str, FreeAccess], names: Iterable[str],
+                  now: datetime) -> dict[str, datetime]:
+    return {name: end for name in names if (access := conditions.get(name))
+            and (end := access.ends_at) is not None and end <= now}
+
+
+def _after_final_promotion(entry: Entry, ended: Mapping[str, datetime], *,
+                           catalog: str | None = None) -> dict:
+    if continuing := entry.remaining_free:
+        return {
+            'free_part': continuing.free_part,
+            'access': continuing.access,
+            'offering': 'A separately documented free allowance continues after the named model promotions',
+            'limits': (continuing.quote +
+                       ' Current model IDs and account eligibility must be confirmed with the provider.'),
+            'probe': Probe(type=ProbeType.PAGE_KEYWORDS, endpoint=continuing.source,
+                           keywords=[continuing.quote], catalog=catalog),
+        }
+    ended_on = max(ended.values()).astimezone(timezone.utc).date()
+    return {'retired_on': min(entry.retired_on, ended_on) if entry.retired_on else ended_on}
+
+
 def expire_entries(entries: list[Entry], now: datetime) -> list[Entry]:
     """Withdraw ended promotions atomically; retain their conditions as evidence.
 
@@ -2153,8 +2175,7 @@ def expire_entries(entries: list[Entry], now: datetime) -> list[Entry]:
     out = []
     for e in entries:
         if e.model_access:
-            expired = {m.family for m in e.models if (a := id_access(e, m.family))
-                       and a.until and now >= a.ends_at}
+            expired = _ended_access(e.model_access, (m.family for m in e.models), now)
             if not expired:
                 out.append(e)
                 continue
@@ -2163,18 +2184,12 @@ def expire_entries(entries: list[Entry], now: datetime) -> list[Entry]:
                        'expired_models': list(dict.fromkeys([*e.expired_models, *sorted(expired)]))}
             # A sourced newcomer is already free while its listing waits.
             if not (surviving or e.newcomers) and e.free_part is FreePart.MODELS:
-                if e.remaining_free:
-                    updates.update(free_part=e.remaining_free.free_part, access=e.remaining_free.access,
-                                   probe=Probe(type=ProbeType.PAGE_KEYWORDS, endpoint=e.remaining_free.source,
-                                               keywords=[e.remaining_free.quote]))
-                else:
-                    ended_on = max(id_access(e, family).ends_at for family in expired).astimezone(timezone.utc).date()
-                    updates['retired_on'] = min(e.retired_on, ended_on) if e.retired_on else ended_on
+                updates.update(_after_final_promotion(e, expired))
             out.append(Entry.model_validate(_row_payload(e.model_copy(update=updates))))
             continue
         if e.page_catalog:
-            expired_names = {m.name for m in e.page_catalog.models if not m.expired
-                             and (a := id_access(e, m.name)) and a.until and now >= a.ends_at}
+            active_names = (m.name for m in e.page_catalog.models if not m.expired)
+            expired_names = _ended_access(e.page_catalog.model_access, active_names, now)
             if expired_names:
                 row = e.model_dump(mode="json", exclude_none=True)
                 row.pop("models", None)
@@ -2190,8 +2205,7 @@ def expire_entries(entries: list[Entry], now: datetime) -> list[Entry]:
                 out.append(e)
             continue
         block = e.api or e.client_lane
-        expired = {i for i in block.model_ids if (a := id_access(e, i))
-                   and a.until is not None and now >= a.ends_at} if block else set()
+        expired = _ended_access(block.model_access, block.model_ids, now) if block else {}
         if not expired:
             out.append(e)
             continue
@@ -2228,19 +2242,9 @@ def expire_entries(entries: list[Entry], now: datetime) -> list[Entry]:
                 entry_updates["api" if e.api else "client_lane"] = current
                 entry_updates["quotas"] = [q for q in e.quotas
                                           if not q.model_ids or set(q.model_ids) & retained]
-                entry_updates["free_part"] = e.remaining_free.free_part
-                entry_updates["access"] = e.remaining_free.access
-                entry_updates["offering"] = "A separately documented free allowance continues after the named model promotions"
-                entry_updates["limits"] = (e.remaining_free.quote +
-                    " Current model IDs and account eligibility must be confirmed with the provider.")
                 current.note = "The named model promotions have ended; check the continuing offer's current models and eligibility in your account."
-                entry_updates["probe"] = Probe(
-                    type=ProbeType.PAGE_KEYWORDS, endpoint=e.remaining_free.source,
-                    keywords=[e.remaining_free.quote],
-                    catalog=e.probe.model_catalog if e.api else e.probe.catalog)
-            else:
-                ended_on = max(id_access(e, i).ends_at for i in expired).astimezone(timezone.utc).date()
-                entry_updates["retired_on"] = min(e.retired_on, ended_on) if e.retired_on else ended_on
+            catalog = e.probe.model_catalog if e.api else e.probe.catalog
+            entry_updates.update(_after_final_promotion(e, expired, catalog=catalog))
         out.append(Entry.model_validate(_row_payload(e.model_copy(update=entry_updates))))
     return out
 

@@ -1,3 +1,4 @@
+import json
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -14,6 +15,7 @@ DAY = date(2026, 11, 9)
 SOURCE = 'https://vendor.example/models'
 QUOTE = 'Preview Medium is included in the Free plan. High and Max need a paid plan.'
 DEADLINE = 'Preview Medium is free until December 4, 2026 at 18:00 UTC.'
+END = datetime(2026, 12, 4, 18, tzinfo=timezone.utc)
 REMAINING = 'The Free plan includes 50 tasks every month.'
 
 
@@ -23,7 +25,7 @@ def entry(*, steady=False, remaining=True):
         'offering': 'A coding agent with a Free plan', 'free_part': 'models',
         'models': [{'family': 'preview-medium'}, *([{'family': 'steady'}] if steady else [])],
         'model_access': {'preview-medium': {'source': SOURCE, 'quote': QUOTE,
-                                          'deadline_quote': DEADLINE, 'until': '2026-12-04T18:00:00Z'}},
+                                          'deadline_quote': DEADLINE, 'until': END}},
         'remaining_free': {'source': 'https://vendor.example/pricing', 'quote': REMAINING,
                            'free_part': 'unnamed'} if remaining else None,
         'limits': 'Shared account limits apply to the Free plan.',
@@ -45,31 +47,33 @@ def test_prose_promotion_uses_the_shared_labels_and_its_own_model_page():
 
 def test_prose_promotion_expires_at_the_writer_clock_and_preserves_the_free_plan(tmp_path):
     path = tmp_path / 'registry.yaml'
-    save_registry(path, [entry()])
-    before = datetime(2026, 12, 4, 17, 59, 59, tzinfo=timezone.utc)
-    after = datetime(2026, 12, 4, 18, tzinfo=timezone.utc)
-    render_repository(path, Path('templates'), tmp_path, today=before.date(), now=before)
+    original = entry().model_copy(update={'offering': 'Code with Preview Medium for free', 'limits': QUOTE})
+    save_registry(path, [original])
+    before = END - timedelta(seconds=1)
+    render_repository(path, Path('templates'), tmp_path, now=before)
     assert [m.family for m in load_registry(path)[0].models] == ['preview-medium']
-    render_repository(path, Path('templates'), tmp_path, today=after.date(), now=after)
+    page_path = tmp_path / 'providers/tool.md'
+    assert QUOTE in page_path.read_text()
+    render_repository(path, Path('templates'), tmp_path, now=END)
     row = load_registry(path)[0]
     assert row.models == [] and row.free_part.value == 'unnamed'
     assert row.expired_models == ['preview-medium']
-    assert row.model_access['preview-medium'].until == after
+    assert row.model_access['preview-medium'].until == END
     assert row.probe.endpoint == row.remaining_free.source
     assert row.retired_on is None
     assert row.api is None and row.client_lane is None
     assert (tmp_path / 'models/preview-medium.md').is_file()
-    assert 'preview-medium' not in {m['family'] for m in build_index([row], after.date())['models']}
-
-
-def test_one_ended_prose_promotion_preserves_another_free_family():
-    row = expire_entries([entry(steady=True)], datetime(2026, 12, 4, 18, tzinfo=timezone.utc))[0]
-    assert [m.family for m in row.models] == ['steady']
-    assert row.free_part.value == 'models' and row.retired_on is None
+    published_index = json.loads((tmp_path / 'index.json').read_text())
+    (published_model,) = published_index['models']
+    assert published_model['family'] == 'preview-medium' and not published_model['rows']
+    assert not published_index['entries'][0]['models']
+    current = page_path.read_text().split('## Evidence', 1)[0]
+    assert QUOTE not in current and original.offering not in current
+    assert REMAINING in current
 
 
 def test_expiry_keeps_the_offer_with_a_free_model_awaiting_qualification(tmp_path):
-    after = datetime(2026, 12, 4, 18, tzinfo=timezone.utc)
+    after = END
     before = after - timedelta(days=1)
     data = entry(remaining=False).model_dump(mode='json')
     data['newcomers'] = [{'family': 'next-model', 'on': before.date(), 'source': SOURCE}]
@@ -128,11 +132,13 @@ def test_expired_family_quota_stays_out_of_current_limits_and_machine_data(share
     row = Entry.model_validate(data)
     if shared:
         assert '20 requests' not in build_model_page('steady', [row], [], DAY)
-    now = datetime(2026, 12, 4, 18, tzinfo=timezone.utc)
-    ended = expire_entries([row], now)[0]
-    published = build_index([ended], now.date())['entries'][0]
+    ended = expire_entries([row], END)[0]
+    if shared:
+        assert [m.family for m in ended.models] == ['steady']
+        assert ended.free_part.value == 'models' and ended.retired_on is None
+    published = build_index([ended], END.date())['entries'][0]
     assert [q['amount'] for q in published['quotas']] == ([50] if shared else [])
-    assert '20 requests' not in build_provider_page(ended, [], now.date())
+    assert '20 requests' not in build_provider_page(ended, [], END.date())
     assert ended.quotas[0].amount == 20
 
 
