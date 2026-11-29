@@ -1062,7 +1062,7 @@ entries:
     condition_quote: free models don't count against your quota at all
     source: https://docs.devin.ai/desktop/accounts/quota
     quote: daily and weekly allowances
-    reviewed_on: '2026-11-12'
+    reviewed_on: '2026-11-29'
   - unit: usage
     period: week
     scope: account
@@ -1071,21 +1071,21 @@ entries:
     condition_quote: free models don't count against your quota at all
     source: https://docs.devin.ai/desktop/accounts/quota
     quote: daily and weekly allowances
-    reviewed_on: '2026-11-12'
+    reviewed_on: '2026-11-29'
   - unit: completions
     scope: account
     state: unmetered
     label: Tab
     source: https://devin.ai/pricing
     quote: Unlimited Tab completions
-    reviewed_on: '2026-11-12'
+    reviewed_on: '2026-11-29'
   - unit: interactions
     scope: account
     state: unmetered
     label: Inline edits
     source: https://devin.ai/pricing
     quote: Unlimited inline edits
-    reviewed_on: '2026-11-12'
+    reviewed_on: '2026-11-29'
   free_part: models
   models:
   - family: swe-2-flash-medium
