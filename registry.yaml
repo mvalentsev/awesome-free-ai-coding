@@ -91,7 +91,6 @@ entries:
     - thinkingmachines/inkling-2-small:free
     - baidu/ernie-5.5-flash-preview:free
     - particle-ai/particle-1:free
-    - inclusionai/ling-3.2-flash:free
     model_bindings:
       nvidia/nemotron-3.5-super-vl:free:
         family: nemotron-3.5-super-vl-120b-a12b
@@ -107,9 +106,6 @@ entries:
       particle-ai/particle-1:free:
         context_tokens: 1048576
         output_tokens: 943718
-      inclusionai/ling-3.2-flash:free:
-        context_tokens: 1048576
-        output_tokens: 262144
     ignored_ids:
     - nvidia/nemotron-3.5-content-safety:free
     - google/lyria-3-pro-preview
@@ -861,7 +857,6 @@ entries:
     - baidu/ernie-5.5-flash-preview:free
     - reflection/beam-free
     - particle-ai/particle-1:free
-    - inclusionai/ling-3.2-flash:free
     - recursive/flint-v1.0:free
     model_bindings:
       nvidia/nemotron-3.5-super-vl:free:
@@ -891,9 +886,6 @@ entries:
       particle-ai/particle-1:free:
         context_tokens: 1048576
         output_tokens: 943718
-      inclusionai/ling-3.2-flash:free:
-        context_tokens: 1048576
-        output_tokens: 262144
       recursive/flint-v1.0:free:
         context_tokens: 262144
         output_tokens: 235929
@@ -2563,8 +2555,6 @@ entries:
   - https://reflection.ai/legal/privacy-policy
   - https://vercel.com/changelog/minimax-m3-1-flash-now-available-on-ai-gateway-for-free
   - https://vercel.com/ai-gateway/models/ampersand-v0.1
-  - https://ampersand.humansand.ai/terms
-  - https://ampersand.humansand.ai/privacy
   - https://vercel.com/ai-gateway/models/flint-v1.0
   card_required: true
   offering: OpenAI-compatible model gateway with recurring free credit after adding
@@ -2573,9 +2563,7 @@ entries:
     requests return `403 customer_verification_required`. Credit spends at provider
     list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced
     model routes remain a separate free mode and do not spend that balance. Use their
-    exact free IDs: a similarly named route without its free suffix can be metered.
-    Ampersand inputs and outputs may be used for model training under its provider
-    privacy notice.'
+    exact free IDs: a similarly named route without its free suffix can be metered.'
   quotas:
   - amount: 5.0
     unit: USD
@@ -2621,7 +2609,6 @@ entries:
     - poolside/laguna-s-2.1-free
     - stealth/glyph-cluster
     - reflection/beam-free
-    - humansand/ampersand-v0.1
     - recursive/flint-v1.0
     model_bindings:
       reflection/beam-free:
@@ -2629,10 +2616,6 @@ entries:
         source: https://ai-gateway.vercel.sh/v1/models
         quote: Beam 1.0 (Free)
         read: catalog
-    model_limits:
-      humansand/ampersand-v0.1:
-        context_tokens: 1000000
-        output_tokens: 32768
     ignored_ids:
     - liquid/d1
     - convaiinnovations/laya
@@ -4652,12 +4635,17 @@ entries:
         kind: unmetered
         quote: 'Glyph Cluster: Free experimental model that uses none of your hours.'
         source: https://freebuff.com/llms.txt
+      solar-hour-exemption:
+        kind: unmetered
+        quote: Right now Solar Pro 4 and Solar Mini 4 don’t either, under a promotion
+          that may end.
+        source: https://freebuff.com/llms.txt
     models:
     - name: Solar Pro 4
       model:
         family: solar-pro-4
       limited: true
-      condition: wallet
+      condition: solar-hour-exemption
       first_free:
         'on': '2026-09-22'
         source: https://web.archive.org/web/20260922002138/https://freebuff.com/
@@ -4666,7 +4654,7 @@ entries:
       model:
         family: solar-mini-4
       limited: true
-      condition: wallet
+      condition: solar-hour-exemption
       first_free:
         'on': '2026-09-26'
         source: https://web.archive.org/web/20260926080857/https://freebuff.com/

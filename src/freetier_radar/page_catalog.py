@@ -382,5 +382,9 @@ def family_condition(entry: Entry, family: str) -> str:
             if m.model and m.model.family == family and m.listed and m.condition and (
                     not m.in_picker or entry.page_catalog.conditions[m.condition].kind != 'wallet'):
                 condition = entry.page_catalog.conditions[m.condition]
+                if condition.kind == 'unmetered' and any(
+                        other.name != m.name and other.condition == m.condition
+                        for other in entry.page_catalog.models):
+                    return funding_words(entry.page_catalog, m)
                 return condition.quote or condition.note
     return ""

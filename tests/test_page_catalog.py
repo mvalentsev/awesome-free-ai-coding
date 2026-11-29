@@ -126,6 +126,26 @@ def test_a_model_specific_session_condition_keeps_its_access_label():
     assert row["access_labels"]["models"]["beta"] == quote
 
 
+def test_shared_unmetered_quote_stays_in_limits_and_each_model_has_its_own_label():
+    from freetier_radar.render import build_index
+
+    data = session_catalog_data()
+    shared = "Alpha and Beta do not count toward the allowance during the promotion."
+    individual = "Delta does not count toward the allowance."
+    for name, quote in (("promotion", shared), ("delta", individual)):
+        data["conditions"][name] = {"kind": "unmetered", "quote": quote, "source": data["source"]}
+    for model in data["models"][:2]:
+        model.update(hours=None, condition="promotion", listed=True)
+    data["models"].append({"name": "Delta", "model": {"family": "delta"}, "listed": True,
+                           "condition": "delta", "first_free": data["models"][0]["first_free"]})
+
+    row = build_index([entry(data)], date(2026, 10, 6))["entries"][0]
+
+    assert row["access_labels"]["models"] == {
+        "alpha": "Unmetered offer", "beta": "Unmetered offer", "delta": individual}
+    assert row["limits"].count(shared) == 1
+
+
 @pytest.mark.parametrize("surface", ["site", "readme"])
 @pytest.mark.parametrize("slot", ["starter", "frontier"])
 def test_short_recommendations_keep_model_conditions_without_shared_limits(tmp_path, surface, slot):

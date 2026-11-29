@@ -176,13 +176,6 @@ model_list:
     api_key: os.environ/OPENROUTER_API_KEY
     use_chat_completions_api: true
     max_tokens: 943718
-- model_name: openrouter-free/inclusionai/ling-3.2-flash:free
-  litellm_params:
-    model: openai/inclusionai/ling-3.2-flash:free
-    api_base: https://openrouter.ai/api/v1
-    api_key: os.environ/OPENROUTER_API_KEY
-    use_chat_completions_api: true
-    max_tokens: 262144
 - model_name: groq-free/openai/gpt-oss-120b
   litellm_params:
     model: openai/openai/gpt-oss-120b
@@ -684,13 +677,6 @@ model_list:
     api_base: https://ai-gateway.vercel.sh/v1
     api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
     use_chat_completions_api: true
-- model_name: vercel-ai-gateway/humansand/ampersand-v0.1
-  litellm_params:
-    model: openai/humansand/ampersand-v0.1
-    api_base: https://ai-gateway.vercel.sh/v1
-    api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
-    use_chat_completions_api: true
-    max_tokens: 32768
 - model_name: vercel-ai-gateway/recursive/flint-v1.0
   litellm_params:
     model: openai/recursive/flint-v1.0

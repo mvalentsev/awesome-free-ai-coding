@@ -105,13 +105,6 @@
             "context": 1048576,
             "output": 943718
           }
-        },
-        "inclusionai/ling-3.2-flash:free": {
-          "name": "inclusionai/ling-3.2-flash:free",
-          "limit": {
-            "context": 1048576,
-            "output": 262144
-          }
         }
       }
     },
@@ -190,13 +183,6 @@
           "limit": {
             "context": 1048576,
             "output": 943718
-          }
-        },
-        "inclusionai/ling-3.2-flash:free": {
-          "name": "inclusionai/ling-3.2-flash:free",
-          "limit": {
-            "context": 1048576,
-            "output": 262144
           }
         },
         "recursive/flint-v1.0:free": {
@@ -538,13 +524,6 @@
         },
         "reflection/beam-free": {
           "name": "reflection/beam-free"
-        },
-        "humansand/ampersand-v0.1": {
-          "name": "humansand/ampersand-v0.1",
-          "limit": {
-            "context": 1000000,
-            "output": 32768
-          }
         },
         "recursive/flint-v1.0": {
           "name": "recursive/flint-v1.0"
