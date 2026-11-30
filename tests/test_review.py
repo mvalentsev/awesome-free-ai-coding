@@ -1654,7 +1654,6 @@ def test_browser_readme_coverage_follows_the_actual_committed_render(tmp_path, m
     assert plan['readme_url'] == f"{plan['repository']}/tree/{plan['sha']}"
     assert 'await go(plan.readme_url);' in script
     assert ('await list.waitFor()' in script) == mode.startswith('measured')
-    assert 'getByAltText' in script and 'Unexpected README picture count' in script
     # A dirty worktree cannot hide the committed measured fold or invent one.
     (repo / 'README.md').write_text('uncommitted unrelated content')
     assert browser_plan(bundle)['readme_images'] == plan['readme_images']

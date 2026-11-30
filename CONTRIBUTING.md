@@ -58,9 +58,10 @@ model_access:
     until: '2026-10-06T23:59:00+03:00'
 ```
 
-Model deadlines inherit a whole-offer payment. Record that payment once in
-`access`; do not put a second payment in `model_access` on the same offer, where
-it could hide an account requirement or imply two different amounts.
+Model deadlines inherit a whole-offer initial payment recorded in `access`.
+For a minimum account balance, use `minimum_balance_usd` with a `balance_quote`
+from the same source. A balance floor can apply to a single model alongside an
+offer-wide top-up. Record each condition at its own scope.
 
 The expiry writer removes an ended ID from callable configurations and retains
 its deadline in `model_access` beside `ignored_ids`. A page-based or unpriced

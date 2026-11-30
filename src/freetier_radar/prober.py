@@ -230,14 +230,16 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
         moved = []
         lane = entry.api or entry.client_lane
         from .client_limits import limit_sources, model_limit_changes
+        from .quotes import balance_accesses, balance_changes, model_binding_changes, model_exclusion_changes
         client_sources = limit_sources(entry)
-        if (lane and lane.model_bindings) or (entry.api and entry.api.free_routers) or entry.probe.model_exclusions or client_sources:
-            from .quotes import model_binding_changes, model_exclusion_changes
+        balances = balance_accesses(entry)
+        if (lane and lane.model_bindings) or (entry.api and entry.api.free_routers) or entry.probe.model_exclusions or client_sources or balances:
             bodies = {}
             sources = ([b.source for mid,b in lane.model_bindings.items() if mid in lane.model_ids]
                        if lane else [])
             sources.extend(e.source for e in entry.probe.model_exclusions)
             sources.extend(client_sources)
+            sources.extend(access.source for access in balances.values())
             if entry.api:
                 sources.extend(router.source for mid, router in entry.api.free_routers.items()
                                if mid in entry.api.model_ids)
@@ -248,6 +250,7 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
             moved.extend(model_binding_changes(entry, bodies))
             moved.extend(model_exclusion_changes(entry, bodies))
             moved.extend(model_limit_changes(entry, bodies))
+            moved.extend(balance_changes(balances, bodies))
         if entry.quotas:
             from .quotas import quota_moved
             moved.extend(await quota_moved(client, entry, page, attempts, backoff,

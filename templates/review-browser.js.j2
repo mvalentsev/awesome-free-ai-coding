@@ -336,17 +336,25 @@ async (page) => {
           }
           if(images.length&&await body.locator('picture img').count()!==plan.readme_images.length) throw Error('Unexpected README picture count');
           for(const [id,alt] of images) {
-            const chart=body.getByAltText(alt,{exact:true});
-            await chart.scrollIntoViewIfNeeded();await chart.evaluate(img=>img.decode());
-            if(!await chart.evaluate(img=>img.naturalWidth>0&&img.clientWidth>0)) throw Error('README image failed');
             if(alt.startsWith('Bar chart of the')&&plan.chart_date&&!alt.includes(plan.chart_date)) throw Error('README chart date');
-            const image=await chart.evaluate(img=>{
+            // GitHub replaced an image while scrolling the README at 68255888
+            // (2026-11-30). Find the current image again on each poll.
+            const loaded=await page.waitForFunction(alt=>{
+              const img=Array.from(document.querySelectorAll('article.markdown-body picture img')).find(i=>i.alt===alt);
+              if(!img?.clientWidth) return false;
+              if(!img.complete||!img.naturalWidth) {
+                const box=img.getBoundingClientRect();
+                if(box.top>=innerHeight||box.bottom<=0) img.scrollIntoView({block:'center'});
+                return false;
+              }
               const selected=Array.from(img.parentElement.querySelectorAll('source')).find(s=>matchMedia(s.media).matches);
               const url=selected?.srcset||img.src;
               const match=decodeURIComponent(url).match(/assets\/readme\/[^?\s]+\.svg/);
               if(!match) throw Error('Cannot identify selected README image');
               return {image_url:img.currentSrc,image_path:match[0]};
-            });
+            },alt);
+            const image=await loaded.jsonValue();
+            await loaded.dispose();
             await record(id,image);
           }
           if(width===1440&&scheme==='light') await page.screenshot({path:plan.output.replace('.json','-desktop.png'),fullPage:false});

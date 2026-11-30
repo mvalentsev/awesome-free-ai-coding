@@ -26,7 +26,7 @@ from pathlib import Path
 import httpx
 
 from .page_reader import page_evidence, recover_page
-from .models import ProbeType, Entry, RemainingFree, is_archived, load_registry, utc_today
+from .models import ProbeType, Entry, FreeAccess, RemainingFree, is_archived, load_registry, utc_today
 from .prober import CONCURRENCY, TAG, UA, _plain_spaces, _rendered, page_response_ok, probe_document, read_indices
 from .quotas import active_quotas, resolved_quota_entry, source_index_urls
 
@@ -104,6 +104,35 @@ def quotes_in(text: str) -> list[str]:
     return found
 
 
+def balance_accesses(entry: Entry) -> dict[str, FreeAccess]:
+    """The current balance requirements and their own sources, before inheritance."""
+    accesses = {'access': entry.access}
+    if entry.remaining_free:
+        accesses['remaining_free.access'] = entry.remaining_free.access
+    if lane := entry.api or entry.client_lane:
+        field = 'api' if entry.api else 'client_lane'
+        accesses.update((f'{field}.model_access.{mid}', access) for mid, access in lane.model_access.items()
+                        if mid in lane.model_ids)
+    if entry.page_catalog:
+        active = {model.name for model in entry.page_catalog.models if not model.expired}
+        accesses.update((f'page_catalog.model_access.{name}', access)
+                        for name, access in entry.page_catalog.model_access.items() if name in active)
+    accesses.update((f'model_access.{family}', access) for family, access in entry.model_access.items()
+                    if family not in entry.expired_models)
+    return {field: access for field, access in accesses.items() if access and access.balance_quote}
+
+
+def balance_changes(accesses: dict[str, FreeAccess], bodies: dict[str, str]) -> list[str]:
+    notes = []
+    for field, access in accesses.items():
+        body = bodies.get(access.source)
+        if body is None:
+            notes.append(f'{field}: minimum balance source unreadable')
+        elif not quote_found(access.balance_quote, page_texts(body)[:1]):
+            notes.append(f'{field}: minimum balance source quote missing or changed')
+    return notes
+
+
 def row_quotes(entry: Entry) -> list[tuple[str, str]]:
     fields = [("offering", entry.offering), ("limits", entry.limits)]
     if entry.api and entry.api.note:
@@ -111,6 +140,8 @@ def row_quotes(entry: Entry) -> list[tuple[str, str]]:
     if entry.client_lane and entry.client_lane.note:
         fields.append(("client_lane.note", entry.client_lane.note))
     found = [(field, quote) for field, text in fields for quote in quotes_in(text)]
+    found.extend((f'{field}.balance_quote', access.balance_quote)
+                 for field, access in balance_accesses(entry).items())
     # Quoted by construction, whatever its length: the page prints it in quotes.
     if entry.data_use:
         found.append(("data_use.quote", entry.data_use.quote))
@@ -149,6 +180,8 @@ def row_quotes(entry: Entry) -> list[tuple[str, str]]:
 
 
 def row_quote_source(entry: Entry, field: str) -> str | None:
+    if field.endswith('.balance_quote'):
+        return balance_accesses(entry)[field.removesuffix('.balance_quote')].source
     if field.startswith('api.free_routers.') and field.endswith('.quote'):
         return entry.probe.endpoint
     if match := re.fullmatch(r'model_access\.(.+)\.(?:quote|deadline_quote)', field):
@@ -173,6 +206,7 @@ def row_quote_source(entry: Entry, field: str) -> str | None:
 def prose_model_access_changes(entry: Entry, bodies: dict[str, str]) -> list[str]:
     return [field + ': source quote missing or changed'
             for field, quote in row_quotes(entry) if field.startswith('model_access.')
+            and not field.endswith('.balance_quote')
             and not quote_found(quote, page_texts(bodies.get(row_quote_source(entry, field), '')))]
 
 
@@ -372,7 +406,10 @@ def checked_quotes(entry: Entry, by_url: dict[str, list[str]], incomplete: bool)
     pages = [text for texts in by_url.values() for text in texts]
     for field, quote in row_quotes(entry):
         source = row_quote_source(entry, field)
-        found = quote_found(quote, by_url.get(source, []) if source else pages)
+        texts = by_url.get(source, []) if source else pages
+        if field.endswith('.balance_quote'):
+            texts = texts[:1]
+        found = quote_found(quote, texts)
         yield field, quote, found, source not in by_url if source else incomplete
 
 

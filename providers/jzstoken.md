@@ -3,7 +3,7 @@ layout: default
 title: 'JZS Token free tier: limits, free models, verified 2026-11-26'
 description: A temporary free model API with a dedicated key and prepaid account. Credits do not expire and there is no monthly subscription. Any top-up fee is unpublished. The gateway forwards API content to upstream providers under their own policies; its no-content-storage statement covers the gateway…
 permalink: /providers/jzstoken/
-last_modified_at: 2026-11-26
+last_modified_at: 2026-11-30
 crumb: JZS Token
 ---
 
@@ -34,8 +34,8 @@ The vendor names no country it keeps the offer from ([source](https://jzstoken.c
 - Base URL: `https://jzstoken.com/api/v1`
 - Key: `JZSTOKEN_API_KEY` — get one at <https://jzstoken.com/dashboard/keys>
 - Callable ids: `jzs-max-3.0`
-- `jzs-max-3.0`: free until 2026-11-30 UTC ([conditions](https://jzstoken.com/model-pricing/jzs-max-3.0))
-- Note: Create a Dedicated key for this model; a Standard key excludes it. Use /chat/completions. The vendor does not certify streaming, tools, structured output or the Messages format separately for every model. All keys share the account balance.
+- `jzs-max-3.0`: requires a balance of at least $10; free until 2027-01-31 UTC ([conditions](https://jzstoken.com/model-pricing/jzs-max-3.0))
+- Note: Create a Dedicated key for this model; a Standard key excludes it. Use /chat/completions. The vendor does not certify streaming, tools, structured output or the Messages format separately for every model. All keys share the account balance. The promotion applies to the main account balance. The vendor says "below the balance threshold, calls are billed at those standard rates".
 
 Try it from your terminal with your key in `JZSTOKEN_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
@@ -48,7 +48,7 @@ curl -s https://jzstoken.com/api/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://jzstoken.com/model-pricing/jzs-max-3.0>, anchored on `jzs-max-3.0`, `Free until Nov 30, 2026 (UTC)`, `Calls to this model are billed at $0 during the promotion`
+- Probe: the page at <https://jzstoken.com/model-pricing/jzs-max-3.0>, anchored on `jzs-max-3.0`, `Free until Jan 31, 2027 (UTC)`, `Calls are billed at $0 during the promotion`
 - Source: <https://jzstoken.com/model-pricing/jzs-max-3.0>
 - Source: <https://jzstoken.com/docs/quick-start>
 - Source: <https://jzstoken.com/docs/faq>

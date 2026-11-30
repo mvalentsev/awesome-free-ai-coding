@@ -714,6 +714,10 @@ ASKS = ("user-agent", "session-header")
 CODEX_LITELLM_PROFILE = "litellm"
 
 
+# Maximum characters in stored source quotations and catalog notes.
+SOURCE_TEXT_LIMIT = 1200
+
+
 class FreeAccess(BaseModel):
     """Conditions on free usage, not its token price; shared by offers and IDs."""
     model_config = ConfigDict(extra="forbid")
@@ -724,6 +728,8 @@ class FreeAccess(BaseModel):
         default="top-up", exclude_if=lambda v: v == "top-up")
     topup_fee_percent: float = Field(default=0, ge=0, allow_inf_nan=False,
                                      exclude_if=lambda v: not v)
+    minimum_balance_usd: float | None = Field(default=None, gt=0, allow_inf_nan=False, strict=True)
+    balance_quote: str = Field(default="", max_length=SOURCE_TEXT_LIMIT, exclude_if=lambda v: not v)
     until: datetime | date | None = None
 
     @field_validator("source")
@@ -758,13 +764,20 @@ class FreeAccess(BaseModel):
         return datetime.combine(self.until + timedelta(days=1), datetime.min.time(), timezone.utc)
 
     @property
-    def payment_required(self) -> bool:
+    def initial_payment_required(self) -> bool:
         return self.initial_payment_usd is not None or self.prior_topup_required
+
+    @property
+    def payment_required(self) -> bool:
+        return self.initial_payment_required or self.minimum_balance_usd is not None
 
     @model_validator(mode="after")
     def _conditions_are_complete(self) -> FreeAccess:
         if not self.payment_required and self.until is None:
-            raise ValueError("access needs an initial payment or a free-until deadline")
+            raise ValueError("access needs a payment condition or a free-until deadline")
+        if bool(self.minimum_balance_usd) != bool(self.balance_quote) or (
+                self.balance_quote and self.minimum_balance_usd not in _numbers(self.balance_quote)):
+            raise ValueError("minimum_balance_usd needs a source quote naming that amount")
         if self.prior_topup_required and self.payment_kind != "top-up":
             raise ValueError("previously funded access requires a top-up")
         if self.topup_fee_percent and (self.initial_payment_usd is None
@@ -773,10 +786,6 @@ class FreeAccess(BaseModel):
         if self.payment_kind != "top-up" and self.initial_payment_usd is None:
             raise ValueError("a payment kind needs its charge")
         return self
-
-
-# Maximum characters in stored source quotations and catalog notes.
-SOURCE_TEXT_LIMIT = 1200
 
 
 class ProseModelAccess(FreeAccess):
@@ -1781,10 +1790,12 @@ class Entry(BaseModel):
             raise ValueError("whole-offer expiry uses retired_on; access.until belongs to model_access")
         lane = self.api or self.client_lane or self.page_catalog
         scoped_access = lane.model_access if lane else self.model_access
-        if self.access and self.access.payment_required and any(
-                a.payment_required for a in scoped_access.values()):
-            raise ValueError("record the whole-offer payment once in access; model_access may "
-                             "add deadlines but cannot replace it with another payment")
+        if self.access:
+            if self.access.initial_payment_required and any(
+                    a.initial_payment_required for a in scoped_access.values()):
+                raise ValueError("record the whole-offer payment once in access")
+            if self.access.minimum_balance_usd and any(a.minimum_balance_usd for a in scoped_access.values()):
+                raise ValueError("record the whole-offer minimum balance once in access")
         return self
 
     @field_validator("id")
@@ -2074,13 +2085,17 @@ def id_access(entry: Entry, model_id: str) -> FreeAccess | None:
               else entry.model_access.get(model_id))
     if scoped is None:
         return entry.access
-    if entry.access and entry.access.payment_required:
-        return scoped.model_copy(update={
-            "initial_payment_usd": entry.access.initial_payment_usd,
-            "prior_topup_required": entry.access.prior_topup_required,
-            "payment_kind": entry.access.payment_kind,
-            "topup_fee_percent": entry.access.topup_fee_percent})
-    return scoped
+    base = entry.access
+    if not base:
+        return scoped
+    inherited = {}
+    if base.initial_payment_required:
+        inherited.update(initial_payment_usd=base.initial_payment_usd,
+                         prior_topup_required=base.prior_topup_required,
+                         payment_kind=base.payment_kind, topup_fee_percent=base.topup_fee_percent)
+    if base.minimum_balance_usd:
+        inherited.update(minimum_balance_usd=base.minimum_balance_usd, balance_quote=base.balance_quote)
+    return scoped.model_copy(update=inherited)
 
 
 def family_access(entry: Entry, family: str) -> FreeAccess | None:
@@ -2096,7 +2111,8 @@ def family_access(entry: Entry, family: str) -> FreeAccess | None:
     conditions = [id_access(entry, i) for i in ids] or [entry.access]
     return min(conditions, key=lambda a: (
         bool(a and a.prior_topup_required),
-        (a.initial_payment_usd or 0) * (1 + a.topup_fee_percent / 100) if a else 0,
+        max((a.initial_payment_usd or 0) * (1 + a.topup_fee_percent / 100),
+            a.minimum_balance_usd or 0) if a else 0,
         -(a.ends_at.timestamp() if a and a.until else float("inf"))))
 
 
@@ -2104,7 +2120,7 @@ def access_words(access: FreeAccess | None, *, compact: bool = False) -> str:
     if access is None:
         return ""
     words = []
-    if access.payment_required:
+    if access.initial_payment_required:
         amount = f"${access.initial_payment_usd:g} " if access.initial_payment_usd else ""
         if access.prior_topup_required:
             words.append(f"requires a qualifying prior {amount}top-up")
@@ -2113,6 +2129,8 @@ def access_words(access: FreeAccess | None, *, compact: bool = False) -> str:
             words.append(f"requires {amount}{once}{access.payment_kind}")
         if access.topup_fee_percent:
             words[-1] += f" + {access.topup_fee_percent:g}% fee"
+    if access.minimum_balance_usd:
+        words.append(f"requires a balance of at least ${access.minimum_balance_usd:g}")
     if access.until:
         if isinstance(access.until, datetime):
             precision = 'auto' if access.until.second or access.until.microsecond else 'minutes'
@@ -2139,6 +2157,7 @@ def preferred_ids(entry: Entry) -> list[str]:
     lane = lane_ids(entry)
     return sorted(lane.model_ids, key=lambda i: (
         bool((a := id_access(entry, i)) and a.payment_required), bool(a and a.prior_topup_required),
+        (a.minimum_balance_usd or 0) if a else 0,
         bool(a and a.until))) if lane else []
 
 

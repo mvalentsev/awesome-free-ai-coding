@@ -1,5 +1,6 @@
 from datetime import date, datetime, timedelta, timezone
 
+import httpx
 import pytest
 from pydantic import ValidationError
 
@@ -13,6 +14,8 @@ from pathlib import Path
 DAY = date(2026, 10, 1)
 PAID = {"initial_payment_usd": 5, "until": "2026-10-06T23:59:00+03:00",
         "source": "https://vendor.example/promo"}
+BALANCE_QUOTE = "Calls are free when your main balance is at least $10."
+BALANCE = {"minimum_balance_usd": 10, "balance_quote": BALANCE_QUOTE, "source": PAID["source"]}
 
 
 def entry(**changes):
@@ -61,6 +64,8 @@ def test_detailed_access_labels_preserve_the_exact_deadline_precision():
     {**PAID, "initial_payment_usd": -1},
     {**PAID, "until": "2026-10-06T23:59:00"},
     {**PAID, "source": "http://vendor.example/promo"},
+    {**BALANCE, "balance_quote": "Calls are free when your balance is at least $20."},
+    {**BALANCE, "balance_quote": ""},
 ])
 def test_invalid_access_conditions_cannot_be_published(access):
     with pytest.raises(ValidationError):
@@ -161,17 +166,56 @@ def test_upfront_payment_rows_follow_unfunded_rows_at_equal_rank():
     assert [r["name"] for section in ctx["sections"] for r in section["rows"]] == ["Z Free", "A Paid"]
 
 
-@pytest.mark.parametrize("payment", [PAID, {"prior_topup_required": True, "source": PAID["source"]}])
-def test_paid_unlock_does_not_enter_an_automatic_free_fallback_pool(payment):
+@pytest.mark.parametrize(("payment", "condition"), [
+    (PAID, "top-up"),
+    ({"prior_topup_required": True, "source": PAID["source"]}, "top-up"),
+    (BALANCE, "requires a balance of at least $10"),
+])
+def test_paid_unlock_does_not_enter_an_automatic_free_fallback_pool(payment, condition):
     row = entry(models=[{"family": "steady", "tier": "strong", "aa_model": "steady"},
                         {"family": "preview", "tier": "strong", "aa_model": "preview"}],
                 api={"base_url": "https://vendor.example/v1", "model_ids": ["steady", "preview"],
                      "model_access": {"preview": payment}})
     deployments = build_litellm_config([row], DAY)["model_list"]
     named = next(d for d in deployments if d["model_name"] == "gateway/preview")
-    assert "top-up" in named["model_info"]["access"]
+    assert condition in named["model_info"]["access"]
     pool = [d["litellm_params"]["model"] for d in deployments if d["model_name"] == "free/strong"]
     assert pool == ["openai/steady"]
+
+
+async def test_a_model_balance_keeps_its_source_and_the_provider_topup():
+    from freetier_radar.models import id_access
+    from freetier_radar.prober import ProbeStatus, probe_entry
+    from freetier_radar.quotes import check_entries
+
+    row = entry(access={"initial_payment_usd": 1.5, "source": "https://vendor.example/pricing"},
+                probe={"type": "page-keywords", "endpoint": "https://vendor.example/pricing",
+                       "keywords": ["one million free tokens"]},
+                api={"base_url": "https://vendor.example/v1", "model_ids": ["steady", "preview"],
+                     "model_access": {"preview": {**BALANCE, "until": "2027-01-31"}}})
+    assert id_access(row, "preview").initial_payment_usd == 1.5
+    assert id_access(row, "steady").minimum_balance_usd is None
+    page = build_provider_page(row, [], DAY)
+    assert "requires $1.5 one-time top-up" in page
+    assert "`preview`: requires a balance of at least $10; free until 2027-01-31 UTC" in page
+    models, limits = page.split("## Limits, in the vendor's words", 1)
+    assert "$10" in models and "$10" not in limits.split("## Connect", 1)[0]
+
+    current = BALANCE_QUOTE
+
+    def respond(request):
+        body = current if request.url.path == "/promo" else f"one million free tokens for steady and preview. {BALANCE_QUOTE}"
+        return httpx.Response(200, text=body)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
+        assert (await probe_entry(client, row, today=DAY)).status is ProbeStatus.PASS
+        assert await check_entries([row], client, today=DAY) == ([], {})
+        current = BALANCE_QUOTE.replace("$10", "$20") + f"<script>{BALANCE_QUOTE}</script>"
+        verdict = await probe_entry(client, row, today=DAY)
+        assert verdict.status is ProbeStatus.STALE_IDS and "minimum balance" in verdict.detail
+        missing, unread = await check_entries([row], client, today=DAY)
+        assert not unread and [(m.field, m.unverified) for m in missing] == [
+            ("api.model_access.preview.balance_quote", False)]
 
 
 @pytest.mark.parametrize("probe", [

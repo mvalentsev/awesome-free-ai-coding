@@ -18719,13 +18719,15 @@
         "model_access": {
           "jzs-max-3.0": {
             "source": "https://jzstoken.com/model-pricing/jzs-max-3.0",
-            "until": "2026-11-30"
+            "minimum_balance_usd": 10.0,
+            "balance_quote": "when your main balance is at least $10",
+            "until": "2027-01-31"
           }
         },
         "no_family_ids": [
           "jzs-max-3.0"
         ],
-        "note": "Create a Dedicated key for this model; a Standard key excludes it. Use /chat/completions. The vendor does not certify streaming, tools, structured output or the Messages format separately for every model. All keys share the account balance."
+        "note": "Create a Dedicated key for this model; a Standard key excludes it. Use /chat/completions. The vendor does not certify streaming, tools, structured output or the Messages format separately for every model. All keys share the account balance. The promotion applies to the main account balance. The vendor says \"below the balance threshold, calls are billed at those standard rates\"."
       },
       "border": {
         "left_out": [],
@@ -18740,8 +18742,8 @@
         "endpoint": "https://jzstoken.com/model-pricing/jzs-max-3.0",
         "keywords": [
           "jzs-max-3.0",
-          "Free until Nov 30, 2026 (UTC)",
-          "Calls to this model are billed at $0 during the promotion"
+          "Free until Jan 31, 2027 (UTC)",
+          "Calls are billed at $0 during the promotion"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -18776,7 +18778,7 @@
         "offer": "requires $1.5 top-up",
         "models": {},
         "ids": {
-          "jzs-max-3.0": "requires $1.5 one-time top-up; free until 2026-11-30 UTC"
+          "jzs-max-3.0": "requires $1.5 one-time top-up; requires a balance of at least $10; free until 2027-01-31 UTC"
         }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/jzstoken/"

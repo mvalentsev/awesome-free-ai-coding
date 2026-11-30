@@ -626,6 +626,10 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r'Set `(prior_topup_required)` when a retained allowance depends on funding',
           lambda root: tuple(key for key in FreeAccess.model_fields if key == 'prior_topup_required'),
           "models.FreeAccess; tests/test_free_access.py checks named deployments and fallback eligibility"),
+    Claim("CONTRIBUTING.md", r"For a minimum account balance, use `(minimum_balance_usd)` with a `(balance_quote)`",
+          lambda root: tuple(key for key in FreeAccess.model_fields
+                             if key in ('minimum_balance_usd', 'balance_quote')),
+          "models.FreeAccess and quotes.balance_accesses; source and client controls in tests/test_free_access.py"),
     Claim("CONTRIBUTING.md", r"Every page under both carries `(last_modified_at)`",
           lambda root: (MODIFIED,),
           "page_dates.PageDates.stamp; tests/test_page_dates.py checks substantive changes, stable repeats, archives and legacy Git provenance"),
