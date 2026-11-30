@@ -335,6 +335,10 @@
           "aa_model": "gemma-4-31b"
         },
         {
+          "family": "gemma-4-26b-a4b",
+          "aa_model": "gemma-4-26b-a4b"
+        },
+        {
           "family": "north-mini-code",
           "aa_model": "north-mini-code"
         },
@@ -347,10 +351,6 @@
         },
         {
           "family": "flint-v1.0"
-        },
-        {
-          "family": "gemma-4-26b-a4b",
-          "aa_model": "gemma-4-26b-a4b"
         },
         {
           "family": "nemotron-3-nano-omni",
@@ -445,7 +445,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 10,
@@ -877,7 +877,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 10,
@@ -1153,7 +1153,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 20,
@@ -1264,7 +1264,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 78,
@@ -1436,7 +1436,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 40,
@@ -1525,7 +1525,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 92,
@@ -1685,7 +1685,7 @@
         ]
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 10,
@@ -1916,7 +1916,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 20,
@@ -2339,7 +2339,7 @@
         ]
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 78,
@@ -2475,7 +2475,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 50,
@@ -2654,7 +2654,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 10,
@@ -2779,7 +2779,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 30,
@@ -2887,7 +2887,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 20,
@@ -2994,7 +2994,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 40,
@@ -3303,7 +3303,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 55,
@@ -3379,13 +3379,14 @@
       "free_part": "models",
       "models": [
         {
+          "family": "step-5-preview-600b-a27b",
+          "tier": "strong",
+          "aa_model": "step-5"
+        },
+        {
           "family": "minimax-m3.1-flash",
           "tier": "notable",
           "aa_model": "minimax-m3-1-flash"
-        },
-        {
-          "family": "step-5-preview-600b-a27b",
-          "aa_model": "step-5"
         },
         {
           "family": "glm-5.3-flash",
@@ -3521,7 +3522,7 @@
         "free_list": "https://api.ngc.nvidia.com/v2/search/catalog/resources/ENDPOINT?q=%7B%22filters%22%3A%5B%7B%22field%22%3A%22label%22%2C%22value%22%3A%22nim_type_preview%22%7D%5D%2C%22page%22%3A0%2C%22pageSize%22%3A100%2C%22query%22%3A%22%2A%22%7D"
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 25,
@@ -3592,7 +3593,8 @@
           "id": "api-free-tier"
         },
         "flags": [
-          "nocard"
+          "nocard",
+          "strong"
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/"
@@ -3682,7 +3684,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 30,
@@ -3794,7 +3796,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 95,
@@ -3892,7 +3894,7 @@
       },
       "first_seen": "2026-07-19",
       "last_verified": "2026-11-26",
-      "probe_failures": 0,
+      "probe_failures": 1,
       "provisional": false,
       "rank": 98,
       "no_account": true,
@@ -4153,7 +4155,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 60,
@@ -4462,7 +4464,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-21",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 96,
@@ -4568,7 +4570,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 99,
@@ -4779,7 +4781,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-22",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 80,
@@ -4939,7 +4941,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-22",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 60,
@@ -5202,7 +5204,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-03",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 50,
@@ -5392,7 +5394,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-03",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 60,
@@ -5508,7 +5510,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-05",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 76,
@@ -5748,7 +5750,7 @@
       },
       "first_seen": "2026-08-05",
       "last_verified": "2026-11-23",
-      "probe_failures": 1,
+      "probe_failures": 2,
       "provisional": false,
       "rank": 40,
       "no_account": false,
@@ -5883,7 +5885,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-11",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 20,
@@ -6299,7 +6301,7 @@
         }
       },
       "first_seen": "2026-08-11",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 25,
@@ -6404,7 +6406,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-11",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 85,
@@ -6582,7 +6584,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-14",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 60,
@@ -7090,6 +7092,10 @@
           "aa_model": "gemma-4-31b"
         },
         {
+          "family": "gemma-4-26b-a4b",
+          "aa_model": "gemma-4-26b-a4b"
+        },
+        {
           "family": "north-mini-code",
           "aa_model": "north-mini-code"
         },
@@ -7105,10 +7111,6 @@
         },
         {
           "family": "flint-v1.0"
-        },
-        {
-          "family": "gemma-4-26b-a4b",
-          "aa_model": "gemma-4-26b-a4b"
         },
         {
           "family": "glm-4.6",
@@ -7292,7 +7294,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-14",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 30,
@@ -7566,7 +7568,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-14",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "retired_on": "2026-12-29",
       "probe_failures": 0,
       "provisional": false,
@@ -7653,7 +7655,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-21",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 87,
@@ -7845,7 +7847,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-14",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 101,
@@ -8015,7 +8017,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-30",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "retired_on": "2026-12-08",
       "probe_failures": 0,
       "provisional": false,
@@ -8258,7 +8260,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-30",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 75,
@@ -8715,7 +8717,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-02",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 28,
@@ -9193,7 +9195,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-02",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 85,
@@ -9704,7 +9706,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-02",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 45,
@@ -9820,7 +9822,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-02",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 85,
@@ -9960,7 +9962,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-02",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 82,
@@ -10098,7 +10100,7 @@
       },
       "first_seen": "2026-09-05",
       "last_verified": "2026-11-19",
-      "probe_failures": 0,
+      "probe_failures": 1,
       "provisional": false,
       "rank": 91,
       "no_account": false,
@@ -10251,7 +10253,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-05",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 86,
@@ -10392,7 +10394,7 @@
         ]
       },
       "first_seen": "2026-09-05",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 98,
@@ -10485,7 +10487,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-21",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 96,
@@ -10595,7 +10597,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-05",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 88,
@@ -10686,7 +10688,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-07",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 95,
@@ -10817,7 +10819,7 @@
       },
       "first_seen": "2026-09-11",
       "last_verified": "2026-11-26",
-      "probe_failures": 0,
+      "probe_failures": 1,
       "provisional": false,
       "rank": 93,
       "no_account": false,
@@ -10938,7 +10940,7 @@
         "lane": "free"
       },
       "first_seen": "2026-09-14",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 29,
@@ -11043,7 +11045,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-14",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 87,
@@ -11469,7 +11471,7 @@
       },
       "first_seen": "2026-09-14",
       "last_verified": "2026-11-26",
-      "probe_failures": 0,
+      "probe_failures": 1,
       "provisional": false,
       "rank": 65,
       "no_account": false,
@@ -11592,7 +11594,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-16",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 80,
@@ -11754,7 +11756,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-16",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 75,
@@ -11877,7 +11879,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-16",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 65,
@@ -12038,7 +12040,7 @@
       },
       "first_seen": "2026-09-16",
       "last_verified": "2026-11-16",
-      "probe_failures": 3,
+      "probe_failures": 4,
       "provisional": false,
       "rank": 45,
       "no_account": false,
@@ -12052,7 +12054,7 @@
         ],
         "what": "OpenAI-compatible API with dashboard tokens; the free allowance is unconfirmed",
         "limits": "The quickstart directs users to obtain a dashboard token. The previous limits page is unavailable, and the documentation index lists no replacement.",
-        "why": "3 failed probes in a row, last passed 2026-11-16",
+        "why": "4 failed probes in a row, last passed 2026-11-16",
         "access": "",
         "modelAccess": {},
         "section": {
@@ -12062,7 +12064,7 @@
           "nocard"
         ]
       },
-      "archived_because": "3 failed probes in a row, last passed 2026-11-16",
+      "archived_because": "4 failed probes in a row, last passed 2026-11-16",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/llm7/"
     },
     {
@@ -12152,7 +12154,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 92,
@@ -12348,7 +12350,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 79,
@@ -12468,7 +12470,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 102,
@@ -12568,7 +12570,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 99,
@@ -12649,18 +12651,18 @@
       },
       "first_seen": "2026-09-17",
       "last_verified": "2026-11-19",
-      "probe_failures": 2,
+      "probe_failures": 3,
       "provisional": false,
       "rank": 99,
       "no_account": false,
-      "archived": false,
+      "archived": true,
       "search": {
         "name": "Arli AI",
         "models": [],
         "ids": [],
         "what": "OpenAI-compatible inference for testing open models. Availability of the former Free allowance is unconfirmed.",
         "limits": "The earlier offer applied separately to each model. The current text generation guide describes limits by account plan. The public pricing page lists paid subscriptions and gives no current Free allowance.",
-        "why": "",
+        "why": "3 failed probes in a row, last passed 2026-11-19",
         "access": "",
         "modelAccess": {},
         "section": {
@@ -12670,6 +12672,7 @@
           "nocard"
         ]
       },
+      "archived_because": "3 failed probes in a row, last passed 2026-11-19",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/arli-ai/"
     },
     {
@@ -12750,7 +12753,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 82,
@@ -12852,7 +12855,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 88,
@@ -12951,7 +12954,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 99,
@@ -13151,7 +13154,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 94,
@@ -13255,7 +13258,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 94,
@@ -13374,7 +13377,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 86,
@@ -13601,7 +13604,7 @@
         ]
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 91,
@@ -14787,7 +14790,7 @@
         ]
       },
       "first_seen": "2026-09-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 103,
@@ -14953,7 +14956,7 @@
         }
       },
       "first_seen": "2026-09-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 100,
@@ -15136,7 +15139,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-23",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 45,
@@ -15274,7 +15277,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-26",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 84,
@@ -15473,7 +15476,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-27",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 52,
@@ -15599,7 +15602,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-27",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 83,
@@ -15685,7 +15688,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-27",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 76,
@@ -15770,7 +15773,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-27",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 81,
@@ -15869,7 +15872,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-29",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 54,
@@ -15967,7 +15970,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-08",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 93,
@@ -16142,7 +16145,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-10",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 99,
@@ -16278,7 +16281,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-14",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 65,
@@ -16427,7 +16430,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-14",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 82,
@@ -16541,7 +16544,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-18",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 70,
@@ -16691,7 +16694,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-22",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 90,
@@ -16954,7 +16957,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-31",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 85,
@@ -17059,7 +17062,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-31",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 87,
@@ -17149,7 +17152,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-31",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 86,
@@ -17229,7 +17232,7 @@
       },
       "first_seen": "2026-10-31",
       "last_verified": "2026-11-26",
-      "probe_failures": 0,
+      "probe_failures": 1,
       "provisional": false,
       "rank": 100,
       "no_account": false,
@@ -17334,7 +17337,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-01",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 88,
@@ -17438,7 +17441,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-01",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 90,
@@ -17578,7 +17581,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-02",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 89,
@@ -17694,7 +17697,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-02",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 95,
@@ -17809,7 +17812,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-02",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 95,
@@ -17900,7 +17903,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-03",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 88,
@@ -17980,7 +17983,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-03",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 89,
@@ -18059,7 +18062,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-03",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 101,
@@ -18157,7 +18160,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-03",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 109,
@@ -18250,7 +18253,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-03",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 96,
@@ -18330,7 +18333,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-03",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 87,
@@ -18411,7 +18414,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-04",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 90,
@@ -18518,7 +18521,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-04",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 97,
@@ -18660,7 +18663,7 @@
         }
       },
       "first_seen": "2026-11-05",
-      "last_verified": "2026-11-23",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 89,
@@ -18771,7 +18774,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-08",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 99,
@@ -18898,7 +18901,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-08",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 96,
@@ -18999,7 +19002,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-08",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 97,
@@ -19103,7 +19106,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-08",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 96,
@@ -19228,7 +19231,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-08",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 96,
@@ -19373,7 +19376,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-08",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 95,
@@ -19501,7 +19504,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-10",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 85,
@@ -19767,7 +19770,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-11",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": false,
       "rank": 93,
@@ -19857,11 +19860,11 @@
       },
       "first_seen": "2026-11-17",
       "last_verified": "2026-11-19",
-      "probe_failures": 2,
+      "probe_failures": 3,
       "provisional": true,
       "rank": 99,
       "no_account": false,
-      "archived": false,
+      "archived": true,
       "search": {
         "name": "Teapot Router",
         "models": [],
@@ -19870,7 +19873,7 @@
         ],
         "what": "Independent prepaid API gateway with discretionary signup credit",
         "limits": "Discretionary signup credit: One-time credits allowance: amount not published per account\n\nEmail verification and an account key are required. The vendor says signup credit is usually unavailable and advertises it on the homepage when offered. No signup-credit amount or expiry is published. The vendor says prepaid balances do not expire. Optional top-ups start at $1. Models and channels depend on account access. Requests go to configured upstream providers; usage, billing and audit records are retained for operational, accounting, security and legal needs. Upstream retention and training rules are not established.",
-        "why": "",
+        "why": "3 failed probes in a row, last passed 2026-11-19",
         "access": "",
         "modelAccess": {},
         "section": {
@@ -19880,6 +19883,7 @@
           "nocard"
         ]
       },
+      "archived_because": "3 failed probes in a row, last passed 2026-11-19",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/teapotrouter/"
     },
     {
@@ -20066,7 +20070,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-18",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": true,
       "rank": 80,
@@ -20183,7 +20187,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-19",
-      "last_verified": "2026-11-19",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": true,
       "rank": 83,
@@ -20272,7 +20276,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": true,
       "rank": 126,
@@ -20356,7 +20360,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": true,
       "rank": 160,
@@ -20461,7 +20465,7 @@
         }
       },
       "first_seen": "2026-11-19",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": true,
       "rank": 190,
@@ -20550,7 +20554,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-23",
-      "last_verified": "2026-11-26",
+      "last_verified": "2026-11-30",
       "probe_failures": 0,
       "provisional": true,
       "rank": 100,
@@ -22406,7 +22410,6 @@
       "pollinations",
       "bytez",
       "mixlayer",
-      "teapotrouter",
       "upstage",
       "aion-labs",
       "jzstoken",
@@ -22488,7 +22491,6 @@
       "pollinations",
       "bytez",
       "mixlayer",
-      "teapotrouter",
       "upstage",
       "aion-labs",
       "jzstoken",
@@ -22595,7 +22597,6 @@
       "pollinations",
       "bytez",
       "mixlayer",
-      "teapotrouter",
       "upstage",
       "aion-labs",
       "jzstoken",
@@ -22610,6 +22611,14 @@
     ]
   },
   "models": [
+    {
+      "family": "step-5-preview-600b-a27b",
+      "rows": [
+        "nvidia-nim"
+      ],
+      "tier": "strong",
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/step-5-preview-600b-a27b/"
+    },
     {
       "family": "deepseek-v4.1-flash-1017",
       "rows": [
@@ -22651,12 +22660,6 @@
         "alibaba-model-studio"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-flash/"
-    },
-    {
-      "family": "step-5-preview-600b-a27b",
-      "rows": [
-        "nvidia-nim"
-      ]
     },
     {
       "family": "gpt-6-luna",
@@ -22803,6 +22806,15 @@
       "rows": [
         "regolo"
       ]
+    },
+    {
+      "family": "gemma-4-26b-a4b",
+      "rows": [
+        "openrouter-free",
+        "aihubmix",
+        "kiosapi-id"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-26b-a4b/"
     },
     {
       "family": "gpt-oss-120b",
@@ -23125,15 +23137,6 @@
       "rows": [
         "google-ai-studio"
       ]
-    },
-    {
-      "family": "gemma-4-26b-a4b",
-      "rows": [
-        "openrouter-free",
-        "aihubmix",
-        "kiosapi-id"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-26b-a4b/"
     },
     {
       "family": "glm-4-9b-0414",

@@ -1658,15 +1658,6 @@
         }
       }
     },
-    "arli-ai": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Arli AI",
-      "options": {
-        "baseURL": "https://api.arliai.com/v1",
-        "apiKey": "{env:ARLI_AI_API_KEY}"
-      },
-      "models": {}
-    },
     "bytez": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Bytez",
@@ -1690,19 +1681,6 @@
       "models": {
         "qwen/qwen3.5-4b-free": {
           "name": "qwen/qwen3.5-4b-free"
-        }
-      }
-    },
-    "teapotrouter": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Teapot Router",
-      "options": {
-        "baseURL": "https://api.teapotrouter.com/v1",
-        "apiKey": "{env:TEAPOTROUTER_API_KEY}"
-      },
-      "models": {
-        "gpt-6.1-sol": {
-          "name": "gpt-6.1-sol"
         }
       }
     },

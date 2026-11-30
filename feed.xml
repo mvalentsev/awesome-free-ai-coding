@@ -5,8 +5,22 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-11-30T10:33:39Z</updated>
+  <updated>2026-11-30T17:09:42Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/arli-ai/20261130T170942Z</id>
+    <title>Archived: Arli AI</title>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/arli-ai/"/>
+    <updated>2026-11-30T17:09:42Z</updated>
+    <summary type="text">3 failed probes in a row, last passed 2026-11-19</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/teapotrouter/20261130T170942Z</id>
+    <title>Archived: Teapot Router</title>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/teapotrouter/"/>
+    <updated>2026-11-30T17:09:42Z</updated>
+    <summary type="text">3 failed probes in a row, last passed 2026-11-19</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/evot/20261130T103339Z</id>
     <title>Added: Evot</title>
@@ -283,7 +297,7 @@
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/teapotrouter/20261117T010835Z</id>
     <title>Added: Teapot Router</title>
-    <link rel="alternate" href="https://teapotrouter.com"/>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/teapotrouter/"/>
     <updated>2026-11-17T01:08:35Z</updated>
     <summary type="text">Independent API gateway advertising signup trial credit before optional prepaid use</summary>
   </entry>
@@ -342,19 +356,5 @@
     <link rel="alternate" href="https://logfare.ai"/>
     <updated>2026-11-11T15:23:20Z</updated>
     <summary type="text">Free OpenAI-compatible model gateway operated by Solexsis Research LLC, with a Standard tier and optional data-consent tiers</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/google-ai-studio/20261111T000105Z</id>
-    <title>Free models changed: Google AI Studio (Gemini API)</title>
-    <link rel="alternate" href="https://aistudio.google.com"/>
-    <updated>2026-11-11T00:01:05Z</updated>
-    <summary type="text">added gemini-2.5-flash, gemini-2.5-flash-lite, gemini-2.5-pro · free models: gemini-3.8-flash, gemini-3.6-flash, gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-3-flash, gemma-4, gemini-2.5-pro, gemini-2.5-flash, gemini-2.5-flash-lite</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/cheapllm-shop/20261110T180516Z</id>
-    <title>Added: cheapllm.shop</title>
-    <link rel="alternate" href="https://cheapllm.shop"/>
-    <updated>2026-11-10T18:05:16Z</updated>
-    <summary type="text">OpenAI- and Anthropic-compatible model API with free beta access and a permanent hourly Free tier</summary>
   </entry>
 </feed>

@@ -3,7 +3,7 @@ layout: default
 title: 'LLM7.io free tier (archived): what it offered, and why it left the list'
 description: OpenAI-compatible API with dashboard tokens; the free allowance is unconfirmed. The quickstart directs users to obtain a dashboard token. The previous limits page is unavailable, and the documentation index lists no replacement.
 permalink: /providers/llm7/
-last_modified_at: 2026-11-26
+last_modified_at: 2026-11-30
 crumb: LLM7.io
 ---
 
@@ -11,7 +11,7 @@ crumb: LLM7.io
 
 # LLM7.io free tier (archived)
 
-🔌 LLM APIs with free tier · no card · **archived** — 3 failed probes in a row, last passed 2026-11-16 · [llm7.io](https://llm7.io) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **archived** — 4 failed probes in a row, last passed 2026-11-16 · [llm7.io](https://llm7.io) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What it offered
 
