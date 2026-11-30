@@ -23,6 +23,19 @@
 # when the answer is that kind of no.
 
 read:
+  - url: https://freellmapi.link/
+    name: Free LLM API Tokens Tracker
+    checked_on: '2026-11-30'
+    reason: >-
+      The dated change log surfaced 100milionseek on 17 November and links
+      to the corresponding directory entry. The catalog is useful as a
+      manually consulted research source. Its terms restrict bulk copying
+      and republication, and its RSS change summaries link back to the
+      tracker rather than to the vendor sites.
+    reopen_if: >-
+      The publisher offers a feed with direct vendor links and terms
+      compatible with recurring collection and retaining the results.
+
   - url: https://github.com/surendranb/free-inference
     name: surendranb/free-inference
     checked_on: '2026-11-04'

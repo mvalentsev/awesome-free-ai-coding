@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-11-30T07:05:37Z</updated>
+  <updated>2026-11-30T07:54:00Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/ccode/20261130T075400Z</id>
+    <title>Added: CCode</title>
+    <link rel="alternate" href="https://ccode.si/"/>
+    <updated>2026-11-30T07:54:00Z</updated>
+    <summary type="text">Terminal coding agent with hosted model credits that renew on the Free plan.</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/destiny/20261130T070537Z</id>
     <title>Added: Destiny</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://openrouter.ai"/>
     <updated>2026-11-10T00:15:02Z</updated>
     <summary type="text">dropped inkling, inkling-small · free models: nemotron-3-ultra, gemma-4-31b, gemma-4-26b-a4b, north-mini-code, nemotron-3.5-lightning, dots-3-note, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, xing4.0-29b-a4b</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/aihubmix/20261109T172202Z</id>
-    <title>Free models changed: AIHubMix (free models)</title>
-    <link rel="alternate" href="https://aihubmix.com"/>
-    <updated>2026-11-09T17:22:02Z</updated>
-    <summary type="text">added flint-v1.0, nemotron-3.5-super-vl-120b-a12b, xing4.0-29b-a4b · free models: glm-5.3, glm-5.3-flash, kimi-k3, glm-5.2, glm-5.1, glm-5, glm-5-turbo, north-mini-code, nemotron-3-ultra, minimax-m3, minimax-m2.7, kimi-for-coding, glm-4.7, glm-4.7-flash, glm-4.6, minimax-m2.5, minimax-m2.1, minimax-m2, mimo-v2-flash, dots-3-note, nemotron-3.5-lightning, nemotron-3-nano-omni, agents-a1, intern-s2-preview-35b, mimo-v2.6-flash, mimo-v2.6-pro, gemma-4-26b-a4b, gemma-4-31b, flint-v1.0, nemotron-3.5-super-vl-120b-a12b, xing4.0-29b-a4b</summary>
   </entry>
 </feed>

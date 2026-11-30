@@ -241,7 +241,7 @@ jobs:
           SCOUT_FORCE_BACKEND: ${{ inputs.scout_backend }}
           SCOUT_DEADLINE_SECONDS: ${{ vars.SCOUT_DEADLINE_SECONDS }}
         run: |
-          uv run freetier-scout --registry registry.yaml --failures failures/failures.json --pr-body scout-pr.md
+          uv run freetier-scout --registry registry.yaml --failures failures/failures.json --pr-body scout-pr.md --discovery-report failures/scout-discovery.json
           if [ -n "$(git status --porcelain -- registry.yaml)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -348,4 +348,12 @@ jobs:
         with:
           name: archive-review
           path: failures/archive-review/
+          if-no-files-found: error
+
+      - name: Preserve Scout discovery coverage
+        uses: actions/upload-artifact@v7
+        if: ${{ always() && !inputs.provider_ids }}
+        with:
+          name: scout-discovery
+          path: failures/scout-discovery.json
           if-no-files-found: error

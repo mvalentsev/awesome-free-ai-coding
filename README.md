@@ -3,7 +3,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/hero-narrow.svg">
-  <img alt="awesome-free-ai-coding — 118 live offers, 113 need no card, 146 free models, 82 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
+  <img alt="awesome-free-ai-coding — 119 live offers, 114 need no card, 146 free models, 82 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
 </picture>
 
 [![pipeline](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml/badge.svg)](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml)
@@ -16,7 +16,7 @@
 
 > Live probes check every row against the vendor's API or pricing page twice a week. Ended offers move to the [Archive](#-archive); verified dates link to the evidence.
 
-🆕 **New this week:** [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/)
+🆕 **New this week:** [CCode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/ccode/) · [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/)
 
 ## 🚀 Start here
 
@@ -90,10 +90,10 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 ## 📋 The list
 
-<sub>**💳** — card required: 5 of 118 · **👁** — what you send may be used to train models · **🧪** — provisional for two weeks of probes · **verified** — latest probe date; opens limits, evidence and history</sub>
+<sub>**💳** — card required: 5 of 119 · **👁** — what you send may be used to train models · **🧪** — provisional for two weeks of probes · **verified** — latest probe date; opens limits, evidence and history</sub>
 
 ### 🤖 Coding agents & CLIs
-<sub>**28** live · not one of them asks for a card · sorted by how much work you can get done for free</sub>
+<sub>**29** live · not one of them asks for a card · sorted by how much work you can get done for free</sub>
 
 - **[GitHub Copilot Free](https://github.com/features/copilot)** 👁 — Free Copilot plan for individual developers in VS Code, JetBrains, Visual Studio and CLI; completions, limited chat and agent usage<br><sub>[verified 2026-11-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/github-copilot-free/)</sub>
 - **[opencode](https://opencode.ai)** 👁 — Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK<br><sub>[verified 2026-11-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) · [`mimo-v2.6-flash`][model-mimo-v2.6-flash] · [`nemotron-3.5-super-vl-120b-a12b`][model-nemotron-3.5-super-vl-120b-a12b] · [`nemotron-3.5-lightning`][model-nemotron-3.5-lightning] · [`beam-1.0`][model-beam-1.0] · `big-pickle` · [`deepseek-v4.1-flash`][model-deepseek-v4.1-flash] · [+1 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)</sub>
@@ -107,6 +107,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Devin Desktop (formerly Windsurf)](https://devin.ai/desktop)** 👁 — Free plan of Cognition's desktop and terminal coding agents, alongside its paid plans<br><sub>[verified 2026-11-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/windsurf/) · `swe-1.6` · [`swe-2-flash-medium`](https://mvalentsev.github.io/awesome-free-ai-coding/models/swe-2-flash-medium/) (until 2026-12-04)</sub>
 - **[Autohand Code](https://www.autohand.ai/code/)** — Open-source coding agent for the terminal, VS Code, JetBrains and the desktop whose Free plan runs Autohand's own latency-first coding model with no card, using recurring hosted-response credits<br><sub>[verified 2026-11-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/autohand-code/) · `fantail`</sub>
 - **[MiniMax Code](https://agent.minimax.io/download)** — MiniMax's coding agent — a desktop app for macOS and Windows, with an open-source CLI beside it — whose daily check-in in the app earns free points to spend on its tasks, coding among them<br><sub>[verified 2026-11-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/minimax-code/)</sub>
+- **[CCode](https://ccode.si/)** 🧪 — Terminal coding agent with hosted model credits that renew on the Free plan.<br><sub>[verified 2026-11-30](https://mvalentsev.github.io/awesome-free-ai-coding/providers/ccode/)</sub>
 - **[Codex (ChatGPT Free)](https://learn.chatgpt.com/docs/pricing)** — Codex desktop access on a $0 ChatGPT Free plan, subject to rollout<br><sub>[verified 2026-11-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openai-codex-cli/) · [`gpt-6-luna`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-6-luna/)</sub>
 - **[CodeGPT](https://www.codegpt.co)** — VS Code / JetBrains coding agent whose $0 plan includes model usage rather than only BYOK — a small daily allowance on its own Economy models, plus BYOK across 15+ providers and local models (Ollama, LM Studio) beside it<br><sub>[verified 2026-11-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codegpt/)</sub>
 - **[Qoder](https://qoder.com)** — A coding agent with a Free plan for basic models and an introductory Pro trial<br><sub>[verified 2026-11-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/qoder/)</sub>
@@ -234,11 +235,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2026-11-30` | ➕ Added **[CCode](https://ccode.si/)** | <sub>Terminal coding agent with hosted model credits that renew on the Free plan.</sub> |
 | `2026-11-30` | ➕ Added **[Destiny](https://nandai.org/ai)** | <sub>Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.</sub> |
 | `2026-11-28` | 🔄 Free models changed **[Freebuff](https://freebuff.com)** | <sub>added beam-1.0, nemotron-3.5-lightning</sub> |
 | `2026-11-27` | 🔄 Free models changed **[AIHubMix (free models)](https://aihubmix.com)** | <sub>added particle-1</sub> |
 | `2026-11-27` | 🔄 Free models changed **[Kilo Code](https://kilo.ai)** | <sub>added particle-1</sub> |
-| `2026-11-27` | 🔄 Free models changed **[OpenRouter (free models)](https://openrouter.ai)** | <sub>added particle-1</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 
@@ -281,7 +282,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 </details>
 
-**🔭 Checked and not listed** — 266 services, with dated reasons and conditions for reconsideration: [the whole list of them](https://mvalentsev.github.io/awesome-free-ai-coding/providers/checked/). These reversible verdicts expire after 90 days. Domains rejected for cause are separate: [`blocklist.yaml`](blocklist.yaml).
+**🔭 Checked and not listed** — 267 services, with dated reasons and conditions for reconsideration: [the whole list of them](https://mvalentsev.github.io/awesome-free-ai-coding/providers/checked/). These reversible verdicts expire after 90 days. Domains rejected for cause are separate: [`blocklist.yaml`](blocklist.yaml).
 
 ## 🔧 Plug it into your agent
 

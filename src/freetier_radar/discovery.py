@@ -16,14 +16,16 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
+from itertools import zip_longest
 from typing import Callable, Mapping
-from urllib.parse import urldefrag, urlparse
+from urllib.parse import urldefrag, urlparse, urlsplit
 
 import httpx
 
 from .page_reader import recover_page_sync
 from .models import domain_of, is_covered, under
 from .prober import TAG, UA, _rendered, page_response_ok
+from .source_urls import valid_source_url
 
 TIMEOUT = httpx.Timeout(30.0, connect=10.0)
 
@@ -123,6 +125,7 @@ NOISE_DOMAINS = {
 }
 
 PAGE_TEXT_LIMIT = 5000
+PROMPT_HIT_LIMIT = 40
 # The characters of a feed's section that reach the prompt; a longer section
 # loses its middle (see _feed_excerpt).
 FEED_TEXT_LIMIT = 20000
@@ -154,6 +157,8 @@ class Evidence:
     feed_warnings: list[str] = field(default_factory=list)
     # Unavailable pages are logged separately; their bodies never enter prompts.
     page_warnings: list[str] = field(default_factory=list)
+    # The number returned by each adapter, or its failure before filtering.
+    search_outcomes: dict[str, dict[str, int | str]] = field(default_factory=dict)
 
     def is_empty(self) -> bool:
         return not (self.hits or self.pages or self.feeds or self.digests)
@@ -170,6 +175,25 @@ class Evidence:
             f"{p} ({kept.get(p, 0)} hit{'' if kept.get(p, 0) == 1 else 's'} kept)"
             if p in searches else p
             for p in self.providers)
+
+    def discovery_report(self) -> dict:
+        """Public source diagnostics without quotes, request bodies or URL parameters."""
+        hits = []
+        for index, hit in enumerate(self.hits):
+            if not valid_source_url(hit.url, schemes=("http", "https")):
+                continue
+            url = urlsplit(hit.url)._replace(query="", fragment="").geturl()
+            page = self.pages.get(hit.url)
+            if page is None:
+                page_status = "not_fetched"
+            else:
+                page_status = "read" if page else "unreadable"
+            hits.append({"url": url, "source": hit.source,
+                         "selected_for_prompt": index < PROMPT_HIT_LIMIT,
+                         "page": page_status})
+        return {"searches": self.search_outcomes, "hits": hits,
+                "feeds": list(self.feeds), "digests": list(self.digests),
+                "feed_warnings": self.feed_warnings}
 
 
 def tavily_search(client: httpx.Client, key: str, query: str, count: int = 6) -> list[Hit]:
@@ -502,29 +526,38 @@ def gather_evidence(queries: list[str], known_domains: set[str], env: Mapping[st
     try:
         for name, search in _searchers(client, env):
             found = False
+            outcomes = ev.search_outcomes[name] = {}
             for q in queries:
                 if spent():
                     break
                 try:
                     hits = search(q)
-                except httpx.HTTPError:
+                except httpx.HTTPStatusError as exc:
+                    outcomes[q] = f"HTTP {exc.response.status_code}"
                     continue
+                except (httpx.HTTPError, ValueError) as exc:
+                    outcomes[q] = type(exc).__name__
+                    continue
+                outcomes[q] = len(hits)
                 found = found or bool(hits)
                 ev.hits.extend(hits)
             if found:
                 ev.providers.append(name)
 
         seen: set[str] = set()
-        kept: list[Hit] = []
+        by_source: dict[str, list[Hit]] = {}
         for h in ev.hits:
             d = domain_of(h.url)
             if h.url in seen or d in NOISE_DOMAINS or is_covered(h.url, known_domains):
                 continue
             seen.add(h.url)
-            kept.append(h)
-        ev.hits = kept
+            by_source.setdefault(h.source, []).append(h)
+        # The same ordering serves page reads and the prompt. Each source keeps
+        # its own ranking, and an earlier source cannot consume the whole budget.
+        ev.hits = [hit for group in zip_longest(*by_source.values())
+                   for hit in group if hit is not None]
 
-        ev.pages = fetch_page_texts([h.url for h in kept[:max_pages]], client,
+        ev.pages = fetch_page_texts([h.url for h in ev.hits[:max_pages]], client,
                                     time_left=time_left, on_unread=ev.page_warnings.append)
 
         feed_responses: dict[str, httpx.Response] = {}
@@ -549,7 +582,7 @@ def gather_evidence(queries: list[str], known_domains: set[str], env: Mapping[st
     return ev
 
 
-def format_evidence(ev: Evidence, max_hits: int = 40) -> str:
+def format_evidence(ev: Evidence, max_hits: int = PROMPT_HIT_LIMIT) -> str:
     lines = ["SEARCH HITS:"]
     for h in ev.hits[:max_hits]:
         lines.append(f"- [{h.source}] {h.title} — {h.url} :: {h.snippet}")

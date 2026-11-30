@@ -172,7 +172,8 @@
       "Volcengine Ark (new-user inference trial)",
       "Together AI (free model)",
       "CrowLLM (free models)",
-      "Destiny"
+      "Destiny",
+      "CCode"
     ],
     "sections": [
       {
@@ -20652,6 +20653,107 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/"
+    },
+    {
+      "id": "ccode",
+      "name": "CCode",
+      "category": "agent-cli",
+      "url": "https://ccode.si/",
+      "source_urls": [
+        "https://ccode.si/docs/plans/free-plan",
+        "https://ccode.si/docs/api",
+        "https://ccode.si/terms"
+      ],
+      "card_required": false,
+      "offering": "Terminal coding agent with hosted model credits that renew on the Free plan.",
+      "limits": "$2/5 hours; $5/week; $10/month; 4 requests at once per account\n\nLink a GitHub account to activate Free. Credits are shared across eligible models at their token prices. The Free allowance works in CCode. The API reference says \"Other tools need a paid plan.\"",
+      "quotas": [
+        {
+          "amount": 2.0,
+          "unit": "USD",
+          "period": "hour",
+          "window": 5,
+          "scope": "account",
+          "source": "https://ccode.si/docs/plans/free-plan",
+          "quote": "Every 5 hours $2",
+          "value_phrase": "$2",
+          "period_quote": "Every 5 hours",
+          "reviewed_on": "2026-11-30"
+        },
+        {
+          "amount": 5.0,
+          "unit": "USD",
+          "period": "week",
+          "scope": "account",
+          "source": "https://ccode.si/docs/plans/free-plan",
+          "quote": "Every week $5",
+          "reviewed_on": "2026-11-30"
+        },
+        {
+          "amount": 10.0,
+          "unit": "USD",
+          "period": "month",
+          "scope": "account",
+          "source": "https://ccode.si/docs/plans/free-plan",
+          "quote": "The Free plan includes $10 of credits a month",
+          "reviewed_on": "2026-11-30"
+        },
+        {
+          "amount": 4.0,
+          "unit": "requests",
+          "period": "concurrent",
+          "scope": "account",
+          "source": "https://ccode.si/docs/plans/free-plan",
+          "quote": "Up to 4 requests can run at once",
+          "reviewed_on": "2026-11-30"
+        }
+      ],
+      "free_part": "sum",
+      "models": [],
+      "border": {
+        "left_out": [],
+        "on": "2026-11-30",
+        "source": "https://ccode.si/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://ccode.si/docs/plans/free-plan",
+        "keywords": [
+          "Connect GitHub to access the Free plan",
+          "credits refresh every month",
+          "No card needed"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-11-30",
+      "last_verified": "2026-11-30",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 55,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "CCode",
+        "models": [],
+        "ids": [],
+        "what": "Terminal coding agent with hosted model credits that renew on the Free plan.",
+        "limits": "$2/5 hours; $5/week; $10/month; 4 requests at once per account\n\nLink a GitHub account to activate Free. Credits are shared across eligible models at their token prices. The Free allowance works in CCode. The API reference says \"Other tools need a paid plan.\"",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "agent-cli"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/ccode/"
     }
   ],
   "countries": [
@@ -23156,6 +23258,17 @@
     }
   ],
   "watchlist": [
+    {
+      "domains": [
+        "100milionseek.top",
+        "devseek.space"
+      ],
+      "name": "100milionseek / devseek",
+      "checked_on": "2026-11-30",
+      "reason": "100milionseek documents a recurring no-card allowance for deepseek-v4.1-flash-free. Its public status reports one upstream key and leaves the model provider unnamed. The linked devseek service offers a separate pool that licenses prompt and response data. The source of inference for the free pool remains unconfirmed. Sources: https://100milionseek.top/docs, https://100milionseek.top/api/status and https://devseek.space/docs.",
+      "reopen_if": "The operator documents its inference deployment or names a provider permitted to serve the free pool through this gateway. Recheck the model, allowance and onboarding on that pool's own sources.",
+      "current": true
+    },
     {
       "domains": [
         "ark-labs.cloud"

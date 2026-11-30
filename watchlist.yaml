@@ -18,6 +18,22 @@
 # Delete a record to make the scout free to propose the service again.
 
 watched:
+  - domains: [100milionseek.top, devseek.space]
+    name: 100milionseek / devseek
+    checked_on: '2026-11-30'
+    reason: >-
+      100milionseek documents a recurring no-card allowance for
+      deepseek-v4.1-flash-free. Its public status reports one upstream key
+      and leaves the model provider unnamed. The linked devseek service
+      offers a separate pool that licenses prompt and response data. The
+      source of inference for the free pool remains unconfirmed.
+      Sources: https://100milionseek.top/docs,
+      https://100milionseek.top/api/status and https://devseek.space/docs.
+    reopen_if: >-
+      The operator documents its inference deployment or names a provider
+      permitted to serve the free pool through this gateway. Recheck the
+      model, allowance and onboarding on that pool's own sources.
+
   - domains: [ark-labs.cloud]
     name: ARK Cloud
     checked_on: '2026-11-04'

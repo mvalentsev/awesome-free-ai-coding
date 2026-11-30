@@ -1273,6 +1273,8 @@ def main() -> None:
     parser.add_argument("--watchlist", type=Path, default=Path("watchlist.yaml"))
     parser.add_argument("--sources", type=Path, default=Path("sources.yaml"))
     parser.add_argument("--pr-body", type=Path, default=Path("scout-pr.md"))
+    parser.add_argument("--discovery-report", type=Path,
+                        help="write search coverage before using an LLM")
     parser.add_argument(
         "--status", type=Path, default=Path("scout-status.json"),
         help="where to record whether the run's LLM work actually happened — "
@@ -1314,6 +1316,9 @@ def main() -> None:
     evidence = gather_evidence(DISCOVERY_QUERIES, known_domains(entries), os.environ,
                                time_left=deadline.share(EVIDENCE_BUDGET_FRACTION).remaining,
                                answered_domains=answered_domains(watchlist, blocklist, today))
+    if args.discovery_report:
+        args.discovery_report.write_text(
+            json.dumps(evidence.discovery_report(), indent=2) + "\n", encoding="utf-8")
     print(f"evidence: {len(evidence.hits)} hits, {len(evidence.pages)} pages, "
           f"providers: {evidence.describe_providers() or 'none'}")
     for warning in evidence.feed_warnings:

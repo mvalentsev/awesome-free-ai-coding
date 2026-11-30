@@ -1539,6 +1539,11 @@ EMPTY_RUN = {"providers": [], "updates": [], "new": [], "rejected": [], "superse
 class DeadChainLLM:
     """What `LLMClient.complete` raises once every backend has failed."""
 
+    unlisted_pins = ()
+
+    def describe(self):
+        return "unavailable"
+
     def complete(self, prompt: str) -> str:
         raise RuntimeError("all LLM backends failed: custom: HTTPStatusError: 402")
 
@@ -1558,16 +1563,26 @@ def test_a_phase_that_loses_every_backend_says_so_instead_of_going_quiet():
 
 def test_main_writes_the_outage_the_workflows_last_step_reads(tmp_path, monkeypatch):
     save_registry(tmp_path / "registry.yaml", [make()])
-    monkeypatch.setattr(scout, "gather_evidence", lambda *a, **k: Evidence())
-    monkeypatch.setattr(scout, "run_scout",
-                        lambda *a, **k: {**EMPTY_RUN, "llm_outages": ["discovery"]})
-    monkeypatch.setattr(sys, "argv", _scout_argv(tmp_path, "--dry-run"))
+    url = "https://newtool.dev/pricing?token=private"
+    evidence = Evidence(hits=[Hit(url, "New tool", "Untrusted snippet", "hn")],
+                        pages={url: "Raw evidence"})
+    monkeypatch.setattr(scout, "gather_evidence", lambda *a, **k: evidence)
+    monkeypatch.setattr(scout, "LLMClient", lambda **kwargs: DeadChainLLM())
+    report = tmp_path / "discovery.json"
+    monkeypatch.setattr(sys, "argv", _scout_argv(tmp_path, "--dry-run",
+                                                "--discovery-report", str(report)))
 
     scout.main()
 
     assert json.loads((tmp_path / "scout-status.json").read_text()) == {
         "llm_outages": ["discovery"], "aborted": None, "feed_warnings": []}
     assert "discovery" in (tmp_path / "scout-pr.md").read_text()
+    raw = report.read_text()
+    assert json.loads(raw)["hits"] == [{
+        "url": "https://newtool.dev/pricing", "source": "hn",
+        "selected_for_prompt": True, "page": "read",
+    }]
+    assert all(secret not in raw for secret in ("private", "Raw evidence", "Untrusted snippet"))
 
 
 def test_a_feed_that_went_quiet_reaches_the_status_file_and_the_pull_request(

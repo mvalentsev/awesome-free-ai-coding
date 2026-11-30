@@ -12829,3 +12829,66 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 81
+- id: ccode
+  name: CCode
+  category: agent-cli
+  url: https://ccode.si/
+  source_urls:
+  - https://ccode.si/docs/plans/free-plan
+  - https://ccode.si/docs/api
+  - https://ccode.si/terms
+  card_required: false
+  offering: Terminal coding agent with hosted model credits that renew on the Free
+    plan.
+  limits: Link a GitHub account to activate Free. Credits are shared across eligible
+    models at their token prices. The Free allowance works in CCode. The API reference
+    says "Other tools need a paid plan."
+  quotas:
+  - amount: 2.0
+    unit: USD
+    period: hour
+    window: 5
+    scope: account
+    quote: Every 5 hours $2
+    value_phrase: $2
+    period_quote: Every 5 hours
+    reviewed_on: '2026-11-30'
+  - amount: 5.0
+    unit: USD
+    period: week
+    scope: account
+    quote: Every week $5
+    reviewed_on: '2026-11-30'
+  - amount: 10.0
+    unit: USD
+    period: month
+    scope: account
+    quote: The Free plan includes $10 of credits a month
+    reviewed_on: '2026-11-30'
+  - amount: 4.0
+    unit: requests
+    period: concurrent
+    scope: account
+    quote: Up to 4 requests can run at once
+    reviewed_on: '2026-11-30'
+  free_part: sum
+  models: []
+  border:
+    left_out: []
+    'on': '2026-11-30'
+    source: https://ccode.si/terms
+  probe:
+    type: page-keywords
+    endpoint: https://ccode.si/docs/plans/free-plan
+    keywords:
+    - Connect GitHub to access the Free plan
+    - credits refresh every month
+    - No card needed
+    free_marker: ''
+    require_zero_price: false
+    machinery_keywords: []
+  first_seen: '2026-11-30'
+  last_verified: '2026-11-30'
+  probe_failures: 0
+  provisional: true
+  rank: 55

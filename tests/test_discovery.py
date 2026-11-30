@@ -86,6 +86,35 @@ def test_gather_evidence_keyless_dedup_and_filters(monkeypatch):
     assert ev.pages["https://newtool.dev/pricing"].strip() == "Generous free tier"
     assert ev.feeds == {"https://raw.example.com/list.md": "- curated"}
     assert ev.providers == ["hn", "curated-feeds"]
+    assert ev.search_outcomes["github"] == {"q1": 0}
+
+
+@respx.mock
+def test_search_page_and_prompt_budgets_include_later_sources(monkeypatch):
+    import freetier_radar.discovery as disc
+    monkeypatch.setattr(disc, "CURATED_FEEDS", ())
+    respx.post("https://api.tavily.com/search").mock(return_value=httpx.Response(429))
+    early = [f"https://hn{i}.example/" for i in range(4)]
+    later = "https://github.com/newvendor/new-tool"
+    respx.get("https://hn.algolia.com/api/v1/search").mock(return_value=httpx.Response(
+        200, json={"hits": [{"url": url} for url in early]}))
+    respx.get("https://api.github.com/search/repositories").mock(return_value=httpx.Response(
+        200, json={"items": [{"html_url": later, "stargazers_count": 25}]}))
+    pages = respx.get(url__regex=r"^https://(hn\d\.example|github\.com/newvendor)/").mock(
+        return_value=httpx.Response(200, text="<html><body>Free plan</body></html>"))
+    respx.get(MODELS_DEV).mock(return_value=httpx.Response(200, json={}))
+
+    with httpx.Client() as client:
+        evidence = gather_evidence(["free plan"], set(), {"TAVILY_API_KEY": "test"},
+                                   http=client, max_pages=2)
+
+    assert [str(call.request.url) for call in pages.calls] == [early[0], later]
+    assert later in format_evidence(evidence, max_hits=2)
+    assert evidence.search_outcomes == {
+        "tavily": {"free plan": "HTTP 429"},
+        "hn": {"free plan": 4},
+        "github": {"free plan": 1},
+    }
 
 
 @respx.mock
