@@ -3,7 +3,7 @@ layout: default
 title: Every free LLM API and coding agent on the list, with its evidence
 description: 'One page per provider: the free tier in the vendor''s own words, connection details, the evidence a live probe reads twice a week, and the row''s history.'
 permalink: /providers/
-last_modified_at: 2026-11-29
+last_modified_at: 2026-11-30
 ---
 
 {% raw %}
@@ -33,6 +33,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [Baidu Comate (文心快码)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/baidu-comate/) — verified 2026-11-26
 - [Mistral Vibe and Studio](https://mvalentsev.github.io/awesome-free-ai-coding/providers/mistral-free/) — verified 2026-11-26
 - [TRAE (TraeCode)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/trae/) — verified 2026-11-26
+- [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/) — verified 2026-11-30
 - [CodeBuddy (Tencent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/) — verified 2026-11-26
 - [Qoder CN (formerly Lingma)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/qoder-cn/) — verified 2026-11-26
 - [CodeRabbit](https://mvalentsev.github.io/awesome-free-ai-coding/providers/coderabbit/) — verified 2026-11-26

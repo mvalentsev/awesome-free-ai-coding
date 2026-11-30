@@ -166,6 +166,46 @@ async def test_a_source_that_does_not_answer_is_said_so_beside_the_quotes_it_cou
 
 
 @respx.mock
+async def test_shared_quote_sources_are_read_once_per_pass():
+    pricing = respx.get("https://vendor.example/pricing").mock(return_value=httpx.Response(
+        200, text="The Free plan needs no card."))
+    docs = respx.get("https://vendor.example/docs").mock(return_value=httpx.Response(
+        429, headers={"Retry-After": "900"}))
+    first = quoted_entry('"Free plan needs no card" and "only on the unavailable source"')
+    second = quoted_entry('"Free plan needs no card"').model_copy(update={"id": "second"})
+    async with httpx.AsyncClient() as client:
+        missing, unread = await check_entries([first, second], client)
+        assert pricing.call_count == docs.call_count == 1
+        assert [(m.entry_id, m.quote, m.unverified) for m in missing] == [
+            (first.id, "only on the unavailable source", True)]
+        assert set(unread) == {first.id, second.id}
+
+        docs.respond(200, text="Only on the unavailable source.")
+        assert await check_entries([first, second], client) == ([], {})
+        assert pricing.call_count == docs.call_count == 2
+
+
+async def test_quotes_read_a_catalogs_separate_free_list():
+    data = quoted_entry('The catalog says "eligible for the free endpoint".').model_dump()
+    data['source_urls'] = []
+    data['probe'].update(type='api-models', require_zero_price=True,
+                         free_list='https://vendor.example/free-models')
+    entry = Entry.model_validate(data)
+    paths = []
+
+    def respond(request):
+        paths.append(request.url.path)
+        return httpx.Response(200, json={
+            '/docs': {'data': [{'id': 'vendor/model'}]},
+            '/free-models': {'description': 'Eligible for the free endpoint'},
+        }[request.url.path])
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
+        assert await check_entries([entry], client) == ([], {})
+    assert sorted(paths) == ['/docs', '/free-models']
+
+
+@respx.mock
 async def test_a_quote_missing_while_a_source_did_not_answer_is_unverified_not_missing(tmp_path, capsys):
     """A quote the answering pages do not carry is unverified, not missing, while
     another of the row's sources did not answer: a page that refuses one read
@@ -236,21 +276,6 @@ async def test_the_run_reports_a_quote_gone_from_its_page_in_its_summary_and_nev
 
 
 @respx.mock
-async def test_a_clean_pass_says_every_quote_was_found(tmp_path, capsys):
-    from freetier_radar.models import save_registry
-    from freetier_radar.quotes import _amain
-    respx.get("https://vendor.example/pricing").mock(return_value=httpx.Response(200, text=""))
-    respx.get("https://vendor.example/docs").mock(
-        return_value=httpx.Response(200, text="one million free tokens a day"))
-    registry = tmp_path / "registry.yaml"
-    save_registry(registry, [quoted_entry('"one million free tokens a day"')])
-    assert await _amain(registry, [], report=True) == 0
-    out = capsys.readouterr().out
-    assert "Every quoted phrase is on its row's own pages." in out
-    assert "not on its sources" not in out
-
-
-@respx.mock
 async def test_the_count_is_of_the_rows_whose_quotes_were_read(tmp_path, capsys):
     """The summary counts only the rows whose quotes were read, not the archived
     rows it leaves alone."""
@@ -264,6 +289,8 @@ async def test_the_count_is_of_the_rows_whose_quotes_were_read(tmp_path, capsys)
         update={"id": "gone", "retired_on": date(2026, 1, 2)})
     registry = tmp_path / "registry.yaml"
     save_registry(registry, [live, gone])
-    assert await _amain(registry, []) == 0
-    assert capsys.readouterr().out.rstrip().endswith(
-        "checked 1 quote in 1 row — 0 not found on the rows' own sources")
+    assert await _amain(registry, [], report=True) == 0
+    report = capsys.readouterr().out
+    assert "Every quoted phrase is on its row's own pages." in report
+    assert "not on its sources" not in report
+    assert report.rstrip().endswith("checked 1 quote in 1 row — 0 not found on the rows' own sources")

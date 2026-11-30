@@ -3,7 +3,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/hero-narrow.svg">
-  <img alt="awesome-free-ai-coding — 117 live offers, 112 need no card, 146 free models, 82 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
+  <img alt="awesome-free-ai-coding — 118 live offers, 113 need no card, 146 free models, 82 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
 </picture>
 
 [![pipeline](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml/badge.svg)](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml)
@@ -16,7 +16,7 @@
 
 > Live probes check every row against the vendor's API or pricing page twice a week. Ended offers move to the [Archive](#-archive); verified dates link to the evidence.
 
-🆕 **New this week:** [CrowLLM](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/)
+🆕 **New this week:** [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/)
 
 ## 🚀 Start here
 
@@ -90,10 +90,10 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 ## 📋 The list
 
-<sub>**💳** — card required: 5 of 117 · **👁** — what you send may be used to train models · **🧪** — provisional for two weeks of probes · **verified** — latest probe date; opens limits, evidence and history</sub>
+<sub>**💳** — card required: 5 of 118 · **👁** — what you send may be used to train models · **🧪** — provisional for two weeks of probes · **verified** — latest probe date; opens limits, evidence and history</sub>
 
 ### 🤖 Coding agents & CLIs
-<sub>**27** live · not one of them asks for a card · sorted by how much work you can get done for free</sub>
+<sub>**28** live · not one of them asks for a card · sorted by how much work you can get done for free</sub>
 
 - **[GitHub Copilot Free](https://github.com/features/copilot)** 👁 — Free Copilot plan for individual developers in VS Code, JetBrains, Visual Studio and CLI; completions, limited chat and agent usage<br><sub>[verified 2026-11-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/github-copilot-free/)</sub>
 - **[opencode](https://opencode.ai)** 👁 — Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK<br><sub>[verified 2026-11-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) · [`mimo-v2.6-flash`][model-mimo-v2.6-flash] · [`nemotron-3.5-super-vl-120b-a12b`][model-nemotron-3.5-super-vl-120b-a12b] · [`nemotron-3.5-lightning`][model-nemotron-3.5-lightning] · [`beam-1.0`][model-beam-1.0] · `big-pickle` · [`deepseek-v4.1-flash`][model-deepseek-v4.1-flash] · [+1 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)</sub>
@@ -114,6 +114,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Baidu Comate (文心快码)](https://comate.baidu.com)** — Baidu's coding assistant for VS Code, JetBrains, Visual Studio and Xcode, with its own IDE and CLI; the free Personal Standard plan includes code completion and a one-time 5,000-point grant valid for seven days<br><sub>[verified 2026-11-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/baidu-comate/)</sub>
 - **[Mistral Vibe and Studio](https://mistral.ai)** 👁 — Free monthly usage for Vibe for Code in your terminal and for trying models in Mistral Studio.<br><sub>[verified 2026-11-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/mistral-free/)</sub>
 - **[TRAE (TraeCode)](https://www.trae.ai)** 👁 — Free plan of TRAE's AI IDE, TraeCode: Auto mode only, a one-time Basic usage allowance and limited autocompletion<br><sub>[verified 2026-11-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/trae/)</sub>
+- **[Destiny](https://nandai.org/ai)** 🧪 — Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.<br><sub>[verified 2026-11-30](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/)</sub>
 - **[CodeBuddy (Tencent)](https://www.codebuddy.ai)** — Tencent's VS Code / JetBrains / CLI coding agent whose Free plan carries 100 credits a month, a daily activity bonus of 30 and 250 welcome credits, with every model open while the promotion runs — its site and the agent's own endpoint unreachable from the US, India and Russia<br><sub>[verified 2026-11-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/)</sub>
 - **[Qoder CN (formerly Lingma)](https://qoder.cn)** — Alibaba Cloud's coding apps for China, formerly Tongyi Lingma, with limited free usage and an introductory Pro trial<br><sub>[verified 2026-11-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/qoder-cn/)</sub>
 - **[CodeRabbit](https://www.coderabbit.ai)** 👁 — Code reviews for local Git changes through an installed CLI or VS Code extension, with an ongoing Free plan alongside a separate introductory trial<br><sub>[verified 2026-11-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/coderabbit/)</sub>
@@ -233,11 +234,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2026-11-30` | ➕ Added **[Destiny](https://nandai.org/ai)** | <sub>Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.</sub> |
 | `2026-11-28` | 🔄 Free models changed **[Freebuff](https://freebuff.com)** | <sub>added beam-1.0, nemotron-3.5-lightning</sub> |
 | `2026-11-27` | 🔄 Free models changed **[AIHubMix (free models)](https://aihubmix.com)** | <sub>added particle-1</sub> |
 | `2026-11-27` | 🔄 Free models changed **[Kilo Code](https://kilo.ai)** | <sub>added particle-1</sub> |
 | `2026-11-27` | 🔄 Free models changed **[OpenRouter (free models)](https://openrouter.ai)** | <sub>added particle-1</sub> |
-| `2026-11-26` | 📦 Archived **[LLM7.io](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llm7/)** | <sub>3 failed probes in a row, last passed 2026-11-16</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 

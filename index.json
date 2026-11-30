@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -171,7 +171,8 @@
       "iFlytek Spark Lite (讯飞星火)",
       "Volcengine Ark (new-user inference trial)",
       "Together AI (free model)",
-      "CrowLLM (free models)"
+      "CrowLLM (free models)",
+      "Destiny"
     ],
     "sections": [
       {
@@ -20551,6 +20552,104 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/"
+    },
+    {
+      "id": "destiny",
+      "name": "Destiny",
+      "category": "agent-cli",
+      "url": "https://nandai.org/ai",
+      "source_urls": [
+        "https://nandai.org/pricing",
+        "https://nandai.org/offline/offline-local-llm-coding-chat-airplane-mode-mac"
+      ],
+      "card_required": false,
+      "offering": "Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.",
+      "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The optional \"14-day Pro trial inside the Destiny app\" needs no card and returns to Free. The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
+      "quotas": [
+        {
+          "amount": 1.0,
+          "unit": "tasks",
+          "period": "concurrent",
+          "scope": "plan",
+          "label": "Free plan",
+          "source": "https://nandai.org/ai",
+          "quote": "Free $0 1 task at a time",
+          "value_phrase": "1 task at a time"
+        },
+        {
+          "unit": "messages",
+          "scope": "plan",
+          "state": "unmetered",
+          "label": "Local chat",
+          "source": "https://nandai.org/ai",
+          "quote": "Unlimited local chat, Destiny Swift without login",
+          "reviewed_on": "2026-11-30",
+          "amount": null,
+          "period": null
+        }
+      ],
+      "free_part": "models",
+      "models": [],
+      "newcomers": [
+        {
+          "family": "lfm2-8b-a1b",
+          "on": "2026-11-30",
+          "source": "https://nandai.org/ai"
+        },
+        {
+          "family": "inkling-2-mini",
+          "on": "2026-11-30",
+          "source": "https://nandai.org/ai"
+        },
+        {
+          "family": "qwen3.8-27b",
+          "on": "2026-11-30",
+          "source": "https://nandai.org/ai"
+        }
+      ],
+      "border": {
+        "left_out": [],
+        "on": "2026-11-30",
+        "source": "https://nandai.org/terms",
+        "quote": "you are not located in, under the control of, or a resident of any embargoed jurisdiction",
+        "read": "quote",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://nandai.org/ai",
+        "keywords": [
+          "Unlimited local chat, Destiny Swift without login",
+          "Signing in with a free Destiny account unlocks Destiny Pro Thinker"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-11-30",
+      "last_verified": "2026-11-30",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 81,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "Destiny",
+        "models": [],
+        "ids": [],
+        "what": "Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.",
+        "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The optional \"14-day Pro trial inside the Destiny app\" needs no card and returns to Free. The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "agent-cli"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/"
     }
   ],
   "countries": [

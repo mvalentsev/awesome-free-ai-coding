@@ -232,6 +232,8 @@ def test_browse_and_pages_settings_follow_their_shared_rules(tmp_path, monkeypat
     monkeypatch.setattr(claims, 'FEED_URL', 'https://new.example/new-path/changes.xml')
     monkeypatch.setattr(claims, 'REPO_URL', 'https://git.example/owner/project')
     monkeypatch.setattr(claims, 'BROWSE_COMPARE_LIMIT', 2)
+    categories = claims.CATEGORY_TITLES
+    monkeypatch.setattr(claims, 'CATEGORY_TITLES', dict(reversed(list(categories.items()))))
     browse = (ROOT / 'browse.html').read_text()
     config = (ROOT / '_config.yml').read_text()
 
@@ -242,6 +244,7 @@ def test_browse_and_pages_settings_follow_their_shared_rules(tmp_path, monkeypat
     assert 'https://mvalentsev.github.io/awesome-free-ai-coding' not in actual
     assert 'listed for less than three weeks' in actual
     assert 'Select up to <span id="comparison-limit">2</span> offers' in actual
+    assert 'var ORDER = { "aggregator": 0, "trial": 1, "api-free-tier": 2, "agent-cli": 3 };' in actual
     actual = claims.render_claims(config, '_config.yml', tmp_path)
     assert 'url: https://new.example\nbaseurl: /new-path\n' in actual
 
@@ -272,10 +275,3 @@ def test_browse_category_order_cannot_diverge_while_retaining_the_same_keys(tmp_
     root = _root(tmp_path, '', **{'browse.html': 'var ORDER = {' + values + '};'})
     claim = next(c for c in CLAIMS if c.file == 'browse.html' and 'var ORDER' in c.pattern)
     assert check_claims(root, (claim,), scheduled=())
-
-
-def test_browse_category_order_accepts_the_established_order(tmp_path):
-    root = _root(tmp_path, '', **{'browse.html':
-        'var ORDER = {"agent-cli": 0, "api-free-tier": 1, "trial": 2, "aggregator": 3};'})
-    claim = next(c for c in CLAIMS if c.file == 'browse.html' and 'var ORDER' in c.pattern)
-    assert check_claims(root, (claim,), scheduled=()) == []

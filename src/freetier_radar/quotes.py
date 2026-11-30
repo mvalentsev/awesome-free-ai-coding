@@ -282,8 +282,7 @@ def row_urls(entry: Entry, page: str | None = None, *, historical_quotas: bool =
     urls.extend(e.source for e in entry.probe.model_exclusions)
     from .client_limits import limit_sources
     urls.extend(limit_sources(entry))
-    if entry.probe.catalog:
-        urls.append(entry.probe.catalog)
+    urls.extend(url for url in (entry.probe.catalog, entry.probe.free_list) if url)
     if entry.data_use:
         urls.append(entry.data_use.url)
     if entry.api and entry.api.codex and entry.api.codex.source:
@@ -323,27 +322,36 @@ def catalog_urls(entry: Entry) -> set[str]:
 
 
 async def fetch_pages(client: httpx.AsyncClient, urls: list[str],
-                      by_url: dict[str, list[str]] | None = None, *,
-                      catalogs: set[str] | None = None) -> tuple[list[str], list[str]]:
+                      by_url: dict[str, list[str]] | None = None, *, catalogs: set[str] | None = None,
+                      reads: dict[tuple[str, bool], list[str] | str] | None = None
+                      ) -> tuple[list[str], list[str]]:
     """The flattened rendered text and raw body of every url that answered, and
     a line for each that did not — a quote is only as checked as its sources."""
     sem = asyncio.Semaphore(CONCURRENCY)
+    catalogs = set() if catalogs is None else catalogs
+    reads = {} if reads is None else reads
 
-    async def one(url: str) -> tuple[str, list[str] | str]:
+    async def read(url: str, page: bool) -> list[str] | str:
         async with sem:
             try:
                 resp = await client.get(url, timeout=TIMEOUT, follow_redirects=True)
-                if url not in (catalogs or set()):
+                if page:
                     resp = await recover_page(client, resp)
             except httpx.HTTPError as exc:
-                return url, f"{url}: {type(exc).__name__}"
+                return f"{url}: {type(exc).__name__}"
         if not page_response_ok(resp):
-            return url, f"{url}: HTTP {resp.status_code}"
-        return url, page_texts(resp.text)
+            return f"{url}: HTTP {resp.status_code}"
+        return page_texts(resp.text)
+
+    async def one(url: str) -> tuple[str, list[str] | str]:
+        key = (url, url not in catalogs)
+        if key not in reads:
+            reads[key] = await read(*key)
+        return url, reads[key]
 
     pages: list[str] = []
     unread: list[str] = []
-    for url, got in await asyncio.gather(*(one(u) for u in urls)):
+    for url, got in await asyncio.gather(*(one(url) for url in dict.fromkeys(urls))):
         if isinstance(got, str):
             unread.append(got)
         else:
@@ -381,6 +389,9 @@ async def check_entries(entries: list[Entry], client: httpx.AsyncClient,
     missing: list[Missing] = []
     unread: dict[str, list[str]] = {}
     indices = {}
+    # Use the same evidence, including refusals, for rows sharing a source
+    # under the same transport. A later run makes fresh reads.
+    reads: dict[tuple[str, bool], list[str] | str] = {}
     for entry in live_rows(entries, today or utc_today()):
         if not row_quotes(entry):
             continue
@@ -392,7 +403,7 @@ async def check_entries(entries: list[Entry], client: httpx.AsyncClient,
         by_url = {u: page_texts(indices[u].text) for u in urls if u in indices
                   and indices[u] is not None and u not in unresolved}
         _, failed = await fetch_pages(client, [u for u in urls if u not in indices],
-                                      by_url, catalogs=catalog_urls(entry))
+                                      by_url, catalogs=catalog_urls(entry), reads=reads)
         failed.extend(f"{u}: current document unavailable" for u in sorted(
             unresolved | {u for u in urls if u in indices and indices[u] is None}))
         if failed:

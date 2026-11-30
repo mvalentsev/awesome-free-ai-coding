@@ -143,14 +143,6 @@ def _keys(found: re.Match) -> tuple[str, ...]:
     return tuple(re.findall(r'"([a-z-]+)":', found.group(1)))
 
 
-def _ordered_keys(found: re.Match) -> tuple[str, ...]:
-    try:
-        pairs = json.loads('{' + found.group(1) + '}', object_pairs_hook=list)
-    except json.JSONDecodeError:
-        return ('invalid category order',)
-    return tuple(f'{key}:{value}' for key, value in pairs)
-
-
 def _python_floor(root: Path) -> str:
     requirement = tomllib.loads((root / PROJECT_FILE).read_text(encoding="utf-8"))["project"]["requires-python"]
     floor = re.fullmatch(r">=(3\.\d+)", requirement)
@@ -883,10 +875,11 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           lambda root: (REPO_URL,), "render.REPO_URL", generated=True),
     Claim("browse.html", r'<footer>Generated from <a href="([^"]+)">the registry</a>',
           lambda root: (REPO_URL,), "render.REPO_URL", generated=True),
-    Claim("browse.html", r"var ORDER = \{([^}]*)\}",
-          lambda root: tuple(f'{c.value}:{index}' for index, c in enumerate(CATEGORY_TITLES)),
+    Claim(BROWSE_PAGE, r"var ORDER = \{\s*([^}]*?)\s*\}",
+          lambda root: (', '.join(f'{json.dumps(category.value)}: {index}'
+                                  for index, category in enumerate(CATEGORY_TITLES)),),
           "render.CATEGORY_TITLES order; divergence controls in tests/test_claims.py",
-          read=_ordered_keys),
+          generated=True),
     Claim("browse.html", r"var LABEL = \{([^}]*)\}",
           lambda root: tuple(c.value for c in CATEGORY_TITLES), "render.CATEGORY_TITLES",
           read=_keys),

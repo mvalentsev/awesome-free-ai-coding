@@ -304,9 +304,7 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
             page = probe_document(entry.probe, indices)
             probe_urls[entry.id] = page
             selected = row_urls(entry, page)
-            if entry.probe.free_list:
-                selected.append(entry.probe.free_list)
-            documents[entry.id] = list(dict.fromkeys(selected))
+            documents[entry.id] = selected
             by_row[entry.id] = list(dict.fromkeys([*selected, *sorted(row_indices[entry.id])]))
             urls.update(by_row[entry.id])
         if 'src/freetier_radar/intelligence-index.json' in scope['paths']:
