@@ -43,6 +43,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [Graphite](https://mvalentsev.github.io/awesome-free-ai-coding/providers/graphite/) — verified 2026-11-26
 - [Sourcery](https://mvalentsev.github.io/awesome-free-ai-coding/providers/sourcery/) — verified 2026-11-26
 - [Codacy](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codacy/) — verified 2026-11-26
+- [Evot](https://mvalentsev.github.io/awesome-free-ai-coding/providers/evot/) — verified 2026-11-30
 
 ## 🔌 LLM APIs with free tier
 
@@ -53,6 +54,8 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [Cloudflare Workers AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cloudflare-workers-ai/) — verified 2026-11-26
 - [Hetzner Inference API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/hetzner-inference/) — verified 2026-11-26 · [`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/) · [`qwen3.6`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.6/)
 - [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/) — verified 2026-11-26 · [`glm-5.3`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3/) · [`qwen3.8-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-flash/) · [`deepseek-v4-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/) · [`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/) · [`deepseek-v4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/) · [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) · [+22 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
+- [LG AI Research EXAONE](https://mvalentsev.github.io/awesome-free-ai-coding/providers/lg-exaone/) — verified 2026-11-30 · `k-exaone-2.5`
+- [KRAFTON Raon](https://mvalentsev.github.io/awesome-free-ai-coding/providers/krafton-raon/) — verified 2026-11-30
 - [IteraCompute](https://mvalentsev.github.io/awesome-free-ai-coding/providers/iteracompute/) — verified 2026-11-26
 - [VLM Run Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vlm-run-gateway/) — verified 2026-11-26 · [`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/) · [`diffusiongemma`](https://mvalentsev.github.io/awesome-free-ai-coding/models/diffusiongemma/) · `qwen3.5-0.8b`
 - [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/) — verified 2026-11-26
@@ -62,11 +65,13 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [SEA-LION (AI Singapore)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/sea-lion/) — verified 2026-11-26
 - [OpenTyphoon (SCB 10X)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opentyphoon/) — verified 2026-11-26
 - [Agnes AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/agnes-ai/) — verified 2026-11-26 · [`agnes-2.5-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/agnes-2.5-flash/) · [`agnes-3.0-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/agnes-3.0-flash/)
+- [Gonka Broker](https://mvalentsev.github.io/awesome-free-ai-coding/providers/gonka-broker/) — verified 2026-11-30
 - [Zro (MoonMath)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zro/) — verified 2026-11-26 · [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/)
 - [Merkium](https://mvalentsev.github.io/awesome-free-ai-coding/providers/merkium/) — verified 2026-11-23 · `ceres-1.0` · `ceres-1.0-pro` · `ganymede-1.1` · `pluto-1.1-flash` · `pluto-1.1-pro` · `pluto-1.2-flash` · [+1 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/merkium/)
 - [Infron](https://mvalentsev.github.io/awesome-free-ai-coding/providers/infron/) — verified 2026-11-26
 - [FreeInference (Harvard SEAS)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/) — verified 2026-11-19 · [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/) · [`minimax-m3`](https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m3/) · [`deepseek-v4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/) · [`qwen3.6`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.6/)
 - [Ollama Cloud](https://mvalentsev.github.io/awesome-free-ai-coding/providers/ollama-cloud/) — verified 2026-11-26
+- [Qiniu Cloud Conatus](https://mvalentsev.github.io/awesome-free-ai-coding/providers/qiniu-conatus/) — verified 2026-11-30
 - [OVHcloud AI Endpoints](https://mvalentsev.github.io/awesome-free-ai-coding/providers/ovh-ai-endpoints/) — verified 2026-11-26 · [`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/) · [`gpt-oss-120b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-120b/) · [`qwen3.6`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.6/)
 - [LLM.kiwi](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llm-kiwi/) — verified 2026-11-26
 - [MIAPI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/miapi/) — verified 2026-11-26
@@ -112,6 +117,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [Upstage (Solar API)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/upstage/) — verified 2026-11-26 · [`solar-pro-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-pro-4/) (until 2027-03-31)
 - [CodeAnt AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codeant/) — verified 2026-11-26
 - [DeepSource](https://mvalentsev.github.io/awesome-free-ai-coding/providers/deepsource/) — verified 2026-11-26
+- [Vectoree](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vectoree/) — verified 2026-11-30
 - [Liquid Inference](https://mvalentsev.github.io/awesome-free-ai-coding/providers/liquid-inference/) — verified 2026-11-26
 - [Volcengine Ark (new-user inference trial)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/volcengine-ark/) — verified 2026-11-26
 

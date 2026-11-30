@@ -5,8 +5,50 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-11-30T07:54:00Z</updated>
+  <updated>2026-11-30T10:33:39Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/evot/20261130T103339Z</id>
+    <title>Added: Evot</title>
+    <link rel="alternate" href="https://evot.ai/"/>
+    <updated>2026-11-30T10:33:39Z</updated>
+    <summary type="text">Terminal coding agent with hosted inference</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/gonka-broker/20261130T103339Z</id>
+    <title>Added: Gonka Broker</title>
+    <link rel="alternate" href="https://gonkabroker.com/free-llm-api/"/>
+    <updated>2026-11-30T10:33:39Z</updated>
+    <summary type="text">Monthly inference credit on the Gonka network</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/krafton-raon/20261130T103339Z</id>
+    <title>Added: KRAFTON Raon</title>
+    <link rel="alternate" href="https://raon.krafton.ai/en/"/>
+    <updated>2026-11-30T10:33:39Z</updated>
+    <summary type="text">KRAFTON's free text generation API preview</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/lg-exaone/20261130T103339Z</id>
+    <title>Added: LG AI Research EXAONE</title>
+    <link rel="alternate" href="https://docs.exaone.ai/en/docs/overview"/>
+    <updated>2026-11-30T10:33:39Z</updated>
+    <summary type="text">Free non-commercial API from LG AI Research · free models: k-exaone-2.5</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/qiniu-conatus/20261130T103339Z</id>
+    <title>Added: Qiniu Cloud Conatus</title>
+    <link rel="alternate" href="https://www.qiniu.com/ai/free-models/conatus-2026"/>
+    <updated>2026-11-30T10:33:39Z</updated>
+    <summary type="text">Free chat API for verified mainland China accounts</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/vectoree/20261130T103339Z</id>
+    <title>Added: Vectoree</title>
+    <link rel="alternate" href="https://vectoree.ai/"/>
+    <updated>2026-11-30T10:33:39Z</updated>
+    <summary type="text">Welcome credit for an OpenAI-compatible gateway</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/ccode/20261130T075400Z</id>
     <title>Added: CCode</title>
@@ -314,47 +356,5 @@
     <link rel="alternate" href="https://cheapllm.shop"/>
     <updated>2026-11-10T18:05:16Z</updated>
     <summary type="text">OpenAI- and Anthropic-compatible model API with free beta access and a permanent hourly Free tier</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/kilo-code/20261110T180516Z</id>
-    <title>Free models changed: Kilo Code</title>
-    <link rel="alternate" href="https://kilo.ai"/>
-    <updated>2026-11-10T18:05:16Z</updated>
-    <summary type="text">added flint-v1.0 · free models: nemotron-3-ultra, north-mini-code, nemotron-3.5-lightning, dots-3-note, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, xing4.0-29b-a4b, flint-v1.0</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/openrouter-free/20261110T180516Z</id>
-    <title>Free models changed: OpenRouter (free models)</title>
-    <link rel="alternate" href="https://openrouter.ai"/>
-    <updated>2026-11-10T18:05:16Z</updated>
-    <summary type="text">added flint-v1.0 · free models: nemotron-3-ultra, gemma-4-31b, gemma-4-26b-a4b, north-mini-code, nemotron-3.5-lightning, dots-3-note, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, xing4.0-29b-a4b, flint-v1.0</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/bazaarlink/20261110T001502Z</id>
-    <title>Free models changed: BazaarLink</title>
-    <link rel="alternate" href="https://bazaarlink.ai"/>
-    <updated>2026-11-10T00:15:02Z</updated>
-    <summary type="text">added qwen3.7-flash · free models: deepseek-v4-flash, nemotron-3.5-lightning, qwen3.7-flash</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/kilo-code/20261110T001502Z</id>
-    <title>Free models changed: Kilo Code</title>
-    <link rel="alternate" href="https://kilo.ai"/>
-    <updated>2026-11-10T00:15:02Z</updated>
-    <summary type="text">dropped beam-1.0 · free models: nemotron-3-ultra, north-mini-code, nemotron-3.5-lightning, dots-3-note, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, xing4.0-29b-a4b</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/opencode/20261110T001502Z</id>
-    <title>Free models changed: opencode</title>
-    <link rel="alternate" href="https://opencode.ai"/>
-    <updated>2026-11-10T00:15:02Z</updated>
-    <summary type="text">added beam-1.0, flint-v1.0 · free models: big-pickle, nemotron-3-ultra, nemotron-3.5-lightning, mimo-v2.6-flash, deepseek-v4.1-flash, glm-5.3-flash, nemotron-3.5-super-vl-120b-a12b, flint-v1.0, beam-1.0</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/openrouter-free/20261110T001502Z</id>
-    <title>Free models changed: OpenRouter (free models)</title>
-    <link rel="alternate" href="https://openrouter.ai"/>
-    <updated>2026-11-10T00:15:02Z</updated>
-    <summary type="text">dropped inkling, inkling-small · free models: nemotron-3-ultra, gemma-4-31b, gemma-4-26b-a4b, north-mini-code, nemotron-3.5-lightning, dots-3-note, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, xing4.0-29b-a4b</summary>
   </entry>
 </feed>

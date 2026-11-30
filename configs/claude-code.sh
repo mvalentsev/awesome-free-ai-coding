@@ -91,6 +91,20 @@ claude-inferbase() {
   claude "$@"
 }
 
+# ── KRAFTON Raon · get a key: https://raon-console.krafton.ai/
+#    free ids: raon-1-mini
+claude-krafton-raon() {
+  if [ -z "${KRAFTON_RAON_API_KEY:-}" ]; then
+    echo "claude-krafton-raon: set KRAFTON_RAON_API_KEY first (configs/free-llm.env.example)" >&2
+    return 1
+  fi
+  ANTHROPIC_BASE_URL="https://raon-api.krafton.ai" \
+  ANTHROPIC_AUTH_TOKEN="$KRAFTON_RAON_API_KEY" \
+  ANTHROPIC_API_KEY="" \
+  ANTHROPIC_MODEL="raon-1-mini" \
+  claude "$@"
+}
+
 # ── Token Harbor · get a key: https://tokenharbor.ai/dashboard/api-keys
 #    free ids: deepseek-v4.1-flash:free, mimo-v2.6-flash:free
 claude-token-harbor() {
@@ -158,6 +172,20 @@ claude-the-grid() {
   ANTHROPIC_AUTH_TOKEN="$THE_GRID_API_KEY" \
   ANTHROPIC_API_KEY="" \
   ANTHROPIC_MODEL="agent-prime" \
+  claude "$@"
+}
+
+# ── Gonka Broker · get a key: https://app.gonkabroker.com/signup
+#    free ids: MiniMaxAI/MiniMax-M2.7, deepseek-ai/DeepSeek-V4-Flash-0731, zai-org/GLM-5.3-Flash
+claude-gonka-broker() {
+  if [ -z "${GONKA_BROKER_API_KEY:-}" ]; then
+    echo "claude-gonka-broker: set GONKA_BROKER_API_KEY first (configs/free-llm.env.example)" >&2
+    return 1
+  fi
+  ANTHROPIC_BASE_URL="https://proxy.gonkabroker.com" \
+  ANTHROPIC_AUTH_TOKEN="$GONKA_BROKER_API_KEY" \
+  ANTHROPIC_API_KEY="" \
+  ANTHROPIC_MODEL="MiniMaxAI/MiniMax-M2.7" \
   claude "$@"
 }
 

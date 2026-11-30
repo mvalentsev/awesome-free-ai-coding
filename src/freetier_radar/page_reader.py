@@ -306,7 +306,8 @@ def _profile_read(url: str, deadline: float, attempts: list[dict]) -> httpx.Resp
         answer = curl_cffi.get(url, impersonate=PROFILE, timeout=left,
             content_callback=receive,
             allow_redirects=False, headers={"Cache-Control": "no-cache"},
-            curl_options={curl_cffi.CurlOpt.RESOLVE: [f"{host}:443:{resolved}".encode()],
+            curl_options={curl_cffi.CurlOpt.PROXY: b"",
+                          curl_cffi.CurlOpt.RESOLVE: [f"{host}:443:{resolved}".encode()],
                           curl_cffi.CurlOpt.MAXFILESIZE_LARGE: RECOVERY_BYTES})
         if httpx.URL(answer.url).copy_with(fragment=None) != httpx.URL(url).copy_with(fragment=None):
             raise ValueError("profile transport changed the requested source")
@@ -329,6 +330,15 @@ def _profile_read(url: str, deadline: float, attempts: list[dict]) -> httpx.Resp
             raise ValueError("recovery redirect was not completed")
         url = urljoin(url, location)
     raise ValueError("recovery redirect limit exceeded")
+
+
+def read_public_page(url: str, time_left: float | None) -> httpx.Response:
+    """Read a third-party lead without client credentials, pinning every public hop."""
+    seconds = min(RECOVERY_SECONDS, time_left) if time_left is not None else RECOVERY_SECONDS
+    try:
+        return _profile_read(url, time.monotonic() + seconds, [])
+    except (RequestException, OSError, ValueError) as exc:
+        raise httpx.RequestError(type(exc).__name__) from exc
 
 
 def recover_page_sync(client: httpx.Client | httpx.AsyncClient, response: httpx.Response,

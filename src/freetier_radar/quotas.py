@@ -271,8 +271,8 @@ def _numbers(text: str) -> set[float]:
         text = re.sub(r'(?<![a-zA-Z0-9_.])([1-9]\d{0,2}(?:\.\d{3})+)(?!\d|\.\d)',
                       lambda m: m[1].replace('.', ''), text)
     values = set()
-    for m in re.finditer(r'(?<![a-zA-Z0-9_.])([0-9][0-9,]*(?:\.[0-9]+)?(?:e[+-]?[0-9]+)?)\s*(million|milyon|thousand|bin\b|[mk]\b|万)?', text, re.I):
-        scale = {'million':1e6,'milyon':1e6,'m':1e6,'thousand':1e3,'bin':1e3,'k':1e3,'万':1e4}.get((m[2] or '').lower(),1)
+    for m in re.finditer(r'(?<![a-zA-Z0-9_.])([0-9][0-9,]*(?:\.[0-9]+)?(?:e[+-]?[0-9]+)?)\s*(million|milyon|thousand|bin\b|[mk]\b|万|亿)?', text, re.I):
+        scale = {'million':1e6,'milyon':1e6,'m':1e6,'thousand':1e3,'bin':1e3,'k':1e3,'万':1e4,'亿':1e8}.get((m[2] or '').lower(),1)
         values.add(float(m[1].replace(',',''))*scale)
     words = {'one':1,'two':2,'three':3,'four':4,'five':5,'six':6,'seven':7,'eight':8,
              'nine':9,'ten':10,'eleven':11,'twelve':12,'fifteen':15,'twenty':20}

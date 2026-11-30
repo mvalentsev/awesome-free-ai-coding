@@ -1,4 +1,5 @@
 import httpx
+import pytest
 import respx
 
 from freetier_radar.discovery import (
@@ -8,6 +9,11 @@ from freetier_radar.discovery import (
 from freetier_radar.models import Entry, known_domains
 
 MODELS_DEV = "https://models.dev/api.json"
+
+
+@pytest.fixture(autouse=True)
+def no_live_offer_catalog(monkeypatch):
+    monkeypatch.setattr("freetier_radar.discovery.OFFER_CATALOG_URL", "")
 
 
 def provider(pid, api, *costs, doc=None, name=None):
@@ -621,3 +627,49 @@ def test_gather_evidence_keeps_an_answered_domain_out_of_the_digest_but_in_the_h
                              answered_domains={"watched.ai"})
     assert "newgw" in ev.digests[MODELS_DEV] and "watched" not in ev.digests[MODELS_DEV]
     assert [h.url for h in ev.hits] == ["https://watched.ai/blog/free-lane"]
+
+
+@respx.mock(assert_all_called=False)
+def test_offer_catalog_leads_reach_vendor_pages_without_a_search_hit(respx_mock, monkeypatch):
+    import freetier_radar.discovery as disc
+
+    catalog = "https://aifree.dev/data/offers.json"
+    monkeypatch.setattr(disc, "OFFER_CATALOG_URL", catalog)
+    monkeypatch.setattr(disc, "CURATED_FEEDS", [])
+    vendor = "https://new.example/pricing"
+    record = {"category": "coding", "updatedAt": "2026-11-30T00:00:00Z",
+              "headline": "Third-party claim", "status": "listed"}
+    feed = respx_mock.get(catalog).mock(return_value=httpx.Response(200, json={"offers": [
+        {**record, "vendorUrl": vendor + "?ref=listing"},
+        {**record, "vendorUrl": vendor},
+        {**record, "vendorUrl": "https://known.example/pricing"},
+        {**record, "vendorUrl": "https://blocked.example/pricing"},
+        {**record, "vendorUrl": "https://127.0.0.1/pricing"},
+        {**record, "category": "audio", "vendorUrl": "https://voice.example/pricing"},
+        {**record, "category": "api-credits", "vendorUrl": "https://second.example/pricing"},
+    ]}))
+    respx_mock.get("https://hn.algolia.com/api/v1/search").mock(
+        return_value=httpx.Response(200, json={"hits": []}))
+    respx_mock.get("https://api.github.com/search/repositories").mock(
+        return_value=httpx.Response(200, json={"items": []}))
+    respx_mock.get(MODELS_DEV).mock(return_value=httpx.Response(200, json={}))
+    read_urls = []
+
+    def read_public_page(url, time_left):
+        read_urls.append(url)
+        return httpx.Response(200, text="<p>Only vendor text</p>",
+                              request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(disc, "read_public_page", read_public_page)
+    with httpx.Client() as client:
+        evidence = gather_evidence(["q1"], {"known.example"}, {}, http=client, max_pages=1,
+                                   answered_domains={"blocked.example"})
+
+    assert feed.called
+    assert read_urls == [vendor]
+    assert "Only vendor text" in format_evidence(evidence)
+    assert "Third-party claim" not in format_evidence(evidence)
+    report = evidence.discovery_report()
+    assert report["offer_catalog"] == {"url": catalog, "status": "read"}
+    assert [(h["url"], h["page"]) for h in report["hits"]] == [
+        (vendor, "read"), ("https://second.example/pricing", "not_fetched")]

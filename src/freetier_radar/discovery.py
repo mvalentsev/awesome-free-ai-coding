@@ -5,6 +5,7 @@ Sources, each optional and independent:
 - Hacker News via Algolia       (keyless)
 - GitHub repository search      (keyless; GITHUB_TOKEN raises rate limits)
 - Curated awesome-list feeds    (keyless raw files on GitHub)
+- Published offer directory     (keyless)
 - models.dev catalog digest     (keyless)
 
 A source that has no key or errors out contributes nothing instead of failing
@@ -22,7 +23,7 @@ from urllib.parse import urldefrag, urlparse, urlsplit
 
 import httpx
 
-from .page_reader import recover_page_sync
+from .page_reader import public_page_url, read_public_page, recover_page_sync
 from .models import domain_of, is_covered, under
 from .prober import TAG, UA, _rendered, page_response_ok
 from .source_urls import valid_source_url
@@ -98,6 +99,13 @@ CURATED_FEEDS = [
 # A machine catalog rather than a list: one object per model with a published
 # cost, maintained for the opencode/models.dev ecosystem. Read as a digest
 # instead of a feed — see models_dev_digest.
+# Published export at aifree.dev/data, reviewed 2026-11-30. Only destination
+# URLs go into Scout evidence; offer claims come from the vendors' pages.
+OFFER_CATALOG_URL = "https://aifree.dev/data/offers.json"
+OFFER_CATALOG_SOURCE = "aifree.dev"
+OFFER_CATEGORIES = ("coding", "api-credits")
+MODEL_API_FORMATS = ("openai", "anthropic", "google")
+
 MODELS_DEV_URL = "https://models.dev/api.json"
 MODELS_DEV_MAX_PROVIDERS = 50
 MODELS_DEV_CAVEAT = (
@@ -159,6 +167,7 @@ class Evidence:
     page_warnings: list[str] = field(default_factory=list)
     # The number returned by each adapter, or its failure before filtering.
     search_outcomes: dict[str, dict[str, int | str]] = field(default_factory=dict)
+    offer_catalog: dict[str, str] = field(default_factory=dict)
 
     def is_empty(self) -> bool:
         return not (self.hits or self.pages or self.feeds or self.digests)
@@ -170,7 +179,7 @@ class Evidence:
         kept: dict[str, int] = {}
         for h in self.hits:
             kept[h.source] = kept.get(h.source, 0) + 1
-        searches = set(SEARCH_SOURCES)
+        searches = {*SEARCH_SOURCES, OFFER_CATALOG_SOURCE}
         return ", ".join(
             f"{p} ({kept.get(p, 0)} hit{'' if kept.get(p, 0) == 1 else 's'} kept)"
             if p in searches else p
@@ -192,6 +201,7 @@ class Evidence:
                          "selected_for_prompt": index < PROMPT_HIT_LIMIT,
                          "page": page_status})
         return {"searches": self.search_outcomes, "hits": hits,
+                "offer_catalog": self.offer_catalog,
                 "feeds": list(self.feeds), "digests": list(self.digests),
                 "feed_warnings": self.feed_warnings}
 
@@ -385,14 +395,16 @@ def page_text(html: str) -> str:
 def fetch_page_texts(urls: list[str], client: httpx.Client | None = None,
                      limit: int = PAGE_TEXT_LIMIT,
                      time_left: Callable[[], float] | None = None,
-                     on_unread: Callable[[str], None] | None = None) -> dict[str, str]:
+                     on_unread: Callable[[str], None] | None = None,
+                     public_urls: set[str] | frozenset[str] = frozenset()) -> dict[str, str]:
     """GET each URL, strip tags, collapse whitespace. Failures become empty strings.
 
     `time_left` returns the seconds the run has left (`Deadline.remaining`). Given
     one, the loop stops rather than starting a fetch it cannot afford, and each
     fetch's timeout is capped by what is left. A URL left unfetched is absent
     from the result. `on_unread` receives the URL and status or exception class
-    for failed reads, without the response body.
+    for failed reads, without the response body. URLs from the offer directory
+    use the anonymous reader that checks and pins public addresses on every hop.
     """
     own = client is None
     client = client or httpx.Client(timeout=TIMEOUT, follow_redirects=True, headers=UA)
@@ -403,9 +415,12 @@ def fetch_page_texts(urls: list[str], client: httpx.Client | None = None,
             if left is not None and left <= 0:
                 break
             try:
-                r = client.get(u, timeout=_timeout_within(left), follow_redirects=True)
-                r = recover_page_sync(client, r,
-                    time_left=time_left() if time_left is not None else None)
+                if u in public_urls:
+                    r = read_public_page(u, left)
+                else:
+                    r = client.get(u, timeout=_timeout_within(left), follow_redirects=True)
+                    r = recover_page_sync(client, r,
+                        time_left=time_left() if time_left is not None else None)
                 if not page_response_ok(r):
                     out[u] = ""
                     if on_unread is not None:
@@ -424,6 +439,42 @@ def fetch_page_texts(urls: list[str], client: httpx.Client | None = None,
         if own:
             client.close()
     return out
+
+
+def offer_catalog_hits(client: httpx.Client, answered: set[str],
+                       left: float | None) -> tuple[list[Hit], str]:
+    """Read candidate links, leaving prices, quotas and model identities to primary sources."""
+    try:
+        response = client.get(OFFER_CATALOG_URL, timeout=_timeout_within(left))
+        response.raise_for_status()
+        catalog = response.json()
+    except httpx.HTTPStatusError as exc:
+        return [], f"HTTP {exc.response.status_code}"
+    except (httpx.HTTPError, ValueError) as exc:
+        return [], type(exc).__name__
+    if not isinstance(catalog, dict) or not isinstance(catalog.get("offers"), list):
+        return [], "unrecognized offer list"
+
+    candidates: list[tuple[str, str]] = []
+    for offer in catalog["offers"]:
+        if not isinstance(offer, dict):
+            continue
+        category = offer.get("category")
+        if category not in OFFER_CATEGORIES and offer.get("apiCompat") not in MODEL_API_FORMATS:
+            continue
+        url = offer.get("vendorUrl")
+        if not isinstance(url, str) or not valid_source_url(url):
+            continue
+        # Directory links can contain referral IDs or other account parameters.
+        url = urlsplit(url)._replace(query="", fragment="").geturl()
+        if not public_page_url(url) or is_covered(url, answered):
+            continue
+        candidates.append((str(offer.get("updatedAt") or ""), url))
+
+    candidates.sort(key=lambda row: row[0], reverse=True)
+    urls = dict.fromkeys(url for _, url in candidates)
+    return [Hit(url, "Vendor link from offer directory", "", OFFER_CATALOG_SOURCE)
+            for url in urls], "read"
 
 
 def models_dev_digest(client: httpx.Client, known_domains: set[str],
@@ -524,6 +575,19 @@ def gather_evidence(queries: list[str], known_domains: set[str], env: Mapping[st
         return time_left is not None and time_left() <= 0
 
     try:
+        catalog_urls = set()
+        if OFFER_CATALOG_URL and not spent():
+            catalog_hits, status = offer_catalog_hits(
+                client, known_domains | set(answered_domains),
+                time_left() if time_left is not None else None)
+            ev.offer_catalog = {"url": OFFER_CATALOG_URL, "status": status}
+            ev.hits.extend(catalog_hits)
+            catalog_urls.update(hit.url for hit in catalog_hits)
+            if status == "read":
+                ev.providers.append(OFFER_CATALOG_SOURCE)
+            else:
+                ev.feed_warnings.append(f"{OFFER_CATALOG_SOURCE}: not read — {status}")
+
         for name, search in _searchers(client, env):
             found = False
             outcomes = ev.search_outcomes[name] = {}
@@ -558,7 +622,8 @@ def gather_evidence(queries: list[str], known_domains: set[str], env: Mapping[st
                    for hit in group if hit is not None]
 
         ev.pages = fetch_page_texts([h.url for h in ev.hits[:max_pages]], client,
-                                    time_left=time_left, on_unread=ev.page_warnings.append)
+                                    time_left=time_left, on_unread=ev.page_warnings.append,
+                                    public_urls=catalog_urls)
 
         feed_responses: dict[str, httpx.Response] = {}
         for feed in CURATED_FEEDS:

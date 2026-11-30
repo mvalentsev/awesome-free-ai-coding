@@ -3,7 +3,7 @@ layout: default
 title: 'gpt-6-luna free: 1 provider, limits and ids, provider probes 2026-11-26'
 description: gpt-6-luna is served free by Codex (ChatGPT Free). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gpt-6-luna/
-last_modified_at: 2026-11-26
+last_modified_at: 2026-11-30
 crumb: gpt-6-luna
 ---
 
@@ -25,7 +25,9 @@ Codex desktop access on a $0 ChatGPT Free plan, subject to rollout
 
 - Limits, in the vendor's words: Free plan: Usage allowance: amount not published (period not published) per account
 
-The Free card names GPT-6 Luna. The Plus card explicitly includes web, CLI, IDE extension and iOS access; those surfaces are not specified on the Free card. The plan cards publish no numerical Free allowance.
+One-time Codex student grant: $100 (period not published) per person (Verified students enrolled at a degree-granting university and residing in the United States or Canada). expire 12 months after the grant date
+
+The Free card names GPT-6 Luna. The Plus card explicitly includes web, CLI, IDE extension and iOS access; those surfaces are not specified on the Free card. The plan cards publish no numerical Free allowance. The university offer requires SheerID verification and provides one grant per qualifying student.
 - No API endpoint to paste: this row is a tool you install or sign in to.
 
 ## Rows that listed it before

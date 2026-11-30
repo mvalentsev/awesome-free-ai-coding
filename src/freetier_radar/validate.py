@@ -13,7 +13,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
-from .discovery import CURATED_FEEDS
+from .discovery import CURATED_FEEDS, OFFER_CATALOG_URL
 from .history import EventType, deleted_row_problem, deleted_rows, jsonl_lines, load_history
 from .models import (utc_today, Entry, FreePart, domain_of, entry_id_family, is_archived, is_blocked,
                      is_connectable, lane_ids, load_blocklist, load_dismissed, load_registry,
@@ -436,7 +436,7 @@ def check(root: Path, today: date | None = None, *,
     # A list is either read on every run or written down as not worth reading,
     # never both: the same contradiction the blocklist and the watchlist can
     # hold about a vendor.
-    feed_keys = {_source_key(f) for f in CURATED_FEEDS}
+    feed_keys = {_source_key(f) for f in [*CURATED_FEEDS, OFFER_CATALOG_URL]}
     seen_sources: set[str] = set()
     for s in sources:
         if s.checked_on > today:

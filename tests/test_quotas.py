@@ -676,3 +676,16 @@ def test_page_quota_source_round_trip_keeps_independent_evidence(tmp_path):
     assert 'source' not in same
     assert external['source'] == QUOTA['source']
     assert load_registry(path) == [entry]
+
+
+@pytest.mark.parametrize("amount, phrase", [
+    (100_000_000, "每日 1 亿 Token"),
+    (1_000_000_000, "每日 10 亿 Token"),
+])
+def test_chinese_hundred_million_token_quotas_keep_their_scale(amount, phrase):
+    from freetier_radar.quotas import UsageQuota
+
+    quota = UsageQuota(
+        amount=amount, unit="tokens", period="day", scope="account",
+        source="https://www.qiniu.com/ai/free-models/conatus-2026", quote=phrase)
+    assert quota.amount == amount

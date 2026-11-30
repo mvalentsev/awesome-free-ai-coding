@@ -778,9 +778,11 @@ permanent workaround.
 `registry.yaml` is the single source of truth. `README.md` is **generated** — never
 edit it by hand. Twice a week GitHub Actions probes every entry (live model APIs and
 pricing pages), commits verification results, and a web-evidence scout (Tavily, Hacker
-News, GitHub search, curated feeds, and a digest of every models.dev provider that
-publishes a zero-cost model → LLM extraction → live probe gate) proposes new entries
-via pull request. Maintainers review the verification findings and scout PR;
+News, GitHub search, curated feeds, the aifree.dev offer export, and a digest of
+models.dev providers with zero-cost models) proposes new entries via pull request.
+The export supplies vendor links for review. Proposals still need primary-source
+evidence and a live probe. The `scout-discovery` artifact records
+collected links and page-read coverage before the model runs. Maintainers review the verification findings and scout PR;
 a green workflow does not establish that every vendor fact is current.
 
 The README is the landing page, and the site is the reference. The README

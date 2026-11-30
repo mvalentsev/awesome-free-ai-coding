@@ -678,6 +678,19 @@
         }
       }
     },
+    "lg-exaone": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "LG AI Research EXAONE",
+      "options": {
+        "baseURL": "https://api.exaone.ai/v1",
+        "apiKey": "{env:LG_EXAONE_API_KEY}"
+      },
+      "models": {
+        "k-exaone_v2.5": {
+          "name": "k-exaone_v2.5"
+        }
+      }
+    },
     "nous-portal": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Nous Portal (Hermes Agent)",
@@ -698,6 +711,19 @@
             "context": 1048576,
             "output": 65536
           }
+        }
+      }
+    },
+    "krafton-raon": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "KRAFTON Raon",
+      "options": {
+        "baseURL": "https://raon-api.krafton.ai/v1",
+        "apiKey": "{env:KRAFTON_RAON_API_KEY}"
+      },
+      "models": {
+        "raon-1-mini": {
+          "name": "raon-1-mini"
         }
       }
     },
@@ -1045,6 +1071,25 @@
         }
       }
     },
+    "gonka-broker": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Gonka Broker",
+      "options": {
+        "baseURL": "https://proxy.gonkabroker.com/v1",
+        "apiKey": "{env:GONKA_BROKER_API_KEY}"
+      },
+      "models": {
+        "MiniMaxAI/MiniMax-M2.7": {
+          "name": "MiniMaxAI/MiniMax-M2.7"
+        },
+        "deepseek-ai/DeepSeek-V4-Flash-0731": {
+          "name": "deepseek-ai/DeepSeek-V4-Flash-0731"
+        },
+        "zai-org/GLM-5.3-Flash": {
+          "name": "zai-org/GLM-5.3-Flash"
+        }
+      }
+    },
     "moark": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Moark (Gitee AI)",
@@ -1268,6 +1313,19 @@
         "apiKey": "{env:OLLAMA_CLOUD_API_KEY}"
       },
       "models": {}
+    },
+    "qiniu-conatus": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Qiniu Cloud Conatus",
+      "options": {
+        "baseURL": "https://api.qnaigc.com/v1",
+        "apiKey": "{env:QINIU_CONATUS_API_KEY}"
+      },
+      "models": {
+        "qiniu/conatus-free": {
+          "name": "qiniu/conatus-free (until 2026-12-31)"
+        }
+      }
     },
     "logfare": {
       "npm": "@ai-sdk/openai-compatible",

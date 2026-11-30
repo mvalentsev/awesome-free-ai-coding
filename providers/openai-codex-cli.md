@@ -3,7 +3,7 @@ layout: default
 title: 'Codex (ChatGPT Free) free tier: limits, free models, verified 2026-11-26'
 description: 'Codex desktop access on a $0 ChatGPT Free plan, subject to rollout. Free models: gpt-6-luna. The Free card names GPT-6 Luna. The Plus card explicitly includes web, CLI, IDE extension and iOS access; those surfaces are not specified on the Free card. The plan cards publish no numerical Free…'
 permalink: /providers/openai-codex-cli/
-last_modified_at: 2026-11-26
+last_modified_at: 2026-11-30
 crumb: Codex (ChatGPT Free)
 ---
 
@@ -25,7 +25,9 @@ Codex desktop access on a $0 ChatGPT Free plan, subject to rollout
 
 Free plan: Usage allowance: amount not published (period not published) per account
 
-The Free card names GPT-6 Luna. The Plus card explicitly includes web, CLI, IDE extension and iOS access; those surfaces are not specified on the Free card. The plan cards publish no numerical Free allowance.
+One-time Codex student grant: $100 (period not published) per person (Verified students enrolled at a degree-granting university and residing in the United States or Canada). expire 12 months after the grant date
+
+The Free card names GPT-6 Luna. The Plus card explicitly includes web, CLI, IDE extension and iOS access; those surfaces are not specified on the Free card. The plan cards publish no numerical Free allowance. The university offer requires SheerID verification and provides one grant per qualifying student.
 
 ## Where it is offered
 
@@ -41,6 +43,7 @@ Offered in the 208 countries and territories its list names, not in mainland Chi
 - Source: <https://learn.chatgpt.com/docs/pricing>
 - Source: <https://github.com/openai/codex>
 - Source: <https://learn.chatgpt.com/docs/models>
+- Source: <https://chatgpt.com/codex/students/>
 
 ## History
 

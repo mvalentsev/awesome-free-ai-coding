@@ -2310,23 +2310,6 @@ watched:
     reopen_if: >-
       io.net publishes the Standard plan's daily free allowance with a figure.
 
-  - domains: [qiniu.com, qnaigc.com]
-    name: Qiniu AI inference (七牛云)
-    checked_on: '2026-09-17'
-    reason: >-
-      New AI-inference users get a one-time package — 注册有奖活动：现在注册 qiniu.com/ai
-      开发者账号，立即获得 300万免费 Token 资源包, three million tokens counted at
-      DeepSeek-V3.1's input price — issued after the first billed usage
-      (使用服务并产生计费后自动发放). Two walls keep it off. The API FAQ says
-      目前AI产品仅支持中国大陆账号使用，暂不支持海外账号 — the AI products take mainland-China
-      accounts only, not overseas ones — and a new user has a 24-hour grace
-      period (24 小时免认证体验期) before real-name verification is required: the
-      mainland real-name account this list does not carry, as for Baidu Qianfan
-      and Volcengine.
-    reopen_if: >-
-      Qiniu opens AI inference to accounts outside mainland China without
-      real-name verification.
-
   - domains: [edenai.co, edenai.run]
     name: Eden AI
     checked_on: '2026-09-17'

@@ -899,6 +899,12 @@ model_list:
     api_base: https://api.inferbase.ai/v1
     api_key: os.environ/INFERBASE_API_KEY
     use_chat_completions_api: true
+- model_name: lg-exaone/k-exaone_v2.5
+  litellm_params:
+    model: openai/k-exaone_v2.5
+    api_base: https://api.exaone.ai/v1
+    api_key: os.environ/LG_EXAONE_API_KEY
+    use_chat_completions_api: true
 - model_name: nous-portal/stepfun/step-3.7-flash:free
   litellm_params:
     model: openai/stepfun/step-3.7-flash:free
@@ -918,6 +924,12 @@ model_list:
     api_key: os.environ/NOUS_PORTAL_API_KEY
     use_chat_completions_api: true
     max_tokens: 65536
+- model_name: krafton-raon/raon-1-mini
+  litellm_params:
+    model: openai/raon-1-mini
+    api_base: https://raon-api.krafton.ai/v1
+    api_key: os.environ/KRAFTON_RAON_API_KEY
+    use_chat_completions_api: true
 - model_name: iteracompute/Auto
   litellm_params:
     model: openai/Auto
@@ -1245,6 +1257,24 @@ model_list:
     api_base: https://inference.dahl.global/v1
     api_key: os.environ/DAHL_INFERENCE_API_KEY
     use_chat_completions_api: true
+- model_name: gonka-broker/MiniMaxAI/MiniMax-M2.7
+  litellm_params:
+    model: openai/MiniMaxAI/MiniMax-M2.7
+    api_base: https://proxy.gonkabroker.com/v1
+    api_key: os.environ/GONKA_BROKER_API_KEY
+    use_chat_completions_api: true
+- model_name: gonka-broker/deepseek-ai/DeepSeek-V4-Flash-0731
+  litellm_params:
+    model: openai/deepseek-ai/DeepSeek-V4-Flash-0731
+    api_base: https://proxy.gonkabroker.com/v1
+    api_key: os.environ/GONKA_BROKER_API_KEY
+    use_chat_completions_api: true
+- model_name: gonka-broker/zai-org/GLM-5.3-Flash
+  litellm_params:
+    model: openai/zai-org/GLM-5.3-Flash
+    api_base: https://proxy.gonkabroker.com/v1
+    api_key: os.environ/GONKA_BROKER_API_KEY
+    use_chat_completions_api: true
 - model_name: moark/deepseek-v4-flash-0731
   litellm_params:
     model: openai/deepseek-v4-flash-0731
@@ -1467,6 +1497,15 @@ model_list:
     api_base: https://api.fireworks.ai/inference/v1
     api_key: os.environ/FIREWORKS_AI_API_KEY
     use_chat_completions_api: true
+- model_name: qiniu-conatus/qiniu/conatus-free
+  litellm_params:
+    model: openai/qiniu/conatus-free
+    api_base: https://api.qnaigc.com/v1
+    api_key: os.environ/QINIU_CONATUS_API_KEY
+    use_chat_completions_api: true
+  model_info:
+    access: free until 2026-12-31 23:59+08:00
+    source: https://www.qiniu.com/ai/free-models/conatus-2026
 - model_name: logfare/glm-5.3-flash
   litellm_params:
     model: openai/glm-5.3-flash

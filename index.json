@@ -173,7 +173,13 @@
       "Together AI (free model)",
       "CrowLLM (free models)",
       "Destiny",
-      "CCode"
+      "CCode",
+      "KRAFTON Raon",
+      "LG AI Research EXAONE",
+      "Evot",
+      "Gonka Broker",
+      "Vectoree",
+      "Qiniu Cloud Conatus"
     ],
     "sections": [
       {
@@ -3030,11 +3036,12 @@
       "source_urls": [
         "https://learn.chatgpt.com/docs/pricing",
         "https://github.com/openai/codex",
-        "https://learn.chatgpt.com/docs/models"
+        "https://learn.chatgpt.com/docs/models",
+        "https://chatgpt.com/codex/students/"
       ],
       "card_required": false,
       "offering": "Codex desktop access on a $0 ChatGPT Free plan, subject to rollout",
-      "limits": "Free plan: Usage allowance: amount not published (period not published) per account\n\nThe Free card names GPT-6 Luna. The Plus card explicitly includes web, CLI, IDE extension and iOS access; those surfaces are not specified on the Free card. The plan cards publish no numerical Free allowance.",
+      "limits": "Free plan: Usage allowance: amount not published (period not published) per account\n\nOne-time Codex student grant: $100 (period not published) per person (Verified students enrolled at a degree-granting university and residing in the United States or Canada). expire 12 months after the grant date\n\nThe Free card names GPT-6 Luna. The Plus card explicitly includes web, CLI, IDE extension and iOS access; those surfaces are not specified on the Free card. The plan cards publish no numerical Free allowance. The university offer requires SheerID verification and provides one grant per qualifying student.",
       "quotas": [
         {
           "unit": "usage",
@@ -3042,8 +3049,21 @@
           "label": "Free plan",
           "source": "https://learn.chatgpt.com/docs/pricing",
           "quote": "Explore Codex capabilities on quick coding tasks",
-          "reviewed_on": "2026-11-12",
+          "reviewed_on": "2026-11-30",
           "amount": null,
+          "period": null
+        },
+        {
+          "amount": 100.0,
+          "unit": "USD",
+          "scope": "person",
+          "label": "One-time Codex student grant",
+          "condition": "Verified students enrolled at a degree-granting university and residing in the United States or Canada",
+          "condition_quote": "This offer is available to current students enrolled at degree-granting universities in the United States or Canada and residing in the United States or Canada at the time of claiming the offer.",
+          "reset": "expire 12 months after the grant date",
+          "source": "https://chatgpt.com/codex/students/",
+          "quote": "$100 in Codex credits for verified university students in the United States and Canada.",
+          "reviewed_on": "2026-11-30",
           "period": null
         }
       ],
@@ -3296,7 +3316,7 @@
         ],
         "ids": [],
         "what": "Codex desktop access on a $0 ChatGPT Free plan, subject to rollout",
-        "limits": "Free plan: Usage allowance: amount not published (period not published) per account\n\nThe Free card names GPT-6 Luna. The Plus card explicitly includes web, CLI, IDE extension and iOS access; those surfaces are not specified on the Free card. The plan cards publish no numerical Free allowance.",
+        "limits": "Free plan: Usage allowance: amount not published (period not published) per account\n\nOne-time Codex student grant: $100 (period not published) per person (Verified students enrolled at a degree-granting university and residing in the United States or Canada). expire 12 months after the grant date\n\nThe Free card names GPT-6 Luna. The Plus card explicitly includes web, CLI, IDE extension and iOS access; those surfaces are not specified on the Free card. The plan cards publish no numerical Free allowance. The university offer requires SheerID verification and provides one grant per qualifying student.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -20754,6 +20774,562 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/ccode/"
+    },
+    {
+      "id": "krafton-raon",
+      "name": "KRAFTON Raon",
+      "category": "api-free-tier",
+      "url": "https://raon.krafton.ai/en/",
+      "source_urls": [
+        "https://raon.krafton.ai/en/docs",
+        "https://raon.krafton.ai/en/docs/models",
+        "https://raon.krafton.ai/en/docs/rate-limits",
+        "https://raon.krafton.ai/en/docs/codex",
+        "https://raon.krafton.ai/en/terms"
+      ],
+      "card_required": false,
+      "offering": "KRAFTON's free text generation API preview",
+      "limits": "Per-minute requests allowance: see your account for values per organization\n\nCreate a key in the Raon console after signing in with a supported account. The preview end date is unpublished. The console's Capacity page shows your organization's request and input/output token limits.",
+      "quotas": [
+        {
+          "unit": "requests",
+          "period": "minute",
+          "scope": "organization",
+          "state": "account-specific",
+          "source": "https://raon.krafton.ai/en/docs/rate-limits",
+          "quote": "Your current limits are on the console's Capacity page.",
+          "reviewed_on": "2026-11-30",
+          "amount": null
+        }
+      ],
+      "free_part": "models",
+      "models": [],
+      "api": {
+        "base_url": "https://raon-api.krafton.ai/v1",
+        "key_url": "https://raon-console.krafton.ai/",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "raon-1-mini"
+        ],
+        "anthropic_base_url": "https://raon-api.krafton.ai",
+        "note": "The API supports Chat Completions, Responses and Messages."
+      },
+      "data_use": {
+        "trains": "yes",
+        "quote": "For Free Use, Krafton may pseudonymize inputs and outputs and use them for AI model research and development, training and improvement, service quality improvement, and new service development.",
+        "url": "https://raon.krafton.ai/en/terms"
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-11-30",
+        "source": "https://raon.krafton.ai/en/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://raon.krafton.ai/en/docs",
+        "keywords": [
+          "The model is free for a limited time",
+          "raon-1-mini"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-11-30",
+      "last_verified": "2026-11-30",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 69,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "KRAFTON Raon",
+        "models": [],
+        "ids": [
+          "raon-1-mini"
+        ],
+        "what": "KRAFTON's free text generation API preview",
+        "limits": "Per-minute requests allowance: see your account for values per organization\n\nCreate a key in the Raon console after signing in with a supported account. The preview end date is unpublished. The console's Capacity page shows your organization's request and input/output token limits.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "api-free-tier"
+        },
+        "flags": [
+          "nocard",
+          "claude"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/krafton-raon/"
+    },
+    {
+      "id": "lg-exaone",
+      "name": "LG AI Research EXAONE",
+      "category": "api-free-tier",
+      "url": "https://docs.exaone.ai/en/docs/overview",
+      "source_urls": [
+        "https://docs.exaone.ai/en/docs/changelog",
+        "https://docs.exaone.ai/en/docs/k-exaone-2.5",
+        "https://docs.exaone.ai/en/docs/rate-limits",
+        "https://docs.exaone.ai/en/terms/terms-of-service"
+      ],
+      "card_required": false,
+      "offering": "Free non-commercial API from LG AI Research",
+      "limits": "Requests allowance: see your account for values (period not published) per account\n\nSign in and create an API key. The rate-limit docs describe response headers and a higher daily limit for users who opt in to data use for training. They do not publish a plan-wide numeric cap or a free end date.",
+      "quotas": [
+        {
+          "unit": "requests",
+          "scope": "account",
+          "state": "account-specific",
+          "source": "https://docs.exaone.ai/en/docs/rate-limits",
+          "quote": "You can check your remaining usage through Rate limit Headers included in each response.",
+          "reviewed_on": "2026-11-30",
+          "amount": null,
+          "period": null
+        }
+      ],
+      "free_part": "models",
+      "models": [
+        {
+          "family": "k-exaone-2.5"
+        }
+      ],
+      "api": {
+        "base_url": "https://api.exaone.ai/v1",
+        "key_url": "https://docs.exaone.ai/en/docs/overview",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "k-exaone_v2.5"
+        ],
+        "model_bindings": {
+          "k-exaone_v2.5": {
+            "family": "k-exaone-2.5",
+            "source": "https://docs.exaone.ai/en/docs/k-exaone-2.5",
+            "quote": "model string k-exaone_v2.5"
+          }
+        },
+        "note": "Copy the exact ID with its underscore. The EXAONE Tabular endpoint serves structured-data prediction."
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-11-30",
+        "source": "https://docs.exaone.ai/en/terms/terms-of-service",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://docs.exaone.ai/en/docs/changelog",
+        "keywords": [
+          "This service is currently available free of charge",
+          "K-EXAONE 2.5"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-11-30",
+      "last_verified": "2026-11-30",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 65,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "LG AI Research EXAONE",
+        "models": [
+          "k-exaone-2.5"
+        ],
+        "ids": [
+          "k-exaone_v2.5"
+        ],
+        "what": "Free non-commercial API from LG AI Research",
+        "limits": "Requests allowance: see your account for values (period not published) per account\n\nSign in and create an API key. The rate-limit docs describe response headers and a higher daily limit for users who opt in to data use for training. They do not publish a plan-wide numeric cap or a free end date.",
+        "why": "",
+        "access": "",
+        "modelAccess": {
+          "k-exaone-2.5": ""
+        },
+        "section": {
+          "id": "api-free-tier"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/lg-exaone/"
+    },
+    {
+      "id": "evot",
+      "name": "Evot",
+      "category": "agent-cli",
+      "url": "https://evot.ai/",
+      "source_urls": [
+        "https://auto.evot.ai/legal/terms",
+        "https://auto.evot.ai/legal/privacy",
+        "https://github.com/evotai/evot"
+      ],
+      "card_required": false,
+      "offering": "Terminal coding agent with hosted inference",
+      "limits": "Requests allowance: amount not published (period not published) per account\n\nSign in with GitHub or Google for hosted inference. The provider sets rate and concurrency limits and can rotate the catalog. It has not published the free model list or numeric limits.",
+      "quotas": [
+        {
+          "unit": "requests",
+          "scope": "account",
+          "source": "https://auto.evot.ai/legal/terms",
+          "quote": "Evot Free — our shared free pool, within rate and concurrency limits.",
+          "reviewed_on": "2026-11-30",
+          "amount": null,
+          "period": null
+        }
+      ],
+      "free_part": "unnamed",
+      "models": [],
+      "data_use": {
+        "trains": "unknown",
+        "quote": "Upstream providers receive what they need to generate a reply. That hop is governed by their own terms and privacy policies",
+        "url": "https://auto.evot.ai/legal/terms"
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-11-30",
+        "source": "https://auto.evot.ai/legal/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://auto.evot.ai/legal/terms",
+        "keywords": [
+          "our shared free pool",
+          "Evot Free is free within its limits"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-11-30",
+      "last_verified": "2026-11-30",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 95,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "Evot",
+        "models": [],
+        "ids": [],
+        "what": "Terminal coding agent with hosted inference",
+        "limits": "Requests allowance: amount not published (period not published) per account\n\nSign in with GitHub or Google for hosted inference. The provider sets rate and concurrency limits and can rotate the catalog. It has not published the free model list or numeric limits.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "agent-cli"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/evot/"
+    },
+    {
+      "id": "gonka-broker",
+      "name": "Gonka Broker",
+      "category": "api-free-tier",
+      "url": "https://gonkabroker.com/free-llm-api/",
+      "source_urls": [
+        "https://gonkabroker.com/free-llm-api/",
+        "https://docs.gonkabroker.com/guides/billing-and-deposits/",
+        "https://docs.gonkabroker.com/reference/limits-and-quotas/",
+        "https://docs.gonkabroker.com/reference/supported-models/",
+        "https://app.gonkabroker.com/terms-of-service"
+      ],
+      "card_required": false,
+      "offering": "Monthly inference credit on the Gonka network",
+      "limits": "Advertised minimum at grant-time model prices: 1,000,000 tokens/month per account. renewed on the 1st of each calendar month\n\nActivate the grant by verifying a mobile number by SMS. Free funds are spent first and expire at renewal. Free-only accounts have a lower request rate shown in the dashboard. The catalog charges its per-model rates against the allowance.",
+      "quotas": [
+        {
+          "amount": 1000000.0,
+          "unit": "tokens",
+          "period": "month",
+          "scope": "account",
+          "label": "Advertised minimum at grant-time model prices",
+          "reset": "renewed on the 1st of each calendar month",
+          "source": "https://gonkabroker.com/free-llm-api/",
+          "quote": "Yes. Every account gets the monthly free tier: at least 1M tokens of any model in the catalog, renewed on the 1st of each calendar month, no credit card.",
+          "value_phrase": "at least 1M tokens",
+          "period_quote": "monthly free tier",
+          "reviewed_on": "2026-11-30"
+        }
+      ],
+      "free_part": "sum",
+      "models": [],
+      "api": {
+        "base_url": "https://proxy.gonkabroker.com/v1",
+        "key_url": "https://app.gonkabroker.com/signup",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "MiniMaxAI/MiniMax-M2.7",
+          "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "zai-org/GLM-5.3-Flash"
+        ],
+        "anthropic_base_url": "https://proxy.gonkabroker.com",
+        "note": "Create a dashboard API key after activation. The catalog also includes an embedding model."
+      },
+      "data_use": {
+        "trains": "unknown",
+        "quote": "We do not store inference prompts, model outputs, or any content of inference requests, as all inference is performed externally by Gonka.ai.",
+        "url": "https://app.gonkabroker.com/privacy-policy"
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-11-30",
+        "source": "https://app.gonkabroker.com/terms-of-service",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://gonkabroker.com/free-llm-api/",
+        "keywords": [
+          "at least 1M tokens of any model",
+          "no credit card"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-11-30",
+      "last_verified": "2026-11-30",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 87,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "Gonka Broker",
+        "models": [],
+        "ids": [
+          "MiniMaxAI/MiniMax-M2.7",
+          "deepseek-ai/DeepSeek-V4-Flash-0731",
+          "zai-org/GLM-5.3-Flash"
+        ],
+        "what": "Monthly inference credit on the Gonka network",
+        "limits": "Advertised minimum at grant-time model prices: 1,000,000 tokens/month per account. renewed on the 1st of each calendar month\n\nActivate the grant by verifying a mobile number by SMS. Free funds are spent first and expire at renewal. Free-only accounts have a lower request rate shown in the dashboard. The catalog charges its per-model rates against the allowance.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "api-free-tier"
+        },
+        "flags": [
+          "nocard",
+          "claude"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/gonka-broker/"
+    },
+    {
+      "id": "vectoree",
+      "name": "Vectoree",
+      "category": "trial",
+      "url": "https://vectoree.ai/",
+      "source_urls": [
+        "https://vectoree.ai/dashboard/login",
+        "https://docs.vectoree.ai/codex",
+        "https://vectoree.ai/terms"
+      ],
+      "card_required": false,
+      "offering": "Welcome credit for an OpenAI-compatible gateway",
+      "limits": "$5 once per account\n\nSign in with the Vectoree CLI and link a project to receive the welcome credit. Model calls use that wallet at the model's prices.",
+      "quotas": [
+        {
+          "amount": 5.0,
+          "unit": "USD",
+          "period": "one-time",
+          "scope": "account",
+          "source": "https://vectoree.ai/dashboard/login",
+          "quote": "$5 welcome credit after CLI login and link",
+          "reviewed_on": "2026-11-30"
+        }
+      ],
+      "free_part": "sum",
+      "models": [],
+      "border": {
+        "left_out": [],
+        "on": "2026-11-30",
+        "source": "https://vectoree.ai/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://vectoree.ai/dashboard/login",
+        "keywords": [
+          "$5 welcome credit after CLI login and link"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-11-30",
+      "last_verified": "2026-11-30",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 105,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "Vectoree",
+        "models": [],
+        "ids": [],
+        "what": "Welcome credit for an OpenAI-compatible gateway",
+        "limits": "$5 once per account\n\nSign in with the Vectoree CLI and link a project to receive the welcome credit. Model calls use that wallet at the model's prices.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "trial"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/vectoree/"
+    },
+    {
+      "id": "qiniu-conatus",
+      "name": "Qiniu Cloud Conatus",
+      "category": "api-free-tier",
+      "url": "https://www.qiniu.com/ai/free-models/conatus-2026",
+      "source_urls": [
+        "https://www.qiniu.com/ai/free-models/conatus-2026",
+        "https://developer.qiniu.com/aitokenapi/13462/aitoken-use-faq",
+        "https://developer.qiniu.com/aitokenapi/13255/verify-real-name",
+        "https://developer.qiniu.com/aitokenapi/13390/chat-completions"
+      ],
+      "card_required": false,
+      "offering": "Free chat API for verified mainland China accounts",
+      "limits": "100,000,000 tokens/day per account; for `qiniu/conatus-free`. 免费额度于每日 00:00（北京时间）重置\n\n1,000,000,000 tokens/day per account (After a single settled top-up above CNY 100); for `qiniu/conatus-free`. 免费额度于每日 00:00（北京时间）重置\n\nComplete real-name verification before calling Conatus. Input and output, including cached input, share the daily account quota across all API keys. Calls stop when the quota is spent. The promotion has no paid overage.",
+      "quotas": [
+        {
+          "amount": 100000000.0,
+          "unit": "tokens",
+          "period": "day",
+          "scope": "account",
+          "reset": "免费额度于每日 00:00（北京时间）重置",
+          "source": "https://www.qiniu.com/ai/free-models/conatus-2026",
+          "quote": "已认证用户默认为每日 1 亿 Token",
+          "model_ids": [
+            "qiniu/conatus-free"
+          ],
+          "reviewed_on": "2026-11-30"
+        },
+        {
+          "amount": 1000000000.0,
+          "unit": "tokens",
+          "period": "day",
+          "scope": "account",
+          "condition": "After a single settled top-up above CNY 100",
+          "condition_quote": "任意一笔大于 100 元且已到账的充值（多笔不累计）",
+          "reset": "免费额度于每日 00:00（北京时间）重置",
+          "source": "https://www.qiniu.com/ai/free-models/conatus-2026",
+          "quote": "任意一笔大于 100 元且已到账的充值（多笔不累计）后提升至每日 10 亿 Token",
+          "value_phrase": "每日 10 亿 Token",
+          "model_ids": [
+            "qiniu/conatus-free"
+          ],
+          "reviewed_on": "2026-11-30"
+        }
+      ],
+      "free_part": "models",
+      "models": [],
+      "api": {
+        "base_url": "https://api.qnaigc.com/v1",
+        "key_url": "https://portal.qiniu.com/",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "qiniu/conatus-free"
+        ],
+        "model_access": {
+          "qiniu/conatus-free": {
+            "source": "https://www.qiniu.com/ai/free-models/conatus-2026",
+            "until": "2026-12-31T23:59:00+08:00"
+          }
+        },
+        "no_family_ids": [
+          "qiniu/conatus-free"
+        ],
+        "note": "Conatus is an anonymous blend of models. Use its exact public API ID."
+      },
+      "border": {
+        "served": [
+          "CN"
+        ],
+        "on": "2026-11-30",
+        "source": "https://developer.qiniu.com/aitokenapi/13462/aitoken-use-faq",
+        "quote": "目前AI产品仅支持中国大陆账号使用，暂不支持海外账号。",
+        "read": "quote",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://www.qiniu.com/ai/free-models/conatus-2026",
+        "keywords": [
+          "qiniu/conatus-free",
+          "届时停止调用服务"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "catalog": "https://api.qnaigc.com/v1/models",
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-11-30",
+      "last_verified": "2026-11-30",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 92,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "Qiniu Cloud Conatus",
+        "models": [],
+        "ids": [
+          "qiniu/conatus-free"
+        ],
+        "what": "Free chat API for verified mainland China accounts",
+        "limits": "100,000,000 tokens/day per account; for `qiniu/conatus-free`. 免费额度于每日 00:00（北京时间）重置\n\n1,000,000,000 tokens/day per account (After a single settled top-up above CNY 100); for `qiniu/conatus-free`. 免费额度于每日 00:00（北京时间）重置\n\nComplete real-name verification before calling Conatus. Input and output, including cached input, share the daily account quota across all API keys. Calls stop when the quota is spent. The promotion has no paid overage.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "api-free-tier"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "access_labels": {
+        "offer": "",
+        "models": {},
+        "ids": {
+          "qiniu/conatus-free": "free until 2026-12-31 23:59+08:00"
+        }
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/qiniu-conatus/"
     }
   ],
   "countries": [
@@ -21776,7 +22352,9 @@
       "alibaba-model-studio",
       "bazaarlink",
       "inferbase",
+      "lg-exaone",
       "nous-portal",
+      "krafton-raon",
       "iteracompute",
       "regolo",
       "token-harbor",
@@ -21794,6 +22372,7 @@
       "the-grid",
       "agnes-ai",
       "dahl-inference",
+      "gonka-broker",
       "moark",
       "sarvam",
       "zro",
@@ -21805,6 +22384,7 @@
       "freeinference",
       "hpc-ai",
       "fireworks-ai",
+      "qiniu-conatus",
       "logfare",
       "routerplex",
       "wallaby",
@@ -21856,7 +22436,9 @@
       "alibaba-model-studio",
       "bazaarlink",
       "inferbase",
+      "lg-exaone",
       "nous-portal",
+      "krafton-raon",
       "iteracompute",
       "regolo",
       "token-harbor",
@@ -21873,6 +22455,7 @@
       "the-grid",
       "agnes-ai",
       "dahl-inference",
+      "gonka-broker",
       "moark",
       "sarvam",
       "zro",
@@ -21884,6 +22467,7 @@
       "freeinference",
       "hpc-ai",
       "fireworks-ai",
+      "qiniu-conatus",
       "logfare",
       "routerplex",
       "wallaby",
@@ -21924,11 +22508,13 @@
       "zai-glm",
       "vercel-ai-gateway",
       "inferbase",
+      "krafton-raon",
       "token-harbor",
       "amd-token-factory",
       "opper",
       "cheapllm-shop",
       "the-grid",
+      "gonka-broker",
       "moark",
       "freeinference",
       "fireworks-ai",
@@ -21957,7 +22543,9 @@
       "alibaba-model-studio",
       "bazaarlink",
       "inferbase",
+      "lg-exaone",
       "nous-portal",
+      "krafton-raon",
       "iteracompute",
       "regolo",
       "token-harbor",
@@ -21974,6 +22562,7 @@
       "the-grid",
       "agnes-ai",
       "dahl-inference",
+      "gonka-broker",
       "moark",
       "sarvam",
       "zro",
@@ -21985,6 +22574,7 @@
       "freeinference",
       "hpc-ai",
       "fireworks-ai",
+      "qiniu-conatus",
       "logfare",
       "routerplex",
       "wallaby",
@@ -22668,6 +23258,12 @@
       "family": "intern-s2-preview-35b",
       "rows": [
         "aihubmix"
+      ]
+    },
+    {
+      "family": "k-exaone-2.5",
+      "rows": [
+        "lg-exaone"
       ]
     },
     {
@@ -24745,17 +25341,6 @@
       "checked_on": "2026-09-17",
       "reason": "The plans page gives the default Standard plan \"free, light daily access\", with pay-as-you-go beyond \"the daily limit\", and the table on the same page describes Standard as \"Continuous access with PAYG\" with \"No refreshes, pay only for what you use\". No figure for the free access appears on any page read. The keyless catalog prices all 35 rows and opens four to the lowest access tier — GLM-4.5-Air, Gemma 4 26B A4B, gpt-oss-20b and Llama 3.3 70B — the rest needing a higher one.",
       "reopen_if": "io.net publishes the Standard plan's daily free allowance with a figure.",
-      "current": true
-    },
-    {
-      "domains": [
-        "qiniu.com",
-        "qnaigc.com"
-      ],
-      "name": "Qiniu AI inference (七牛云)",
-      "checked_on": "2026-09-17",
-      "reason": "New AI-inference users get a one-time package — 注册有奖活动：现在注册 qiniu.com/ai 开发者账号，立即获得 300万免费 Token 资源包, three million tokens counted at DeepSeek-V3.1's input price — issued after the first billed usage (使用服务并产生计费后自动发放). Two walls keep it off. The API FAQ says 目前AI产品仅支持中国大陆账号使用，暂不支持海外账号 — the AI products take mainland-China accounts only, not overseas ones — and a new user has a 24-hour grace period (24 小时免认证体验期) before real-name verification is required: the mainland real-name account this list does not carry, as for Baidu Qianfan and Volcengine.",
-      "reopen_if": "Qiniu opens AI inference to accounts outside mainland China without real-name verification.",
       "current": true
     },
     {
