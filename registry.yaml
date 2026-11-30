@@ -1567,8 +1567,7 @@ entries:
   - family: nemotron-3.5-super-vl-120b-a12b
     aa_model: nemotron-3-5-super-vl
   - family: step-5-preview-600b-a27b
-    tier: strong
-    aa_model: step-5
+    aa_auto: false
   - family: minimax-m3.1-flash
     tier: notable
     aa_model: minimax-m3-1-flash

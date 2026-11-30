@@ -17,10 +17,8 @@
 # chat completions; codex/litellm.config.toml is Codex's profile for this
 # file.
 #
-# Or ask for a group instead of a model: free/strong or free/nokey pool every
-# lane of that tier, and a call falls back down that order when a lane runs
-# out of quota or has no key set here — set only the keys you have, and a lane
-# without one is skipped.
+# Or ask for a group instead of a model: free/nokey pools its eligible lanes —
+# set only the keys you have, and a lane without one is skipped.
 # Left out: Kilo Code — its keyless lane answers only a call with no Authorization header, and LiteLLM sends one on every call.
 # Left out: VLM Run Gateway — its keyless lane answers only a call with no Authorization header, and LiteLLM sends one on every call.
 # Left out: OVHcloud AI Endpoints — its keyless lane answers only a call with no Authorization header, and LiteLLM sends one on every call.
@@ -1975,17 +1973,6 @@ model_list:
   model_info:
     access: requires $15 one-time top-up
     source: https://docs.together.ai/docs/billing-credits
-- model_name: free/strong
-  litellm_params:
-    model: openai/stepfun-ai/step-5-preview
-    api_base: https://integrate.api.nvidia.com/v1
-    api_key: os.environ/NVIDIA_NIM_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    allowed_fails_policy:
-      AuthenticationErrorAllowedFails: 0
-      InternalServerErrorAllowedFails: 0
-      RateLimitErrorAllowedFails: 0
 - model_name: free/nokey
   litellm_params:
     model: openai/poolside/laguna-xs-2.1
@@ -2033,6 +2020,3 @@ model_list:
 router_settings:
   routing_strategy: simple-shuffle
   num_retries: 3
-  fallbacks:
-  - free/strong:
-    - free/nokey

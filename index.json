@@ -3379,11 +3379,6 @@
       "free_part": "models",
       "models": [
         {
-          "family": "step-5-preview-600b-a27b",
-          "tier": "strong",
-          "aa_model": "step-5"
-        },
-        {
           "family": "minimax-m3.1-flash",
           "tier": "notable",
           "aa_model": "minimax-m3-1-flash"
@@ -3438,6 +3433,10 @@
         },
         {
           "family": "nemotron-3.5-bolt-e4b"
+        },
+        {
+          "family": "step-5-preview-600b-a27b",
+          "aa_auto": false
         }
       ],
       "api": {
@@ -3593,8 +3592,7 @@
           "id": "api-free-tier"
         },
         "flags": [
-          "nocard",
-          "strong"
+          "nocard"
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/"
@@ -22612,14 +22610,6 @@
   },
   "models": [
     {
-      "family": "step-5-preview-600b-a27b",
-      "rows": [
-        "nvidia-nim"
-      ],
-      "tier": "strong",
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/step-5-preview-600b-a27b/"
-    },
-    {
       "family": "deepseek-v4.1-flash-1017",
       "rows": [
         "freebuff",
@@ -23673,6 +23663,13 @@
         "nous-portal"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/step-3.7-flash/"
+    },
+    {
+      "family": "step-5-preview-600b-a27b",
+      "rows": [
+        "nvidia-nim"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/step-5-preview-600b-a27b/"
     },
     {
       "family": "swe-1.6",

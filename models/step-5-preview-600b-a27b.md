@@ -11,7 +11,7 @@ crumb: step-5-preview-600b-a27b
 
 # Where step-5-preview-600b-a27b is free
 
-**One row on the list serves `step-5-preview-600b-a27b` free:** NVIDIA NIM (build.nvidia.com). It asks for no card. The provider's last scheduled probe was on 2026-11-30; its offer is rechecked twice a week. It measures **strong**: within 25 points of the top of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/step-5).
+**One row on the list serves `step-5-preview-600b-a27b` free:** NVIDIA NIM (build.nvidia.com). It asks for no card. The provider's last scheduled probe was on 2026-11-30; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
