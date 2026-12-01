@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'flint-v1.0 free: 4 providers, limits and ids, provider probes 2026-11-30'
-description: flint-v1.0 is served free by opencode, OpenRouter (free models), Kilo Code and AIHubMix (free models). None asks for a card; Kilo Code answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'flint-v1.0 free: 5 providers, limits and ids, provider probes 2026-11-30'
+description: flint-v1.0 is served free by opencode, OpenRouter (free models), Kilo Code, AIHubMix (free models) and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at all. Each one's limits in the vendor's words, the ids to call and the…
 permalink: /models/flint-v1.0/
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-01
 crumb: flint-v1.0
 ---
 
@@ -11,7 +11,7 @@ crumb: flint-v1.0
 
 # Where flint-v1.0 is free
 
-**4 rows on the list serve `flint-v1.0` free:** opencode, OpenRouter (free models), Kilo Code and AIHubMix (free models). None asks for a card; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-11-30; their offers are rechecked twice a week.
+**5 rows on the list serve `flint-v1.0` free:** opencode, OpenRouter (free models), Kilo Code, AIHubMix (free models) and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-11-30; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -94,6 +94,30 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://aihubmix.com`
 - Codex CLI: [`configs/codex/aihubmix.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/aihubmix.config.toml) — copy it to `~/.codex/`, then `codex -p aihubmix -m flint-v1.0-free`; set up on the lane by the vendor's own page, <https://docs.aihubmix.com/en/api/Codex-CLI>: "Connect AIHubMix in Codex (CLI and desktop app)"
 - Callable ids: `flint-v1.0-free`
+
+### [Vercel AI Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/)
+
+🧭 Aggregators (one key, many providers) · card required · last probe 2026-11-30 · listed since 2026-12-01
+
+OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: Gateway credit: $5/month per team
+
+Free credit rate limits: Requests allowance: amount not published (period not published); scope not published (Limits apply per model.)
+
+A team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Credit spends at provider list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, "Every request needs one, including BYOK requests."
+
+</details>
+
+- Base URL: `https://ai-gateway.vercel.sh/v1`
+- Key: `VERCEL_AI_GATEWAY_API_KEY` — get one at <https://vercel.com/dashboard/ai-gateway/api-keys>
+- Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://ai-gateway.vercel.sh`
+- Codex CLI: [`configs/codex/vercel-ai-gateway.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/vercel-ai-gateway.config.toml) — copy it to `~/.codex/`, then `codex -p vercel-ai-gateway -m recursive/flint-v1.0`; Codex's base is `https://ai-gateway.vercel.sh/codex/v1`; set up on the lane by the vendor's own page, <https://vercel.com/docs/ai-gateway/coding-agents/openai-codex>: "Point Codex at its own compatibility endpoint"
+- Callable ids: `recursive/flint-v1.0`
+- What you send may be used to train or improve models unless you turn that off ([the vendor's words](https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training)).
 
 ---
 

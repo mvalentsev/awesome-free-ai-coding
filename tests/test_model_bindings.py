@@ -5,7 +5,7 @@ import httpx
 import pytest
 import respx
 
-from freetier_radar.models import Entry, expire_entries, family_access
+from freetier_radar.models import Entry, expire_entries, family_access, load_registry, save_registry
 from freetier_radar.prober import ProbeStatus, probe_entry
 
 
@@ -110,6 +110,30 @@ def test_a_binding_for_an_unknown_id_is_refused():
     raw['api']['model_bindings']['typo-free']=raw['api']['model_bindings'].pop('science-free')
     with pytest.raises(ValidationError,match='model_bindings'):
         Entry.model_validate(raw)
+
+
+@respx.mock
+async def test_catalog_binding_inherits_the_probe_without_losing_its_lane(tmp_path):
+    raw = entry(client=True).model_dump(mode='json', exclude_none=True)
+    raw['probe']['lane'] = 'free'
+    raw['client_lane']['model_bindings']['science-free'] = {
+        'family': 'science-397b', 'read': 'catalog', 'quote': 'Science stable 397B',
+    }
+    bound = Entry.model_validate(raw)
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [bound])
+    assert bound.probe.endpoint not in path.read_text().split('model_bindings:')[1].split('probe:')[0]
+    [stored] = load_registry(path)
+    assert stored.client_lane.model_bindings['science-free'].source == stored.probe.endpoint
+    model = {'id': 'science-free', 'pricing': {'prompt': '0', 'completion': '0'}}
+    catalog = respx.get(stored.probe.endpoint).respond(200, json={
+        'free': [{**model, 'description': 'Science stable 397B'}],
+        'data': [{**model, 'description': 'Different paid variant'}],
+    })
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, stored, attempts=1)
+    assert result.status is ProbeStatus.PASS, result.detail
+    assert catalog.call_count == 1
 
 
 @pytest.mark.parametrize('change',['none','identity','other-row','duplicate'])

@@ -1764,6 +1764,27 @@ class Entry(BaseModel):
             bound[i] = {**quotas[i], "source": source}
         return {**data, "probe": probe, "quotas": bound}
 
+    @model_validator(mode="before")
+    @classmethod
+    def _inherited_catalog_binding_sources(cls, data):
+        if not isinstance(data, dict) or "probe" not in data:
+            return data
+        for field in ("api", "client_lane"):
+            lane = data.get(field)
+            if not isinstance(lane, dict) or not isinstance(bindings := lane.get("model_bindings"), dict):
+                continue
+            to_bind = {mid: binding for mid, binding in bindings.items()
+                       if isinstance(binding, dict) and binding.get("read") == "catalog"
+                       and "source" not in binding}
+            if to_bind:
+                probe = Probe.model_validate(data["probe"])
+                if not probe.model_catalog:
+                    raise ValueError("a catalog model binding needs a source or a probe catalog")
+                bound = {mid: {**binding, "source": probe.model_catalog}
+                         for mid, binding in to_bind.items()}
+                data = {**data, "probe": probe, field: {**lane, "model_bindings": bindings | bound}}
+        return data
+
     @model_validator(mode="after")
     def _quota_catalog_is_bound_to_the_lane(self) -> Entry:
         for quota in self.quotas:
@@ -2609,6 +2630,11 @@ def _row_payload(e: Entry) -> dict:
         for mid, limits in e.api.model_limits.items():
             if limits.read == "catalog":
                 row["api"]["model_limits"][mid].pop("source", None)
+    if lane := e.api or e.client_lane:
+        field = "api" if e.api else "client_lane"
+        for mid, binding in lane.model_bindings.items():
+            if binding.read == "catalog" and binding.source == e.probe.model_catalog:
+                del row[field]["model_bindings"][mid]["source"]
     if e.page_catalog:
         if e.models != e.page_catalog.published() or e.newcomers != e.page_catalog.waiting():
             raise ValueError("page_catalog derived models/newcomers diverged before saving")

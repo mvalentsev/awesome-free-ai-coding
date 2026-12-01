@@ -426,6 +426,14 @@ def _catalog_requirement_fields(root: Path) -> tuple[str, ...]:
     return ('probe.catalog_requirements',) if 'catalog_requirements' in Probe.model_fields else ()
 
 
+def _catalog_binding_source(root: Path) -> tuple[str, ...]:
+    endpoint = 'https://vendor.example/models'
+    raw = {'probe': {'type': 'api-models', 'endpoint': endpoint},
+           'api': {'model_bindings': {'vendor/model': {'read': 'catalog'}}}}
+    bound = Entry._inherited_catalog_binding_sources(raw)
+    return ('inherits',) if bound['api']['model_bindings']['vendor/model'].get('source') == endpoint else ()
+
+
 def _native_audio_policy(root: Path) -> tuple[str, ...]:
     from .prober import _is_free
     models = [{'types': kind, 'pricing': {'input': 0, 'output': 0},
@@ -642,6 +650,9 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r"Set `read: (catalog)` to bind identity text to that exact ID",
           lambda root: tuple(value for value in ModelBinding.model_fields['read'].annotation.__args__ if value == 'catalog'),
           "quotes.model_binding_changes; exact-ID identity, other-row quote and duplicate-row HTTP controls in tests/test_model_bindings.py"),
+    Claim("CONTRIBUTING.md", r"The binding (inherits) the row's probe catalog when `source` is omitted",
+          _catalog_binding_source,
+          "models.Entry._inherited_catalog_binding_sources; registry round-trip and named lane HTTP control in tests/test_model_bindings.py"),
     Claim("CONTRIBUTING.md", r"`api\.(model_bindings)\[ID\]` or `client_lane\.(model_bindings)\[ID\]`",
           lambda root: tuple("model_bindings" for kind in (ApiInfo, ClientLane) if "model_bindings" in kind.model_fields),
           "models.entry_id_family; tests/test_model_bindings.py covers HTTP identity drift, distinct gateways, model pages and expiry"),

@@ -1,9 +1,10 @@
 from datetime import date
 
 import httpx
+import pytest
 import respx
 
-from freetier_radar.models import ClientLane, DataUse, Entry
+from freetier_radar.models import ApiInfo, ClientLane, CodexRoute, DataUse, Entry
 from freetier_radar.quotes import check_entries, flatten, page_texts, quote_found, quotes_in, row_quotes
 
 
@@ -76,6 +77,30 @@ def test_the_data_use_quote_is_checked_on_the_page_it_names():
     assert "https://vendor.example/privacy" in row_urls(entry)
 
 
+@pytest.mark.parametrize(('status', 'body', 'unverified'), [
+    (200, 'Terms have changed', False),
+    (503, '', True),
+])
+@respx.mock
+async def test_explicit_training_and_codex_sources_cannot_be_vouched_for_by_other_pages(status, body, unverified):
+    entry = quoted_entry('No other quotes')
+    entry.data_use = DataUse(trains='no', quote='We never train on what you send',
+                             url='https://vendor.example/privacy')
+    entry.api = ApiInfo(base_url='https://vendor.example/v1', model_ids=['vendor/model'],
+                        codex=CodexRoute(base_url='https://vendor.example/codex/v1',
+                                         source='https://vendor.example/setup',
+                                         quote='Point Codex at this endpoint'))
+    respx.get(entry.probe.endpoint).respond(200, text=entry.data_use.quote + '. ' + entry.api.codex.quote)
+    respx.get(entry.source_urls[0]).respond(200, text='Free plan')
+    for source in (entry.data_use.url, entry.api.codex.source):
+        respx.get(source).respond(status, text=body)
+    async with httpx.AsyncClient() as client:
+        missing, _ = await check_entries([entry], client)
+    assert [(m.field, m.unverified) for m in missing] == [
+        ('data_use.quote', unverified), ('api.codex.quote', unverified),
+    ]
+
+
 def test_typography_does_not_hide_a_quote_that_is_there():
     """The vendor's page has markdown emphasis, an em dash, a curly apostrophe
     and a non-breaking space; the row has plain ASCII. Same words."""
@@ -111,6 +136,12 @@ def test_a_quote_joined_across_an_ellipsis_is_checked_fragment_by_fragment():
     page = flatten("Pick a chat model marked free in the catalog. This step checks the gateway works on a zero balance.")
     assert quote_found("Pick a chat model marked free … checks the gateway works on a zero balance", [page])
     assert not quote_found("Pick a chat model marked free … and your prompts are never stored", [page])
+
+
+def test_short_explicit_quotes_still_need_to_be_present():
+    assert quote_found('Big Pickle', ['the list includes big pickle'])
+    assert not quote_found('Big Pickle', ['the list includes a different model'])
+    assert not quote_found('free … quota', ['the list offers neither'])
 
 
 @respx.mock

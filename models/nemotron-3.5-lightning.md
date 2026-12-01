@@ -3,7 +3,7 @@ layout: default
 title: 'nemotron-3.5-lightning free: 10 providers, limits and ids, provider probes 2026-11-30'
 description: nemotron-3.5-lightning is served free by opencode, OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), Freebuff, Cline, AIHubMix (free models), Vercel AI Gateway and BazaarLink. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no…
 permalink: /models/nemotron-3.5-lightning/
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-01
 crumb: nemotron-3.5-lightning
 ---
 
@@ -191,7 +191,7 @@ OpenAI-compatible model gateway with recurring free credit after adding a paymen
 
 Free credit rate limits: Requests allowance: amount not published (period not published); scope not published (Limits apply per model.)
 
-A team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Credit spends at provider list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced model routes remain a separate free mode and do not spend that balance. Use their exact free IDs: a similarly named route without its free suffix can be metered.
+A team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Credit spends at provider list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, "Every request needs one, including BYOK requests."
 
 </details>
 

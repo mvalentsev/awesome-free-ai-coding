@@ -73,7 +73,7 @@ async def test_protocol_labels_do_not_withdraw_a_documented_chat_id(endpoints, e
     configured.api.openai_compatible = True
     async with httpx.AsyncClient(transport=httpx.MockTransport(lambda request: httpx.Response(200, json=body))) as client:
         result = await probe_entry(client, configured, attempts=1, today=date(2026, 11, 8))
-    assert result.status is (ProbeStatus.STALE_IDS if expected_gap else ProbeStatus.PASS)
+    assert result.status is (ProbeStatus.INCONCLUSIVE if expected_gap else ProbeStatus.PASS)
 
 
 @pytest.mark.asyncio

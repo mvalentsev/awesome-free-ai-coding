@@ -270,7 +270,7 @@ requires-dist = [
 dev = [
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-asyncio", specifier = ">=1.4.1" },
-    { name = "respx", specifier = ">=0.21" },
+    { name = "respx", specifier = ">=0.22" },
 ]
 
 [[package]]

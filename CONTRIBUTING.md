@@ -421,6 +421,7 @@ the router chooses the model; automatic routes stay outside measured model pools
 `api.model_bindings[ID]` or `client_lane.model_bindings[ID]`, with `family`,
 `source`, `quote` and an optional `target` model-card link on that source.
 Set `read: catalog` to bind identity text to that exact ID in a JSON catalog.
+The binding inherits the row's probe catalog when `source` is omitted.
 The exact ID must already be listed. Its source text and link are checked again
 by the probe and review collector. The binding applies only to that row;
 another gateway can serve a different variant under the same short ID.

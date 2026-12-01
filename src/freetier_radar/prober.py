@@ -64,7 +64,8 @@ class ProbeResult:
 @dataclass(frozen=True)
 class _CatalogIds:
     detail: str
-    none_backed: bool
+    has_backed_id: bool
+    has_configured_id: bool
 
 
 def _catalog_note_status(entry: Entry, available: bool) -> ProbeStatus:
@@ -124,11 +125,13 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
         if stop is not None:
             return stop
     detail = check_content(resp, entry, today=today)
-    if (detail is not None and entry.probe.type is ProbeType.API_MODELS
+    api_ids = _catalog_ids(resp, entry) if entry.probe.type is ProbeType.API_MODELS else None
+    if (detail is not None and api_ids is not None
             and _catalog_note_status(entry, False) is ProbeStatus.INCONCLUSIVE):
-        ids = _catalog_ids(resp, entry)
-        if ids.none_backed:
-            return ProbeResult(ProbeStatus.INCONCLUSIVE, f"{detail} | {ids.detail}")
+        # If the offer itself failed, a missing ID or unconfirmed access terms
+        # need review. A readable catalog can still explicitly end a free offer.
+        if not api_ids.has_configured_id or (entry.probe.catalog_requirements and not api_ids.has_backed_id):
+            return ProbeResult(ProbeStatus.INCONCLUSIVE, f"{detail} | {api_ids.detail}")
     # A catalog that still serves one of the row's families free is a live
     # lane: the families it stopped serving are a Models-column note (the
     # words check_content wrote), not a failure. A lane serving none fails.
@@ -180,54 +183,50 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
         # it names in probe.catalog, fetched now. A catalog that does not
         # answer can remain a note for a credit wallet. An own-key named Free
         # lane needs a backed configured ID before the page earns verification.
-        if entry.probe.type is ProbeType.API_MODELS:
+        status = ProbeStatus.PASS
+        moved = []
+        if api_ids is not None:
             catalog = resp
         elif entry.probe.authenticated_models:
             url = entry.api.base_url.rstrip("/") + "/models"
             catalog, failure = await _fetch_catalog(client, url, attempts, backoff, accept_key_refusal=True)
             if catalog is None:
-                return verdict(ProbeStatus.INCONCLUSIVE, f"authenticated models endpoint {url} {failure}")
-            if entry.api.notice:
-                inventory.append("api.notice: the models endpoint responds; recheck the connection notice")
-            if catalog.status_code == httpx.codes.UNAUTHORIZED:
-                catalog = None  # The page's Free model table still supplies eligibility.
+                status = ProbeStatus.INCONCLUSIVE
+                moved.append(f"authenticated models endpoint {url} {failure}")
+            else:
+                if entry.api.notice:
+                    inventory.append("api.notice: the models endpoint responds; recheck the connection notice")
+                if catalog.status_code == httpx.codes.UNAUTHORIZED:
+                    catalog = None  # The page's Free model table still supplies eligibility.
         elif entry.probe.catalog:
             catalog, failure = _catalog_result(*await read_source(entry.probe.catalog))
             if catalog is None:
-                return verdict(_catalog_note_status(entry, False),
-                               f"api.model_ids could not be checked: catalog "
-                               f"{entry.probe.catalog} {failure}")
+                status = _catalog_note_status(entry, False)
+                moved.append(f"api.model_ids could not be checked: catalog {entry.probe.catalog} {failure}")
         else:
             catalog = None
         if catalog is not None:
-            ids = _catalog_ids(catalog, entry)
+            ids = api_ids or _catalog_ids(catalog, entry)
             if ids.detail:
-                return verdict(_catalog_note_status(entry, not ids.none_backed), ids.detail)
-            gap = codex_endpoint_gap(catalog, entry)
-            if gap:
-                return verdict(ProbeStatus.STALE_IDS, gap)
-        # The Anthropic-format route a row names for Claude Code, asked keyless:
-        # the answer is only whether anything listens at that path.
-        if entry.api and entry.api.anthropic_base_url:
-            missing = await anthropic_route_missing(client, entry, attempts, backoff)
-            if missing:
-                return verdict(ProbeStatus.STALE_IDS, missing)
-        # And the route a keyed row names for Codex CLI, asked the same way; a
-        # row without an account was asked Codex's whole request above.
-        if entry.api and entry.api.model_ids and entry.api.codex and entry.api.key_kind == "own":
-            missing = await codex_route_missing(client, entry, attempts, backoff)
-            if missing:
-                return verdict(ProbeStatus.STALE_IDS, missing)
+                status = _catalog_note_status(entry, ids.has_backed_id)
+                moved.append(ids.detail)
+            elif gap := codex_endpoint_gap(catalog, entry):
+                moved.append(gap)
+        # The connection checks use configured IDs. When their catalog is in
+        # question, the independent source checks still have evidence to read.
+        if not moved and entry.api:
+            if entry.api.anthropic_base_url:
+                moved.append(await anthropic_route_missing(client, entry, attempts, backoff))
+            if (not any(moved) and entry.api.model_ids and entry.api.codex
+                    and entry.api.key_kind == "own"):
+                moved.append(await codex_route_missing(client, entry, attempts, backoff))
         # A key handed to everyone is the vendor's only while the vendor's
         # page prints it — see public_key_unprinted.
         if entry.api and entry.api.public_key:
-            unprinted = await public_key_unprinted(entry, read_source)
-            if unprinted:
-                return verdict(ProbeStatus.STALE_IDS, unprinted)
+            moved.append(await public_key_unprinted(entry, read_source))
         # The data-use sentence (see data_use_moved) and the border (see
         # border_moved) are both read, and both notes kept: one does not answer
         # the other.
-        moved = []
         lane = entry.api or entry.client_lane
         from .client_limits import limit_sources, model_limit_changes
         from .quotes import balance_accesses, balance_changes, model_binding_changes, model_exclusion_changes
@@ -279,8 +278,9 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
             moved.append(await data_use_moved(entry, read_source))
         if entry.border is not None:
             moved.append(await border_moved(client, entry, read_source, attempts, backoff))
-        if any(moved):
-            return verdict(ProbeStatus.STALE_IDS, " | ".join(m for m in moved if m))
+        if findings := " | ".join(note for note in moved if note):
+            return verdict(ProbeStatus.STALE_IDS if status is ProbeStatus.PASS else status,
+                           findings)
         if keyless is not None:
             return verdict(keyless.status)
         return verdict(ProbeStatus.PASS)
@@ -294,10 +294,8 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
     # catalog, so asking costs nothing, and a human is about to edit the row.
     # Page rows are repaired or archived whole — see
     # test_a_dead_offer_outranks_a_catalog_check.
-    if entry.probe.type is ProbeType.API_MODELS:
-        beside = stale_ids(resp, entry)
-        if beside:
-            detail = f"{detail} | {beside}"
+    if api_ids is not None and api_ids.detail:
+        detail = f"{detail} | {api_ids.detail}"
     return ProbeResult(ProbeStatus.FAIL, detail)
 
 
@@ -2347,7 +2345,10 @@ _FOR_A_HUMAN = ("api.model_ids ", "client_lane.model_ids ", "zero-priced ids in 
                 "api.public_key ", "api.notice: ", "authenticated models endpoint ",
                 "keyless ", "public-key ", "anthropic route ", "codex route ",
                 "data_use ", "border: ", "border could ", "api.model_limits ",
-                "api.opencode_output_tokens ")
+                "api.opencode_output_tokens ", "model binding ", "free router ",
+                "routed model ", "quotas[", "remaining free offer:", "page_catalog:",
+                "access:", "remaining_free.access:", "model_access.",
+                "api.model_access.", "client_lane.model_access.", "page_catalog.model_access.")
 
 
 def for_a_human(detail: str) -> str:
@@ -2429,11 +2430,9 @@ def _catalog_ids(catalog: httpx.Response, entry: Entry) -> _CatalogIds:
             if maximum is not None and maximum < budget:
                 notes.append(f"api.opencode_output_tokens {mid}: budget {budget} exceeds output limit {maximum}")
     lane = lane_ids(entry)
-    none_backed = False
-    if lane and lane.model_ids:
-        none_backed = (len(dead) == len(lane.model_ids) if entry.probe.catalog_requirements
-                       else not rows.keys() & set(lane.model_ids))
-    return _CatalogIds(" | ".join(notes), none_backed)
+    return _CatalogIds(" | ".join(notes),
+                       bool(lane and len(dead) < len(lane.model_ids)),
+                       bool(lane and rows.keys() & set(lane.model_ids)))
 
 
 def _successor_hint(wanted: str, catalog: dict[str, dict]) -> str:

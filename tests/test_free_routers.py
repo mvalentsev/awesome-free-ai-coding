@@ -72,10 +72,9 @@ async def test_an_upstream_free_model_cannot_establish_the_owning_router_offer(r
         {'id': 'steady', 'pricing': {'input': 0, 'output': 0}},
         *([router] if router else []),
     ]})
-    if router and router['description'] != QUOTE:
-        respx.get(UPSTREAM).respond(200, json={'data': [
-            {'id': 'lab/science-flash:free', 'pricing': {'input': 0, 'output': 0}},
-        ]})
+    respx.get(UPSTREAM).respond(200, json={'data': [
+        {'id': 'lab/science-flash:free', 'pricing': {'input': 0, 'output': 0}},
+    ]})
     async with httpx.AsyncClient() as client:
         result = await probe_entry(client, entry(), attempts=1, backoff=0, today=DAY)
     assert result.status is ProbeStatus.STALE_MODELS

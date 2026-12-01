@@ -3,7 +3,7 @@ layout: default
 title: 'PLaMo API (Preferred Networks) free tier: limits, free models, verified 2026-11-30'
 description: Preferred Networks model API with a Free plan for eligible users in Japan. Registration and use are limited to adults resident in Japan or Japanese entities. Free inputs and outputs are stored and used for training; personal information must not be submitted. Usage and rate limits apply; the…
 permalink: /providers/plamo/
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-01
 crumb: PLaMo API (Preferred Networks)
 ---
 
@@ -23,7 +23,7 @@ No free model family is currently listed here; callable ids, where the row has t
 
 ## Limits, in the vendor's words
 
-Registration and use are limited to adults resident in Japan or Japanese entities. Free inputs and outputs are stored and used for training; personal information must not be submitted. Usage and rate limits apply; the public limits table does not separate Free-plan amounts. The web-search campaign is a separate allowance.
+Registration and use are limited to adults resident in Japan or Japanese entities. Free inputs and outputs are stored and used for training; personal information must not be submitted. Usage and rate limits apply; the public limits table does not separate Free-plan amounts. Web search and Deep Research are "charged by the number of searches, separately from token charges."
 
 ## Where it is offered
 

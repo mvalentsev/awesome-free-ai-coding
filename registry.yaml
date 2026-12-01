@@ -710,7 +710,7 @@ entries:
     scope: unspecified
     label: Free model usage
     quote: Big Pickle
-    reviewed_on: '2026-11-17'
+    reviewed_on: '2026-12-01'
   free_part: models
   models:
   - family: big-pickle
@@ -732,11 +732,9 @@ entries:
   - family: beam-1.0
     table_name: Beam Free
     aa_auto: false
-  newcomers:
   - family: hy4-flash
-    'on': '2026-11-17'
-    source: https://opencode.ai/v2/docs/console/models/
     table_name: Hy4 flash Free
+    aa_auto: false
   data_use:
     trains: 'yes'
     quote: During its free period, collected data may be used to improve the model.
@@ -773,12 +771,12 @@ entries:
       source: https://opencode.ai/v2/docs/console/models/
       quote: Iceman Free is a stealth model that's free on OpenCode for a limited
         time.
-      reviewed_on: '2026-11-22'
+      reviewed_on: '2026-12-01'
     - name: Tidepool Alpha Free
       source: https://opencode.ai/v2/docs/console/models/
       quote: Tidepool Alpha Free is a stealth model that's free on OpenCode for a
         limited time.
-      reviewed_on: '2026-11-22'
+      reviewed_on: '2026-12-01'
     - name: Seaglass Alpha Free
       source: https://opencode.ai/v2/docs/console/models/
       quote: Seaglass Alpha Free is a stealth model that's free on OpenCode for a
@@ -865,7 +863,6 @@ entries:
         quote: NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4
       reflection/beam-free:
         family: beam-1.0
-        source: https://api.kilo.ai/api/gateway/models
         quote: Beam 1.0 (Free)
         read: catalog
     free_routers:
@@ -2575,11 +2572,11 @@ entries:
   card_required: true
   offering: OpenAI-compatible model gateway with recurring free credit after adding
     a payment method, plus separate zero-priced model routes
-  limits: 'A team must add a valid payment method before using free credit; otherwise
+  limits: A team must add a valid payment method before using free credit; otherwise
     requests return `403 customer_verification_required`. Credit spends at provider
     list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced
-    model routes remain a separate free mode and do not spend that balance. Use their
-    exact free IDs: a similarly named route without its free suffix can be metered.'
+    model routes do not spend that balance. The FAQ says of a positive credit balance,
+    "Every request needs one, including BYOK requests."
   quotas:
   - amount: 5.0
     unit: USD
@@ -2615,6 +2612,8 @@ entries:
   - family: nemotron-3.5-lightning
     aa_model: nemotron-3-5-lightning
   - family: beam-1.0
+  - family: flint-v1.0
+    aa_auto: false
   api:
     base_url: https://ai-gateway.vercel.sh/v1
     key_url: https://vercel.com/dashboard/ai-gateway/api-keys
@@ -2629,7 +2628,6 @@ entries:
     model_bindings:
       reflection/beam-free:
         family: beam-1.0
-        source: https://ai-gateway.vercel.sh/v1/models
         quote: Beam 1.0 (Free)
         read: catalog
     ignored_ids:
@@ -3880,13 +3878,11 @@ entries:
     model_bindings:
       intern-s2-free:
         family: intern-s2-preview-35b
-        source: https://aihubmix.com/api/v1/models
         quote: Intern-S2-Preview is InternLM’s 35B scientific multimodal foundation
           model
         read: catalog
       nemotron-3.5-super-vl-free:
         family: nemotron-3.5-super-vl-120b-a12b
-        source: https://aihubmix.com/api/v1/models
         quote: NVIDIA Nemotron 3.5 Super VL is an open, multimodal mixture-of-experts
           model developed by NVIDIA that features 12 billion active parameters out
           of 120 billion total.
@@ -11652,7 +11648,8 @@ entries:
   limits: Registration and use are limited to adults resident in Japan or Japanese
     entities. Free inputs and outputs are stored and used for training; personal information
     must not be submitted. Usage and rate limits apply; the public limits table does
-    not separate Free-plan amounts. The web-search campaign is a separate allowance.
+    not separate Free-plan amounts. Web search and Deep Research are "charged by the
+    number of searches, separately from token charges."
   free_part: models
   models: []
   api:

@@ -180,6 +180,10 @@ def row_quotes(entry: Entry) -> list[tuple[str, str]]:
 
 
 def row_quote_source(entry: Entry, field: str) -> str | None:
+    if field == 'data_use.quote' and entry.data_use:
+        return entry.data_use.url
+    if field == 'api.codex.quote' and entry.api and entry.api.codex:
+        return entry.api.codex.source
     if field.endswith('.balance_quote'):
         return balance_accesses(entry)[field.removesuffix('.balance_quote')].source
     if field.startswith('api.free_routers.') and field.endswith('.quote'):
@@ -232,7 +236,8 @@ def model_binding_changes(entry: Entry, bodies: dict[str, str]) -> list[str]:
             continue
         if binding.read == "catalog":
             from .prober import _catalog_items, _model_id
-            items = _catalog_items(httpx.Response(200, text=body)) or []
+            lane_key = entry.probe.lane if binding.source == entry.probe.model_catalog else None
+            items = _catalog_items(httpx.Response(200, text=body), lane_key) or []
             models = [m for m in items if _model_id(m) == mid]
             values = [str(models[0].get(key) or '') for key in ('name', 'model_name', 'description', 'desc')] if len(models) == 1 else []
             if not any(flatten(binding.quote) in flatten(value) for value in values):
@@ -271,13 +276,11 @@ def model_binding_changes(entry: Entry, bodies: dict[str, str]) -> list[str]:
 
 
 def quote_found(quote: str, pages: list[str]) -> bool:
-    """Whether every fragment of `quote` occurs in one of the flattened pages.
-    Fragments of two words or fewer, left by an ellipsis, are skipped."""
-    fragments = [flatten(f) for f in _ELLIPSIS.split(quote)]
-    fragments = [f.strip(" ,;:.") for f in fragments if words(f) > 2]
-    if not fragments:
-        return True
-    return all(any(f in page for page in pages) for f in fragments)
+    """Check a complete quote as written or the substantial parts of an excerpt."""
+    fragments = [flatten(part).strip(" ,;:.") for part in _ELLIPSIS.split(quote)]
+    if len(fragments) > 1:
+        fragments = [part for part in fragments if words(part) >= MIN_WORDS]
+    return bool(fragments) and all(part and any(part in page for page in pages) for part in fragments)
 
 
 def remaining_free_finding(offer: RemainingFree, body: str | None) -> str | None:

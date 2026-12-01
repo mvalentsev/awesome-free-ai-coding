@@ -2044,6 +2044,40 @@ async def test_a_rename_that_changed_words_shows_both_halves_in_one_verdict():
     assert "meta/llama-4.1-maverick:free" in result.detail
 
 
+@pytest.mark.parametrize(('published_price', 'expected'), [
+    ('0', ProbeStatus.STALE_IDS),
+    ('0.01', ProbeStatus.INCONCLUSIVE),
+])
+@respx.mock
+async def test_catalog_arrival_does_not_skip_quota_or_verify_a_paid_configured_id(published_price, expected):
+    url = 'https://api.x.ai/v1/models'
+    quota_url = 'https://x.ai/quotas'
+    published = 'qwen/qwen3-coder:free'
+    replacement = 'qwen/qwen3-coder-preview:free'
+    entry = Entry.model_validate({
+        **BASE, 'free_part': 'models', 'models': [{'family': 'qwen3-coder'}],
+        'api': {'base_url': 'https://api.x.ai/v1', 'key_url': 'https://x.ai/keys',
+                'auth': 'api-key', 'model_ids': [published]},
+        'probe': {'type': 'api-models', 'endpoint': url, 'require_zero_price': True},
+        'quotas': [{'amount': 10, 'unit': 'requests', 'period': 'day', 'scope': 'account',
+                    'source': quota_url, 'quote': 'Free accounts receive 10 requests per day'}],
+    })
+    respx.get(url).respond(200, json={'data': [
+        {'id': published, 'pricing': {'prompt': published_price, 'completion': published_price}},
+        {'id': replacement, 'pricing': {'prompt': '0', 'completion': '0'}},
+    ]})
+    quota = respx.get(quota_url).respond(200, text='Free accounts receive 5 requests per day')
+    today = date(2026, 1, 2)
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, entry, attempts=1, today=today)
+    assert result.status is expected, result.detail
+    assert quota.call_count == 1
+    assert replacement in result.detail and 'quotas[0]' in result.detail
+    apply_results([entry], {entry.id: result}, today)
+    assert entry.last_verified == (today if published_price == '0' else BASE['last_verified'])
+    assert entry.probe_failures == 0
+
+
 @respx.mock
 async def test_growth_is_not_read_where_prices_are_not():
     """Growth is not read on a row that neither reads prices nor names a lane:
@@ -2325,7 +2359,9 @@ def test_the_half_of_a_line_for_a_human_is_what_follows_the_models_half():
     for note in ("codex route gone: POST https://x.ai/v1/responses answered HTTP 404",
                  "codex route could not be checked: POST https://x.ai/v1/responses timed out",
                  "border: https://x.ai/terms no longer names Chad — re-read the terms",
-                 "border could not be checked against https://x.ai/terms: HTTP 503"):
+                 "border could not be checked against https://x.ai/terms: HTTP 503",
+                 "quotas[0]: quota condition no longer on its source",
+                 "api.model_access.model: minimum balance source quote missing or changed"):
         assert for_a_human(f"listed families the page does not name: x | {note}") == note, note
 
 
