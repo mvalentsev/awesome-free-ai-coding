@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'gemini-3.8-flash free: 2 providers, limits and ids, provider probes 2026-11-30'
-description: gemini-3.8-flash is served free by Google AI Studio (Gemini API) and Google Antigravity. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'gemini-3.8-flash free: 1 provider, limits and ids, provider probes 2026-11-30'
+description: gemini-3.8-flash is served free by Google AI Studio (Gemini API). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemini-3.8-flash/
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-01
 crumb: gemini-3.8-flash
 ---
 
@@ -11,7 +11,7 @@ crumb: gemini-3.8-flash
 
 # Where gemini-3.8-flash is free
 
-**2 rows on the list serve `gemini-3.8-flash` free:** Google AI Studio (Gemini API) and Google Antigravity. None asks for a card. The providers' last scheduled probes were on 2026-11-30; their offers are rechecked twice a week.
+**One row on the list serves `gemini-3.8-flash` free:** Google AI Studio (Gemini API). It asks for no card. The provider's last scheduled probe was on 2026-11-30; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -37,28 +37,9 @@ Free eligibility is priced per model. The current Flash, Flash-Lite and Gemma ro
 - Callable ids: `gemini-3.8-flash`
 - What you send may be used to train or improve models ([the vendor's words](https://ai.google.dev/gemini-api/terms)).
 
-### [Google Antigravity](https://mvalentsev.github.io/awesome-free-ai-coding/providers/antigravity/)
+## Rows that listed it before
 
-🤖 Coding agents & CLIs · no card · free until 2026-11-30 UTC · not offered in mainland China, Russia, Hong Kong and 21 more places · last probe 2026-11-30 · listed since 2026-09-03
-
-Google's agent-first IDE and CLI, with a $0 Individual plan serving Gemini and third-party agent models
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Gemini agent allowance: Weekly usage allowance: amount not published per account
-
-Claude and GPT agent allowance: Weekly usage allowance: amount not published per account
-
-Tab: Unmetered completions per account
-
-Follow the Free & Google AI Plus column of the model table; Enterprise-only Gemini models are outside this offer. Claude 5.5 and Gemini 4 Argon are outside that Free column. The plans overview highlights Ultra third-party access and directs model availability to the model table. Gemini and third-party models have separate weekly allowances. Baseline limits depend on capacity and abuse prevention; no numerical weekly budget is published.
-
-</details>
-
-- No API endpoint to paste: this row is a tool you install or sign in to.
-- In Google Antigravity's own model list: `Gemini 3.8 Flash*`
-- What you send may be used to train or improve models unless you turn that off ([the vendor's words](https://antigravity.google/terms)).
+- [Google Antigravity](https://mvalentsev.github.io/awesome-free-ai-coding/providers/antigravity/) — listed 2026-09-03 to 2026-12-01
 
 ## Related models
 

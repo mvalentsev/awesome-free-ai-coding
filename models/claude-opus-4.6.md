@@ -1,50 +1,28 @@
 ---
 layout: default
-title: 'claude-opus-4.6 free: 1 provider, limits and ids, provider probes 2026-11-30'
-description: claude-opus-4.6 is served free by Google Antigravity. It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'claude-opus-4.6 free: no current listing, last listed 2026-12-01'
+description: No row currently lists claude-opus-4.6 under Free models. The list carried it at Google Antigravity until 2026-12-01. Each row's page gives its current offer.
 permalink: /models/claude-opus-4.6/
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-01
 crumb: claude-opus-4.6
 ---
 
 {% raw %}
 
-# Where claude-opus-4.6 is free
+# claude-opus-4.6: no current free listing
 
-**One row on the list serves `claude-opus-4.6` free:** Google Antigravity. It asks for no card. The provider's last scheduled probe was on 2026-11-30; its offer is rechecked twice a week.
+**No row currently lists `claude-opus-4.6` under Free models.** The list carried it at Google Antigravity until 2026-12-01. Each row's page says what it offers now.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
-## Who serves it free
+## Rows that listed it
 
-### [Google Antigravity](https://mvalentsev.github.io/awesome-free-ai-coding/providers/antigravity/)
-
-🤖 Coding agents & CLIs · no card · free until 2026-11-30 UTC · not offered in mainland China, Russia, Hong Kong and 21 more places · last probe 2026-11-30 · listed since 2026-08-11
-
-Google's agent-first IDE and CLI, with a $0 Individual plan serving Gemini and third-party agent models
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Gemini agent allowance: Weekly usage allowance: amount not published per account
-
-Claude and GPT agent allowance: Weekly usage allowance: amount not published per account
-
-Tab: Unmetered completions per account
-
-Follow the Free & Google AI Plus column of the model table; Enterprise-only Gemini models are outside this offer. Claude 5.5 and Gemini 4 Argon are outside that Free column. The plans overview highlights Ultra third-party access and directs model availability to the model table. Gemini and third-party models have separate weekly allowances. Baseline limits depend on capacity and abuse prevention; no numerical weekly budget is published.
-
-</details>
-
-- No API endpoint to paste: this row is a tool you install or sign in to.
-- In Google Antigravity's own model list: `Claude Opus 4.6 (thinking)*`
-- What you send may be used to train or improve models unless you turn that off ([the vendor's words](https://antigravity.google/terms)).
+- [Google Antigravity](https://mvalentsev.github.io/awesome-free-ai-coding/providers/antigravity/) — listed 2026-08-11 to 2026-12-01
 
 ## Related models
 
 - [`claude-sonnet-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-sonnet-4/) — free at Kiro
 - [`claude-sonnet-4.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-sonnet-4.5/) — free at Kiro
-- [`claude-sonnet-4.6`](https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-sonnet-4.6/) — free at Google Antigravity (until 2026-11-30)
 
 ---
 

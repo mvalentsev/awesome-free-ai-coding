@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-01",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -5983,28 +5983,7 @@
         }
       ],
       "free_part": "models",
-      "models": [
-        {
-          "family": "gpt-oss-120b",
-          "table_name": "GPT-OSS-120b*",
-          "aa_model": "gpt-oss-120b"
-        },
-        {
-          "family": "claude-opus-4.6",
-          "table_name": "Claude Opus 4.6 (thinking)*",
-          "aa_model": "claude-opus-4-6"
-        },
-        {
-          "family": "claude-sonnet-4.6",
-          "table_name": "Claude Sonnet 4.6 (thinking)*",
-          "aa_model": "claude-sonnet-4-6"
-        },
-        {
-          "family": "gemini-3.8-flash",
-          "table_name": "Gemini 3.8 Flash*",
-          "aa_model": "gemini-3-8-flash"
-        }
-      ],
+      "models": [],
       "model_access": {
         "gemini-3.8-flash": {
           "source": "https://antigravity.google/docs/models",
@@ -6031,6 +6010,12 @@
           "deadline_quote": "Will be removed on November 30, 2026."
         }
       },
+      "expired_models": [
+        "claude-opus-4.6",
+        "claude-sonnet-4.6",
+        "gemini-3.8-flash",
+        "gpt-oss-120b"
+      ],
       "newcomers": [
         {
           "family": "gemini-4-hydrogen",
@@ -6307,23 +6292,13 @@
       "archived": false,
       "search": {
         "name": "Google Antigravity",
-        "models": [
-          "gemini-3.8-flash",
-          "claude-opus-4.6",
-          "claude-sonnet-4.6",
-          "gpt-oss-120b"
-        ],
+        "models": [],
         "ids": [],
         "what": "Google's agent-first IDE and CLI, with a $0 Individual plan serving Gemini and third-party agent models",
         "limits": "Gemini agent allowance: Weekly usage allowance: amount not published per account\n\nClaude and GPT agent allowance: Weekly usage allowance: amount not published per account\n\nTab: Unmetered completions per account\n\nFollow the Free & Google AI Plus column of the model table; Enterprise-only Gemini models are outside this offer. Claude 5.5 and Gemini 4 Argon are outside that Free column. The plans overview highlights Ultra third-party access and directs model availability to the model table. Gemini and third-party models have separate weekly allowances. Baseline limits depend on capacity and abuse prevention; no numerical weekly budget is published.",
         "why": "",
         "access": "",
-        "modelAccess": {
-          "gemini-3.8-flash": "until 2026-11-30",
-          "claude-opus-4.6": "until 2026-11-30",
-          "claude-sonnet-4.6": "until 2026-11-30",
-          "gpt-oss-120b": "until 2026-11-30"
-        },
+        "modelAccess": {},
         "section": {
           "id": "agent-cli"
         },
@@ -6333,12 +6308,7 @@
       },
       "access_labels": {
         "offer": "",
-        "models": {
-          "gemini-3.8-flash": "until 2026-11-30",
-          "claude-opus-4.6": "until 2026-11-30",
-          "claude-sonnet-4.6": "until 2026-11-30",
-          "gpt-oss-120b": "until 2026-11-30"
-        },
+        "models": {},
         "ids": {}
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/antigravity/"
@@ -22810,7 +22780,6 @@
       "family": "gpt-oss-120b",
       "rows": [
         "groq-free",
-        "antigravity",
         "regolo",
         "ovh-ai-endpoints"
       ],
@@ -22897,13 +22866,6 @@
       ]
     },
     {
-      "family": "claude-opus-4.6",
-      "rows": [
-        "antigravity"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-opus-4.6/"
-    },
-    {
       "family": "claude-sonnet-4",
       "rows": [
         "kiro"
@@ -22916,13 +22878,6 @@
         "kiro"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-sonnet-4.5/"
-    },
-    {
-      "family": "claude-sonnet-4.6",
-      "rows": [
-        "antigravity"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-sonnet-4.6/"
     },
     {
       "family": "command-a",
@@ -23111,8 +23066,7 @@
     {
       "family": "gemini-3.8-flash",
       "rows": [
-        "google-ai-studio",
-        "antigravity"
+        "google-ai-studio"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.8-flash/"
     },
@@ -23711,6 +23665,16 @@
       "family": "claude-haiku-5.5",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-haiku-5.5/"
+    },
+    {
+      "family": "claude-opus-4.6",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-opus-4.6/"
+    },
+    {
+      "family": "claude-sonnet-4.6",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-sonnet-4.6/"
     },
     {
       "family": "gemini-3.5-flash",

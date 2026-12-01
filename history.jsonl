@@ -478,3 +478,4 @@
 {"ts": "2026-11-30T10:33:39.080663Z", "event": "added", "id": "vectoree", "name": "Vectoree", "url": "https://vectoree.ai/", "models": [], "detail": "Welcome credit for an OpenAI-compatible gateway"}
 {"ts": "2026-11-30T17:09:42.070794Z", "event": "archived", "id": "arli-ai", "name": "Arli AI", "url": "https://www.arliai.com", "models": [], "detail": "3 failed probes in a row, last passed 2026-11-19"}
 {"ts": "2026-11-30T17:09:42.070794Z", "event": "archived", "id": "teapotrouter", "name": "Teapot Router", "url": "https://teapotrouter.com", "models": [], "detail": "3 failed probes in a row, last passed 2026-11-19"}
+{"ts": "2026-12-01T00:20:29.559971Z", "event": "models", "id": "antigravity", "name": "Google Antigravity", "url": "https://antigravity.google", "models": [], "detail": "dropped claude-opus-4.6, claude-sonnet-4.6, gemini-3.8-flash, gpt-oss-120b"}
