@@ -1,6 +1,7 @@
 """The border a row records — where its free offer reaches, in the vendor's own
 words — and everything read off it: the names on a vendor's page, the share of
 developers it leaves out, the line the pages print and the run's re-read."""
+from dataclasses import replace
 from datetime import date
 
 import httpx
@@ -8,7 +9,7 @@ import pytest
 import respx
 from pydantic import ValidationError
 
-from freetier_radar.borders import (SHARED, Yardstick, left_out_of, load_yardstick, share,
+from freetier_radar.borders import (SHARED, Yardstick, beyond_shared, left_out_of, load_yardstick, share,
                                     snapshot_from_csv)
 from freetier_radar.countries import COUNTRIES, NOT_COUNTRIES, codes_named, country_name
 from freetier_radar.models import Border, DataUse, Entry
@@ -415,11 +416,14 @@ def test_no_country_outside_the_shared_exclusions_is_left_out_by_most_rows(commi
     the rule has to name too, and this fails when one appears."""
     from freetier_radar.models import is_archived
     live = [e for e in committed_registry if not is_archived(e, TODAY)]
+    yardstick = replace(load_yardstick(), developers=dict.fromkeys(COUNTRIES, 1))
     counts: dict[str, int] = {}
     for e in live:
-        b = e.border
-        codes = set(COUNTRIES) - set(b.served) if b.served is not None else set(b.left_out)
-        for c in codes - SHARED:
+        # Registry validation owns missing borders. Only known restrictions
+        # contribute to this lower bound, even if a proposal is incomplete.
+        if e.border is None:
+            continue
+        for c in beyond_shared(e.border, yardstick):
             counts[c] = counts.get(c, 0) + 1
     most = {c: n for c, n in counts.items() if n > len(live) / 2}
     assert not most, most

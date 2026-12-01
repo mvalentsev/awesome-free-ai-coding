@@ -96,16 +96,15 @@ CURATED_FEEDS = [
     "https://aihot.news/free-tokens.md#其他福利:回答提示",
 ]
 
-# A machine catalog rather than a list: one object per model with a published
-# cost, maintained for the opencode/models.dev ecosystem. Read as a digest
-# instead of a feed — see models_dev_digest.
 # Published export at aifree.dev/data, reviewed 2026-11-30. Only destination
 # URLs go into Scout evidence; offer claims come from the vendors' pages.
 OFFER_CATALOG_URL = "https://aifree.dev/data/offers.json"
-OFFER_CATALOG_SOURCE = "aifree.dev"
+OFFER_CATALOG_SOURCE = domain_of(OFFER_CATALOG_URL)
 OFFER_CATEGORIES = ("coding", "api-credits")
 MODEL_API_FORMATS = ("openai", "anthropic", "google")
 
+# A machine catalog rather than a list: one object per model with a published
+# cost. Read as a digest instead of a feed — see models_dev_digest.
 MODELS_DEV_URL = "https://models.dev/api.json"
 MODELS_DEV_MAX_PROVIDERS = 50
 MODELS_DEV_CAVEAT = (
@@ -575,14 +574,12 @@ def gather_evidence(queries: list[str], known_domains: set[str], env: Mapping[st
         return time_left is not None and time_left() <= 0
 
     try:
-        catalog_urls = set()
+        catalog_hits = []
         if OFFER_CATALOG_URL and not spent():
             catalog_hits, status = offer_catalog_hits(
                 client, known_domains | set(answered_domains),
                 time_left() if time_left is not None else None)
             ev.offer_catalog = {"url": OFFER_CATALOG_URL, "status": status}
-            ev.hits.extend(catalog_hits)
-            catalog_urls.update(hit.url for hit in catalog_hits)
             if status == "read":
                 ev.providers.append(OFFER_CATALOG_SOURCE)
             else:
@@ -610,7 +607,10 @@ def gather_evidence(queries: list[str], known_domains: set[str], env: Mapping[st
 
         seen: set[str] = set()
         by_source: dict[str, list[Hit]] = {}
-        for h in ev.hits:
+        # If both find an exact URL, keep the search title and snippet. A
+        # directory result carries only a link; directory-only links still
+        # get their own turn in both budgets.
+        for h in (*ev.hits, *catalog_hits):
             d = domain_of(h.url)
             if h.url in seen or d in NOISE_DOMAINS or is_covered(h.url, known_domains):
                 continue
@@ -623,7 +623,7 @@ def gather_evidence(queries: list[str], known_domains: set[str], env: Mapping[st
 
         ev.pages = fetch_page_texts([h.url for h in ev.hits[:max_pages]], client,
                                     time_left=time_left, on_unread=ev.page_warnings.append,
-                                    public_urls=catalog_urls)
+                                    public_urls={hit.url for hit in catalog_hits})
 
         feed_responses: dict[str, httpx.Response] = {}
         for feed in CURATED_FEEDS:

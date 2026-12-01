@@ -79,6 +79,35 @@ def _source_key(url: str) -> str:
     return source_url_key(url)
 
 
+def live_entry_problems(entry: Entry, today: date) -> list[str]:
+    """Required metadata for a live registry row, including a Scout proposal."""
+    if is_archived(entry, today):
+        return []
+    problems = []
+    if entry.free_part is None:
+        problems.append(
+            "has no free_part — say whether the vendor names the models "
+            "its free part serves (models), it is a sum to spend (sum), or the vendor names "
+            "none (unnamed)")
+    if entry.border is None:
+        problems.append(
+            "has no border — record where the offer reaches in the "
+            "vendor's words: served (an allow-list), or left_out (the countries it names; "
+            "[] where it names none)")
+    elif entry.border.on > today:
+        problems.append(f"border was read on {entry.border.on}, after today")
+    if is_connectable(entry, today) and not entry.api.model_ids:
+        if entry.models:
+            problems.append(
+                "names families but no api.model_ids — the configs call ids, "
+                "never family names; list the vendor's exact ids")
+        elif not entry.api.no_ids:
+            problems.append(
+                "lists no api.model_ids — list a few of the vendor's exact "
+                "ids, or say in api.no_ids why no page it publishes names them")
+    return problems
+
+
 def check(root: Path, today: date | None = None, *,
           entries: list[Entry] | None = None) -> list[str]:
     """Every problem found, as human-readable lines. Empty means clean."""
@@ -228,45 +257,8 @@ def check(root: Path, today: date | None = None, *,
             if n.on > today:
                 problems.append(f"registry: {e.id} newcomers dates {n.family} {n.on}, after today")
 
-    # Entry holds "a sum to spend names no model" wherever a row says which kind
-    # of free it is, so a live row has to say it.
-    for e in entries:
-        if e.free_part is None and not is_archived(e, today):
-            problems.append(
-                f"registry: {e.id} has no free_part — say whether the vendor names the models "
-                "its free part serves (models), it is a sum to spend (sum), or the vendor names "
-                "none (unnamed)")
-
-    # CONTRIBUTING's border rule ranks an offer by the readers it leaves out, and
-    # a rank argued from a share needs every row's border: a live row says where
-    # its offer reaches, read on a day that has happened.
-    for e in entries:
-        if is_archived(e, today):
-            continue
-        if e.border is None:
-            problems.append(
-                f"registry: {e.id} has no border — record where the offer reaches in the "
-                "vendor's words: served (an allow-list), or left_out (the countries it names; "
-                "[] where it names none)")
-        elif e.border.on > today:
-            problems.append(f"registry: {e.id} border was read on {e.border.on}, after today")
-
-    # A live connectable row lists an id: the configs are written from the ids
-    # alone, and the row's page checks a reader's key with a call to one. A
-    # family names a model, an id is what a request carries, so a row whose
-    # column names families lists their ids; any other may say in api.no_ids
-    # why no page it publishes names one.
-    for e in entries:
-        if not is_connectable(e, today) or e.api.model_ids:
-            continue
-        if e.models:
-            problems.append(
-                f"registry: {e.id} names families but no api.model_ids — the configs call ids, "
-                f"never family names; list the vendor's exact ids")
-        elif not e.api.no_ids:
-            problems.append(
-                f"registry: {e.id} lists no api.model_ids — list a few of the vendor's exact "
-                f"ids, or say in api.no_ids why no page it publishes names them")
+    problems.extend(f"registry: {e.id} {problem}" for e in entries
+                    for problem in live_entry_problems(e, today))
 
     for e in entries:
         if e.last_verified > today:

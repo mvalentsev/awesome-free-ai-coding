@@ -3,7 +3,7 @@ import pytest
 import respx
 
 from freetier_radar.discovery import (
-    Evidence, Hit, _feed_excerpt, domain_of, fetch_page_texts, format_evidence,
+    OFFER_CATALOG_URL, Evidence, Hit, _feed_excerpt, domain_of, fetch_page_texts, format_evidence,
     gather_evidence, github_headers, github_search, hn_search, models_dev_digest, tavily_search,
 )
 from freetier_radar.models import Entry, known_domains
@@ -630,10 +630,10 @@ def test_gather_evidence_keeps_an_answered_domain_out_of_the_digest_but_in_the_h
 
 
 @respx.mock(assert_all_called=False)
-def test_offer_catalog_leads_reach_vendor_pages_without_a_search_hit(respx_mock, monkeypatch):
+def test_offer_catalog_adds_new_links_without_replacing_search_evidence(respx_mock, monkeypatch):
     import freetier_radar.discovery as disc
 
-    catalog = "https://aifree.dev/data/offers.json"
+    catalog = OFFER_CATALOG_URL
     monkeypatch.setattr(disc, "OFFER_CATALOG_URL", catalog)
     monkeypatch.setattr(disc, "CURATED_FEEDS", [])
     vendor = "https://new.example/pricing"
@@ -649,7 +649,7 @@ def test_offer_catalog_leads_reach_vendor_pages_without_a_search_hit(respx_mock,
         {**record, "category": "api-credits", "vendorUrl": "https://second.example/pricing"},
     ]}))
     respx_mock.get("https://hn.algolia.com/api/v1/search").mock(
-        return_value=httpx.Response(200, json={"hits": []}))
+        return_value=httpx.Response(200, json={"hits": [{"url": vendor, "title": "Independent search title"}]}))
     respx_mock.get("https://api.github.com/search/repositories").mock(
         return_value=httpx.Response(200, json={"items": []}))
     respx_mock.get(MODELS_DEV).mock(return_value=httpx.Response(200, json={}))
@@ -668,8 +668,10 @@ def test_offer_catalog_leads_reach_vendor_pages_without_a_search_hit(respx_mock,
     assert feed.called
     assert read_urls == [vendor]
     assert "Only vendor text" in format_evidence(evidence)
+    assert "Independent search title" in format_evidence(evidence)
     assert "Third-party claim" not in format_evidence(evidence)
     report = evidence.discovery_report()
     assert report["offer_catalog"] == {"url": catalog, "status": "read"}
-    assert [(h["url"], h["page"]) for h in report["hits"]] == [
-        (vendor, "read"), ("https://second.example/pricing", "not_fetched")]
+    assert [(h["url"], h["page"], h["source"]) for h in report["hits"]] == [
+        (vendor, "read", "hn"),
+        ("https://second.example/pricing", "not_fetched", disc.OFFER_CATALOG_SOURCE)]

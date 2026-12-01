@@ -6,6 +6,7 @@ import os
 import re
 import time
 import traceback
+from collections.abc import Mapping
 from functools import partial
 from datetime import date, datetime
 from pathlib import Path
@@ -20,10 +21,11 @@ from .models import (utc_today, ANCHOR_PHRASE_WORDS, SOURCE_RECHECK_DAYS, WATCH_
                      is_watch_current, known_domains, load_blocklist, load_dismissed,
                      load_registry, load_sources, load_watchlist, save_registry, site_of,
                      probe_frequency, watch_match)
-from .prober import (TIMEOUT, UA, ProbeStatus, challenge_marker_hit, check_content, family_named,
+from .prober import (TIMEOUT, UA, ProbeStatus, border_changes, challenge_marker_hit, check_content, family_named,
                      for_a_human, join_free_list_sync, page_response_ok, probe_page_url_sync,
                      unevidenced_families, model_table_findings, retry_after_seconds)
 from .page_reader import recover_page_sync
+from .validate import live_entry_problems
 from .words import clip, number
 
 EDITABLE = {"offering", "limits", "card_required", "probe", "models"}
@@ -32,6 +34,7 @@ EDITABLE = {"offering", "limits", "card_required", "probe", "models"}
 # included. The PR body lists rejections on one line each; the full reason runs
 # to a paragraph.
 WATCH_REASON_IN_PR = 120
+MAX_NEW_PROPOSALS = 8
 
 DISCOVERY_QUERIES = [
     "free tier LLM API for developers",
@@ -192,6 +195,11 @@ them verifies nothing but that the page still loads. Copy keywords verbatim from
 the evidence — a keyword that is not literally on the page fails immediately.
 On a gateway that publishes per-model prices, also set require_zero_price: true,
 so that an id kept in the catalog after it starts costing money fails the probe.
+For border.source, use a first-party URL from a PAGE excerpt below that describes
+access to this offer. Use exactly one of served (the vendor's allow-list) or
+left_out (the countries the vendor excludes), with uppercase ISO country codes.
+Use left_out: [] only if that source names no restricted countries. If the
+available page does not establish access to this offer, leave the entry for review.
 Output format:
 new_entries:
   - id: <slug>
@@ -199,6 +207,7 @@ new_entries:
     category: agent-cli | api-free-tier | trial | aggregator
     url: <official site>
     source_urls: [...]
+    border: {{source: <exact PAGE url>, left_out: []}}
     card_required: false
     offering: ...          # what the offer is — the product, how it is reached, what it
                            #   asks; with free_part: models it names no model: models does
@@ -221,7 +230,7 @@ new_entries:
            # or, when a keyless models API exists:
            {{type: api-models, endpoint: <https://.../v1/models>, free_marker: '',
              require_zero_price: true}}   # true whenever the API publishes prices
-Max 8. Empty list if the evidence shows nothing new.
+Max {max_new_proposals}. Empty list if the evidence shows nothing new.
 EVIDENCE:
 {evidence}
 """
@@ -908,13 +917,15 @@ def _why(exc: Exception) -> str:
 def apply_new(entries: list[Entry], new_entries: list[dict], today: date,
               verifier: Callable[[Entry], str | None] | None = None,
               blocklist: dict[str, str] | None = None,
-              watchlist: list[Watched] | None = None,
+              watchlist: list[Watched] | None = None, *,
+              pages: Mapping[str, str] | None = None,
               ) -> tuple[list[str], list[str]]:
     """Validate, dedupe (by id and by every site the registry reaches a row at —
     see `is_covered`), blocklist- and watchlist-filter, and probe-verify proposals.
 
-    Returns (added ids, rejected "id: reason" strings). With no verifier the
-    probe check is skipped (tests, offline runs).
+    Returns (added ids, rejected "id: reason" strings). The discovery phase
+    supplies its fetched pages to check the proposal's territory evidence.
+    With no verifier the live probe is skipped (tests, offline runs).
 
     The watchlist filter is checked after the blocklist and before the probe: a
     service with no free tier usually still serves a page, so its proposal would
@@ -939,6 +950,8 @@ def apply_new(entries: list[Entry], new_entries: list[dict], today: date,
             continue
         if "models" in raw:
             raw = {**raw, "models": _measured_marks(raw["models"], entries)}
+        if isinstance(border := raw.get("border"), dict):
+            raw = {**raw, "border": {**border, "on": today}}
         try:
             e = Entry.model_validate({**raw, "first_seen": today, "last_verified": today,
                                       "provisional": True, "probe_failures": 0})
@@ -959,6 +972,17 @@ def apply_new(entries: list[Entry], new_entries: list[dict], today: date,
             rejected.append(
                 f"{e.id}: on the watchlist since {watched.checked_on.isoformat()} — {reason}")
             continue
+        if problems := live_entry_problems(e, today):
+            rejected.extend(f"{e.id}: {problem}" for problem in problems)
+            continue
+        if pages is not None and e.border is not None:
+            body = pages.get(e.border.source)
+            if not body or e.border.read in ("dns", "none"):
+                rejected.append(f"{e.id}: border source was not checked in discovery: {e.border.source}")
+                continue
+            if problem := border_changes(body, e.border):
+                rejected.append(f"{e.id}: {problem}")
+                continue
         if verifier is not None:
             problem = verifier(e)
             if problem is not None:
@@ -1196,15 +1220,23 @@ def run_scout(llm, entries: list[Entry], failures: list[dict],
         try:
             data = _ask(llm, DISCOVER_PROMPT.format(
                 anchor_phrase_words=number(ANCHOR_PHRASE_WORDS),
+                max_new_proposals=MAX_NEW_PROPOSALS,
                 existing=", ".join(e.id for e in entries),
                 domains=", ".join(sorted({site_of(e.url) for e in entries})),
                 blocked=", ".join(sorted(blocklist)) if blocklist else "none",
                 watched=format_watchlist(watchlist or [], today),
                 evidence=format_evidence(evidence),
             ))
-            result["new"], rejected = apply_new(
-                entries, data.get("new_entries") or [], today, verifier, blocklist, watchlist)
-            result["rejected"] += rejected
+            proposals = data.get("new_entries") or []
+            if not isinstance(proposals, list):
+                result["rejected"].append("discovery: new_entries must be a list")
+            else:
+                result["new"], rejected = apply_new(
+                    entries, proposals[:MAX_NEW_PROPOSALS], today, verifier, blocklist, watchlist,
+                    pages=evidence.pages)
+                result["rejected"] += rejected
+                if len(proposals) > MAX_NEW_PROPOSALS:
+                    result["rejected"].append(f"discovery: reviewed only the first {MAX_NEW_PROPOSALS} proposals")
         except RuntimeError as exc:
             lost_to_backends("discovery", exc)
 

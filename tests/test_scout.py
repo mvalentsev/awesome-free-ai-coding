@@ -5,6 +5,7 @@ from datetime import date, timedelta
 import httpx
 import pytest
 import respx
+import yaml
 
 from freetier_radar import scout
 from freetier_radar.discovery import Evidence, Hit, fetch_page_texts
@@ -37,6 +38,7 @@ def make(**kw) -> Entry:
 def proposal(id: str = "new1", url: str = "https://n.ai") -> dict:
     return {
         "id": id, "name": "New", "category": "trial", "url": url, "offering": "trial",
+        "free_part": "unnamed", "border": {"left_out": [], "source": url},
         "probe": {"type": "page-keywords", "endpoint": url, "keywords": ["n-flash-1", "free"]},
     }
 
@@ -94,19 +96,6 @@ def test_apply_updates_rejects_an_invalid_update_instead_of_raising():
     assert rejected == ["x: invalid update to probe — probe.type: Input should be "
                         "'api-models' or 'page-keywords'; probe.endpoint: Field required"]
     assert entries[0].probe.endpoint == "https://x.ai"  # left as it was
-
-
-def test_apply_updates_refuses_a_fix_that_leaves_the_row_failing():
-    """A correction goes through the row's probe before it is written, so a
-    well-formed fix that still fails is rejected, not reported as a repair."""
-    entries = [make()]
-    applied, rejected = apply_updates(
-        entries, [{"id": "x", "models": [{"family": "y-pro-1"}]}],
-        verifier=lambda e: "missing families: y-pro-1",
-    )
-    assert applied == []
-    assert rejected == ["x: update to models still fails the probe — missing families: y-pro-1"]
-    assert entries[0].models == []  # left as it was
 
 
 @pytest.mark.parametrize("replacement", ["x-mini-3", "x-mini-4"])
@@ -641,27 +630,43 @@ def test_retirement_sweep_failure_does_not_sink_the_run():
 
 def test_run_scout_orchestration(monkeypatch):
     monkeypatch.setattr(scout, "ANCHOR_PHRASE_WORDS", 5)
+    monkeypatch.setattr(scout, "MAX_NEW_PROPOSALS", 4)
+    no_border = proposal("no-border", "https://missing.example")
+    del no_border["border"]
+    unread = proposal("unread", "https://unread.example")
+    mismatch = proposal("mismatch", "https://mismatch.example")
+    mismatch["border"] = {"served": ["CA"], "source": mismatch["url"]}
     llm = StubLLM({
         "FIX-FAILED": "```yaml\nupdates:\n  - id: x\n    limits: fixed\n```",
-        "DISCOVER-NEW": "```yaml\nnew_entries:\n"
-                        "  - id: new1\n    name: New\n    category: trial\n    url: https://n.ai\n"
-                        "    offering: trial\n"
-                        "    probe: {type: page-keywords, endpoint: https://n.ai,"
-                        " keywords: [n-flash-1, free]}\n```",
+        "DISCOVER-NEW": yaml.safe_dump({"new_entries": [no_border, unread, mismatch, proposal(),
+                                                       proposal("overflow", "https://extra.example")]}),
         "MODEL-GENERATIONS": "```yaml\nsupersede:\n  - family: old\n    superseded_by: cur\n```",
     })
     entries = [make(models=[{"family": "old"}])]
-    evidence = Evidence(hits=[Hit("https://n.ai", "New tool", "free plan", "hn")], providers=["hn"])
+    evidence = Evidence(hits=[Hit("https://n.ai", "New tool", "free plan", "hn")], providers=["hn"],
+                        pages={"https://n.ai": "n-flash-1 free",
+                               "https://mismatch.example": "Available in Germany"})
+    verified = []
     result = run_scout(llm, entries, [{"id": "x", "status": "fail", "detail": "boom"}],
                        lambda urls: {u: "page text" for u in urls}, TODAY,
-                       evidence=evidence, verifier=lambda e: None)
+                       evidence=evidence, verifier=lambda e: verified.append(e.id))
     assert result["updates"] == ["x"]
     assert result["new"] == ["new1"]
+    assert any(line.startswith("no-border:") and "has no border" in line
+               for line in result["rejected"])
+    assert any(line.startswith("unread:") and "source was not checked" in line
+               for line in result["rejected"])
+    assert any(line.startswith("mismatch:") and "no longer names Canada" in line
+               for line in result["rejected"])
+    assert "discovery: reviewed only the first 4 proposals" in result["rejected"]
+    assert verified == ["x", "new1"]
+    assert entries[-1].border.on == TODAY
     assert result["supersede"] == ["x: old → cur"]
     assert result["providers"] == ["hn"]
     assert entries[0].limits == "fixed"
     assert entries[0].models[0].superseded_by is None  # proposed, not written
     assert any("FAILURE: fail — boom" in p for p in llm.prompts)
+    assert any("Max 4. Empty list" in p for p in llm.prompts if "DISCOVER-NEW" in p)
     for task in ("FIX-FAILED", "DISCOVER-NEW"):
         prompt = next(p for p in llm.prompts if task in p)
         assert "sentence of five or more words" in prompt
@@ -672,14 +677,11 @@ def test_run_scout_survives_a_bad_fix_and_still_discovers():
     rerun (see test_main_reports_a_broken_scout_instead_of_failing_the_workflow)."""
     llm = StubLLM({
         "FIX-FAILED": "```yaml\nupdates:\n  - id: x\n    probe: null\n    offering: ''\n```",
-        "DISCOVER-NEW": "```yaml\nnew_entries:\n"
-                        "  - id: new1\n    name: New\n    category: trial\n    url: https://n.ai\n"
-                        "    offering: trial\n"
-                        "    probe: {type: page-keywords, endpoint: https://n.ai,"
-                        " keywords: [n-flash-1, free]}\n```",
+        "DISCOVER-NEW": yaml.safe_dump({"new_entries": [proposal()]}),
     })
     entries = [make()]
-    evidence = Evidence(hits=[Hit("https://n.ai", "New tool", "free plan", "hn")], providers=["hn"])
+    evidence = Evidence(hits=[Hit("https://n.ai", "New tool", "free plan", "hn")], providers=["hn"],
+                        pages={"https://n.ai": "n-flash-1 free"})
     result = run_scout(llm, entries, [{"id": "x", "status": "fail", "detail": "page gone: HTTP 410"}],
                        lambda urls: {u: "page text" for u in urls}, TODAY,
                        evidence=evidence, verifier=lambda e: None)
@@ -743,15 +745,15 @@ def test_a_fix_the_probe_rejects_leaves_the_row_on_the_unfixed_list():
     """A repair the run cannot stand behind must not read as a repair. `updates`
     is what the pull request calls fixed and what drops off `unfixed`, so an
     unverified correction there hides a failing row twice over."""
-    llm = StubLLM({"FIX-FAILED": "```yaml\nupdates:\n  - id: x\n    limits: guessed\n```"})
-    entries = [make()]
+    llm = StubLLM({"FIX-FAILED": "```yaml\nupdates:\n  - id: x\n    models: [{family: y-pro-1}]\n```"})
+    entry = make()
+    entries = [entry]
     result = run_scout(llm, entries, [{"id": "x", "status": "fail", "detail": "boom"}],
                        lambda urls: {u: "page text" for u in urls}, TODAY,
-                       evidence=None, verifier=lambda e: "missing keywords: x-mini-2")
+                       evidence=None, verifier=lambda e: "missing families: y-pro-1")
     assert result["updates"] == []
-    assert entries[0].limits == "old limits"
-    assert result["rejected"] == ["x: update to limits still fails the probe — "
-                                  "missing keywords: x-mini-2"]
+    assert entries == [entry]
+    assert result["rejected"] == ["x: update to models still fails the probe — missing families: y-pro-1"]
     assert result["unfixed"] == ["x: fail — boom"]
 
 
@@ -1715,7 +1717,7 @@ def test_a_proposal_brings_no_tier_of_its_own():
     pull request never contradicts one tier per family."""
     measured = make(id="known", models=[{"family": "glm-5.3", "tier": "frontier", "aa_model": "glm-5-3"}])
     entries = [measured]
-    added, rejected = apply_new(entries, [{**proposal(), "models": [
+    added, rejected = apply_new(entries, [{**proposal(), "free_part": "models", "models": [
         {"family": "glm-5.3", "tier": "strong"},
         {"family": "n-flash-1", "tier": "frontier", "aa_model": "made-up"}]}], TODAY)
     assert added == ["new1"] and rejected == []
