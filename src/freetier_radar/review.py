@@ -14,7 +14,6 @@ import time
 import uuid
 from contextlib import ExitStack
 from datetime import datetime, timezone
-from fnmatch import fnmatchcase
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -23,7 +22,7 @@ import httpx
 from . import git
 from .yaml_data import load_yaml
 from .indexnow import index_at
-from .layout import node_for
+from .layout import node_for, workflow_paths_match
 from .models import Entry
 from .prober import CONCURRENCY, TIMEOUT, UA, _ask, page_response_ok, probe_document
 from .quotes import catalog_urls, checked_quotes, page_texts, row_urls, unresolved_documents
@@ -143,8 +142,7 @@ def prepare(repo: Path, base: str, head: str, bundle: Bundle, verification_run: 
     if before is None or after is None:
         raise ValueError('both commits must contain a readable index.json')
     paths = git.changed_paths(repo, base, sha)
-    deleted_paths = [p for p in git.run(repo, 'diff', '--name-only', '--diff-filter=D', '-z',
-                                       base, sha).stdout.strip('\0').split('\0') if p]
+    deleted_paths = git.changed_paths(repo, base, sha, deleted=True)
     result = git.run(repo, 'diff', '--binary', base, sha)
     if result.returncode:
         raise ValueError('cannot read the complete diff')
@@ -187,13 +185,12 @@ def prepare(repo: Path, base: str, head: str, bundle: Bundle, verification_run: 
         triggers = workflow.get('on', workflow.get(True, {}))
         if filename == 'indexnow.yml':
             indexnow_dispatch = isinstance(triggers, dict) and 'workflow_dispatch' in triggers
-        push = triggers.get('push') if isinstance(triggers, dict) else None
-        if push is None:
+        if not isinstance(triggers, dict) or 'push' not in triggers:
             continue
-        patterns = (push or {}).get('paths', [])
-        if any(pattern.startswith('!') for pattern in patterns):
+        push = triggers['push'] or {}
+        if 'paths-ignore' in push:
             raise ValueError('negative workflow paths need explicit review')
-        if not patterns or any(fnmatchcase(path, pattern) for path in push_paths for pattern in patterns):
+        if workflow_paths_match(push_paths, push.get('paths', [])):
             required.add(workflow['name'])
     if verification_run is not None:
         run = json.loads(gh('run', 'view', str(verification_run), '--repo', REPO_URL.removeprefix('https://github.com/'),
@@ -475,19 +472,23 @@ def wait_workflows(bundle: Bundle, every: float = WORKFLOW_POLL_SECONDS,
     scope = scoped(bundle)
     deadline, previous = time.monotonic() + timeout, None
     required = set(scope['workflows'])
+    repo = REPO_URL.removeprefix('https://github.com/')
+    list_runs = ('run', 'list', '--repo', repo, '--limit', '100', '--json', RUN_FIELDS)
     while True:
-        runs = json.loads(gh('run', 'list', '--repo', REPO_URL.removeprefix('https://github.com/'),
-                             '--commit', scope['sha'], '--limit', '100', '--json',
-                             RUN_FIELDS))
+        runs = json.loads(gh(*list_runs, '--commit', scope['sha']))
         if scope.get('verification_run'):
             origin = bundle.load('verification-run')
-            current = json.loads(gh('run', 'view', str(scope['verification_run']), '--repo',
-                                    REPO_URL.removeprefix('https://github.com/'), '--json',
-                                    RUN_FIELDS))
+            current = json.loads(gh('run', 'view', str(scope['verification_run']), '--repo', repo,
+                                    '--json', RUN_FIELDS))
             if current['attempt'] != origin['attempt'] or current['status'] != 'completed' or current['conclusion'] != origin['conclusion']:
                 raise ValueError('verification run changed; prepare its new attempt in a fresh evidence directory')
             runs.append(origin)
         chosen = latest_runs(runs, scope['sha'])
+        if required - chosen.keys():
+            # On 2026-12-02, gh run list --commit omitted runs present in the recent list.
+            recent = [run for run in json.loads(gh(*list_runs)) if run.get('headSha') == scope['sha']]
+            runs = recent + runs
+            chosen = latest_runs(runs, scope['sha'])
         state = workflow_state(runs, scope['sha'], required)
         progress = {n: (chosen[n]['status'], chosen[n]['conclusion']) if n in chosen else ('missing', '')
                     for n in sorted(required)}
@@ -507,8 +508,8 @@ def wait_workflows(bundle: Bundle, every: float = WORKFLOW_POLL_SECONDS,
             if cached.is_file() and digest(cached.read_bytes()) == bundle.files.get(filename):
                 continue
             bundle.write(filename,
-                         gh('run', 'view', str(run['databaseId']), '--repo',
-                            REPO_URL.removeprefix('https://github.com/'), '--attempt', str(run['attempt']), '--log').encode())
+                         gh('run', 'view', str(run['databaseId']), '--repo', repo,
+                            '--attempt', str(run['attempt']), '--log').encode())
     if (scope.get('indexnow_dispatch') and 'indexnow' in required and
             workflow_state(selected, scope['sha'], {'indexnow'}) == 'passed'):
         # Dispatch records main when requested. A queued worker checks out main
@@ -520,7 +521,7 @@ def wait_workflows(bundle: Bundle, every: float = WORKFLOW_POLL_SECONDS,
             state = 'failed'
             print(json.dumps({'phase': 'workflows', 'state': state,
                               'reason': 'IndexNow log does not confirm the exact commit'}), flush=True)
-    bundle.write('open-prs.json', gh('pr', 'list', '--repo', REPO_URL.removeprefix('https://github.com/'),
+    bundle.write('open-prs.json', gh('pr', 'list', '--repo', repo,
                                     '--state', 'open', '--json', 'number,title,author,headRefOid,url').encode())
     return bundle.save('workflows', {'sha': scope['sha'], 'required': sorted(required), 'runs': selected,
                                      'passed': state == 'passed', 'state': state})

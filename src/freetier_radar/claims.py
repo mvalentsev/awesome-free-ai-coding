@@ -41,12 +41,12 @@ from .render import (BROWSE_COMPARE_LIMIT, BROWSE_URL, CATEGORY_TITLES, CODEX_SI
                      MODEL_PAGE_ROWS, MODEL_ORDER_FIELDS, MODEL_SORT, PAGES_URL, REPO_URL,
                      QUICKSTART_USER_AGENT, README_BUDGET, README_MODELS, README_PICKS,
                      README_STARTERS, README_COMPARISON, _site_client_configs)
-from .tiers import FRONTIER_WITHIN, INDEX_VERSION, STRONG_WITHIN
+from .tiers import FRONTIER_WITHIN, INDEX_VERSION, LEADERBOARD_URL, STRONG_WITHIN
 from .pictures import _chart_ticks, _style
 from .validate import PROSE_LIMITS
 # The render's own words for a figure (see words.py).
 from .words import number as _word, ordinal as _ordinal, series as _series, weeks as _weeks
-from .borders import SHARED
+from .borders import INNOVATION_GRAPH_URL, SHARED
 from .countries import country_name
 from .quotas import UNKNOWN_RECHECK_DAYS, UsageQuota
 from .quality import (CRITERIA, ELIGIBILITY_FIELDS, ELIGIBILITY_MAX_AGE_DAYS,
@@ -776,10 +776,14 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           lambda root: (_word(ARCHIVE_AFTER_FAILURES), str(ARCHIVE_AFTER_DAYS)),
           "models.ARCHIVE_AFTER_FAILURES and ARCHIVE_AFTER_DAYS", generated=True),
     Claim("CONTRIBUTING.md",
-          r"scores within (\d+) points of the top\s+of the index, counting current models only,"
-          r"\s+`strong` within (\d+)",
+          r"scores within (\d+(?:\.\d+)?) points of the top\s+of the index, counting current models only,"
+          r"\s+`strong` within (\d+(?:\.\d+)?)",
           lambda root: (f"{FRONTIER_WITHIN:g}", f"{STRONG_WITHIN:g}"),
           "tiers.FRONTIER_WITHIN and STRONG_WITHIN", generated=True),
+    Claim("CONTRIBUTING.md", r"\[Artificial Analysis Intelligence Index\]\(([^)]+)\)",
+          lambda root: (LEADERBOARD_URL,), "tiers.LEADERBOARD_URL", generated=True),
+    Claim("CONTRIBUTING.md", r"\[Innovation Graph\]\(([^)]+)\)",
+          lambda root: (INNOVATION_GRAPH_URL,), "borders.INNOVATION_GRAPH_URL", generated=True),
     Claim("CONTRIBUTING.md", r"index version `([\d.]+)`; a missing",
           lambda root: (INDEX_VERSION,), "tiers.INDEX_VERSION and HTTP writer revision regressions", generated=True),
     Claim("CONTRIBUTING.md", r"The comparison axis starts at (\d+) and scales to the free models",

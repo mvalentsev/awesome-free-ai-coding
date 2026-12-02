@@ -27,9 +27,10 @@ def show(repo: Path, rev: str, path: str) -> str | None:
     return shown.stdout if shown.returncode == 0 else None
 
 
-def changed_paths(repo: Path, base: str, sha: str) -> list[str]:
-    """The paths changed between two trees, in sorted order."""
-    result = run(repo, "diff", "--name-only", "-z", base, sha, "--")
+def changed_paths(repo: Path, base: str, sha: str, *, deleted: bool = False) -> list[str]:
+    """Changed or removed paths, treating a move as a removal and an addition."""
+    filters = ("--diff-filter=D",) if deleted else ()
+    result = run(repo, "diff", "--name-only", "--no-renames", "-z", *filters, base, sha, "--")
     if result.returncode:
         raise ValueError(f"cannot read diff between {base} and {sha}")
     return sorted(filter(None, result.stdout.split("\0")))

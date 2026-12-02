@@ -2344,6 +2344,22 @@ def _strong_rows() -> list[Entry]:
                                            {"family": "kimi-k3", "tier": "strong", "aa_model": "kimi-k3"}])]
 
 
+def test_readme_and_site_link_the_leaderboard_that_supplied_the_scores(tmp_path):
+    from freetier_radar.models import save_registry
+    from freetier_radar.render import render_site
+
+    registry = tmp_path / "registry.yaml"
+    save_registry(registry, _strong_rows())
+    source = "https://benchmark.example/current"
+    scores = {**SCORES, "source": source, "version": "6.2"}
+    readme = render_readme(registry, Path("templates"), tmp_path / "README.md", today=TODAY, scores=scores)
+    site = render_site(registry, Path("templates"), tmp_path / "index.html", today=TODAY, scores=scores)
+    assert f"]({source}) v{scores['version']} scores, read {scores['read_on']}" in readme
+    assert f'<a href="{source}">Artificial Analysis Intelligence' in site
+    assert f'<a href="{source}">Intelligence Index</a>, read {scores["read_on"]}' in site
+    assert SCORES["source"] not in readme + site
+
+
 def test_current_free_measurements_keep_the_comparison_and_provider_path_without_strong_tiers(tmp_path):
     from freetier_radar.models import save_registry
     rows=_strong_rows()

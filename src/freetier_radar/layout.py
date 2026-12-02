@@ -226,6 +226,17 @@ def _matches(path: str, pattern: str) -> bool:
     return len(parts) == len(want) and all(fnmatchcase(p, w) for p, w in zip(parts, want))
 
 
+def workflow_paths_match(paths: list[str], patterns: list[str]) -> bool:
+    """Match the positive exact paths and single-star globs used by this project."""
+    # GitHub Actions workflow syntax, checked 2026-12-02. A single `*` stops at a slash.
+    if not isinstance(patterns, list) or any(
+        not isinstance(p, str) or not p or p.startswith('!') or '**' in p
+        or any(c in p for c in '?+[]\\') for p in patterns
+    ):
+        raise ValueError('expected positive workflow path filters with single-star wildcards')
+    return not patterns or any(_matches(path, pattern) for path in paths for pattern in patterns)
+
+
 def _claims(path: str, nodes: tuple[Node, ...]) -> list[Node]:
     return [n for n in nodes if _matches(path, n.path)]
 

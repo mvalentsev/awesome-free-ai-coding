@@ -423,7 +423,7 @@ tr.flash { animation: flash 1.6s ease-out; }
     {% if strong_models %}
     <h3 style="margin-top:26px">Strong models, free</h3>
     <p class="sub" style="margin-bottom:10px">Each of these scores within {{ strong_within }} points of the top of the
-      <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis Intelligence
+      <a href="{{ leaderboard_url }}">Artificial Analysis Intelligence
       Index</a>, re-read {{ schedule }}, and every row beside it serves it free — the highest
       score first by default.</p>
     <div class="scroll">
@@ -490,7 +490,7 @@ tr.flash { animation: flash 1.6s ease-out; }
       </div>
     </div>
     <p class="sub" style="margin-top:12px">{% if picks.frontier %}“Frontier” is a tier measured on the
-      <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis Intelligence
+      <a href="{{ leaderboard_url }}">Artificial Analysis Intelligence
       Index</a> — the model a row's free lane serves scores within {{ frontier_within }} points of its top, re-read
       {{ schedule }}. {% endif %}Every answer is the registry's own ranking,
       <a href="{{ repo_url }}/blob/main/CONTRIBUTING.md#how-rows-are-ordered">explained in

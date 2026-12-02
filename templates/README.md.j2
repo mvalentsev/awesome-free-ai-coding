@@ -34,7 +34,7 @@
 
 {% endif %}
 {% if readme_models %}
-**Free models, compared.** {% if chart %}Current [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models){% if score_version %} v{{ score_version }}{% endif %} scores, read {{ score_date }}, highest first. These scores compare general capabilities.{% else %}Current [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models) scores are unavailable; the most widely served models are listed below.{% endif %} Each linked provider offers the model free under the conditions beside its name{% if comparison_has_card %}; 💳 means a card is required{% endif %}.
+**Free models, compared.** Current [Artificial Analysis Intelligence Index]({{ leaderboard_url }}){% if chart %}{% if score_version %} v{{ score_version }}{% endif %} scores, read {{ score_date }}, highest first. These scores compare general capabilities.{% else %} scores are unavailable; the most widely served models are listed below.{% endif %} Each linked provider offers the model free under the conditions beside its name{% if comparison_has_card %}; 💳 means a card is required{% endif %}.
 
 {% if chart %}
 {# Inside a <div> block, or the line opening on <a><picture> is a paragraph and GitHub
@@ -71,7 +71,7 @@
 {% endif %}- **Codex CLI on a free lane** — {% for p in picks.codex %}[{{ p.name }}]({{ p.url }}) `{{ p.command }}`{{ dot }}{% endfor %}[any lane of the LiteLLM config]({{ codex.path }}) `codex -p {{ codex.name }}`{{ '' }}
 
 
-<sub>Picks follow the [list order](CONTRIBUTING.md#how-rows-are-ordered){% if picks.frontier %}; frontier means within {{ frontier_within }} points of the [index leader](https://artificialanalysis.ai/leaderboards/models){% endif %}{% if picks.claude_code %}. Claude Code routes have [`shell functions`](configs/claude-code.sh){% endif %}. Direct Codex routes have [`profiles`](configs/codex/); probes recheck keyless requests or the vendor's setup instructions.</sub>
+<sub>Picks follow the [list order](CONTRIBUTING.md#how-rows-are-ordered){% if picks.frontier %}; frontier means within {{ frontier_within }} points of the [index leader]({{ leaderboard_url }}){% endif %}{% if picks.claude_code %}. Claude Code routes have [`shell functions`](configs/claude-code.sh){% endif %}. Direct Codex routes have [`profiles`](configs/codex/); probes recheck keyless requests or the vendor's setup instructions.</sub>
 
 {% endif %}
 {% if quickstart %}

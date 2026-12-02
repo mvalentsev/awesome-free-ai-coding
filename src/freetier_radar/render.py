@@ -17,7 +17,7 @@ from xml.sax.saxutils import escape, quoteattr
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
 
-from .borders import SHARED, beyond_shared, left_out_of, load_yardstick, share
+from .borders import INNOVATION_GRAPH_URL, SHARED, beyond_shared, left_out_of, load_yardstick, share
 from .countries import COUNTRIES, country_name
 from .history import (Event, EventType, archive_reason, load_history, pending_changes,
                       record_changes, refuse_deleted_rows)
@@ -35,7 +35,7 @@ from .models import (utc_today, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAILURES, CHEC
 from .prober import PROVISIONAL_PROMOTE_DAYS
 # The bars a family's score must clear to be called frontier or strong, which
 # the pages state beside the answer, and the scores the tiers were read off.
-from .tiers import FRONTIER_WITHIN, SCORES_PATH, STRONG_WITHIN
+from .tiers import FRONTIER_WITHIN, LEADERBOARD_URL, SCORES_PATH, STRONG_WITHIN
 # The README's pictures, drawn from the figures below.
 from .pictures import (NARROW_UNTIL, Arc, Bar, Chart, Hero, chart_svg,
                        chart_words, hero_svg, hero_words, radar_svg)
@@ -363,8 +363,6 @@ def _trains(e: Entry) -> bool:
     return e.data_use is not None and e.data_use.trains in ("yes", "opt-out")
 
 
-# Where a border's share is counted, as the pages cite it.
-INNOVATION_GRAPH_URL = "https://innovationgraph.github.com/"
 # How many countries a page names before it counts the rest: the provider page's
 # section, and the one-line flag the top of a page, a model page and llms.txt use.
 BORDER_NAMES = 8
@@ -1158,6 +1156,8 @@ def _shared_facts(entries: list[Entry], today: date,
     pages = model_pages(entries, [], today) if pages is None else pages
     model_index = _model_index(active, pages, scores)
     anthropic = _anthropic_ready(entries, today)
+    benchmark = scores or {}
+    score_source = benchmark.get("source", "")
     return {
         "date": today.isoformat(),
         "verified_floor": _floor(active, today),
@@ -1172,8 +1172,10 @@ def _shared_facts(entries: list[Entry], today: date,
         "family_count": len(model_index),
         "model_index": model_index,
         "model_sort": MODEL_SORT,
-        "score_date": (scores or {}).get("read_on", ""),
-        "score_source": (scores or {}).get("source", ""),
+        "score_date": benchmark.get("read_on", ""),
+        "score_version": benchmark.get("version", ""),
+        "score_source": score_source,
+        "leaderboard_url": score_source or LEADERBOARD_URL,
         "site_models": SITE_MODELS,
         "model_sort_data": _script_json({"site": PAGES_URL, "model_sort": MODEL_SORT,
                                          "models": [{"family": m["family"], "rows": [p["id"] for p in m["providers"]]}
@@ -1288,8 +1290,6 @@ def build_context(entries: list[Entry], today: date,
             "readme_models": comparison,
             "comparison_has_card": any("💳" in provider["card_flag"]
                                        for model in comparison for provider in model["providers"]),
-            "score_version": (scores or {}).get("version", ""),
-            "score_date": (scores or {}).get("read_on", ""),
             "sections": sections,
             "model_link_definitions": references,
             "new_rows": _new_rows(active, history or [], today),
@@ -2974,7 +2974,7 @@ def build_model_page(family: str, entries: list[Entry], events: list[Event], tod
         mark = _measured(family, rows)
         if mark is not None:
             board = (f"https://artificialanalysis.ai/models/{mark.aa_model}" if mark.aa_model
-                     else "https://artificialanalysis.ai/leaderboards/models")
+                     else LEADERBOARD_URL)
             index = f"[Artificial Analysis Intelligence Index]({board})"
             if mark.tier is Tier.NOTABLE:
                 where = f"in the upper half of the {index}, below its strong bar"

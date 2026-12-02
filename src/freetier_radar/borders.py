@@ -25,6 +25,7 @@ from .models import Border, Category, is_archived, load_registry, utc_today
 __all__ = ["SHARED", "YARDSTICK_PATH", "Yardstick", "snapshot_from_csv", "load_yardstick",
            "left_out_of", "beyond_shared", "share", "main"]
 
+INNOVATION_GRAPH_URL = "https://innovationgraph.github.com/"
 YARDSTICK_URL = "https://raw.githubusercontent.com/github/innovationgraph/main/data/developers.csv"
 YARDSTICK_SOURCE = "https://github.com/github/innovationgraph/blob/main/data/developers.csv"
 YARDSTICK_PATH = Path(__file__).with_name("developers.json")

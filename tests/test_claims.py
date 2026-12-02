@@ -74,6 +74,28 @@ def test_contributing_writer_generates_the_evidence_age_and_its_unit(tmp_path, m
         assert check_claims(root, (claim,), scheduled=()) == []
 
 
+def test_contributing_writer_projects_benchmark_thresholds_and_source_links(tmp_path, monkeypatch):
+    from freetier_radar import claims
+    from freetier_radar.render import MAP_BEGIN, MAP_END, render_contributing
+    from freetier_radar.tiers import LEADERBOARD_URL
+
+    root = _root(tmp_path, 'Use [Innovation Graph](https://old.example/data).\n'
+                 'The [Artificial Analysis Intelligence Index](https://old.example/models):\n'
+                 '`frontier` when the model its free lane serves scores within 10 points of the top\n'
+                 'of the index, counting current models only, `strong` within 25.\n'
+                 f'{MAP_BEGIN}\nold map\n{MAP_END}\n')
+    rules = [claim for claim in CLAIMS if claim.source in {
+        'borders.INNOVATION_GRAPH_URL', 'tiers.LEADERBOARD_URL', 'tiers.FRONTIER_WITHIN and STRONG_WITHIN',
+    }]
+    monkeypatch.setattr(claims, 'FRONTIER_WITHIN', 10.5)
+    monkeypatch.setattr(claims, 'STRONG_WITHIN', 25.5)
+    text = render_contributing(root / 'CONTRIBUTING.md', root / 'CONTRIBUTING.md')
+    assert '[Innovation Graph](https://innovationgraph.github.com/)' in text
+    assert f'[Artificial Analysis Intelligence Index]({LEADERBOARD_URL})' in text
+    assert 'scores within 10.5 points' in text and '`strong` within 25.5' in text
+    assert check_claims(root, rules, scheduled=()) == []
+
+
 def test_dated_promotion_and_rotating_wait_copy_share_the_bar_constant(tmp_path, monkeypatch):
     from freetier_radar import claims
     from freetier_radar.render import MAP_BEGIN, MAP_END, render_contributing

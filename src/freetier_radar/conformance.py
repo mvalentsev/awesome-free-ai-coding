@@ -38,7 +38,6 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from dataclasses import dataclass, field
-from fnmatch import fnmatchcase
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Iterator
@@ -48,6 +47,7 @@ import yaml
 
 from .prober import CODEX_DONE, codex_probe_body, retry_after_seconds
 from . import git
+from .layout import workflow_paths_match
 from .models import Entry, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD, load_registry
 from .render import CODEX_SINCE, FREE_GROUPS, MEASURED_POOLS, LITELLM_BRIDGE_SINCE, REPO_URL, litellm_command
 
@@ -1373,14 +1373,9 @@ def dispatch(root: Path, before: str, sha: str) -> bool:
     triggers = workflow.get('on', workflow.get(True)) if isinstance(workflow, dict) else None
     push = triggers.get('push') if isinstance(triggers, dict) else None
     paths = push.get('paths') if isinstance(push, dict) else None
-    if (not isinstance(paths, list) or not paths
-            or any(not isinstance(p, str) or not p or p.startswith('!') for p in paths)):
+    if not paths or 'paths-ignore' in push:
         raise ValueError('conformance dispatch requires reviewed positive workflow path filters')
-    changed = git.run(root, 'diff', '--name-only', '-z', before, sha, '--')
-    if changed.returncode:
-        raise ValueError('cannot read the pushed files for conformance dispatch')
-    if not any(fnmatchcase(path, pattern) for path in changed.stdout.split('\0') if path
-               for pattern in paths):
+    if not workflow_paths_match(git.changed_paths(root, before, sha), paths):
         return False
     # GITHUB_TOKEN pushes do not start push workflows; explicit dispatch does.
     # docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow

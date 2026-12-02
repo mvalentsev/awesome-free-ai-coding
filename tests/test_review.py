@@ -677,6 +677,20 @@ def test_scope_uses_final_push_paths_without_losing_review_coverage(push_repo):
         assert scope[key] == whole[key]
 
 
+def test_scope_accounts_for_old_and_new_paths_when_a_file_moves(push_repo):
+    repo, _, _ = push_repo
+    old, new = 'configs/litellm.yaml', 'docs/litellm-example.yaml'
+    (repo / new).parent.mkdir()
+    (repo / old).rename(repo / new)
+    subprocess.run(['git', '-C', str(repo), 'add', '.'], check=True)
+    subprocess.run(['git', '-C', str(repo), 'commit', '-qm', 'chore: move fixture config'], check=True)
+
+    scope = review.prepare(repo, 'HEAD~1', 'HEAD', review.Bundle(repo / '.evidence/move', repo))
+    assert scope['paths'] == [old, new]
+    assert scope['deleted_paths'] == [old]
+    assert 'conformance' in scope['workflows']
+
+
 def test_scope_cannot_rebind_push_base_in_existing_evidence(push_repo):
     repo, base, push_base = push_repo
     bundle = review.Bundle(repo / '.evidence', repo)
@@ -732,6 +746,34 @@ def test_workflow_rerun_uses_the_newest_attempt_and_not_an_older_green_run():
            'status': 'completed', 'conclusion': 'success'}
     new = {**old, 'databaseId': 2, 'status': 'in_progress', 'conclusion': ''}
     assert review.workflow_state([old, new], 'a' * 40, {'ci'}) == 'waiting'
+
+
+@pytest.mark.parametrize('exact_pages', [True, False])
+def test_workflow_search_recovers_missing_names_without_borrowing_another_commit(tmp_path, monkeypatch, exact_pages):
+    sha = 'a' * 40
+    bundle = review.Bundle(tmp_path / 'evidence', tmp_path)
+    bundle.save('scope', {'sha': sha, 'base': 'b' * 40,
+                          'workflows': ['ci', review.PAGES_WORKFLOW]})
+    ci = {'name': 'ci', 'headSha': sha, 'status': 'completed', 'conclusion': 'success',
+          'databaseId': 1, 'attempt': 1}
+    pages = {**ci, 'name': review.PAGES_WORKFLOW, 'databaseId': 2,
+             'headSha': sha if exact_pages else 'b' * 40}
+    recent = [pages, {**ci, 'attempt': 2}, {**ci, 'databaseId': 3, 'headSha': 'c' * 40}]
+
+    def github(*args):
+        if args[:2] == ('run', 'list'):
+            return json.dumps([ci] if '--commit' in args else recent)
+        if args[:2] == ('run', 'view'):
+            return f'full log for {args[2]} attempt {args[args.index("--attempt") + 1]}'
+        assert args[:2] == ('pr', 'list')
+        return '[]'
+
+    monkeypatch.setattr(review, 'gh', github)
+    result = review.wait_workflows(bundle, timeout=0)
+    assert result['state'] == ('passed' if exact_pages else 'waiting')
+    assert (bundle.out / 'workflows/1-2.log').read_text() == 'full log for 1 attempt 2'
+    assert (bundle.out / 'workflows/2-1.log').exists() is exact_pages
+    assert not (bundle.out / 'workflows/3-1.log').exists()
 
 
 def test_failed_writer_still_collects_the_pages_deployment(tmp_path, monkeypatch):

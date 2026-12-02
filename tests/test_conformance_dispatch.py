@@ -64,13 +64,25 @@ def test_bot_push_dispatches_the_exact_changed_commit(repo, path):
                     '-f', 'expected_sha=' + sha]
 
 
-@pytest.mark.parametrize('path', ['README.md', 'configs/opencode.json', 'configs/codex/provider.txt'])
+@pytest.mark.parametrize('path', ['README.md', 'configs/opencode.json', 'configs/codex/provider.txt',
+                                  'configs/codex/examples/provider.config.toml'])
 def test_unaffected_changes_do_not_dispatch(repo, path):
     from freetier_radar.conformance import dispatch
     root, receipt = repo
     before, sha = _change(root, path)
     assert not dispatch(root, before, sha)
     assert not receipt.exists()
+
+
+def test_moving_a_client_config_out_of_its_published_path_dispatches(repo):
+    from freetier_radar.conformance import dispatch
+    root, receipt = repo
+    path = 'configs/codex/provider.config.toml'
+    _, before = _change(root, path)
+    (root / path).rename(root / 'example.txt')
+    sha = _commit(root)
+    assert dispatch(root, before, sha)
+    assert receipt.exists()
 
 
 def test_no_change_does_not_dispatch(repo):
