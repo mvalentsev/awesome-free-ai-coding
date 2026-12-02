@@ -1065,6 +1065,24 @@ model_list:
     api_base: https://developer.amd.com.cn/radeon/api/v1
     api_key: os.environ/AMD_TOKEN_FACTORY_API_KEY
     use_chat_completions_api: true
+- model_name: amd-token-factory/Hy4-flash
+  litellm_params:
+    model: openai/Hy4-flash
+    api_base: https://developer.amd.com.cn/radeon/api/v1
+    api_key: os.environ/AMD_TOKEN_FACTORY_API_KEY
+    use_chat_completions_api: true
+- model_name: amd-token-factory/Inkling-2-Mini
+  litellm_params:
+    model: openai/Inkling-2-Mini
+    api_base: https://developer.amd.com.cn/radeon/api/v1
+    api_key: os.environ/AMD_TOKEN_FACTORY_API_KEY
+    use_chat_completions_api: true
+- model_name: amd-token-factory/Qwen3.8-Flash-Next
+  litellm_params:
+    model: openai/Qwen3.8-Flash-Next
+    api_base: https://developer.amd.com.cn/radeon/api/v1
+    api_key: os.environ/AMD_TOKEN_FACTORY_API_KEY
+    use_chat_completions_api: true
 - model_name: cohere/north-mini-code-1-0
   litellm_params:
     model: openai/north-mini-code-1-0

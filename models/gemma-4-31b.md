@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'gemma-4-31b free: 6 providers, limits and ids, provider probes 2026-11-30'
-description: gemma-4-31b is served free by OpenRouter (free models), Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models), Regolo AI and Opper. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'gemma-4-31b free: 7 providers, limits and ids, provider probes 2026-11-30'
+description: gemma-4-31b is served free by OpenRouter (free models), Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models), Regolo AI, AMD Radeon Cloud Token Factory and Opper. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemma-4-31b/
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-02
 crumb: gemma-4-31b
 ---
 
@@ -11,7 +11,7 @@ crumb: gemma-4-31b
 
 # Where gemma-4-31b is free
 
-**6 rows on the list serve `gemma-4-31b` free:** OpenRouter (free models), Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models), Regolo AI and Opper. None asks for a card. The providers' last scheduled probes were on 2026-11-30; their offers are rechecked twice a week.
+**7 rows on the list serve `gemma-4-31b` free:** OpenRouter (free models), Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models), Regolo AI, AMD Radeon Cloud Token Factory and Opper. None asks for a card. The providers' last scheduled probes were on 2026-11-30; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -116,6 +116,31 @@ EU (Italian) zero-retention inference; a month of full model access on a daily t
 - Key: `REGOLO_API_KEY` — get one at <https://dashboard.regolo.ai>
 - Callable ids: `gemma4-31b`
 - What you send is not used to train models ([the vendor's words](https://regolo.ai/faq/)).
+
+### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
+
+🔌 LLM APIs with free tier · no card · provisional since 2026-11-18 · last probe 2026-11-30 · listed since 2026-12-02
+
+Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: Shared API usage: Daily points allowance: see your account for values per account. 00:00 Beijing time
+
+Typical gateway limit: 20 requests/minute per account (typical; current limits are returned in response headers)
+
+Typical platform limit: 30 requests/minute; 8 requests at once per key (typical; current limits are returned in response headers)
+
+China-site AMD AI Developer Program account and API key required. Registration asks for name, email and phone, with email or phone verification; some accounts need approval before receiving a key. Points meter shared API usage, carry no monetary value and are separate from GPU-instance credits. All models share the daily cap and rate limits; response headers and the usage endpoint report current allowances. For evaluation, prototyping and development; production workloads and reselling access are prohibited. Prompts and outputs are logged for two days, with longer retention for abuse or legal investigations; metadata is retained longer.
+
+</details>
+
+- Base URL: `https://developer.amd.com.cn/radeon/api/v1`
+- Key: `AMD_TOKEN_FACTORY_API_KEY` — get one at <https://developer.amd.com.cn/login?source=bjOVsdlfc>
+- Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://developer.amd.com.cn/radeon/api`
+- Callable ids: `Gemma-4-31B-IT`
+- What you send is not used to train models ([the vendor's words](https://amd-aim.github.io/radeon-cloud-docs/api/terms/)).
 
 ### [Opper](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opper/)
 

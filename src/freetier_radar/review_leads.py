@@ -231,14 +231,22 @@ def collect_leads(bodies: dict[str, str], known: set[str], *,
             if not comparison and (key in exact or key in self_keys
                     or own_navigation or is_covered(url, operators) or is_covered(url, _SOCIAL)):
                 continue
-            ident = hashlib.sha256(url.encode()).hexdigest()[:20]
-            lead = leads.setdefault(ident, {'id': ident, 'url': url,
-                'kind': 'comparison' if comparison else 'link', 'sources': []})
+            lead = leads.setdefault(key, {'kind': 'link', 'sources': [], 'urls': set()})
+            lead['urls'].add(url)
             if comparison:
                 lead['kind'] = 'comparison'
             if source not in lead['sources']:
                 lead['sources'].append(source)
-    return sorted(leads.values(), key=lambda v: v['url'])
+    result = []
+    for key, lead in leads.items():
+        # Keep the spellings that appeared in the source, including the
+        # alternate ones, so the review can still cite the exact targets.
+        url, *aliases = sorted(lead.pop('urls'))
+        record = {'id': hashlib.sha256(key.encode()).hexdigest()[:20], 'url': url, **lead}
+        if aliases:
+            record['aliases'] = aliases
+        result.append(record)
+    return sorted(result, key=lambda row: row['url'])
 
 
 def validate_dispositions(bundle, value: dict, *, imported: bool = False) -> None:

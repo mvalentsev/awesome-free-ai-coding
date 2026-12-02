@@ -137,11 +137,13 @@ def test_the_contribution_guide_generates_the_verification_frequency(tmp_path, m
     from freetier_radar.render import MAP_BEGIN, MAP_END, render_contributing
 
     root = _root(tmp_path, 'The scheduled run does this twice a week.\n'
+                          'Twice a week GitHub Actions probes every entry.\n'
                           f'{MAP_BEGIN}\nold map\n{MAP_END}\n', cron='23 5 * * *')
     monkeypatch.setattr(models, 'PROBE_WEEKDAYS', frozenset(range(7)))
     guide = root / 'CONTRIBUTING.md'
     rendered = render_contributing(guide, guide)
-    assert rendered.startswith('The scheduled run does this every day.\n')
+    assert rendered.startswith('The scheduled run does this every day.\n'
+                               'Every day GitHub Actions probes every entry.\n')
 
 
 def test_verification_schedule_generates_the_actual_workflow(tmp_path, monkeypatch):

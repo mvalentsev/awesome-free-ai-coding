@@ -549,8 +549,7 @@ def _entry_family_links(e: Entry, families: list[str], pages: set[str], sep: str
                         sortable: bool = False, *, references: Mapping[str, str] | None = None) -> str:
     links = []
     for family in families:
-        reference = references.get(family) if references is not None else None
-        link = f"[`{family}`][{reference}]" if reference else _family_links([family], pages)
+        link = f"[`{family}`][]" if references and family in references else _family_links([family], pages)
         links.append(link + _access_flag(e, family))
     if sortable:
         links = [f'<span data-model-family="{family}">{text}</span>' for family, text in zip(families, links)]
@@ -1237,17 +1236,16 @@ def build_context(entries: list[Entry], today: date,
     pages = model_pages(entries, history or [], today) if pages is None else pages
     previews = {e.id: _readme_families(e, scores) for e in active}
     linked = Counter(f for shown, _ in previews.values() for f in shown if f in pages)
-    # GitHub Flavored Markdown link reference definitions resolve throughout the
-    # document and do not render (github.github.com/gfm, checked 2026-11-22).
-    references, definitions = {}, {}
+    # A collapsed GFM reference reuses the visible label, including its code
+    # marks (https://github.github.com/gfm/#collapsed-reference-link, checked 2026-12-02).
+    references = {}
     for family, count in sorted(linked.items()):
         if count < 2:
             continue
-        url, label = model_page_url(family), f"model-{family}"
-        savings = count * (len(f"({url})") - len(f"[{label}]"))
-        if savings > len(f"[{label}]: {url}\n"):
-            references[family] = label
-            definitions[label] = url
+        url = model_page_url(family)
+        savings = count * (len(f"({url})") - len("[]"))
+        if savings > len(f"[`{family}`]: {url}\n"):
+            references[family] = url
     sections = []
     for cat, title in CATEGORY_TITLES.items():
         rows = _ordered(active, cat)
@@ -1293,7 +1291,7 @@ def build_context(entries: list[Entry], today: date,
             "score_version": (scores or {}).get("version", ""),
             "score_date": (scores or {}).get("read_on", ""),
             "sections": sections,
-            "model_link_definitions": definitions,
+            "model_link_definitions": references,
             "new_rows": _new_rows(active, history or [], today),
             "archived": _archived_rows(entries, today),
             "connections": connections,

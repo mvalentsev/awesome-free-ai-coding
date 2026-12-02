@@ -3,7 +3,7 @@ layout: default
 title: Every free LLM API and coding agent on the list, with its evidence
 description: 'One page per provider: the free tier in the vendor''s own words, connection details, the evidence a live probe reads twice a week, and the row''s history.'
 permalink: /providers/
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-02
 ---
 
 {% raw %}
@@ -58,7 +58,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [KRAFTON Raon](https://mvalentsev.github.io/awesome-free-ai-coding/providers/krafton-raon/) — verified 2026-11-30
 - [IteraCompute](https://mvalentsev.github.io/awesome-free-ai-coding/providers/iteracompute/) — verified 2026-11-30
 - [VLM Run Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vlm-run-gateway/) — verified 2026-11-30 · [`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/) · [`diffusiongemma`](https://mvalentsev.github.io/awesome-free-ai-coding/models/diffusiongemma/) · `qwen3.5-0.8b`
-- [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/) — verified 2026-11-30
+- [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/) — verified 2026-11-30 · `deepseek-v4-flash-0731` · [`deepseek-v4.1-flash-1017`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1017/) · [`gemma-4-31b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-31b/) · [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/) · [`mimo-v2.6-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-flash/) · `minicpm5-2b` · [+3 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
 - [Cohere (trial keys)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cohere/) — verified 2026-11-30 · [`command-a-plus`](https://mvalentsev.github.io/awesome-free-ai-coding/models/command-a-plus/) · [`north-mini-code`](https://mvalentsev.github.io/awesome-free-ai-coding/models/north-mini-code/) · `command-a` · `command-a-reasoning` · `command-a-vision` · `command-r` · [+2 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cohere/)
 - [SimpleLLM](https://mvalentsev.github.io/awesome-free-ai-coding/providers/simplellm/) — verified 2026-11-30 · `gemma-4-e4b` · [`llama-3.1-8b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/llama-3.1-8b/)
 - [cheapllm.shop](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/) — verified 2026-11-30 · [`deepseek-v4.1-flash-1017`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1017/)

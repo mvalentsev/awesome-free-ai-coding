@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01",
+  "generated": "2026-12-02",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -19865,7 +19865,6 @@
       "category": "api-free-tier",
       "url": "https://developer.amd.com.cn/login?source=bjOVsdlfc",
       "source_urls": [
-        "https://amd-aim.github.io/radeon-cloud-docs/guides/token-factory/",
         "https://amd-aim.github.io/radeon-cloud-docs/api/rate-limits/",
         "https://amd-aim.github.io/radeon-cloud-docs/api/usage/",
         "https://amd-aim.github.io/radeon-cloud-docs/api/terms/",
@@ -19883,7 +19882,10 @@
         "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AClef",
         "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM-V-4.7-35B-A3B",
         "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM-V-4.7-1B",
-        "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM5-2B"
+        "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM5-2B",
+        "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AHy4-flash",
+        "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AInkling-2-Mini",
+        "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AQwen3.8-Flash-Next"
       ],
       "card_required": false,
       "offering": "Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance",
@@ -19898,7 +19900,7 @@
           "reset": "00:00 Beijing time",
           "source": "https://amd-aim.github.io/radeon-cloud-docs/api/usage/",
           "quote": "Limits differ between accounts",
-          "reviewed_on": "2026-11-24",
+          "reviewed_on": "2026-12-02",
           "amount": null
         },
         {
@@ -19996,7 +19998,44 @@
         }
       ],
       "free_part": "models",
-      "models": [],
+      "models": [
+        {
+          "family": "deepseek-v4-flash-0731",
+          "aa_auto": false
+        },
+        {
+          "family": "deepseek-v4.1-flash-1017",
+          "aa_auto": false
+        },
+        {
+          "family": "gemma-4-31b",
+          "aa_auto": false
+        },
+        {
+          "family": "glm-5.3-flash",
+          "aa_auto": false
+        },
+        {
+          "family": "mimo-v2.6-flash",
+          "aa_auto": false
+        },
+        {
+          "family": "minicpm5-2b",
+          "aa_auto": false
+        },
+        {
+          "family": "minicpm-v-4.7-1b",
+          "aa_auto": false
+        },
+        {
+          "family": "minicpm-v-4.7-35b-a3b",
+          "aa_auto": false
+        },
+        {
+          "family": "qwen3.8-27b",
+          "aa_auto": false
+        }
+      ],
       "api": {
         "base_url": "https://developer.amd.com.cn/radeon/api/v1",
         "key_url": "https://developer.amd.com.cn/login?source=bjOVsdlfc",
@@ -20011,8 +20050,23 @@
           "Gemma-4-31B-IT",
           "MiniCPM-V-4.7-35B-A3B",
           "MiniCPM-V-4.7-1B",
-          "MiniCPM5-2B"
+          "MiniCPM5-2B",
+          "Hy4-flash",
+          "Inkling-2-Mini",
+          "Qwen3.8-Flash-Next"
         ],
+        "model_bindings": {
+          "DeepSeek-V4.1-Flash": {
+            "family": "deepseek-v4.1-flash-1017",
+            "source": "https://amd-aim.github.io/radeon-cloud-docs/models/deepseek-v4-1-flash/",
+            "quote": "The Token Factory card for this model is titled DeepSeek-V4.1-Flash-1017."
+          },
+          "DeepSeek-V4-Flash": {
+            "family": "deepseek-v4-flash-0731",
+            "source": "https://amd-aim.github.io/radeon-cloud-docs/models/deepseek-v4-flash/",
+            "quote": "The weights served here are DeepSeek-V4-Flash-0731"
+          }
+        },
         "anthropic_base_url": "https://developer.amd.com.cn/radeon/api",
         "note": "Use the exact listed model IDs; dated card titles can differ. Chat Completions and Anthropic Messages share the account allowance."
       },
@@ -20051,7 +20105,17 @@
       "archived": false,
       "search": {
         "name": "AMD Radeon Cloud Token Factory",
-        "models": [],
+        "models": [
+          "mimo-v2.6-flash",
+          "deepseek-v4.1-flash-1017",
+          "deepseek-v4-flash-0731",
+          "glm-5.3-flash",
+          "qwen3.8-27b",
+          "gemma-4-31b",
+          "minicpm-v-4.7-35b-a3b",
+          "minicpm-v-4.7-1b",
+          "minicpm5-2b"
+        ],
         "ids": [
           "MiMo-V2.6-Flash",
           "DeepSeek-V4.1-Flash",
@@ -20061,13 +20125,26 @@
           "Gemma-4-31B-IT",
           "MiniCPM-V-4.7-35B-A3B",
           "MiniCPM-V-4.7-1B",
-          "MiniCPM5-2B"
+          "MiniCPM5-2B",
+          "Hy4-flash",
+          "Inkling-2-Mini",
+          "Qwen3.8-Flash-Next"
         ],
         "what": "Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance",
         "limits": "Shared API usage: Daily points allowance: see your account for values per account. 00:00 Beijing time\n\nTypical gateway limit: 20 requests/minute per account (typical; current limits are returned in response headers)\n\nTypical platform limit: 30 requests/minute; 8 requests at once per key (typical; current limits are returned in response headers)\n\nChina-site AMD AI Developer Program account and API key required. Registration asks for name, email and phone, with email or phone verification; some accounts need approval before receiving a key. Points meter shared API usage, carry no monetary value and are separate from GPU-instance credits. All models share the daily cap and rate limits; response headers and the usage endpoint report current allowances. For evaluation, prototyping and development; production workloads and reselling access are prohibited. Prompts and outputs are logged for two days, with longer retention for abuse or legal investigations; metadata is retained longer.",
         "why": "",
         "access": "",
-        "modelAccess": {},
+        "modelAccess": {
+          "mimo-v2.6-flash": "",
+          "deepseek-v4.1-flash-1017": "",
+          "deepseek-v4-flash-0731": "",
+          "glm-5.3-flash": "",
+          "qwen3.8-27b": "",
+          "gemma-4-31b": "",
+          "minicpm-v-4.7-35b-a3b": "",
+          "minicpm-v-4.7-1b": "",
+          "minicpm5-2b": ""
+        },
         "section": {
           "id": "api-free-tier"
         },
@@ -22588,6 +22665,7 @@
       "family": "deepseek-v4.1-flash-1017",
       "rows": [
         "freebuff",
+        "amd-token-factory",
         "cheapllm-shop"
       ],
       "tier": "notable",
@@ -22638,6 +22716,7 @@
       "rows": [
         "nvidia-nim",
         "aihubmix",
+        "amd-token-factory",
         "zcode",
         "freeinference",
         "orcarouter",
@@ -22651,7 +22730,8 @@
         "opencode",
         "freebuff",
         "aihubmix",
-        "token-harbor"
+        "token-harbor",
+        "amd-token-factory"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-flash/"
     },
@@ -22671,6 +22751,7 @@
         "alibaba-model-studio",
         "regolo",
         "vlm-run-gateway",
+        "amd-token-factory",
         "ovh-ai-endpoints",
         "anyapi"
       ],
@@ -22762,6 +22843,7 @@
         "nvidia-nim",
         "aihubmix",
         "regolo",
+        "amd-token-factory",
         "opper"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-31b/"
@@ -22949,6 +23031,12 @@
         "orcarouter"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/"
+    },
+    {
+      "family": "deepseek-v4-flash-0731",
+      "rows": [
+        "amd-token-factory"
+      ]
     },
     {
       "family": "deepseek-v4.1-flash",
@@ -23304,6 +23392,24 @@
         "aihubmix"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2-flash/"
+    },
+    {
+      "family": "minicpm5-2b",
+      "rows": [
+        "amd-token-factory"
+      ]
+    },
+    {
+      "family": "minicpm-v-4.7-1b",
+      "rows": [
+        "amd-token-factory"
+      ]
+    },
+    {
+      "family": "minicpm-v-4.7-35b-a3b",
+      "rows": [
+        "amd-token-factory"
+      ]
     },
     {
       "family": "minimax-m2",
@@ -24420,7 +24526,7 @@
       "checked_on": "2026-09-02",
       "reason": "The word \"Free\" here names a rate-limit tier, not free inference. platform.publicai.co/plans puts four tiers side by side and the Free one buys \"100 requests/minute — default when you create an API key\"; the same page keeps the money in a separate paragraph — \"Rate limits and token usage billing are separate ... Token usage is billed against wallet credits\", with \"New accounts receive starter credits when they first use billing features\" and no figure attached to those credits anywhere on the portal. The catalog agrees: every one of the eleven models on platform.publicai.co/models carries a price (swiss-ai/apertus-v1.5-8b at $0.10/$0.20 per 1M, up to $0.82/$2.92 for the 70b), and none is listed at zero. An unnamed starter credit is the SiliconFlow reasoning again: a sign-up courtesy is not a free tier. The nonprofit itself is exactly what it says — a public-AI gateway fronting Apertus, SEA-LION, Olmo, Bielik and EuroLLM, and this list already carries SEA-LION from its own vendor. Re-read 2026-09-02: the plans page still says \"every new API key starts on the free tier\" and \"new accounts receive starter credits when they first use billing features\" with no figure attached, the models page still prices every row ($0.10 to $2.92 per 1M), and api.publicai.co/v1/models answers 401 to a keyless GET, so the catalog itself cannot be read without an account.",
       "reopen_if": "The portal names the starter credit, or platform.publicai.co/models lists a model at zero.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -24431,7 +24537,7 @@
       "checked_on": "2026-09-02",
       "reason": "A free account is not a free tier. crof.ai/home sells the on-ramp — \"Get an API key — free account, no credit card required\" — and crof.ai/pricing states the offer in one line: \"Pay for what you use. Per-token pricing across every model we serve. No subscriptions, no minimums — only the tokens you actually burn.\" The catalog behind it, ai.nahcrof.com/v1/models, is public and prices all 23 models; not one is at zero (the cheapest row read on 2026-08-30 was $0.35 in / $0.80 out per 1M). Reached from OmniRoute's provider table, where it is filed under paid. Re-read 2026-09-02: still 23 rows and none at zero, the cheapest still $0.35 in / $0.80 out per 1M, and the only \"free\" on the pricing page is a JavaScript comment about the billing portal.",
       "reopen_if": "A model priced at 0 appears in ai.nahcrof.com/v1/models, or the pricing page starts naming a recurring free allowance.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -24523,7 +24629,7 @@
       "checked_on": "2026-09-02",
       "reason": "Reached through the models.dev digest, which lists 23 duo-chat rows at cost 0 because the price is not on the row. The product page, docs.gitlab.com/user/duo_agent_platform/, files the platform under \"Tier: Premium, Ultimate\" and says of the one place a free account appears, \"Features available on the Free tier require the purchase of GitLab Credits\" — the generally available features \"consume GitLab Credits when used\". A credit you must buy is not a free tier.",
       "reopen_if": "The docs state a credit allowance included with the Free tier at no charge, with a figure.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -24533,7 +24639,7 @@
       "checked_on": "2026-09-02",
       "reason": "Reached through the models.dev digest (6/6 rows at cost 0). The free plan is your own hardware: pendra.ai/pricing offers \"Free £0 /month — For personal use — sovereign inference on your hardware. 1 self-hosted Pendra Worker\", the home page says \"Bring your own GPUs with a free account, or let us manage everything\", and the paid Pro tier at £99 a month is what carries \"£99 of credit to spend on on-demand GPUs\". api.pendra.ai/api/v1/models answers 401 to a keyless GET. A gateway to a GPU you supply is not free inference.",
       "reopen_if": "A hosted model callable on the free plan without supplying a worker, with a quota on the pricing page.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -24543,7 +24649,7 @@
       "checked_on": "2026-09-02",
       "reason": "Reached through the models.dev digest (2/182 rows at cost 0). The word \"Free\" names the platform plan, not inference: the pricing page's own JSON-LD offer reads \"Free … Access all 200+ models with a flat 5% platform fee on credit purchases, or bring your own provider keys for free\", the page says \"Start free with no credit card. Pay only for what you use\", and the docs put it as \"Pay per-token with prepaid credits at provider list rates, or bring your own provider keys (BYOK) for free\". The keyless catalog at api.llmgateway.io/v1/models prices 42 of 252 rows at 0 and every one of them is a router (custom, auto) or a media model billed by another unit — TTS, image, video. No text model is priced 0 and no sign-up credit is named. Open source under AGPLv3, which is a reason to self-host, not a free lane.",
       "reopen_if": "A text model priced 0 in the catalog, or a sign-up credit named on the pricing page.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -24553,7 +24659,7 @@
       "checked_on": "2026-09-02",
       "reason": "Reached through the models.dev digest, which lists api.nova.amazon.com with 2/2 rows at cost 0. Nothing here can be read: nova.amazon.com/dev, /dev/documentation, /dev/pricing and even /llms.txt all serve the same 3.8-kilobyte JavaScript shell with 13 characters of visible text, and api.nova.amazon.com/v1/models answers 500 to a keyless GET. Whatever the developer portal grants, no page states it to an ordinary HTTP client — the ModelScope bar, on the other side of the world.",
       "reopen_if": "A server-rendered page states a free quota for the Nova API, or /v1/models answers.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -24563,7 +24669,7 @@
       "checked_on": "2026-09-02",
       "reason": "Reached through the models.dev digest (12/12 rows at cost 0). The doc link the catalog carries, model.inferx.net/endpoints, answers 404, and the api url beside it answers 401 with \"service failure: no tenant context: set a default tenant\" to a keyless /v1/models. Nothing here names an offer, a price or a quota.",
       "reopen_if": "A readable page states what a new account may call for free, and the catalog answers.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -24573,7 +24679,7 @@
       "checked_on": "2026-09-02",
       "reason": "Reached through the models.dev digest, which lists api.kimi.com/coding with 4/4 rows at cost 0 — the price is the membership, not the row. The product docs say \"Subscribers can also obtain an API Key\" and give the billing as \"Membership subscription, monthly/annual payment, with rate limiting\" or \"Pay-as-you-go, top up and use\". The doc url the catalog carries answers 404. No free membership is named anywhere read.",
       "reopen_if": "A free membership tier with API access, with its quota stated.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -24583,7 +24689,7 @@
       "checked_on": "2026-09-02",
       "reason": "Reached through the models.dev digest (3/56 rows at cost 0). The keyless catalog at api.empiriolabs.ai/v1/models prices 78 of 177 rows at 0 per token, and almost all of them charge by another unit — video, music, image, speech, search — while two chat rows, gemma-3-27b and mistral-small-3-1, print \"$0.0040 Per Message\" beside their zero token price. Three GLM Flash rows (glm-4-7-flash, glm-4-5-flash, glm-4-6v-flash) are the only ones whose pricing rows read \"Input Free / Output Free\", with the note \"Base token use is free\" — the same models Z.ai serves free from its own gateway, which this list already carries. Getting Started lists \"prepaid credits on your account (top up via the dashboard Billing page)\" among the prerequisites, Billing says \"EmpirioLabs AI uses a prepaid balance system\", and nothing read says a zero-balance account can call the Free rows. Limits are 50 RPM and 2M TPM per account.",
       "reopen_if": "The docs say the Free rows run on an account with no top-up, or a sign-up credit is named.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -24593,7 +24699,7 @@
       "checked_on": "2026-09-02",
       "reason": "Reached through the codertesla/ai-coding-deals list, which credits it with an unquantified Community tier. The vendor's pricing page carries two plans and neither is it: \"BUSINESS $100 /month flat — no per-seat charge\" with \"$100/mo of usage included\" for \"up to 50 seats\", and \"ENTERPRISE Custom\". The only trial on the page is a line in the SLA FAQ — \"Trials and beta use: Community support only; our SLA does not apply to trials or beta usage\" — with no terms, quota or sign-up path beside it, and the docs' token-based pricing page prices every model at public API list price plus a 40% service fee from the first token. The home page names nothing free either. Should a Community plan return, its terms are still published (v1.9, 2026-01-14): \"you grant us the right to use your Customer Code, Output, and Usage Data to train the artificial intelligence models\", against the paid page's \"No AI training allowed\".",
       "reopen_if": "A free or community plan with a stated quota appears on the pricing page.",
-      "current": true
+      "current": false
     },
     {
       "domains": [

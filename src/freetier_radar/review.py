@@ -401,8 +401,12 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
     from .review_leads import answered_sites, collect_leads
     content_types = {r['url']: r.get('content_type', '') for r in checks if r['passed']}
     base_urls = {r['url']: r.get('final_url', r['url']) for r in checks if r['passed']}
-    leads = collect_leads(raw_bodies, answered_sites(bundle.repo, scope['sha'], today),
-                          content_types=content_types, base_urls=base_urls)
+    known = answered_sites(bundle.repo, scope['sha'], today)
+    # A requested URL already has a source receipt, including any failed read.
+    # A successful redirect also accounts for its exact destination.
+    known.update(r['url'] for r in checks)
+    known.update(base_urls.values())
+    leads = collect_leads(raw_bodies, known, content_types=content_types, base_urls=base_urls)
     return bundle.save('sources', {'sha': scope['sha'], 'read_at': now(), 'by_row': by_row,
                                   'lead_inventory': leads,
                                   'checks': checks, 'quotes': quotes, 'followed': followed,

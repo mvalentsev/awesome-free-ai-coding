@@ -12317,7 +12317,6 @@ entries:
   category: api-free-tier
   url: https://developer.amd.com.cn/login?source=bjOVsdlfc
   source_urls:
-  - https://amd-aim.github.io/radeon-cloud-docs/guides/token-factory/
   - https://amd-aim.github.io/radeon-cloud-docs/api/rate-limits/
   - https://amd-aim.github.io/radeon-cloud-docs/api/usage/
   - https://amd-aim.github.io/radeon-cloud-docs/api/terms/
@@ -12336,6 +12335,9 @@ entries:
   - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM-V-4.7-35B-A3B
   - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM-V-4.7-1B
   - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM5-2B
+  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AHy4-flash
+  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AInkling-2-Mini
+  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AQwen3.8-Flash-Next
   card_required: false
   offering: Free shared model API on AMD Radeon GPUs, with a recurring account-specific
     daily usage allowance
@@ -12357,7 +12359,7 @@ entries:
     reset: 00:00 Beijing time
     source: https://amd-aim.github.io/radeon-cloud-docs/api/usage/
     quote: Limits differ between accounts
-    reviewed_on: '2026-11-24'
+    reviewed_on: '2026-12-02'
   - amount: 20.0
     unit: requests
     period: minute
@@ -12434,7 +12436,25 @@ entries:
       active_class: ''
     reviewed_on: '2026-11-24'
   free_part: models
-  models: []
+  models:
+  - family: mimo-v2.6-flash
+    aa_auto: false
+  - family: deepseek-v4.1-flash-1017
+    aa_auto: false
+  - family: deepseek-v4-flash-0731
+    aa_auto: false
+  - family: glm-5.3-flash
+    aa_auto: false
+  - family: qwen3.8-27b
+    aa_auto: false
+  - family: gemma-4-31b
+    aa_auto: false
+  - family: minicpm-v-4.7-35b-a3b
+    aa_auto: false
+  - family: minicpm-v-4.7-1b
+    aa_auto: false
+  - family: minicpm5-2b
+    aa_auto: false
   api:
     base_url: https://developer.amd.com.cn/radeon/api/v1
     key_url: https://developer.amd.com.cn/login?source=bjOVsdlfc
@@ -12450,6 +12470,18 @@ entries:
     - MiniCPM-V-4.7-35B-A3B
     - MiniCPM-V-4.7-1B
     - MiniCPM5-2B
+    - Hy4-flash
+    - Inkling-2-Mini
+    - Qwen3.8-Flash-Next
+    model_bindings:
+      DeepSeek-V4.1-Flash:
+        family: deepseek-v4.1-flash-1017
+        source: https://amd-aim.github.io/radeon-cloud-docs/models/deepseek-v4-1-flash/
+        quote: The Token Factory card for this model is titled DeepSeek-V4.1-Flash-1017.
+      DeepSeek-V4-Flash:
+        family: deepseek-v4-flash-0731
+        source: https://amd-aim.github.io/radeon-cloud-docs/models/deepseek-v4-flash/
+        quote: The weights served here are DeepSeek-V4-Flash-0731
     anthropic_base_url: https://developer.amd.com.cn/radeon/api
     note: Use the exact listed model IDs; dated card titles can differ. Chat Completions
       and Anthropic Messages share the account allowance.

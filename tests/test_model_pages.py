@@ -360,10 +360,10 @@ def test_readme_reuses_one_destination_for_a_model_linked_from_multiple_rows(tmp
     provider_list = readme.split("## 📋 The list", 1)[1].split("\n## ", 1)[0]
     footer = readme.rsplit("</div>", 1)[1]
 
-    assert provider_list.count("[`kimi-k3`][model-kimi-k3]") == 2
-    assert f"[model-kimi-k3]: {model_url}" in footer
-    assert model_url not in provider_list
-    assert "`solo`" in provider_list and "[model-solo]" not in readme
+    assert provider_list.count("[`kimi-k3`][]") == 2
+    assert f"[`kimi-k3`]: {model_url}" in footer
+    assert readme.count(model_url) == 1
+    assert "`solo`" in provider_list and "[`solo`][]" not in readme
     html = MarkdownIt("commonmark").render(readme)
     assert html.count(f'<a href="{model_url}"><code>kimi-k3</code></a>') == 3
 

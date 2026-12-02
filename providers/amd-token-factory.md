@@ -1,10 +1,11 @@
 ---
 layout: default
 title: 'AMD Radeon Cloud Token Factory free tier: limits, free models, verified 2026-11-30'
-description: Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance. China-site AMD AI Developer Program account and API key required. Registration asks for name, email and phone, with email or phone verification; some accounts need approval before receiving a key…
+description: 'Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance. Free models: deepseek-v4-flash-0731, deepseek-v4.1-flash-1017, gemma-4-31b, glm-5.3-flash, mimo-v2.6-flash, minicpm5-2b and 3 more. China-site AMD AI Developer Program account and API key required…'
 permalink: /providers/amd-token-factory/
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-02
 crumb: AMD Radeon Cloud Token Factory
+model_sort: true
 ---
 
 {% raw %}
@@ -19,7 +20,7 @@ Free shared model API on AMD Radeon GPUs, with a recurring account-specific dail
 
 ## Free models
 
-No free model family is currently listed here; callable ids, where the row has them, are under Connect.
+<span data-model-sort-inline><span data-model-family="deepseek-v4-flash-0731">`deepseek-v4-flash-0731`</span>, <span data-model-family="deepseek-v4.1-flash-1017">[`deepseek-v4.1-flash-1017`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1017/)</span>, <span data-model-family="gemma-4-31b">[`gemma-4-31b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-31b/)</span>, <span data-model-family="glm-5.3-flash">[`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/)</span>, <span data-model-family="mimo-v2.6-flash">[`mimo-v2.6-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-flash/)</span>, <span data-model-family="minicpm5-2b">`minicpm5-2b`</span>, <span data-model-family="minicpm-v-4.7-1b">`minicpm-v-4.7-1b`</span>, <span data-model-family="minicpm-v-4.7-35b-a3b">`minicpm-v-4.7-35b-a3b`</span>, <span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span></span>
 
 ## Limits, in the vendor's words
 
@@ -44,7 +45,7 @@ What you send is not used to train models. In the vendor's words: “We do not t
 - Base URL: `https://developer.amd.com.cn/radeon/api/v1`
 - Key: `AMD_TOKEN_FACTORY_API_KEY` — get one at <https://developer.amd.com.cn/login?source=bjOVsdlfc>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://developer.amd.com.cn/radeon/api`
-- Callable ids: `DeepSeek-V4-Flash`, `DeepSeek-V4.1-Flash`, `Gemma-4-31B-IT`, `GLM-5.3-Flash`, `MiMo-V2.6-Flash`, `MiniCPM-V-4.7-1B`, `MiniCPM-V-4.7-35B-A3B`, `MiniCPM5-2B`, `Qwen3.8-27B`
+- Callable ids: `DeepSeek-V4-Flash`, `DeepSeek-V4.1-Flash`, `Gemma-4-31B-IT`, `GLM-5.3-Flash`, `MiMo-V2.6-Flash`, `MiniCPM5-2B`, `MiniCPM-V-4.7-1B`, `MiniCPM-V-4.7-35B-A3B`, `Qwen3.8-27B`, `Hy4-flash`, `Inkling-2-Mini`, `Qwen3.8-Flash-Next`
 - Note: Use the exact listed model IDs; dated card titles can differ. Chat Completions and Anthropic Messages share the account allowance.
 
 Try it from your terminal with your key in `AMD_TOKEN_FACTORY_API_KEY` — it goes from your machine to the vendor and nowhere else:
@@ -59,7 +60,6 @@ curl -s https://developer.amd.com.cn/radeon/api/v1/chat/completions \
 ## Evidence
 
 - Probe: the page at <https://amd-aim.github.io/radeon-cloud-docs/guides/token-factory/>, anchored on `Token Factory is free, but usage is capped`, `no credits to spend`, `OpenAI-compatible API`, `00:00 Beijing time`
-- Source: <https://amd-aim.github.io/radeon-cloud-docs/guides/token-factory/>
 - Source: <https://amd-aim.github.io/radeon-cloud-docs/api/rate-limits/>
 - Source: <https://amd-aim.github.io/radeon-cloud-docs/api/usage/>
 - Source: <https://amd-aim.github.io/radeon-cloud-docs/api/terms/>
@@ -78,11 +78,15 @@ curl -s https://developer.amd.com.cn/radeon/api/v1/chat/completions \
 - Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM-V-4.7-35B-A3B>
 - Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM-V-4.7-1B>
 - Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM5-2B>
+- Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AHy4-flash>
+- Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AInkling-2-Mini>
+- Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AQwen3.8-Flash-Next>
 
 ## History
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-02` — Free models changed: added deepseek-v4-flash-0731, deepseek-v4.1-flash-1017, gemma-4-31b, glm-5.3-flash, mimo-v2.6-flash, minicpm-v-4.7-1b, minicpm-v-4.7-35b-a3b, minicpm5-2b, qwen3.8-27b
 - `2026-11-18` — Added: Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance
 
 ---

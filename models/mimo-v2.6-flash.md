@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'mimo-v2.6-flash free: 4 providers, limits and ids, provider probes 2026-11-30'
-description: mimo-v2.6-flash is served free by opencode, Freebuff, AIHubMix (free models) and Token Harbor. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'mimo-v2.6-flash free: 5 providers, limits and ids, provider probes 2026-11-30'
+description: mimo-v2.6-flash is served free by opencode, Freebuff, AIHubMix (free models), Token Harbor and AMD Radeon Cloud Token Factory. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/mimo-v2.6-flash/
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-02
 crumb: mimo-v2.6-flash
 ---
 
@@ -11,7 +11,7 @@ crumb: mimo-v2.6-flash
 
 # Where mimo-v2.6-flash is free
 
-**4 rows on the list serve `mimo-v2.6-flash` free:** opencode, Freebuff, AIHubMix (free models) and Token Harbor. None asks for a card. The providers' last scheduled probes were on 2026-11-30; their offers are rechecked twice a week.
+**5 rows on the list serve `mimo-v2.6-flash` free:** opencode, Freebuff, AIHubMix (free models), Token Harbor and AMD Radeon Cloud Token Factory. None asks for a card. The providers' last scheduled probes were on 2026-11-30; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -111,6 +111,31 @@ Enable explicit :free routes in the dashboard before calling them; the rotating 
 - Codex CLI: [`configs/codex/token-harbor.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/token-harbor.config.toml) — copy it to `~/.codex/`, then `codex -p token-harbor -m mimo-v2.6-flash:free`; set up on the lane by the vendor's own page, <https://tokenharbor.ai/docs/integrations/codex>: "Point OpenAI Codex at Token Harbor manually"
 - Callable ids: `mimo-v2.6-flash:free`
 - What you send may be used to train or improve models ([the vendor's words](https://tokenharbor.ai/terms)).
+
+### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
+
+🔌 LLM APIs with free tier · no card · provisional since 2026-11-18 · last probe 2026-11-30 · listed since 2026-12-02
+
+Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: Shared API usage: Daily points allowance: see your account for values per account. 00:00 Beijing time
+
+Typical gateway limit: 20 requests/minute per account (typical; current limits are returned in response headers)
+
+Typical platform limit: 30 requests/minute; 8 requests at once per key (typical; current limits are returned in response headers)
+
+China-site AMD AI Developer Program account and API key required. Registration asks for name, email and phone, with email or phone verification; some accounts need approval before receiving a key. Points meter shared API usage, carry no monetary value and are separate from GPU-instance credits. All models share the daily cap and rate limits; response headers and the usage endpoint report current allowances. For evaluation, prototyping and development; production workloads and reselling access are prohibited. Prompts and outputs are logged for two days, with longer retention for abuse or legal investigations; metadata is retained longer.
+
+</details>
+
+- Base URL: `https://developer.amd.com.cn/radeon/api/v1`
+- Key: `AMD_TOKEN_FACTORY_API_KEY` — get one at <https://developer.amd.com.cn/login?source=bjOVsdlfc>
+- Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://developer.amd.com.cn/radeon/api`
+- Callable ids: `MiMo-V2.6-Flash`
+- What you send is not used to train models ([the vendor's words](https://amd-aim.github.io/radeon-cloud-docs/api/terms/)).
 
 ## Rows that listed it before
 

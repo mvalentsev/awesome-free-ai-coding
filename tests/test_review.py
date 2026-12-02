@@ -508,6 +508,44 @@ async def test_source_links_use_the_document_base_and_keep_requested_provenance(
         [(expected, [source])] if expected else [])
 
 
+@respx.mock
+async def test_source_collection_reuses_receipts_and_merges_url_aliases(source_history_repo, tmp_path):
+    repo = source_history_repo
+    bundle = review.Bundle(tmp_path / 'evidence', repo)
+    review.prepare(repo, 'HEAD~1', 'HEAD', bundle)
+    source = 'https://directory.example/offer'
+    docs = 'https://directory.example/docs'
+    final_docs = 'https://directory.example/help/'
+    unavailable = 'https://directory.example/unavailable'
+    product = 'https://directory.example/separate-product'
+    alias = 'https://www.directory.example/separate-product/'
+    query = product + '?plan=free'
+    repository = 'https://github.com/example/another-repo'
+    comparison = 'https://directory.example/tools'
+    respx.get(source).respond(200, html=(
+        '<main><nav>'
+        f'<a href="{docs}">Documentation</a><a href="{final_docs}">Help</a>'
+        f'<a href="{unavailable}">Unavailable source</a><a href="{product}">Product</a>'
+        f'<a href="{query}">Free plan</a><a href="{repository}">Repository</a>'
+        f'<a href="{comparison}">Model comparisons directory</a>'
+        '</nav></main>'
+    ))
+    respx.get(docs).respond(302, headers={'Location': final_docs})
+    respx.get(final_docs).respond(200, html=f'<main><a href="{alias}">Product</a></main>')
+    respx.get(unavailable).respond(404)
+    respx.get(comparison).respond(200, html='<main>Model comparisons directory</main>')
+
+    result = await review.sources(bundle, [source, docs, unavailable, comparison])
+    assert len(respx.calls) == 5
+    assert not result['passed']
+    assert next(check for check in result['checks'] if check['url'] == unavailable)['attempts'][-1]['status'] == 404
+    leads = {row['url']: row for row in result['lead_inventory']}
+    assert set(leads) == {product, query, repository, comparison}
+    assert leads[product]['aliases'] == [alias]
+    assert leads[product]['sources'] == [docs, source]
+    assert leads[comparison]['kind'] == 'comparison'
+
+
 @pytest.mark.parametrize('path,rows,families', [
     ('providers/vendor.md', ['vendor'], []),
     ('models/beta.md', [], ['beta']),

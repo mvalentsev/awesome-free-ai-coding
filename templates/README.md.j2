@@ -49,7 +49,7 @@
 
 {% endif %}
 {# The '' keeps the line's newline, which trim_blocks takes from a line that ends in a block tag. #}
-{% for m in readme_models %}- {% if m.page %}[`{{ m.family }}`]({{ m.page }}){% else %}`{{ m.family }}`{% endif %}{% if m.frontier %} <sub>frontier</sub>{% endif %} — {% for p in m.providers %}[{{ p.name }}]({{ p.url }}){{ p.card_flag }}{{ dot if not loop.last }}{% endfor %}{{ '' }}
+{% for m in readme_models %}- {% if m.family in model_link_definitions %}[`{{ m.family }}`][]{% elif m.page %}[`{{ m.family }}`]({{ m.page }}){% else %}`{{ m.family }}`{% endif %}{% if m.frontier %} <sub>frontier</sub>{% endif %} — {% for p in m.providers %}[{{ p.name }}]({{ p.url }}){{ p.card_flag }}{{ dot if not loop.last }}{% endfor %}{{ '' }}
 {% endfor %}
 {% if chart %}
 
@@ -205,7 +205,7 @@ Know a legal free offer that's missing? **[Suggest a service](../../issues/new?t
 </div>
 {% if model_link_definitions %}
 
-{% for label, url in model_link_definitions.items() %}
-[{{ label }}]: {{ url }}
+{% for family, url in model_link_definitions.items() %}
+[`{{ family }}`]: {{ url }}
 {% endfor %}
 {% endif %}

@@ -2182,6 +2182,12 @@ def unevidenced_families(resp: httpx.Response, entry: Entry) -> list[str]:
     # source. Both sources are checked below in probe_entry, including failures.
     bound = {b.family for mid, b in entry.client_lane.model_bindings.items()
              if mid in entry.client_lane.model_ids} if entry.client_lane else set()
+    if entry.api:
+        # A page may name the callable ID while a checked source names the
+        # checkpoint it serves. An adjacent model suffix is part of the ID.
+        bound.update(binding.family for mid, binding in entry.api.model_bindings.items()
+                     if mid in entry.api.model_ids and re.search(
+                         rf"(?<![\w./:-]){re.escape(mid.lower())}(?![\w/:-]|\.\w)", text))
     if entry.page_catalog:
         bound.update(m.model.family for m in entry.page_catalog.models
                      if m.model and m.listed and not m.expired and not m.in_picker)

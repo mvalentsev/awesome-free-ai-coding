@@ -901,6 +901,8 @@ def test_the_strong_models_are_named_with_every_row_that_serves_them_free(tmp_pa
     """The README's Start here names the frontier and strong models with every
     row that serves each one free: retained tier and name order without a score; a row that
     needs a card says so here as it does in the list."""
+    from markdown_it import MarkdownIt
+
     from freetier_radar.models import save_registry
     strong = {"tier": "strong", "aa_model": "kimi-k3"}
     entries = [
@@ -918,14 +920,16 @@ def test_the_strong_models_are_named_with_every_row_that_serves_them_free(tmp_pa
     reg = tmp_path / "registry.yaml"
     save_registry(reg, entries)
     text = render_readme(reg, Path("templates"), tmp_path / "README.md", today=TODAY)
-    start = text.split("## 🚀 Start here")[1].split("## 📋 The list")[0]
+    html = MarkdownIt("commonmark").render(text)
+    start = html.split("<h2>🚀 Start here</h2>")[1].split("<h2>📋 The list</h2>")[0]
     # A list, as the rows are, not a table a phone squeezes.
     # Each model links its own page, where every row that serves it has its
     # limits and the ids to call.
-    assert f"\n- [`big`]({PAGES_URL}/models/big/) <sub>frontier</sub> — [C](https://x.ai)\n" in start
-    assert (f"\n- [`kimi-k3`]({PAGES_URL}/models/kimi-k3/) — [A](https://x.ai)\u00a0· "
-            "[B](https://x.ai) 💳\n") in start
-    assert "`small`" not in start
+    assert (f'<li><a href="{PAGES_URL}/models/big/"><code>big</code></a> <sub>frontier</sub> — '
+            '<a href="https://x.ai">C</a></li>') in start
+    assert (f'<li><a href="{PAGES_URL}/models/kimi-k3/"><code>kimi-k3</code></a> — '
+            '<a href="https://x.ai">A</a>\u00a0· <a href="https://x.ai">B</a> 💳</li>') in start
+    assert "<code>small</code>" not in start
 
 
 def test_a_strong_model_is_marked_and_served_as_its_model_page_says():

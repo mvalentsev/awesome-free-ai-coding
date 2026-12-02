@@ -48,6 +48,33 @@ def page_entry() -> Entry:
     })
 
 
+@pytest.mark.parametrize(("named_id", "identity", "status", "finding"), [
+    ("model-stable", "This route serves Model 2026.", ProbeStatus.PASS, ""),
+    ("model-stable", "This route serves Model Preview.", ProbeStatus.STALE_IDS, "identity quote"),
+    ("model-stable-preview", "This route serves Model 2026.", ProbeStatus.STALE_MODELS, "page does not name"),
+])
+@respx.mock
+async def test_page_api_rechecks_a_named_callable_alias_and_its_identity(named_id, identity, status, finding):
+    source = "https://x.ai/models/stable"
+    offer = "https://x.ai/free"
+    quote = "This route serves Model 2026."
+    entry = Entry.model_validate({
+        **BASE, "models": [{"family": "model-2026"}], "free_part": "models",
+        "probe": {"type": "page-keywords", "endpoint": offer, "keywords": ["Use the shared free tier"]},
+        "api": {
+            "base_url": "https://x.ai/v1", "model_ids": ["model-stable"],
+            "model_bindings": {"model-stable": {"family": "model-2026", "quote": quote, "source": source}},
+        },
+    })
+    respx.get(offer).respond(200, html=f"<h1>Use the shared free tier</h1><p>Send <code>{named_id}</code>.</p>")
+    binding = respx.get(source).respond(200, html=f"<h1>Current model</h1><p>{identity}</p>")
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, entry, attempts=1, backoff=0)
+    assert binding.call_count == 1
+    assert result.status is status, result.detail
+    assert finding in result.detail
+
+
 @pytest.mark.parametrize(("change", "expected"), [
     (None, ProbeStatus.PASS),
     (("300,000 tokens per month", "100,000 tokens per month"), ProbeStatus.FAIL),
