@@ -82,6 +82,12 @@ PAGES_URL = "https://mvalentsev.github.io/awesome-free-ai-coding"
 # every subscription.
 FEED_URL = f"{PAGES_URL}/{ATOM_FEED}"
 BROWSE_URL = f"{PAGES_URL}/{BROWSE_PAGE}"
+CLIENT_DOCS = {
+    "opencode": "https://opencode.ai",
+    "litellm": "https://docs.litellm.ai",
+    "claude_code": "https://code.claude.com/docs",
+    "codex": "https://developers.openai.com/codex",
+}
 PROVIDERS_DIR = "providers"
 # And where a model gets one (`build_model_page`).
 MODELS_DIR = "models"
@@ -1213,9 +1219,11 @@ def _shared_facts(entries: list[Entry], today: date,
         "archive_after_days": ARCHIVE_AFTER_DAYS,
         "watch_recheck_days": WATCH_RECHECK_DAYS,
         "checked_url": checked_page_url(),
+        "browse_url": BROWSE_URL,
         "feed_url": FEED_URL,
         "pages_url": PAGES_URL,
         "repo_url": REPO_URL,
+        "client_docs": CLIENT_DOCS,
     }
 
 

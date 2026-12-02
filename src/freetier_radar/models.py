@@ -578,10 +578,14 @@ class Notice(BaseModel):
             raise ValueError("notice url must be an https URL — a reader clicks it from the README")
         return value
 
+    @property
+    def hold_through(self) -> date:
+        return self.since + timedelta(days=NOTICE_HOLD_DAYS)
+
 
 def notice_holds(notice: Notice | None, today: date) -> bool:
     """Whether a notice still holds a refused lane's row off the failure count."""
-    return notice is not None and (today - notice.since).days <= NOTICE_HOLD_DAYS
+    return notice is not None and today <= notice.hold_through
 
 
 class FreeSince(BaseModel):

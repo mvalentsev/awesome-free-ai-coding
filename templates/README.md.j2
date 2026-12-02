@@ -154,13 +154,13 @@ _Empty — the radar is clean._
 
 **[Connection table](configs/README.md)** — base URLs, keys and client notes for {{ endpoint_count }} live OpenAI-compatible APIs, plus available Claude Code routes and direct Codex profiles. [Copy buttons on the website]({{ pages_url }}/#connections). These configs are regenerated on every update:
 
-- [`configs/opencode.json`](configs/opencode.json) — [opencode](https://opencode.ai) providers: keys via `{env:...}`, keyless endpoints ready to use
-- [`configs/litellm.yaml`](configs/litellm.yaml) — [LiteLLM](https://docs.litellm.ai): `{{ litellm_command }}` serves the listed models locally{% if litellm_groups %}; {{ litellm_groups | either_code }} falls back between free lanes{% endif %}. Set each lane's own key: otherwise LiteLLM forwards `OPENAI_API_KEY`{{ '' }}
-- [`configs/claude-code.sh`](configs/claude-code.sh) — `source` it for [Claude Code](https://code.claude.com/docs) functions with the listed keys and models
-- [`{{ codex.path }}`]({{ codex.path }}) — Copy to `~/.codex/`; run `codex -p {{ codex.name }}`. [Codex CLI](https://developers.openai.com/codex) uses Responses; LiteLLM translates to chat completions (Codex CLI {{ codex.since }}, LiteLLM {{ codex.litellm_since }} or later)
+- [`configs/opencode.json`](configs/opencode.json) — [opencode]({{ client_docs.opencode }}) providers: keys via `{env:...}`, keyless endpoints ready to use
+- [`configs/litellm.yaml`](configs/litellm.yaml) — [LiteLLM]({{ client_docs.litellm }}): `{{ litellm_command }}` serves the listed models locally{% if litellm_groups %}; {{ litellm_groups | either_code }} falls back between free lanes{% endif %}. Set each lane's own key: otherwise LiteLLM forwards `OPENAI_API_KEY`{{ '' }}
+- [`configs/claude-code.sh`](configs/claude-code.sh) — `source` it for [Claude Code]({{ client_docs.claude_code }}) functions with the listed keys and models
+- [`{{ codex.path }}`]({{ codex.path }}) — Copy to `~/.codex/`; run `codex -p {{ codex.name }}`. [Codex CLI]({{ client_docs.codex }}) uses Responses; LiteLLM translates to chat completions (Codex CLI {{ codex.since }}, LiteLLM {{ codex.litellm_since }} or later)
 - [`configs/free-llm.env.example`](configs/free-llm.env.example) — Commented env exports for any OpenAI-compatible tool
 - [`llms.txt`](llms.txt){{ dot }}[`index.json`](index.json){{ dot }}[feed]({{ feed_url }}) — Text for agents, the JSON registry and the Atom changelog
-- [`browse.html`]({{ pages_url }}/browse.html){{ dot }}[provider pages]({{ pages_url }}/providers/) — Filterable list, full offers, connections, evidence and history
+- [`browse.html`]({{ browse_url }}){{ dot }}[provider pages]({{ pages_url }}/providers/) — Filterable list, full offers, connections, evidence and history
 
 ## 📡 How this list stays fresh
 

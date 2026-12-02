@@ -31,6 +31,32 @@ def make(**kw) -> Entry:
     return Entry.model_validate(d)
 
 
+def test_connection_documentation_links_follow_the_shared_sources(tmp_path, monkeypatch):
+    from freetier_radar import render
+    from freetier_radar.models import save_registry
+
+    registry = tmp_path / 'registry.yaml'
+    save_registry(registry, [make(api={'base_url': 'https://x.ai/v1',
+                                      'anthropic_base_url': 'https://x.ai/anthropic',
+                                      'model_ids': ['alpha']})])
+    urls = {client: f'https://docs.example/{client}'
+            for client in ('opencode', 'litellm', 'claude_code', 'codex')}
+    monkeypatch.setattr(render, 'CLIENT_DOCS', urls, raising=False)
+    browse = 'https://site.example/table.html'
+    monkeypatch.setattr(render, 'BROWSE_URL', browse)
+    templates = Path('templates')
+    readme = render.render_readme(registry, templates, tmp_path / 'README.md', TODAY)
+    configs = render.render_configs_readme(registry, templates, tmp_path / 'configs/README.md', TODAY)
+    site = render.render_site(registry, templates, tmp_path / 'index.html', TODAY)
+    for label, client in [('opencode', 'opencode'), ('LiteLLM', 'litellm'),
+                          ('Claude Code', 'claude_code'), ('Codex CLI', 'codex')]:
+        assert f'[{label}]({urls[client]})' in readme
+        assert f'[{label}]({urls[client]})' in configs
+        assert f'<a href="{urls[client]}">{label}</a>' in site
+    assert f'[`browse.html`]({browse})' in readme
+    assert f'[`browse.html`]({browse})' in configs
+
+
 def test_daily_writer_keeps_unchanged_pages_byte_identical_and_records_real_changes(tmp_path):
     from freetier_radar.models import save_registry
     from freetier_radar.render import render_all

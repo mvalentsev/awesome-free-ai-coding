@@ -9,7 +9,7 @@ import uuid
 from collections import Counter
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from enum import Enum
 from html.parser import HTMLParser
 from pathlib import Path
@@ -24,7 +24,7 @@ from .source_urls import valid_source_url
 
 from .models import (
     utc_today,
-    CHALLENGE_MARKERS, DEAD_MARKERS, NOTICE_HOLD_DAYS, OPENCODE_OUTPUT_FIELD,
+    CHALLENGE_MARKERS, DEAD_MARKERS, OPENCODE_OUTPUT_FIELD,
     OPENCODE_LEGACY_OUTPUT_FIELD, Entry, Follow, ModelFamily, Probe, ProbeType,
     Border, FreePart, _id_squash, _squash, names_family, is_archived_for_good, entry_id_family, lane_ids, load_registry,
     notice_holds, save_registry,
@@ -911,7 +911,7 @@ async def keyless_lane_verdict(client: httpx.AsyncClient, entry: Entry, attempts
     A refusal the list has already owned up to is the one exception: where the
     row carries an `api.notice` that still holds, the maintainer has chosen to
     wait for the vendor's word with a warning on the page, so the refusal is a
-    note naming the day the notice stops holding, and past that day it fails
+    note naming the last day the notice holds, and past that day it fails
     the row. The day a noticed lane answers again, the run says to take the
     notice down.
 
@@ -993,14 +993,14 @@ async def keyless_lane_verdict(client: httpx.AsyncClient, entry: Entry, attempts
                    f"HTTP {first_answer.status_code}")
         if notice is None:
             return ProbeResult(ProbeStatus.FAIL, refused)
-        ends = (notice.since + timedelta(days=NOTICE_HOLD_DAYS)).isoformat()
+        last_day = notice.hold_through.isoformat()
         if notice_holds(notice, today):
             return ProbeResult(ProbeStatus.STALE_IDS,
                                f"{refused} — api.notice of {notice.since.isoformat()} holds the "
-                               f"row until {ends}")
+                               f"row through {last_day}")
         return ProbeResult(ProbeStatus.FAIL,
                            f"{refused} — api.notice of {notice.since.isoformat()} stopped holding "
-                           f"on {ends}")
+                           f"after {last_day}")
     if all(not isinstance(a, str) and a.status_code == 429 for _, a in tried):
         return ProbeResult(ProbeStatus.STALE_IDS,
                            f"{lane} lane rate-limited: " + ", ".join(m for m, _ in tried)

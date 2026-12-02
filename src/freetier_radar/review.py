@@ -193,10 +193,8 @@ def prepare(repo: Path, base: str, head: str, bundle: Bundle, verification_run: 
         if workflow_paths_match(push_paths, push.get('paths', [])):
             required.add(workflow['name'])
     if verification_run is not None:
-        run = json.loads(gh('run', 'view', str(verification_run), '--repo', REPO_URL.removeprefix('https://github.com/'),
-                            '--json', RUN_FIELDS))
-        log = gh('run', 'view', str(verification_run), '--repo', REPO_URL.removeprefix('https://github.com/'),
-                 '--attempt', str(run['attempt']), '--log')
+        slug = REPO_URL.removeprefix('https://github.com/')
+        run = json.loads(gh('run', 'view', str(verification_run), '--repo', slug, '--json', RUN_FIELDS))
         for filename, subject in PRODUCER_WORKFLOWS.values():
             body = git.show(repo, sha, '.github/workflows/' + filename)
             workflow = load_yaml(body) if body else None
@@ -204,8 +202,9 @@ def prepare(repo: Path, base: str, head: str, bundle: Bundle, verification_run: 
                 break
         else:
             raise ValueError('verification run must be a configured verification or expiry writer')
+        filename, log = workflow_log(bundle, slug, run)
         run = produced_run(repo, sha, run, log, workflow['name'], subject)
-        run['log'] = bundle.write(f"workflows/{run['databaseId']}-{run['attempt']}.log", log.encode())
+        run['log'] = filename
         bundle.save('verification-run', run)
         required.discard(load_yaml(blob(repo, sha, '.github/workflows/ci.yml'))['name'])
         indexnow = load_yaml(blob(repo, sha, '.github/workflows/indexnow.yml'))
@@ -464,6 +463,64 @@ def gh(*args: str) -> str:
     return result.stdout
 
 
+def _attempt_job_logs(bundle: Bundle, repo: str, run: dict, directory: str) -> str:
+    # GitHub REST Actions workflow jobs, checked 2026-12-03. The attempt's job
+    # list and job-ID log endpoint keep rerun logs separate, including retries
+    # that execute only part of the original run.
+    run_id, attempt = run['databaseId'], run['attempt']
+    actions = f'repos/{repo}/actions'
+    endpoint = f'{actions}/runs/{run_id}/attempts/{attempt}/jobs?per_page=100'
+    metadata = gh('api', '--paginate', '--slurp', endpoint)
+    pages = json.loads(metadata)
+    jobs = [job for page in pages for job in page['jobs']]
+    ids = {job['id'] for job in jobs}
+    if not ids or len(ids) != len(jobs) or any(page['total_count'] != len(jobs) for page in pages):
+        raise ValueError('incomplete or duplicate job list')
+    for job in jobs:
+        if (job['run_id'], job['run_attempt'], job['head_sha'], job['status']) != (
+                run_id, attempt, run['headSha'], 'completed'):
+            raise ValueError('job does not belong to the selected completed attempt')
+
+    logs = {}
+    for job in jobs:
+        if job['conclusion'] == 'skipped' and not job['steps']:
+            continue
+        job_id = job['id']
+        body = gh('api', f'{actions}/jobs/{job_id}/logs')
+        if not body.strip():
+            raise ValueError(f'empty log for job {job_id}')
+        logs[job_id] = body
+    if not logs:
+        raise ValueError('the attempt has no job logs')
+
+    bundle.write(f'{directory}/jobs.json', metadata.encode())
+    for job_id, body in logs.items():
+        bundle.write(f'{directory}/job-{job_id}.log', body.encode())
+    return ''.join(body if body.endswith('\n') else body + '\n' for body in logs.values())
+
+
+def workflow_log(bundle: Bundle, repo: str, run: dict) -> tuple[str, str]:
+    """Keep the complete log of the selected attempt for both review entry points."""
+    directory = f"workflows/{run['databaseId']}-{run['attempt']}"
+    filename = directory + '.log'
+    cached = bundle.out / filename
+    if cached.is_file():
+        body = cached.read_bytes()
+        if digest(body) == bundle.files.get(filename):
+            return filename, body.decode()
+    try:
+        log = gh('run', 'view', str(run['databaseId']), '--repo', repo,
+                 '--attempt', str(run['attempt']), '--log')
+        if not log.strip():
+            raise RuntimeError('gh run view returned an empty log')
+    except RuntimeError as error:
+        try:
+            log = _attempt_job_logs(bundle, repo, run, directory)
+        except (RuntimeError, ValueError, KeyError, TypeError) as fallback_error:
+            raise RuntimeError(f'{error}; exact-attempt job logs unavailable: {fallback_error}') from fallback_error
+    return bundle.write(filename, log.encode()), log
+
+
 def wait_workflows(bundle: Bundle, every: float = WORKFLOW_POLL_SECONDS,
                    timeout: float = WORKFLOW_WAIT_SECONDS) -> dict:
     if not math.isfinite(every) or every < 1 or not math.isfinite(timeout) or timeout < 0:
@@ -502,14 +559,7 @@ def wait_workflows(bundle: Bundle, every: float = WORKFLOW_POLL_SECONDS,
     selected = [chosen[n] for n in sorted(required) if n in chosen]
     for run in selected:
         if run['status'] == 'completed':
-            filename = f"workflows/{run['databaseId']}-{run['attempt']}.log"
-            run['log'] = filename
-            cached = bundle.out / filename
-            if cached.is_file() and digest(cached.read_bytes()) == bundle.files.get(filename):
-                continue
-            bundle.write(filename,
-                         gh('run', 'view', str(run['databaseId']), '--repo', repo,
-                            '--attempt', str(run['attempt']), '--log').encode())
+            run['log'], _ = workflow_log(bundle, repo, run)
     if (scope.get('indexnow_dispatch') and 'indexnow' in required and
             workflow_state(selected, scope['sha'], {'indexnow'}) == 'passed'):
         # Dispatch records main when requested. A queued worker checks out main

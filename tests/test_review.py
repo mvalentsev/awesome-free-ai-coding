@@ -829,6 +829,54 @@ def test_indexnow_review_requires_the_exact_delivery_log(tmp_path, monkeypatch, 
     assert review.wait_workflows(bundle, timeout=0)['passed'] is passed
 
 
+@pytest.mark.parametrize('fault', [None, 'missing job', 'wrong attempt', 'empty log', 'wrong delivery'])
+def test_workflow_recovers_logs_for_the_selected_attempt(tmp_path, monkeypatch, fault):
+    sha = 'a' * 40
+    bundle = review.Bundle(tmp_path / 'evidence', tmp_path)
+    bundle.save('scope', {'sha': sha, 'base': 'b' * 40, 'workflows': ['indexnow'],
+                          'indexnow_dispatch': True})
+    run = {'name': 'indexnow', 'headSha': sha, 'status': 'completed', 'conclusion': 'success',
+           'databaseId': 7, 'attempt': 2}
+    job = {'id': 8, 'status': 'completed', 'conclusion': 'success', 'run_id': 7,
+           'run_attempt': 2, 'head_sha': sha, 'steps': [{'name': 'Send'}]}
+    jobs = [{'total_count': 3, 'jobs': [job]},
+            {'total_count': 3, 'jobs': [{**job, 'id': 9, 'steps': []},
+                                        {**job, 'id': 10, 'conclusion': 'skipped', 'steps': []}]}]
+    if fault == 'missing job':
+        jobs.pop()
+    if fault == 'wrong attempt':
+        jobs[1]['jobs'][0]['run_attempt'] = 1
+    destination = 'b' * 40 if fault == 'wrong delivery' else sha
+    logs = {8: f'timestamp indexnow: recorded delivery at {destination}\n',
+            9: '' if fault == 'empty log' else 'timestamp second job\n'}
+
+    def github(*args):
+        if args[:2] == ('run', 'list'):
+            return json.dumps([run])
+        if args[:2] == ('run', 'view'):
+            assert args[-3:] == ('--attempt', '2', '--log')
+            raise RuntimeError('gh failed: failed to get run log: unexpected EOF')
+        if args[0] == 'api':
+            if args[-1].endswith('/attempts/2/jobs?per_page=100'):
+                assert '--paginate' in args and '--slurp' in args
+                return json.dumps(jobs)
+            return logs[int(args[-1].split('/')[-2])]
+        assert args[:2] == ('pr', 'list')
+        return '[]'
+
+    monkeypatch.setattr(review, 'gh', github)
+    if fault in {'missing job', 'wrong attempt', 'empty log'}:
+        with pytest.raises(RuntimeError, match='exact-attempt job logs'):
+            review.wait_workflows(bundle, timeout=0)
+        assert bundle.load('workflows') is None
+        return
+    result = review.wait_workflows(bundle, timeout=0)
+    assert result['passed'] is (fault is None)
+    assert review.integrity(bundle) == []
+    assert (bundle.out / 'workflows/7-2.log').read_text() == ''.join(logs.values())
+    assert json.loads((bundle.out / 'workflows/7-2/jobs.json').read_text()) == jobs
+
+
 @pytest.mark.parametrize('every,timeout', [(float('nan'), 900), (15, float('inf')),
                                            (0, 900), (15, -1)])
 def test_invalid_workflow_wait_bounds_fail_before_network_access(monkeypatch, every, timeout):

@@ -3488,13 +3488,13 @@ async def test_a_refusal_the_list_has_put_a_notice_on_is_a_note_while_the_notice
         403, json={"type": "error", "error": {"type": "FreeTierError"}}))
     async with httpx.AsyncClient() as client:
         result = await probe_entry(client, noticed_keyless_entry(date(2026, 9, 17)), backoff=0,
-                                   today=date(2026, 9, 21))
+                                   today=date(2026, 10, 17))
     assert result.status is ProbeStatus.STALE_IDS
     assert "keyless lane refused" in result.detail and "HTTP 403" in result.detail
-    assert "api.notice of 2026-09-17 holds the row until 2026-10-17" in result.detail
+    assert "api.notice of 2026-09-17 holds the row through 2026-10-17" in result.detail
     entry = noticed_keyless_entry(date(2026, 9, 17))
-    flagged = apply_results([entry], {"keyless": result}, date(2026, 9, 21))
-    assert entry.probe_failures == 0 and entry.last_verified == date(2026, 9, 21)
+    flagged = apply_results([entry], {"keyless": result}, date(2026, 10, 17))
+    assert entry.probe_failures == 0 and entry.last_verified == date(2026, 10, 17)
     assert [(x.id, r.status) for x, r in flagged] == [("keyless", ProbeStatus.STALE_IDS)]
 
 
@@ -3508,7 +3508,7 @@ async def test_a_notice_past_its_hold_lets_the_refusal_count_again():
         result = await probe_entry(client, noticed_keyless_entry(date(2026, 9, 17)), backoff=0,
                                    today=date(2026, 10, 18))
     assert result.status is ProbeStatus.FAIL
-    assert "api.notice of 2026-09-17 stopped holding on 2026-10-17" in result.detail
+    assert "api.notice of 2026-09-17 stopped holding after 2026-10-17" in result.detail
 
 
 @respx.mock
