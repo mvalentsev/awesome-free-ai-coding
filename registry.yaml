@@ -16,39 +16,72 @@ entries:
     balance can produce errors "including for free models" and that a 429 can come
     from the upstream provider rather than the platform (read 2026-09-27). The docs
     define the daily counter as "Free-model requests recorded so far in the current
-    UTC day". The higher daily ceiling is granted "starting one credit below the table’s
-    threshold" to absorb rounding and top-up fees.
+    UTC day".
   quotas:
   - amount: 50.0
     unit: requests
     period: day
     scope: account
     source: https://openrouter.ai/docs/api_reference/limits
-    quote: const FREE_MODEL_RATE_LIMIT_RPM=20;const FREE_MODEL_NO_CREDITS_RPD=50;const
-      FREE_MODEL_HAS_CREDITS_RPD=1e3;const FREE_MODEL_CREDITS_THRESHOLD=10;
-    read: constant
-    constant: FREE_MODEL_NO_CREDITS_RPD
+    quote: Credits purchased (all time) Requests per minute Requests per day
+    read: table
+    table:
+      headers:
+      - Credits purchased (all time)
+      - Requests per minute
+      - Requests per day
+      column: Requests per day
+      rows:
+      - Less than 10
+      row_column: 0
+      where: {}
+      cell_part: ''
+      active_tab: ''
+      active_class: ''
   - amount: 20.0
     unit: requests
     period: minute
     scope: account
     source: https://openrouter.ai/docs/api_reference/limits
-    quote: const FREE_MODEL_RATE_LIMIT_RPM=20;const FREE_MODEL_NO_CREDITS_RPD=50;const
-      FREE_MODEL_HAS_CREDITS_RPD=1e3;const FREE_MODEL_CREDITS_THRESHOLD=10;
-    read: constant
-    constant: FREE_MODEL_RATE_LIMIT_RPM
+    quote: Credits purchased (all time) Requests per minute Requests per day
+    read: table
+    table:
+      headers:
+      - Credits purchased (all time)
+      - Requests per minute
+      - Requests per day
+      column: Requests per minute
+      rows:
+      - Less than 10
+      - At least 10
+      row_column: 0
+      where: {}
+      cell_part: ''
+      active_tab: ''
+      active_class: ''
   - amount: 1000.0
     unit: requests
     period: day
     scope: account
-    condition: after 10 credits purchased all-time
-    condition_quote: The limit tier is selected by all-time credits purchased, independently
-      of is_free_tier.
+    condition: with at least 9 credits purchased all-time
+    condition_quote: starting one credit below the table’s threshold (currently 9
+      credits)
     source: https://openrouter.ai/docs/api_reference/limits
-    quote: const FREE_MODEL_RATE_LIMIT_RPM=20;const FREE_MODEL_NO_CREDITS_RPD=50;const
-      FREE_MODEL_HAS_CREDITS_RPD=1e3;const FREE_MODEL_CREDITS_THRESHOLD=10;
-    read: constant
-    constant: FREE_MODEL_HAS_CREDITS_RPD
+    quote: Credits purchased (all time) Requests per minute Requests per day
+    read: table
+    table:
+      headers:
+      - Credits purchased (all time)
+      - Requests per minute
+      - Requests per day
+      column: Requests per day
+      rows:
+      - At least 10
+      row_column: 0
+      where: {}
+      cell_part: ''
+      active_tab: ''
+      active_class: ''
   free_part: models
   models:
   - family: nemotron-3-ultra
@@ -66,7 +99,6 @@ entries:
     aa_model: nemotron-3-nano-omni-30b-a3b
   - family: nemotron-3.5-super-vl-120b-a12b
     aa_model: nemotron-3-5-super-vl
-  - family: flint-v1.0
   - family: ernie-5.5-flash-preview
     aa_auto: false
   - family: particle-1
@@ -86,7 +118,7 @@ entries:
     - dots-studio/dots-3-note-preview:free
     - openrouter/free
     - nvidia/nemotron-3.5-super-vl:free
-    - recursive/flint-v1.0:free
+    - recursive/flint-v1.1:free
     - liquid/lfm-3-1.7b:free
     - thinkingmachines/inkling-2-small:free
     - baidu/ernie-5.5-flash-preview:free
@@ -809,10 +841,6 @@ entries:
     aa_model: nemotron-3-nano-omni-30b-a3b
   - family: nemotron-3.5-super-vl-120b-a12b
     aa_model: nemotron-3-5-super-vl
-  - family: flint-v1.0
-    router:
-      id: openrouter/free
-      model_id: recursive/flint-v1.0:free
   - family: ernie-5.5-flash-preview
     aa_auto: false
   - family: beam-1.0
@@ -838,7 +866,7 @@ entries:
     - baidu/ernie-5.5-flash-preview:free
     - reflection/beam-free
     - particle-ai/particle-1:free
-    - recursive/flint-v1.0:free
+    - recursive/flint-v1.1:free
     model_bindings:
       nvidia/nemotron-3.5-super-vl:free:
         family: nemotron-3.5-super-vl-120b-a12b
@@ -866,7 +894,7 @@ entries:
       particle-ai/particle-1:free:
         context_tokens: 1048576
         output_tokens: 943718
-      recursive/flint-v1.0:free:
+      recursive/flint-v1.1:free:
         context_tokens: 262144
         output_tokens: 235929
     ignored_ids:
@@ -2550,7 +2578,7 @@ entries:
   - https://reflection.ai/legal/privacy-policy
   - https://vercel.com/changelog/minimax-m3-1-flash-now-available-on-ai-gateway-for-free
   - https://vercel.com/ai-gateway/models/ampersand-v0.1
-  - https://vercel.com/ai-gateway/models/flint-v1.0
+  - https://vercel.com/ai-gateway/models/flint-v1.1
   card_required: true
   offering: OpenAI-compatible model gateway with recurring free credit after adding
     a payment method, plus separate zero-priced model routes
@@ -2594,8 +2622,6 @@ entries:
   - family: nemotron-3.5-lightning
     aa_model: nemotron-3-5-lightning
   - family: beam-1.0
-  - family: flint-v1.0
-    aa_auto: false
   api:
     base_url: https://ai-gateway.vercel.sh/v1
     key_url: https://vercel.com/dashboard/ai-gateway/api-keys
@@ -2606,7 +2632,7 @@ entries:
     - poolside/laguna-s-2.1-free
     - stealth/glyph-cluster
     - reflection/beam-free
-    - recursive/flint-v1.0
+    - recursive/flint-v1.1
     model_bindings:
       reflection/beam-free:
         family: beam-1.0

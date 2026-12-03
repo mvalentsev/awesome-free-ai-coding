@@ -25,7 +25,8 @@ from .indexnow import index_at
 from .layout import node_for, workflow_paths_match
 from .models import Entry
 from .prober import CONCURRENCY, TIMEOUT, UA, _ask, page_response_ok, probe_document
-from .quotes import catalog_urls, checked_quotes, page_texts, row_urls, unresolved_documents
+from .quotes import (catalog_urls, checked_quotes, page_texts, remaining_free_finding,
+                     row_urls, unresolved_documents)
 from .render import PAGES_URL, REPO_URL
 
 PUSH_BASE_FLAG = '--push-base'
@@ -318,10 +319,15 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
             body = raw_bodies.get(url)
             return (httpx.Response(200, text=body, request=httpx.Request('GET', url))
                     if body is not None else None)
-        current = response(probe_urls[entry.id])
+        inventory_url = probe_urls[entry.id]
+        current = response(inventory_url)
+        continuing = entry.continuing_prose_offer
         findings = []
+        if continuing and (finding := remaining_free_finding(continuing, raw_bodies.get(continuing.source))):
+            findings.append(finding)
         if current is None:
-            findings.append('current probe source unreadable; eligibility not established')
+            findings.append('model inventory: model source could not be checked' if continuing
+                            else 'current probe source unreadable; eligibility not established')
         else:
             if entry.probe.free_list:
                 listed = response(entry.probe.free_list)
@@ -333,7 +339,7 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
                     if failure:
                         findings.append(failure)
             if current is not None:
-                if content := check_content(current, entry, today=today):
+                if continuing is None and (content := check_content(current, entry, today=today)):
                     findings.append(content)
                 if missing := unevidenced_families(current, entry):
                     findings.append('listed families not evidenced: ' + ', '.join(missing))
@@ -354,9 +360,13 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
                 findings.append('border source unreadable; current region eligibility not established')
             elif changed := border_changes(body, entry.border):
                 findings.append(changed)
-        model_checks.append({'row': entry.id, 'source': probe_urls[entry.id] or entry.probe.endpoint, 'notes': findings,
-                             'passed': not findings,
-                             'scope': 'Current offer, family and catalog-ID checks; page names still require scoped free-plan judgment.'})
+        probe_source = inventory_url or entry.probe.endpoint
+        record = {'row': entry.id, 'source': continuing.source if continuing else probe_source,
+                  'notes': findings, 'passed': not findings,
+                  'scope': 'Current offer, family and catalog-ID checks; page names still require scoped free-plan judgment.'}
+        if continuing:
+            record['inventory_source'] = probe_source
+        model_checks.append(record)
         document_urls = documents[entry.id]
         unresolved = unresolved_documents(entry, probe_urls[entry.id])
         quote_pages = {u: bodies[u] for u in document_urls if u in bodies and u not in unresolved}

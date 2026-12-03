@@ -771,7 +771,9 @@ def probe_check_sync(entry: Entry, client: httpx.Client,
         resp, failure = join_free_list_sync(client, entry, resp, today=today)
         if resp is None:
             return failure
-    problem = check_content(resp, entry, today=today)
+    # After partial expiry the model page is still inventory. Read the plan's
+    # current offer below with the other supporting sources.
+    problem = None if entry.continuing_prose_offer else check_content(resp, entry, today=today)
     if problem is None:
         # The run only flags a live row for this (see `unevidenced_families`); a
         # proposal or a correction has nothing live to protect and is refused.

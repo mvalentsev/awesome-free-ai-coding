@@ -4,13 +4,17 @@ from pathlib import Path
 
 import httpx
 import pytest
+import respx
 import yaml
 from pydantic import ValidationError
 
+from freetier_radar import review
+from freetier_radar.archive_review import collect
 from freetier_radar.history import EventType, load_history
 from freetier_radar.models import Entry, expire_entries, is_archived, load_registry, save_registry
 from freetier_radar.prober import ProbeStatus, probe_entry
 from freetier_radar.render import build_index, build_model_page, build_provider_page, model_pages, render_repository
+from freetier_radar.scout import probe_check_sync
 
 DAY = date(2026, 11, 9)
 SOURCE = 'https://vendor.example/models'
@@ -198,31 +202,63 @@ async def test_prose_free_plan_and_deadline_quotes_are_rechecked_at_http_boundar
     (200, 'Steady is available.', 200, f'{REMAINING} We are discontinuing the free plan.',
      ProbeStatus.INCONCLUSIVE),
 ])
+@respx.mock
 async def test_partial_prose_expiry_rechecks_free_plan_and_model_page_independently(
-        models_status, models_body, pricing_status, pricing_body, expected):
+        tmp_path, monkeypatch, models_status, models_body, pricing_status, pricing_body, expected):
     original = entry(steady=True)
     original.probe.keywords = [QUOTE]
     (row,) = expire_entries([original], END)
-    requests = []
+    inventory = respx.get(row.probe.endpoint).respond(models_status, text=models_body)
+    pricing = respx.get(row.remaining_free.source).respond(pricing_status, text=pricing_body)
 
-    def respond(request):
-        url = str(request.url)
-        requests.append(url)
-        if url == row.probe.endpoint:
-            return httpx.Response(models_status, text=models_body)
-        assert url == row.remaining_free.source
-        return httpx.Response(pricing_status, text=pricing_body)
-
-    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
+    async with httpx.AsyncClient() as client:
         result = await probe_entry(client, row, attempts=1, backoff=0, today=END.date())
     assert result.status is expected, result.detail
-    assert requests == [row.probe.endpoint, row.remaining_free.source]
+    assert inventory.call_count == pricing.call_count == 1
     if expected is ProbeStatus.STALE_MODELS:
         assert 'steady' in result.detail
     elif expected is ProbeStatus.STALE_IDS:
         assert 'model source could not be checked' in result.detail
     elif expected is ProbeStatus.INCONCLUSIVE:
         assert 'remaining free offer:' in result.detail
+
+    registry = tmp_path / 'registry.yaml'
+    save_registry(registry, [row])
+    monkeypatch.setattr(review, 'blob', lambda *_: registry.read_bytes())
+    monkeypatch.setattr(review, 'now', END.isoformat)
+    bundle = review.Bundle(tmp_path / 'evidence', tmp_path)
+    bundle.save('scope', {'base': 'a' * 40, 'sha': 'b' * 40, 'rows': [row.id], 'paths': []})
+    reviewed = await review.sources(bundle, [])
+    (check,) = reviewed['model_checks']
+    assert reviewed['passed'] is (expected is ProbeStatus.PASS), check['notes']
+    assert check['source'] == row.remaining_free.source
+    assert check['inventory_source'] == row.probe.endpoint
+    assert inventory.call_count == pricing.call_count == 2
+    if expected is ProbeStatus.STALE_MODELS:
+        assert any('steady' in note for note in check['notes'])
+    elif expected is ProbeStatus.STALE_IDS:
+        assert check['notes'] == ['model inventory: model source could not be checked']
+    elif expected is ProbeStatus.INCONCLUSIVE:
+        assert any(note.startswith('remaining free offer:') for note in check['notes'])
+    if pricing_body == f'<script>{REMAINING}</script>':
+        (quote,) = (q for q in reviewed['quotes'] if q['field'] == 'remaining_free.quote')
+        assert not quote['found']
+
+    with httpx.Client() as client:
+        proposal_problem = probe_check_sync(row, client, today=END.date())
+    assert (proposal_problem is None) is (expected is ProbeStatus.PASS), proposal_problem
+    if expected is ProbeStatus.INCONCLUSIVE:
+        assert 'remaining free offer:' in proposal_problem
+
+    # A later archive still needs an independent review of its last offer.
+    archived = row.model_copy(update={'retired_on': END.date()})
+    archive_bundle = review.Bundle(tmp_path / 'archive-evidence', tmp_path)
+    async with httpx.AsyncClient() as client:
+        archive = await collect([archived], {}, END.date(), archive_bundle, client=client)
+    (last_offer,) = archive['rows']
+    assert last_offer['needs_manual_review']
+    assert bool(last_offer['historical_probe_findings']) is (expected is ProbeStatus.INCONCLUSIVE)
+    assert {source['url'] for source in archive['sources']} == {row.probe.endpoint, row.remaining_free.source}
 
 
 def test_prose_access_cannot_duplicate_an_api_lane_or_name_an_unrecorded_family():

@@ -14,7 +14,7 @@ from .models import Entry, is_archived_for_good, is_blocked, load_blocklist, loa
 from .page_reader import RECOVERY_BYTES, RECOVERY_REDIRECTS
 from .prober import (CONCURRENCY, TIMEOUT, UA, check_content, followed_url,
                      join_free_list, page_response_ok)
-from .quotes import row_urls
+from .quotes import remaining_free_finding, row_urls
 from .quotas import review_due
 from .review import Bundle
 from .source_urls import valid_source_url
@@ -81,7 +81,6 @@ async def collect(entries: list[Entry], blocklist: dict[str, str], today: date,
     async def run():
         by_row = {e.id: row_urls(e, historical_quotas=True) for e in selected}
         urls = {url for row_sources in by_row.values() for url in row_sources}
-        urls.update(e.probe.free_list for e in selected if e.probe.free_list)
         for record in await asyncio.gather(*(one(url) for url in sorted(urls))):
             sources[record['url']] = record
         followed = {}
@@ -100,7 +99,11 @@ async def collect(entries: list[Entry], blocklist: dict[str, str], today: date,
         for e in selected:
             urls = by_row[e.id]
             endpoint = followed.get(e.id, e.probe.endpoint)
-            if e.probe.follow and not endpoint:
+            if continuing := e.continuing_prose_offer:
+                response = bodies.get(continuing.source)
+                finding = remaining_free_finding(continuing, response.text if response is not None else None)
+                notes = [finding] if finding else []
+            elif e.probe.follow and not endpoint:
                 notes = ['current probe index names no readable source']
             else:
                 response = bodies.get(endpoint)
@@ -119,8 +122,6 @@ async def collect(entries: list[Entry], blocklist: dict[str, str], today: date,
                     notes.append(finding)
             if endpoint and endpoint not in urls:
                 urls.append(endpoint)
-            if e.probe.free_list and e.probe.free_list not in urls:
-                urls.append(e.probe.free_list)
             rows.append({'id': e.id, 'reviewed_on': str(e.archive_review.checked_on) if e.archive_review else None,
                          'reason': e.delisted.reason if e.delisted else 'vendor-announced retirement',
                          'sources': urls, 'historical_probe_findings': notes,

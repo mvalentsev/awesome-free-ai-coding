@@ -413,7 +413,7 @@ def checked_quotes(entry: Entry, by_url: dict[str, list[str]], incomplete: bool)
     for field, quote in row_quotes(entry):
         source = row_quote_source(entry, field)
         texts = by_url.get(source, []) if source else pages
-        if field.endswith('.balance_quote'):
+        if field == 'remaining_free.quote' or field.endswith('.balance_quote'):
             texts = texts[:1]
         found = quote_found(quote, texts)
         yield field, quote, found, source not in by_url if source else incomplete

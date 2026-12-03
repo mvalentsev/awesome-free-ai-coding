@@ -131,9 +131,9 @@ model_list:
     api_base: https://openrouter.ai/api/v1
     api_key: os.environ/OPENROUTER_API_KEY
     use_chat_completions_api: true
-- model_name: openrouter-free/recursive/flint-v1.0:free
+- model_name: openrouter-free/recursive/flint-v1.1:free
   litellm_params:
-    model: openai/recursive/flint-v1.0:free
+    model: openai/recursive/flint-v1.1:free
     api_base: https://openrouter.ai/api/v1
     api_key: os.environ/OPENROUTER_API_KEY
     use_chat_completions_api: true
@@ -665,9 +665,9 @@ model_list:
     api_base: https://ai-gateway.vercel.sh/v1
     api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
     use_chat_completions_api: true
-- model_name: vercel-ai-gateway/recursive/flint-v1.0
+- model_name: vercel-ai-gateway/recursive/flint-v1.1
   litellm_params:
-    model: openai/recursive/flint-v1.0
+    model: openai/recursive/flint-v1.1
     api_base: https://ai-gateway.vercel.sh/v1
     api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
     use_chat_completions_api: true

@@ -3,7 +3,7 @@ layout: default
 title: 'gemma-4-31b free: 7 providers, limits and ids, provider probes 2026-11-30'
 description: gemma-4-31b is served free by OpenRouter (free models), Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models), Regolo AI, AMD Radeon Cloud Token Factory and Opper. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemma-4-31b/
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-03
 crumb: gemma-4-31b
 ---
 
@@ -28,9 +28,9 @@ One API key for a rotating set of :free model variants, open-weight and stealth 
 
 - Limits, in the vendor's words: 50 requests/day; 20 requests/minute per account
 
-1,000 requests/day per account (after 10 credits purchased all-time)
+1,000 requests/day per account (with at least 9 credits purchased all-time)
 
-OpenRouter's FAQ says its free models "have low rate limits" and "are usually not suitable for production use", and its limits page warns that a negative credit balance can produce errors "including for free models" and that a 429 can come from the upstream provider rather than the platform (read 2026-09-27). The docs define the daily counter as "Free-model requests recorded so far in the current UTC day". The higher daily ceiling is granted "starting one credit below the table’s threshold" to absorb rounding and top-up fees.
+OpenRouter's FAQ says its free models "have low rate limits" and "are usually not suitable for production use", and its limits page warns that a negative credit balance can produce errors "including for free models" and that a 429 can come from the upstream provider rather than the platform (read 2026-09-27). The docs define the daily counter as "Free-model requests recorded so far in the current UTC day".
 
 </details>
 

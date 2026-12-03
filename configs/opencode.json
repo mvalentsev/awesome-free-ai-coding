@@ -73,8 +73,8 @@
         "nvidia/nemotron-3.5-super-vl:free": {
           "name": "nvidia/nemotron-3.5-super-vl:free"
         },
-        "recursive/flint-v1.0:free": {
-          "name": "recursive/flint-v1.0:free"
+        "recursive/flint-v1.1:free": {
+          "name": "recursive/flint-v1.1:free"
         },
         "liquid/lfm-3-1.7b:free": {
           "name": "liquid/lfm-3-1.7b:free",
@@ -179,8 +179,8 @@
             "output": 943718
           }
         },
-        "recursive/flint-v1.0:free": {
-          "name": "recursive/flint-v1.0:free",
+        "recursive/flint-v1.1:free": {
+          "name": "recursive/flint-v1.1:free",
           "limit": {
             "context": 262144,
             "output": 235929
@@ -519,8 +519,8 @@
         "reflection/beam-free": {
           "name": "reflection/beam-free"
         },
-        "recursive/flint-v1.0": {
-          "name": "recursive/flint-v1.0"
+        "recursive/flint-v1.1": {
+          "name": "recursive/flint-v1.1"
         }
       }
     },

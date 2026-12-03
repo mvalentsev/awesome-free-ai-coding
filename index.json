@@ -281,7 +281,7 @@
       ],
       "card_required": false,
       "offering": "One API key for a rotating set of :free model variants, open-weight and stealth models among them",
-      "limits": "50 requests/day; 20 requests/minute per account\n\n1,000 requests/day per account (after 10 credits purchased all-time)\n\nOpenRouter's FAQ says its free models \"have low rate limits\" and \"are usually not suitable for production use\", and its limits page warns that a negative credit balance can produce errors \"including for free models\" and that a 429 can come from the upstream provider rather than the platform (read 2026-09-27). The docs define the daily counter as \"Free-model requests recorded so far in the current UTC day\". The higher daily ceiling is granted \"starting one credit below the table’s threshold\" to absorb rounding and top-up fees.",
+      "limits": "50 requests/day; 20 requests/minute per account\n\n1,000 requests/day per account (with at least 9 credits purchased all-time)\n\nOpenRouter's FAQ says its free models \"have low rate limits\" and \"are usually not suitable for production use\", and its limits page warns that a negative credit balance can produce errors \"including for free models\" and that a 429 can come from the upstream provider rather than the platform (read 2026-09-27). The docs define the daily counter as \"Free-model requests recorded so far in the current UTC day\".",
       "quotas": [
         {
           "amount": 50.0,
@@ -289,9 +289,24 @@
           "period": "day",
           "scope": "account",
           "source": "https://openrouter.ai/docs/api_reference/limits",
-          "quote": "const FREE_MODEL_RATE_LIMIT_RPM=20;const FREE_MODEL_NO_CREDITS_RPD=50;const FREE_MODEL_HAS_CREDITS_RPD=1e3;const FREE_MODEL_CREDITS_THRESHOLD=10;",
-          "read": "constant",
-          "constant": "FREE_MODEL_NO_CREDITS_RPD"
+          "quote": "Credits purchased (all time) Requests per minute Requests per day",
+          "read": "table",
+          "table": {
+            "headers": [
+              "Credits purchased (all time)",
+              "Requests per minute",
+              "Requests per day"
+            ],
+            "column": "Requests per day",
+            "rows": [
+              "Less than 10"
+            ],
+            "row_column": 0,
+            "where": {},
+            "cell_part": "",
+            "active_tab": "",
+            "active_class": ""
+          }
         },
         {
           "amount": 20.0,
@@ -299,21 +314,52 @@
           "period": "minute",
           "scope": "account",
           "source": "https://openrouter.ai/docs/api_reference/limits",
-          "quote": "const FREE_MODEL_RATE_LIMIT_RPM=20;const FREE_MODEL_NO_CREDITS_RPD=50;const FREE_MODEL_HAS_CREDITS_RPD=1e3;const FREE_MODEL_CREDITS_THRESHOLD=10;",
-          "read": "constant",
-          "constant": "FREE_MODEL_RATE_LIMIT_RPM"
+          "quote": "Credits purchased (all time) Requests per minute Requests per day",
+          "read": "table",
+          "table": {
+            "headers": [
+              "Credits purchased (all time)",
+              "Requests per minute",
+              "Requests per day"
+            ],
+            "column": "Requests per minute",
+            "rows": [
+              "Less than 10",
+              "At least 10"
+            ],
+            "row_column": 0,
+            "where": {},
+            "cell_part": "",
+            "active_tab": "",
+            "active_class": ""
+          }
         },
         {
           "amount": 1000.0,
           "unit": "requests",
           "period": "day",
           "scope": "account",
-          "condition": "after 10 credits purchased all-time",
-          "condition_quote": "The limit tier is selected by all-time credits purchased, independently of is_free_tier.",
+          "condition": "with at least 9 credits purchased all-time",
+          "condition_quote": "starting one credit below the table’s threshold (currently 9 credits)",
           "source": "https://openrouter.ai/docs/api_reference/limits",
-          "quote": "const FREE_MODEL_RATE_LIMIT_RPM=20;const FREE_MODEL_NO_CREDITS_RPD=50;const FREE_MODEL_HAS_CREDITS_RPD=1e3;const FREE_MODEL_CREDITS_THRESHOLD=10;",
-          "read": "constant",
-          "constant": "FREE_MODEL_HAS_CREDITS_RPD"
+          "quote": "Credits purchased (all time) Requests per minute Requests per day",
+          "read": "table",
+          "table": {
+            "headers": [
+              "Credits purchased (all time)",
+              "Requests per minute",
+              "Requests per day"
+            ],
+            "column": "Requests per day",
+            "rows": [
+              "At least 10"
+            ],
+            "row_column": 0,
+            "where": {},
+            "cell_part": "",
+            "active_tab": "",
+            "active_class": ""
+          }
         }
       ],
       "free_part": "models",
@@ -350,9 +396,6 @@
           "aa_auto": false
         },
         {
-          "family": "flint-v1.0"
-        },
-        {
           "family": "nemotron-3-nano-omni",
           "aa_model": "nemotron-3-nano-omni-30b-a3b"
         },
@@ -376,7 +419,7 @@
           "dots-studio/dots-3-note-preview:free",
           "openrouter/free",
           "nvidia/nemotron-3.5-super-vl:free",
-          "recursive/flint-v1.0:free",
+          "recursive/flint-v1.1:free",
           "liquid/lfm-3-1.7b:free",
           "thinkingmachines/inkling-2-small:free",
           "baidu/ernie-5.5-flash-preview:free",
@@ -462,7 +505,6 @@
           "dots-3-note",
           "nemotron-3-nano-omni",
           "nemotron-3.5-super-vl-120b-a12b",
-          "flint-v1.0",
           "ernie-5.5-flash-preview",
           "particle-1"
         ],
@@ -476,14 +518,14 @@
           "dots-studio/dots-3-note-preview:free",
           "openrouter/free",
           "nvidia/nemotron-3.5-super-vl:free",
-          "recursive/flint-v1.0:free",
+          "recursive/flint-v1.1:free",
           "liquid/lfm-3-1.7b:free",
           "thinkingmachines/inkling-2-small:free",
           "baidu/ernie-5.5-flash-preview:free",
           "particle-ai/particle-1:free"
         ],
         "what": "One API key for a rotating set of :free model variants, open-weight and stealth models among them",
-        "limits": "50 requests/day; 20 requests/minute per account\n\n1,000 requests/day per account (after 10 credits purchased all-time)\n\nOpenRouter's FAQ says its free models \"have low rate limits\" and \"are usually not suitable for production use\", and its limits page warns that a negative credit balance can produce errors \"including for free models\" and that a 429 can come from the upstream provider rather than the platform (read 2026-09-27). The docs define the daily counter as \"Free-model requests recorded so far in the current UTC day\". The higher daily ceiling is granted \"starting one credit below the table’s threshold\" to absorb rounding and top-up fees.",
+        "limits": "50 requests/day; 20 requests/minute per account\n\n1,000 requests/day per account (with at least 9 credits purchased all-time)\n\nOpenRouter's FAQ says its free models \"have low rate limits\" and \"are usually not suitable for production use\", and its limits page warns that a negative credit balance can produce errors \"including for free models\" and that a 429 can come from the upstream provider rather than the platform (read 2026-09-27). The docs define the daily counter as \"Free-model requests recorded so far in the current UTC day\".",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -495,7 +537,6 @@
           "dots-3-note": "",
           "nemotron-3-nano-omni": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "flint-v1.0": "",
           "ernie-5.5-flash-preview": "",
           "particle-1": ""
         },
@@ -1747,13 +1788,6 @@
           "aa_auto": false
         },
         {
-          "family": "flint-v1.0",
-          "router": {
-            "id": "openrouter/free",
-            "model_id": "recursive/flint-v1.0:free"
-          }
-        },
-        {
           "family": "nemotron-3-nano-omni",
           "aa_model": "nemotron-3-nano-omni-30b-a3b"
         },
@@ -1781,7 +1815,7 @@
           "baidu/ernie-5.5-flash-preview:free",
           "reflection/beam-free",
           "particle-ai/particle-1:free",
-          "recursive/flint-v1.0:free"
+          "recursive/flint-v1.1:free"
         ],
         "model_bindings": {
           "nvidia/nemotron-3.5-super-vl:free": {
@@ -1823,7 +1857,7 @@
             "output_tokens": 943718,
             "source": "https://api.kilo.ai/api/gateway/models"
           },
-          "recursive/flint-v1.0:free": {
+          "recursive/flint-v1.1:free": {
             "context_tokens": 262144,
             "output_tokens": 235929,
             "source": "https://api.kilo.ai/api/gateway/models"
@@ -1897,7 +1931,6 @@
           "dots-3-note",
           "nemotron-3-nano-omni",
           "nemotron-3.5-super-vl-120b-a12b",
-          "flint-v1.0",
           "ernie-5.5-flash-preview",
           "beam-1.0",
           "particle-1"
@@ -1916,7 +1949,7 @@
           "baidu/ernie-5.5-flash-preview:free",
           "reflection/beam-free",
           "particle-ai/particle-1:free",
-          "recursive/flint-v1.0:free"
+          "recursive/flint-v1.1:free"
         ],
         "what": "Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models",
         "limits": "200 requests/hour per IP\n\nThe free-model lineup rotates. Auto Free routes over the free models in the catalog's autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.",
@@ -1929,7 +1962,6 @@
           "dots-3-note": "",
           "nemotron-3-nano-omni": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "flint-v1.0": "via openrouter/free; the router chooses the model",
           "ernie-5.5-flash-preview": "",
           "beam-1.0": "",
           "particle-1": ""
@@ -1941,37 +1973,6 @@
           "nocard",
           "nokey"
         ]
-      },
-      "access_labels": {
-        "offer": "",
-        "models": {
-          "nemotron-3-ultra": "",
-          "north-mini-code": "",
-          "nemotron-3.5-lightning": "",
-          "dots-3-note": "",
-          "nemotron-3-nano-omni": "",
-          "nemotron-3.5-super-vl-120b-a12b": "",
-          "flint-v1.0": "via openrouter/free; the router chooses the model",
-          "ernie-5.5-flash-preview": "",
-          "beam-1.0": "",
-          "particle-1": ""
-        },
-        "ids": {
-          "openrouter/free": "",
-          "kilo-auto/free": "",
-          "nvidia/nemotron-3-ultra-550b-a55b:free": "",
-          "nvidia/nemotron-3.5-lightning:free": "",
-          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": "",
-          "cohere/north-mini-code:free": "",
-          "dots-studio/dots-3-note-preview:free": "",
-          "stealth/glyph-cluster": "",
-          "nvidia/nemotron-3.5-super-vl:free": "",
-          "liquid/lfm-3-1.7b:free": "",
-          "baidu/ernie-5.5-flash-preview:free": "",
-          "reflection/beam-free": "",
-          "particle-ai/particle-1:free": "",
-          "recursive/flint-v1.0:free": ""
-        }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/"
     },
@@ -5046,7 +5047,7 @@
         "https://reflection.ai/legal/privacy-policy",
         "https://vercel.com/changelog/minimax-m3-1-flash-now-available-on-ai-gateway-for-free",
         "https://vercel.com/ai-gateway/models/ampersand-v0.1",
-        "https://vercel.com/ai-gateway/models/flint-v1.0"
+        "https://vercel.com/ai-gateway/models/flint-v1.1"
       ],
       "card_required": true,
       "offering": "OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes",
@@ -5101,10 +5102,6 @@
           "family": "beam-1.0"
         },
         {
-          "family": "flint-v1.0",
-          "aa_auto": false
-        },
-        {
           "family": "laguna-s-2.1"
         }
       ],
@@ -5118,7 +5115,7 @@
           "poolside/laguna-s-2.1-free",
           "stealth/glyph-cluster",
           "reflection/beam-free",
-          "recursive/flint-v1.0"
+          "recursive/flint-v1.1"
         ],
         "model_bindings": {
           "reflection/beam-free": {
@@ -5183,15 +5180,14 @@
         "models": [
           "laguna-s-2.1",
           "nemotron-3.5-lightning",
-          "beam-1.0",
-          "flint-v1.0"
+          "beam-1.0"
         ],
         "ids": [
           "nvidia/nemotron-3.5-lightning-free",
           "poolside/laguna-s-2.1-free",
           "stealth/glyph-cluster",
           "reflection/beam-free",
-          "recursive/flint-v1.0"
+          "recursive/flint-v1.1"
         ],
         "what": "OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes",
         "limits": "Gateway credit: $5/month per team\n\nFree credit rate limits: Requests allowance: amount not published (period not published); scope not published (Limits apply per model.)\n\nBeam launch offer: Usage allowance: amount not published (period not published); scope not published (The free route stops at the end of the launch offer; the end date and numerical allowance are unpublished.); for `reflection/beam-free`\n\nA team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Credit spends at provider list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, \"Every request needs one, including BYOK requests.\"",
@@ -5200,8 +5196,7 @@
         "modelAccess": {
           "laguna-s-2.1": "",
           "nemotron-3.5-lightning": "",
-          "beam-1.0": "",
-          "flint-v1.0": ""
+          "beam-1.0": ""
         },
         "section": {
           "id": "aggregator"
@@ -23058,10 +23053,7 @@
       "family": "flint-v1.0",
       "rows": [
         "opencode",
-        "openrouter-free",
-        "kilo-code",
-        "aihubmix",
-        "vercel-ai-gateway"
+        "aihubmix"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/flint-v1.0/"
     },
