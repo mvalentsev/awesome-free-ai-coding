@@ -2557,6 +2557,12 @@ def _evidence_section(e: Entry, blocked: bool) -> list[str]:
                     + at(probe.free_list))
         elif probe.require_zero_price:
             how += ", each listed family checked for a zero price"
+    elif continuing := e.continuing_prose_offer:
+        how = f"- Probe: the current Free plan at {at(continuing.source)}"
+        if continuing.source == probe.endpoint:
+            how += " and the models on the same page"
+        else:
+            how += f". Model inventory starts at {at(probe.endpoint)}"
     else:
         # A page-keywords row can carry its whole anchor in the page's own data
         # (`machinery_keywords`), so the line names both kinds: where the

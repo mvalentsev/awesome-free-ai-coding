@@ -597,7 +597,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r'`remaining_free` records a separately continuing mode with its `(source)`, `(quote)`,\s+`(free_part)` \(`sum` or `unnamed`\) and optional payment `(access)`',
           lambda root: tuple(RemainingFree.model_fields),
           "models.RemainingFree and expire_entries; HTTP current/changed/unreadable offer controls and exact payment-preserving expiry in tests/test_remaining_free.py"),
-    Claim("CONTRIBUTING.md", r'Active prose conditions inherit their `(source)` from `(probe.endpoint)`; expired\s+conditions retain the historical source',
+    Claim("CONTRIBUTING.md", r'Active prose conditions inherit their `(source)` from `(probe.endpoint)`\. Expired\s+conditions retain the historical source',
           lambda _: tuple(name for name, cls in (("source", ProseModelAccess), ("probe.endpoint", Probe))
                           if name.rsplit('.', 1)[-1] in cls.model_fields),
           "Entry._inherited_prose_model_sources and _row_payload; active and expired round-trip in tests/test_prose_promotions.py"),

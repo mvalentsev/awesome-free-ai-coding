@@ -1741,6 +1741,13 @@ class Entry(BaseModel):
                 raise ValueError("an expired prose model needs its recorded deadline")
         return self
 
+    @property
+    def continuing_prose_offer(self) -> RemainingFree | None:
+        """The offer anchor after a prose promotion expires and inventory remains."""
+        if self.expired_models and self.free_part is FreePart.MODELS:
+            return self.remaining_free
+        return None
+
     @model_validator(mode="after")
     def _archive_review_describes_an_archived_row(self) -> Entry:
         if self.archive_review is not None:

@@ -116,7 +116,7 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
     # The vendor's own bytes, for the checks below that read its words back;
     # a catalog read with a free list is checked with the list's marks on it.
     page = resp
-    continuing = entry.remaining_free if entry.expired_models and entry.free_part is FreePart.MODELS else None
+    continuing = entry.continuing_prose_offer
     if stop is not None and continuing is None:
         return stop
     read_source = _source_reader(client, entry, page, attempts, backoff)

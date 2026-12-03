@@ -120,6 +120,19 @@ def test_model_specific_deadline_does_not_leak_onto_an_unaffected_peer_page():
     assert '2026-12-04' in promoted and '18:00' in promoted
 
 
+def test_partial_expiry_evidence_shows_the_continuing_plan_and_model_inventory():
+    original = entry(steady=True)
+    original.probe.keywords = [QUOTE]
+    (row,) = expire_entries([original], END)
+    before = build_provider_page(original, [], DAY).split('## Evidence', 1)[1]
+    after = build_provider_page(row, [], END.date()).split('## Evidence', 1)[1]
+
+    assert QUOTE in before
+    assert QUOTE not in after
+    assert f'<{row.remaining_free.source}>' in after
+    assert f'<{row.probe.endpoint}>' in after
+
+
 def test_pending_page_model_keeps_its_numeric_quota_canonical_before_promotion():
     data = entry(steady=True).model_dump(mode='json')
     data['newcomers'] = [{'family': 'next-model', 'on': DAY.isoformat(), 'source': SOURCE}]
