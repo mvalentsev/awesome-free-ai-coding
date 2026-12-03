@@ -65,18 +65,6 @@ model_list:
     api_base: https://generativelanguage.googleapis.com/v1beta/openai/
     api_key: os.environ/GOOGLE_AI_STUDIO_API_KEY
     use_chat_completions_api: true
-- model_name: google-ai-studio/gemini-2.5-pro
-  litellm_params:
-    model: openai/gemini-2.5-pro
-    api_base: https://generativelanguage.googleapis.com/v1beta/openai/
-    api_key: os.environ/GOOGLE_AI_STUDIO_API_KEY
-    use_chat_completions_api: true
-- model_name: google-ai-studio/gemini-2.5-flash
-  litellm_params:
-    model: openai/gemini-2.5-flash
-    api_base: https://generativelanguage.googleapis.com/v1beta/openai/
-    api_key: os.environ/GOOGLE_AI_STUDIO_API_KEY
-    use_chat_completions_api: true
 - model_name: google-ai-studio/gemini-2.5-flash-lite
   litellm_params:
     model: openai/gemini-2.5-flash-lite

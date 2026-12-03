@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'gemini-2.5-flash free: 2 providers, limits and ids, provider probes 2026-11-30'
-description: gemini-2.5-flash is served free by Google AI Studio (Gemini API) and Gemini Enterprise Agent Platform express mode (formerly Vertex AI). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'gemini-2.5-flash free: 1 provider, limits and ids, provider probes 2026-11-30'
+description: gemini-2.5-flash is served free by Gemini Enterprise Agent Platform express mode (formerly Vertex AI). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemini-2.5-flash/
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-03
 crumb: gemini-2.5-flash
 ---
 
@@ -11,31 +11,11 @@ crumb: gemini-2.5-flash
 
 # Where gemini-2.5-flash is free
 
-**2 rows on the list serve `gemini-2.5-flash` free:** Google AI Studio (Gemini API) and Gemini Enterprise Agent Platform express mode (formerly Vertex AI). None asks for a card. The providers' last scheduled probes were on 2026-11-30; their offers are rechecked twice a week.
+**One row on the list serves `gemini-2.5-flash` free:** Gemini Enterprise Agent Platform express mode (formerly Vertex AI). It asks for no card. The provider's last scheduled probe was on 2026-11-30; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## Who serves it free
-
-### [Google AI Studio (Gemini API)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/google-ai-studio/)
-
-🔌 LLM APIs with free tier · no card · not offered in mainland China, Russia, Hong Kong and 12 more places · last probe 2026-11-30 · listed since 2026-11-11
-
-Free tier on the Gemini API, priced model by model rather than as one account quota
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Usage allowance: see your account for values (period not published) per project per model
-
-Free eligibility is priced per model. The current Flash, Flash-Lite and Gemma rows have a free input/output column; Gemini 3.1 Pro Preview and Omni Flash do not. Google is "limiting access to the 2.5 models to users who have actively used them in the past". Actual rate limits are visible after signing in to AI Studio. Unpaid usage may improve Google products. In the EEA, Switzerland and the UK, Paid Services data-use terms exclude training and "apply to all Services, including Google AI Studio and unpaid quota in the Gemini API". Google permits "only Paid Services when making API Clients available to users" in those regions. Context caching is free on the Flash models and unavailable on the Flash-Lite ones.
-
-</details>
-
-- Base URL: `https://generativelanguage.googleapis.com/v1beta/openai/`
-- Key: `GOOGLE_AI_STUDIO_API_KEY` — get one at <https://aistudio.google.com/apikey>
-- Callable ids: `gemini-2.5-flash`
-- What you send may be used to train or improve models ([the vendor's words](https://ai.google.dev/gemini-api/terms)).
 
 ### [Gemini Enterprise Agent Platform express mode (formerly Vertex AI)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vertex-ai-express/)
 
@@ -59,10 +39,14 @@ The free express trial is for new Google Cloud users and requires no billing inf
 - Callable ids: `gemini-2.5-flash`
 - What you send is not used to train models ([the vendor's words](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention)).
 
+## Rows that listed it before
+
+- [Google AI Studio (Gemini API)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/google-ai-studio/) — listed 2026-11-11 to 2026-12-03
+
 ## Related models
 
 - [`gemini-3.5-flash-lite`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.5-flash-lite/) — free at Google AI Studio (Gemini API)
-- [`gemini-2.5-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-2.5-pro/) — free at Google AI Studio (Gemini API) and Gemini Enterprise Agent Platform express mode (formerly Vertex AI)
+- [`gemini-2.5-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-2.5-pro/) — free at Gemini Enterprise Agent Platform express mode (formerly Vertex AI)
 - [`gemini-3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3-flash/) — free at Google AI Studio (Gemini API) and Gemini Enterprise Agent Platform express mode (formerly Vertex AI)
 - [`gemini-3.1-flash-lite`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.1-flash-lite/) — free at Google AI Studio (Gemini API)
 - [`gemini-3.1-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.1-pro/) — free at Gemini Enterprise Agent Platform express mode (formerly Vertex AI)

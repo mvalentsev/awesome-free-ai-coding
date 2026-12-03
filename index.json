@@ -528,7 +528,7 @@
       ],
       "card_required": false,
       "offering": "Free tier on the Gemini API, priced model by model rather than as one account quota",
-      "limits": "Usage allowance: see your account for values (period not published) per project per model\n\nFree eligibility is priced per model. The current Flash, Flash-Lite and Gemma rows have a free input/output column; Gemini 3.1 Pro Preview and Omni Flash do not. Google is \"limiting access to the 2.5 models to users who have actively used them in the past\". Actual rate limits are visible after signing in to AI Studio. Unpaid usage may improve Google products. In the EEA, Switzerland and the UK, Paid Services data-use terms exclude training and \"apply to all Services, including Google AI Studio and unpaid quota in the Gemini API\". Google permits \"only Paid Services when making API Clients available to users\" in those regions. Context caching is free on the Flash models and unavailable on the Flash-Lite ones.",
+      "limits": "Usage allowance: see your account for values (period not published) per project per model\n\nFree eligibility is priced per model. The current Flash, Flash-Lite and Gemma rows have a free input/output column; Gemini 3.1 Pro Preview and Omni Flash do not. For Gemini 2.5 Flash-Lite, Google is \"limiting access to the 2.5 models to users who have actively used them in the past\". Actual rate limits are visible after signing in to AI Studio. Unpaid usage may improve Google products. In the EEA, Switzerland and the UK, Paid Services data-use terms exclude training and \"apply to all Services, including Google AI Studio and unpaid quota in the Gemini API\". Google permits \"only Paid Services when making API Clients available to users\" in those regions. Context caching is free on the Flash models and unavailable on the Flash-Lite ones.",
       "quotas": [
         {
           "unit": "usage",
@@ -536,7 +536,7 @@
           "state": "account-specific",
           "source": "https://ai.google.dev/gemini-api/docs/rate-limits",
           "quote": "View your active rate limits in AI Studio",
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-03",
           "amount": null,
           "period": null
         }
@@ -548,15 +548,7 @@
           "aa_model": "gemini-3-5-flash-lite"
         },
         {
-          "family": "gemini-2.5-flash",
-          "aa_auto": false
-        },
-        {
           "family": "gemini-2.5-flash-lite",
-          "aa_auto": false
-        },
-        {
-          "family": "gemini-2.5-pro",
           "aa_auto": false
         },
         {
@@ -596,29 +588,17 @@
           "gemini-3-flash-preview",
           "gemma-4-31b-it",
           "gemma-4-26b-a4b-it",
-          "gemini-2.5-pro",
-          "gemini-2.5-flash",
           "gemini-2.5-flash-lite",
           "gemini-4-hydrogen"
         ],
         "model_bindings": {
-          "gemini-2.5-pro": {
-            "family": "gemini-2.5-pro",
-            "source": "https://ai.google.dev/gemini-api/docs/pricing",
-            "quote": "gemini-2.5-pro"
-          },
-          "gemini-2.5-flash": {
-            "family": "gemini-2.5-flash",
-            "source": "https://ai.google.dev/gemini-api/docs/pricing",
-            "quote": "gemini-2.5-flash"
-          },
           "gemini-2.5-flash-lite": {
             "family": "gemini-2.5-flash-lite",
             "source": "https://ai.google.dev/gemini-api/docs/pricing",
             "quote": "gemini-2.5-flash-lite"
           }
         },
-        "note": "Pass the key as Bearer. The 2.5 IDs have the existing-user restriction described under Limits; new projects should choose the current Flash or Gemma IDs. Hydrogen supports implicit caching only; explicit caching is unavailable."
+        "note": "Pass the key as Bearer. Google says \"API requests to `gemini-2.5-pro` automatically route to the replacement model, `gemini-3.8-flash`\" and \"API requests to `gemini-2.5-flash` automatically route to the replacement model, `gemini-3.5-flash-lite`\". The replacements apply their own rates. Use their IDs directly. Hydrogen supports implicit caching. Explicit caching is unavailable."
       },
       "data_use": {
         "trains": "yes",
@@ -892,8 +872,6 @@
           "gemini-3.1-flash-lite",
           "gemini-3-flash",
           "gemma-4",
-          "gemini-2.5-pro",
-          "gemini-2.5-flash",
           "gemini-2.5-flash-lite",
           "gemini-4-hydrogen"
         ],
@@ -905,13 +883,11 @@
           "gemini-3-flash-preview",
           "gemma-4-31b-it",
           "gemma-4-26b-a4b-it",
-          "gemini-2.5-pro",
-          "gemini-2.5-flash",
           "gemini-2.5-flash-lite",
           "gemini-4-hydrogen"
         ],
         "what": "Free tier on the Gemini API, priced model by model rather than as one account quota",
-        "limits": "Usage allowance: see your account for values (period not published) per project per model\n\nFree eligibility is priced per model. The current Flash, Flash-Lite and Gemma rows have a free input/output column; Gemini 3.1 Pro Preview and Omni Flash do not. Google is \"limiting access to the 2.5 models to users who have actively used them in the past\". Actual rate limits are visible after signing in to AI Studio. Unpaid usage may improve Google products. In the EEA, Switzerland and the UK, Paid Services data-use terms exclude training and \"apply to all Services, including Google AI Studio and unpaid quota in the Gemini API\". Google permits \"only Paid Services when making API Clients available to users\" in those regions. Context caching is free on the Flash models and unavailable on the Flash-Lite ones.",
+        "limits": "Usage allowance: see your account for values (period not published) per project per model\n\nFree eligibility is priced per model. The current Flash, Flash-Lite and Gemma rows have a free input/output column; Gemini 3.1 Pro Preview and Omni Flash do not. For Gemini 2.5 Flash-Lite, Google is \"limiting access to the 2.5 models to users who have actively used them in the past\". Actual rate limits are visible after signing in to AI Studio. Unpaid usage may improve Google products. In the EEA, Switzerland and the UK, Paid Services data-use terms exclude training and \"apply to all Services, including Google AI Studio and unpaid quota in the Gemini API\". Google permits \"only Paid Services when making API Clients available to users\" in those regions. Context caching is free on the Flash models and unavailable on the Flash-Lite ones.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -921,8 +897,6 @@
           "gemini-3.1-flash-lite": "",
           "gemini-3-flash": "",
           "gemma-4": "",
-          "gemini-2.5-pro": "",
-          "gemini-2.5-flash": "",
           "gemini-2.5-flash-lite": "",
           "gemini-4-hydrogen": ""
         },
@@ -23106,7 +23080,6 @@
     {
       "family": "gemini-2.5-flash",
       "rows": [
-        "google-ai-studio",
         "vertex-ai-express"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-2.5-flash/"
@@ -23120,7 +23093,6 @@
     {
       "family": "gemini-2.5-pro",
       "rows": [
-        "google-ai-studio",
         "vertex-ai-express"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-2.5-pro/"

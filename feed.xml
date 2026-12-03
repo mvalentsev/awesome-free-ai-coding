@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-03T08:05:56Z</updated>
+  <updated>2026-12-03T08:23:16Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/google-ai-studio/20261203T082316Z</id>
+    <title>Free models changed: Google AI Studio (Gemini API)</title>
+    <link rel="alternate" href="https://aistudio.google.com"/>
+    <updated>2026-12-03T08:23:16Z</updated>
+    <summary type="text">dropped gemini-2.5-flash, gemini-2.5-pro · free models: gemini-3.8-flash, gemini-3.6-flash, gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-3-flash, gemma-4, gemini-2.5-flash-lite, gemini-4-hydrogen</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/opencode/20261203T080556Z</id>
     <title>Free models changed: opencode</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://www.upstage.ai/events/ai-initiative-2025-en"/>
     <updated>2026-11-17T01:08:35Z</updated>
     <summary type="text">added solar-pro-4 · free models: solar-pro-4</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/kiosapi-id/20261116T061521Z</id>
-    <title>Free models changed: Kiosapi.id</title>
-    <link rel="alternate" href="https://kiosapi.id"/>
-    <updated>2026-11-16T06:15:21Z</updated>
-    <summary type="text">added gemma-4-26b-a4b, glm-4.7-flash, llama-3.1-8b, qwen3-30b, sea-lion-27b · free models: glm-4.7-flash, qwen3-30b, gemma-4-26b-a4b, llama-3.1-8b, sea-lion-27b</summary>
   </entry>
 </feed>
