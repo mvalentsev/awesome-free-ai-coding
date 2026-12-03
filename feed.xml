@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-03T18:04:26Z</updated>
+  <updated>2026-12-03T18:43:09Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/llmtr/20261203T184309Z</id>
+    <title>Free models changed: LLMTR</title>
+    <link rel="alternate" href="https://llmtr.com"/>
+    <updated>2026-12-03T18:43:09Z</updated>
+    <summary type="text">added kimi-k3.1-pro, mark-1x-27b, sage-s2.1-flash · free models: nemotron-3-ultra, qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b, mark-1x-27b, kimi-k3.1-pro, sage-s2.1-flash</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/kilo-code/20261203T180426Z</id>
     <title>Free models changed: Kilo Code</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://portal.nousresearch.com"/>
     <updated>2026-11-17T01:08:35Z</updated>
     <summary type="text">dropped beam-1.0 · free models: step-3.7-flash, solar-mini-4</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/openrouter-free/20261117T010835Z</id>
-    <title>Free models changed: OpenRouter (free models)</title>
-    <link rel="alternate" href="https://openrouter.ai"/>
-    <updated>2026-11-17T01:08:35Z</updated>
-    <summary type="text">dropped xing4.0-29b-a4b · free models: nemotron-3-ultra, gemma-4-31b, gemma-4-26b-a4b, north-mini-code, nemotron-3.5-lightning, dots-3-note, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, flint-v1.0</summary>
   </entry>
 </feed>

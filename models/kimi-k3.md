@@ -3,7 +3,7 @@ layout: default
 title: 'kimi-k3 free: 1 provider, limits and ids, provider probes 2026-11-30'
 description: kimi-k3 is served free by AIHubMix (free models). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/kimi-k3/
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-03
 crumb: kimi-k3
 ---
 
@@ -47,6 +47,10 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 - [NVIDIA NIM (build.nvidia.com)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/) — listed 2026-09-22 to 2026-10-15
 - [Sail Research](https://mvalentsev.github.io/awesome-free-ai-coding/providers/sail-research/) — listed 2026-09-21 to 2026-09-25
 - [TokenRouter (PaleBlueDot)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/) — listed 2026-08-05 to 2026-08-14
+
+## Related models
+
+- [`kimi-k3.1-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/) — free at LLMTR (until 2026-12-14)
 
 ---
 

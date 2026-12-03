@@ -5095,11 +5095,11 @@ entries:
   card_required: false
   offering: Turkish OpenAI-compatible gateway with free models on a zero balance and
     dated previews; some previews require a previous top-up
-  limits: Free chat rows can be called on a new account with zero balance before any
-    top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model
-    prices. Prompt and response bodies are not permanently written to the usage and
-    billing database. For free Nemotron3.5 Super VL, inputs "may be retained by the
-    provider and used to improve the model".
+  limits: Some free chat routes are available with zero balance before a top-up. Paid
+    use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt
+    and response bodies are not permanently written to the usage and billing database.
+    For free Nemotron3.5 Super VL, inputs "may be retained by the provider and used
+    to improve the model".
   quotas:
   - unit: usage
     period: day
@@ -5331,6 +5331,12 @@ entries:
     aa_model: qwen3-8-27b
   - family: nemotron-3.5-super-vl-120b-a12b
     aa_model: nemotron-3-5-super-vl
+  - family: mark-1x-27b
+    aa_auto: false
+  - family: kimi-k3.1-pro
+    aa_auto: false
+  - family: sage-s2.1-flash
+    aa_auto: false
   api:
     base_url: https://llmtr.com/v1
     key_url: https://llmtr.com/dashboard/api-keys
@@ -5343,6 +5349,9 @@ entries:
     - liquid/lfm3-1.7b-free
     - parallel/parallel-free
     - lgai/k-exaone-2.5
+    - saanora/mark-1x-27b-free
+    - moonshot/kimi-k3.1-pro-free
+    - internlm/sage-s2.1-flash-free
     model_bindings:
       internlm/intern-s2-free:
         family: intern-s2-397b
@@ -5353,6 +5362,19 @@ entries:
         family: nemotron-3.5-super-vl-120b-a12b
         source: https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/modelcard
         quote: NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4
+      saanora/mark-1x-27b-free:
+        family: mark-1x-27b
+        source: https://llmtr.com/en/models/saanora/mark-1x-27b-free
+        quote: Mark 1x-27B is free until 7 December 2026, 24:00 (TRT)
+      moonshot/kimi-k3.1-pro-free:
+        family: kimi-k3.1-pro
+        source: https://llmtr.com/en/models/moonshot/kimi-k3.1-pro-free
+        quote: the free version of Moonshot AI's Kimi K3.1 Pro until 14 December 2026,
+          23:59 (TRT)
+      internlm/sage-s2.1-flash-free:
+        family: sage-s2.1-flash
+        source: https://llmtr.com/en/models/internlm/sage-s2.1-flash-free
+        quote: It is free until 31 December 2026, 24:00 (TRT)
     model_access:
       minimax/minimax-m3.1-flash-preview:
         source: https://llmtr.com/models/minimax/minimax-m3.1-flash-preview
@@ -5431,6 +5453,15 @@ entries:
       creekside/muse-glimmer-30b-creekside-free:
         source: https://llmtr.com/docs/en/gateway/creekside/
         until: '2026-11-24T00:00:00+03:00'
+      saanora/mark-1x-27b-free:
+        source: https://llmtr.com/en/models/saanora/mark-1x-27b-free
+        until: '2026-12-08T00:00:00+03:00'
+      moonshot/kimi-k3.1-pro-free:
+        source: https://llmtr.com/en/models/moonshot/kimi-k3.1-pro-free
+        until: '2026-12-14T23:59:00+03:00'
+      internlm/sage-s2.1-flash-free:
+        source: https://llmtr.com/en/models/internlm/sage-s2.1-flash-free
+        until: '2027-01-01T00:00:00+03:00'
     model_limits:
       qwen/qwen3.8-27b-free:
         context_tokens: 131042
@@ -5486,6 +5517,12 @@ entries:
       baidu/ernie-5.5-flash-preview-free:
         context_tokens: 1024000
         output_tokens: 1024000
+      moonshot/kimi-k3.1-pro-free:
+        context_tokens: 1048576
+        output_tokens: 1048576
+      internlm/sage-s2.1-flash-free:
+        context_tokens: 524288
+        output_tokens: 524288
     opencode_output_tokens:
       qwen/qwen3.8-max-free: 8192
       lgai/k-exaone-2.5: 8192
@@ -5493,6 +5530,7 @@ entries:
       creekside/qwen3.6-35b-a3b-creekside-free: 32768
       creekside/gemma-4-31b-it-creekside-free: 32768
       creekside/muse-glimmer-30b-creekside-free: 32768
+      saanora/mark-1x-27b-free: 65536
     opencode_output_sources:
       creekside/qwen3.8-27b-creekside-free:
         source: https://llmtr.com/docs/en/gateway/creekside/
@@ -5510,6 +5548,10 @@ entries:
         source: https://llmtr.com/docs/en/gateway/creekside/
         quote: Without max_tokens, an answer is at most 32,768 tokens; set max_tokens
           for a longer one.
+      saanora/mark-1x-27b-free:
+        source: https://llmtr.com/docs/en/gateway/saanora/
+        quote: Set max_tokens for a longer one; a value above 65,536 is lowered to
+          65,536.
     ignored_ids:
     - liquid/lfm-2.5-embedding-350m-free
     - evren/deepseek-v4-flash-tr
@@ -5562,9 +5604,8 @@ entries:
       omit reasoning_effort; reasoning: false disables thinking.'
   data_use:
     trains: 'yes'
-    quote: Text, images and videos sent to the free row may be retained by the provider
-      and used to improve the model
-    url: https://llmtr.com/docs/en/gateway/nemotron-3-5-super-vl/
+    quote: Training is decided per model, not per gateway
+    url: https://llmtr.com/en/blog/veri-egitim-riski-olmadan-coklu-llm-gateway
   border:
     left_out: []
     'on': '2026-09-26'

@@ -9243,7 +9243,7 @@
       ],
       "card_required": false,
       "offering": "Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up",
-      "limits": "Nemotron Ultra and Qwen3.8 27B: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together; does not renew; can end early if the free allocation runs out); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account per model (20,000 characters across all messages; no tool calling; can end early if the free allocation runs out); for `parallel/parallel-free`\n\nFree chat rows can be called on a new account with zero balance before any top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database. For free Nemotron3.5 Super VL, inputs \"may be retained by the provider and used to improve the model\".",
+      "limits": "Nemotron Ultra and Qwen3.8 27B: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together; does not renew; can end early if the free allocation runs out); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account per model (20,000 characters across all messages; no tool calling; can end early if the free allocation runs out); for `parallel/parallel-free`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database. For free Nemotron3.5 Super VL, inputs \"may be retained by the provider and used to improve the model\".",
       "quotas": [
         {
           "unit": "usage",
@@ -9317,6 +9317,18 @@
         {
           "family": "nemotron-3-ultra",
           "aa_model": "nvidia-nemotron-3-ultra-550b-a55b"
+        },
+        {
+          "family": "kimi-k3.1-pro",
+          "aa_auto": false
+        },
+        {
+          "family": "mark-1x-27b",
+          "aa_auto": false
+        },
+        {
+          "family": "sage-s2.1-flash",
+          "aa_auto": false
         }
       ],
       "api": {
@@ -9330,7 +9342,10 @@
           "nvidia/nemotron-3.5-super-vl-free",
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
-          "lgai/k-exaone-2.5"
+          "lgai/k-exaone-2.5",
+          "saanora/mark-1x-27b-free",
+          "moonshot/kimi-k3.1-pro-free",
+          "internlm/sage-s2.1-flash-free"
         ],
         "model_bindings": {
           "internlm/intern-s2-free": {
@@ -9343,6 +9358,21 @@
             "family": "nemotron-3.5-super-vl-120b-a12b",
             "source": "https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/modelcard",
             "quote": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4"
+          },
+          "saanora/mark-1x-27b-free": {
+            "family": "mark-1x-27b",
+            "source": "https://llmtr.com/en/models/saanora/mark-1x-27b-free",
+            "quote": "Mark 1x-27B is free until 7 December 2026, 24:00 (TRT)"
+          },
+          "moonshot/kimi-k3.1-pro-free": {
+            "family": "kimi-k3.1-pro",
+            "source": "https://llmtr.com/en/models/moonshot/kimi-k3.1-pro-free",
+            "quote": "the free version of Moonshot AI's Kimi K3.1 Pro until 14 December 2026, 23:59 (TRT)"
+          },
+          "internlm/sage-s2.1-flash-free": {
+            "family": "sage-s2.1-flash",
+            "source": "https://llmtr.com/en/models/internlm/sage-s2.1-flash-free",
+            "quote": "It is free until 31 December 2026, 24:00 (TRT)"
           }
         },
         "model_access": {
@@ -9447,6 +9477,18 @@
           "creekside/muse-glimmer-30b-creekside-free": {
             "source": "https://llmtr.com/docs/en/gateway/creekside/",
             "until": "2026-11-24T00:00:00+03:00"
+          },
+          "saanora/mark-1x-27b-free": {
+            "source": "https://llmtr.com/en/models/saanora/mark-1x-27b-free",
+            "until": "2026-12-08T00:00:00+03:00"
+          },
+          "moonshot/kimi-k3.1-pro-free": {
+            "source": "https://llmtr.com/en/models/moonshot/kimi-k3.1-pro-free",
+            "until": "2026-12-14T23:59:00+03:00"
+          },
+          "internlm/sage-s2.1-flash-free": {
+            "source": "https://llmtr.com/en/models/internlm/sage-s2.1-flash-free",
+            "until": "2027-01-01T00:00:00+03:00"
           }
         },
         "model_limits": {
@@ -9539,6 +9581,16 @@
             "context_tokens": 1024000,
             "output_tokens": 1024000,
             "source": "https://llmtr.com/v1/models"
+          },
+          "moonshot/kimi-k3.1-pro-free": {
+            "context_tokens": 1048576,
+            "output_tokens": 1048576,
+            "source": "https://llmtr.com/v1/models"
+          },
+          "internlm/sage-s2.1-flash-free": {
+            "context_tokens": 524288,
+            "output_tokens": 524288,
+            "source": "https://llmtr.com/v1/models"
           }
         },
         "opencode_output_tokens": {
@@ -9547,7 +9599,8 @@
           "creekside/qwen3.8-27b-creekside-free": 32768,
           "creekside/qwen3.6-35b-a3b-creekside-free": 32768,
           "creekside/gemma-4-31b-it-creekside-free": 32768,
-          "creekside/muse-glimmer-30b-creekside-free": 32768
+          "creekside/muse-glimmer-30b-creekside-free": 32768,
+          "saanora/mark-1x-27b-free": 65536
         },
         "opencode_output_sources": {
           "creekside/qwen3.8-27b-creekside-free": {
@@ -9565,6 +9618,10 @@
           "creekside/muse-glimmer-30b-creekside-free": {
             "source": "https://llmtr.com/docs/en/gateway/creekside/",
             "quote": "Without max_tokens, an answer is at most 32,768 tokens; set max_tokens for a longer one."
+          },
+          "saanora/mark-1x-27b-free": {
+            "source": "https://llmtr.com/docs/en/gateway/saanora/",
+            "quote": "Set max_tokens for a longer one; a value above 65,536 is lowered to 65,536."
           }
         },
         "ignored_ids": [
@@ -9621,8 +9678,8 @@
       },
       "data_use": {
         "trains": "yes",
-        "quote": "Text, images and videos sent to the free row may be retained by the provider and used to improve the model",
-        "url": "https://llmtr.com/docs/en/gateway/nemotron-3-5-super-vl/"
+        "quote": "Training is decided per model, not per gateway",
+        "url": "https://llmtr.com/en/blog/veri-egitim-riski-olmadan-coklu-llm-gateway"
       },
       "border": {
         "left_out": [],
@@ -9652,7 +9709,10 @@
         "models": [
           "nemotron-3-ultra",
           "qwen3.8-27b",
-          "nemotron-3.5-super-vl-120b-a12b"
+          "nemotron-3.5-super-vl-120b-a12b",
+          "mark-1x-27b",
+          "kimi-k3.1-pro",
+          "sage-s2.1-flash"
         ],
         "ids": [
           "nvidia/nemotron-3-ultra-550b-a55b",
@@ -9660,16 +9720,22 @@
           "nvidia/nemotron-3.5-super-vl-free",
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
-          "lgai/k-exaone-2.5"
+          "lgai/k-exaone-2.5",
+          "saanora/mark-1x-27b-free",
+          "moonshot/kimi-k3.1-pro-free",
+          "internlm/sage-s2.1-flash-free"
         ],
         "what": "Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up",
-        "limits": "Nemotron Ultra and Qwen3.8 27B: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together; does not renew; can end early if the free allocation runs out); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account per model (20,000 characters across all messages; no tool calling; can end early if the free allocation runs out); for `parallel/parallel-free`\n\nFree chat rows can be called on a new account with zero balance before any top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database. For free Nemotron3.5 Super VL, inputs \"may be retained by the provider and used to improve the model\".",
+        "limits": "Nemotron Ultra and Qwen3.8 27B: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together; does not renew; can end early if the free allocation runs out); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account per model (20,000 characters across all messages; no tool calling; can end early if the free allocation runs out); for `parallel/parallel-free`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database. For free Nemotron3.5 Super VL, inputs \"may be retained by the provider and used to improve the model\".",
         "why": "",
         "access": "",
         "modelAccess": {
           "nemotron-3-ultra": "",
           "qwen3.8-27b": "",
-          "nemotron-3.5-super-vl-120b-a12b": ""
+          "nemotron-3.5-super-vl-120b-a12b": "",
+          "mark-1x-27b": "until 2026-12-08",
+          "kimi-k3.1-pro": "until 2026-12-14",
+          "sage-s2.1-flash": "until 2027-01-01"
         },
         "section": {
           "id": "aggregator"
@@ -9683,7 +9749,10 @@
         "models": {
           "nemotron-3-ultra": "",
           "qwen3.8-27b": "",
-          "nemotron-3.5-super-vl-120b-a12b": ""
+          "nemotron-3.5-super-vl-120b-a12b": "",
+          "mark-1x-27b": "until 2026-12-08",
+          "kimi-k3.1-pro": "until 2026-12-14",
+          "sage-s2.1-flash": "until 2027-01-01"
         },
         "ids": {
           "nvidia/nemotron-3-ultra-550b-a55b": "",
@@ -9691,7 +9760,10 @@
           "nvidia/nemotron-3.5-super-vl-free": "",
           "liquid/lfm3-1.7b-free": "free until 2026-12-30 23:59+03:00",
           "parallel/parallel-free": "free until 2027-01-04 23:59+03:00",
-          "lgai/k-exaone-2.5": ""
+          "lgai/k-exaone-2.5": "",
+          "saanora/mark-1x-27b-free": "free until 2026-12-08 00:00+03:00",
+          "moonshot/kimi-k3.1-pro-free": "free until 2026-12-14 23:59+03:00",
+          "internlm/sage-s2.1-flash-free": "free until 2027-01-01 00:00+03:00"
         }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/"
@@ -23290,6 +23362,13 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3/"
     },
     {
+      "family": "kimi-k3.1-pro",
+      "rows": [
+        "llmtr"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/"
+    },
+    {
       "family": "laguna-s-2.1",
       "rows": [
         "vercel-ai-gateway"
@@ -23342,6 +23421,13 @@
       "rows": [
         "nvidia-nim"
       ]
+    },
+    {
+      "family": "mark-1x-27b",
+      "rows": [
+        "llmtr"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/mark-1x-27b/"
     },
     {
       "family": "mellum",
@@ -23663,6 +23749,13 @@
       "rows": [
         "alibaba-model-studio"
       ]
+    },
+    {
+      "family": "sage-s2.1-flash",
+      "rows": [
+        "llmtr"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/sage-s2.1-flash/"
     },
     {
       "family": "sea-lion-27b",
