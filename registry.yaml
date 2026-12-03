@@ -1090,7 +1090,6 @@ entries:
   - family: swe-1.6
   model_access:
     swe-2-flash-medium:
-      source: https://docs.devin.ai/desktop/models.md
       until: '2026-12-04T18:00:00Z'
       quote: SWE-2 Flash Medium is available on the Free plan. SWE-2 Flash High and
         Max require a paid plan.
@@ -11818,6 +11817,8 @@ entries:
     aa_auto: false
   - family: deepseek-v4.1-flash
     aa_auto: false
+  - family: hy4-flash
+    aa_auto: false
   api:
     base_url: https://api.beatapi.io/v1
     key_url: https://beatapi.io/dashboard/apikeys
@@ -12550,9 +12551,9 @@ entries:
     auth: none
     openai_compatible: true
     model_ids:
+    - nvidia/nemotron-3.5-bolt
     - poolside/laguna-xs-2.1
     - nvidia/muse-glimmer-30b
-    - nvidia/nemotron-3.5-bolt
     ignored_ids:
     - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
     - nvidia/nemotron-3-super-120b

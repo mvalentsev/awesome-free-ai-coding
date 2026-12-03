@@ -4,6 +4,7 @@ from pathlib import Path
 
 import httpx
 import pytest
+import yaml
 from pydantic import ValidationError
 
 from freetier_radar.history import EventType, load_history
@@ -70,6 +71,22 @@ def test_prose_promotion_expires_at_the_writer_clock_and_preserves_the_free_plan
     current = page_path.read_text().split('## Evidence', 1)[0]
     assert QUOTE not in current and original.offering not in current
     assert REMAINING in current
+
+
+def test_prose_promotion_uses_probe_source_until_the_writer_retires_it(tmp_path):
+    path = tmp_path / 'registry.yaml'
+    original = entry()
+    save_registry(path, [original])
+    (active,) = yaml.safe_load(path.read_text())['entries']
+    assert 'source' not in active['model_access']['preview-medium']
+    (restored,) = load_registry(path)
+    assert restored.model_access == original.model_access
+    (ended,) = expire_entries([restored], END)
+    save_registry(path, [ended])
+    (archived_promotion,) = yaml.safe_load(path.read_text())['entries']
+    assert archived_promotion['probe']['endpoint'] == ended.remaining_free.source
+    assert archived_promotion['model_access']['preview-medium']['source'] == SOURCE
+    assert load_registry(path)[0].model_access == original.model_access
 
 
 def test_expiry_keeps_the_offer_with_a_free_model_awaiting_qualification(tmp_path):
@@ -154,6 +171,45 @@ async def test_prose_free_plan_and_deadline_quotes_are_rechecked_at_http_boundar
     assert result.status is (ProbeStatus.PASS if free and not changed_deadline else ProbeStatus.STALE_IDS)
     if not free or changed_deadline:
         assert 'model_access' in result.detail
+
+
+@pytest.mark.parametrize(('models_status', 'models_body', 'pricing_status', 'pricing_body', 'expected'), [
+    (200, 'Steady is available.', 200, REMAINING, ProbeStatus.PASS),
+    (200, 'Current models are shown in your account.', 200, REMAINING, ProbeStatus.STALE_MODELS),
+    (404, '', 200, REMAINING, ProbeStatus.STALE_IDS),
+    (200, 'Steady is available.', 200, 'The Free plan now includes 10 tasks.', ProbeStatus.INCONCLUSIVE),
+    (200, 'Steady is available. ' + QUOTE, 200, 'The Free plan now includes 10 tasks.',
+     ProbeStatus.INCONCLUSIVE),
+    (200, 'Steady is available.', 403, '', ProbeStatus.INCONCLUSIVE),
+    (200, 'Steady is available.', 200, f'<script>{REMAINING}</script>', ProbeStatus.INCONCLUSIVE),
+    (200, 'Steady is available.', 200, f'{REMAINING} We are discontinuing the free plan.',
+     ProbeStatus.INCONCLUSIVE),
+])
+async def test_partial_prose_expiry_rechecks_free_plan_and_model_page_independently(
+        models_status, models_body, pricing_status, pricing_body, expected):
+    original = entry(steady=True)
+    original.probe.keywords = [QUOTE]
+    (row,) = expire_entries([original], END)
+    requests = []
+
+    def respond(request):
+        url = str(request.url)
+        requests.append(url)
+        if url == row.probe.endpoint:
+            return httpx.Response(models_status, text=models_body)
+        assert url == row.remaining_free.source
+        return httpx.Response(pricing_status, text=pricing_body)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
+        result = await probe_entry(client, row, attempts=1, backoff=0, today=END.date())
+    assert result.status is expected, result.detail
+    assert requests == [row.probe.endpoint, row.remaining_free.source]
+    if expected is ProbeStatus.STALE_MODELS:
+        assert 'steady' in result.detail
+    elif expected is ProbeStatus.STALE_IDS:
+        assert 'model source could not be checked' in result.detail
+    elif expected is ProbeStatus.INCONCLUSIVE:
+        assert 'remaining free offer:' in result.detail
 
 
 def test_prose_access_cannot_duplicate_an_api_lane_or_name_an_unrecorded_family():

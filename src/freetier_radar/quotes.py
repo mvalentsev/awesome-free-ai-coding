@@ -27,7 +27,7 @@ import httpx
 
 from .page_reader import page_evidence, recover_page
 from .models import ProbeType, Entry, FreeAccess, RemainingFree, is_archived, load_registry, utc_today
-from .prober import CONCURRENCY, TAG, UA, _plain_spaces, _rendered, page_response_ok, probe_document, read_indices
+from .prober import CONCURRENCY, TAG, UA, _plain_spaces, _rendered, dead_marker_hit, page_response_ok, probe_document, read_indices
 from .quotas import active_quotas, resolved_quota_entry, source_index_urls
 
 TIMEOUT = httpx.Timeout(30.0, connect=10.0)
@@ -286,7 +286,10 @@ def quote_found(quote: str, pages: list[str]) -> bool:
 def remaining_free_finding(offer: RemainingFree, body: str | None) -> str | None:
     if body is None:
         return "remaining free offer: source could not be checked"
-    if not quote_found(offer.quote, page_texts(body)):
+    rendered = page_texts(body)[:1]
+    if dead := dead_marker_hit(rendered[0]):
+        return f'remaining free offer: source says "{dead}"'
+    if not quote_found(offer.quote, rendered):
         return "remaining free offer: eligibility quote no longer on its source"
     return None
 

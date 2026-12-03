@@ -226,7 +226,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[1min.AI](https://1min.ai)** — Multi-provider AI platform with a no-card Free plan, credits obtainable without purchase, and an OpenAI-compatible API that spends the same credit balance<br><sub>[verified 2026-11-30](https://mvalentsev.github.io/awesome-free-ai-coding/providers/onemin-ai/) · [🔑 key](https://app.1min.ai/)</sub>
 - **[OrcaRouter (free models)](https://www.orcarouter.ai)** — Free model APIs for accounts with established GitHub linkage<br><sub>[verified 2026-11-30](https://mvalentsev.github.io/awesome-free-ai-coding/providers/orcarouter/) · [🔑 key](https://www.orcarouter.ai) · [`deepseek-v4-flash`][] · [`deepseek-v4.1-flash`][] · [`glm-5.3-flash`][]</sub>
 - **[AnyAPI](https://anyapi.ai)** — A free model API with a separate daily AnyToken allowance<br><sub>[verified 2026-11-30](https://mvalentsev.github.io/awesome-free-ai-coding/providers/anyapi/) · [🔑 key](https://dash.anyapi.ai/?page=api-keys) · [`ling-3.0-flash-fin`](https://mvalentsev.github.io/awesome-free-ai-coding/models/ling-3.0-flash-fin/) · [`ling-3.0-flash-sante`](https://mvalentsev.github.io/awesome-free-ai-coding/models/ling-3.0-flash-sante/) · [`qwen3.8-27b`][]</sub>
-- **[BeatAPI (free models)](https://beatapi.io)** — A no-top-up API for free text-model variants<br><sub>[verified 2026-11-30](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/) · [🔑 key](https://beatapi.io/dashboard/apikeys) · [`deepseek-v4.1-flash`][] · [`glm-5.3-flash`][]</sub>
+- **[BeatAPI (free models)](https://beatapi.io)** — A no-top-up API for free text-model variants<br><sub>[verified 2026-11-30](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/) · [🔑 key](https://beatapi.io/dashboard/apikeys) · [`deepseek-v4.1-flash`][] · [`glm-5.3-flash`][] · [`hy4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/)</sub>
 - **[Experiential Labs](https://www.experientiallabs.ai)** 💳 (requires $1 card verification) — Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits<br><sub>[verified 2026-11-30](https://mvalentsev.github.io/awesome-free-ai-coding/providers/experiential-labs/) · [🔑 key](https://platform.experientiallabs.ai)</sub>
 - **[JZS Token](https://jzstoken.com)** (requires $1.5 top-up) — A temporary free model API with a dedicated key and prepaid account<br><sub>[verified 2026-11-30](https://mvalentsev.github.io/awesome-free-ai-coding/providers/jzstoken/) · [🔑 key](https://jzstoken.com/dashboard/keys)</sub>
 - **[CrowLLM (free models)](https://crowllm.com)** 🧪 — Free OpenAI-compatible Chat Completions with an account API key<br><sub>[verified 2026-11-30](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/) · [🔑 key](https://crowllm.com/keys)</sub>
@@ -239,11 +239,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2026-12-03` | 🔄 Free models changed **[BeatAPI (free models)](https://beatapi.io)** | <sub>added hy4-flash</sub> |
 | `2026-12-02` | 🔄 Free models changed **[AMD Radeon Cloud Token Factory](https://developer.amd.com.cn/login?source=bjOVsdlfc)** | <sub>added deepseek-v4-flash-0731, deepseek-v4.1-flash-1017, gemma-4-31b, glm-5.3-flash, mimo-v2.6-flash, minicpm-v-4.7-1b, minicpm-v-4.7-35b-a3b, minicpm5-2b, qwen3.8-27b</sub> |
 | `2026-12-01` | 🔄 Free models changed **[opencode](https://opencode.ai)** | <sub>added hy4-flash</sub> |
 | `2026-12-01` | 🔄 Free models changed **[Vercel AI Gateway](https://vercel.com/ai-gateway)** | <sub>added flint-v1.0</sub> |
 | `2026-12-01` | 🔄 Free models changed **[Google Antigravity](https://antigravity.google)** | <sub>dropped claude-opus-4.6, claude-sonnet-4.6, gemini-3.8-flash, gpt-oss-120b</sub> |
-| `2026-11-30` | 📦 Archived **[Arli AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/arli-ai/)** | <sub>3 failed probes in a row, last passed 2026-11-19</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 

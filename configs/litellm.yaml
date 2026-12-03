@@ -1149,6 +1149,12 @@ model_list:
     api_base: https://api.simplellm.eu/v1
     api_key: os.environ/SIMPLELLM_API_KEY
     use_chat_completions_api: true
+- model_name: blockrun/nvidia/nemotron-3.5-bolt
+  litellm_params:
+    model: openai/nvidia/nemotron-3.5-bolt
+    api_base: https://blockrun.ai/api/v1
+    api_key: none
+    use_chat_completions_api: true
 - model_name: blockrun/poolside/laguna-xs-2.1
   litellm_params:
     model: openai/poolside/laguna-xs-2.1
@@ -1158,12 +1164,6 @@ model_list:
 - model_name: blockrun/nvidia/muse-glimmer-30b
   litellm_params:
     model: openai/nvidia/muse-glimmer-30b
-    api_base: https://blockrun.ai/api/v1
-    api_key: none
-    use_chat_completions_api: true
-- model_name: blockrun/nvidia/nemotron-3.5-bolt
-  litellm_params:
-    model: openai/nvidia/nemotron-3.5-bolt
     api_base: https://blockrun.ai/api/v1
     api_key: none
     use_chat_completions_api: true
@@ -1993,6 +1993,17 @@ model_list:
     source: https://docs.together.ai/docs/billing-credits
 - model_name: free/nokey
   litellm_params:
+    model: openai/nvidia/nemotron-3.5-bolt
+    api_base: https://blockrun.ai/api/v1
+    api_key: none
+    use_chat_completions_api: true
+  model_info:
+    allowed_fails_policy:
+      AuthenticationErrorAllowedFails: 0
+      InternalServerErrorAllowedFails: 0
+      RateLimitErrorAllowedFails: 0
+- model_name: free/nokey
+  litellm_params:
     model: openai/poolside/laguna-xs-2.1
     api_base: https://blockrun.ai/api/v1
     api_key: none
@@ -2005,17 +2016,6 @@ model_list:
 - model_name: free/nokey
   litellm_params:
     model: openai/nvidia/muse-glimmer-30b
-    api_base: https://blockrun.ai/api/v1
-    api_key: none
-    use_chat_completions_api: true
-  model_info:
-    allowed_fails_policy:
-      AuthenticationErrorAllowedFails: 0
-      InternalServerErrorAllowedFails: 0
-      RateLimitErrorAllowedFails: 0
-- model_name: free/nokey
-  litellm_params:
-    model: openai/nvidia/nemotron-3.5-bolt
     api_base: https://blockrun.ai/api/v1
     api_key: none
     use_chat_completions_api: true

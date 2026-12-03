@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Free LLM models by name: who serves each one free, provider probes 2026-11-16 or later'
-description: 150 model families the list's 123 live rows serve free, and every row that serves each one; 89 of them have a page of their own with the limits in the vendor's words and the ids to call.
+description: 150 model families the list's 123 live rows serve free, and every row that serves each one; 90 of them have a page of their own with the limits in the vendor's words and the ids to call.
 permalink: /models/
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-03
 model_sort: true
 sortable_model_index: true
 ---
@@ -98,7 +98,7 @@ sortable_model_index: true
 | `grok-4.5` | [Cursor (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/) |
 | `grok-4.6` | [Cursor (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/) |
 | `grok-4.7` | [Cursor (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/) |
-| `hy4-flash` | [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) |
+| [`hy4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/) | [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/), [BeatAPI (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/) |
 | `intern-s2-preview-35b` | [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/) |
 | `k-exaone-2.5` | [LG AI Research EXAONE](https://mvalentsev.github.io/awesome-free-ai-coding/providers/lg-exaone/) |
 | `kimi-for-coding` | [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/) |

@@ -110,21 +110,34 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
                        attempts: int, backoff: float, today: date) -> ProbeResult:
     resp, stop = await _read(client, entry.probe.endpoint, attempts, backoff,
         page=entry.probe.type is ProbeType.PAGE_KEYWORDS and entry.probe.follow is None)
-    if stop is not None:
-        return stop
     indices = {entry.probe.endpoint: resp}
-    if entry.probe.follow is not None:
+    if stop is None and entry.probe.follow is not None:
         resp, stop = await _read_followed(client, entry, resp, attempts, backoff)
-        if stop is not None:
-            return stop
     # The vendor's own bytes, for the checks below that read its words back;
     # a catalog read with a free list is checked with the list's marks on it.
     page = resp
+    continuing = entry.remaining_free if entry.expired_models and entry.free_part is FreePart.MODELS else None
+    if stop is not None and continuing is None:
+        return stop
+    read_source = _source_reader(client, entry, page, attempts, backoff)
+    if continuing is not None:
+        # A partial prose expiry leaves the model page in place for inventory.
+        # The independent plan now supplies the offer anchor.
+        if stop is not None and continuing.source == entry.probe.endpoint:
+            return ProbeResult(ProbeStatus.INCONCLUSIVE, f"remaining free offer: {stop.detail}")
+        from .quotes import remaining_free_finding
+        response, problem = await read_source(continuing.source)
+        finding = remaining_free_finding(continuing, response.text if response is not None else None)
+        if finding:
+            return ProbeResult(ProbeStatus.INCONCLUSIVE, f"{finding}: {problem}" if problem else finding)
+        if stop is not None:
+            return ProbeResult(ProbeStatus.STALE_IDS,
+                               f"model inventory: model source could not be checked: {stop.detail}")
     if entry.probe.free_list is not None:
         resp, stop = await _read_free_list(client, entry, resp, attempts, backoff, today=today)
         if stop is not None:
             return stop
-    detail = check_content(resp, entry, today=today)
+    detail = None if continuing is not None else check_content(resp, entry, today=today)
     api_ids = _catalog_ids(resp, entry) if entry.probe.type is ProbeType.API_MODELS else None
     if (detail is not None and api_ids is not None
             and _catalog_note_status(entry, False) is ProbeStatus.INCONCLUSIVE):
@@ -140,7 +153,6 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
             and any(family_named(resp, entry, m.family) for m in entry.models)):
         column, detail = detail, None
     if detail is None:
-        read_source = _source_reader(client, entry, page, attempts, backoff)
         # A row published as keyless is only as live as a call without a
         # key, and one the vendor prints a key for as a call with that key:
         # its catalog answering says the models exist, not that anyone may
@@ -254,7 +266,7 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
             from .quotas import quota_moved
             moved.extend(await quota_moved(client, entry, page, attempts, backoff,
                                           today, indices=indices, read_source=read_source))
-        if entry.remaining_free:
+        if entry.remaining_free and continuing is None:
             from .quotes import remaining_free_finding
             response, _ = await read_source(entry.remaining_free.source)
             finding = remaining_free_finding(

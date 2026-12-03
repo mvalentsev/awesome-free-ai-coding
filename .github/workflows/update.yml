@@ -28,6 +28,7 @@ on:
 permissions:
   actions: write
   contents: write
+  deployments: read
   pull-requests: write
 
 # One run that commits at a time. GitHub starts the scheduled run when it gets
@@ -206,18 +207,19 @@ jobs:
       # Says what the history just recorded, from the project's own accounts,
       # once per event and channel (announced.jsonl is the ledger). With no
       # credentials configured it prints so and exits 0 — the step exists
-      # before the accounts do. Runs after the verification commit so a post
-      # never links a page that is not yet deployed, and never on a dry run.
+      # before the accounts do. Wait for the verification commit on Pages
+      # before sending links. Unsent events stay due in the channel ledger.
       - name: Announce what changed
         if: ${{ !inputs.dry_run && !inputs.provider_ids }}
         env:
+          GH_TOKEN: ${{ github.token }}
           BLUESKY_HANDLE: ${{ vars.BLUESKY_HANDLE }}
           BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
           MASTODON_BASE_URL: ${{ vars.MASTODON_BASE_URL }}
           MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
         run: |
-          uv run freetier-announce --history history.jsonl --registry registry.yaml --ledger announced.jsonl
+          uv run freetier-announce --after-pages-build "$(git rev-parse HEAD)"
           # The ledger exists only once something was posted; `git add` on a
           # missing path is an error, and an empty ledger is not worth a commit.
           [ -f announced.jsonl ] && git add announced.jsonl

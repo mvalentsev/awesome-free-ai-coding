@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'BeatAPI (free models) free tier: limits, free models, verified 2026-11-30'
-description: 'A no-top-up API for free text-model variants. Free models: deepseek-v4.1-flash, glm-5.3-flash. Free calls are counted separately from paid rate limits, but can also be refused when the ordinary account limit is exhausted. Availability can change without notice and no daily allowance is promised…'
+description: 'A no-top-up API for free text-model variants. Free models: deepseek-v4.1-flash, glm-5.3-flash, hy4-flash. Free calls are counted separately from paid rate limits, but can also be refused when the ordinary account limit is exhausted. Availability can change without notice and no daily allowance is…'
 permalink: /providers/beatapi/
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-03
 crumb: BeatAPI (free models)
 model_sort: true
 ---
@@ -20,7 +20,7 @@ A no-top-up API for free text-model variants
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="deepseek-v4.1-flash">[`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/)</span>, <span data-model-family="glm-5.3-flash">[`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/)</span></span>
+<span data-model-sort-inline><span data-model-family="deepseek-v4.1-flash">[`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/)</span>, <span data-model-family="glm-5.3-flash">[`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/)</span>, <span data-model-family="hy4-flash">[`hy4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/)</span></span>
 
 ## Limits, in the vendor's words
 
@@ -62,6 +62,7 @@ curl -s https://api.beatapi.io/v1/chat/completions \
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-03` — Free models changed: added hy4-flash
 - `2026-11-22` — Free models changed: added deepseek-v4.1-flash, glm-5.3-flash
 - `2026-11-08` — Added: A no-top-up API for free text-model variants
 

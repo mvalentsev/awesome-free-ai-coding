@@ -1,7 +1,9 @@
 from datetime import date, datetime, timedelta, timezone
+from functools import partial
 from pathlib import Path
 
 import httpx
+import pytest
 import respx
 
 from freetier_radar.announce import (
@@ -120,6 +122,45 @@ def test_no_channel_configured_means_no_post_and_no_ledger(tmp_path: Path):
     assert channels_from_env({}) == []
     posted = run(hist, reg, ledger, env={}, now=NOW)
     assert posted == [] and not ledger.exists()
+
+
+@pytest.mark.parametrize('deploys', [False, True])
+@respx.mock
+def test_scheduled_announcement_waits_for_its_pages_commit(tmp_path, monkeypatch, deploys):
+    from freetier_radar import announce, indexnow
+
+    reg, hist, ledger = tmp_path / 'registry.yaml', tmp_path / 'history.jsonl', tmp_path / 'announced.jsonl'
+    save_registry(reg, [entry()])
+    append_history(hist, [event(EventType.ADDED)])
+    target, old = 'a' * 40, 'b' * 40
+    polls = []
+    deployed = iter([old, target if deploys else old])
+    api = 'https://api.github.com/repos/mvalentsev/awesome-free-ai-coding/deployments'
+
+    def pages(request):
+        sha = next(deployed)
+        polls.append(sha)
+        return httpx.Response(200, json=[{'sha': sha, 'id': 42, 'environment': 'github-pages'}])
+
+    respx.get(api).mock(side_effect=pages)
+    respx.get(api + '/42/statuses').respond(
+        200, json=[{'state': 'success', 'environment_url': indexnow.PAGES_URL}])
+    monkeypatch.setattr(announce, 'wait_for_pages', partial(indexnow.wait_for_pages,
+                                                          attempts=2, sleep=lambda _: None), raising=False)
+    env = {'MASTODON_BASE_URL': 'https://fosstodon.org/', 'MASTODON_ACCESS_TOKEN': 'tok'}
+
+    def post(request):
+        assert polls[-1] == target
+        return httpx.Response(200, json={'url': 'https://fosstodon.org/@radar/1'})
+
+    delivered = respx.post('https://fosstodon.org/api/v1/statuses').mock(side_effect=post)
+
+    posted = run(hist, reg, ledger, env, now=NOW, after_pages_build=target)
+    assert polls == [old, target if deploys else old]
+    assert delivered.call_count == len(posted) == int(deploys)
+    assert ledger.exists() is deploys
+    if deploys:
+        assert delivered.calls[0].request.headers['Idempotency-Key'] == event_key(event(EventType.ADDED))
 
 
 @respx.mock

@@ -1770,6 +1770,20 @@ class Entry(BaseModel):
 
     @model_validator(mode="before")
     @classmethod
+    def _inherited_prose_model_sources(cls, data):
+        if not isinstance(data, dict) or not isinstance(access := data.get("model_access"), dict):
+            return data
+        expired = data.get("expired_models") or []
+        inherited = {family: condition for family, condition in access.items()
+                     if family not in expired and isinstance(condition, dict) and "source" not in condition}
+        if not inherited or "probe" not in data:
+            return data
+        probe = Probe.model_validate(data["probe"])
+        bound = {family: {**condition, "source": probe.endpoint} for family, condition in inherited.items()}
+        return {**data, "probe": probe, "model_access": access | bound}
+
+    @model_validator(mode="before")
+    @classmethod
     def _inherited_catalog_binding_sources(cls, data):
         if not isinstance(data, dict) or "probe" not in data:
             return data
@@ -2630,6 +2644,9 @@ def _row_payload(e: Entry) -> dict:
     for i, quota in enumerate(e.quotas):
         if quota.follow is None and quota.source == e.probe.quota_source(quota.read):
             del row["quotas"][i]["source"]
+    for family, condition in e.model_access.items():
+        if family not in e.expired_models and condition.source == e.probe.endpoint:
+            del row["model_access"][family]["source"]
     if e.api and e.api.model_limits:
         for mid, limits in e.api.model_limits.items():
             if limits.read == "catalog":

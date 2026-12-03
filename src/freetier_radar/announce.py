@@ -26,6 +26,7 @@ from pathlib import Path
 import httpx
 
 from .history import Event, EventType, jsonl_lines, load_history
+from .indexnow import wait_for_pages
 from .models import (Entry, access_words, family_access, is_archived, live_families,
                      load_registry, probe_frequency)
 from .render import (EVENT_WORDS, REPO_URL, _access_flag, event_detail, picks, provider_page_url,
@@ -330,7 +331,7 @@ def select(events: list[Event], done: set[tuple[str, str]], channel: str, now: d
 
 def run(history_path: Path, registry_path: Path, ledger_path: Path, env: dict,
         now: datetime | None = None, dry_run: bool = False,
-        client: httpx.Client | None = None) -> list[dict]:
+        client: httpx.Client | None = None, *, after_pages_build: str | None = None) -> list[dict]:
     """Post what is due on every configured channel; return the ledger rows written."""
     now = now or datetime.now(timezone.utc)
     channels, devto = channels_from_env(env), devto_from_env(env)
@@ -340,6 +341,11 @@ def run(history_path: Path, registry_path: Path, ledger_path: Path, env: dict,
         print("announce: no channel configured (BLUESKY_HANDLE + BLUESKY_APP_PASSWORD, "
               "MASTODON_BASE_URL + MASTODON_ACCESS_TOKEN, DEVTO_API_KEY) — nothing to post")
         return []
+    if after_pages_build and not dry_run:
+        deployment = wait_for_pages(after_pages_build)
+        if deployment != "built":
+            print(f"::warning::announce deferred: Pages deployment of {after_pages_build} is {deployment}")
+            return []
     events = load_history(history_path)
     entries = load_registry(registry_path)
     entries_by_id = {e.id: e for e in entries}
@@ -394,6 +400,9 @@ def main() -> None:
     parser.add_argument("--ledger", type=Path, default=Path("announced.jsonl"))
     parser.add_argument("--dry-run", action="store_true",
                         help="compose and print every due post, send nothing, record nothing")
+    parser.add_argument("--after-pages-build", metavar="SHA",
+                        help="defer posting until GitHub Pages serves this exact commit")
     args = parser.parse_args()
-    rows = run(args.history, args.registry, args.ledger, dict(os.environ), dry_run=args.dry_run)
+    rows = run(args.history, args.registry, args.ledger, dict(os.environ), dry_run=args.dry_run,
+               after_pages_build=args.after_pages_build)
     print(f"announce: {len(rows)} post(s) recorded in {args.ledger}")

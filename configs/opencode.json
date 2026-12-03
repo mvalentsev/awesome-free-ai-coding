@@ -948,14 +948,14 @@
         "baseURL": "https://blockrun.ai/api/v1"
       },
       "models": {
+        "nvidia/nemotron-3.5-bolt": {
+          "name": "nvidia/nemotron-3.5-bolt"
+        },
         "poolside/laguna-xs-2.1": {
           "name": "poolside/laguna-xs-2.1"
         },
         "nvidia/muse-glimmer-30b": {
           "name": "nvidia/muse-glimmer-30b"
-        },
-        "nvidia/nemotron-3.5-bolt": {
-          "name": "nvidia/nemotron-3.5-bolt"
         }
       }
     },

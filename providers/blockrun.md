@@ -3,7 +3,7 @@ layout: default
 title: 'BlockRun (free models) free tier: limits, free models, verified 2026-11-30'
 description: Keyless OpenAI-compatible chat and tools. Both IP limits apply across the free lane. The gateway can substitute another free model when an upstream is unavailable. Read the response model and X-Fallback-Model to see which model answered. Paid models use a separate x402 payment flow.
 permalink: /providers/blockrun/
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-03
 crumb: BlockRun (free models)
 ---
 
@@ -47,7 +47,7 @@ Try it from your terminal — the lane takes no key:
 ```sh
 curl -s https://blockrun.ai/api/v1/chat/completions \
   -H 'Content-Type: application/json' \
-  -d '{"model":"poolside/laguna-xs-2.1","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+  -d '{"model":"nvidia/nemotron-3.5-bolt","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
 ```
 
 ## Evidence

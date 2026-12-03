@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02",
+  "generated": "2026-12-03",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -19167,6 +19167,10 @@
         {
           "family": "glm-5.3-flash",
           "aa_auto": false
+        },
+        {
+          "family": "hy4-flash",
+          "aa_auto": false
         }
       ],
       "api": {
@@ -19214,7 +19218,8 @@
         "name": "BeatAPI (free models)",
         "models": [
           "glm-5.3-flash",
-          "deepseek-v4.1-flash"
+          "deepseek-v4.1-flash",
+          "hy4-flash"
         ],
         "ids": [
           "glm-5.3-flash-free",
@@ -19227,7 +19232,8 @@
         "access": "",
         "modelAccess": {
           "glm-5.3-flash": "",
-          "deepseek-v4.1-flash": ""
+          "deepseek-v4.1-flash": "",
+          "hy4-flash": ""
         },
         "section": {
           "id": "aggregator"
@@ -20201,9 +20207,9 @@
         "auth": "none",
         "openai_compatible": true,
         "model_ids": [
+          "nvidia/nemotron-3.5-bolt",
           "poolside/laguna-xs-2.1",
-          "nvidia/muse-glimmer-30b",
-          "nvidia/nemotron-3.5-bolt"
+          "nvidia/muse-glimmer-30b"
         ],
         "ignored_ids": [
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
@@ -20247,9 +20253,9 @@
         "name": "BlockRun (free models)",
         "models": [],
         "ids": [
+          "nvidia/nemotron-3.5-bolt",
           "poolside/laguna-xs-2.1",
-          "nvidia/muse-glimmer-30b",
-          "nvidia/nemotron-3.5-bolt"
+          "nvidia/muse-glimmer-30b"
         ],
         "what": "Keyless OpenAI-compatible chat and tools",
         "limits": "30 requests/minute; 300 requests/hour per IP\n\nBoth IP limits apply across the free lane. The gateway can substitute another free model when an upstream is unavailable. Read the response model and X-Fallback-Model to see which model answered. Paid models use a separate x402 payment flow.",
@@ -23298,8 +23304,10 @@
     {
       "family": "hy4-flash",
       "rows": [
-        "opencode"
-      ]
+        "opencode",
+        "beatapi"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/"
     },
     {
       "family": "intern-s2-preview-35b",

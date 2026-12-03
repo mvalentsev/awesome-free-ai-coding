@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-02T16:39:52Z</updated>
+  <updated>2026-12-03T07:56:44Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/beatapi/20261203T075644Z</id>
+    <title>Free models changed: BeatAPI (free models)</title>
+    <link rel="alternate" href="https://beatapi.io"/>
+    <updated>2026-12-03T07:56:44Z</updated>
+    <summary type="text">added hy4-flash · free models: glm-5.3-flash, deepseek-v4.1-flash, hy4-flash</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/amd-token-factory/20261202T163952Z</id>
     <title>Free models changed: AMD Radeon Cloud Token Factory</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://zro.moonmath.ai"/>
     <updated>2026-11-15T12:59:22Z</updated>
     <summary type="text">added deepseek-v4.1-flash · free models: deepseek-v4.1-flash</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/freebuff/20261114T001229Z</id>
-    <title>Free models changed: Freebuff</title>
-    <link rel="alternate" href="https://freebuff.com"/>
-    <updated>2026-11-14T00:12:29Z</updated>
-    <summary type="text">dropped glm-5.3-flash · free models: solar-pro-4, solar-mini-4, mimo-v2.6-flash, deepseek-v4.1-flash-1017</summary>
   </entry>
 </feed>

@@ -29,7 +29,7 @@ from .bars import BAR_DAYS
 from .gate import EARNED
 from .history import EventType
 from .layout import BROWSE_PAGE, CI_WORKFLOW, INDEXNOW_WORKFLOW, MAP, PROJECT_FILE, Kind
-from .models import ApiInfo, ArchiveReview, CatalogCondition, Category, ClientLane, FreeAccess, RemainingFree, ModelBinding, ModelFamily, ModelLimits, ModelTableExclusion, Newcomer, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD, PageModel, Probe, SessionEligibility, utc_today
+from .models import ApiInfo, ArchiveReview, CatalogCondition, Category, ClientLane, FreeAccess, RemainingFree, ModelBinding, ModelFamily, ModelLimits, ModelTableExclusion, Newcomer, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD, PageModel, Probe, ProseModelAccess, SessionEligibility, utc_today
 from .page_dates import MODIFIED
 from .models import (ANCHOR_PHRASE_WORDS, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAILURES,
                      CODEX_LITELLM_PROFILE, Entry, NOTICE_HOLD_DAYS,
@@ -597,6 +597,13 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r'`remaining_free` records a separately continuing mode with its `(source)`, `(quote)`,\s+`(free_part)` \(`sum` or `unnamed`\) and optional payment `(access)`',
           lambda root: tuple(RemainingFree.model_fields),
           "models.RemainingFree and expire_entries; HTTP current/changed/unreadable offer controls and exact payment-preserving expiry in tests/test_remaining_free.py"),
+    Claim("CONTRIBUTING.md", r'Active prose conditions inherit their `(source)` from `(probe.endpoint)`; expired\s+conditions retain the historical source',
+          lambda _: tuple(name for name, cls in (("source", ProseModelAccess), ("probe.endpoint", Probe))
+                          if name.rsplit('.', 1)[-1] in cls.model_fields),
+          "Entry._inherited_prose_model_sources and _row_payload; active and expired round-trip in tests/test_prose_promotions.py"),
+    Claim("CONTRIBUTING.md", r'After a partial prose expiry, the\s+probe reads `(remaining_free)` for the offer and the model page for inventory',
+          lambda _: tuple(field for field in Entry.model_fields if field == "remaining_free"),
+          "prober._probe_entry; post-expiry HTTP model, changed, and blocked offer controls in tests/test_prose_promotions.py"),
     Claim("CONTRIBUTING.md", r'`(model_bindings)` names the model and `quotas\[\]\.(model_ids)` binds its',
           lambda root: tuple(k for cls, k in ((ClientLane, 'model_bindings'), (UsageQuota, 'model_ids'))
                              if k in cls.model_fields),
