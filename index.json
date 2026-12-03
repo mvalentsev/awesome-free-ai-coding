@@ -1564,7 +1564,7 @@
       ],
       "card_required": false,
       "offering": "Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK",
-      "limits": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nFree models work only inside OpenCode; other clients receive `403 FreeTierError: OpenCode's free tier can only be used from within OpenCode`. Use `opencode/<model-id>` and select the Free variant. Offers rotate; each named free offer is \"available on OpenCode for a limited time\". Collected free-model data may improve models; NVIDIA offers are trial-only and exclude personal or confidential data. Flint 40B Free allows training and retains data for 30 days. Beam Free's provider does not train on inputs and retains them for 30 days; its listed territorial exclusions include Russia. Hy4 flash Free's provider states zero retention and no training on your data.",
+      "limits": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nFree models work only inside OpenCode; other clients receive `403 FreeTierError: OpenCode's free tier can only be used from within OpenCode`. Use `opencode/<model-id>` and select the Free variant. Offers rotate; each named free offer is \"available on OpenCode for a limited time\". Collected free-model data may improve models; NVIDIA offers are trial-only and exclude personal or confidential data. Flint 40B Free allows training and retains data for 30 days. Hy4 flash Free's provider states zero retention and no training on your data.",
       "quotas": [
         {
           "unit": "usage",
@@ -1592,11 +1592,6 @@
           "family": "nemotron-3.5-lightning",
           "table_name": "Nemotron 3.5 Lightning Free",
           "aa_model": "nemotron-3-5-lightning"
-        },
-        {
-          "family": "beam-1.0",
-          "table_name": "Beam Free",
-          "aa_auto": false
         },
         {
           "family": "big-pickle",
@@ -1659,7 +1654,7 @@
             "name": "Jev 1.13 Free",
             "source": "https://docs.typesafe.ai/introduction/coding-agents",
             "quote": "It does not generate text, write code, or hold a conversation.",
-            "reviewed_on": "2026-11-26"
+            "reviewed_on": "2026-12-03"
           },
           {
             "name": "Iceman Free",
@@ -1677,7 +1672,7 @@
             "name": "Seaglass Alpha Free",
             "source": "https://opencode.ai/v2/docs/console/models/",
             "quote": "Seaglass Alpha Free is a stealth model that's free on OpenCode for a limited time.",
-            "reviewed_on": "2026-11-26"
+            "reviewed_on": "2026-12-03"
           }
         ]
       },
@@ -1697,12 +1692,11 @@
           "deepseek-v4.1-flash",
           "nemotron-3.5-super-vl-120b-a12b",
           "flint-v1.0",
-          "beam-1.0",
           "hy4-flash"
         ],
         "ids": [],
         "what": "Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK",
-        "limits": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nFree models work only inside OpenCode; other clients receive `403 FreeTierError: OpenCode's free tier can only be used from within OpenCode`. Use `opencode/<model-id>` and select the Free variant. Offers rotate; each named free offer is \"available on OpenCode for a limited time\". Collected free-model data may improve models; NVIDIA offers are trial-only and exclude personal or confidential data. Flint 40B Free allows training and retains data for 30 days. Beam Free's provider does not train on inputs and retains them for 30 days; its listed territorial exclusions include Russia. Hy4 flash Free's provider states zero retention and no training on your data.",
+        "limits": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nFree models work only inside OpenCode; other clients receive `403 FreeTierError: OpenCode's free tier can only be used from within OpenCode`. Use `opencode/<model-id>` and select the Free variant. Offers rotate; each named free offer is \"available on OpenCode for a limited time\". Collected free-model data may improve models; NVIDIA offers are trial-only and exclude personal or confidential data. Flint 40B Free allows training and retains data for 30 days. Hy4 flash Free's provider states zero retention and no training on your data.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -1712,7 +1706,6 @@
           "deepseek-v4.1-flash": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
           "flint-v1.0": "",
-          "beam-1.0": "",
           "hy4-flash": ""
         },
         "section": {
@@ -20177,7 +20170,7 @@
       ],
       "card_required": false,
       "offering": "Keyless OpenAI-compatible chat and tools",
-      "limits": "30 requests/minute; 300 requests/hour per IP\n\nBoth IP limits apply across the free lane. The gateway can substitute another free model when an upstream is unavailable. Read the response model and X-Fallback-Model to see which model answered. Paid models use a separate x402 payment flow.",
+      "limits": "30 requests/minute; 300 requests/hour per IP\n\nBoth IP limits apply across the free lane. The gateway can substitute another free model when an upstream is unavailable. Check the response model even when X-Fallback-Model is absent. Paid models use a separate x402 payment flow.",
       "quotas": [
         {
           "amount": 30.0,
@@ -20208,10 +20201,10 @@
         "openai_compatible": true,
         "model_ids": [
           "nvidia/nemotron-3.5-bolt",
-          "poolside/laguna-xs-2.1",
-          "nvidia/muse-glimmer-30b"
+          "poolside/laguna-xs-2.1"
         ],
         "ignored_ids": [
+          "nvidia/muse-glimmer-30b",
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
           "nvidia/nemotron-3-super-120b",
           "nvidia/nemotron-3.5-lightning",
@@ -20254,11 +20247,10 @@
         "models": [],
         "ids": [
           "nvidia/nemotron-3.5-bolt",
-          "poolside/laguna-xs-2.1",
-          "nvidia/muse-glimmer-30b"
+          "poolside/laguna-xs-2.1"
         ],
         "what": "Keyless OpenAI-compatible chat and tools",
-        "limits": "30 requests/minute; 300 requests/hour per IP\n\nBoth IP limits apply across the free lane. The gateway can substitute another free model when an upstream is unavailable. Read the response model and X-Fallback-Model to see which model answered. Paid models use a separate x402 payment flow.",
+        "limits": "30 requests/minute; 300 requests/hour per IP\n\nBoth IP limits apply across the free lane. The gateway can substitute another free model when an upstream is unavailable. Check the response model even when X-Fallback-Model is absent. Paid models use a separate x402 payment flow.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -22933,7 +22925,6 @@
     {
       "family": "beam-1.0",
       "rows": [
-        "opencode",
         "kilo-code",
         "freebuff",
         "vercel-ai-gateway"

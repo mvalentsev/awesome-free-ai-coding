@@ -953,9 +953,6 @@
         },
         "poolside/laguna-xs-2.1": {
           "name": "poolside/laguna-xs-2.1"
-        },
-        "nvidia/muse-glimmer-30b": {
-          "name": "nvidia/muse-glimmer-30b"
         }
       }
     },

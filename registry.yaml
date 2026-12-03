@@ -701,10 +701,8 @@ entries:
     and select the Free variant. Offers rotate; each named free offer is "available
     on OpenCode for a limited time". Collected free-model data may improve models;
     NVIDIA offers are trial-only and exclude personal or confidential data. Flint
-    40B Free allows training and retains data for 30 days. Beam Free''s provider does
-    not train on inputs and retains them for 30 days; its listed territorial exclusions
-    include Russia. Hy4 flash Free''s provider states zero retention and no training
-    on your data.'
+    40B Free allows training and retains data for 30 days. Hy4 flash Free''s provider
+    states zero retention and no training on your data.'
   quotas:
   - unit: usage
     scope: unspecified
@@ -728,9 +726,6 @@ entries:
     aa_model: nemotron-3-5-super-vl
   - family: flint-v1.0
     table_name: Flint 40B Free
-    aa_auto: false
-  - family: beam-1.0
-    table_name: Beam Free
     aa_auto: false
   - family: hy4-flash
     table_name: Hy4 flash Free
@@ -766,7 +761,7 @@ entries:
     - name: Jev 1.13 Free
       source: https://docs.typesafe.ai/introduction/coding-agents
       quote: It does not generate text, write code, or hold a conversation.
-      reviewed_on: '2026-11-26'
+      reviewed_on: '2026-12-03'
     - name: Iceman Free
       source: https://opencode.ai/v2/docs/console/models/
       quote: Iceman Free is a stealth model that's free on OpenCode for a limited
@@ -781,7 +776,7 @@ entries:
       source: https://opencode.ai/v2/docs/console/models/
       quote: Seaglass Alpha Free is a stealth model that's free on OpenCode for a
         limited time.
-      reviewed_on: '2026-11-26'
+      reviewed_on: '2026-12-03'
   first_seen: '2026-07-19'
   last_verified: '2026-11-30'
   probe_failures: 0
@@ -12525,8 +12520,8 @@ entries:
   card_required: false
   offering: Keyless OpenAI-compatible chat and tools
   limits: Both IP limits apply across the free lane. The gateway can substitute another
-    free model when an upstream is unavailable. Read the response model and X-Fallback-Model
-    to see which model answered. Paid models use a separate x402 payment flow.
+    free model when an upstream is unavailable. Check the response model even when
+    X-Fallback-Model is absent. Paid models use a separate x402 payment flow.
   quotas:
   - amount: 30.0
     unit: requests
@@ -12553,8 +12548,8 @@ entries:
     model_ids:
     - nvidia/nemotron-3.5-bolt
     - poolside/laguna-xs-2.1
-    - nvidia/muse-glimmer-30b
     ignored_ids:
+    - nvidia/muse-glimmer-30b
     - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
     - nvidia/nemotron-3-super-120b
     - nvidia/nemotron-3.5-lightning
