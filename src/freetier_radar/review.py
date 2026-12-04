@@ -203,9 +203,7 @@ def prepare(repo: Path, base: str, head: str, bundle: Bundle, verification_run: 
                 break
         else:
             raise ValueError('verification run must be a configured verification or expiry writer')
-        filename, log = workflow_log(bundle, slug, run)
-        run = produced_run(repo, sha, run, log, workflow['name'], subject)
-        run['log'] = filename
+        run = producer_receipt(bundle, slug, sha, run, workflow['name'], subject)
         bundle.save('verification-run', run)
         required.discard(load_yaml(blob(repo, sha, '.github/workflows/ci.yml'))['name'])
         indexnow = load_yaml(blob(repo, sha, '.github/workflows/indexnow.yml'))
@@ -438,6 +436,26 @@ def produced_run(repo: Path, sha: str, run: dict, log: str, name: str,
     if run['name'] != name or run['status'] != 'completed' or run['conclusion'] not in {'success', 'failure'} or not matched or not ancestor:
         raise ValueError('completed verification run and its full log must identify the exact produced commit')
     return {**run, 'producedSha': sha}
+
+
+def producer_receipt(bundle: Bundle, repo: str, sha: str, run: dict, name: str, subject: str) -> dict:
+    filename, log = workflow_log(bundle, repo, run)
+    try:
+        receipt = produced_run(bundle.repo, sha, run, log, name, subject)
+    except ValueError as error:
+        if run['status'] != 'completed':
+            raise
+        # A nonempty archive can stop before the commit line (expiry run 47424648172,
+        # checked 2026-12-04). Recover the same attempt from its job endpoints.
+        directory = filename.removesuffix('.log')
+        try:
+            recovered = _attempt_job_logs(bundle, repo, run, directory)
+        except (RuntimeError, ValueError, KeyError, TypeError) as fallback_error:
+            raise error from fallback_error
+        bundle.write(directory + '.aggregate.log', log.encode())
+        receipt = produced_run(bundle.repo, sha, run, recovered, name, subject)
+        bundle.write(filename, recovered.encode())
+    return {**receipt, 'log': filename}
 
 
 def latest_runs(runs: list[dict], sha: str) -> dict[str, dict]:

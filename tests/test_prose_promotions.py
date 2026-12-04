@@ -88,9 +88,35 @@ def test_prose_promotion_uses_probe_source_until_the_writer_retires_it(tmp_path)
     (ended,) = expire_entries([restored], END)
     save_registry(path, [ended])
     (archived_promotion,) = yaml.safe_load(path.read_text())['entries']
-    assert archived_promotion['probe']['endpoint'] == ended.remaining_free.source
+    assert 'endpoint' not in archived_promotion['probe']
+    assert 'keywords' not in archived_promotion['probe']
+    assert 'limits' not in archived_promotion
     assert archived_promotion['model_access']['preview-medium']['source'] == SOURCE
-    assert load_registry(path)[0].model_access == original.model_access
+    assert load_registry(path) == [ended]
+
+
+@respx.mock
+async def test_editing_continuing_free_evidence_rechecks_the_new_source_after_expiry(tmp_path):
+    path = tmp_path / 'registry.yaml'
+    (ended,) = expire_entries([entry()], END)
+    save_registry(path, [ended])
+    data = yaml.safe_load(path.read_text())
+    source = 'https://vendor.example/current-pricing'
+    quote = 'The Free plan includes 75 tasks every month.'
+    data['entries'][0]['remaining_free'].update(source=source, quote=quote)
+    path.write_text(yaml.safe_dump(data))
+    stale = respx.get(ended.remaining_free.source).respond(200, text=REMAINING)
+    current = respx.get(source).respond(200, text=quote)
+
+    (row,) = load_registry(path)
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, row, attempts=1, backoff=0, today=END.date())
+
+    assert current.call_count == 1
+    assert stale.call_count == 0
+    assert result.status == ProbeStatus.PASS
+    assert quote in row.limits and REMAINING not in row.limits
+    assert row.model_access == ended.model_access
 
 
 def test_expiry_keeps_the_offer_with_a_free_model_awaiting_qualification(tmp_path):

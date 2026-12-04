@@ -828,6 +828,14 @@ class RemainingFree(BaseModel):
             raise ValueError("remaining_free needs one complete offer quote")
         return self
 
+    def offer_probe(self, catalog: str | None = None) -> Probe:
+        return Probe(type=ProbeType.PAGE_KEYWORDS, endpoint=self.source,
+                     keywords=[self.quote], catalog=catalog)
+
+    @property
+    def limits_text(self) -> str:
+        return self.quote + ' Current model IDs and account eligibility must be confirmed with the provider.'
+
 
 class CatalogRead(BaseModel):
     """The named table and FAQ answers which a page catalog rechecks."""
@@ -1810,6 +1818,20 @@ class Entry(BaseModel):
                 data = {**data, "probe": probe, field: {**lane, "model_bindings": bindings | bound}}
         return data
 
+    @model_validator(mode="before")
+    @classmethod
+    def _inherited_remaining_free_probe(cls, data):
+        if not isinstance(data, dict) or not isinstance(probe := data.get("probe"), dict):
+            return data
+        if (probe.get("type") != ProbeType.PAGE_KEYWORDS or probe.keys() - {"type", "catalog"}
+                or not data.get("remaining_free")):
+            return data
+        continuing = RemainingFree.model_validate(data["remaining_free"])
+        if data.get("free_part") != continuing.free_part or data.get("models") or data.get("newcomers"):
+            return data
+        return {**data, "probe": continuing.offer_probe(probe.get("catalog")),
+                "limits": data.get("limits", continuing.limits_text)}
+
     @model_validator(mode="after")
     def _quota_catalog_is_bound_to_the_lane(self) -> Entry:
         for quota in self.quotas:
@@ -2220,10 +2242,8 @@ def _after_final_promotion(entry: Entry, ended: Mapping[str, datetime], *,
             'free_part': continuing.free_part,
             'access': continuing.access,
             'offering': 'A separately documented free allowance continues after the named model promotions',
-            'limits': (continuing.quote +
-                       ' Current model IDs and account eligibility must be confirmed with the provider.'),
-            'probe': Probe(type=ProbeType.PAGE_KEYWORDS, endpoint=continuing.source,
-                           keywords=[continuing.quote], catalog=catalog),
+            'limits': continuing.limits_text,
+            'probe': continuing.offer_probe(catalog),
         }
     ended_on = max(ended.values()).astimezone(timezone.utc).date()
     return {'retired_on': min(entry.retired_on, ended_on) if entry.retired_on else ended_on}
@@ -2648,6 +2668,14 @@ _RegistryDumper.add_representer(
 
 def _row_payload(e: Entry) -> dict:
     row = e.model_dump(mode="json", exclude_none=True)
+    if (e.remaining_free and e.free_part == e.remaining_free.free_part and not (e.models or e.newcomers)
+            and e.probe == e.remaining_free.offer_probe(e.probe.catalog)):
+        # A continuing offer's source and anchor are edited in remaining_free.
+        row["probe"] = {"type": e.probe.type.value}
+        if e.probe.catalog is not None:
+            row["probe"]["catalog"] = e.probe.catalog
+        if e.limits == e.remaining_free.limits_text:
+            row.pop("limits")
     for i, quota in enumerate(e.quotas):
         if quota.follow is None and quota.source == e.probe.quota_source(quota.read):
             del row["quotas"][i]["source"]

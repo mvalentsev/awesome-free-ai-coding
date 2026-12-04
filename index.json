@@ -2360,10 +2360,10 @@
           "scope": "account",
           "label": "Agent usage",
           "condition": "metered models only",
-          "condition_quote": "free models don't count against your quota at all",
+          "condition_quote": "using a model that is free for your plan does not count against your quota",
           "source": "https://docs.devin.ai/desktop/accounts/quota",
           "quote": "daily and weekly allowances",
-          "reviewed_on": "2026-11-29",
+          "reviewed_on": "2026-12-04",
           "amount": null
         },
         {
@@ -2372,10 +2372,10 @@
           "scope": "account",
           "label": "Agent usage",
           "condition": "metered models only",
-          "condition_quote": "free models don't count against your quota at all",
+          "condition_quote": "using a model that is free for your plan does not count against your quota",
           "source": "https://docs.devin.ai/desktop/accounts/quota",
           "quote": "daily and weekly allowances",
-          "reviewed_on": "2026-11-29",
+          "reviewed_on": "2026-12-04",
           "amount": null
         },
         {
@@ -2385,7 +2385,7 @@
           "label": "Tab",
           "source": "https://devin.ai/pricing",
           "quote": "Unlimited Tab completions",
-          "reviewed_on": "2026-11-29",
+          "reviewed_on": "2026-12-04",
           "amount": null,
           "period": null
         },
@@ -2396,7 +2396,7 @@
           "label": "Inline edits",
           "source": "https://devin.ai/pricing",
           "quote": "Unlimited inline edits",
-          "reviewed_on": "2026-11-29",
+          "reviewed_on": "2026-12-04",
           "amount": null,
           "period": null
         }
@@ -4849,7 +4849,7 @@
           "condition_quote": "The 2-week Pro Trial includes 300 credits",
           "source": "https://docs.qoder.com/account/pricing",
           "quote": "Unlimited completions & next edits",
-          "reviewed_on": "2026-11-19",
+          "reviewed_on": "2026-12-04",
           "amount": null
         }
       ],
@@ -15553,7 +15553,7 @@
           "label": "Basic-model fallback",
           "source": "https://docs.qoder.cn/product-overview/billing-description",
           "quote": "有限次数的补全",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-04",
           "amount": null,
           "period": null
         }

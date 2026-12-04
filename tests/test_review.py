@@ -1523,6 +1523,27 @@ def test_prepare_accepts_only_the_matching_main_writer_receipt(tmp_path, monkeyp
     assert bundle.load('verification-run')['producedSha'] == sha
     assert log in (bundle.out / 'workflows/3-1.log').read_text()
 
+    partial = 'Set up job: Checkout and install dependencies'
+    jobs = [{'id': 42, 'run_id': run['databaseId'], 'run_attempt': run['attempt'],
+             'head_sha': run['headSha'], 'status': 'completed', 'conclusion': 'success', 'steps': []}]
+
+    def gh_with_partial_archive(*args):
+        if '--log' in args:
+            return partial
+        if args[0] == 'run':
+            return json.dumps(run)
+        if '/attempts/1/jobs' in args[-1]:
+            return json.dumps([{'total_count': len(jobs), 'jobs': jobs}])
+        assert args[-1].endswith('/jobs/42/logs')
+        return log
+
+    monkeypatch.setattr(review, 'gh', gh_with_partial_archive)
+    recovered = review.Bundle(repo / '.evidence/recovered', repo)
+    review.prepare(repo, 'HEAD~1', 'HEAD', recovered, verification_run=3)
+    assert recovered.load('verification-run')['producedSha'] == sha
+    assert log in (recovered.out / 'workflows/3-1.log').read_text()
+    assert (recovered.out / 'workflows/3-1.aggregate.log').read_text() == partial
+
     wrong_subject = 'verification' if filename == 'expire.yml' else 'expire model promotions'
     wrong_log = log.replace('chore: '+subject, 'chore: '+wrong_subject)
     monkeypatch.setattr(review, 'gh', lambda *args: wrong_log if '--log' in args else json.dumps(run))

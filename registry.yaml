@@ -1067,33 +1067,35 @@ entries:
     scope: account
     label: Agent usage
     condition: metered models only
-    condition_quote: free models don't count against your quota at all
+    condition_quote: using a model that is free for your plan does not count against
+      your quota
     source: https://docs.devin.ai/desktop/accounts/quota
     quote: daily and weekly allowances
-    reviewed_on: '2026-11-29'
+    reviewed_on: '2026-12-04'
   - unit: usage
     period: week
     scope: account
     label: Agent usage
     condition: metered models only
-    condition_quote: free models don't count against your quota at all
+    condition_quote: using a model that is free for your plan does not count against
+      your quota
     source: https://docs.devin.ai/desktop/accounts/quota
     quote: daily and weekly allowances
-    reviewed_on: '2026-11-29'
+    reviewed_on: '2026-12-04'
   - unit: completions
     scope: account
     state: unmetered
     label: Tab
     source: https://devin.ai/pricing
     quote: Unlimited Tab completions
-    reviewed_on: '2026-11-29'
+    reviewed_on: '2026-12-04'
   - unit: interactions
     scope: account
     state: unmetered
     label: Inline edits
     source: https://devin.ai/pricing
     quote: Unlimited inline edits
-    reviewed_on: '2026-11-29'
+    reviewed_on: '2026-12-04'
   free_part: models
   models:
   - family: swe-1.6
@@ -2427,7 +2429,7 @@ entries:
     condition: Valid for 2 weeks
     condition_quote: The 2-week Pro Trial includes 300 credits
     quote: Unlimited completions & next edits
-    reviewed_on: '2026-11-19'
+    reviewed_on: '2026-12-04'
   - unit: requests
     period: day
     scope: account-model
@@ -2480,13 +2482,6 @@ entries:
     source: https://qoder.com/product-service
   probe:
     type: page-keywords
-    endpoint: https://docs.qoder.com/account/pricing
-    keywords:
-    - If you choose to continue using the Free plan, don’t worry—we will continue
-      to serve you with basic models, subject to daily and monthly limits.
-    free_marker: ''
-    require_zero_price: false
-    machinery_keywords: []
   first_seen: '2026-07-22'
   last_verified: '2026-12-04'
   probe_failures: 0
@@ -9374,7 +9369,7 @@ entries:
     scope: account
     label: Basic-model fallback
     quote: 有限次数的补全
-    reviewed_on: '2026-11-17'
+    reviewed_on: '2026-12-04'
   - unit: requests
     period: day
     scope: account-model
@@ -9407,12 +9402,6 @@ entries:
     source: https://docs.qoder.cn/product-overview/account-and-subscription
   probe:
     type: page-keywords
-    endpoint: https://docs.qoder.cn/product-overview/billing-description
-    keywords:
-    - 编码智能体对话 50 轮次/月 有限次数的补全
-    free_marker: ''
-    require_zero_price: false
-    machinery_keywords: []
   first_seen: '2026-09-27'
   last_verified: '2026-12-04'
   probe_failures: 0
