@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'CCode free tier: limits, free models, verified 2026-11-30'
+title: 'CCode free tier: limits, free models, verified 2026-12-04'
 description: Terminal coding agent with hosted model credits that renew on the Free plan. Link a GitHub account to activate Free. Credits are shared across eligible models at their token prices. The Free allowance works in CCode. The API reference says "Other tools need a paid plan."
 permalink: /providers/ccode/
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-04
 crumb: CCode
 ---
 
@@ -11,7 +11,7 @@ crumb: CCode
 
 # CCode free tier
 
-🤖 Coding agents & CLIs · no card · provisional — added on 2026-11-30, a regular row from the first probe it passes on or after 2026-12-14 · **live** — last verified by a probe on 2026-11-30 · [ccode.si](https://ccode.si/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · provisional — added on 2026-11-30, a regular row from the first probe it passes on or after 2026-12-14 · **live** — last verified by a probe on 2026-12-04 · [ccode.si](https://ccode.si/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

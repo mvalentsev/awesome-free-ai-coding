@@ -1,5 +1,5 @@
 {
-  "read_on": "2026-11-30",
+  "read_on": "2026-12-04",
   "source": "https://artificialanalysis.ai/leaderboards/models",
   "version": "5.0.2",
   "top": {
@@ -7,7 +7,7 @@
     "name": "Claude Fable 5.2 (Max, Default Fallback)",
     "index": 64.8
   },
-  "median": 28.7,
+  "median": 29.2,
   "families": {
     "command-a-plus": {
       "slug": "command-a-plus",
@@ -114,11 +114,6 @@
       "index": 3.4,
       "estimated": false
     },
-    "qwen3.8-27b": {
-      "slug": "qwen3-8-27b",
-      "index": 20.1,
-      "estimated": false
-    },
     "qwen3.8-flash": {
       "slug": "qwen3-8-flash-next",
       "index": 28.5,
@@ -130,20 +125,12 @@
       "slug": "apertus-70b-instruct",
       "reason": "unscored"
     },
-    "claude-opus-4.6": {
-      "slug": "claude-opus-4-6",
-      "reason": "deprecated"
-    },
     "claude-sonnet-4": {
       "slug": "claude-4-sonnet",
       "reason": "deprecated"
     },
     "claude-sonnet-4.5": {
       "slug": "claude-4-5-sonnet",
-      "reason": "deprecated"
-    },
-    "claude-sonnet-4.6": {
-      "slug": "claude-sonnet-4-6",
       "reason": "deprecated"
     },
     "command-a": {
@@ -321,6 +308,10 @@
     "qwen3.8-2.4t-a95b": {
       "slug": "qwen3-8-2-4t-a95b",
       "reason": "unscored"
+    },
+    "qwen3.8-27b": {
+      "slug": "qwen3-8-27b",
+      "reason": "deprecated"
     },
     "qwen3.8-max": {
       "slug": "qwen3-8-max",

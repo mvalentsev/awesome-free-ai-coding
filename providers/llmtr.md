@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'LLMTR free tier: limits, free models, verified 2026-11-30'
-description: 'Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up. Free models: qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b, nemotron-3-ultra, kimi-k3.1-pro, mark-1x-27b, sage-s2.1-flash. Some free chat routes are available with zero…'
+title: 'LLMTR free tier: limits, free models, verified 2026-12-04'
+description: 'Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up. Free models: nemotron-3.5-super-vl-120b-a12b, nemotron-3-ultra, kimi-k3.1-pro, mark-1x-27b, qwen3.8-27b, sage-s2.1-flash. Some free chat routes are available with zero…'
 permalink: /providers/llmtr/
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-04
 crumb: LLMTR
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # LLMTR free tier
 
-🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-11-30 · [llmtr.com](https://llmtr.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-04 · [llmtr.com](https://llmtr.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 
@@ -20,7 +20,7 @@ Turkish OpenAI-compatible gateway with free models on a zero balance and dated p
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span>, <span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="nemotron-3-ultra">[`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/)</span>, <span data-model-family="kimi-k3.1-pro">[`kimi-k3.1-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/) (until 2026-12-14)</span>, <span data-model-family="mark-1x-27b">[`mark-1x-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mark-1x-27b/) (until 2026-12-08)</span>, <span data-model-family="sage-s2.1-flash">[`sage-s2.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/sage-s2.1-flash/) (until 2027-01-01)</span></span>
+<span data-model-sort-inline><span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="nemotron-3-ultra">[`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/)</span>, <span data-model-family="kimi-k3.1-pro">[`kimi-k3.1-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/) (until 2026-12-14)</span>, <span data-model-family="mark-1x-27b">[`mark-1x-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mark-1x-27b/) (until 2026-12-08)</span>, <span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span>, <span data-model-family="sage-s2.1-flash">[`sage-s2.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/sage-s2.1-flash/) (until 2027-01-01)</span></span>
 
 ## Limits, in the vendor's words
 
@@ -46,7 +46,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 - Base URL: `https://llmtr.com/v1`
 - Key: `LLMTR_API_KEY` — get one at <https://llmtr.com/dashboard/api-keys>
-- Callable ids: `qwen/qwen3.8-27b-free`, `nvidia/nemotron-3.5-super-vl-free`, `nvidia/nemotron-3-ultra-550b-a55b`, `moonshot/kimi-k3.1-pro-free`, `saanora/mark-1x-27b-free`, `internlm/sage-s2.1-flash-free`, `lgai/k-exaone-2.5`, `liquid/lfm3-1.7b-free`, `parallel/parallel-free`
+- Callable ids: `nvidia/nemotron-3.5-super-vl-free`, `nvidia/nemotron-3-ultra-550b-a55b`, `moonshot/kimi-k3.1-pro-free`, `saanora/mark-1x-27b-free`, `qwen/qwen3.8-27b-free`, `internlm/sage-s2.1-flash-free`, `lgai/k-exaone-2.5`, `liquid/lfm3-1.7b-free`, `parallel/parallel-free`
 - `moonshot/kimi-k3.1-pro-free`: free until 2026-12-14 23:59+03:00 ([conditions](https://llmtr.com/en/models/moonshot/kimi-k3.1-pro-free))
 - `saanora/mark-1x-27b-free`: free until 2026-12-08 00:00+03:00 ([conditions](https://llmtr.com/en/models/saanora/mark-1x-27b-free))
 - `internlm/sage-s2.1-flash-free`: free until 2027-01-01 00:00+03:00 ([conditions](https://llmtr.com/en/models/internlm/sage-s2.1-flash-free))

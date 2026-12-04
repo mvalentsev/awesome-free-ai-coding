@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Hetzner Inference API free tier: limits, free models, verified 2026-11-30'
-description: 'OpenAI-compatible API on Hetzner''s own EU hardware, free for as long as the experiment runs. Free models: qwen3.8-27b, qwen3.6. Free while the Inference API remains experimental. Hetzner says “This Experiment will end on 8 December 2026.” Per-key request and token windows both apply, with HTTP 429…'
+title: 'Hetzner Inference API free tier: limits, free models, verified 2026-12-04'
+description: 'OpenAI-compatible API on Hetzner''s own EU hardware, free for as long as the experiment runs. Free models: qwen3.6, qwen3.8-27b. Free while the Inference API remains experimental. Hetzner says “This Experiment will end on 8 December 2026.” Per-key request and token windows both apply, with HTTP 429…'
 permalink: /providers/hetzner-inference/
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-04
 crumb: Hetzner Inference API
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # Hetzner Inference API free tier
 
-🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-11-30 · [docs.hetzner.com](https://docs.hetzner.com/general/company-and-policy/experiments/inference/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-04 · [docs.hetzner.com](https://docs.hetzner.com/general/company-and-policy/experiments/inference/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 
@@ -20,7 +20,7 @@ OpenAI-compatible API on Hetzner's own EU hardware, free for as long as the expe
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span>, <span data-model-family="qwen3.6">[`qwen3.6`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.6/)</span></span>
+<span data-model-sort-inline><span data-model-family="qwen3.6">[`qwen3.6`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.6/)</span>, <span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span></span>
 
 ## Limits, in the vendor's words
 
@@ -40,7 +40,7 @@ What you send is not used to train models. In the vendor's words: “Prompts and
 
 - Base URL: `https://inference.hetzner.com/v1`
 - Key: `HETZNER_INFERENCE_API_KEY` — get one at <https://experiments.hetzner.com/inference>
-- Callable ids: `Qwen3.8-27B`, `Qwen/Qwen3.6-35B-A3B-FP8`
+- Callable ids: `Qwen/Qwen3.6-35B-A3B-FP8`, `Qwen3.8-27B`
 - Note: both ids are 262K-context and take text and images; /v1/models, /v1/completions and /v1/chat/completions are the whole surface. The key is minted in the Inference tab of experiments.hetzner.com, which is a client-rendered page behind a Hetzner login — the readable copy of the terms is the docs page this row probes
 
 Try it from your terminal with your key in `HETZNER_INFERENCE_API_KEY` — it goes from your machine to the vendor and nowhere else:

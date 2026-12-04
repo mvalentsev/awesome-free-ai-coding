@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'VLM Run Gateway free tier: limits, free models, verified 2026-11-30'
-description: 'OpenAI-compatible gateway whose GPU-served vision and language models accept anonymous callers — no signup or key — in beta. Free models: qwen3.8-27b, diffusiongemma, qwen3.5-0.8b. GPU-served models are public and anonymous; frontier models require paid access. All three IP windows apply together…'
+title: 'VLM Run Gateway free tier: limits, free models, verified 2026-12-04'
+description: 'OpenAI-compatible gateway whose GPU-served vision and language models accept anonymous callers — no signup or key — in beta. Free models: diffusiongemma, qwen3.5-0.8b, qwen3.8-27b. GPU-served models are public and anonymous; frontier models require paid access. All three IP windows apply together…'
 permalink: /providers/vlm-run-gateway/
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-04
 crumb: VLM Run Gateway
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # VLM Run Gateway free tier
 
-🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-11-30 · [vlm.run](https://vlm.run) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-04 · [vlm.run](https://vlm.run) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 > ⚠️ **Does not work as published since [2026-11-05](https://docs.vlm.run/gateway/authentication).** Anonymous requests to `qwen/qwen3.8-27b`, the listed tool-capable model, currently return HTTP 401 asking for an API key. Its anonymous coding-agent connection is unavailable in the current checks; the other listed IDs are ordinary-chat choices.
 
@@ -22,7 +22,7 @@ OpenAI-compatible gateway whose GPU-served vision and language models accept ano
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span>, <span data-model-family="diffusiongemma">[`diffusiongemma`](https://mvalentsev.github.io/awesome-free-ai-coding/models/diffusiongemma/)</span>, <span data-model-family="qwen3.5-0.8b">`qwen3.5-0.8b`</span></span>
+<span data-model-sort-inline><span data-model-family="diffusiongemma">[`diffusiongemma`](https://mvalentsev.github.io/awesome-free-ai-coding/models/diffusiongemma/)</span>, <span data-model-family="qwen3.5-0.8b">`qwen3.5-0.8b`</span>, <span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span></span>
 
 ## Limits, in the vendor's words
 
@@ -38,7 +38,7 @@ The vendor names no country it keeps the offer from ([source](https://vlm.run/te
 
 - Base URL: `https://gateway.vlm.run/v1/openai`
 - Key: none — the lane is anonymous
-- Callable ids: `qwen/qwen3.8-27b`, `google/diffusiongemma-26b-a4b-it`, `qwen/qwen3.5-0.8b`
+- Callable ids: `google/diffusiongemma-26b-a4b-it`, `qwen/qwen3.5-0.8b`, `qwen/qwen3.8-27b`
 - Note: Omit Authorization; generic bearer tokens return 401. The OpenCode profile uses the catalog context/output limits and a separate request budget for qwen/qwen3.8-27b. Only that ID advertises tool support; the other listed IDs are ordinary-chat choices.
 
 Try it from your terminal — the lane takes no key:

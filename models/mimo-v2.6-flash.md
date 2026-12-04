@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'mimo-v2.6-flash free: 5 providers, limits and ids, provider probes 2026-11-30'
+title: 'mimo-v2.6-flash free: 5 providers, limits and ids, provider probes 2026-12-04'
 description: mimo-v2.6-flash is served free by opencode, Freebuff, AIHubMix (free models), Token Harbor and AMD Radeon Cloud Token Factory. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/mimo-v2.6-flash/
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-04
 crumb: mimo-v2.6-flash
 ---
 
@@ -11,7 +11,7 @@ crumb: mimo-v2.6-flash
 
 # Where mimo-v2.6-flash is free
 
-**5 rows on the list serve `mimo-v2.6-flash` free:** opencode, Freebuff, AIHubMix (free models), Token Harbor and AMD Radeon Cloud Token Factory. None asks for a card. The providers' last scheduled probes were on 2026-11-30; their offers are rechecked twice a week.
+**5 rows on the list serve `mimo-v2.6-flash` free:** opencode, Freebuff, AIHubMix (free models), Token Harbor and AMD Radeon Cloud Token Factory. None asks for a card. The providers' last scheduled probes were on 2026-12-04; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: mimo-v2.6-flash
 
 ### [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-11-30 · listed since 2026-10-06
+🤖 Coding agents & CLIs · no card · last probe 2026-12-04 · listed since 2026-10-06
 
 Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK
 
@@ -37,7 +37,7 @@ Free models work only inside OpenCode; other clients receive `403 FreeTierError:
 
 ### [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/)
 
-🤖 Coding agents & CLIs · no card · MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. · last probe 2026-11-30 · listed since 2026-10-06
+🤖 Coding agents & CLIs · no card · MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. · last probe 2026-12-04 · listed since 2026-10-06
 
 Ad-funded coding agent for CLI, desktop, web, cloud and chat, with daily regional allowances and conditional free-session access
 
@@ -63,7 +63,7 @@ DeepSeek V4.1 Flash Fast is the default at full access. At limited access the de
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-11-30 · listed since 2026-10-06
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-04 · listed since 2026-10-06
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
@@ -88,7 +88,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 ### [Token Harbor](https://mvalentsev.github.io/awesome-free-ai-coding/providers/token-harbor/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-11-30 · listed since 2026-10-06
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-04 · listed since 2026-10-06
 
 OpenAI- and Anthropic-compatible gateway with a standing $0 plan: a rotating lineup of :free ids on a value-based allowance per rolling 7-day period, no card
 
@@ -114,7 +114,7 @@ Enable explicit :free routes in the dashboard before calling them; the rotating 
 
 ### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
 
-🔌 LLM APIs with free tier · no card · provisional since 2026-11-18 · last probe 2026-11-30 · listed since 2026-12-02
+🔌 LLM APIs with free tier · no card · last probe 2026-12-04 · listed since 2026-12-02
 
 Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance
 
