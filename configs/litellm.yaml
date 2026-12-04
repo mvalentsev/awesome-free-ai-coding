@@ -1987,6 +1987,12 @@ model_list:
     api_base: https://router.inference.ai.exchange/v1
     api_key: os.environ/LIQUID_INFERENCE_API_KEY
     use_chat_completions_api: true
+- model_name: uncensoredlabs/deepseek-v4.1-flash-fast
+  litellm_params:
+    model: openai/deepseek-v4.1-flash-fast
+    api_base: https://uncensoredlabs.dev/v1
+    api_key: os.environ/UNCENSOREDLABS_API_KEY
+    use_chat_completions_api: true
 - model_name: iflytek-spark/lite
   litellm_params:
     model: openai/lite

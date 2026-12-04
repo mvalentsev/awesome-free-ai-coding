@@ -786,7 +786,9 @@ News, GitHub search, curated feeds, the aifree.dev offer export, and a digest of
 models.dev providers with zero-cost models) proposes new entries via pull request.
 The export supplies vendor links for review. Proposals still need primary-source
 evidence and a live probe. The `scout-discovery` artifact records
-collected links and page-read coverage before the model runs. Maintainers review the verification findings and scout PR;
+collected links and page-read coverage before the model runs. If the proposal
+cannot pass the branch checks, the `scout-proposal` artifact keeps its base
+commit, registry patch and report for review. Maintainers review the verification findings and scout PR;
 a green workflow does not establish that every vendor fact is current.
 
 The README is the landing page, and the site is the reference. The README

@@ -76,6 +76,39 @@ def test_targeted_workflow_does_not_start_unrelated_mutations_or_outreach():
             assert '!inputs.provider_ids' in str(step.get('if', '')), name
 
 
+def test_failed_scout_keeps_a_replayable_patch_separate_from_verification(tmp_path):
+    job = yaml.safe_load(Path('.github/workflows/update.yml').read_text())['jobs']['update']
+    steps = job['steps']
+    archive = next(step for step in steps if step.get('id') == 'scout_proposal')
+    upload = next(step for step in steps if step.get('with', {}).get('name') == 'scout-proposal')
+    checked = next(step for step in steps if step.get('id') == 'scout_checks')
+    assert steps.index(checked) < steps.index(archive) < steps.index(upload)
+    assert 'always()' in archive['if'] and "steps.scout_checks.outcome != 'success'" in archive['if']
+    assert upload['with']['path'] == '${{ env.SCOUT_PROPOSAL_DIR }}'
+
+    def run(*cmd):
+        return subprocess.check_output(cmd, cwd=tmp_path, text=True).strip()
+
+    run('git', 'init', '-q')
+    registry = tmp_path / 'registry.yaml'
+    registry.write_text('verification\n')
+    run('git', 'add', registry.name)
+    run('git', '-c', 'user.name=Test', '-c', 'user.email=test@example.com', 'commit', '-qm', 'verification')
+    registry.write_text('scout proposal\n')
+    (tmp_path / 'scout-pr.md').write_text('Scout report\n')
+    (tmp_path / 'history.jsonl').write_text('generated history\n')
+    subprocess.run(['bash', '-e', '-c', archive['run']], cwd=tmp_path,
+                   env={**os.environ, **job['env']}, check=True)
+
+    evidence = tmp_path / job['env']['SCOUT_PROPOSAL_DIR']
+    assert (evidence / 'base.txt').read_text().strip() == run('git', 'rev-parse', 'HEAD')
+    assert (evidence / 'report.md').read_text() == 'Scout report\n'
+    assert 'history.jsonl' not in (evidence / 'registry.patch').read_text()
+    registry.write_text('verification\n')
+    run('git', 'apply', str(evidence / 'registry.patch'))
+    assert registry.read_text() == 'scout proposal\n'
+
+
 @pytest.mark.parametrize('outcome', ['success', 'failure', 'cancelled', 'skipped'])
 def test_targeted_dry_run_cannot_hide_a_failed_probe(outcome, tmp_path):
     data = yaml.safe_load(Path('.github/workflows/update.yml').read_text())

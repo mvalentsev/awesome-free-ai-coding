@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Free LLM models by name: who serves each one free, provider probes 2026-11-16 or later'
-description: 153 model families the list's 123 live rows serve free, and every row that serves each one; 93 of them have a page of their own with the limits in the vendor's words and the ids to call.
+description: 153 model families the list's 124 live rows serve free, and every row that serves each one; 93 of them have a page of their own with the limits in the vendor's words and the ids to call.
 permalink: /models/
 last_modified_at: 2026-12-04
 model_sort: true
@@ -58,7 +58,7 @@ sortable_model_index: true
 | `command-r` | [Cohere (trial keys)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cohere/) |
 | `command-r7b` | [Cohere (trial keys)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cohere/) |
 | `command-r-plus` | [Cohere (trial keys)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cohere/) |
-| `composer-2.5` | [Cursor (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/) |
+| `composer-2.5` | [Grok Build (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/) |
 | `deepseek-r1-0528-qwen3-8b` | [SiliconFlow (China)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/siliconflow-cn/) |
 | [`deepseek-v3.2`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v3.2/) | [Kiro](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kiro/) |
 | [`deepseek-v4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/) | [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/), [BazaarLink](https://mvalentsev.github.io/awesome-free-ai-coding/providers/bazaarlink/), [AtomCode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/atomcode/), [FreeInference (Harvard SEAS)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/), [OrcaRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/orcarouter/) |
@@ -94,9 +94,9 @@ sortable_model_index: true
 | [`glm-5.2`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.2/) | [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/), [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/), [Regolo AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/regolo/), [AtomCode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/atomcode/) |
 | `glm-z1-9b-0414` | [SiliconFlow (China)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/siliconflow-cn/) |
 | [`gpt-oss-20b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-20b/) | [Groq](https://mvalentsev.github.io/awesome-free-ai-coding/providers/groq-free/), [NVIDIA NIM (build.nvidia.com)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/), [Regolo AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/regolo/), [Pollinations.AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/pollinations/) |
-| `grok-4.5` | [Cursor (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/) |
-| `grok-4.6` | [Cursor (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/) |
-| `grok-4.7` | [Cursor (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/) |
+| `grok-4.5` | [Grok Build (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/) |
+| `grok-4.6` | [Grok Build (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/) |
+| `grok-4.7` | [Grok Build (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/) |
 | [`hy4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/) | [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/), [BeatAPI (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/) |
 | `intern-s2-preview-35b` | [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/) |
 | `k-exaone-2.5` | [LG AI Research EXAONE](https://mvalentsev.github.io/awesome-free-ai-coding/providers/lg-exaone/) |

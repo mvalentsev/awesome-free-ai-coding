@@ -16,7 +16,8 @@ import httpx
 import yaml
 
 from .discovery import Evidence, fetch_page_texts, format_evidence, gather_evidence
-from .models import (utc_today, ANCHOR_PHRASE_WORDS, SOURCE_RECHECK_DAYS, WATCH_RECHECK_DAYS, ProbeType, Entry, Source, Watched,
+from .models import (utc_today, ANCHOR_PHRASE_WORDS, SOURCE_RECHECK_DAYS, WATCH_RECHECK_DAYS,
+                     FreePart, ProbeType, Entry, Source, Watched, prose_names,
                      domain_of, is_anchor, is_archived, is_blocked, is_covered, is_source_current,
                      is_watch_current, known_domains, load_blocklist, load_dismissed,
                      load_registry, load_sources, load_watchlist, save_registry, site_of,
@@ -25,6 +26,7 @@ from .prober import (TIMEOUT, UA, ProbeStatus, border_changes, challenge_marker_
                      for_a_human, join_free_list_sync, page_response_ok, probe_page_url_sync,
                      unevidenced_families, model_table_findings, retry_after_seconds)
 from .page_reader import recover_page_sync
+from .quotes import flatten, row_urls
 from .validate import live_entry_problems
 from .words import clip, number
 
@@ -145,7 +147,9 @@ are rejected for the same reason: they outlive the offer.
 To replace only the visible keywords on an existing page-keywords probe, return
 `probe: {{keywords: [...]}}` with the full list of still-applicable and corrected
 keywords. To change the endpoint, type or other fields, return the complete
-probe including every setting that still applies.
+probe including every setting that still applies. Preserve the existing Free
+model clauses and eligibility table settings. Leave a changed eligibility
+clause for human review.
 Output only the keys you are actually changing — never a null value, and skip an
 entry entirely when you have nothing to correct for it.
 Output format:
@@ -841,6 +845,23 @@ def _measured_marks(models: object, entries: list[Entry], current: Entry | None 
     return out
 
 
+def _changes_free_model_evidence(current: Entry, proposal: Entry) -> bool:
+    if current.free_part is not FreePart.MODELS or current.probe.type is not ProbeType.PAGE_KEYWORDS:
+        return False
+    before, after = current.probe, proposal.probe
+    if any(getattr(before, field) and getattr(before, field) != getattr(after, field)
+           for field in ("model_prices", "model_plan", "model_exclusions")):
+        return True
+    # A model name elsewhere on a pricing page can belong to a paid plan.
+    # Preserve the reviewed clause, using the same normalization as the probe.
+    remaining = {flatten(keyword) for keyword in after.keywords}
+    return any(flatten(keyword) not in remaining
+               and len(keyword.split()) >= ANCHOR_PHRASE_WORDS
+               and any(prose_names(keyword, label) for model in current.models
+                       for label in (model.family, model.table_name) if label)
+               for keyword in before.keywords)
+
+
 def apply_updates(entries: list[Entry], updates: list[dict],
                   verifier: Callable[[Entry], str | None] | None = None,
                   ) -> tuple[list[str], list[str]]:
@@ -882,6 +903,9 @@ def apply_updates(entries: list[Entry], updates: list[dict],
             print(f"update for {e.id} rejected: {exc}")
             rejected.append(f"{e.id}: invalid update to {', '.join(sorted(changed))}"
                             f" — {_why(exc)}")
+            continue
+        if "probe" in changed and _changes_free_model_evidence(e, fixed):
+            rejected.append(f"{e.id}: changing the probe's free-model evidence needs review")
             continue
         if "models" in changed:
             left = {m.family for m in fixed.models}
@@ -1189,12 +1213,12 @@ def run_scout(llm, entries: list[Entry], failures: list[dict],
     if fixable and within_budget("fixes"):
         flagged = fixable
         ctx_entries = [e for e in entries if e.id in flagged]
-        urls = [u for e in ctx_entries for u in e.source_urls]
-        pages = page_fetcher(urls)
+        urls_by_entry = {e.id: row_urls(e) for e in ctx_entries}
+        pages = page_fetcher(list(dict.fromkeys(u for urls in urls_by_entry.values() for u in urls)))
         context = "\n\n".join(
             f"ENTRY:\n{yaml.safe_dump(e.model_dump(mode='json', exclude_none=True), sort_keys=False)}"
             + f"FAILURE: {flagged[e.id].get('status', 'fail')} — {flagged[e.id].get('detail', '')}\n"
-            + "\n".join(f"PAGE {u}:\n{pages.get(u, '')}" for u in e.source_urls)
+            + "\n".join(f"PAGE {u}:\n{pages.get(u, '')}" for u in urls_by_entry[e.id])
             for e in ctx_entries
         )
         data = _ask(llm, FIX_PROMPT.format(context=context,

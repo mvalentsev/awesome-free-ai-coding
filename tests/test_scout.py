@@ -126,6 +126,49 @@ def test_apply_updates_verifies_the_corrected_entry_and_not_the_old_one():
     assert entries[0].limits == "new limits"
 
 
+@pytest.mark.parametrize("keep_model_clause", [False, True])
+@respx.mock
+def test_scout_must_keep_the_free_model_clause_when_repairing_a_probe(keep_model_clause):
+    clause = "The Free plan includes X Mini 2 for coding."
+    generic = "Free agent requests within the included usage allowance."
+    entry = make(free_part="models", models=[{"family": "x-mini-2"}],
+                 probe={**BASE["probe"], "keywords": [clause]})
+    entries = [entry]
+    keywords = [clause, generic] if keep_model_clause else [generic]
+    html = f"<p>{generic}</p><p>Premium models: X Mini 2.</p>"
+    if keep_model_clause:
+        html += f"<p>{clause}</p>"
+    respx.get(entry.probe.endpoint).respond(200, html=html)
+
+    with httpx.Client() as client:
+        applied, rejected = apply_updates(
+            entries, [{"id": entry.id, "probe": {"keywords": keywords}}],
+            verifier=lambda candidate: scout.probe_check_sync(candidate, client),
+        )
+
+    if keep_model_clause:
+        assert applied == [entry.id] and not rejected
+        assert entries[0].probe.keywords == keywords
+    else:
+        assert not applied and entries == [entry]
+        assert "free-model evidence" in rejected[0]
+
+
+@respx.mock
+def test_scout_reads_structured_sources_for_a_fix_without_a_duplicate_source_list():
+    entry = make(quotas=[{"unit": "requests", "amount": 10, "scope": "account", "period": "day",
+                         "source": "https://x.ai/quota", "quote": "10 requests every day"}])
+    quota = respx.get(entry.quotas[0].source).respond(200, text=entry.quotas[0].quote)
+    roster = respx.get(entry.probe.endpoint).respond(200, text="X Mini 2 is in the Free plan.")
+    llm = StubLLM({})
+
+    run_scout(llm, [entry], [{"id": entry.id, "status": "fail"}], fetch_page_texts, TODAY)
+
+    assert roster.called and quota.called
+    assert "X Mini 2 is in the Free plan." in llm.prompts[0]
+    assert entry.quotas[0].quote in llm.prompts[0]
+
+
 def test_apply_new_skips_duplicates_and_invalid():
     entries = [make()]
     added, rejected = apply_new(entries, [

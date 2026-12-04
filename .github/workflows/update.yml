@@ -50,6 +50,8 @@ jobs:
     # the backstop for everything else, so a hung run cannot sit on the runner
     # for the default six hours.
     timeout-minutes: 60
+    env:
+      SCOUT_PROPOSAL_DIR: failures/scout-proposal
     steps:
       # The whole history: freetier-bars dates every id a free lane lists
       # from the commits that added it to registry.yaml. The branch as it is
@@ -148,7 +150,7 @@ jobs:
       # The render records what this run changed in history.jsonl — with any
       # change the calendar made since the last commit — before it writes a page.
       - name: Record what changed and render every page
-        run: uv run freetier-render --registry registry.yaml --templates templates --out README.md
+        run: uv run freetier-render
 
       # GITHUB_TOKEN does not start ordinary push workflows (GitHub trigger-a-workflow
       # docs, checked 2026-11-02). Conformance is explicitly dispatched below;
@@ -250,7 +252,7 @@ jobs:
 
       - name: Record the scout's changes and render every page
         if: steps.scout.outputs.changed == 'true'
-        run: uv run freetier-render --registry registry.yaml --templates templates --out README.md
+        run: uv run freetier-render
 
       # CI runs on a pull request this workflow opens only once someone with
       # write access approves them (GITHUB_TOKEN), so the checks run here on the
@@ -285,9 +287,25 @@ jobs:
           mv scout-pr.checked.md scout-pr.md
           exit "$failed"
 
-      # The scout's report is the only account of what the run found. On a dry
-      # run there is no PR to carry it, and on a scheduled run it is worth
-      # having next to the log rather than only in the PR body.
+      - name: Save the unchecked Scout proposal
+        id: scout_proposal
+        if: ${{ always() && !inputs.provider_ids && steps.scout.outputs.changed == 'true' && steps.scout_checks.outcome != 'success' }}
+        run: |
+          mkdir -p "$SCOUT_PROPOSAL_DIR"
+          git rev-parse HEAD > "$SCOUT_PROPOSAL_DIR/base.txt"
+          git diff --binary HEAD -- registry.yaml > "$SCOUT_PROPOSAL_DIR/registry.patch"
+          cp scout-pr.md "$SCOUT_PROPOSAL_DIR/report.md"
+
+      - name: Preserve the unchecked Scout proposal
+        uses: actions/upload-artifact@v7
+        if: ${{ always() && !inputs.provider_ids && steps.scout_proposal.outcome == 'success' }}
+        with:
+          name: scout-proposal
+          path: ${{ env.SCOUT_PROPOSAL_DIR }}
+          if-no-files-found: error
+
+      # On a dry run there is no PR to carry the report. The summary keeps
+      # the findings with the run log on scheduled runs too.
       - name: Publish the scout report in the run summary
         if: ${{ always() && !inputs.provider_ids }}
         run: cat scout-pr.md >> "$GITHUB_STEP_SUMMARY" || true

@@ -237,6 +237,12 @@ def _indexnow_delivery(root: Path) -> tuple[str, str, str]:
     return (PAGES_ENVIRONMENT, DELIVERY_REF, f"{PAGES_REPAIR_GRACE:g}")
 
 
+def _scout_proposal_artifact(root: Path) -> tuple[str, ...]:
+    steps = yaml.safe_load((root / '.github/workflows/update.yml').read_text())['jobs']['update']['steps']
+    return tuple(step['with']['name'] for step in steps
+                 if step.get('with', {}).get('path') == '${{ env.SCOUT_PROPOSAL_DIR }}')
+
+
 def _unpriced_catalog_tier(root: Path) -> tuple[str, ...]:
     from .prober import _is_free
     if (_is_free({'tier': 'free'})
@@ -478,6 +484,9 @@ _UPDATE_SCHEDULE = Claim(
 
 
 CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
+    Claim("CONTRIBUTING.md", r'branch checks, the `([^`]+)` artifact keeps its base\s+commit, registry patch and report',
+          _scout_proposal_artifact, "update.yml and the replay check in tests/test_targeted_verification.py",
+          generated=True),
     Claim("CONTRIBUTING.md", rf"scheduled run does this ({_FREQUENCY})\b",
           lambda root: (probe_frequency(),),
           "models.PROBE_WEEKDAYS", generated=True),

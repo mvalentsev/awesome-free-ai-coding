@@ -1894,6 +1894,19 @@
         }
       }
     },
+    "uncensoredlabs": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "UncensoredLabs",
+      "options": {
+        "baseURL": "https://uncensoredlabs.dev/v1",
+        "apiKey": "{env:UNCENSOREDLABS_API_KEY}"
+      },
+      "models": {
+        "deepseek-v4.1-flash-fast": {
+          "name": "deepseek-v4.1-flash-fast"
+        }
+      }
+    },
     "iflytek-spark": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "iFlytek Spark Lite (讯飞星火)",

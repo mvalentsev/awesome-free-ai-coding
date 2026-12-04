@@ -1380,30 +1380,28 @@ entries:
   provisional: false
   rank: 20
 - id: cursor-hobby
-  name: Cursor (Free)
+  name: Grok Build (Free)
   category: agent-cli
-  url: https://cursor.com/
+  url: https://grok.com/product/build
   source_urls:
-  - https://cursor.com/pricing
-  - https://cursor.com/help/models-and-usage/usage-limits
-  - https://cursor.com/help/account-and-billing/pricing
-  - https://cursor.com/docs/account/pricing
-  - https://cursor.com/help/models-and-usage/available-models
+  - https://grok.com/pricing
+  - https://grok.com/news/cursor-is-now-grok-build
+  - https://docs.grok.com/build/agents-window/help/models-and-usage/usage-limits
+  - https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans
+  - https://docs.grok.com/build/whats-new
+  - https://cursor.com/
   card_required: false
-  offering: Free coding plan of the Cursor AI IDE, with limited Agent and Chat usage
-  limits: Free includes limited Agent, Chat and Tab usage with Cursor's first-party
-    models; numerical allowances are unpublished and third-party models are not included.
-    The pricing FAQ describes weekly refreshes across tiers, while detailed docs explicitly
-    assign weekly pools to paid X subscriptions and monthly pools to legacy Cursor
-    plans. Those descriptions do not establish a consistent Free reset; check your
-    account.
+  offering: A free coding plan for the desktop IDE formerly known as Cursor
+  limits: The X Subscription Free and legacy Hobby include limited Agent, Chat and
+    Tab use with first-party models. Third-party models require an eligible paid plan.
+    Check your account for access in the unified CLI.
   quotas:
   - unit: usage
     scope: account
-    label: Agent usage
-    source: https://cursor.com/pricing
-    quote: Limited Agent requests
-    reviewed_on: '2026-11-17'
+    label: IDE allowance
+    source: https://docs.grok.com/build/agents-window/help/account-and-billing/pricing
+    quote: Free gives you access to Grok Build's core features with limited usage.
+    reviewed_on: '2026-12-04'
   free_part: models
   models:
   - family: grok-4.7
@@ -1418,13 +1416,13 @@ entries:
     url: https://cursor.com/data-use
   border:
     left_out: []
-    'on': '2026-09-26'
+    'on': '2026-12-04'
     source: https://cursor.com/terms-of-service
   probe:
     type: page-keywords
-    endpoint: https://cursor.com/help/models-and-usage/available-models
+    endpoint: https://docs.grok.com/build/agents-window/help/models-and-usage/available-models
     keywords:
-    - Free and Plus include only Cursor's first-party models (Grok 4.7, Grok 4.6,
+    - Free and Plus include only Grok Build's first-party models (Grok 4.7, Grok 4.6,
       Grok 4.5, and Composer 2.5).
     free_marker: ''
     require_zero_price: false
@@ -13313,3 +13311,55 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 92
+- id: uncensoredlabs
+  name: UncensoredLabs
+  category: trial
+  url: https://uncensoredlabs.dev/
+  source_urls:
+  - https://uncensoredlabs.dev/docs
+  - https://uncensoredlabs.dev/changelog
+  - https://uncensoredlabs.dev/privacy
+  - https://uncensoredlabs.dev/docs/providers/guide
+  card_required: false
+  offering: One-time signup credit for an OpenAI-compatible coding API
+  limits: Eligible new accounts can sign up with an anonymous account key. Repeat
+    trial claims may require email verification. Requests spend the credit at published
+    model prices. The configured inference provider receives prompts and generates
+    replies.
+  quotas:
+  - amount: 0.1
+    unit: USD
+    period: one-time
+    scope: account
+    label: Signup trial
+    quote: New accounts receive a one-time $0.10 usage credit grant.
+    reviewed_on: '2026-12-04'
+  free_part: sum
+  models: []
+  api:
+    base_url: https://uncensoredlabs.dev/v1
+    key_url: https://uncensoredlabs.dev/dashboard/keys
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - deepseek-v4.1-flash-fast
+    note: Create an application API key in the dashboard. Chat Completions supports
+      tool calls and streaming. The gateway reserves credit before each request.
+  border:
+    left_out: []
+    'on': '2026-12-04'
+    source: https://uncensoredlabs.dev/terms
+  probe:
+    type: page-keywords
+    endpoint: https://uncensoredlabs.dev/terms
+    keywords:
+    - New accounts receive a one-time $0.10 usage credit grant.
+    free_marker: ''
+    require_zero_price: false
+    catalog: https://uncensoredlabs.dev/v1/models
+    machinery_keywords: []
+  first_seen: '2026-12-04'
+  last_verified: '2026-12-04'
+  probe_failures: 0
+  provisional: true
+  rank: 115

@@ -1,4 +1,6 @@
 """Current free-plan eligibility cannot be inferred from a model's existence."""
+import re
+
 import httpx
 import pytest
 import respx
@@ -10,22 +12,20 @@ from test_page_catalog import entry, page, session_catalog_data
 
 @respx.mock
 @pytest.mark.parametrize('changed', [False, True])
-async def test_cursor_free_eligibility_is_bound_to_the_exact_versions_in_the_free_clause(registry_entry, changed):
-    from datetime import date
-    from freetier_radar.models import ModelFamily
+async def test_grok_build_free_eligibility_is_bound_to_the_exact_versions_in_the_free_clause(registry_entry, changed):
     registered = registry_entry('cursor-hobby')
     row = registered.model_copy(update={
-        'models': [ModelFamily(family=f) for f in ['grok-4.7', 'grok-4.6', 'grok-4.5', 'composer-2.5']],
         'newcomers': [], 'quotas': [], 'border': None, 'data_use': None,
     })
-    current = ("Free and Plus include only Cursor's first-party models "
-               '(Grok 4.7, Grok 4.6, Grok 4.5, and Composer 2.5).')
-    free_clause = current.replace('Grok 4.6', 'Grok 4.8') if changed else current
-    # A paid list can still name every old version after its Free entitlement ends.
-    body = free_clause + ' Paid models: Grok 4.7, Grok 4.6, Grok 4.5, Composer 2.5.'
+    current, = row.probe.keywords
+    model = re.search(r'\bGrok \d+\.\d+\b', current)
+    assert model, 'the Free clause must name a particular Grok version'
+    name = model.group()
+    free_clause = current.replace(name, 'Grok Preview', 1) if changed else current
+    body = f'<p>{free_clause}</p><p>Paid models: {name}.</p>'
     respx.get(row.probe.endpoint).respond(200, text=body)
     async with httpx.AsyncClient() as client:
-        result = await probe_entry(client, row, attempts=1, backoff=0, today=date(2026, 11, 3))
+        result = await probe_entry(client, row, attempts=1, backoff=0, today=row.last_verified)
     assert result.status is (ProbeStatus.FAIL if changed else ProbeStatus.PASS)
 
 
