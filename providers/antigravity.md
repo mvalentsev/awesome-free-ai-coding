@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Google Antigravity free tier: limits, free models, verified 2026-12-04'
-description: Google's agent-first IDE and CLI, with a $0 Individual plan serving Gemini and third-party agent models. Follow the Free & Google AI Plus column of the model table; Enterprise-only Gemini models are outside this offer. Claude 5.5 and Gemini 4 Argon are outside that Free column. The plans overview…
+description: Google's agent-first app, IDE and CLI with a $0 Individual plan. Follow the Free & Google AI Plus column of the model table. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity.
 permalink: /providers/antigravity/
 last_modified_at: 2026-12-04
 crumb: Google Antigravity
@@ -11,11 +11,11 @@ crumb: Google Antigravity
 
 # Google Antigravity free tier
 
-🤖 Coding agents & CLIs · no card · not offered in mainland China, Russia, Hong Kong and 21 more places · **live** — last verified by a probe on 2026-12-04 · [antigravity.google](https://antigravity.google) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · not offered in mainland China, Russia, Iran and 19 more places · **live** — last verified by a probe on 2026-12-04 · [antigravity.google](https://antigravity.google) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 
-Google's agent-first IDE and CLI, with a $0 Individual plan serving Gemini and third-party agent models
+Google's agent-first app, IDE and CLI with a $0 Individual plan
 
 ## Free models
 
@@ -23,17 +23,15 @@ No free model family is currently listed here; callable ids, where the row has t
 
 ## Limits, in the vendor's words
 
-Gemini agent allowance: Weekly usage allowance: amount not published per account
-
-Claude and GPT agent allowance: Weekly usage allowance: amount not published per account
+Agent allowance: Weekly usage allowance: amount not published per account
 
 Tab: Unmetered completions per account
 
-Follow the Free & Google AI Plus column of the model table; Enterprise-only Gemini models are outside this offer. Claude 5.5 and Gemini 4 Argon are outside that Free column. The plans overview highlights Ultra third-party access and directs model availability to the model table. Gemini and third-party models have separate weekly allowances. Baseline limits depend on capacity and abuse prevention; no numerical weekly budget is published.
+Follow the Free & Google AI Plus column of the model table. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity.
 
 ## Where it is offered
 
-Offered in the 222 countries and territories its list names, not in mainland China, Russia, Hong Kong, Iran, Belarus, Myanmar, Moldova, Syria and 16 more places ([source](https://antigravity.google/docs/faq), read 2026-10-01). That leaves out 10.6% of the developers GitHub counts, beyond the countries under comprehensive US embargo ([Innovation Graph](https://innovationgraph.github.com/), 2026 Q1). In the vendor's words: “Google Antigravity is available in the following countries and territories.”.
+Offered in the 224 countries and territories its list names, not in mainland China, Russia, Iran, Belarus, Myanmar, Moldova, Syria, Afghanistan and 14 more places ([source](https://antigravity.google/docs/faq), read 2026-12-04). That leaves out 8.8% of the developers GitHub counts, beyond the countries under comprehensive US embargo ([Innovation Graph](https://innovationgraph.github.com/), 2026 Q1). In the vendor's words: “Google Antigravity is available in the following countries and territories.”.
 
 ## What happens to what you send
 

@@ -12,7 +12,7 @@ model_sort: true
 
 # Cohere (trial keys) free tier
 
-🔌 LLM APIs with free tier · no card · not offered in mainland China, Russia, Hong Kong and 5 more places · **live** — last verified by a probe on 2026-12-04 · [cohere.com](https://cohere.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · not offered in mainland China, Russia, Hong Kong and 6 more places · **live** — last verified by a probe on 2026-12-04 · [cohere.com](https://cohere.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 
@@ -34,7 +34,7 @@ Trial keys are for evaluation, not production or commercial use; new accounts st
 
 ## Where it is offered
 
-Not offered in mainland China, Russia, Hong Kong, Iran, Belarus, Syria, Macao and North Korea ([source](https://cohere.com/saas-agreement), read 2026-09-26). That leaves out 10.4% of the developers GitHub counts, beyond the countries under comprehensive US embargo ([Innovation Graph](https://innovationgraph.github.com/), 2026 Q1). In the vendor's words: “means Belarus, China (including Hong Kong and Macau), Iran, North Korea, Russia and Syria”.
+Not offered in mainland China, Russia, Hong Kong, Iran, Belarus, Syria, Cuba, Macao and 1 more place ([source](https://cohere.com/saas-agreement), read 2026-12-04). That leaves out 10.4% of the developers GitHub counts, beyond the countries under comprehensive US embargo ([Innovation Graph](https://innovationgraph.github.com/), 2026 Q1). In the vendor's words: “means Belarus, China (including Hong Kong and Macau), Cuba, Iran, North Korea, Russia, Syria”.
 
 ## What happens to what you send
 

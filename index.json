@@ -2421,8 +2421,8 @@
       },
       "data_use": {
         "trains": "yes",
-        "quote": "By default, we may use your data for model training purposes to improve and enhance the Services. If you’re on a paid plan, you can opt out at any time by turning on Disable training under Data controls & privacy in Settings > General.",
-        "url": "https://docs.devin.ai/admin/security"
+        "quote": "Cognition may use Customer Data for model training purposes … If you subscribe to a paid Service Tier, you may opt out of this use",
+        "url": "https://cognition.com/legal/platform-terms-of-service"
       },
       "border": {
         "left_out": [],
@@ -4720,6 +4720,7 @@
         "left_out": [
           "BY",
           "CN",
+          "CU",
           "HK",
           "IR",
           "KP",
@@ -4727,9 +4728,9 @@
           "RU",
           "SY"
         ],
-        "on": "2026-09-26",
+        "on": "2026-12-04",
         "source": "https://cohere.com/saas-agreement",
-        "quote": "means Belarus, China (including Hong Kong and Macau), Iran, North Korea, Russia and Syria",
+        "quote": "means Belarus, China (including Hong Kong and Macau), Cuba, Iran, North Korea, Russia, Syria",
         "read": "page",
         "also_named": [
           "CA"
@@ -5915,27 +5916,17 @@
         "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/"
       ],
       "card_required": false,
-      "offering": "Google's agent-first IDE and CLI, with a $0 Individual plan serving Gemini and third-party agent models",
-      "limits": "Gemini agent allowance: Weekly usage allowance: amount not published per account\n\nClaude and GPT agent allowance: Weekly usage allowance: amount not published per account\n\nTab: Unmetered completions per account\n\nFollow the Free & Google AI Plus column of the model table; Enterprise-only Gemini models are outside this offer. Claude 5.5 and Gemini 4 Argon are outside that Free column. The plans overview highlights Ultra third-party access and directs model availability to the model table. Gemini and third-party models have separate weekly allowances. Baseline limits depend on capacity and abuse prevention; no numerical weekly budget is published.",
+      "offering": "Google's agent-first app, IDE and CLI with a $0 Individual plan",
+      "limits": "Agent allowance: Weekly usage allowance: amount not published per account\n\nTab: Unmetered completions per account\n\nFollow the Free & Google AI Plus column of the model table. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity.",
       "quotas": [
         {
           "unit": "usage",
           "period": "week",
           "scope": "account",
-          "label": "Gemini agent allowance",
-          "source": "https://antigravity.google/docs/models",
-          "quote": "Gemini models Weekly limit remaining",
-          "reviewed_on": "2026-11-24",
-          "amount": null
-        },
-        {
-          "unit": "usage",
-          "period": "week",
-          "scope": "account",
-          "label": "Claude and GPT agent allowance",
-          "source": "https://antigravity.google/docs/models",
-          "quote": "Claude and GPT models Weekly limit remaining",
-          "reviewed_on": "2026-11-24",
+          "label": "Agent allowance",
+          "source": "https://antigravity.google/docs/plans",
+          "quote": "A meaningful quota, refreshed weekly",
+          "reviewed_on": "2026-12-04",
           "amount": null
         },
         {
@@ -5945,7 +5936,7 @@
           "label": "Tab",
           "source": "https://antigravity.google/docs/plans",
           "quote": "Unlimited Tab completions",
-          "reviewed_on": "2026-11-24",
+          "reviewed_on": "2026-12-04",
           "amount": null,
           "period": null
         }
@@ -6084,6 +6075,7 @@
           "GU",
           "GW",
           "GY",
+          "HK",
           "HM",
           "HN",
           "HR",
@@ -6130,6 +6122,7 @@
           "MK",
           "ML",
           "MN",
+          "MO",
           "MP",
           "MR",
           "MS",
@@ -6222,7 +6215,7 @@
           "ZM",
           "ZW"
         ],
-        "on": "2026-10-01",
+        "on": "2026-12-04",
         "source": "https://antigravity.google/docs/faq",
         "quote": "Google Antigravity is available in the following countries and territories.",
         "read": "page",
@@ -6262,8 +6255,8 @@
         "name": "Google Antigravity",
         "models": [],
         "ids": [],
-        "what": "Google's agent-first IDE and CLI, with a $0 Individual plan serving Gemini and third-party agent models",
-        "limits": "Gemini agent allowance: Weekly usage allowance: amount not published per account\n\nClaude and GPT agent allowance: Weekly usage allowance: amount not published per account\n\nTab: Unmetered completions per account\n\nFollow the Free & Google AI Plus column of the model table; Enterprise-only Gemini models are outside this offer. Claude 5.5 and Gemini 4 Argon are outside that Free column. The plans overview highlights Ultra third-party access and directs model availability to the model table. Gemini and third-party models have separate weekly allowances. Baseline limits depend on capacity and abuse prevention; no numerical weekly budget is published.",
+        "what": "Google's agent-first app, IDE and CLI with a $0 Individual plan",
+        "limits": "Agent allowance: Weekly usage allowance: amount not published per account\n\nTab: Unmetered completions per account\n\nFollow the Free & Google AI Plus column of the model table. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity.",
         "why": "",
         "access": "",
         "modelAccess": {},

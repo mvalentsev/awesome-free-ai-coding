@@ -1107,10 +1107,9 @@ entries:
       deadline_quote: SWE-2 Flash is free until December 4, 2026 at 18:00 UTC.
   data_use:
     trains: 'yes'
-    quote: By default, we may use your data for model training purposes to improve
-      and enhance the Services. If you’re on a paid plan, you can opt out at any time
-      by turning on Disable training under Data controls & privacy in Settings > General.
-    url: https://docs.devin.ai/admin/security
+    quote: Cognition may use Customer Data for model training purposes … If you subscribe
+      to a paid Service Tier, you may opt out of this use
+    url: https://cognition.com/legal/platform-terms-of-service
   border:
     left_out: []
     'on': '2026-09-26'
@@ -2355,11 +2354,11 @@ entries:
       to improve the performance and safety of our AI models.
     url: https://cohere.com/privacy
   border:
-    left_out: [BY, CN, HK, IR, KP, MO, RU, SY]
-    'on': '2026-09-26'
+    left_out: [BY, CN, CU, HK, IR, KP, MO, RU, SY]
+    'on': '2026-12-04'
     source: https://cohere.com/saas-agreement
-    quote: means Belarus, China (including Hong Kong and Macau), Iran, North Korea,
-      Russia and Syria
+    quote: means Belarus, China (including Hong Kong and Macau), Cuba, Iran, North
+      Korea, Russia, Syria
     also_named: [CA]
   probe:
     type: page-keywords
@@ -3114,34 +3113,25 @@ entries:
   - https://antigravity.google/docs/models
   - https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
   card_required: false
-  offering: Google's agent-first IDE and CLI, with a $0 Individual plan serving Gemini
-    and third-party agent models
-  limits: Follow the Free & Google AI Plus column of the model table; Enterprise-only
-    Gemini models are outside this offer. Claude 5.5 and Gemini 4 Argon are outside
-    that Free column. The plans overview highlights Ultra third-party access and directs
-    model availability to the model table. Gemini and third-party models have separate
-    weekly allowances. Baseline limits depend on capacity and abuse prevention; no
-    numerical weekly budget is published.
+  offering: Google's agent-first app, IDE and CLI with a $0 Individual plan
+  limits: Follow the Free & Google AI Plus column of the model table. Third-party
+    agent models require an eligible paid plan. Baseline usage depends on capacity
+    and task complexity.
   quotas:
   - unit: usage
     period: week
     scope: account
-    label: Gemini agent allowance
-    quote: Gemini models Weekly limit remaining
-    reviewed_on: '2026-11-24'
-  - unit: usage
-    period: week
-    scope: account
-    label: Claude and GPT agent allowance
-    quote: Claude and GPT models Weekly limit remaining
-    reviewed_on: '2026-11-24'
+    label: Agent allowance
+    source: https://antigravity.google/docs/plans
+    quote: A meaningful quota, refreshed weekly
+    reviewed_on: '2026-12-04'
   - unit: completions
     scope: account
     state: unmetered
     label: Tab
     source: https://antigravity.google/docs/plans
     quote: Unlimited Tab completions
-    reviewed_on: '2026-11-24'
+    reviewed_on: '2026-12-04'
   free_part: models
   models: []
   model_access:
@@ -3187,15 +3177,15 @@ entries:
       BG, BH, BI, BJ, BL, BM, BN, BO, BQ, BR, BS, BT, BW, BZ, CA, CC, CD, CF, CG,
       CH, CI, CK, CL, CM, CO, CR, CV, CW, CX, CY, CZ, DE, DJ, DK, DM, DO, DZ, EC,
       EE, EG, EH, ER, ES, ET, FI, FJ, FK, FM, FO, FR, GA, GB, GD, GE, GG, GH, GI,
-      GL, GM, GN, GQ, GR, GS, GT, GU, GW, GY, HM, HN, HR, HT, HU, ID, IE, IL, IM,
-      IN, IO, IQ, IS, IT, JE, JM, JO, JP, KE, KG, KH, KI, KM, KN, KR, KW, KY, KZ,
-      LA, LB, LC, LI, LK, LR, LS, LT, LU, LV, LY, MA, ME, MG, MH, MK, ML, MN, MP,
-      MR, MS, MT, MU, MV, MW, MX, MY, MZ, NA, NC, NE, NF, NG, NI, NL, 'NO', NP, NR,
-      NU, NZ, OM, PA, PE, PG, PH, PK, PL, PM, PN, PR, PS, PT, PW, PY, QA, RO, RS,
-      RW, SA, SB, SC, SD, SE, SG, SH, SI, SK, SL, SN, SO, SR, SS, ST, SV, SZ, TC,
-      TD, TG, TH, TJ, TK, TL, TM, TN, TO, TR, TT, TV, TW, TZ, UA, UG, UM, US, UY,
-      UZ, VC, VE, VG, VI, VN, VU, WF, WS, XK, YE, ZA, ZM, ZW]
-    'on': '2026-10-01'
+      GL, GM, GN, GQ, GR, GS, GT, GU, GW, GY, HK, HM, HN, HR, HT, HU, ID, IE, IL,
+      IM, IN, IO, IQ, IS, IT, JE, JM, JO, JP, KE, KG, KH, KI, KM, KN, KR, KW, KY,
+      KZ, LA, LB, LC, LI, LK, LR, LS, LT, LU, LV, LY, MA, ME, MG, MH, MK, ML, MN,
+      MO, MP, MR, MS, MT, MU, MV, MW, MX, MY, MZ, NA, NC, NE, NF, NG, NI, NL, 'NO',
+      NP, NR, NU, NZ, OM, PA, PE, PG, PH, PK, PL, PM, PN, PR, PS, PT, PW, PY, QA,
+      RO, RS, RW, SA, SB, SC, SD, SE, SG, SH, SI, SK, SL, SN, SO, SR, SS, ST, SV,
+      SZ, TC, TD, TG, TH, TJ, TK, TL, TM, TN, TO, TR, TT, TV, TW, TZ, UA, UG, UM,
+      US, UY, UZ, VC, VE, VG, VI, VN, VU, WF, WS, XK, YE, ZA, ZM, ZW]
+    'on': '2026-12-04'
     source: https://antigravity.google/docs/faq
     quote: Google Antigravity is available in the following countries and territories.
   probe:

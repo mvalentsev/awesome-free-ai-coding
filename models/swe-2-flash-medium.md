@@ -37,7 +37,7 @@ Windsurf is now Devin Desktop. Free models do not consume the plan's usage quota
 </details>
 
 - No API endpoint to paste: this row is a tool you install or sign in to.
-- What you send may be used to train or improve models ([the vendor's words](https://docs.devin.ai/admin/security)).
+- What you send may be used to train or improve models ([the vendor's words](https://cognition.com/legal/platform-terms-of-service)).
 
 ---
 

@@ -38,7 +38,7 @@ The vendor names no country it keeps the offer from ([source](https://cognition.
 
 ## What happens to what you send
 
-What you send may be used to train or improve models. In the vendor's words: “By default, we may use your data for model training purposes to improve and enhance the Services. If you’re on a paid plan, you can opt out at any time by turning on Disable training under Data controls & privacy in Settings > General.” ([source](https://docs.devin.ai/admin/security)).
+What you send may be used to train or improve models. In the vendor's words: “Cognition may use Customer Data for model training purposes … If you subscribe to a paid Service Tier, you may opt out of this use” ([source](https://cognition.com/legal/platform-terms-of-service)).
 
 ## Connect
 
