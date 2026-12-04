@@ -1,11 +1,10 @@
 ---
 layout: default
 title: 'Devin Desktop (formerly Windsurf) free tier: limits, free models, verified 2026-12-04'
-description: 'Free plan of Cognition''s desktop and terminal coding agents, alongside its paid plans. Free models: swe-1.6, swe-2-flash-medium. Windsurf is now Devin Desktop. Free models do not consume the plan''s usage quota. Metered models consume daily and weekly token budgets; Free must wait for a reset after…'
+description: 'Free plan of Cognition''s desktop and terminal coding agents, alongside its paid plans. Free models: swe-1.6. Windsurf is now Devin Desktop. Free models do not consume the plan''s usage quota. Metered models consume daily and weekly token budgets; Free must wait for a reset after either allowance is…'
 permalink: /providers/windsurf/
 last_modified_at: 2026-12-04
 crumb: Devin Desktop (formerly Windsurf)
-model_sort: true
 ---
 
 {% raw %}
@@ -20,7 +19,7 @@ Free plan of Cognition's desktop and terminal coding agents, alongside its paid 
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="swe-1.6">`swe-1.6`</span>, <span data-model-family="swe-2-flash-medium">[`swe-2-flash-medium`](https://mvalentsev.github.io/awesome-free-ai-coding/models/swe-2-flash-medium/) (until 2026-12-04)</span></span>
+`swe-1.6`
 
 ## Limits, in the vendor's words
 
@@ -43,11 +42,10 @@ What you send may be used to train or improve models. In the vendor's words: “
 ## Connect
 
 - No API endpoint to paste: this row is a tool you install or sign in to.
-- swe-2-flash-medium: free until 2026-12-04 18:00+00:00 ([conditions](https://docs.devin.ai/desktop/models.md))
 
 ## Evidence
 
-- Probe: the page at <https://docs.devin.ai/desktop/models.md>, anchored on `SWE-2 Flash`
+- Probe: the current Free plan at <https://devin.ai/pricing>. Model inventory starts at <https://docs.devin.ai/desktop/models.md>
 - Source: <https://devin.ai/pricing>
 - Source: <https://docs.devin.ai/desktop/accounts/quota>
 - Source: <https://docs.devin.ai/desktop/accounts/usage>
@@ -60,6 +58,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-04` — Free models changed: dropped swe-2-flash-medium
 - `2026-11-09` — Free models changed: added swe-2-flash-medium
 - `2026-09-27` — Free models changed: added swe-1.6
 - `2026-08-14` — Free models changed: dropped claude-haiku, gpt-5.2-mini, kimi-k2.5

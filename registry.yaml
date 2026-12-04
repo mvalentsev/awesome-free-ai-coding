@@ -1096,15 +1096,16 @@ entries:
     reviewed_on: '2026-11-29'
   free_part: models
   models:
-  - family: swe-2-flash-medium
-    aa_auto: false
   - family: swe-1.6
   model_access:
     swe-2-flash-medium:
+      source: https://docs.devin.ai/desktop/models.md
       until: '2026-12-04T18:00:00Z'
       quote: SWE-2 Flash Medium is available on the Free plan. SWE-2 Flash High and
         Max require a paid plan.
       deadline_quote: SWE-2 Flash is free until December 4, 2026 at 18:00 UTC.
+  expired_models:
+  - swe-2-flash-medium
   data_use:
     trains: 'yes'
     quote: Cognition may use Customer Data for model training purposes … If you subscribe

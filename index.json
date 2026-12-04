@@ -2405,10 +2405,6 @@
       "models": [
         {
           "family": "swe-1.6"
-        },
-        {
-          "family": "swe-2-flash-medium",
-          "aa_auto": false
         }
       ],
       "model_access": {
@@ -2419,6 +2415,9 @@
           "deadline_quote": "SWE-2 Flash is free until December 4, 2026 at 18:00 UTC."
         }
       },
+      "expired_models": [
+        "swe-2-flash-medium"
+      ],
       "data_use": {
         "trains": "yes",
         "quote": "Cognition may use Customer Data for model training purposes … If you subscribe to a paid Service Tier, you may opt out of this use",
@@ -2452,7 +2451,6 @@
       "search": {
         "name": "Devin Desktop (formerly Windsurf)",
         "models": [
-          "swe-2-flash-medium",
           "swe-1.6"
         ],
         "ids": [],
@@ -2461,7 +2459,6 @@
         "why": "",
         "access": "",
         "modelAccess": {
-          "swe-2-flash-medium": "until 2026-12-04",
           "swe-1.6": ""
         },
         "section": {
@@ -2474,7 +2471,6 @@
       "access_labels": {
         "offer": "",
         "models": {
-          "swe-2-flash-medium": "until 2026-12-04",
           "swe-1.6": ""
         },
         "ids": {}
@@ -23886,13 +23882,6 @@
       ]
     },
     {
-      "family": "swe-2-flash-medium",
-      "rows": [
-        "windsurf"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/swe-2-flash-medium/"
-    },
-    {
       "family": "ternary-bonsai-27b",
       "rows": [
         "together-ai"
@@ -24064,6 +24053,11 @@
       "family": "sage-a1.5",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/sage-a1.5/"
+    },
+    {
+      "family": "swe-2-flash-medium",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/swe-2-flash-medium/"
     },
     {
       "family": "vast-10m-flash",

@@ -3,7 +3,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/hero-narrow.svg">
-  <img alt="awesome-free-ai-coding — 124 live offers, 119 need no card, 153 free models, 85 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
+  <img alt="awesome-free-ai-coding — 124 live offers, 119 need no card, 152 free models, 85 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
 </picture>
 
 [![pipeline](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml/badge.svg)](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml)
@@ -63,7 +63,7 @@
 
 </details>
 
-[All 153 free model families](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index), including those without current scores, remain in the model index.
+[All 152 free model families](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index), including those without current scores, remain in the model index.
 
 **Or pick by what you need:**
 
@@ -104,7 +104,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Cline](https://cline.bot)** 👁 — Open-source coding agent for VS Code, JetBrains, the terminal and Cline Desktop; signing in to its own Cline provider unlocks a rotating set of free models, each with a daily allowance, beside pay-as-you-go credits, the $9.99 ClinePass plan and BYOK<br><sub>[verified 2026-12-04](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cline/) · [`nemotron-3.5-super-vl-120b-a12b`][] · [`nemotron-3.5-lightning`][]</sub>
 - **[Google Jules](https://jules.google/)** 👁 — Free tier of Google's async cloud coding agent, on Gemini models; connects to GitHub repos and works autonomously<br><sub>[verified 2026-12-04](https://mvalentsev.github.io/awesome-free-ai-coding/providers/google-jules/) · `gemini-2.5`</sub>
 - **[Grok Build (Free)](https://grok.com/product/build)** 👁 — A free coding plan for the desktop IDE formerly known as Cursor<br><sub>[verified 2026-11-30](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/) · `composer-2.5` · `grok-4.5` · `grok-4.6` · `grok-4.7`</sub>
-- **[Devin Desktop (formerly Windsurf)](https://devin.ai/desktop)** 👁 — Free plan of Cognition's desktop and terminal coding agents, alongside its paid plans<br><sub>[verified 2026-12-04](https://mvalentsev.github.io/awesome-free-ai-coding/providers/windsurf/) · `swe-1.6` · [`swe-2-flash-medium`](https://mvalentsev.github.io/awesome-free-ai-coding/models/swe-2-flash-medium/) (until 2026-12-04)</sub>
+- **[Devin Desktop (formerly Windsurf)](https://devin.ai/desktop)** 👁 — Free plan of Cognition's desktop and terminal coding agents, alongside its paid plans<br><sub>[verified 2026-12-04](https://mvalentsev.github.io/awesome-free-ai-coding/providers/windsurf/) · `swe-1.6`</sub>
 - **[Autohand Code](https://www.autohand.ai/code/)** — Open-source coding agent for the terminal, VS Code, JetBrains and the desktop whose Free plan runs Autohand's own latency-first coding model with no card, using recurring hosted-response credits<br><sub>[verified 2026-12-04](https://mvalentsev.github.io/awesome-free-ai-coding/providers/autohand-code/) · `fantail`</sub>
 - **[MiniMax Code](https://agent.minimax.io/download)** — MiniMax's coding agent — a desktop app for macOS and Windows, with an open-source CLI beside it — whose daily check-in in the app earns free points to spend on its tasks, coding among them<br><sub>[verified 2026-12-04](https://mvalentsev.github.io/awesome-free-ai-coding/providers/minimax-code/)</sub>
 - **[CCode](https://ccode.si/)** 🧪 — Terminal coding agent with hosted model credits that renew on the Free plan.<br><sub>[verified 2026-12-04](https://mvalentsev.github.io/awesome-free-ai-coding/providers/ccode/)</sub>
@@ -232,7 +232,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[JZS Token](https://jzstoken.com)** (requires $1.5 top-up) — A temporary free model API with a dedicated key and prepaid account<br><sub>[verified 2026-12-04](https://mvalentsev.github.io/awesome-free-ai-coding/providers/jzstoken/) · [🔑 key](https://jzstoken.com/dashboard/keys)</sub>
 - **[CrowLLM (free models)](https://crowllm.com)** 🧪 — Free OpenAI-compatible Chat Completions with an account API key<br><sub>[verified 2026-11-30](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/) · [🔑 key](https://crowllm.com/keys)</sub>
 
-**🧠 Looking for one model in particular?** [The website's model index](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index) names all 153 model families on the list and everyone who serves each one free; the comparison is [under Start here](#-start-here). A model gets [a page of its own](https://mvalentsev.github.io/awesome-free-ai-coding/models/) once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion.
+**🧠 Looking for one model in particular?** [The website's model index](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index) names all 152 model families on the list and everyone who serves each one free; the comparison is [under Start here](#-start-here). A model gets [a page of its own](https://mvalentsev.github.io/awesome-free-ai-coding/models/) once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion.
 
 <details>
 <summary><b>🕰 What changed</b> — the last 5 registry events, and an <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a> of each new one</summary>
@@ -240,11 +240,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2026-12-04` | 🔄 Free models changed **[Devin Desktop (formerly Windsurf)](https://devin.ai/desktop)** | <sub>dropped swe-2-flash-medium</sub> |
 | `2026-12-04` | ➕ Added **[UncensoredLabs](https://uncensoredlabs.dev/)** | <sub>One-time signup credit for an OpenAI-compatible coding API</sub> |
 | `2026-12-03` | 🔄 Free models changed **[LLMTR](https://llmtr.com)** | <sub>added kimi-k3.1-pro, mark-1x-27b, sage-s2.1-flash</sub> |
 | `2026-12-03` | 🔄 Free models changed **[Kilo Code](https://kilo.ai)** | <sub>dropped flint-v1.0</sub> |
 | `2026-12-03` | 🔄 Free models changed **[OpenRouter (free models)](https://openrouter.ai)** | <sub>dropped flint-v1.0</sub> |
-| `2026-12-03` | 🔄 Free models changed **[Vercel AI Gateway](https://vercel.com/ai-gateway)** | <sub>dropped flint-v1.0</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 
