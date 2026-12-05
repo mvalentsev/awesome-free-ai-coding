@@ -42,7 +42,7 @@ from .pictures import (NARROW_UNTIL, Arc, Bar, Chart, Hero, chart_svg,
 # How a figure is put into words, shared with the checks that hold the
 # hand-written files to the same constants.
 from .words import clip, number, series, weeks
-from .page_catalog import catalog_index, catalog_words, family_condition, limits_text
+from .page_catalog import availability_words, catalog_index, catalog_words, family_condition, limits_text
 # The log a commit will be made on, and the map of the repository, which
 # CONTRIBUTING.md prints.
 from .gate import committed_log
@@ -495,7 +495,7 @@ def _departure(e: Entry) -> date:
     ordered by, latest first."""
     if e.delisted is not None:
         return e.delisted.on
-    return e.retired_on or e.last_verified
+    return e.retirement_date or e.last_verified
 
 
 def _archive(entries: list[Entry], today: date) -> list[Entry]:
@@ -1354,6 +1354,8 @@ def build_index(entries: list[Entry], today: date,
         "search_config": _search_config(entries),
         "entries": [
             {**e.model_dump(mode="json", exclude_none=True), "limits": limits_text(e),
+             "source_urls": e.primary_sources,
+             **({"retired_on": e.retirement_date.isoformat()} if e.retirement_date else {}),
              "models": [m.model_dump(mode="json", exclude_none=True) for m in
                         (e.models if is_archived(e, today) else
                          [*_ordered_models(e, scores), *(m for m in e.models if m.superseded_by)])],
@@ -1584,7 +1586,8 @@ def _site_client_configs(entries: list[Entry], today: date) -> dict[str, list[di
             "key_url": e.api.key_url or "", "env_var": env_var(e.id),
             "keyless": e.api.key_kind == "none", "public_key": e.api.public_key or "",
             "card": _card_words(e),
-            "limits": " ".join(filter(None, (quota_summary(e), e.limits))), "note": e.api.note,
+            "limits": " ".join(filter(None, (quota_summary(e), e.limits, availability_words(e)))),
+            "note": e.api.note,
             "notice": e.api.notice.text if e.api.notice else "",
         }
         if e.id in opencode:
@@ -2584,7 +2587,7 @@ def _evidence_section(e: Entry, blocked: bool) -> list[str]:
         if probe.catalog:
             how += f"; ids checked in {at(probe.catalog)}"
     out.append(how)
-    for u in e.source_urls:
+    for u in e.primary_sources:
         out.append(f"- Source: {at(u)}")
     return out
 
@@ -3490,7 +3493,7 @@ def _generated_on(root: Path, today: date) -> date:
 
 def _unpublished_retirement(entries: list[Entry], root: Path, today: date) -> bool:
     published_day = _generated_on(root, today)
-    return any(e.retired_on and published_day < e.retired_on <= today
+    return any((cutoff := e.retirement_date) and published_day < cutoff <= today
                and not is_archived(e, published_day) for e in entries)
 
 

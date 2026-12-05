@@ -3936,16 +3936,14 @@ entries:
   - https://docs.inceptionlabs.ai/resources/faq
   - https://docs.inceptionlabs.ai/get-started/models
   - https://docs.inceptionlabs.ai/get-started/rate-limits
-  - https://docs.inceptionlabs.ai/support/wind-down
   card_required: false
   offering: A one-time signup token balance on Mercury diffusion models, including
     the current Mercury 3 chat model and earlier chat and code-edit models
   limits: No payment details are required. The signup token balance is shared across
     all models, does not refill and is spent alongside the Free tier's per-minute
     traffic limits. After it, usage is pay-as-you-go at the model's current token
-    prices; a launch discount is not a separate free model. The Mercury API and platform
-    dashboard remain available through December 28, 2026; retrieve needed data before
-    the announced wind-down.
+    prices; a launch discount is not a separate free model. Retrieve any data you
+    need from the Mercury API or platform dashboard before the wind-down.
   quotas:
   - amount: 100000000.0
     unit: tokens
@@ -4058,7 +4056,10 @@ entries:
     machinery_keywords: []
   first_seen: '2026-08-14'
   last_verified: '2026-12-04'
-  retired_on: '2026-12-29'
+  available_through:
+    source: https://docs.inceptionlabs.ai/support/wind-down
+    quote: The service, including the Inception Platform dashboard, will remain fully
+      available through December 28, 2026.
   probe_failures: 0
   provisional: false
   rank: 90
@@ -11431,13 +11432,11 @@ entries:
   - https://www.merkium.nl/legal
   - https://www.merkium.nl/research/ganymede-1-1-technical-report
   card_required: false
-  offering: Independent model developer with a free OpenAI-compatible API and chat
-    service; current API models have no per-request or per-token charge
+  offering: Free OpenAI-compatible API access to Merkium's own listed models
   limits: Sign in and create a free API key in the Console; no card or billing step.
-    Space requests at least two seconds apart, including each step of a tool-call
-    round trip, and honor Retry-After on HTTP 429. The current models are advertised
-    as permanently free; later models may be paid. The public terms page is a review
-    draft without an effective date.
+    The spacing limit applies to each step of a tool-call round trip. Honor Retry-After
+    on HTTP 429. The pricing docs describe the listed Free models as permanently free.
+    The public terms page is a review draft without an effective date.
   quotas:
   - amount: 30.0
     unit: requests
@@ -11447,6 +11446,16 @@ entries:
     quote: On the free tier, the API allows 30 requests per minute per API key, enforced
       as one request every two seconds.
     value_phrase: 30 requests per minute per API key
+  - amount: 1.0
+    unit: requests
+    period: second
+    window: 2
+    rolling: true
+    scope: key
+    source: https://www.merkium.nl/docs/rate-limits
+    quote: 1 request every 2 seconds
+    value_phrase: 1 request
+    period_quote: 2 seconds
   free_part: models
   models:
   - family: ganymede-1.1
@@ -11477,14 +11486,8 @@ entries:
     - pluto-1.1-flash
     - pluto-1.1-pro
     note: Create a key in the Console API tab. Set the OpenAI-compatible base URL
-      verbatim; use /chat/completions for chat, streaming and tool calls. Model listing
-      also requires the key.
-    notice:
-      since: '2026-11-25'
-      text: The hosting service reports that the console and API are paused after
-        reaching the site's hosting usage limits. The pricing page still lists the
-        free offer.
-      url: https://chat.merkium.nl
+      verbatim and use /chat/completions for chat, streaming and tool calls. Use the
+      same key to check the current callable IDs in /models.
   data_use:
     trains: 'no'
     quote: Your conversations are never used to train, fine-tune or evaluate Merkium

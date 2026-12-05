@@ -784,7 +784,7 @@ async def test_a_catalog_condition_cannot_be_confirmed_by_an_unrelated_old_sourc
     respx.get(e.source_urls[0]).mock(return_value=httpx.Response(200, text="Gamma needs a paid plan."))
     respx.get(e.page_catalog.models[0].first_free.source).respond(200, text='Dated launch evidence')
     async with httpx.AsyncClient() as client:
-        missing, unread = await check_entries([e], client)
+        missing, unread = await check_entries([e], client, today=e.last_verified)
     assert unread == {}
     assert [(m.field, m.unverified) for m in missing] == [("page_catalog.conditions.plan.quote", False)]
 

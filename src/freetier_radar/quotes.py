@@ -147,6 +147,8 @@ def row_quotes(entry: Entry) -> list[tuple[str, str]]:
         found.append(("data_use.quote", entry.data_use.quote))
     if entry.remaining_free:
         found.append(("remaining_free.quote", entry.remaining_free.quote))
+    if entry.available_through:
+        found.append(('available_through.quote', entry.available_through.quote))
     for family, access in entry.model_access.items():
         if family not in entry.expired_models:
             found.append((f'model_access.{family}.quote', access.quote))
@@ -194,6 +196,8 @@ def row_quote_source(entry: Entry, field: str) -> str | None:
         return entry.api.opencode_output_sources[match[1]].source
     if field == "remaining_free.quote" and entry.remaining_free:
         return entry.remaining_free.source
+    if field == 'available_through.quote' and entry.available_through:
+        return entry.available_through.source
     if match := re.fullmatch(r"probe\.model_exclusions\[(\d+)\]\.quote", field):
         return entry.probe.model_exclusions[int(match[1])].source
     if (match := re.fullmatch(r"(?:api|client_lane)\.model_bindings\.(.+)\.quote", field)) and (lane := entry.api or entry.client_lane):
@@ -309,7 +313,7 @@ def row_urls(entry: Entry, page: str | None = None, *, historical_quotas: bool =
     """The row's sources, its probe's page — `page` where the probe follows an
     index to it, the endpoint otherwise — its catalog, the page its word on
     training is quoted from and the page that sets Codex up on its lane."""
-    urls = list(entry.source_urls) + [page or entry.probe.endpoint]
+    urls = [*entry.primary_sources, page or entry.probe.endpoint]
     if entry.api:
         urls.extend(router.source for mid, router in entry.api.free_routers.items() if mid in entry.api.model_ids)
     if entry.archive_review:

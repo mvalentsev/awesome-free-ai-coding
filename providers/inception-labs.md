@@ -3,7 +3,7 @@ layout: default
 title: 'Inception Labs (Mercury) free tier: limits, free models, verified 2026-12-04'
 description: A one-time signup token balance on Mercury diffusion models, including the current Mercury 3 chat model and earlier chat and code-edit models. No payment details are required. The signup token balance is shared across all models, does not refill and is spent alongside the Free tier's per-minute…
 permalink: /providers/inception-labs/
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-05
 crumb: Inception Labs (Mercury)
 ---
 
@@ -25,7 +25,9 @@ The free offer is a budget for model usage across the catalog. See Limits for it
 
 100,000,000 tokens once; 1,000 requests/minute; 1,000,000 input tokens/minute; 100,000 output tokens/minute per account
 
-No payment details are required. The signup token balance is shared across all models, does not refill and is spent alongside the Free tier's per-minute traffic limits. After it, usage is pay-as-you-go at the model's current token prices; a launch discount is not a separate free model. The Mercury API and platform dashboard remain available through December 28, 2026; retrieve needed data before the announced wind-down.
+No payment details are required. The signup token balance is shared across all models, does not refill and is spent alongside the Free tier's per-minute traffic limits. After it, usage is pay-as-you-go at the model's current token prices; a launch discount is not a separate free model. Retrieve any data you need from the Mercury API or platform dashboard before the wind-down.
+
+The vendor says the last day of availability is 2026-12-28.
 
 ## Where it is offered
 

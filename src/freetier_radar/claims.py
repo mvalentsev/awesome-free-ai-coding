@@ -31,7 +31,7 @@ from .history import EventType
 from .layout import BROWSE_PAGE, CI_WORKFLOW, INDEXNOW_WORKFLOW, MAP, PROJECT_FILE, Kind
 from .models import ApiInfo, ArchiveReview, CatalogCondition, Category, ClientLane, FreeAccess, RemainingFree, ModelBinding, ModelFamily, ModelLimits, ModelTableExclusion, Newcomer, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD, PageModel, Probe, ProseModelAccess, SessionEligibility, utc_today
 from .page_dates import MODIFIED
-from .models import (ANCHOR_PHRASE_WORDS, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAILURES,
+from .models import (ANCHOR_PHRASE_WORDS, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAILURES, AvailableThrough,
                      CODEX_LITELLM_PROFILE, Entry, NOTICE_HOLD_DAYS,
                      SOURCE_RECHECK_DAYS, TIMES_A_WEEK, WATCH_RECHECK_DAYS,
                      load_registry, probe_cron, probe_frequency)
@@ -791,6 +791,11 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           r"after (\w+) failed\s+probes in a row, or after (\d+) days without a passing probe",
           lambda root: (_word(ARCHIVE_AFTER_FAILURES), str(ARCHIVE_AFTER_DAYS)),
           "models.ARCHIVE_AFTER_FAILURES and ARCHIVE_AFTER_DAYS", generated=True),
+    Claim("CONTRIBUTING.md",
+          r"`(available_through)` reads the\s+inclusive date from its `(quote)` and rechecks the `(source)`",
+          lambda root: ("available_through", "quote", "source")
+          if ("available_through" in Entry.model_fields and {"quote", "source"} <= AvailableThrough.model_fields.keys()) else (),
+          "models.AvailableThrough, quotes.row_quotes and the inclusive expiry writer regression in tests/test_free_access.py"),
     Claim("CONTRIBUTING.md",
           r"scores within (\d+(?:\.\d+)?) points of the top\s+of the index, counting current models only,"
           r"\s+`strong` within (\d+(?:\.\d+)?)",

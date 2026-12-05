@@ -526,8 +526,8 @@ async def test_a_current_document_release_overrides_a_still_readable_old_allowan
     respx.get('https://vendor.example/old/limits.md').respond(200,text=q['quote'])
     respx.get('https://vendor.example/new/limits.md').respond(200,text='100 requests per hour per IP')
     async with httpx.AsyncClient() as client:
-        result=await probe_entry(client,e,attempts=1,backoff=0)
-        missing,_=await check_entries([e],client)
+        result=await probe_entry(client,e,attempts=1,backoff=0,today=e.last_verified)
+        missing,_=await check_entries([e],client,today=e.last_verified)
     assert result.status is ProbeStatus.STALE_IDS
     assert any(m.field=='quotas[0].quote' for m in missing)
 

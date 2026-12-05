@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Merkium free tier: limits, free models, verified 2026-12-04'
-description: 'Independent model developer with a free OpenAI-compatible API and chat service; current API models have no per-request or per-token charge. Free models: ceres-1.0, ceres-1.0-pro, ganymede-1.1, pluto-1.1-flash, pluto-1.1-pro, pluto-1.2-flash and 1 more. Sign in and create a free API key in the…'
+description: 'Free OpenAI-compatible API access to Merkium''s own listed models. Free models: ceres-1.0, ceres-1.0-pro, ganymede-1.1, pluto-1.1-flash, pluto-1.1-pro, pluto-1.2-flash and 1 more. Sign in and create a free API key in the Console; no card or billing step. The spacing limit applies to each step of a…'
 permalink: /providers/merkium/
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-05
 crumb: Merkium
 model_sort: true
 ---
@@ -14,11 +14,9 @@ model_sort: true
 
 🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-04 · [merkium.nl](https://www.merkium.nl) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
-> ⚠️ **Does not work as published since [2026-11-25](https://chat.merkium.nl).** The hosting service reports that the console and API are paused after reaching the site's hosting usage limits. The pricing page still lists the free offer.
-
 ## What you get
 
-Independent model developer with a free OpenAI-compatible API and chat service; current API models have no per-request or per-token charge
+Free OpenAI-compatible API access to Merkium's own listed models
 
 ## Free models
 
@@ -26,9 +24,9 @@ Independent model developer with a free OpenAI-compatible API and chat service; 
 
 ## Limits, in the vendor's words
 
-30 requests/minute per key
+30 requests/minute; 1 request/rolling 2 seconds per key
 
-Sign in and create a free API key in the Console; no card or billing step. Space requests at least two seconds apart, including each step of a tool-call round trip, and honor Retry-After on HTTP 429. The current models are advertised as permanently free; later models may be paid. The public terms page is a review draft without an effective date.
+Sign in and create a free API key in the Console; no card or billing step. The spacing limit applies to each step of a tool-call round trip. Honor Retry-After on HTTP 429. The pricing docs describe the listed Free models as permanently free. The public terms page is a review draft without an effective date.
 
 ## Where it is offered
 
@@ -43,7 +41,7 @@ What you send is not used to train models. In the vendor's words: “Your conver
 - Base URL: `https://chat.merkium.nl/api/v1`
 - Key: `MERKIUM_API_KEY` — get one at <https://chat.merkium.nl>
 - Callable ids: `ceres-1.0`, `ceres-1.0-pro`, `ganymede-1.1`, `pluto-1.1-flash`, `pluto-1.1-pro`, `pluto-1.2-flash`, `pluto-1.2-pro`
-- Note: Create a key in the Console API tab. Set the OpenAI-compatible base URL verbatim; use /chat/completions for chat, streaming and tool calls. Model listing also requires the key.
+- Note: Create a key in the Console API tab. Set the OpenAI-compatible base URL verbatim and use /chat/completions for chat, streaming and tool calls. Use the same key to check the current callable IDs in /models.
 
 Try it from your terminal with your key in `MERKIUM_API_KEY` — it goes from your machine to the vendor and nowhere else:
 

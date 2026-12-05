@@ -8,7 +8,7 @@ import time
 import traceback
 from collections.abc import Mapping
 from functools import partial
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 from typing import Callable
 
@@ -17,7 +17,7 @@ import yaml
 
 from .discovery import Evidence, fetch_page_texts, format_evidence, gather_evidence
 from .models import (utc_today, ANCHOR_PHRASE_WORDS, SOURCE_RECHECK_DAYS, WATCH_RECHECK_DAYS,
-                     FreePart, ProbeType, Entry, Source, Watched, prose_names,
+                     FreePart, ProbeType, Entry, Source, Watched, announcement_date, prose_names,
                      domain_of, is_anchor, is_archived, is_blocked, is_covered, is_source_current,
                      is_watch_current, known_domains, load_blocklist, load_dismissed,
                      load_registry, load_sources, load_watchlist, save_registry, site_of,
@@ -94,8 +94,6 @@ REFUSAL_REASON_CHARS = 200
 # A quote shorter than this is too weak to verify against a page.
 RETIREMENT_PAGE_CHARS = 2500
 MIN_QUOTE_CHARS = 25
-_RETIREMENT_DATE = re.compile(r"\b(?:\d{4}-\d{2}-\d{2}|(?:\d{1,2} [a-z]+|[a-z]+ \d{1,2},?) \d{4})\b")
-_RETIREMENT_DATE_FORMATS = ("%Y-%m-%d", "%d %B %Y", "%B %d %Y", "%d %b %Y", "%b %d %Y")
 
 # Only pages carrying one of these reach the LLM: every live page would cost tens
 # of thousands of tokens for a question that is almost always "no", and could
@@ -1113,18 +1111,6 @@ def _retirement_excerpt(text: str) -> str:
     return text[start:start + RETIREMENT_PAGE_CHARS]
 
 
-def _retirement_dates(quote: str) -> set[date]:
-    dates = set()
-    for match in _RETIREMENT_DATE.finditer(quote):
-        for fmt in _RETIREMENT_DATE_FORMATS:
-            try:
-                dates.add(datetime.strptime(match[0].replace(",", ""), fmt).date())
-            except ValueError:
-                continue
-            break
-    return dates
-
-
 def apply_retirements(entries: list[Entry], retire: list[dict],
                       pages: dict[str, str], rejected: list[str] | None = None) -> list[str]:
     """Set retired_on from a vendor's own shutdown announcement.
@@ -1138,12 +1124,11 @@ def apply_retirements(entries: list[Entry], retire: list[dict],
             continue
         entry = by_id.get(r.get("id"))
         quote = _flatten(str(r.get("quote", "")))
-        if entry is None or entry.retired_on is not None or len(quote) < MIN_QUOTE_CHARS:
+        if entry is None or entry.retirement_date is not None or len(quote) < MIN_QUOTE_CHARS:
             continue
         if not any(quote in _flatten(pages.get(url, "")) for url in entry.source_urls):
             continue
-        dates = _retirement_dates(quote)
-        when = next(iter(dates)) if len(dates) == 1 else None
+        when = announcement_date(quote)
         reported = r.get("retired_on")
         if when is None or (reported is not None and str(reported) != when.isoformat()):
             if rejected is not None:
@@ -1268,7 +1253,7 @@ def run_scout(llm, entries: list[Entry], failures: list[dict],
 
     # Sweep every live entry for a shutdown announcement, which the probe would
     # otherwise only notice on the day the free tier dies.
-    live = [e for e in entries if e.retired_on is None and e.delisted is None and e.source_urls]
+    live = [e for e in entries if e.retirement_date is None and e.delisted is None and e.source_urls]
     if live and within_budget("retirement sweep"):
         pages = page_fetcher([e.source_urls[0] for e in live])
         candidates = [e for e in live if _has_retirement_signal(pages.get(e.source_urls[0], ""))]

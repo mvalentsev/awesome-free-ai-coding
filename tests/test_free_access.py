@@ -379,6 +379,48 @@ def test_expiry_writer_archives_a_scheduled_shutdown_without_a_registry_edit(tmp
     assert render_repository(path, templates, tmp_path, now=cutoff, expire_only=True) is None
 
 
+def test_inclusive_availability_drives_copy_sources_and_expiry(tmp_path):
+    import json
+
+    from freetier_radar.history import load_history
+    from freetier_radar.quotes import row_quote_source, row_quotes, row_urls
+    from freetier_radar.render import render_repository
+
+    through = date(2026, 10, 4)
+    source = 'https://vendor.example/wind-down'
+    quote = 'The API is available through October 4, 2026.'
+    row = entry(available_through={'source': source, 'quote': quote})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [row])
+    before = path.read_bytes()
+    row = load_registry(path)[0]
+    assert ('available_through.quote', quote) in row_quotes(row)
+    assert row_quote_source(row, 'available_through.quote') == source
+    assert row_urls(row).count(source) == 1
+
+    templates = Path('templates')
+    page = tmp_path / 'providers/gateway.md'
+    config = tmp_path / 'configs/opencode.json'
+    index = tmp_path / 'index.json'
+    cutoff = datetime(2026, 10, 5, tzinfo=timezone.utc)
+    render_repository(path, templates, tmp_path, now=cutoff - timedelta(seconds=1))
+    assert f'last day of availability is {through.isoformat()}' in page.read_text()
+    assert page.read_text().count(source) == 1
+    assert 'gateway' in json.loads(config.read_bytes())['provider']
+    published = json.loads(index.read_bytes())['entries'][0]
+    assert published['retired_on'] == cutoff.date().isoformat()
+    assert published['source_urls'].count(source) == 1
+
+    render_repository(path, templates, tmp_path, now=cutoff, expire_only=True)
+    assert path.read_bytes() == before
+    assert 'gateway' not in json.loads(config.read_bytes())['provider']
+    assert '## Connect' not in page.read_text()
+    event = load_history(tmp_path / 'history.jsonl')[-1]
+    assert event.event.value == 'archived'
+    assert event.detail == f'vendor announced availability through {through.isoformat()}'
+    assert render_repository(path, templates, tmp_path, now=cutoff, expire_only=True) is None
+
+
 def test_client_defaults_choose_an_unfunded_id_even_if_the_paid_id_is_first():
     from freetier_radar.render import build_codex_profile, build_claude_code_sh
     row = entry(api={"base_url": "https://vendor.example/v1", "model_ids": ["preview", "steady"],

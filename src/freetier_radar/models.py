@@ -1662,6 +1662,63 @@ class Delisting(BaseModel):
         return value
 
 
+_ANNOUNCEMENT_DATE = re.compile(
+    r"\b(?:\d{4}-\d{2}-\d{2}|(?:\d{1,2} [a-z]+|[a-z]+ \d{1,2},?) \d{4})\b", re.I)
+_ANNOUNCEMENT_DATE_FORMATS = ("%Y-%m-%d", "%d %B %Y", "%B %d %Y", "%d %b %Y", "%b %d %Y")
+
+
+def announcement_date(quote: str) -> date | None:
+    """Return the one explicit date in the vendor's words, if unambiguous."""
+    dates = set()
+    for match in _ANNOUNCEMENT_DATE.finditer(' '.join(quote.split())):
+        for fmt in _ANNOUNCEMENT_DATE_FORMATS:
+            try:
+                dates.add(datetime.strptime(match[0].replace(',', ''), fmt).date())
+            except ValueError:
+                continue
+            break
+    return next(iter(dates)) if len(dates) == 1 else None
+
+
+class AvailableThrough(BaseModel):
+    """The vendor's inclusive last day of a whole offer."""
+
+    model_config = ConfigDict(extra='forbid')
+    source: str
+    quote: str = Field(min_length=12, max_length=SOURCE_TEXT_LIMIT)
+
+    @field_validator('source')
+    @classmethod
+    def _primary_source(cls, value: str) -> str:
+        if not valid_source_url(value):
+            raise ValueError('available_through.source needs an HTTPS source without credentials')
+        return value
+
+    @field_validator('quote')
+    @classmethod
+    def _one_date(cls, value: str) -> str:
+        if '...' in value or '…' in value or announcement_date(value) in (None, date.max):
+            raise ValueError('available_through.quote needs a complete source fragment with one explicit date')
+        return value
+
+    @property
+    def on(self) -> date:
+        on = announcement_date(self.quote)
+        assert on is not None  # The quote validator requires one date.
+        return on
+
+    @property
+    def first_inactive_day(self) -> date:
+        return self.on + timedelta(days=1)
+
+
+def retirement_date(retired_on: date | None, available_through: AvailableThrough | None) -> date | None:
+    if available_through is None:
+        return retired_on
+    cutoff = available_through.first_inactive_day
+    return min(retired_on, cutoff) if retired_on else cutoff
+
+
 # The provider pages that are no row's: providers/index.md and
 # providers/checked.md, beside a page per row named by its id.
 PROVIDERS_INDEX_PAGE = "index"
@@ -1697,6 +1754,7 @@ class Entry(BaseModel):
     first_seen: date
     last_verified: date
     retired_on: date | None = None  # vendor-announced shutdown; archives the row on that day
+    available_through: AvailableThrough | None = None
     delisted: Delisting | None = None  # taken off the list by a reviewer; archives the row
     archive_review: ArchiveReview | None = None  # manual judgment and its current primary sources
     # The row that holds this same service, where two rows named one: the id of
@@ -1756,10 +1814,19 @@ class Entry(BaseModel):
             return self.remaining_free
         return None
 
+    @property
+    def retirement_date(self) -> date | None:
+        return retirement_date(self.retired_on, self.available_through)
+
+    @property
+    def primary_sources(self) -> list[str]:
+        notice = self.available_through
+        return list(dict.fromkeys([*self.source_urls, notice.source])) if notice else self.source_urls
+
     @model_validator(mode="after")
     def _archive_review_describes_an_archived_row(self) -> Entry:
         if self.archive_review is not None:
-            archived_on = self.delisted.on if self.delisted else self.retired_on
+            archived_on = self.delisted.on if self.delisted else self.retirement_date
             if archived_on is None or self.archive_review.checked_on < archived_on:
                 raise ValueError('archive_review needs a row archived by that review date')
         return self
@@ -2457,7 +2524,7 @@ def withdrawal_rule(delisted: bool, retired_on: date | None, today: date) -> Arc
 def archive_rule(entry: Entry, today: date) -> ArchiveRule | None:
     """The first rule that archives the row, or None while it is live — the one
     ordering is_archived, is_archived_for_good and the Archive's wording read."""
-    if rule := withdrawal_rule(entry.delisted is not None, entry.retired_on, today):
+    if rule := withdrawal_rule(entry.delisted is not None, entry.retirement_date, today):
         return rule
     if entry.probe_failures >= ARCHIVE_AFTER_FAILURES:
         return ArchiveRule.FAILED

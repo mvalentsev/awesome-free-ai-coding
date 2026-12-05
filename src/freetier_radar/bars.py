@@ -30,8 +30,9 @@ import httpx
 import yaml
 
 from . import git
-from .models import (Entry, FreeAccess, FreePart, expire_entries, family_access, entry_id_family,
-                     id_access, is_archived, lane_ids, load_registry, withdrawal_rule)
+from .models import (AvailableThrough, Entry, FreeAccess, FreePart, expire_entries, family_access,
+                     entry_id_family, id_access, is_archived, lane_ids, load_registry,
+                     retirement_date, withdrawal_rule)
 from .prober import TIMEOUT, UA, free_list_dates
 from .words import weeks
 from .models import QUALIFICATION_DAYS as BAR_DAYS
@@ -49,7 +50,8 @@ def _published_lanes(rows: list, through: datetime) -> dict[tuple[str, str], str
         retired_on = row.get("retired_on")
         if isinstance(retired_on, str):
             retired_on = date.fromisoformat(retired_on)
-        if withdrawal_rule(row.get("delisted") is not None, retired_on, day):
+        available = AvailableThrough.model_validate(row['available_through']) if row.get('available_through') else None
+        if withdrawal_rule(row.get("delisted") is not None, retirement_date(retired_on, available), day):
             continue
         field = "api" if row.get("api") is not None else "client_lane"
         lane = row.get(field) or {}

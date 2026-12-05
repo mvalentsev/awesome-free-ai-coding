@@ -357,13 +357,19 @@ def catalog_words(catalog: PageCatalog, *, include_session: bool = True) -> str:
     return out + f" (source: {catalog.source})."
 
 
+def availability_words(entry: Entry) -> str:
+    if (notice := entry.available_through) and entry.retirement_date == notice.first_inactive_day:
+        return f'The vendor says the last day of availability is {notice.on.isoformat()}.'
+    return ''
+
+
 def limits_text(entry: Entry) -> str:
     from .quotas import quota_summary, structured_quotas
     summary = quota_summary(entry)
     catalog = entry.page_catalog
     derived_session = bool(catalog and any(q.get("quote") == catalog.limited_allowance
                                           for q in structured_quotas(entry)))
-    return "\n\n".join(t for t in (summary, entry.limits,
+    return "\n\n".join(t for t in (summary, entry.limits, availability_words(entry),
                                      catalog_words(catalog, include_session=not derived_session)
                                      if catalog else "") if t)
 

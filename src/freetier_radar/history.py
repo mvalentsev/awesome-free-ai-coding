@@ -99,6 +99,8 @@ def archive_reason(entry: Entry, today: date) -> str:
     if rule is ArchiveRule.DELISTED:
         return f"delisted on {entry.delisted.on.isoformat()}: {entry.delisted.reason}"
     if rule is ArchiveRule.RETIRED:
+        if (notice := entry.available_through) and entry.retirement_date == notice.first_inactive_day:
+            return f"vendor announced availability through {notice.on.isoformat()}"
         lane = entry.api or entry.client_lane
         scoped = lane.model_access if lane else entry.model_access
         empty = not lane.model_ids if lane else not entry.models

@@ -234,6 +234,10 @@ without linking it. Its id stays taken, since the id is its page's URL: a vendor
 that comes back is restored by removing `delisted`, and the scout reports a
 proposal under an archived row's id instead of dropping it.
 
+When a vendor states the last available day, `available_through` reads the
+inclusive date from its `quote` and rechecks the `source`. The next UTC day is
+the archive boundary. The published limits and archive reason keep the vendor's date.
+
 Returning a legacy row whose history ends in `removed` appends `restored`.
 Its original `first_seen` and the published history are preserved.
 
