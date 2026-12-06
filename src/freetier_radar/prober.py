@@ -2053,7 +2053,7 @@ def _check_page_keywords(resp: httpx.Response, entry: Entry) -> str | None:
     dead = dead_marker_hit(rendered)
     if dead is not None:
         return f'offer withdrawn: page says "{dead}"'
-    absent = [k for k in entry.probe.keywords if flatten(k) not in rendered]
+    absent = [k for k in entry.page_probe_keywords if flatten(k) not in rendered]
     whole = (flatten(resp.text)
              if absent or entry.probe.machinery_keywords else "")
     # Which half of the response lacked a keyword is what a runner-only failure

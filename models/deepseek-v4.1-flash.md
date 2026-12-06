@@ -3,7 +3,7 @@ layout: default
 title: 'deepseek-v4.1-flash free: 7 providers, limits and ids, provider probes 2026-12-04'
 description: deepseek-v4.1-flash is served free by opencode, NVIDIA NIM (build.nvidia.com), Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and…
 permalink: /models/deepseek-v4.1-flash/
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-06
 crumb: deepseek-v4.1-flash
 ---
 
@@ -112,7 +112,7 @@ OpenAI-compatible inference for coding agents from MoonMath, with a recurring Fr
 
 - Limits, in the vendor's words: Free plan: Daily usage allowance: amount not published; scope not published
 
-Reset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage packs. Inference passes through an EU gateway and runs in Europe or the US. Zro says it retains no request bodies and uses no requests or logs for training without separate explicit consent; account, billing and operational metadata are retained. Inference providers follow their own operational logging terms. Optional agent tools have separate prices.
+Reset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage packs. “Zro may retain request content and logs when you use this allowance.” The Terms exclude requests paid by a plan or usage pack from request-body retention, including paid requests made on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Account, billing and operational metadata are retained, and inference providers follow their own operational logging terms. Optional agent tools have separate prices.
 - Base URL: `https://zro.moonmath.ai/v1`
 - Key: `ZRO_API_KEY` — get one at <https://zro.moonmath.ai/get-started?plan=free>
 - Callable ids: `deepseek-v4.1-flash`

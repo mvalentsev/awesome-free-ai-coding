@@ -59,9 +59,15 @@ model_access:
 ```
 
 Model deadlines inherit a whole-offer initial payment recorded in `access`.
+For a callable promotion whose source quotes a UTC date without an hour,
+`until_date_quote` supplies `until` and is rechecked on its source. When the
+quote is on the directly probed page, omit the access source and leave the
+deadline out of `probe.keywords`. The registry retains the quote as the date
+source. Use an explicit `until` for a deadline with a time.
 For a minimum account balance, use `minimum_balance_usd` with a `balance_quote`
-from the same source. A balance floor can apply to a single model alongside an
-offer-wide top-up. Record each condition at its own scope.
+from the same source. For a model-specific quote containing one unambiguous USD
+amount, `balance_quote` supplies `minimum_balance_usd`. A balance floor can apply
+to a single model alongside an offer-wide top-up. Record each condition at its own scope.
 
 The expiry writer removes an ended ID from callable configurations and retains
 its deadline in `model_access` beside `ignored_ids`. A page-based or unpriced

@@ -104,8 +104,8 @@ def quotes_in(text: str) -> list[str]:
     return found
 
 
-def balance_accesses(entry: Entry) -> dict[str, FreeAccess]:
-    """The current balance requirements and their own sources, before inheritance."""
+def current_accesses(entry: Entry) -> dict[str, FreeAccess]:
+    """The current access conditions and their own sources, before inheritance."""
     accesses = {'access': entry.access}
     if entry.remaining_free:
         accesses['remaining_free.access'] = entry.remaining_free.access
@@ -119,7 +119,11 @@ def balance_accesses(entry: Entry) -> dict[str, FreeAccess]:
                         for name, access in entry.page_catalog.model_access.items() if name in active)
     accesses.update((f'model_access.{family}', access) for family, access in entry.model_access.items()
                     if family not in entry.expired_models)
-    return {field: access for field, access in accesses.items() if access and access.balance_quote}
+    return {field: access for field, access in accesses.items() if access}
+
+
+def balance_accesses(entry: Entry) -> dict[str, FreeAccess]:
+    return {field: access for field, access in current_accesses(entry).items() if access.balance_quote}
 
 
 def balance_changes(accesses: dict[str, FreeAccess], bodies: dict[str, str]) -> list[str]:
@@ -140,8 +144,10 @@ def row_quotes(entry: Entry) -> list[tuple[str, str]]:
     if entry.client_lane and entry.client_lane.note:
         fields.append(("client_lane.note", entry.client_lane.note))
     found = [(field, quote) for field, text in fields for quote in quotes_in(text)]
-    found.extend((f'{field}.balance_quote', access.balance_quote)
-                 for field, access in balance_accesses(entry).items())
+    found.extend((f'{field}.{attribute}', quote)
+                 for field, access in current_accesses(entry).items()
+                 for attribute in ('balance_quote', 'until_date_quote')
+                 if (quote := getattr(access, attribute)))
     # Quoted by construction, whatever its length: the page prints it in quotes.
     if entry.data_use:
         found.append(("data_use.quote", entry.data_use.quote))
@@ -186,8 +192,8 @@ def row_quote_source(entry: Entry, field: str) -> str | None:
         return entry.data_use.url
     if field == 'api.codex.quote' and entry.api and entry.api.codex:
         return entry.api.codex.source
-    if field.endswith('.balance_quote'):
-        return balance_accesses(entry)[field.removesuffix('.balance_quote')].source
+    if field.endswith(('.balance_quote', '.until_date_quote')):
+        return current_accesses(entry)[field.rsplit('.', 1)[0]].source
     if field.startswith('api.free_routers.') and field.endswith('.quote'):
         return entry.probe.endpoint
     if match := re.fullmatch(r'model_access\.(.+)\.(?:quote|deadline_quote)', field):
@@ -417,7 +423,7 @@ def checked_quotes(entry: Entry, by_url: dict[str, list[str]], incomplete: bool)
     for field, quote in row_quotes(entry):
         source = row_quote_source(entry, field)
         texts = by_url.get(source, []) if source else pages
-        if field == 'remaining_free.quote' or field.endswith('.balance_quote'):
+        if field == 'remaining_free.quote' or field.endswith(('.balance_quote', '.until_date_quote')):
             texts = texts[:1]
         found = quote_found(quote, texts)
         yield field, quote, found, source not in by_url if source else incomplete

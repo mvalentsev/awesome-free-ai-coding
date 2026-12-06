@@ -3,7 +3,7 @@ layout: default
 title: 'JZS Token free tier: limits, free models, verified 2026-12-04'
 description: A temporary free model API with a dedicated key and prepaid account. Credits do not expire and there is no monthly subscription. Any top-up fee is unpublished. The gateway forwards API content to upstream providers under their own policies; its no-content-storage statement covers the gateway…
 permalink: /providers/jzstoken/
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-06
 crumb: JZS Token
 ---
 
@@ -48,8 +48,7 @@ curl -s https://jzstoken.com/api/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://jzstoken.com/model-pricing/jzs-max-3.0>, anchored on `jzs-max-3.0`, `Free until Jan 31, 2027 (UTC)`, `Calls are billed at $0 during the promotion`
-- Source: <https://jzstoken.com/model-pricing/jzs-max-3.0>
+- Probe: the page at <https://jzstoken.com/model-pricing/jzs-max-3.0>, anchored on `jzs-max-3.0`, `Calls are billed at $0 during the promotion`, `Free until Jan 31, 2027 (UTC)`
 - Source: <https://jzstoken.com/docs/quick-start>
 - Source: <https://jzstoken.com/docs/faq>
 - Source: <https://jzstoken.com/terms>

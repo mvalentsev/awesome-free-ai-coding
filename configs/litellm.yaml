@@ -688,9 +688,9 @@ model_list:
     api_base: https://ai-gateway.vercel.sh/v1
     api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
     use_chat_completions_api: true
-- model_name: vercel-ai-gateway/reflection/beam-free
+- model_name: vercel-ai-gateway/stealth/tinsel-alpha
   litellm_params:
-    model: openai/reflection/beam-free
+    model: openai/stealth/tinsel-alpha
     api_base: https://ai-gateway.vercel.sh/v1
     api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
     use_chat_completions_api: true

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -5039,8 +5039,9 @@
         "https://vercel.com/docs/ai-gateway/openai-compat",
         "https://vercel.com/docs/ai-gateway/sdks-and-apis/anthropic-messages-api",
         "https://vercel.com/changelog/reflection-ai-beam-now-available-on-ai-gateway-for-free",
-        "https://vercel.com/ai-gateway/models/beam-free",
         "https://vercel.com/ai-gateway/models/beam",
+        "https://vercel.com/ai-gateway/models/beam-contributor",
+        "https://vercel.com/changelog/tinsel-alpha-is-now-available-in-stealth-for-free-on-ai-gateway",
         "https://reflection.ai/legal/terms-of-service",
         "https://reflection.ai/legal/privacy-policy",
         "https://vercel.com/changelog/minimax-m3-1-flash-now-available-on-ai-gateway-for-free",
@@ -5049,7 +5050,7 @@
       ],
       "card_required": true,
       "offering": "OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes",
-      "limits": "Gateway credit: $5/month per team\n\nFree credit rate limits: Requests allowance: amount not published (period not published); scope not published (Limits apply per model.)\n\nBeam launch offer: Usage allowance: amount not published (period not published); scope not published (The free route stops at the end of the launch offer; the end date and numerical allowance are unpublished.); for `reflection/beam-free`\n\nA team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Credit spends at provider list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, \"Every request needs one, including BYOK requests.\"",
+      "limits": "Gateway credit: $5/month per team\n\nFree credit rate limits: Requests allowance: amount not published (period not published); scope not published (Limits apply per model.)\n\nA team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Credit spends at provider list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, \"Every request needs one, including BYOK requests.\" The Beam launch offer has ended. Vercel lists a separate zero-priced Beam Contributor route under terms that say “Reflection may use prompts and outputs to improve its models.”",
       "quotas": [
         {
           "amount": 5.0,
@@ -5070,22 +5071,7 @@
           "condition_quote": "a lower limit per model",
           "source": "https://vercel.com/docs/ai-gateway/rate-limits",
           "quote": "this page describes behavior rather than fixed numbers",
-          "reviewed_on": "2026-11-25",
-          "amount": null,
-          "period": null
-        },
-        {
-          "unit": "usage",
-          "scope": "unspecified",
-          "label": "Beam launch offer",
-          "condition": "The free route stops at the end of the launch offer; the end date and numerical allowance are unpublished.",
-          "condition_quote": "The model will stop serving when the free offer ends",
-          "source": "https://vercel.com/changelog/reflection-ai-beam-now-available-on-ai-gateway-for-free",
-          "quote": "Beam is free to use for a limited time",
-          "model_ids": [
-            "reflection/beam-free"
-          ],
-          "reviewed_on": "2026-11-25",
+          "reviewed_on": "2026-12-06",
           "amount": null,
           "period": null
         }
@@ -5112,14 +5098,14 @@
           "nvidia/nemotron-3.5-lightning-free",
           "poolside/laguna-s-2.1-free",
           "stealth/glyph-cluster",
-          "reflection/beam-free",
+          "stealth/tinsel-alpha",
           "recursive/flint-v1.1"
         ],
         "model_bindings": {
-          "reflection/beam-free": {
+          "reflection/beam-contributor": {
             "family": "beam-1.0",
             "source": "https://ai-gateway.vercel.sh/v1/models",
-            "quote": "Beam 1.0 (Free)",
+            "quote": "Beam 1.0 Contributor",
             "read": "catalog"
           }
         },
@@ -5128,6 +5114,11 @@
           "convaiinnovations/laya",
           "convaiinnovations/laya-free",
           "reflection/beam",
+          "reflection/beam-contributor",
+          "fish-audio/s3-pro",
+          "fish-audio/s3-pro-free",
+          "fish-audio/transcribe-2-pro",
+          "scaledown/toolcall",
           "minimax/minimax-m3.1-flash",
           "baseten/elephant-1",
           "baseten/mammoth-1",
@@ -5135,7 +5126,8 @@
           "parallel/parallel-decisions-fast"
         ],
         "no_family_ids": [
-          "stealth/glyph-cluster"
+          "stealth/glyph-cluster",
+          "stealth/tinsel-alpha"
         ],
         "anthropic_base_url": "https://ai-gateway.vercel.sh",
         "codex": {
@@ -5143,7 +5135,7 @@
           "source": "https://vercel.com/docs/ai-gateway/coding-agents/openai-codex",
           "quote": "Point Codex at its own compatibility endpoint"
         },
-        "note": "Use the IDs listed here; a zero catalog price can depend on the provider and change after a promotion. For Beam, use reflection/beam-free: it stops when free access ends. The regular reflection/beam route can charge at provider rates. Reflection's terms and privacy policy apply. For Claude Code, set ANTHROPIC_BASE_URL=https://ai-gateway.vercel.sh and leave ANTHROPIC_API_KEY empty. Laguna Free is absent from the API catalog despite its zero-price model page; availability is unconfirmed."
+        "note": "Use the IDs listed here. Catalog pricing can depend on the provider and change after a promotion. For Claude Code, leave ANTHROPIC_API_KEY empty when using the Anthropic-format base above. Laguna Free is absent from the API catalog despite its zero-price model page, so availability is unconfirmed. “Tinsel Alpha does not support Zero Data Retention.”"
       },
       "data_use": {
         "trains": "opt-out",
@@ -5184,11 +5176,11 @@
           "nvidia/nemotron-3.5-lightning-free",
           "poolside/laguna-s-2.1-free",
           "stealth/glyph-cluster",
-          "reflection/beam-free",
+          "stealth/tinsel-alpha",
           "recursive/flint-v1.1"
         ],
         "what": "OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes",
-        "limits": "Gateway credit: $5/month per team\n\nFree credit rate limits: Requests allowance: amount not published (period not published); scope not published (Limits apply per model.)\n\nBeam launch offer: Usage allowance: amount not published (period not published); scope not published (The free route stops at the end of the launch offer; the end date and numerical allowance are unpublished.); for `reflection/beam-free`\n\nA team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Credit spends at provider list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, \"Every request needs one, including BYOK requests.\"",
+        "limits": "Gateway credit: $5/month per team\n\nFree credit rate limits: Requests allowance: amount not published (period not published); scope not published (Limits apply per model.)\n\nA team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Credit spends at provider list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, \"Every request needs one, including BYOK requests.\" The Beam launch offer has ended. Vercel lists a separate zero-priced Beam Contributor route under terms that say “Reflection may use prompts and outputs to improve its models.”",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -16015,7 +16007,7 @@
       ],
       "card_required": true,
       "offering": "OpenAI-compatible text-model API with a daily credit allowance on its $0 Free tier",
-      "limits": "Daily credits allowance: amount not published; 15 requests/minute; 20,000 tokens/minute; 20,000 tokens/day per account\n\nFree-tier API keys need payment-card verification. “The card is verified through Stripe and never charged.” The browser chat is available before API key activation (“Browser chat does not need it.”). The reset timezone is unpublished. Request and token ceilings apply separately from the credit balance; completions are billed at each model's price. An account and API key are required. The Terms call free use before purchase a courtesy that may be changed or withdrawn. Deleting a Free account within its first 30 days leaves signup IP, hashed email, email domain and signup date retained for the rest of that period to prevent allowance abuse.",
+      "limits": "Daily credits allowance: amount not published; 15 requests/minute; 20,000 tokens/minute; 20,000 tokens/day per account\n\nNew accounts activate Free API and browser chat access by verifying a payment card without a charge. Any credit top-up also activates the account. Aion says “Accounts created before verification became mandatory keep working without a card”. Verification is optional for those accounts. The credit reset time and timezone are unpublished. Request and token ceilings apply separately from the credit balance; completions are billed at each model's price. API requests require an account and a key. The Terms call free use before purchase a courtesy that may be changed or withdrawn. Deleting a Free account within its first 30 days leaves signup IP, hashed email, email domain and signup date retained for the rest of that period to prevent allowance abuse.",
       "quotas": [
         {
           "unit": "credits",
@@ -16023,7 +16015,7 @@
           "scope": "account",
           "source": "https://www.aionlabs.ai/pricing/",
           "quote": "A daily credit allowance to try agent jobs, the API, and browser chat.",
-          "reviewed_on": "2026-11-23",
+          "reviewed_on": "2026-12-06",
           "amount": null
         },
         {
@@ -16138,7 +16130,7 @@
         "endpoint": "https://www.aionlabs.ai/pricing/",
         "keywords": [
           "A daily credit allowance to try agent jobs, the API, and browser chat",
-          "API access is activated by verifying a payment card"
+          "A payment card is verified to activate it"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -16164,7 +16156,7 @@
           "aion-labs/aion-rp-llama-3.1-8b"
         ],
         "what": "OpenAI-compatible text-model API with a daily credit allowance on its $0 Free tier",
-        "limits": "Daily credits allowance: amount not published; 15 requests/minute; 20,000 tokens/minute; 20,000 tokens/day per account\n\nFree-tier API keys need payment-card verification. “The card is verified through Stripe and never charged.” The browser chat is available before API key activation (“Browser chat does not need it.”). The reset timezone is unpublished. Request and token ceilings apply separately from the credit balance; completions are billed at each model's price. An account and API key are required. The Terms call free use before purchase a courtesy that may be changed or withdrawn. Deleting a Free account within its first 30 days leaves signup IP, hashed email, email domain and signup date retained for the rest of that period to prevent allowance abuse.",
+        "limits": "Daily credits allowance: amount not published; 15 requests/minute; 20,000 tokens/minute; 20,000 tokens/day per account\n\nNew accounts activate Free API and browser chat access by verifying a payment card without a charge. Any credit top-up also activates the account. Aion says “Accounts created before verification became mandatory keep working without a card”. Verification is optional for those accounts. The credit reset time and timezone are unpublished. Request and token ceilings apply separately from the credit balance; completions are billed at each model's price. API requests require an account and a key. The Terms call free use before purchase a courtesy that may be changed or withdrawn. Deleting a Free account within its first 30 days leaves signup IP, hashed email, email domain and signup date retained for the rest of that period to prevent allowance abuse.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -17262,7 +17254,6 @@
       "category": "api-free-tier",
       "url": "https://zro.moonmath.ai",
       "source_urls": [
-        "https://zro.moonmath.ai/pricing",
         "https://zro.moonmath.ai/docs/models",
         "https://zro.moonmath.ai/docs/models/retired",
         "https://zro.moonmath.ai/docs/quickstart",
@@ -17274,7 +17265,7 @@
       ],
       "card_required": false,
       "offering": "OpenAI-compatible inference for coding agents from MoonMath, with a recurring Free plan on selected Flash models",
-      "limits": "Free plan: Daily usage allowance: amount not published; scope not published\n\nReset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage packs. Inference passes through an EU gateway and runs in Europe or the US. Zro says it retains no request bodies and uses no requests or logs for training without separate explicit consent; account, billing and operational metadata are retained. Inference providers follow their own operational logging terms. Optional agent tools have separate prices.",
+      "limits": "Free plan: Daily usage allowance: amount not published; scope not published\n\nReset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage packs. “Zro may retain request content and logs when you use this allowance.” The Terms exclude requests paid by a plan or usage pack from request-body retention, including paid requests made on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Account, billing and operational metadata are retained, and inference providers follow their own operational logging terms. Optional agent tools have separate prices.",
       "quotas": [
         {
           "unit": "usage",
@@ -17283,7 +17274,7 @@
           "label": "Free plan",
           "source": "https://zro.moonmath.ai/pricing",
           "quote": "Free daily usage on DeepSeek V4.1 Flash. Resets every day.",
-          "reviewed_on": "2026-11-22",
+          "reviewed_on": "2026-12-06",
           "amount": null
         }
       ],
@@ -17353,7 +17344,7 @@
           "deepseek-v4.1-flash"
         ],
         "what": "OpenAI-compatible inference for coding agents from MoonMath, with a recurring Free plan on selected Flash models",
-        "limits": "Free plan: Daily usage allowance: amount not published; scope not published\n\nReset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage packs. Inference passes through an EU gateway and runs in Europe or the US. Zro says it retains no request bodies and uses no requests or logs for training without separate explicit consent; account, billing and operational metadata are retained. Inference providers follow their own operational logging terms. Optional agent tools have separate prices.",
+        "limits": "Free plan: Daily usage allowance: amount not published; scope not published\n\nReset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage packs. “Zro may retain request content and logs when you use this allowance.” The Terms exclude requests paid by a plan or usage pack from request-body retention, including paid requests made on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Account, billing and operational metadata are retained, and inference providers follow their own operational logging terms. Optional agent tools have separate prices.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -18725,7 +18716,6 @@
       "category": "aggregator",
       "url": "https://jzstoken.com",
       "source_urls": [
-        "https://jzstoken.com/model-pricing/jzs-max-3.0",
         "https://jzstoken.com/docs/quick-start",
         "https://jzstoken.com/docs/faq",
         "https://jzstoken.com/terms",
@@ -18753,7 +18743,8 @@
             "source": "https://jzstoken.com/model-pricing/jzs-max-3.0",
             "minimum_balance_usd": 10.0,
             "balance_quote": "when your main balance is at least $10",
-            "until": "2027-01-31"
+            "until": "2027-01-31",
+            "until_date_quote": "Free until Jan 31, 2027 (UTC)"
           }
         },
         "no_family_ids": [
@@ -18774,7 +18765,6 @@
         "endpoint": "https://jzstoken.com/model-pricing/jzs-max-3.0",
         "keywords": [
           "jzs-max-3.0",
-          "Free until Jan 31, 2027 (UTC)",
           "Calls are billed at $0 during the promotion"
         ],
         "free_marker": "",

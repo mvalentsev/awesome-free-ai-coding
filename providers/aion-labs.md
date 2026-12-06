@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Aion Labs free tier: limits, free models, verified 2026-11-30'
-description: OpenAI-compatible text-model API with a daily credit allowance on its $0 Free tier. Free-tier API keys need payment-card verification. “The card is verified through Stripe and never charged.” The browser chat is available before API key activation (“Browser chat does not need it.”). The reset…
+description: OpenAI-compatible text-model API with a daily credit allowance on its $0 Free tier. New accounts activate Free API and browser chat access by verifying a payment card without a charge. Any credit top-up also activates the account. Aion says “Accounts created before verification became mandatory…
 permalink: /providers/aion-labs/
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-06
 crumb: Aion Labs
 ---
 
@@ -25,7 +25,7 @@ The free offer is a budget for model usage across the catalog. See Limits for it
 
 Daily credits allowance: amount not published; 15 requests/minute; 20,000 tokens/minute; 20,000 tokens/day per account
 
-Free-tier API keys need payment-card verification. “The card is verified through Stripe and never charged.” The browser chat is available before API key activation (“Browser chat does not need it.”). The reset timezone is unpublished. Request and token ceilings apply separately from the credit balance; completions are billed at each model's price. An account and API key are required. The Terms call free use before purchase a courtesy that may be changed or withdrawn. Deleting a Free account within its first 30 days leaves signup IP, hashed email, email domain and signup date retained for the rest of that period to prevent allowance abuse.
+New accounts activate Free API and browser chat access by verifying a payment card without a charge. Any credit top-up also activates the account. Aion says “Accounts created before verification became mandatory keep working without a card”. Verification is optional for those accounts. The credit reset time and timezone are unpublished. Request and token ceilings apply separately from the credit balance; completions are billed at each model's price. API requests require an account and a key. The Terms call free use before purchase a courtesy that may be changed or withdrawn. Deleting a Free account within its first 30 days leaves signup IP, hashed email, email domain and signup date retained for the rest of that period to prevent allowance abuse.
 
 ## Where it is offered
 
@@ -53,7 +53,7 @@ curl -s https://api.aionlabs.ai/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://www.aionlabs.ai/pricing/>, anchored on `A daily credit allowance to try agent jobs, the API, and browser chat`, `API access is activated by verifying a payment card`; ids checked in <https://api.aionlabs.ai/v1/models>
+- Probe: the page at <https://www.aionlabs.ai/pricing/>, anchored on `A daily credit allowance to try agent jobs, the API, and browser chat`, `A payment card is verified to activate it`; ids checked in <https://api.aionlabs.ai/v1/models>
 - Source: <https://www.aionlabs.ai/pricing/>
 - Source: <https://www.aionlabs.ai/docs/>
 - Source: <https://www.aionlabs.ai/docs/quickstart/>

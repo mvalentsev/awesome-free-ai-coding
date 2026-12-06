@@ -722,6 +722,15 @@ CODEX_LITELLM_PROFILE = "litellm"
 SOURCE_TEXT_LIMIT = 1200
 
 
+def quoted_usd_amount(quote: str) -> float | None:
+    values = re.findall(r'\$\s*([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)(?![\w,]|\.\d)', quote)
+    if len(values) == 1:
+        value = float(values[0].replace(',', ''))
+        if 0 < value < float('inf') and _numbers(quote) == {value}:
+            return value
+    return None
+
+
 class FreeAccess(BaseModel):
     """Conditions on free usage, not its token price; shared by offers and IDs."""
     model_config = ConfigDict(extra="forbid")
@@ -735,6 +744,7 @@ class FreeAccess(BaseModel):
     minimum_balance_usd: float | None = Field(default=None, gt=0, allow_inf_nan=False, strict=True)
     balance_quote: str = Field(default="", max_length=SOURCE_TEXT_LIMIT, exclude_if=lambda v: not v)
     until: datetime | date | None = None
+    until_date_quote: str = Field(default="", max_length=SOURCE_TEXT_LIMIT, exclude_if=lambda v: not v)
 
     @field_validator("source")
     @classmethod
@@ -777,6 +787,14 @@ class FreeAccess(BaseModel):
 
     @model_validator(mode="after")
     def _conditions_are_complete(self) -> FreeAccess:
+        if self.until_date_quote:
+            quote = self.until_date_quote
+            deadline = quoted_utc_deadline(quote)
+            if self.until is not None and self.until != deadline:
+                raise ValueError('until does not match until_date_quote')
+            self.until = deadline
+        if self.minimum_balance_usd is None and self.balance_quote:
+            self.minimum_balance_usd = quoted_usd_amount(self.balance_quote)
         if not self.payment_required and self.until is None:
             raise ValueError("access needs a payment condition or a free-until deadline")
         if bool(self.minimum_balance_usd) != bool(self.balance_quote) or (
@@ -1680,6 +1698,17 @@ def announcement_date(quote: str) -> date | None:
     return next(iter(dates)) if len(dates) == 1 else None
 
 
+def quoted_utc_deadline(quote: str) -> date:
+    utc = re.search(r' (?:UTC|\(UTC\))[.!]?$', ' '.join(quote.split()))
+    if utc and '…' not in quote and '...' not in quote:
+        value = utc.string[:utc.start()]
+        if any(match.end() == len(value) for match in _ANNOUNCEMENT_DATE.finditer(value)):
+            deadline = announcement_date(value)
+            if deadline is not None and deadline != date.max:
+                return deadline
+    raise ValueError('until_date_quote needs a complete source fragment ending in one UTC date without a time')
+
+
 class AvailableThrough(BaseModel):
     """The vendor's inclusive last day of a whole offer."""
 
@@ -1815,6 +1844,16 @@ class Entry(BaseModel):
         return None
 
     @property
+    def page_probe_keywords(self) -> list[str]:
+        """The primary page also supplies its callable promotions' quoted deadlines."""
+        lane = self.api or self.client_lane
+        if not lane or self.probe.follow:
+            return self.probe.keywords
+        deadlines = (access.until_date_quote for mid, access in lane.model_access.items()
+                     if mid in lane.model_ids and access.source == self.probe.endpoint and access.until_date_quote)
+        return list(dict.fromkeys([*self.probe.keywords, *deadlines]))
+
+    @property
     def retirement_date(self) -> date | None:
         return retirement_date(self.retired_on, self.available_through)
 
@@ -1863,6 +1902,27 @@ class Entry(BaseModel):
         probe = Probe.model_validate(data["probe"])
         bound = {family: {**condition, "source": probe.endpoint} for family, condition in inherited.items()}
         return {**data, "probe": probe, "model_access": access | bound}
+
+    @model_validator(mode="before")
+    @classmethod
+    def _inherited_callable_deadline_sources(cls, data):
+        if not isinstance(data, dict) or 'probe' not in data:
+            return data
+        for field in ('api', 'client_lane'):
+            lane = data.get(field)
+            if not isinstance(lane, dict) or not isinstance(access := lane.get('model_access'), dict):
+                continue
+            to_bind = {mid: condition for mid, condition in access.items()
+                       if mid in lane.get('model_ids', []) and isinstance(condition, dict)
+                       and condition.get('until_date_quote') and 'source' not in condition}
+            if not to_bind:
+                continue
+            probe = Probe.model_validate(data['probe'])
+            if probe.type is not ProbeType.PAGE_KEYWORDS or probe.follow:
+                raise ValueError('a quoted deadline needs an explicit source or a directly probed page')
+            bound = {mid: {**condition, 'source': probe.endpoint} for mid, condition in to_bind.items()}
+            data = {**data, 'probe': probe, field: {**lane, 'model_access': access | bound}}
+        return data
 
     @model_validator(mode="before")
     @classmethod
@@ -2735,6 +2795,14 @@ _RegistryDumper.add_representer(
 
 def _row_payload(e: Entry) -> dict:
     row = e.model_dump(mode="json", exclude_none=True)
+    for block in (row, row.get('api'), row.get('client_lane'), row.get('page_catalog')):
+        if block:
+            for access in block.get('model_access', {}).values():
+                if 'until_date_quote' in access:
+                    access.pop('until')
+                if ('balance_quote' in access and quoted_usd_amount(access['balance_quote'])
+                        == access['minimum_balance_usd']):
+                    access.pop('minimum_balance_usd')
     if (e.remaining_free and e.free_part == e.remaining_free.free_part and not (e.models or e.newcomers)
             and e.probe == e.remaining_free.offer_probe(e.probe.catalog)):
         # A continuing offer's source and anchor are edited in remaining_free.
@@ -2755,6 +2823,10 @@ def _row_payload(e: Entry) -> dict:
                 row["api"]["model_limits"][mid].pop("source", None)
     if lane := e.api or e.client_lane:
         field = "api" if e.api else "client_lane"
+        if e.probe.type is ProbeType.PAGE_KEYWORDS and not e.probe.follow:
+            for mid, access in lane.model_access.items():
+                if mid in lane.model_ids and access.until_date_quote and access.source == e.probe.endpoint:
+                    del row[field]['model_access'][mid]['source']
         for mid, binding in lane.model_bindings.items():
             if binding.read == "catalog" and binding.source == e.probe.model_catalog:
                 del row[field]["model_bindings"][mid]["source"]

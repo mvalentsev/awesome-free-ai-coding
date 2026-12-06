@@ -66,6 +66,9 @@ def test_detailed_access_labels_preserve_the_exact_deadline_precision():
     {**PAID, "source": "http://vendor.example/promo"},
     {**BALANCE, "balance_quote": "Calls are free when your balance is at least $20."},
     {**BALANCE, "balance_quote": ""},
+    {"source": PAID["source"], "until_date_quote": "Free until Oct 6, 2026 9 AM UTC"},
+    {"source": PAID["source"], "until": "2026-10-07", "until_date_quote": "Free until Oct 6, 2026 (UTC)"},
+    {"source": PAID["source"], "balance_quote": "Free above both $10 and $20"},
 ])
 def test_invalid_access_conditions_cannot_be_published(access):
     with pytest.raises(ValidationError):
@@ -96,6 +99,44 @@ def test_utc_calendar_deadline_keeps_its_date_and_expires_after_the_day(tmp_path
     assert current.api.model_ids == ["steady"]
     assert current.api.model_access["preview"].until == date(2026, 11, 30)
     assert "preview" not in build_opencode_config([current], after.date())["provider"]["gateway"]["models"]
+
+
+def test_published_utc_deadline_drives_the_probe_and_expiry(tmp_path):
+    from freetier_radar.models import expire_entries
+    from freetier_radar.prober import check_content
+    from freetier_radar.quotes import row_quote_source, row_quotes
+
+    source = 'https://vendor.example/promo'
+    quote = 'Free until Oct 6, 2026 (UTC)'
+    anchor = 'Calls are billed at $0 during the promotion'
+    row = entry(api={'base_url': 'https://vendor.example/v1', 'model_ids': ['steady', 'preview'],
+                     'model_access': {'preview': {'until_date_quote': quote, 'balance_quote': BALANCE_QUOTE}}},
+                probe={'type': 'page-keywords', 'endpoint': source, 'keywords': [anchor]})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [row])
+    stored = path.read_text()
+    assert 'until:' not in stored and 'minimum_balance_usd:' not in stored
+    assert stored.count(source) == 1
+    [row] = load_registry(path)
+    assert row.api.model_access['preview'].until == date(2026, 10, 6)
+    assert row.api.model_access['preview'].minimum_balance_usd == 10
+    field = 'api.model_access.preview.until_date_quote'
+    assert (field, quote) in row_quotes(row)
+    assert row_quote_source(row, field) == source
+
+    correct = httpx.Response(200, text=f'<p>{anchor}</p><p>{quote}</p>')
+    moved = httpx.Response(200, text=f'<p>{anchor}</p><p>{quote.replace("Oct 6", "Oct 7")}</p>')
+    assert check_content(correct, row) is None
+    assert quote in check_content(moved, row)
+    cutoff = datetime(2026, 10, 7, tzinfo=timezone.utc)
+    assert expire_entries([row], cutoff - timedelta(seconds=1))[0].api.model_ids == ['steady', 'preview']
+    ended = expire_entries([row], cutoff)[0]
+    assert ended.api.model_ids == ['steady']
+    assert check_content(moved, ended) is None
+    assert (field, quote) not in row_quotes(ended)
+    assert build_index([row], DAY)['entries'][0]['api']['model_access']['preview']['until'] == '2026-10-06'
+    save_registry(path, [ended])
+    assert load_registry(path)[0].api.model_access['preview'].source == source
 
 
 def test_utc_calendar_deadline_archives_a_sole_promotion_with_the_right_reason():
