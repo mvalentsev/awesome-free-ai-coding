@@ -63,7 +63,10 @@ For a callable promotion whose source quotes a UTC date without an hour,
 `until_date_quote` supplies `until` and is rechecked on its source. When the
 quote is on the directly probed page, omit the access source and leave the
 deadline out of `probe.keywords`. The registry retains the quote as the date
-source. Use an explicit `until` for a deadline with a time.
+source. `until_time_quote` supplies `until` for a source with an explicit date,
+24-hour time and zone. The scheduled probe checks the quote independently of
+model identity. Omit the access source when the quote uses the same page as
+its model binding. Use an explicit `until` for a source with a different format.
 For a minimum account balance, use `minimum_balance_usd` with a `balance_quote`
 from the same source. For a model-specific quote containing one unambiguous USD
 amount, `balance_quote` supplies `minimum_balance_usd`. A balance floor can apply

@@ -657,10 +657,14 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           lambda root: ('until_date_quote', 'until')
           if {'until_date_quote', 'until'} <= FreeAccess.model_fields.keys() else (),
           "models.FreeAccess and Entry.page_probe_keywords; HTTP and expiry regression in tests/test_free_access.py"),
+    Claim("CONTRIBUTING.md", r'`(until_time_quote)` supplies `(until)` for a source with an explicit date',
+          lambda root: ('until_time_quote', 'until')
+          if {'until_time_quote', 'until'} <= FreeAccess.model_fields.keys() else (),
+          "models.FreeAccess and quotes.access_quotes; catalog probe and expiry regression in tests/test_free_access.py"),
     Claim("CONTRIBUTING.md", r"For a minimum account balance, use `(minimum_balance_usd)` with a `(balance_quote)`",
           lambda root: tuple(key for key in FreeAccess.model_fields
                              if key in ('minimum_balance_usd', 'balance_quote')),
-          "models.FreeAccess and quotes.balance_accesses; source and client controls in tests/test_free_access.py"),
+          "models.FreeAccess and quotes.access_quotes; source and client controls in tests/test_free_access.py"),
     Claim("CONTRIBUTING.md", r'`(balance_quote)` supplies `(minimum_balance_usd)`',
           lambda root: ('balance_quote', 'minimum_balance_usd')
           if {'balance_quote', 'minimum_balance_usd'} <= FreeAccess.model_fields.keys() else (),

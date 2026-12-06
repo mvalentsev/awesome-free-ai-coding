@@ -745,6 +745,7 @@ class FreeAccess(BaseModel):
     balance_quote: str = Field(default="", max_length=SOURCE_TEXT_LIMIT, exclude_if=lambda v: not v)
     until: datetime | date | None = None
     until_date_quote: str = Field(default="", max_length=SOURCE_TEXT_LIMIT, exclude_if=lambda v: not v)
+    until_time_quote: str = Field(default="", max_length=SOURCE_TEXT_LIMIT, exclude_if=lambda v: not v)
 
     @field_validator("source")
     @classmethod
@@ -787,11 +788,14 @@ class FreeAccess(BaseModel):
 
     @model_validator(mode="after")
     def _conditions_are_complete(self) -> FreeAccess:
-        if self.until_date_quote:
-            quote = self.until_date_quote
-            deadline = quoted_utc_deadline(quote)
+        if self.until_date_quote and self.until_time_quote:
+            raise ValueError("a free deadline needs one source quote")
+        if self.until_date_quote or self.until_time_quote:
+            field = "until_time_quote" if self.until_time_quote else "until_date_quote"
+            deadline = (quoted_time_deadline(self.until_time_quote) if self.until_time_quote
+                        else quoted_utc_deadline(self.until_date_quote))
             if self.until is not None and self.until != deadline:
-                raise ValueError('until does not match until_date_quote')
+                raise ValueError(f"until does not match {field}")
             self.until = deadline
         if self.minimum_balance_usd is None and self.balance_quote:
             self.minimum_balance_usd = quoted_usd_amount(self.balance_quote)
@@ -1709,6 +1713,25 @@ def quoted_utc_deadline(quote: str) -> date:
     raise ValueError('until_date_quote needs a complete source fragment ending in one UTC date without a time')
 
 
+# TRT is Türkiye's UTC+03:00 time. Require the zone and clock in the quote.
+_DEADLINE_ZONES = {"UTC": timezone.utc, "TRT": timezone(timedelta(hours=3))}
+
+
+def quoted_time_deadline(quote: str) -> datetime:
+    text = " ".join(quote.split())
+    clock = re.search(r",? ([0-9]{2}):([0-9]{2}) \(([A-Z]+)\)[.!]?$", text)
+    if clock and "…" not in quote and "..." not in quote:
+        day_text = text[:clock.start()]
+        if any(match.end() == len(day_text) for match in _ANNOUNCEMENT_DATE.finditer(day_text)):
+            day = announcement_date(day_text)
+            zone = _DEADLINE_ZONES.get(clock[3])
+            hour, minute = int(clock[1]), int(clock[2])
+            valid_clock = hour < 24 and minute < 60 or (hour, minute) == (24, 0)
+            if day is not None and zone is not None and valid_clock and (day != date.max or hour < 24):
+                return datetime.combine(day, time.min, zone) + timedelta(hours=hour, minutes=minute)
+    raise ValueError("until_time_quote needs a complete source fragment ending in one date, 24-hour time and zone")
+
+
 class AvailableThrough(BaseModel):
     """The vendor's inclusive last day of a whole offer."""
 
@@ -1912,6 +1935,18 @@ class Entry(BaseModel):
             lane = data.get(field)
             if not isinstance(lane, dict) or not isinstance(access := lane.get('model_access'), dict):
                 continue
+            bindings = lane.get('model_bindings') or {}
+            bound = {}
+            for mid, condition in access.items():
+                if not isinstance(condition, dict) or 'source' in condition:
+                    continue
+                binding = bindings.get(mid)
+                if condition.get('until_time_quote') and isinstance(binding, dict) and binding.get('source'):
+                    bound[mid] = {**condition, 'source': binding['source']}
+            if bound:
+                access = access | bound
+                lane = {**lane, 'model_access': access}
+                data = {**data, field: lane}
             to_bind = {mid: condition for mid, condition in access.items()
                        if mid in lane.get('model_ids', []) and isinstance(condition, dict)
                        and condition.get('until_date_quote') and 'source' not in condition}
@@ -2798,7 +2833,7 @@ def _row_payload(e: Entry) -> dict:
     for block in (row, row.get('api'), row.get('client_lane'), row.get('page_catalog')):
         if block:
             for access in block.get('model_access', {}).values():
-                if 'until_date_quote' in access:
+                if 'until_date_quote' in access or 'until_time_quote' in access:
                     access.pop('until')
                 if ('balance_quote' in access and quoted_usd_amount(access['balance_quote'])
                         == access['minimum_balance_usd']):
@@ -2830,6 +2865,8 @@ def _row_payload(e: Entry) -> dict:
         for mid, binding in lane.model_bindings.items():
             if binding.read == "catalog" and binding.source == e.probe.model_catalog:
                 del row[field]["model_bindings"][mid]["source"]
+            elif (access := lane.model_access.get(mid)) and access.until_time_quote and access.source == binding.source:
+                del row[field]['model_access'][mid]['source']
     if e.page_catalog:
         if e.models != e.page_catalog.published() or e.newcomers != e.page_catalog.waiting():
             raise ValueError("page_catalog derived models/newcomers diverged before saving")

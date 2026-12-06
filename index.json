@@ -1814,7 +1814,6 @@
           "nvidia/nemotron-3.5-super-vl:free",
           "liquid/lfm-3-1.7b:free",
           "baidu/ernie-5.5-flash-preview:free",
-          "reflection/beam-free",
           "particle-ai/particle-1:free",
           "recursive/flint-v1.1:free"
         ],
@@ -1824,10 +1823,10 @@
             "source": "https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/modelcard",
             "quote": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4"
           },
-          "reflection/beam-free": {
+          "reflection/beam-contributor": {
             "family": "beam-1.0",
             "source": "https://api.kilo.ai/api/gateway/models",
-            "quote": "Beam 1.0 (Free)",
+            "quote": "Beam 1.0 Contributor",
             "read": "catalog"
           }
         },
@@ -1865,6 +1864,7 @@
           }
         },
         "ignored_ids": [
+          "reflection/beam-contributor",
           "nvidia/nemotron-3.5-content-safety:free",
           "inclusionai/ling-3.1-flash-1019-free",
           "thinkingmachines/inkling-small:free",
@@ -1882,7 +1882,7 @@
         "codex": {
           "base_url": "https://api.kilo.ai/api/gateway"
         },
-        "note": "Use free IDs without a key; metered IDs require sign-in. kilo-auto/free and openrouter/free choose a free model automatically. LiquidAI advises against agentic coding with the listed LFM models."
+        "note": "Use free IDs without a key; metered IDs require sign-in. kilo-auto/free and openrouter/free choose a free model automatically. LiquidAI advises against agentic coding with the listed LFM models. Beam 1.0 Contributor has separate terms. “Reflection may use prompts and outputs to improve its models.”"
       },
       "data_use": {
         "trains": "yes",
@@ -1948,7 +1948,6 @@
           "nvidia/nemotron-3.5-super-vl:free",
           "liquid/lfm-3-1.7b:free",
           "baidu/ernie-5.5-flash-preview:free",
-          "reflection/beam-free",
           "particle-ai/particle-1:free",
           "recursive/flint-v1.1:free"
         ],
@@ -9243,7 +9242,7 @@
             "nvidia/nemotron-3-ultra-550b-a55b",
             "qwen/qwen3.8-27b-free"
           ],
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-06",
           "amount": null
         },
         {
@@ -9256,7 +9255,7 @@
           "model_ids": [
             "nvidia/nemotron-3.5-super-vl-free"
           ],
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-06",
           "amount": null
         },
         {
@@ -9265,13 +9264,13 @@
           "scope": "unspecified",
           "label": "LFM3",
           "condition": "Input and output count together; does not renew; can end early if the free allocation runs out",
-          "condition_quote": "LFM3-1.7B (Ücretsiz), Liquid AI'nin 1,7 milyar parametreli dil modelinin 30 Aralık 2026 23:59'a (TSİ) kadar ücretsiz sunulan sürümüdür; ücretsiz kullanım için ayrılan kota daha önce biterse o tarihten önce kapanır.",
+          "condition_quote": "ücretsiz kullanım için ayrılan kota daha önce biterse o tarihten önce kapanır.",
           "source": "https://llmtr.com/models/liquid/lfm3-1.7b-free",
           "quote": "Ücretsiz kullanım bir hakla sınırlıdır; hak girdi ve çıktıyı birlikte sayar ve dönem içinde yenilenmez.",
           "model_ids": [
             "liquid/lfm3-1.7b-free"
           ],
-          "reviewed_on": "2026-11-13",
+          "reviewed_on": "2026-12-06",
           "amount": null
         },
         {
@@ -9279,13 +9278,13 @@
           "scope": "account-model",
           "label": "Parallel",
           "condition": "20,000 characters across all messages; no tool calling; can end early if the free allocation runs out",
-          "condition_quote": "Parallel (Ücretsiz), soruyu canlı web'de araştırıp kaynaklarıyla yanıtlayan modelin 4 Ocak 2027 23:59'a (TSİ) kadar ücretsiz sunulan sürümüdür; ücretsiz kullanım için ayrılan kota daha önce biterse o tarihten önce kapanır. Hesap başına ücretsiz kullanım sınırlıdır.",
+          "condition_quote": "ücretsiz kullanım için ayrılan kota daha önce biterse o tarihten önce kapanır. Hesap başına ücretsiz kullanım sınırlıdır.",
           "source": "https://llmtr.com/models/parallel/parallel-free",
           "quote": "Yalnızca metin kabul eder; mesajlar toplam 20.000 karakteri geçemez. Araç çağrısı yoktur.",
           "model_ids": [
             "parallel/parallel-free"
           ],
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-06",
           "amount": null,
           "period": null
         }
@@ -9348,17 +9347,17 @@
           "saanora/mark-1x-27b-free": {
             "family": "mark-1x-27b",
             "source": "https://llmtr.com/en/models/saanora/mark-1x-27b-free",
-            "quote": "Mark 1x-27B is free until 7 December 2026, 24:00 (TRT)"
+            "quote": "Canonical ID saanora/mark-1x-27b-free"
           },
           "moonshot/kimi-k3.1-pro-free": {
             "family": "kimi-k3.1-pro",
             "source": "https://llmtr.com/en/models/moonshot/kimi-k3.1-pro-free",
-            "quote": "the free version of Moonshot AI's Kimi K3.1 Pro until 14 December 2026, 23:59 (TRT)"
+            "quote": "Canonical ID moonshot/kimi-k3.1-pro-free"
           },
           "internlm/sage-s2.1-flash-free": {
             "family": "sage-s2.1-flash",
             "source": "https://llmtr.com/en/models/internlm/sage-s2.1-flash-free",
-            "quote": "It is free until 31 December 2026, 24:00 (TRT)"
+            "quote": "Canonical ID internlm/sage-s2.1-flash-free"
           }
         },
         "model_access": {
@@ -9466,15 +9465,18 @@
           },
           "saanora/mark-1x-27b-free": {
             "source": "https://llmtr.com/en/models/saanora/mark-1x-27b-free",
-            "until": "2026-12-08T00:00:00+03:00"
+            "until": "2026-12-08T00:00:00+03:00",
+            "until_time_quote": "Mark 1x-27B is free until 7 December 2026, 24:00 (TRT)"
           },
           "moonshot/kimi-k3.1-pro-free": {
             "source": "https://llmtr.com/en/models/moonshot/kimi-k3.1-pro-free",
-            "until": "2026-12-14T23:59:00+03:00"
+            "until": "2026-12-14T23:59:00+03:00",
+            "until_time_quote": "the free version of Moonshot AI's Kimi K3.1 Pro until 14 December 2026, 23:59 (TRT)"
           },
           "internlm/sage-s2.1-flash-free": {
             "source": "https://llmtr.com/en/models/internlm/sage-s2.1-flash-free",
-            "until": "2027-01-01T00:00:00+03:00"
+            "until": "2027-01-01T00:00:00+03:00",
+            "until_time_quote": "It is free until 31 December 2026, 24:00 (TRT)"
           }
         },
         "model_limits": {

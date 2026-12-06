@@ -122,18 +122,29 @@ def current_accesses(entry: Entry) -> dict[str, FreeAccess]:
     return {field: access for field, access in accesses.items() if access}
 
 
-def balance_accesses(entry: Entry) -> dict[str, FreeAccess]:
-    return {field: access for field, access in current_accesses(entry).items() if access.balance_quote}
+ACCESS_QUOTE_LABELS = {
+    'balance_quote': 'minimum balance',
+    'until_date_quote': 'deadline',
+    'until_time_quote': 'deadline',
+}
 
 
-def balance_changes(accesses: dict[str, FreeAccess], bodies: dict[str, str]) -> list[str]:
+def access_quotes(entry: Entry):
+    for field, access in current_accesses(entry).items():
+        for attribute in ACCESS_QUOTE_LABELS:
+            if quote := getattr(access, attribute):
+                yield field, attribute, access.source, quote
+
+
+def access_quote_changes(checks, bodies: dict[str, str]) -> list[str]:
     notes = []
-    for field, access in accesses.items():
-        body = bodies.get(access.source)
+    for field, attribute, source, quote in checks:
+        body = bodies.get(source)
+        label = ACCESS_QUOTE_LABELS[attribute]
         if body is None:
-            notes.append(f'{field}: minimum balance source unreadable')
-        elif not quote_found(access.balance_quote, page_texts(body)[:1]):
-            notes.append(f'{field}: minimum balance source quote missing or changed')
+            notes.append(f'{field}: {label} source unreadable')
+        elif not quote_found(quote, page_texts(body)[:1]):
+            notes.append(f'{field}: {label} source quote missing or changed')
     return notes
 
 
@@ -144,10 +155,7 @@ def row_quotes(entry: Entry) -> list[tuple[str, str]]:
     if entry.client_lane and entry.client_lane.note:
         fields.append(("client_lane.note", entry.client_lane.note))
     found = [(field, quote) for field, text in fields for quote in quotes_in(text)]
-    found.extend((f'{field}.{attribute}', quote)
-                 for field, access in current_accesses(entry).items()
-                 for attribute in ('balance_quote', 'until_date_quote')
-                 if (quote := getattr(access, attribute)))
+    found.extend((f'{field}.{attribute}', quote) for field, attribute, _, quote in access_quotes(entry))
     # Quoted by construction, whatever its length: the page prints it in quotes.
     if entry.data_use:
         found.append(("data_use.quote", entry.data_use.quote))
@@ -192,8 +200,9 @@ def row_quote_source(entry: Entry, field: str) -> str | None:
         return entry.data_use.url
     if field == 'api.codex.quote' and entry.api and entry.api.codex:
         return entry.api.codex.source
-    if field.endswith(('.balance_quote', '.until_date_quote')):
-        return current_accesses(entry)[field.rsplit('.', 1)[0]].source
+    scope, _, attribute = field.rpartition('.')
+    if attribute in ACCESS_QUOTE_LABELS:
+        return current_accesses(entry)[scope].source
     if field.startswith('api.free_routers.') and field.endswith('.quote'):
         return entry.probe.endpoint
     if match := re.fullmatch(r'model_access\.(.+)\.(?:quote|deadline_quote)', field):
@@ -220,7 +229,7 @@ def row_quote_source(entry: Entry, field: str) -> str | None:
 def prose_model_access_changes(entry: Entry, bodies: dict[str, str]) -> list[str]:
     return [field + ': source quote missing or changed'
             for field, quote in row_quotes(entry) if field.startswith('model_access.')
-            and not field.endswith('.balance_quote')
+            and field.rsplit('.', 1)[-1] not in ACCESS_QUOTE_LABELS
             and not quote_found(quote, page_texts(bodies.get(row_quote_source(entry, field), '')))]
 
 
@@ -423,7 +432,7 @@ def checked_quotes(entry: Entry, by_url: dict[str, list[str]], incomplete: bool)
     for field, quote in row_quotes(entry):
         source = row_quote_source(entry, field)
         texts = by_url.get(source, []) if source else pages
-        if field == 'remaining_free.quote' or field.endswith(('.balance_quote', '.until_date_quote')):
+        if field == 'remaining_free.quote' or field.rsplit('.', 1)[-1] in ACCESS_QUOTE_LABELS:
             texts = texts[:1]
         found = quote_found(quote, texts)
         yield field, quote, found, source not in by_url if source else incomplete

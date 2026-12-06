@@ -169,9 +169,6 @@
             "output": 921600
           }
         },
-        "reflection/beam-free": {
-          "name": "reflection/beam-free"
-        },
         "particle-ai/particle-1:free": {
           "name": "particle-ai/particle-1:free",
           "limit": {
