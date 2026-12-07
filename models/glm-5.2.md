@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'glm-5.2 free: 4 providers, limits and ids, provider probes 2026-12-04'
+title: 'glm-5.2 free: 4 providers, limits and ids, provider probes 2026-12-07'
 description: glm-5.2 is served free by AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international), Regolo AI and AtomCode. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-5.2/
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-07
 crumb: glm-5.2
 ---
 
@@ -11,7 +11,7 @@ crumb: glm-5.2
 
 # Where glm-5.2 is free
 
-**4 rows on the list serve `glm-5.2` free:** AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international), Regolo AI and AtomCode. None asks for a card. The providers' last scheduled probes were on 2026-12-04; their offers are rechecked twice a week.
+**4 rows on the list serve `glm-5.2` free:** AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international), Regolo AI and AtomCode. None asks for a card. The providers' last scheduled probes were on 2026-12-07; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: glm-5.2
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-04 · listed since 2026-09-25
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-07 · listed since 2026-09-25
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
@@ -44,7 +44,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 ### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
 
-🔌 LLM APIs with free tier · no card · not offered in mainland China · last probe 2026-12-04 · listed since 2026-09-30
+🔌 LLM APIs with free tier · no card · not offered in mainland China · last probe 2026-12-07 · listed since 2026-09-30
 
 Model-specific free token grants in Singapore, typically one million tokens valid for 90 days; some models retain only previously issued allowances; OpenAI-compatible
 
@@ -66,7 +66,7 @@ Free token grants apply in Singapore (international), independently per model an
 
 ### [Regolo AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/regolo/)
 
-🎁 Trials (no card when possible) · no card · last probe 2026-12-04 · listed since 2026-09-22
+🎁 Trials (no card when possible) · no card · last probe 2026-12-07 · listed since 2026-09-22
 
 EU (Italian) zero-retention inference; a month of full model access on a daily token allowance, no card
 
@@ -86,7 +86,7 @@ EU (Italian) zero-retention inference; a month of full model access on a daily t
 
 ### [AtomCode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/atomcode/)
 
-🎁 Trials (no card when possible) · no card · last probe 2026-12-04 · listed since 2026-10-12
+🎁 Trials (no card when possible) · no card · last probe 2026-12-07 · listed since 2026-10-12
 
 Open-source terminal coding agent from AtomGit, the code host run by CSDN and the Open Atom Foundation, whose sign-in claims a free 30-day coding plan, its quota counted in five-hour windows and its claims capped at a thousand a day
 
@@ -107,8 +107,7 @@ Claimed Lite lasts 30 days; claims have a platform-wide pool of 1,000 slots per 
 
 ## Related models
 
-- [`glm-5.3`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3/) — free at AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international) and ZCode (Z.ai)
-- [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/) — free at NVIDIA NIM (build.nvidia.com), AIHubMix (free models), AMD Radeon Cloud Token Factory, ZCode (Z.ai), FreeInference (Harvard SEAS), OrcaRouter (free models) and BeatAPI (free models)
+- [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/) — free at NVIDIA NIM (build.nvidia.com), AIHubMix (free models), AMD Radeon Cloud Token Factory, ZCode (Z.ai), OrcaRouter (free models) and BeatAPI (free models)
 - [`glm-4.6`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.6/) — free at AIHubMix (free models)
 - [`glm-4.6v-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.6v-flash/) — free at Z.ai (Zhipu GLM) and NovAI
 - [`glm-4.7`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.7/) — free at AIHubMix (free models)
@@ -116,6 +115,7 @@ Claimed Lite lasts 30 days; claims have a platform-wide pool of 1,000 slots per 
 - [`glm-5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5/) — free at Kiro and AIHubMix (free models)
 - [`glm-5-turbo`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5-turbo/) — free at AIHubMix (free models) and ZCode (Z.ai)
 - [`glm-5.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.1/) — free at AIHubMix (free models) and Alibaba Cloud Model Studio (DashScope, international)
+- [`glm-5.3`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3/) — free at AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international) and ZCode (Z.ai)
 
 ---
 

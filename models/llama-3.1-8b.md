@@ -3,7 +3,7 @@ layout: default
 title: 'llama-3.1-8b free: 2 providers, limits and ids, provider probes 2026-11-30 or later'
 description: llama-3.1-8b is served free by SimpleLLM and Kiosapi.id. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/llama-3.1-8b/
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-07
 crumb: llama-3.1-8b
 ---
 
@@ -42,7 +42,7 @@ An account and API key are required. The free request slot is shared across all 
 
 ### [Kiosapi.id](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kiosapi-id/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-04 · listed since 2026-11-16
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-07 · listed since 2026-11-16
 
 Indonesian OpenAI-compatible gateway from PT Mura Teras Kreatif with a daily free allowance on selected open models, independent of its prepaid models
 

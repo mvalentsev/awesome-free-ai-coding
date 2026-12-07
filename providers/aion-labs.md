@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Aion Labs free tier: limits, free models, verified 2026-11-30'
+title: 'Aion Labs free tier: limits, free models, verified 2026-12-07'
 description: OpenAI-compatible text-model API with a daily credit allowance on its $0 Free tier. New accounts activate Free API and browser chat access by verifying a payment card without a charge. Any credit top-up also activates the account. Aion says “Accounts created before verification became mandatory…
 permalink: /providers/aion-labs/
-last_modified_at: 2026-12-06
+last_modified_at: 2026-12-07
 crumb: Aion Labs
 ---
 
@@ -11,7 +11,7 @@ crumb: Aion Labs
 
 # Aion Labs free tier
 
-🔌 LLM APIs with free tier · card required · **live** — last verified by a probe on 2026-11-30; the probe since has not found that evidence, and 3 misses in a row archive the row · [aionlabs.ai](https://www.aionlabs.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · card required · **live** — last verified by a probe on 2026-12-07 · [aionlabs.ai](https://www.aionlabs.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

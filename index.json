@@ -492,7 +492,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 10,
@@ -902,7 +902,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 10,
@@ -1172,7 +1172,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 20,
@@ -1284,7 +1284,7 @@
       },
       "first_seen": "2026-07-19",
       "last_verified": "2026-11-30",
-      "probe_failures": 1,
+      "probe_failures": 2,
       "provisional": false,
       "rank": 78,
       "no_account": false,
@@ -1455,7 +1455,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 40,
@@ -1544,7 +1544,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 92,
@@ -1696,7 +1696,7 @@
         ]
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 10,
@@ -1920,7 +1920,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 20,
@@ -2309,7 +2309,7 @@
         ]
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 78,
@@ -2444,7 +2444,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 50,
@@ -2620,7 +2620,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 10,
@@ -2745,7 +2745,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 30,
@@ -2853,7 +2853,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 20,
@@ -2961,8 +2961,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-30",
-      "probe_failures": 1,
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 40,
       "no_account": false,
@@ -3270,7 +3270,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 55,
@@ -3487,7 +3487,7 @@
         "free_list": "https://api.ngc.nvidia.com/v2/search/catalog/resources/ENDPOINT?q=%7B%22filters%22%3A%5B%7B%22field%22%3A%22label%22%2C%22value%22%3A%22nim_type_preview%22%7D%5D%2C%22page%22%3A0%2C%22pageSize%22%3A100%2C%22query%22%3A%22%2A%22%7D"
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 25,
@@ -3648,7 +3648,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 30,
@@ -3760,7 +3760,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 95,
@@ -3858,11 +3858,11 @@
       },
       "first_seen": "2026-07-19",
       "last_verified": "2026-11-26",
-      "probe_failures": 2,
+      "probe_failures": 3,
       "provisional": false,
       "rank": 98,
       "no_account": true,
-      "archived": false,
+      "archived": true,
       "search": {
         "name": "Pollinations.AI",
         "models": [
@@ -3873,7 +3873,7 @@
         ],
         "what": "Legacy open text API, no signup, OpenAI-compatible (POST text.pollinations.ai/openai), on one model",
         "limits": "Legacy anonymous lane: Usage allowance: amount not published (period not published); scope not published\n\nThe legacy keyless host lists openai-fast, GPT-OSS 20B on OVH, in the anonymous tier. The current gen.pollinations.ai API requires a key and bills Pollen credits; without a key it returns 401. The former anonymous rate came from retired docs and is no longer a current published limit.",
-        "why": "",
+        "why": "3 failed probes in a row, last passed 2026-11-26",
         "access": "",
         "modelAccess": {
           "gpt-oss-20b": ""
@@ -3886,6 +3886,7 @@
           "nokey"
         ]
       },
+      "archived_because": "3 failed probes in a row, last passed 2026-11-26",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/pollinations/"
     },
     {
@@ -3948,11 +3949,6 @@
       "free_part": "models",
       "models": [
         {
-          "family": "glm-5.3",
-          "tier": "notable",
-          "aa_model": "glm-5-3"
-        },
-        {
           "family": "qwen3.8-flash",
           "aa_model": "qwen3-8-flash-next"
         },
@@ -3975,6 +3971,10 @@
         {
           "family": "glm-5.2",
           "aa_model": "glm-5-2"
+        },
+        {
+          "family": "glm-5.3",
+          "aa_model": "glm-5-3"
         },
         {
           "family": "qwen3-coder-flash"
@@ -4119,7 +4119,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 60,
@@ -4428,7 +4428,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-21",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 96,
@@ -4534,7 +4534,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 99,
@@ -4746,7 +4746,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-22",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 80,
@@ -4906,7 +4906,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-22",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 60,
@@ -5161,7 +5161,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-03",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 50,
@@ -5351,7 +5351,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-03",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 60,
@@ -5467,7 +5467,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-05",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 76,
@@ -5842,7 +5842,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-11",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 20,
@@ -6235,7 +6235,7 @@
         }
       },
       "first_seen": "2026-08-11",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 25,
@@ -6325,7 +6325,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-11",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 85,
@@ -6503,7 +6503,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-14",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 60,
@@ -6977,11 +6977,6 @@
       "free_part": "models",
       "models": [
         {
-          "family": "glm-5.3",
-          "tier": "notable",
-          "aa_model": "glm-5-3"
-        },
-        {
           "family": "mimo-v2.6-pro",
           "tier": "notable",
           "aa_model": "mimo-v2-6-pro"
@@ -6993,10 +6988,6 @@
         {
           "family": "mimo-v2.6-flash",
           "aa_model": "mimo-v2-6-flash"
-        },
-        {
-          "family": "minimax-m3",
-          "aa_model": "minimax-m3"
         },
         {
           "family": "nemotron-3-ultra",
@@ -7060,6 +7051,10 @@
           "aa_model": "glm-5-2"
         },
         {
+          "family": "glm-5.3",
+          "aa_model": "glm-5-3"
+        },
+        {
           "family": "intern-s2-preview-35b"
         },
         {
@@ -7088,6 +7083,10 @@
         {
           "family": "minimax-m2.7",
           "aa_model": "minimax-m2-7"
+        },
+        {
+          "family": "minimax-m3",
+          "aa_model": "minimax-m3"
         },
         {
           "family": "nemotron-3-nano-omni",
@@ -7213,7 +7212,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-14",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 30,
@@ -7487,7 +7486,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-14",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "available_through": {
         "source": "https://docs.inceptionlabs.ai/support/wind-down",
         "quote": "The service, including the Inception Platform dashboard, will remain fully available through December 28, 2026."
@@ -7578,7 +7577,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-21",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 87,
@@ -7770,7 +7769,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-14",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 101,
@@ -7942,7 +7941,7 @@
       "first_seen": "2026-08-30",
       "last_verified": "2026-12-04",
       "retired_on": "2026-12-08",
-      "probe_failures": 0,
+      "probe_failures": 1,
       "provisional": false,
       "rank": 55,
       "no_account": false,
@@ -8183,7 +8182,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-30",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 75,
@@ -8641,7 +8640,7 @@
       },
       "first_seen": "2026-09-02",
       "last_verified": "2026-12-04",
-      "probe_failures": 0,
+      "probe_failures": 1,
       "provisional": false,
       "rank": 28,
       "no_account": false,
@@ -9118,7 +9117,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-02",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 85,
@@ -9689,7 +9688,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-02",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 45,
@@ -9820,7 +9819,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-02",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 85,
@@ -9961,7 +9960,7 @@
       },
       "first_seen": "2026-09-02",
       "last_verified": "2026-11-30",
-      "probe_failures": 1,
+      "probe_failures": 2,
       "provisional": false,
       "rank": 82,
       "no_account": false,
@@ -10014,16 +10013,16 @@
       "free_part": "models",
       "models": [
         {
+          "family": "deepseek-v4-flash",
+          "aa_model": "deepseek-v4-flash"
+        },
+        {
           "family": "glm-5.3-flash",
           "aa_model": "glm-5-3-flash"
         },
         {
           "family": "minimax-m3",
           "aa_model": "minimax-m3"
-        },
-        {
-          "family": "deepseek-v4-flash",
-          "aa_model": "deepseek-v4-flash"
         },
         {
           "family": "qwen3.6"
@@ -10098,11 +10097,11 @@
       },
       "first_seen": "2026-09-05",
       "last_verified": "2026-11-19",
-      "probe_failures": 2,
+      "probe_failures": 3,
       "provisional": false,
       "rank": 91,
       "no_account": false,
-      "archived": false,
+      "archived": true,
       "search": {
         "name": "FreeInference (Harvard SEAS)",
         "models": [
@@ -10119,7 +10118,7 @@
         ],
         "what": "Harvard SEAS's MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup",
         "limits": "Usage allowance: amount varies (period not published) per account\n\nNo card. This is an experimental research service with capacity-dependent limits. Prompts and responses may be logged for research; sanitized content, usage statistics and routing metrics may be published or open-sourced. Only models marked Free accept a Free key; Pro catalog rows need a Pro-enabled key.",
-        "why": "",
+        "why": "3 failed probes in a row, last passed 2026-11-19",
         "access": "",
         "modelAccess": {
           "deepseek-v4-flash": "",
@@ -10135,6 +10134,7 @@
           "claude"
         ]
       },
+      "archived_because": "3 failed probes in a row, last passed 2026-11-19",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/"
     },
     {
@@ -10251,7 +10251,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-05",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 86,
@@ -10392,7 +10392,7 @@
         ]
       },
       "first_seen": "2026-09-05",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 98,
@@ -10486,7 +10486,7 @@
       },
       "first_seen": "2026-09-21",
       "last_verified": "2026-11-30",
-      "probe_failures": 1,
+      "probe_failures": 2,
       "provisional": false,
       "rank": 96,
       "no_account": false,
@@ -10595,7 +10595,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-05",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 88,
@@ -10686,7 +10686,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-07",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 95,
@@ -10817,11 +10817,11 @@
       },
       "first_seen": "2026-09-11",
       "last_verified": "2026-11-26",
-      "probe_failures": 2,
+      "probe_failures": 3,
       "provisional": false,
       "rank": 93,
       "no_account": false,
-      "archived": false,
+      "archived": true,
       "search": {
         "name": "RouterPlex",
         "models": [],
@@ -10832,7 +10832,7 @@
         ],
         "what": "A one-time $1 of free credit on a prepaid reseller that bills its catalog at vendor list prices with 0% markup, no card — one key on both wires, OpenAI-compatible Chat Completions and an Anthropic Messages base Claude Code takes as it is",
         "limits": "Key-creation grant: $1 once per account\n\nTrial traffic: 10 requests/minute; 250,000 tokens/minute; 4 requests at once per account\n\nThe key-creation grant is for an account with no earlier paid top-up, existing credit or setup grant; signup has no payment step and the grant does not expire. It spends at catalog prices with no token markup. Before a first paid top-up, only an unpublished subset of models may accept promotional credit, at reduced rates. Terms do not guarantee a grant and allow one account per person. Continuing requires at least $5 by card or $15 by crypto. No legal entity is named; the catalog needs a key.",
-        "why": "",
+        "why": "3 failed probes in a row, last passed 2026-11-26",
         "access": "",
         "modelAccess": {},
         "section": {
@@ -10843,6 +10843,7 @@
           "claude"
         ]
       },
+      "archived_because": "3 failed probes in a row, last passed 2026-11-26",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/routerplex/"
     },
     {
@@ -10938,7 +10939,7 @@
         "lane": "free"
       },
       "first_seen": "2026-09-14",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 29,
@@ -11043,7 +11044,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-14",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 87,
@@ -11469,11 +11470,11 @@
       },
       "first_seen": "2026-09-14",
       "last_verified": "2026-11-26",
-      "probe_failures": 2,
+      "probe_failures": 3,
       "provisional": false,
       "rank": 65,
       "no_account": false,
-      "archived": false,
+      "archived": true,
       "search": {
         "name": "JetBrains AI (AI Free)",
         "models": [
@@ -11482,7 +11483,7 @@
         "ids": [],
         "what": "AI Free in JetBrains IDEs — unlimited code completion on JetBrains' own model and 3 AI Credits ($3) of cloud models every 30 days for chat and agents",
         "limits": "AI Free: 3 credits/30 days per account\n\nUnmetered completions per account\n\nThe credit window resets every 30 days from first use; AI Credits are not a guaranteed token count. Mellum completion is a separate unmetered free mode. An active eligible IDE licence is required, including educational, open-source, trial or supported non-commercial licences. IntelliJ without Ultimate, PyCharm without Pro and Android Studio are excluded. Only the optional AI Pro trial asks for a card. Serviceable territories exclude mainland China and other provider-restricted regions.",
-        "why": "",
+        "why": "3 failed probes in a row, last passed 2026-11-26",
         "access": "",
         "modelAccess": {
           "mellum": ""
@@ -11494,6 +11495,7 @@
           "nocard"
         ]
       },
+      "archived_because": "3 failed probes in a row, last passed 2026-11-26",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/jetbrains-ai/"
     },
     {
@@ -11592,7 +11594,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-16",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 80,
@@ -11754,7 +11756,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-16",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 75,
@@ -12038,7 +12040,7 @@
       },
       "first_seen": "2026-09-16",
       "last_verified": "2026-11-16",
-      "probe_failures": 5,
+      "probe_failures": 6,
       "provisional": false,
       "rank": 45,
       "no_account": false,
@@ -12052,7 +12054,7 @@
         ],
         "what": "OpenAI-compatible API with dashboard tokens; the free allowance is unconfirmed",
         "limits": "The quickstart directs users to obtain a dashboard token. The previous limits page is unavailable, and the documentation index lists no replacement.",
-        "why": "5 failed probes in a row, last passed 2026-11-16",
+        "why": "6 failed probes in a row, last passed 2026-11-16",
         "access": "",
         "modelAccess": {},
         "section": {
@@ -12062,7 +12064,7 @@
           "nocard"
         ]
       },
-      "archived_because": "5 failed probes in a row, last passed 2026-11-16",
+      "archived_because": "6 failed probes in a row, last passed 2026-11-16",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/llm7/"
     },
     {
@@ -12152,7 +12154,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 92,
@@ -12348,7 +12350,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 79,
@@ -12468,7 +12470,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 102,
@@ -12568,7 +12570,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 99,
@@ -12649,7 +12651,7 @@
       },
       "first_seen": "2026-09-17",
       "last_verified": "2026-11-19",
-      "probe_failures": 4,
+      "probe_failures": 5,
       "provisional": false,
       "rank": 99,
       "no_account": false,
@@ -12660,7 +12662,7 @@
         "ids": [],
         "what": "OpenAI-compatible inference for testing open models. Availability of the former Free allowance is unconfirmed.",
         "limits": "The earlier offer applied separately to each model. The current text generation guide describes limits by account plan. The public pricing page lists paid subscriptions and gives no current Free allowance.",
-        "why": "4 failed probes in a row, last passed 2026-11-19",
+        "why": "5 failed probes in a row, last passed 2026-11-19",
         "access": "",
         "modelAccess": {},
         "section": {
@@ -12670,7 +12672,7 @@
           "nocard"
         ]
       },
-      "archived_because": "4 failed probes in a row, last passed 2026-11-19",
+      "archived_because": "5 failed probes in a row, last passed 2026-11-19",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/arli-ai/"
     },
     {
@@ -12751,7 +12753,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 82,
@@ -12853,7 +12855,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 88,
@@ -12952,7 +12954,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 99,
@@ -13152,7 +13154,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 94,
@@ -13256,7 +13258,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 94,
@@ -13375,7 +13377,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 86,
@@ -13602,7 +13604,7 @@
         ]
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 91,
@@ -14788,7 +14790,7 @@
         ]
       },
       "first_seen": "2026-09-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 103,
@@ -14954,7 +14956,7 @@
         }
       },
       "first_seen": "2026-09-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 100,
@@ -15138,7 +15140,7 @@
       },
       "first_seen": "2026-09-23",
       "last_verified": "2026-12-04",
-      "probe_failures": 0,
+      "probe_failures": 1,
       "provisional": false,
       "rank": 45,
       "no_account": false,
@@ -15222,17 +15224,16 @@
       "free_part": "models",
       "models": [
         {
-          "family": "glm-5.3",
-          "tier": "notable",
-          "aa_model": "glm-5-3"
-        },
-        {
           "family": "glm-5.3-flash",
           "aa_model": "glm-5-3-flash"
         },
         {
           "family": "glm-5-turbo",
           "aa_model": "glm-5-turbo"
+        },
+        {
+          "family": "glm-5.3",
+          "aa_model": "glm-5-3"
         }
       ],
       "newcomers": [
@@ -15275,7 +15276,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-26",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 84,
@@ -15474,7 +15475,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-27",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 52,
@@ -15600,7 +15601,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-27",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 83,
@@ -15686,7 +15687,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-27",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 76,
@@ -15771,7 +15772,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-27",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 81,
@@ -15870,7 +15871,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-29",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 54,
@@ -15968,7 +15969,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-08",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 93,
@@ -16143,8 +16144,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-10",
-      "last_verified": "2026-11-30",
-      "probe_failures": 1,
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 99,
       "no_account": false,
@@ -16280,7 +16281,7 @@
       },
       "first_seen": "2026-10-14",
       "last_verified": "2026-12-04",
-      "probe_failures": 0,
+      "probe_failures": 1,
       "provisional": false,
       "rank": 65,
       "no_account": false,
@@ -16429,7 +16430,7 @@
       },
       "first_seen": "2026-10-14",
       "last_verified": "2026-11-30",
-      "probe_failures": 1,
+      "probe_failures": 2,
       "provisional": false,
       "rank": 82,
       "no_account": false,
@@ -16542,7 +16543,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-18",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 70,
@@ -16692,7 +16693,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-22",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 90,
@@ -16955,7 +16956,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-31",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 85,
@@ -17060,7 +17061,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-31",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 87,
@@ -17150,7 +17151,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-31",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 86,
@@ -17230,18 +17231,18 @@
       },
       "first_seen": "2026-10-31",
       "last_verified": "2026-11-26",
-      "probe_failures": 2,
+      "probe_failures": 3,
       "provisional": false,
       "rank": 100,
       "no_account": false,
-      "archived": false,
+      "archived": true,
       "search": {
         "name": "CodeAnt AI",
         "models": [],
         "ids": [],
         "what": "Installed CLI for AI pull-request review and suggested fixes on existing code, with a no-card introductory trial",
         "limits": "One-time usage allowance: amount not published per account\n\nA trial is advertised without a card; confirm its duration and allowance before starting. The CLI authenticates with your code-host account. Paid plans are offered after the trial. The Trust Center says LLM requests are \"not logged or retained by CodeAnt AI or the model provider\"; personal information can be retained while your account is active.",
-        "why": "",
+        "why": "3 failed probes in a row, last passed 2026-11-26",
         "access": "",
         "modelAccess": {},
         "section": {
@@ -17251,6 +17252,7 @@
           "nocard"
         ]
       },
+      "archived_because": "3 failed probes in a row, last passed 2026-11-26",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/codeant/"
     },
     {
@@ -17335,7 +17337,7 @@
       },
       "first_seen": "2026-11-01",
       "last_verified": "2026-12-04",
-      "probe_failures": 0,
+      "probe_failures": 1,
       "provisional": false,
       "rank": 88,
       "no_account": false,
@@ -17578,7 +17580,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-02",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 89,
@@ -17694,7 +17696,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-02",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 95,
@@ -17809,7 +17811,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-02",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 95,
@@ -17900,7 +17902,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-03",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 88,
@@ -17981,7 +17983,7 @@
       },
       "first_seen": "2026-11-03",
       "last_verified": "2026-12-04",
-      "probe_failures": 0,
+      "probe_failures": 1,
       "provisional": false,
       "rank": 89,
       "no_account": false,
@@ -18059,7 +18061,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-03",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 101,
@@ -18157,7 +18159,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-03",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 109,
@@ -18250,7 +18252,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-03",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 96,
@@ -18330,7 +18332,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-03",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 87,
@@ -18411,7 +18413,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-04",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 90,
@@ -18518,7 +18520,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-04",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 97,
@@ -18667,7 +18669,7 @@
         }
       },
       "first_seen": "2026-11-05",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 89,
@@ -18777,7 +18779,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-08",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 99,
@@ -18904,7 +18906,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-08",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 96,
@@ -19005,7 +19007,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-08",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 97,
@@ -19109,7 +19111,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-08",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 96,
@@ -19238,7 +19240,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-08",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 96,
@@ -19385,7 +19387,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-08",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 95,
@@ -19513,7 +19515,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-10",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 85,
@@ -19869,7 +19871,7 @@
       },
       "first_seen": "2026-11-17",
       "last_verified": "2026-11-19",
-      "probe_failures": 4,
+      "probe_failures": 5,
       "provisional": true,
       "rank": 99,
       "no_account": false,
@@ -19882,7 +19884,7 @@
         ],
         "what": "Independent prepaid API gateway with discretionary signup credit",
         "limits": "Discretionary signup credit: One-time credits allowance: amount not published per account\n\nEmail verification and an account key are required. The vendor says signup credit is usually unavailable and advertises it on the homepage when offered. No signup-credit amount or expiry is published. The vendor says prepaid balances do not expire. Optional top-ups start at $1. Models and channels depend on account access. Requests go to configured upstream providers; usage, billing and audit records are retained for operational, accounting, security and legal needs. Upstream retention and training rules are not established.",
-        "why": "4 failed probes in a row, last passed 2026-11-19",
+        "why": "5 failed probes in a row, last passed 2026-11-19",
         "access": "",
         "modelAccess": {},
         "section": {
@@ -19892,7 +19894,7 @@
           "nocard"
         ]
       },
-      "archived_because": "4 failed probes in a row, last passed 2026-11-19",
+      "archived_because": "5 failed probes in a row, last passed 2026-11-19",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/teapotrouter/"
     },
     {
@@ -20133,7 +20135,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-18",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 80,
@@ -20273,7 +20275,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 83,
@@ -20361,7 +20363,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 126,
@@ -20445,7 +20447,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 160,
@@ -20550,7 +20552,7 @@
         }
       },
       "first_seen": "2026-11-19",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": false,
       "rank": 190,
@@ -20640,7 +20642,7 @@
       },
       "first_seen": "2026-11-23",
       "last_verified": "2026-11-30",
-      "probe_failures": 1,
+      "probe_failures": 2,
       "provisional": true,
       "rank": 100,
       "no_account": false,
@@ -20740,7 +20742,7 @@
       },
       "first_seen": "2026-11-30",
       "last_verified": "2026-11-30",
-      "probe_failures": 1,
+      "probe_failures": 2,
       "provisional": true,
       "rank": 81,
       "no_account": false,
@@ -20840,7 +20842,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-30",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": true,
       "rank": 55,
@@ -20929,7 +20931,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-30",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": true,
       "rank": 69,
@@ -21025,7 +21027,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-30",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": true,
       "rank": 65,
@@ -21106,7 +21108,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-30",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": true,
       "rank": 95,
@@ -21200,7 +21202,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-30",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": true,
       "rank": 87,
@@ -21275,7 +21277,7 @@
       },
       "first_seen": "2026-11-30",
       "last_verified": "2026-12-04",
-      "probe_failures": 0,
+      "probe_failures": 1,
       "provisional": true,
       "rank": 105,
       "no_account": false,
@@ -21387,7 +21389,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-30",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": true,
       "rank": 92,
@@ -21478,7 +21480,7 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-12-04",
-      "last_verified": "2026-12-04",
+      "last_verified": "2026-12-07",
       "probe_failures": 0,
       "provisional": true,
       "rank": 115,
@@ -22907,12 +22909,10 @@
       "inception-labs",
       "novai",
       "infron",
-      "freeinference",
       "hpc-ai",
       "fireworks-ai",
       "qiniu-conatus",
       "logfare",
-      "routerplex",
       "wallaby",
       "abliteration-ai",
       "impossibl",
@@ -22930,7 +22930,6 @@
       "sail-research",
       "mixedbread",
       "plamo",
-      "pollinations",
       "bytez",
       "mixlayer",
       "upstage",
@@ -22991,12 +22990,10 @@
       "inception-labs",
       "novai",
       "infron",
-      "freeinference",
       "hpc-ai",
       "fireworks-ai",
       "qiniu-conatus",
       "logfare",
-      "routerplex",
       "wallaby",
       "abliteration-ai",
       "impossibl",
@@ -23013,7 +23010,6 @@
       "sail-research",
       "mixedbread",
       "plamo",
-      "pollinations",
       "bytez",
       "mixlayer",
       "upstage",
@@ -23044,10 +23040,8 @@
       "the-grid",
       "gonka-broker",
       "moark",
-      "freeinference",
       "fireworks-ai",
       "logfare",
-      "routerplex",
       "abliteration-ai",
       "impossibl",
       "standardcompute",
@@ -23099,12 +23093,10 @@
       "inception-labs",
       "novai",
       "infron",
-      "freeinference",
       "hpc-ai",
       "fireworks-ai",
       "qiniu-conatus",
       "logfare",
-      "routerplex",
       "wallaby",
       "abliteration-ai",
       "impossibl",
@@ -23121,7 +23113,6 @@
       "sail-research",
       "mixedbread",
       "plamo",
-      "pollinations",
       "bytez",
       "mixlayer",
       "upstage",
@@ -23148,16 +23139,6 @@
       ],
       "tier": "notable",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1017/"
-    },
-    {
-      "family": "glm-5.3",
-      "rows": [
-        "aihubmix",
-        "alibaba-model-studio",
-        "zcode"
-      ],
-      "tier": "notable",
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3/"
     },
     {
       "family": "mimo-v2.6-pro",
@@ -23195,7 +23176,6 @@
         "aihubmix",
         "amd-token-factory",
         "zcode",
-        "freeinference",
         "orcarouter",
         "beatapi"
       ],
@@ -23218,14 +23198,6 @@
         "alibaba-model-studio"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/"
-    },
-    {
-      "family": "minimax-m3",
-      "rows": [
-        "aihubmix",
-        "freeinference"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m3/"
     },
     {
       "family": "nemotron-3.5-super-vl-120b-a12b",
@@ -23488,7 +23460,6 @@
         "alibaba-model-studio",
         "bazaarlink",
         "atomcode",
-        "freeinference",
         "orcarouter"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/"
@@ -23718,6 +23689,15 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.2/"
     },
     {
+      "family": "glm-5.3",
+      "rows": [
+        "aihubmix",
+        "alibaba-model-studio",
+        "zcode"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3/"
+    },
+    {
       "family": "glm-z1-9b-0414",
       "rows": [
         "siliconflow-cn"
@@ -23728,8 +23708,7 @@
       "rows": [
         "groq-free",
         "nvidia-nim",
-        "regolo",
-        "pollinations"
+        "regolo"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-20b/"
     },
@@ -23853,12 +23832,6 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/mark-1x-27b/"
     },
     {
-      "family": "mellum",
-      "rows": [
-        "jetbrains-ai"
-      ]
-    },
-    {
       "family": "mimo-v2-flash",
       "rows": [
         "aihubmix"
@@ -23912,6 +23885,13 @@
         "aihubmix"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m2.7/"
+    },
+    {
+      "family": "minimax-m3",
+      "rows": [
+        "aihubmix"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m3/"
     },
     {
       "family": "mistral-small-3.2",
@@ -24087,7 +24067,6 @@
       "family": "qwen3.6",
       "rows": [
         "hetzner-inference",
-        "freeinference",
         "ovh-ai-endpoints"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.6/"

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'opencode free tier: limits, free models, verified 2026-12-04'
+title: 'opencode free tier: limits, free models, verified 2026-12-07'
 description: 'Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK. Free models: mimo-v2.6-flash, nemotron-3.5-super-vl-120b-a12b, nemotron-3.5-lightning, big-pickle, deepseek-v4.1-flash, flint-v1.0 and 1 more. Free…'
 permalink: /providers/opencode/
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-07
 crumb: opencode
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # opencode free tier
 
-🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-04 · [opencode.ai](https://opencode.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-07 · [opencode.ai](https://opencode.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

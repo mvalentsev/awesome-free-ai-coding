@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Grok Build (Free) free tier: limits, free models, verified 2026-11-30'
+title: 'Grok Build (Free) free tier: limits, free models, verified 2026-12-07'
 description: 'A free coding plan for the desktop IDE formerly known as Cursor. Free models: composer-2.5, grok-4.5, grok-4.6, grok-4.7. The X Subscription Free and legacy Hobby include limited Agent, Chat and Tab use with first-party models. Third-party models require an eligible paid plan. Check your account…'
 permalink: /providers/cursor-hobby/
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-07
 crumb: Grok Build (Free)
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # Grok Build (Free) free tier
 
-🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-11-30; the probe since has not found that evidence, and 3 misses in a row archive the row · [grok.com](https://grok.com/product/build) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-07 · [grok.com](https://grok.com/product/build) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

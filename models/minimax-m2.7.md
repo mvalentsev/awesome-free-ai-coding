@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'minimax-m2.7 free: 1 provider, limits and ids, provider probes 2026-12-04'
+title: 'minimax-m2.7 free: 1 provider, limits and ids, provider probes 2026-12-07'
 description: minimax-m2.7 is served free by AIHubMix (free models). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/minimax-m2.7/
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-07
 crumb: minimax-m2.7
 ---
 
@@ -11,7 +11,7 @@ crumb: minimax-m2.7
 
 # Where minimax-m2.7 is free
 
-**One row on the list serves `minimax-m2.7` free:** AIHubMix (free models). It asks for no card. The provider's last scheduled probe was on 2026-12-04; its offer is rechecked twice a week.
+**One row on the list serves `minimax-m2.7` free:** AIHubMix (free models). It asks for no card. The provider's last scheduled probe was on 2026-12-07; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: minimax-m2.7
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-04 · listed since 2026-09-24
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-07 · listed since 2026-09-24
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
@@ -50,10 +50,10 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 ## Related models
 
 - [`minimax-m3.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m3.1-flash/) — free at NVIDIA NIM (build.nvidia.com)
-- [`minimax-m3`](https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m3/) — free at AIHubMix (free models) and FreeInference (Harvard SEAS)
 - [`minimax-m2`](https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m2/) — free at AIHubMix (free models)
 - [`minimax-m2.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m2.1/) — free at Kiro and AIHubMix (free models)
 - [`minimax-m2.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m2.5/) — free at Kiro and AIHubMix (free models)
+- [`minimax-m3`](https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m3/) — free at AIHubMix (free models)
 
 ---
 

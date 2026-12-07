@@ -5,8 +5,43 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-07T13:39:56Z</updated>
+  <updated>2026-12-07T17:19:32Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/codeant/20261207T171932Z</id>
+    <title>Archived: CodeAnt AI</title>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/codeant/"/>
+    <updated>2026-12-07T17:19:32Z</updated>
+    <summary type="text">3 failed probes in a row, last passed 2026-11-26</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/freeinference/20261207T171932Z</id>
+    <title>Archived: FreeInference (Harvard SEAS)</title>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/"/>
+    <updated>2026-12-07T17:19:32Z</updated>
+    <summary type="text">3 failed probes in a row, last passed 2026-11-19</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/jetbrains-ai/20261207T171932Z</id>
+    <title>Archived: JetBrains AI (AI Free)</title>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/jetbrains-ai/"/>
+    <updated>2026-12-07T17:19:32Z</updated>
+    <summary type="text">3 failed probes in a row, last passed 2026-11-26</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/pollinations/20261207T171932Z</id>
+    <title>Archived: Pollinations.AI</title>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/pollinations/"/>
+    <updated>2026-12-07T17:19:32Z</updated>
+    <summary type="text">3 failed probes in a row, last passed 2026-11-26</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/routerplex/20261207T171932Z</id>
+    <title>Archived: RouterPlex</title>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/routerplex/"/>
+    <updated>2026-12-07T17:19:32Z</updated>
+    <summary type="text">3 failed probes in a row, last passed 2026-11-26</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/aethercomputee/20261207T133956Z</id>
     <title>Added: AetherComputee</title>
@@ -321,40 +356,5 @@
     <link rel="alternate" href="https://blockrun.ai/free"/>
     <updated>2026-11-19T15:10:26Z</updated>
     <summary type="text">Keyless OpenAI-compatible chat and tools</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/iflytek-spark/20261119T151026Z</id>
-    <title>Added: iFlytek Spark Lite (讯飞星火)</title>
-    <link rel="alternate" href="https://xinghuo.xfyun.cn/sparkapi"/>
-    <updated>2026-11-19T15:10:26Z</updated>
-    <summary type="text">Free Spark Lite HTTP API</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/together-ai/20261119T151026Z</id>
-    <title>Added: Together AI (free model)</title>
-    <link rel="alternate" href="https://www.together.ai/models/prism-ml-ternary-bonsai-27b"/>
-    <updated>2026-11-19T15:10:26Z</updated>
-    <summary type="text">Zero-priced serverless chat after activation · free models: ternary-bonsai-27b</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/volcengine-ark/20261119T151026Z</id>
-    <title>Added: Volcengine Ark (new-user inference trial)</title>
-    <link rel="alternate" href="https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh"/>
-    <updated>2026-11-19T15:10:26Z</updated>
-    <summary type="text">No-card online inference trial for new accounts</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/merkium/20261119T082201Z</id>
-    <title>Free models changed: Merkium</title>
-    <link rel="alternate" href="https://www.merkium.nl"/>
-    <updated>2026-11-19T08:22:01Z</updated>
-    <summary type="text">added ceres-1.0, ceres-1.0-pro, ganymede-1.1, pluto-1.1-flash, pluto-1.1-pro, pluto-1.2-flash, pluto-1.2-pro · free models: ganymede-1.1, pluto-1.2-flash, pluto-1.2-pro, ceres-1.0, ceres-1.0-pro, pluto-1.1-flash, pluto-1.1-pro</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/opencode/20261118T140337Z</id>
-    <title>Free models changed: opencode</title>
-    <link rel="alternate" href="https://opencode.ai"/>
-    <updated>2026-11-18T14:03:37Z</updated>
-    <summary type="text">dropped glm-5.3-flash · free models: big-pickle, nemotron-3-ultra, nemotron-3.5-lightning, mimo-v2.6-flash, deepseek-v4.1-flash, nemotron-3.5-super-vl-120b-a12b, flint-v1.0, beam-1.0</summary>
   </entry>
 </feed>

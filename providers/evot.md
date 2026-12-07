@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Evot free tier: limits, free models, verified 2026-12-04'
+title: 'Evot free tier: limits, free models, verified 2026-12-07'
 description: Terminal coding agent with hosted inference. Sign in with GitHub or Google for hosted inference. The provider sets rate and concurrency limits and can rotate the catalog. It has not published the free model list or numeric limits.
 permalink: /providers/evot/
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-07
 crumb: Evot
 ---
 
@@ -11,7 +11,7 @@ crumb: Evot
 
 # Evot free tier
 
-🤖 Coding agents & CLIs · no card · provisional — added on 2026-11-30, a regular row from the first probe it passes on or after 2026-12-14 · **live** — last verified by a probe on 2026-12-04 · [evot.ai](https://evot.ai/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · provisional — added on 2026-11-30, a regular row from the first probe it passes on or after 2026-12-14 · **live** — last verified by a probe on 2026-12-07 · [evot.ai](https://evot.ai/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

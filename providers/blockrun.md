@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'BlockRun (free models) free tier: limits, free models, verified 2026-12-04'
+title: 'BlockRun (free models) free tier: limits, free models, verified 2026-12-07'
 description: Keyless OpenAI-compatible chat and tools. Both IP limits apply across the free lane. The gateway can substitute another free model when an upstream is unavailable. Check the response model even when X-Fallback-Model is absent. Paid models use a separate x402 payment flow.
 permalink: /providers/blockrun/
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-07
 crumb: BlockRun (free models)
 ---
 
@@ -11,7 +11,7 @@ crumb: BlockRun (free models)
 
 # BlockRun (free models) free tier
 
-🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-04 · [blockrun.ai](https://blockrun.ai/free) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-07 · [blockrun.ai](https://blockrun.ai/free) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 
