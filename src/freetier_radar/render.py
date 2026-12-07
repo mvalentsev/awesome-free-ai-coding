@@ -2588,6 +2588,8 @@ def _evidence_section(e: Entry, blocked: bool) -> list[str]:
             how += f"; ids checked in {at(probe.catalog)}"
     if (plan := probe.model_plan) and plan.source:
         how += f"; model eligibility checked in {at(plan.source)}"
+    if probe.model_name_source:
+        how += f"; model names checked in {at(probe.model_name_source)}"
     out.append(how)
     for u in e.primary_sources:
         out.append(f"- Source: {at(u)}")

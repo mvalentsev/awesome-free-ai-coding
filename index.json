@@ -1222,17 +1222,17 @@
         "https://help.mistral.ai/en/articles/698531-why-am-i-hitting-api-rate-limits-and-how-do-i-increase-them"
       ],
       "card_required": false,
-      "offering": "Free monthly usage for Vibe for Code in your terminal and for trying models in Mistral Studio.",
-      "limits": "Vibe and Studio: Monthly usage allowance: amount not published per organization\n\nMistral does not publish the Free budget. Its usage guide says \"Creating API keys and using the API require billing activation and pay-as-you-go.\" Its API help article still describes Free-mode keys for testing. Check your organization’s billing settings before using an existing key.",
+      "offering": "Free monthly usage for Vibe for Code in your terminal.",
+      "limits": "Vibe Free: Monthly usage allowance: amount not published per organization\n\nPricing lists access to the Studio web console. Mistral's guides differ on whether the plan includes usage in Studio. The usage guide says calls with a Free-mode API key return HTTP 402 unless billing is enabled or the organization has a plan that includes API usage.",
       "quotas": [
         {
           "unit": "usage",
           "period": "month",
           "scope": "organization",
-          "label": "Vibe and Studio",
+          "label": "Vibe Free",
           "source": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
-          "quote": "Free mode includes a monthly usage budget for trying Vibe and Studio.",
-          "reviewed_on": "2026-11-26",
+          "quote": "Free mode includes a monthly allowance for trying Vibe and Studio, but no API usage.",
+          "reviewed_on": "2026-12-07",
           "amount": null
         }
       ],
@@ -1275,8 +1275,7 @@
         "type": "page-keywords",
         "endpoint": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
         "keywords": [
-          "Free mode includes a monthly usage budget for trying Vibe and Studio",
-          "It doesn't include API access"
+          "Free mode includes a monthly allowance for trying Vibe and Studio, but no API usage"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -1293,8 +1292,8 @@
         "name": "Mistral Vibe and Studio",
         "models": [],
         "ids": [],
-        "what": "Free monthly usage for Vibe for Code in your terminal and for trying models in Mistral Studio.",
-        "limits": "Vibe and Studio: Monthly usage allowance: amount not published per organization\n\nMistral does not publish the Free budget. Its usage guide says \"Creating API keys and using the API require billing activation and pay-as-you-go.\" Its API help article still describes Free-mode keys for testing. Check your organization’s billing settings before using an existing key.",
+        "what": "Free monthly usage for Vibe for Code in your terminal.",
+        "limits": "Vibe Free: Monthly usage allowance: amount not published per organization\n\nPricing lists access to the Studio web console. Mistral's guides differ on whether the plan includes usage in Studio. The usage guide says calls with a Free-mode API key return HTTP 402 unless billing is enabled or the organization has a plan that includes API usage.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -3804,38 +3803,48 @@
       "url": "https://pollinations.ai",
       "source_urls": [
         "https://text.pollinations.ai/models",
-        "https://raw.githubusercontent.com/pollinations/pollinations/HEAD/APIDOCS.md"
+        "https://raw.githubusercontent.com/pollinations/pollinations/HEAD/enter.pollinations.ai/POLLEN_FAQ.md",
+        "https://raw.githubusercontent.com/pollinations/pollinations/HEAD/gen.pollinations.ai/src/docs/authentication.md"
       ],
       "card_required": false,
-      "offering": "Legacy open text API, no signup, OpenAI-compatible (POST text.pollinations.ai/openai), on one model",
-      "limits": "Legacy anonymous lane: Usage allowance: amount not published (period not published); scope not published\n\nThe legacy keyless host lists openai-fast, GPT-OSS 20B on OVH, in the anonymous tier. The current gen.pollinations.ai API requires a key and bills Pollen credits; without a key it returns 401. The former anonymous rate came from retired docs and is no longer a current published limit.",
+      "offering": "Classic OpenAI-compatible text API with an anonymous, rate-limited route.",
+      "limits": "Classic anonymous text: Usage allowance: amount not published (period not published); scope not published\n\nThe Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. The separate current API requires a personal key for generation and uses purchased credit or eligible Quest credit.",
       "quotas": [
         {
           "unit": "usage",
           "scope": "unspecified",
-          "label": "Legacy anonymous lane",
-          "source": "https://text.pollinations.ai/models",
-          "quote": "anonymous",
-          "reviewed_on": "2026-11-17",
+          "label": "Classic anonymous text",
+          "source": "https://raw.githubusercontent.com/pollinations/pollinations/HEAD/enter.pollinations.ai/POLLEN_FAQ.md",
+          "quote": "free, rate-limited text and image generation without an account",
+          "reviewed_on": "2026-12-07",
           "amount": null,
           "period": null
         }
       ],
       "free_part": "models",
-      "models": [
-        {
-          "family": "gpt-oss-20b",
-          "aa_model": "gpt-oss-20b"
-        }
-      ],
+      "models": [],
       "api": {
         "base_url": "https://text.pollinations.ai/openai",
         "auth": "none",
         "openai_compatible": true,
         "model_ids": [
-          "gpt-oss-20b"
+          "openai-fast"
         ],
-        "note": "The legacy endpoint accepts requests without a key. The replacement gen.pollinations.ai requires personal keys and Pollen credits, bought or earned from Quests."
+        "model_bindings": {
+          "openai-fast": {
+            "family": "gpt-6-luna",
+            "source": "https://text.pollinations.ai/models",
+            "quote": "\"description\":\"GPT-6 Luna, no reasoning (Azure)\""
+          }
+        },
+        "free_since": [
+          {
+            "id": "openai-fast",
+            "on": "2026-11-29",
+            "source": "https://text.pollinations.ai/models"
+          }
+        ],
+        "note": ""
       },
       "border": {
         "left_out": [],
@@ -3850,7 +3859,7 @@
         "endpoint": "https://text.pollinations.ai/models",
         "keywords": [
           "\"tier\":\"anonymous\"",
-          "GPT-OSS 20B"
+          "\"name\":\"openai-fast\""
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -3865,19 +3874,15 @@
       "archived": true,
       "search": {
         "name": "Pollinations.AI",
-        "models": [
-          "gpt-oss-20b"
-        ],
+        "models": [],
         "ids": [
-          "gpt-oss-20b"
+          "openai-fast"
         ],
-        "what": "Legacy open text API, no signup, OpenAI-compatible (POST text.pollinations.ai/openai), on one model",
-        "limits": "Legacy anonymous lane: Usage allowance: amount not published (period not published); scope not published\n\nThe legacy keyless host lists openai-fast, GPT-OSS 20B on OVH, in the anonymous tier. The current gen.pollinations.ai API requires a key and bills Pollen credits; without a key it returns 401. The former anonymous rate came from retired docs and is no longer a current published limit.",
+        "what": "Classic OpenAI-compatible text API with an anonymous, rate-limited route.",
+        "limits": "Classic anonymous text: Usage allowance: amount not published (period not published); scope not published\n\nThe Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. The separate current API requires a personal key for generation and uses purchased credit or eligible Quest credit.",
         "why": "3 failed probes in a row, last passed 2026-11-26",
         "access": "",
-        "modelAccess": {
-          "gpt-oss-20b": ""
-        },
+        "modelAccess": {},
         "section": {
           "id": "api-free-tier"
         },
@@ -8616,7 +8621,7 @@
       },
       "data_use": {
         "trains": "yes",
-        "quote": "DeepSeek V4.1 Flash: The same DeepSeek model at a steady speed, for fewer hours. May use data for AI training.",
+        "quote": "DeepSeek V4.1 Flash: The same DeepSeek model at a steady speed. May use data for AI training.",
         "url": "https://freebuff.com/llms.txt"
       },
       "border": {
@@ -8631,8 +8636,7 @@
         "type": "page-keywords",
         "endpoint": "https://freebuff.com/llms.txt",
         "keywords": [
-          "you don’t need a plan, a card or an API key",
-          "Ads pay for it"
+          "Advertisers pay for the models, so developers can code, build and deploy apps for free"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -9913,7 +9917,7 @@
           "label": "Current promotion",
           "source": "https://www.workbuddy.ai/docs/ide/Account/pricing",
           "quote": "code completion is unlimited",
-          "reviewed_on": "2026-11-12",
+          "reviewed_on": "2026-12-07",
           "amount": null,
           "period": null
         },
@@ -9951,8 +9955,7 @@
         "keywords": [
           "100 credits",
           "Base and bonus credits are issued monthly and are valid for that month",
-          "Individual Plans",
-          "CodeBuddy offers the following plans"
+          "Individual Plans"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -9997,15 +10000,17 @@
       ],
       "card_required": false,
       "offering": "Harvard SEAS's MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup",
-      "limits": "Usage allowance: amount varies (period not published) per account\n\nNo card. This is an experimental research service with capacity-dependent limits. Prompts and responses may be logged for research; sanitized content, usage statistics and routing metrics may be published or open-sourced. Only models marked Free accept a Free key; Pro catalog rows need a Pro-enabled key.",
+      "limits": "Usage allowance: amount varies (period not published) per account (Renews daily at 00:00 UTC.)\n\nNo card. This is an experimental research service with capacity-dependent limits. Prompts and responses may be logged for research; sanitized content, usage statistics and routing metrics may be published or open-sourced.",
       "quotas": [
         {
           "unit": "usage",
           "scope": "account",
           "state": "variable",
-          "source": "https://freeinference.org/terms",
-          "quote": "Quotas, rate limits, model access, and usage limits may change based on usage, demand, infrastructure capacity, abuse prevention, operational needs, and individual or aggregate activity",
-          "reviewed_on": "2026-11-17",
+          "condition": "Renews daily at 00:00 UTC.",
+          "condition_quote": "When the daily quota runs out, requests get 429 until it renews at 00:00 UTC.",
+          "source": "https://doc.freeinference.org/models",
+          "quote": "Your quota will automatically adjust based on usage and system load.",
+          "reviewed_on": "2026-12-07",
           "amount": null,
           "period": null
         }
@@ -10021,10 +10026,6 @@
           "aa_model": "glm-5-3-flash"
         },
         {
-          "family": "minimax-m3",
-          "aa_model": "minimax-m3"
-        },
-        {
           "family": "qwen3.6"
         }
       ],
@@ -10036,8 +10037,7 @@
         "model_ids": [
           "glm-5.3-flash",
           "deepseek-v4-flash",
-          "qwen3.6-35b",
-          "minimax-m3"
+          "qwen3.6-35b"
         ],
         "model_bindings": {
           "glm-5.3-flash": {
@@ -10054,15 +10054,10 @@
             "family": "qwen3.6",
             "source": "https://doc.freeinference.org/models",
             "quote": "qwen3.6-35b"
-          },
-          "minimax-m3": {
-            "family": "minimax-m3",
-            "source": "https://doc.freeinference.org/models",
-            "quote": "minimax-m3"
           }
         },
         "anthropic_base_url": "https://freeinference.org/anthropic",
-        "note": "Use a model marked Free in the documentation and returned for your key by authenticated /v1/models. The public view omits glm-5.3-flash and minimax-m3 although the docs mark both Free; confirm their availability for your key. Catalog prices are upstream accounting values, not fees charged to Free users."
+        "note": "Use a model marked Free in the documentation and returned for your key by authenticated /v1/models. The prices in the catalog govern quota accounting."
       },
       "border": {
         "left_out": [],
@@ -10076,7 +10071,8 @@
         "type": "page-keywords",
         "endpoint": "https://doc.freeinference.org/models",
         "keywords": [
-          "free accounts can use models marked"
+          "Models marked Free work for every account",
+          "FreeInference does not charge you"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -10107,23 +10103,20 @@
         "models": [
           "deepseek-v4-flash",
           "glm-5.3-flash",
-          "minimax-m3",
           "qwen3.6"
         ],
         "ids": [
           "glm-5.3-flash",
           "deepseek-v4-flash",
-          "qwen3.6-35b",
-          "minimax-m3"
+          "qwen3.6-35b"
         ],
         "what": "Harvard SEAS's MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup",
-        "limits": "Usage allowance: amount varies (period not published) per account\n\nNo card. This is an experimental research service with capacity-dependent limits. Prompts and responses may be logged for research; sanitized content, usage statistics and routing metrics may be published or open-sourced. Only models marked Free accept a Free key; Pro catalog rows need a Pro-enabled key.",
+        "limits": "Usage allowance: amount varies (period not published) per account (Renews daily at 00:00 UTC.)\n\nNo card. This is an experimental research service with capacity-dependent limits. Prompts and responses may be logged for research; sanitized content, usage statistics and routing metrics may be published or open-sourced.",
         "why": "3 failed probes in a row, last passed 2026-11-19",
         "access": "",
         "modelAccess": {
           "deepseek-v4-flash": "",
           "glm-5.3-flash": "",
-          "minimax-m3": "",
           "qwen3.6": ""
         },
         "section": {
@@ -10433,10 +10426,9 @@
           "unit": "USD",
           "period": "month",
           "scope": "account",
-          "source": "https://www.sailresearch.com/",
-          "quote": "$5 in free credits every month when you attach a payment method",
-          "value_phrase": "$5 in free credits every month when you attach a payment method",
-          "reviewed_on": "2026-10-06"
+          "source": "https://docs.sailresearch.com/pricing",
+          "quote": "$5/month in free credits when you attach a payment method",
+          "reviewed_on": "2026-12-07"
         }
       ],
       "free_part": "sum",
@@ -10476,9 +10468,9 @@
       },
       "probe": {
         "type": "page-keywords",
-        "endpoint": "https://www.sailresearch.com/",
+        "endpoint": "https://docs.sailresearch.com/pricing",
         "keywords": [
-          "$5 in free credits every month when you attach a payment method"
+          "$5/month in free credits when you attach a payment method"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -10728,7 +10720,7 @@
       ],
       "card_required": false,
       "offering": "A one-time $1 of free credit on a prepaid reseller that bills its catalog at vendor list prices with 0% markup, no card — one key on both wires, OpenAI-compatible Chat Completions and an Anthropic Messages base Claude Code takes as it is",
-      "limits": "Key-creation grant: $1 once per account\n\nTrial traffic: 10 requests/minute; 250,000 tokens/minute; 4 requests at once per account\n\nThe key-creation grant is for an account with no earlier paid top-up, existing credit or setup grant; signup has no payment step and the grant does not expire. It spends at catalog prices with no token markup. Before a first paid top-up, only an unpublished subset of models may accept promotional credit, at reduced rates. Terms do not guarantee a grant and allow one account per person. Continuing requires at least $5 by card or $15 by crypto. No legal entity is named; the catalog needs a key.",
+      "limits": "Key-creation grant: $1 once per account\n\nTrial traffic: 10 requests/minute; 250,000 tokens/minute; 4 requests at once per account\n\nThe key-creation grant is for an account with no earlier paid top-up, existing credit or setup grant; signup has no payment step and the grant does not expire. Terms allow one account per person and make promotional credit subject to eligibility. Check your account for which models accept the grant. Continuing requires at least $5 by card or $15 by crypto.",
       "quotas": [
         {
           "amount": 1.0,
@@ -10737,8 +10729,7 @@
           "scope": "account",
           "label": "Key-creation grant",
           "source": "https://routerplex.com/",
-          "quote": "Get $1 in free credit",
-          "value_phrase": "Get $1 in free credit",
+          "quote": "$1 free credit for eligible verified accounts",
           "period_quote": "once during key creation, not immediately after signup",
           "reviewed_on": "2026-10-06"
         },
@@ -10808,7 +10799,7 @@
         "type": "page-keywords",
         "endpoint": "https://routerplex.com/",
         "keywords": [
-          "Get $1 in free credit",
+          "$1 free credit for eligible verified accounts",
           "Signup and guided setup have no payment step"
         ],
         "free_marker": "",
@@ -10831,7 +10822,7 @@
           "claude-sonnet-4-6"
         ],
         "what": "A one-time $1 of free credit on a prepaid reseller that bills its catalog at vendor list prices with 0% markup, no card — one key on both wires, OpenAI-compatible Chat Completions and an Anthropic Messages base Claude Code takes as it is",
-        "limits": "Key-creation grant: $1 once per account\n\nTrial traffic: 10 requests/minute; 250,000 tokens/minute; 4 requests at once per account\n\nThe key-creation grant is for an account with no earlier paid top-up, existing credit or setup grant; signup has no payment step and the grant does not expire. It spends at catalog prices with no token markup. Before a first paid top-up, only an unpublished subset of models may accept promotional credit, at reduced rates. Terms do not guarantee a grant and allow one account per person. Continuing requires at least $5 by card or $15 by crypto. No legal entity is named; the catalog needs a key.",
+        "limits": "Key-creation grant: $1 once per account\n\nTrial traffic: 10 requests/minute; 250,000 tokens/minute; 4 requests at once per account\n\nThe key-creation grant is for an account with no earlier paid top-up, existing credit or setup grant; signup has no payment step and the grant does not expire. Terms allow one account per person and make promotional credit subject to eligibility. Check your account for which models accept the grant. Continuing requires at least $5 by card or $15 by crypto.",
         "why": "3 failed probes in a row, last passed 2026-11-26",
         "access": "",
         "modelAccess": {},
@@ -11204,13 +11195,13 @@
       "url": "https://www.jetbrains.com/ai/",
       "source_urls": [
         "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
-        "https://lp.jetbrains.com/ai-ides-faq/",
+        "https://www.jetbrains.com/help/ai/ai-service-license.html",
         "https://www.jetbrains.com/help/ai-assistant/jetbrains-ai-subscription.html",
         "https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-territory/"
       ],
       "card_required": false,
-      "offering": "AI Free in JetBrains IDEs — unlimited code completion on JetBrains' own model and 3 AI Credits ($3) of cloud models every 30 days for chat and agents",
-      "limits": "AI Free: 3 credits/30 days per account\n\nUnmetered completions per account\n\nThe credit window resets every 30 days from first use; AI Credits are not a guaranteed token count. Mellum completion is a separate unmetered free mode. An active eligible IDE licence is required, including educational, open-source, trial or supported non-commercial licences. IntelliJ without Ultimate, PyCharm without Pro and Android Studio are excluded. Only the optional AI Pro trial asks for a card. Serviceable territories exclude mainland China and other provider-restricted regions.",
+      "offering": "AI Free in eligible JetBrains IDEs, with Mellum code completion and a recurring cloud AI allowance.",
+      "limits": "AI Free: 3 credits/30 days per account (The window starts at first use of the AI licence.)\n\nUnmetered completions per account\n\nActivation depends on the IDE and licence. The AI Free tier excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs without their respective Ultimate or Pro subscriptions.",
       "quotas": [
         {
           "amount": 3.0,
@@ -11219,18 +11210,21 @@
           "window": 30,
           "scope": "account",
           "label": "AI Free",
+          "condition": "The window starts at first use of the AI licence.",
+          "condition_quote": "every 30 days from the date when you first used your JetBrains AI license",
           "source": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
           "quote": "AI Free Free 3 AI Credits per 30-days",
-          "value_phrase": "AI Free Free 3 AI Credits per 30-days",
-          "reviewed_on": "2026-10-06"
+          "value_phrase": "3 AI Credits",
+          "period_quote": "per 30-days",
+          "reviewed_on": "2026-12-07"
         },
         {
           "unit": "completions",
           "scope": "account",
           "state": "unmetered",
-          "source": "https://lp.jetbrains.com/ai-ides-faq/",
-          "quote": "Unlimited code completion",
-          "reviewed_on": "2026-11-12",
+          "source": "https://www.jetbrains.com/help/ai/ai-service-license.html",
+          "quote": "Unlimited local and cloud code completion",
+          "reviewed_on": "2026-12-07",
           "amount": null,
           "period": null
         }
@@ -11243,8 +11237,8 @@
       ],
       "data_use": {
         "trains": "opt-out",
-        "quote": "For licenses that are for non-commercial use, this setting is enabled by default, but you can opt out at any time in the settings … Detailed code-related data is used for product improvement and training JetBrains models, and it is not shared with third parties.",
-        "url": "https://lp.jetbrains.com/ai-ides-faq/"
+        "quote": "If you’re using a non-commercial license, detailed code-related data collection is enabled by default … This data is used exclusively to improve JetBrains tools and train our own models, like Mellum, and it is never exposed to third parties.",
+        "url": "https://www.jetbrains.com/legal/docs/terms/product_data_collection_faq/"
       },
       "border": {
         "served": [
@@ -11459,14 +11453,14 @@
       },
       "probe": {
         "type": "page-keywords",
-        "endpoint": "https://lp.jetbrains.com/ai-ides-faq/",
+        "endpoint": "https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html",
         "keywords": [
-          "Unlimited code completion (powered by JetBrains’ Mellum model)",
-          "A limited cloud quota for third-party models"
+          "AI Free Free 3 AI Credits per 30-days"
         ],
         "free_marker": "",
         "require_zero_price": false,
-        "machinery_keywords": []
+        "machinery_keywords": [],
+        "model_name_source": "https://www.jetbrains.com/help/ai-assistant/code-completion.html"
       },
       "first_seen": "2026-09-14",
       "last_verified": "2026-11-26",
@@ -11481,8 +11475,8 @@
           "mellum"
         ],
         "ids": [],
-        "what": "AI Free in JetBrains IDEs — unlimited code completion on JetBrains' own model and 3 AI Credits ($3) of cloud models every 30 days for chat and agents",
-        "limits": "AI Free: 3 credits/30 days per account\n\nUnmetered completions per account\n\nThe credit window resets every 30 days from first use; AI Credits are not a guaranteed token count. Mellum completion is a separate unmetered free mode. An active eligible IDE licence is required, including educational, open-source, trial or supported non-commercial licences. IntelliJ without Ultimate, PyCharm without Pro and Android Studio are excluded. Only the optional AI Pro trial asks for a card. Serviceable territories exclude mainland China and other provider-restricted regions.",
+        "what": "AI Free in eligible JetBrains IDEs, with Mellum code completion and a recurring cloud AI allowance.",
+        "limits": "AI Free: 3 credits/30 days per account (The window starts at first use of the AI licence.)\n\nUnmetered completions per account\n\nActivation depends on the IDE and licence. The AI Free tier excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs without their respective Ultimate or Pro subscriptions.",
         "why": "3 failed probes in a row, last passed 2026-11-26",
         "access": "",
         "modelAccess": {
@@ -16187,7 +16181,7 @@
       ],
       "card_required": false,
       "offering": "OpenAI-compatible managed inference on a permanent $0 Free plan, with a shared daily usage budget and no card required",
-      "limits": "All successful requests: 5,000 requests/month per organization\n\nManaged inference: 100 requests/day; $0.5/day; 10 requests/minute per organization\n\n60 requests/minute per key\n\nManaged chat, embeddings and rerank share the daily allowance. BYOK requests also count toward the monthly request ceiling, but their tokens are billed by the connected provider. Managed requests allow at most 8,192 input and 1,024 output tokens; these are request budgets, not full model context windows. Monthly requests reset on the 1st at 00:00 UTC. Exhausted allowances return 402. Managed image, audio and video generation require Pro.",
+      "limits": "All successful requests: 5,000 requests/month per organization\n\nManaged inference: 50 requests/day; $0.5/day; 10 requests/minute per organization\n\n60 requests/minute per key\n\nManaged chat, embeddings and rerank share the daily allowance. BYOK requests also count toward the monthly request ceiling, but their tokens are billed by the connected provider. Managed requests allow at most 8,192 input and 1,024 output tokens; these are request budgets, not full model context windows. Monthly requests reset on the 1st at 00:00 UTC. Exhausted allowances return 402. Managed image, audio and video generation require Pro.",
       "quotas": [
         {
           "amount": 5000.0,
@@ -16201,16 +16195,16 @@
           "reviewed_on": "2026-11-10"
         },
         {
-          "amount": 100.0,
+          "amount": 50.0,
           "unit": "requests",
           "period": "day",
           "scope": "organization",
           "label": "Managed inference",
           "source": "https://inferbase.ai/pricing",
-          "quote": "100 requests and $0.50 of model usage a day",
-          "value_phrase": "100 requests",
+          "quote": "50 requests and $0.50 of model usage a day",
+          "value_phrase": "50 requests",
           "period_quote": "a day",
-          "reviewed_on": "2026-11-10"
+          "reviewed_on": "2026-12-07"
         },
         {
           "amount": 0.5,
@@ -16219,9 +16213,8 @@
           "scope": "organization",
           "label": "Managed inference",
           "source": "https://inferbase.ai/pricing",
-          "quote": "100 requests and $0.50 of model usage a day",
-          "value_phrase": "$0.50 of model usage a day",
-          "reviewed_on": "2026-11-10"
+          "quote": "$0.50 of model usage a day",
+          "reviewed_on": "2026-12-07"
         },
         {
           "amount": 10.0,
@@ -16230,8 +16223,8 @@
           "scope": "organization",
           "label": "Managed inference",
           "source": "https://inferbase.ai/pricing",
-          "quote": "managed inference allows 10 requests a minute per organization",
-          "reviewed_on": "2026-11-10"
+          "quote": "10 requests a minute",
+          "reviewed_on": "2026-12-07"
         },
         {
           "amount": 60.0,
@@ -16271,7 +16264,7 @@
         "type": "page-keywords",
         "endpoint": "https://inferbase.ai/pricing",
         "keywords": [
-          "100 requests and $0.50 of model usage a day",
+          "50 requests and $0.50 of model usage a day",
           "no card is required"
         ],
         "free_marker": "",
@@ -16293,7 +16286,7 @@
           "auto"
         ],
         "what": "OpenAI-compatible managed inference on a permanent $0 Free plan, with a shared daily usage budget and no card required",
-        "limits": "All successful requests: 5,000 requests/month per organization\n\nManaged inference: 100 requests/day; $0.5/day; 10 requests/minute per organization\n\n60 requests/minute per key\n\nManaged chat, embeddings and rerank share the daily allowance. BYOK requests also count toward the monthly request ceiling, but their tokens are billed by the connected provider. Managed requests allow at most 8,192 input and 1,024 output tokens; these are request budgets, not full model context windows. Monthly requests reset on the 1st at 00:00 UTC. Exhausted allowances return 402. Managed image, audio and video generation require Pro.",
+        "limits": "All successful requests: 5,000 requests/month per organization\n\nManaged inference: 50 requests/day; $0.5/day; 10 requests/minute per organization\n\n60 requests/minute per key\n\nManaged chat, embeddings and rerank share the daily allowance. BYOK requests also count toward the monthly request ceiling, but their tokens are billed by the connected provider. Managed requests allow at most 8,192 input and 1,024 output tokens; these are request budgets, not full model context windows. Monthly requests reset on the 1st at 00:00 UTC. Exhausted allowances return 402. Managed image, audio and video generation require Pro.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -17178,36 +17171,36 @@
     {
       "id": "codeant",
       "name": "CodeAnt AI",
-      "category": "trial",
+      "category": "agent-cli",
       "url": "https://codeant.ai",
       "source_urls": [
-        "https://codeant.ai/cli",
         "https://docs.codeant.ai/cli/setup",
         "https://codeant.ai/pricing",
         "https://codeant.ai/terms-and-conditions",
-        "https://codeant.ai/privacy-policy",
-        "https://codeantai.trust.site/faq"
+        "https://codeant.ai/privacy-policy"
       ],
       "card_required": false,
-      "offering": "Installed CLI for AI pull-request review and suggested fixes on existing code, with a no-card introductory trial",
-      "limits": "One-time usage allowance: amount not published per account\n\nA trial is advertised without a card; confirm its duration and allowance before starting. The CLI authenticates with your code-host account. Paid plans are offered after the trial. The Trust Center says LLM requests are \"not logged or retained by CodeAnt AI or the model provider\"; personal information can be retained while your account is active.",
+      "offering": "CodeAnt Free includes AI pull-request reviews for existing repositories and access through the CLI and IDE, without a card.",
+      "limits": "AI pull-request reviews: 50 reviews/month per organization (Other built-in checks also use this allowance.)\n\nThe Free plan covers all public repositories and up to 10 private repositories up to 250K lines. Up to 10 contributing developers can participate. CodeAnt counts contributors who committed to a connected private repository in the last 90 days, excluding bots. Connect your code-host account to use the CLI and reviews.",
       "quotas": [
         {
-          "unit": "usage",
-          "period": "one-time",
-          "scope": "account",
-          "source": "https://codeant.ai/cli",
-          "quote": "Start Free Trial",
-          "reviewed_on": "2026-11-17",
-          "amount": null
+          "amount": 50.0,
+          "unit": "reviews",
+          "period": "month",
+          "scope": "organization",
+          "label": "AI pull-request reviews",
+          "condition": "Other built-in checks also use this allowance.",
+          "condition_quote": "other built-in checks count too",
+          "source": "https://codeant.ai/pricing",
+          "quote": "50 AI PR reviews a month for the whole company; other built-in checks count too"
         }
       ],
       "free_part": "unnamed",
       "models": [],
       "data_use": {
         "trains": "no",
-        "quote": "Source code is not used for training.",
-        "url": "https://codeantai.trust.site/faq"
+        "quote": "We do not use Customer Data to train, fine-tune or otherwise improve any AI model, ours or a third party’s.",
+        "url": "https://codeant.ai/privacy-policy"
       },
       "border": {
         "left_out": [],
@@ -17219,11 +17212,10 @@
       },
       "probe": {
         "type": "page-keywords",
-        "endpoint": "https://codeant.ai/cli",
+        "endpoint": "https://codeant.ai/pricing",
         "keywords": [
-          "One Command, Full PR Review",
-          "Start Free Trial",
-          "NO CC REQUIRED"
+          "Free for teams of up to 10 developers",
+          "Start free with GitHub No card"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -17240,13 +17232,13 @@
         "name": "CodeAnt AI",
         "models": [],
         "ids": [],
-        "what": "Installed CLI for AI pull-request review and suggested fixes on existing code, with a no-card introductory trial",
-        "limits": "One-time usage allowance: amount not published per account\n\nA trial is advertised without a card; confirm its duration and allowance before starting. The CLI authenticates with your code-host account. Paid plans are offered after the trial. The Trust Center says LLM requests are \"not logged or retained by CodeAnt AI or the model provider\"; personal information can be retained while your account is active.",
+        "what": "CodeAnt Free includes AI pull-request reviews for existing repositories and access through the CLI and IDE, without a card.",
+        "limits": "AI pull-request reviews: 50 reviews/month per organization (Other built-in checks also use this allowance.)\n\nThe Free plan covers all public repositories and up to 10 private repositories up to 250K lines. Up to 10 contributing developers can participate. CodeAnt counts contributors who committed to a connected private repository in the last 90 days, excluding bots. Connect your code-host account to use the CLI and reviews.",
         "why": "3 failed probes in a row, last passed 2026-11-26",
         "access": "",
         "modelAccess": {},
         "section": {
-          "id": "trial"
+          "id": "agent-cli"
         },
         "flags": [
           "nocard"
@@ -17940,17 +17932,17 @@
       ],
       "card_required": false,
       "offering": "AI pull-request reviews, security checks and suggested fixes for public repositories, with a separate no-card trial for private repositories",
-      "limits": "Public repositories: Reviews allowance: amount not published (period not published); scope not published\n\nInstall the GitHub or GitLab integration and grant repository access. Public repositories receive ongoing Free reviews; the numerical allowance and reset are not published. The separate organization trial provides Team features for 14 days without a card, then private-repository use requires a paid plan. Sourcery says it keeps no copy of submitted code. Its model providers do not train on code or messages and may retain them for up to 30 days; zero-retention arrangements require Pro and a separate request.",
+      "limits": "Public repositories: 10,000 lines/month; scope not published\n\nInstall the GitHub or GitLab integration and grant repository access. Public repositories receive ongoing Free reviews. The separate organization trial provides Team features for 14 days without a card, then private-repository use requires a paid plan. Sourcery says it keeps no copy of submitted code. Its model providers do not train on code or messages and may retain them for up to 30 days; zero-retention arrangements require Pro and a separate request.",
       "quotas": [
         {
-          "unit": "reviews",
+          "amount": 10000.0,
+          "unit": "lines",
+          "period": "month",
           "scope": "unspecified",
           "label": "Public repositories",
           "source": "https://www.sourcery.ai/pricing",
-          "quote": "AI reviews on public repos",
-          "reviewed_on": "2026-11-17",
-          "amount": null,
-          "period": null
+          "quote": "10,000 lines reviewed a month on public repos",
+          "reviewed_on": "2026-12-07"
         }
       ],
       "free_part": "unnamed",
@@ -17972,10 +17964,7 @@
         "type": "page-keywords",
         "endpoint": "https://www.sourcery.ai/pricing",
         "keywords": [
-          "Open Source",
-          "Free forever",
-          "AI reviews on public repos",
-          "No credit card needed"
+          "Open Source 10,000 lines reviewed a month on public repos"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -17993,7 +17982,7 @@
         "models": [],
         "ids": [],
         "what": "AI pull-request reviews, security checks and suggested fixes for public repositories, with a separate no-card trial for private repositories",
-        "limits": "Public repositories: Reviews allowance: amount not published (period not published); scope not published\n\nInstall the GitHub or GitLab integration and grant repository access. Public repositories receive ongoing Free reviews; the numerical allowance and reset are not published. The separate organization trial provides Team features for 14 days without a card, then private-repository use requires a paid plan. Sourcery says it keeps no copy of submitted code. Its model providers do not train on code or messages and may retain them for up to 30 days; zero-retention arrangements require Pro and a separate request.",
+        "limits": "Public repositories: 10,000 lines/month; scope not published\n\nInstall the GitHub or GitLab integration and grant repository access. Public repositories receive ongoing Free reviews. The separate organization trial provides Team features for 14 days without a card, then private-repository use requires a paid plan. Sourcery says it keeps no copy of submitted code. Its model providers do not train on code or messages and may retain them for up to 30 days; zero-retention arrangements require Pro and a separate request.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -20678,7 +20667,7 @@
       ],
       "card_required": false,
       "offering": "Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.",
-      "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The optional \"14-day Pro trial inside the Destiny app\" needs no card and returns to Free. The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
+      "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The optional \"no-card 14-day Pro trial\" returns to Free. The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
       "quotas": [
         {
           "amount": 1.0,
@@ -20687,8 +20676,7 @@
           "scope": "plan",
           "label": "Free plan",
           "source": "https://nandai.org/ai",
-          "quote": "Free $0 1 task at a time",
-          "value_phrase": "1 task at a time"
+          "quote": "1 task at a time with unlimited local chat"
         },
         {
           "unit": "messages",
@@ -20696,8 +20684,8 @@
           "state": "unmetered",
           "label": "Local chat",
           "source": "https://nandai.org/ai",
-          "quote": "Unlimited local chat, Destiny Swift without login",
-          "reviewed_on": "2026-11-30",
+          "quote": "with unlimited local chat",
+          "reviewed_on": "2026-12-07",
           "amount": null,
           "period": null
         }
@@ -20733,8 +20721,8 @@
         "type": "page-keywords",
         "endpoint": "https://nandai.org/ai",
         "keywords": [
-          "Unlimited local chat, Destiny Swift without login",
-          "Signing in with a free Destiny account unlocks Destiny Pro Thinker"
+          "Free ($0) runs 1 task at a time with unlimited local chat",
+          "Signing in with a free Destiny account unlocks"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -20752,7 +20740,7 @@
         "models": [],
         "ids": [],
         "what": "Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.",
-        "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The optional \"14-day Pro trial inside the Destiny app\" needs no card and returns to Free. The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
+        "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The optional \"no-card 14-day Pro trial\" returns to Free. The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -21243,16 +21231,21 @@
       ],
       "card_required": false,
       "offering": "Welcome credit for an OpenAI-compatible gateway",
-      "limits": "$5 once per account\n\nSign in with the Vectoree CLI and link a project to receive the welcome credit. Model calls use that wallet at the model's prices.",
+      "limits": "Maximum welcome credit: $3 once per account (Across three onboarding steps.)\n\nSign up and create a project to start onboarding. The gateway bills later model calls from the organization's wallet at the applicable model prices.",
       "quotas": [
         {
-          "amount": 5.0,
+          "amount": 3.0,
           "unit": "USD",
           "period": "one-time",
           "scope": "account",
+          "label": "Maximum welcome credit",
+          "condition": "Across three onboarding steps.",
+          "condition_quote": "across 3 onboarding steps",
           "source": "https://vectoree.ai/dashboard/login",
-          "quote": "$5 welcome credit after CLI login and link",
-          "reviewed_on": "2026-11-30"
+          "quote": "Up to $3 welcome credit across 3 onboarding steps",
+          "value_phrase": "Up to $3 welcome credit",
+          "period_quote": "welcome credit",
+          "reviewed_on": "2026-12-07"
         }
       ],
       "free_part": "sum",
@@ -21269,7 +21262,7 @@
         "type": "page-keywords",
         "endpoint": "https://vectoree.ai/dashboard/login",
         "keywords": [
-          "$5 welcome credit after CLI login and link"
+          "Up to $3 welcome credit across 3 onboarding steps"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -21287,7 +21280,7 @@
         "models": [],
         "ids": [],
         "what": "Welcome credit for an OpenAI-compatible gateway",
-        "limits": "$5 once per account\n\nSign in with the Vectoree CLI and link a project to receive the welcome credit. Model calls use that wallet at the model's prices.",
+        "limits": "Maximum welcome credit: $3 once per account (Across three onboarding steps.)\n\nSign up and create a project to start onboarding. The gateway bills later model calls from the organization's wallet at the applicable model prices.",
         "why": "",
         "access": "",
         "modelAccess": {},

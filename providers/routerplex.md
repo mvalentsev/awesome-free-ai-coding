@@ -27,11 +27,11 @@ Key-creation grant: $1 once per account
 
 Trial traffic: 10 requests/minute; 250,000 tokens/minute; 4 requests at once per account
 
-The key-creation grant is for an account with no earlier paid top-up, existing credit or setup grant; signup has no payment step and the grant does not expire. It spends at catalog prices with no token markup. Before a first paid top-up, only an unpublished subset of models may accept promotional credit, at reduced rates. Terms do not guarantee a grant and allow one account per person. Continuing requires at least $5 by card or $15 by crypto. No legal entity is named; the catalog needs a key.
+The key-creation grant is for an account with no earlier paid top-up, existing credit or setup grant; signup has no payment step and the grant does not expire. Terms allow one account per person and make promotional credit subject to eligibility. Check your account for which models accept the grant. Continuing requires at least $5 by card or $15 by crypto.
 
 ## Evidence
 
-- Probe: the page at <https://routerplex.com/>, anchored on `Get $1 in free credit`, `Signup and guided setup have no payment step`
+- Probe: the page at <https://routerplex.com/>, anchored on `$1 free credit for eligible verified accounts`, `Signup and guided setup have no payment step`
 - Source: <https://routerplex.com/>
 - Source: <https://routerplex.com/pricing>
 - Source: <https://docs.routerplex.com/>

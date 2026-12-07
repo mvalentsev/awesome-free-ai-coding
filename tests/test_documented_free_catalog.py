@@ -1,6 +1,6 @@
 """Documented free access is checked at the HTTP boundary.
 
-FreeInference: https://doc.freeinference.org/models, checked 2026-10-27. The explicit Free table provides
+FreeInference: https://doc.freeinference.org/models, checked 2026-12-07. The explicit Free table provides
 the public entitlement; authenticated catalogs determine each key's access.
 """
 import httpx
@@ -32,24 +32,28 @@ async def test_cheapllm_current_beta_and_after_beta_floor_remain_distinct(regist
     assert result.status is expected, result.detail
 
 
-@pytest.mark.parametrize('minimax_access,expected', [('Free',ProbeStatus.PASS),('Pro',ProbeStatus.STALE_MODELS)])
-async def test_documented_free_table_controls_models_when_catalog_is_access_filtered(registry_entry, minimax_access, expected):
-    entry=registry_entry('freeinference')
-    entry=entry.model_copy(update={'quotas':[],'border':None,'data_use':None,
-                                  'api':entry.api.model_copy(update={'anthropic_base_url':None,'codex':None})})
-    items=[('glm-5.3-flash','Free'),('deepseek-v4-flash','Free'),('minimax-m3',minimax_access),('qwen3.6-35b','Free'),('glm-5.2','Pro'),('kimi-k2.7-code','Pro')]
-    table='<table><tr>'+''.join('<th>'+h+'</th>' for h in ['Model ID','Access','Context','Max Output','Input','Highlights'])+'</tr>'
-    table+=''.join('<tr><td>'+mid+'</td><td>'+access+'</td><td>1M</td><td>8K</td><td>Text</td><td>Tools</td></tr>' for mid,access in items)+'</table>'
+@pytest.mark.parametrize('glm_access,expected', [('Free', ProbeStatus.PASS), ('Pro', ProbeStatus.STALE_MODELS)])
+async def test_documented_free_table_controls_models_when_catalog_is_access_filtered(registry_entry, glm_access, expected):
+    entry = registry_entry('freeinference')
+    api = entry.api.model_copy(update={'anthropic_base_url': None, 'codex': None})
+    entry = entry.model_copy(update={'quotas': [], 'border': None, 'data_use': None, 'api': api})
+    items = [('glm-5.3-flash', glm_access), ('deepseek-v4-flash', 'Free'), ('qwen3.6-35b', 'Free'),
+             ('glm-5.2', 'Pro'), ('kimi-k2.7-code', 'Pro')]
+    headers = ('Model ID', 'Access', 'Context', 'Max Output', 'Input', 'Highlights')
+    cells = ''.join(f'<th>{header}</th>' for header in headers)
+    rows = ''.join(f'<tr><td>{mid}</td><td>{access}</td><td>1M</td><td>8K</td><td>Text</td><td>Tools</td></tr>'
+                   for mid, access in items)
+    page = f'Models marked Free work for every account. FreeInference does not charge you. <table><tr>{cells}</tr>{rows}</table>'
     # Missing here means this public/access-filtered view lacks the ID. The
     # primary docs explicitly require the reader's authenticated catalog.
-    calls=[]
+    calls = []
     def respond(request):
         calls.append(str(request.url))
-        if str(request.url)==entry.probe.endpoint:
-            return httpx.Response(200,text='Free accounts can use models marked Free. '+table)
-        assert str(request.url)=='https://freeinference.org/v1/models'
-        return httpx.Response(200,json={'data':[{'id':mid} for mid,_ in items if mid!='minimax-m3']})
+        if str(request.url) == entry.probe.endpoint:
+            return httpx.Response(200, text=page)
+        assert str(request.url) == 'https://freeinference.org/v1/models'
+        return httpx.Response(200, json={'data': [{'id': mid} for mid, _ in items if mid != 'glm-5.3-flash']})
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
-        result=await probe_entry(client,entry,attempts=1,backoff=0)
-    assert result.status is expected,result.detail
-    assert calls==[entry.probe.endpoint]
+        result = await probe_entry(client, entry, attempts=1, backoff=0)
+    assert result.status is expected, result.detail
+    assert calls == [entry.probe.endpoint]

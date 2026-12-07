@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Mistral Vibe and Studio free tier: limits, free models, verified 2026-11-30'
-description: Free monthly usage for Vibe for Code in your terminal and for trying models in Mistral Studio. Mistral does not publish the Free budget. Its usage guide says "Creating API keys and using the API require billing activation and pay-as-you-go." Its API help article still describes Free-mode keys for…
+description: Free monthly usage for Vibe for Code in your terminal. Pricing lists access to the Studio web console. Mistral's guides differ on whether the plan includes usage in Studio. The usage guide says calls with a Free-mode API key return HTTP 402 unless billing is enabled or the organization has a plan…
 permalink: /providers/mistral-free/
 last_modified_at: 2026-12-07
 crumb: Mistral Vibe and Studio
@@ -15,7 +15,7 @@ crumb: Mistral Vibe and Studio
 
 ## What you get
 
-Free monthly usage for Vibe for Code in your terminal and for trying models in Mistral Studio.
+Free monthly usage for Vibe for Code in your terminal.
 
 ## Free models
 
@@ -23,9 +23,9 @@ The free offer is a budget for model usage across the catalog. See Limits for it
 
 ## Limits, in the vendor's words
 
-Vibe and Studio: Monthly usage allowance: amount not published per organization
+Vibe Free: Monthly usage allowance: amount not published per organization
 
-Mistral does not publish the Free budget. Its usage guide says "Creating API keys and using the API require billing activation and pay-as-you-go." Its API help article still describes Free-mode keys for testing. Check your organization’s billing settings before using an existing key.
+Pricing lists access to the Studio web console. Mistral's guides differ on whether the plan includes usage in Studio. The usage guide says calls with a Free-mode API key return HTTP 402 unless billing is enabled or the organization has a plan that includes API usage.
 
 ## Where it is offered
 
@@ -41,7 +41,7 @@ What you send may be used to train or improve models unless you turn that off. I
 
 ## Evidence
 
-- Probe: the page at <https://docs.mistral.ai/admin/billing-usage/usage-limits>, anchored on `Free mode includes a monthly usage budget for trying Vibe and Studio`, `It doesn't include API access`
+- Probe: the page at <https://docs.mistral.ai/admin/billing-usage/usage-limits>, anchored on `Free mode includes a monthly allowance for trying Vibe and Studio, but no API usage`
 - Source: <https://mistral.ai/pricing>
 - Source: <https://docs.mistral.ai/admin/billing-usage/subscriptions>
 - Source: <https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key>

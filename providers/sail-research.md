@@ -53,7 +53,7 @@ curl -s https://api.sailresearch.com/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://www.sailresearch.com/>, anchored on `$5 in free credits every month when you attach a payment method`
+- Probe: the page at <https://docs.sailresearch.com/pricing>, anchored on `$5/month in free credits when you attach a payment method`
 - Source: <https://www.sailresearch.com/>
 - Source: <https://docs.sailresearch.com/pricing>
 - Source: <https://docs.sailresearch.com/models>

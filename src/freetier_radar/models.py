@@ -448,6 +448,7 @@ class Probe(BaseModel):
     machinery_keywords: list[str] = []
     model_prices: ModelPriceTable | None = Field(default=None, exclude_if=lambda v: v is None)
     model_plan: ModelPlanTable | None = Field(default=None, exclude_if=lambda v: v is None)
+    model_name_source: str | None = None
     model_exclusions: list[ModelTableExclusion] = Field(default_factory=list, exclude_if=lambda v: not v)
     # api-models: the key a vendor lists its free lane under, for a document
     # that publishes lanes side by side instead of flagging rows. Cline's
@@ -470,6 +471,10 @@ class Probe(BaseModel):
     @property
     def model_catalog(self) -> str | None:
         return self.endpoint if self.type is ProbeType.API_MODELS else self.catalog
+
+    @property
+    def model_inventory_source(self) -> str | None:
+        return self.model_plan.source if self.model_plan else self.model_name_source
 
     def quota_source(self, read: str) -> str | None:
         if read == "catalog":
@@ -499,6 +504,11 @@ class Probe(BaseModel):
             raise ValueError("model_plan belongs on a page-keywords probe")
         if self.model_prices is not None and self.model_plan is not None:
             raise ValueError("use one model eligibility table binding per probe")
+        if self.model_name_source is not None:
+            if self.type is not ProbeType.PAGE_KEYWORDS or self.model_prices or self.model_plan:
+                raise ValueError("model_name_source needs a page-keywords probe without a model table")
+            if not valid_source_url(self.model_name_source, schemes=("https",)):
+                raise ValueError("model_name_source needs a public HTTPS page")
         if self.model_exclusions and not (self.model_prices or self.model_plan):
             raise ValueError("model_exclusions needs a bound model eligibility table")
         if len({_squash(e.name) for e in self.model_exclusions}) != len(self.model_exclusions):

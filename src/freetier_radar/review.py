@@ -339,8 +339,10 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
             if current is not None:
                 if continuing is None and (content := check_content(current, entry, today=today)):
                     findings.append(content)
-                plan = entry.probe.model_plan
-                models_page = response(plan.source) if plan and plan.source else current
+                model_source = entry.probe.model_inventory_source
+                models_page = response(model_source) if model_source else current
+                if models_page is None and entry.probe.model_name_source:
+                    findings.append('model inventory: model source could not be checked')
                 if models_page is not None and (missing := unevidenced_families(models_page, entry)):
                     findings.append('listed families not evidenced: ' + ', '.join(missing))
                 findings.extend(model_table_findings(models_page, entry, today, offer_response=current))

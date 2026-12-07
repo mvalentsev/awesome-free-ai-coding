@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'JetBrains AI (AI Free) free tier (archived): what it offered, and why it left the list'
-description: 'AI Free in JetBrains IDEs — unlimited code completion on JetBrains'' own model and 3 AI Credits ($3) of cloud models every 30 days for chat and agents. Free models: mellum. The credit window resets every 30 days from first use; AI Credits are not a guaranteed token count. Mellum completion is a…'
+description: 'AI Free in eligible JetBrains IDEs, with Mellum code completion and a recurring cloud AI allowance. Free models: mellum. Activation depends on the IDE and licence. The AI Free tier excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs without their…'
 permalink: /providers/jetbrains-ai/
 last_modified_at: 2026-12-07
 crumb: JetBrains AI (AI Free)
@@ -15,7 +15,7 @@ crumb: JetBrains AI (AI Free)
 
 ## What it offered
 
-AI Free in JetBrains IDEs — unlimited code completion on JetBrains' own model and 3 AI Credits ($3) of cloud models every 30 days for chat and agents
+AI Free in eligible JetBrains IDEs, with Mellum code completion and a recurring cloud AI allowance.
 
 ## Free models it listed
 
@@ -23,17 +23,17 @@ AI Free in JetBrains IDEs — unlimited code completion on JetBrains' own model 
 
 ## Limits, in the vendor's words
 
-AI Free: 3 credits/30 days per account
+AI Free: 3 credits/30 days per account (The window starts at first use of the AI licence.)
 
 Unmetered completions per account
 
-The credit window resets every 30 days from first use; AI Credits are not a guaranteed token count. Mellum completion is a separate unmetered free mode. An active eligible IDE licence is required, including educational, open-source, trial or supported non-commercial licences. IntelliJ without Ultimate, PyCharm without Pro and Android Studio are excluded. Only the optional AI Pro trial asks for a card. Serviceable territories exclude mainland China and other provider-restricted regions.
+Activation depends on the IDE and licence. The AI Free tier excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs without their respective Ultimate or Pro subscriptions.
 
 ## Evidence
 
-- Probe: the page at <https://lp.jetbrains.com/ai-ides-faq/>, anchored on `Unlimited code completion (powered by JetBrains’ Mellum model)`, `A limited cloud quota for third-party models`
+- Probe: the page at <https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html>, anchored on `AI Free Free 3 AI Credits per 30-days`; model names checked in <https://www.jetbrains.com/help/ai-assistant/code-completion.html>
 - Source: <https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html>
-- Source: <https://lp.jetbrains.com/ai-ides-faq/>
+- Source: <https://www.jetbrains.com/help/ai/ai-service-license.html>
 - Source: <https://www.jetbrains.com/help/ai-assistant/jetbrains-ai-subscription.html>
 - Source: <https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-territory/>
 

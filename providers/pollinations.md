@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Pollinations.AI free tier (archived): what it offered, and why it left the list'
-description: 'Legacy open text API, no signup, OpenAI-compatible (POST text.pollinations.ai/openai), on one model. Free models: gpt-oss-20b. The legacy keyless host lists openai-fast, GPT-OSS 20B on OVH, in the anonymous tier. The current gen.pollinations.ai API requires a key and bills Pollen credits; without…'
+description: Classic OpenAI-compatible text API with an anonymous, rate-limited route. The Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. The separate current API requires a personal key for generation and uses purchased credit or eligible…
 permalink: /providers/pollinations/
 last_modified_at: 2026-12-07
 crumb: Pollinations.AI
@@ -15,23 +15,24 @@ crumb: Pollinations.AI
 
 ## What it offered
 
-Legacy open text API, no signup, OpenAI-compatible (POST text.pollinations.ai/openai), on one model
+Classic OpenAI-compatible text API with an anonymous, rate-limited route.
 
 ## Free models it listed
 
-[`gpt-oss-20b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-20b/)
+The row named no free model.
 
 ## Limits, in the vendor's words
 
-Legacy anonymous lane: Usage allowance: amount not published (period not published); scope not published
+Classic anonymous text: Usage allowance: amount not published (period not published); scope not published
 
-The legacy keyless host lists openai-fast, GPT-OSS 20B on OVH, in the anonymous tier. The current gen.pollinations.ai API requires a key and bills Pollen credits; without a key it returns 401. The former anonymous rate came from retired docs and is no longer a current published limit.
+The Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. The separate current API requires a personal key for generation and uses purchased credit or eligible Quest credit.
 
 ## Evidence
 
-- Probe: the page at <https://text.pollinations.ai/models>, anchored on `"tier":"anonymous"`, `GPT-OSS 20B`
+- Probe: the page at <https://text.pollinations.ai/models>, anchored on `"tier":"anonymous"`, `"name":"openai-fast"`
 - Source: <https://text.pollinations.ai/models>
-- Source: <https://raw.githubusercontent.com/pollinations/pollinations/HEAD/APIDOCS.md>
+- Source: <https://raw.githubusercontent.com/pollinations/pollinations/HEAD/enter.pollinations.ai/POLLEN_FAQ.md>
+- Source: <https://raw.githubusercontent.com/pollinations/pollinations/HEAD/gen.pollinations.ai/src/docs/authentication.md>
 
 ## History
 

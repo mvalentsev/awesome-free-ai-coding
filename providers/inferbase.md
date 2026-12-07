@@ -25,7 +25,7 @@ The free offer is a budget for model usage across the catalog. See Limits for it
 
 All successful requests: 5,000 requests/month per organization
 
-Managed inference: 100 requests/day; $0.5/day; 10 requests/minute per organization
+Managed inference: 50 requests/day; $0.5/day; 10 requests/minute per organization
 
 60 requests/minute per key
 
@@ -54,7 +54,7 @@ curl -s https://api.inferbase.ai/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://inferbase.ai/pricing>, anchored on `100 requests and $0.50 of model usage a day`, `no card is required`; ids checked in <https://api.inferbase.ai/v1/models>
+- Probe: the page at <https://inferbase.ai/pricing>, anchored on `50 requests and $0.50 of model usage a day`, `no card is required`; ids checked in <https://api.inferbase.ai/v1/models>
 - Source: <https://inferbase.ai/pricing>
 - Source: <https://inferbase.ai/terms>
 - Source: <https://inferbase.ai/subprocessors>

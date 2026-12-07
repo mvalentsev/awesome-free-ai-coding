@@ -42,7 +42,7 @@ The vendor names no country it keeps the offer from ([source](https://freebuff.c
 
 ## What happens to what you send
 
-What you send may be used to train or improve models. In the vendor's words: “DeepSeek V4.1 Flash: The same DeepSeek model at a steady speed, for fewer hours. May use data for AI training.” ([source](https://freebuff.com/llms.txt)).
+What you send may be used to train or improve models. In the vendor's words: “DeepSeek V4.1 Flash: The same DeepSeek model at a steady speed. May use data for AI training.” ([source](https://freebuff.com/llms.txt)).
 
 ## Connect
 
@@ -50,7 +50,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 ## Evidence
 
-- Probe: the page at <https://freebuff.com/llms.txt>, anchored on `you don’t need a plan, a card or an API key`, `Ads pay for it`
+- Probe: the page at <https://freebuff.com/llms.txt>, anchored on `Advertisers pay for the models, so developers can code, build and deploy apps for free`
 - Source: <https://freebuff.com/>
 - Source: <https://freebuff.com/cli>
 - Source: <https://freebuff.com/plans>

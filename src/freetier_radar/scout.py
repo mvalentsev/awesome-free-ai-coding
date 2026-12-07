@@ -780,17 +780,21 @@ def probe_check_sync(entry: Entry, client: httpx.Client,
         # The run only flags a live row for this (see `unevidenced_families`); a
         # proposal or a correction has nothing live to protect and is refused.
         models_page = resp
-        if (plan := entry.probe.model_plan) and plan.source:
+        if model_source := entry.probe.model_inventory_source:
             if time_left is not None and time_left() <= 0:
+                if entry.probe.model_name_source:
+                    return "model inventory: model source could not be checked"
                 return "model table: current plan source could not be read"
             try:
-                models_page = client.get(plan.source, follow_redirects=True)
+                models_page = client.get(model_source, follow_redirects=True)
                 models_page = recover_page_sync(client, models_page,
                     time_left=time_left() if time_left is not None else None)
             except httpx.HTTPError:
                 models_page = None
             if models_page is not None and not page_response_ok(models_page):
                 models_page = None
+            if models_page is None and entry.probe.model_name_source:
+                return "model inventory: model source could not be checked"
         unevidenced = unevidenced_families(models_page, entry) if models_page is not None else []
         notes = (["listed families the page does not name: " + ", ".join(unevidenced)]
                  if unevidenced else [])
@@ -860,7 +864,7 @@ def _changes_free_model_evidence(current: Entry, proposal: Entry) -> bool:
         return False
     before, after = current.probe, proposal.probe
     if any(getattr(before, field) and getattr(before, field) != getattr(after, field)
-           for field in ("model_prices", "model_plan", "model_exclusions")):
+           for field in ("model_prices", "model_plan", "model_name_source", "model_exclusions")):
         return True
     # A model name elsewhere on a pricing page can belong to a paid plan.
     # Preserve the reviewed clause, using the same normalization as the probe.
@@ -1088,8 +1092,7 @@ def named_by_row(client: httpx.Client, time_left: Callable[[], float] | None = N
             if time_left is not None and time_left() <= 0:
                 return None
             try:
-                plan = entry.probe.model_plan
-                url = plan.source if plan and plan.source else probe_page_url_sync(client, entry.probe)
+                url = entry.probe.model_inventory_source or probe_page_url_sync(client, entry.probe)
                 resp = client.get(url, follow_redirects=True)
                 if entry.probe.type is ProbeType.PAGE_KEYWORDS:
                     resp = recover_page_sync(client, resp,

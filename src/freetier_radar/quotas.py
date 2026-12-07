@@ -288,7 +288,7 @@ class UsageQuota(BaseModel):
     amount_from_quote: bool = Field(default=False, strict=True, exclude_if=lambda v: not v)
     unit: Literal['requests','queries','tokens','neurons','credits','USD','tasks','one-hour sessions','list-price value','usage',
                   'messages','completions','edit predictions','points','CUH','input tokens','output tokens',
-                  'Hypercredits','AnyTokens','weighted units','interactions','INR','reviews','sessions']
+                  'Hypercredits','AnyTokens','weighted units','interactions','INR','reviews','sessions','lines']
     period: Literal['second','minute','hour','day','week','month','one-time','concurrent'] | None = None
     window: int = Field(default=1, gt=0, exclude_if=lambda v: v == 1)
     rolling: bool = Field(default=False, exclude_if=lambda v: not v)

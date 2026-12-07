@@ -155,6 +155,26 @@ def test_scout_must_keep_the_free_model_clause_when_repairing_a_probe(keep_model
 
 
 @respx.mock
+def test_scout_keeps_the_reviewed_prose_model_source():
+    entry = make(free_part="models", models=[{"family": "x-mini-2"}],
+                 probe={**BASE["probe"], "endpoint": "https://x.ai/pricing",
+                        "model_name_source": "https://x.ai/models"})
+    offer = respx.get(entry.probe.endpoint).respond(200, text=" ".join(entry.probe.keywords))
+    names = respx.get(entry.probe.model_name_source).respond(200, text="The coding model is X Mini 2.")
+    entries = [entry]
+    with httpx.Client() as client:
+        applied, rejected = apply_updates(
+            entries, [{"id": entry.id, "limits": "Keep the reviewed offer."}],
+            verifier=lambda candidate: scout.probe_check_sync(candidate, client),
+        )
+    assert applied == [entry.id] and not rejected and offer.called and names.called
+    applied, rejected = apply_updates(entries, [{"id": entry.id,
+        "probe": {**entry.probe.model_dump(), "model_name_source": "https://x.ai/other-models"}}])
+    assert not applied and "free-model evidence" in rejected[0]
+    assert entries[0].probe.model_name_source == entry.probe.model_name_source
+
+
+@respx.mock
 def test_scout_reads_structured_sources_for_a_fix_without_a_duplicate_source_list():
     entry = make(quotas=[{"unit": "requests", "amount": 10, "scope": "account", "period": "day",
                          "source": "https://x.ai/quota", "quote": "10 requests every day"}])

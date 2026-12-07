@@ -171,8 +171,10 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
         # note follows it after " | ", where the fix prompt looks for the half
         # that is not the model's to repair (see for_a_human).
         models_page = resp
-        if (plan := entry.probe.model_plan) and plan.source:
-            models_page, _ = await read_source(plan.source)
+        if model_source := entry.probe.model_inventory_source:
+            models_page, problem = await read_source(model_source)
+            if models_page is None and entry.probe.model_name_source:
+                column = f"model inventory: model source could not be checked: {problem}"
         unevidenced = unevidenced_families(models_page, entry) if models_page is not None else []
         if unevidenced:
             column = "listed families the page does not name: " + ", ".join(unevidenced)

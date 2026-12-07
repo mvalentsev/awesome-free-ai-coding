@@ -2370,6 +2370,38 @@ async def test_a_flagged_column_with_sound_ids_reads_as_it_did():
                                  "listed families the page does not name: llama-4")
 
 
+@pytest.mark.parametrize(('offer', 'model_status', 'model_text', 'verdict', 'finding'), [
+    ('Free plan includes 3 monthly credits', 200, 'Default cloud completion uses Mellum.',
+     ProbeStatus.PASS, ''),
+    ('Free plan includes 3 monthly credits', 200, 'Cloud completion uses another model.',
+     ProbeStatus.STALE_MODELS, 'listed families the page does not name: mellum'),
+    ('Free plan includes 3 monthly credits', 404, 'Not found',
+     ProbeStatus.STALE_MODELS, 'model inventory: model source could not be checked'),
+    ('Cloud completion now requires a subscription', 200, 'Default cloud completion uses Mellum.',
+     ProbeStatus.FAIL, 'missing keywords'),
+])
+@respx.mock
+async def test_prose_model_source_is_independent_of_free_plan(
+        offer, model_status, model_text, verdict, finding):
+    entry = Entry.model_validate({
+        'id': 'example', 'name': 'Example', 'category': 'agent-cli',
+        'url': 'https://x.ai', 'offering': 'Emulated IDE completion', 'card_required': False,
+        'free_part': 'models', 'models': [{'family': 'mellum'}],
+        'first_seen': '2026-07-01', 'last_verified': '2026-07-01',
+        'probe': {'type': 'page-keywords', 'endpoint': 'https://x.ai/pricing',
+                  'keywords': ['Free plan includes 3 monthly credits'],
+                  'model_name_source': 'https://x.ai/completion'},
+    })
+    respx.get('https://x.ai/pricing').mock(return_value=httpx.Response(200, text=offer))
+    identity = respx.get('https://x.ai/completion').mock(
+        return_value=httpx.Response(model_status, text=model_text))
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, entry, backoff=0)
+    assert result.status is verdict
+    assert finding in result.detail
+    assert identity.called is (verdict is not ProbeStatus.FAIL)
+
+
 def test_the_half_of_a_line_for_a_human_is_what_follows_the_models_half():
     """The fix prompt tells the model to leave everything after the family
     verdict alone; this is that part, so a row the model repaired can still

@@ -623,6 +623,9 @@ Bound model tables are checked in both directions: every eligible row must be
 accounted for by a listed family, a waiting newcomer, or a sourced exclusion.
 When plan pricing and the eligible-model table are on different pages, put the
 offer anchor on `probe.endpoint` and the table URL in `probe.model_plan.source`.
+If the plan establishes Free access and a separate prose page names the model,
+record the naming page in `probe.model_name_source`. The plan still anchors
+Free eligibility. An unavailable naming page is reported for model review.
 Newcomers that lose Free eligibility are flagged before their promotion date.
 On a newcomer, `table_name` binds a waiting offer to its exact table label where
 that label differs from the eventual family; it does not prove model identity.

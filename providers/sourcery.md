@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Sourcery free tier: limits, free models, verified 2026-12-04'
-description: AI pull-request reviews, security checks and suggested fixes for public repositories, with a separate no-card trial for private repositories. Install the GitHub or GitLab integration and grant repository access. Public repositories receive ongoing Free reviews; the numerical allowance and reset…
+description: AI pull-request reviews, security checks and suggested fixes for public repositories, with a separate no-card trial for private repositories. Install the GitHub or GitLab integration and grant repository access. Public repositories receive ongoing Free reviews. The separate organization trial…
 permalink: /providers/sourcery/
 last_modified_at: 2026-12-07
 crumb: Sourcery
@@ -23,9 +23,9 @@ The vendor does not identify which models the free offer includes. See Limits fo
 
 ## Limits, in the vendor's words
 
-Public repositories: Reviews allowance: amount not published (period not published); scope not published
+Public repositories: 10,000 lines/month; scope not published
 
-Install the GitHub or GitLab integration and grant repository access. Public repositories receive ongoing Free reviews; the numerical allowance and reset are not published. The separate organization trial provides Team features for 14 days without a card, then private-repository use requires a paid plan. Sourcery says it keeps no copy of submitted code. Its model providers do not train on code or messages and may retain them for up to 30 days; zero-retention arrangements require Pro and a separate request.
+Install the GitHub or GitLab integration and grant repository access. Public repositories receive ongoing Free reviews. The separate organization trial provides Team features for 14 days without a card, then private-repository use requires a paid plan. Sourcery says it keeps no copy of submitted code. Its model providers do not train on code or messages and may retain them for up to 30 days; zero-retention arrangements require Pro and a separate request.
 
 ## Where it is offered
 
@@ -41,7 +41,7 @@ What you send is not used to train models. In the vendor's words: “do not use 
 
 ## Evidence
 
-- Probe: the page at <https://www.sourcery.ai/pricing>, anchored on `Open Source`, `Free forever`, `AI reviews on public repos`, `No credit card needed`
+- Probe: the page at <https://www.sourcery.ai/pricing>, anchored on `Open Source 10,000 lines reviewed a month on public repos`
 - Source: <https://www.sourcery.ai/pricing>
 - Source: <https://docs.sourcery.ai/Code-Review/Integrations/GitHub/>
 - Source: <https://docs.sourcery.ai/Code-Review/Integrations/GitLab/>

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'FreeInference (Harvard SEAS) free tier (archived): what it offered, and why it left the list'
-description: 'Harvard SEAS''s MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup. Free models: deepseek-v4-flash, glm-5.3-flash, minimax-m3, qwen3.6. No card. This is an experimental research service with…'
+description: 'Harvard SEAS''s MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup. Free models: deepseek-v4-flash, glm-5.3-flash, qwen3.6. No card. This is an experimental research service with capacity-dependent…'
 permalink: /providers/freeinference/
 last_modified_at: 2026-12-07
 crumb: FreeInference (Harvard SEAS)
@@ -19,17 +19,17 @@ Harvard SEAS's MadSys Lab serving open models free to every account behind both 
 
 ## Free models it listed
 
-[`deepseek-v4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/), [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/), [`minimax-m3`](https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m3/), [`qwen3.6`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.6/)
+[`deepseek-v4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/), [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/), [`qwen3.6`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.6/)
 
 ## Limits, in the vendor's words
 
-Usage allowance: amount varies (period not published) per account
+Usage allowance: amount varies (period not published) per account (Renews daily at 00:00 UTC.)
 
-No card. This is an experimental research service with capacity-dependent limits. Prompts and responses may be logged for research; sanitized content, usage statistics and routing metrics may be published or open-sourced. Only models marked Free accept a Free key; Pro catalog rows need a Pro-enabled key.
+No card. This is an experimental research service with capacity-dependent limits. Prompts and responses may be logged for research; sanitized content, usage statistics and routing metrics may be published or open-sourced.
 
 ## Evidence
 
-- Probe: the page at <https://doc.freeinference.org/models>, anchored on `free accounts can use models marked`
+- Probe: the page at <https://doc.freeinference.org/models>, anchored on `Models marked Free work for every account`, `FreeInference does not charge you`
 - Source: <https://freeinference.org/>
 - Source: <https://doc.freeinference.org/models>
 - Source: <https://doc.freeinference.org/claude-code.html>
