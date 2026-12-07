@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'qwen3.6 free: 2 providers, limits and ids, provider probes 2026-12-04 or later'
-description: qwen3.6 is served free by Hetzner Inference API and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'qwen3.6 free: 3 providers, limits and ids, provider probes 2026-12-04 or later'
+description: qwen3.6 is served free by Hetzner Inference API, FreeInference (Harvard SEAS) and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/qwen3.6/
 last_modified_at: 2026-12-07
 crumb: qwen3.6
@@ -11,7 +11,7 @@ crumb: qwen3.6
 
 # Where qwen3.6 is free
 
-**2 rows on the list serve `qwen3.6` free:** Hetzner Inference API and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. The providers' last scheduled probes were on 2026-12-04 or later; their offers are rechecked twice a week.
+**3 rows on the list serve `qwen3.6` free:** Hetzner Inference API, FreeInference (Harvard SEAS) and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. The providers' last scheduled probes were on 2026-12-04 or later; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -37,6 +37,26 @@ Free while the Inference API remains experimental. Hetzner says “This Experime
 - Callable ids: `Qwen/Qwen3.6-35B-A3B-FP8`
 - What you send is not used to train models ([the vendor's words](https://www.hetzner.com/legal/privacy-policy/)).
 
+### [FreeInference (Harvard SEAS)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/)
+
+🔌 LLM APIs with free tier · no card · last probe 2026-12-07 · listed since 2026-12-07
+
+Harvard SEAS's MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: Usage allowance: amount varies (period not published) per account (Renews daily at 00:00 UTC.)
+
+No card. This is an experimental research service with capacity-dependent limits. Prompts and responses may be logged for research; sanitized content, usage statistics and routing metrics may be published or open-sourced.
+
+</details>
+
+- Base URL: `https://freeinference.org/v1`
+- Key: `FREEINFERENCE_API_KEY` — get one at <https://freeinference.org>
+- Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://freeinference.org/anthropic`
+- Callable ids: `qwen3.6-35b`
+
 ### [OVHcloud AI Endpoints](https://mvalentsev.github.io/awesome-free-ai-coding/providers/ovh-ai-endpoints/)
 
 🔌 LLM APIs with free tier · no card · last probe 2026-12-07 · listed since 2026-08-19
@@ -59,7 +79,6 @@ The documentation attributes the anonymous cap to IP and model. Tests on 2026-09
 
 ## Rows that listed it before
 
-- [FreeInference (Harvard SEAS)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/) — listed 2026-09-05 to 2026-12-07; the row itself is archived
 - [Groq](https://mvalentsev.github.io/awesome-free-ai-coding/providers/groq-free/) — listed 2026-08-14 to 2026-09-27
 - [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) — listed 2026-09-02 to 2026-09-21
 

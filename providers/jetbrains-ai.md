@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'JetBrains AI (AI Free) free tier (archived): what it offered, and why it left the list'
+title: 'JetBrains AI (AI Free) free tier: limits, free models, verified 2026-12-07'
 description: 'AI Free in eligible JetBrains IDEs, with code completion and a recurring cloud AI allowance. Free models: mellum. Activation depends on the IDE and licence. The AI Free tier excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs without their respective…'
 permalink: /providers/jetbrains-ai/
 last_modified_at: 2026-12-07
@@ -9,15 +9,15 @@ crumb: JetBrains AI (AI Free)
 
 {% raw %}
 
-# JetBrains AI (AI Free) free tier (archived)
+# JetBrains AI (AI Free) free tier
 
-🤖 Coding agents & CLIs · no card · **archived** — 3 failed probes in a row, last passed 2026-11-26 · [jetbrains.com](https://www.jetbrains.com/ai/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · not offered in mainland China, Russia, Hong Kong and 25 more places · **live** — last verified by a probe on 2026-12-07 · [jetbrains.com](https://www.jetbrains.com/ai/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
-## What it offered
+## What you get
 
 AI Free in eligible JetBrains IDEs, with code completion and a recurring cloud AI allowance.
 
-## Free models it listed
+## Free models
 
 `mellum`
 
@@ -28,6 +28,18 @@ AI Free: 3 credits/30 days per account (The window starts at first use of the AI
 Unmetered completions per account
 
 Activation depends on the IDE and licence. The AI Free tier excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs without their respective Ultimate or Pro subscriptions.
+
+## Where it is offered
+
+Offered in the 202 countries and territories its list names, not in mainland China, Russia, Hong Kong, Iran, Belarus, Venezuela, Syria, Cuba and 20 more places ([source](https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-territory/), read 2026-09-26). That leaves out 10.6% of the developers GitHub counts, beyond the countries under comprehensive US embargo ([Innovation Graph](https://innovationgraph.github.com/), 2026 Q1).
+
+## What happens to what you send
+
+What you send may be used to train or improve models unless you turn that off. In the vendor's words: “If you’re using a non-commercial license, detailed code-related data collection is enabled by default … This data is used exclusively to improve JetBrains tools and train our own models, like Mellum, and it is never exposed to third parties.” ([source](https://www.jetbrains.com/legal/docs/terms/product_data_collection_faq/)).
+
+## Connect
+
+- No API endpoint to paste: this row is a tool you install or sign in to.
 
 ## Evidence
 
@@ -41,12 +53,13 @@ Activation depends on the IDE and licence. The AI Free tier excludes Android Stu
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-07` — Restored: AI Free in eligible JetBrains IDEs, with code completion and a recurring cloud AI allowance.
 - `2026-12-07` — Archived: 3 failed probes in a row, last passed 2026-11-26
 - `2026-09-25` — Free models changed: added mellum
 - `2026-09-14` — Added: AI Free in JetBrains IDEs — unlimited code completion on JetBrains' Mellum model and 3 AI Credits ($3) of cloud models every 30 days for chat and agents
 
 ---
 
-Generated from `registry.yaml`. A probe still reads it twice a week, and the first probe it passes brings it back to the list; the full list, the Atom feed and the machinery are at <https://github.com/mvalentsev/awesome-free-ai-coding>.
+Generated from `registry.yaml` and re-verified twice a week; the full list, the Atom feed and the machinery are at <https://github.com/mvalentsev/awesome-free-ai-coding>.
 
 {% endraw %}

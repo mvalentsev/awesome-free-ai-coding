@@ -1445,6 +1445,24 @@ model_list:
   model_info:
     access: requires $5 one-time top-up + 5% fee
     source: https://infronai.gitbook.io/docs/overview/free-models
+- model_name: freeinference/glm-5.3-flash
+  litellm_params:
+    model: openai/glm-5.3-flash
+    api_base: https://freeinference.org/v1
+    api_key: os.environ/FREEINFERENCE_API_KEY
+    use_chat_completions_api: true
+- model_name: freeinference/deepseek-v4-flash
+  litellm_params:
+    model: openai/deepseek-v4-flash
+    api_base: https://freeinference.org/v1
+    api_key: os.environ/FREEINFERENCE_API_KEY
+    use_chat_completions_api: true
+- model_name: freeinference/qwen3.6-35b
+  litellm_params:
+    model: openai/qwen3.6-35b
+    api_base: https://freeinference.org/v1
+    api_key: os.environ/FREEINFERENCE_API_KEY
+    use_chat_completions_api: true
 - model_name: hpc-ai/zai-org/glm-5.3-flash
   litellm_params:
     model: openai/zai-org/glm-5.3-flash
@@ -1507,6 +1525,24 @@ model_list:
     model: openai/glm-5.3-flash
     api_base: https://logfare.ai/v1
     api_key: os.environ/LOGFARE_API_KEY
+    use_chat_completions_api: true
+- model_name: routerplex/deepseek-v4-flash
+  litellm_params:
+    model: openai/deepseek-v4-flash
+    api_base: https://api.routerplex.com/v1
+    api_key: os.environ/ROUTERPLEX_API_KEY
+    use_chat_completions_api: true
+- model_name: routerplex/glm-5.3-flash
+  litellm_params:
+    model: openai/glm-5.3-flash
+    api_base: https://api.routerplex.com/v1
+    api_key: os.environ/ROUTERPLEX_API_KEY
+    use_chat_completions_api: true
+- model_name: routerplex/claude-sonnet-4-6
+  litellm_params:
+    model: openai/claude-sonnet-4-6
+    api_base: https://api.routerplex.com/v1
+    api_key: os.environ/ROUTERPLEX_API_KEY
     use_chat_completions_api: true
 - model_name: wallaby/kimi-k3
   litellm_params:
@@ -1736,6 +1772,12 @@ model_list:
     model: openai/plamo-3.0-prime
     api_base: https://api.platform.preferredai.jp/v1
     api_key: os.environ/PLAMO_API_KEY
+    use_chat_completions_api: true
+- model_name: pollinations/openai-fast
+  litellm_params:
+    model: openai/openai-fast
+    api_base: https://text.pollinations.ai/openai
+    api_key: none
     use_chat_completions_api: true
 - model_name: bytez/Qwen/Qwen3-4B
   litellm_params:
@@ -1990,6 +2032,17 @@ model_list:
   litellm_params:
     model: openai/poolside/laguna-xs-2.1
     api_base: https://blockrun.ai/api/v1
+    api_key: none
+    use_chat_completions_api: true
+  model_info:
+    allowed_fails_policy:
+      AuthenticationErrorAllowedFails: 0
+      InternalServerErrorAllowedFails: 0
+      RateLimitErrorAllowedFails: 0
+- model_name: free/nokey
+  litellm_params:
+    model: openai/openai-fast
+    api_base: https://text.pollinations.ai/openai
     api_key: none
     use_chat_completions_api: true
   model_info:

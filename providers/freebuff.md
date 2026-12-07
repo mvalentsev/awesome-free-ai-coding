@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'Freebuff free tier: limits, free models, verified 2026-12-04'
+title: 'Freebuff free tier: limits, free models, verified 2026-12-07'
 description: 'Ad-funded coding agent for CLI, desktop, web, cloud and chat, with daily regional allowances and conditional free-session access. Free models: deepseek-v4.1-flash-1017, mimo-v2.6-flash, beam-1.0, nemotron-3.5-lightning, solar-mini-4, solar-pro-4. The Free plan names DeepSeek V4.1 Flash variants…'
 permalink: /providers/freebuff/
 last_modified_at: 2026-12-07
@@ -12,7 +12,7 @@ model_sort: true
 
 # Freebuff free tier
 
-🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-04; the probe since has not found that evidence, and 3 misses in a row archive the row · [freebuff.com](https://freebuff.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-07 · [freebuff.com](https://freebuff.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

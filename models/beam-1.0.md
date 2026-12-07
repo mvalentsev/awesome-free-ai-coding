@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'beam-1.0 free: 3 providers, limits and ids, provider probes 2026-12-04 or later'
+title: 'beam-1.0 free: 3 providers, limits and ids, provider probes 2026-12-07'
 description: beam-1.0 is served free by Kilo Code, Freebuff and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/beam-1.0/
 last_modified_at: 2026-12-07
@@ -11,7 +11,7 @@ crumb: beam-1.0
 
 # Where beam-1.0 is free
 
-**3 rows on the list serve `beam-1.0` free:** Kilo Code, Freebuff and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-04 or later; their offers are rechecked twice a week.
+**3 rows on the list serve `beam-1.0` free:** Kilo Code, Freebuff and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-07; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -34,7 +34,7 @@ The free-model lineup rotates. Auto Free routes over the free models in the cata
 
 ### [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/)
 
-🤖 Coding agents & CLIs · no card · Beam 1.0: Free experimental model that uses none of your hours. · last probe 2026-12-04 · listed since 2026-11-28
+🤖 Coding agents & CLIs · no card · Beam 1.0: Free experimental model that uses none of your hours. · last probe 2026-12-07 · listed since 2026-11-28
 
 Ad-funded coding agent for CLI, desktop, web, cloud and chat, with daily regional allowances and conditional free-session access
 

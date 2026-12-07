@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'CodeBuddy (Tencent) free tier: limits, free models, verified 2026-11-30'
+title: 'CodeBuddy (Tencent) free tier: limits, free models, verified 2026-12-07'
 description: Tencent's VS Code / JetBrains / CLI coding agent whose Free plan carries 100 credits a month, a daily activity bonus of 30 and 250 welcome credits, with every model open while the promotion runs — its site and the agent's own endpoint unreachable from the US, India and Russia. The current…
 permalink: /providers/codebuddy/
 last_modified_at: 2026-12-07
@@ -11,7 +11,7 @@ crumb: CodeBuddy (Tencent)
 
 # CodeBuddy (Tencent) free tier
 
-🤖 Coding agents & CLIs · no card · not offered in the United States, India and Russia · **live** — last verified by a probe on 2026-11-30; the 2 probes since have not found that evidence, and 3 misses in a row archive the row · [codebuddy.ai](https://www.codebuddy.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · not offered in the United States, India and Russia · **live** — last verified by a probe on 2026-12-07 · [codebuddy.ai](https://www.codebuddy.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

@@ -525,8 +525,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-11-30'
-  probe_failures: 2
+  last_verified: '2026-12-07'
+  probe_failures: 0
   provisional: false
   rank: 78
 - id: github-models
@@ -1836,8 +1836,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-11-26'
-  probe_failures: 3
+  last_verified: '2026-12-07'
+  probe_failures: 0
   provisional: false
   rank: 98
 - id: alibaba-model-studio
@@ -4811,8 +4811,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-02'
-  last_verified: '2026-12-04'
-  probe_failures: 1
+  last_verified: '2026-12-07'
+  probe_failures: 0
   provisional: false
   rank: 28
 - id: meganova
@@ -5748,8 +5748,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-02'
-  last_verified: '2026-11-30'
-  probe_failures: 2
+  last_verified: '2026-12-07'
+  probe_failures: 0
   provisional: false
   rank: 82
 - id: freeinference
@@ -5835,8 +5835,8 @@ entries:
       plan_column: Access
       included_value: Free
   first_seen: '2026-09-05'
-  last_verified: '2026-11-19'
-  probe_failures: 3
+  last_verified: '2026-12-07'
+  probe_failures: 0
   provisional: false
   rank: 91
 - id: opentyphoon
@@ -6085,8 +6085,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-21'
-  last_verified: '2026-11-30'
-  probe_failures: 2
+  last_verified: '2026-12-07'
+  probe_failures: 0
   provisional: false
   rank: 96
 - id: sarvam
@@ -6320,8 +6320,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-11'
-  last_verified: '2026-11-26'
-  probe_failures: 3
+  last_verified: '2026-12-07'
+  probe_failures: 0
   provisional: false
   rank: 93
 - id: cline
@@ -6621,8 +6621,8 @@ entries:
     machinery_keywords: []
     model_name_source: https://www.jetbrains.com/help/ai-assistant/code-completion.html
   first_seen: '2026-09-14'
-  last_verified: '2026-11-26'
-  probe_failures: 3
+  last_verified: '2026-12-07'
+  probe_failures: 0
   provisional: false
   rank: 65
 - id: zed
@@ -9842,8 +9842,8 @@ entries:
     catalog: https://api.inferbase.ai/v1/models
     machinery_keywords: []
   first_seen: '2026-10-14'
-  last_verified: '2026-12-04'
-  probe_failures: 1
+  last_verified: '2026-12-07'
+  probe_failures: 0
   provisional: false
   rank: 65
 - id: simplellm
@@ -10504,8 +10504,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-10-31'
-  last_verified: '2026-11-26'
-  probe_failures: 3
+  last_verified: '2026-12-07'
+  probe_failures: 0
   provisional: false
   rank: 100
 - id: zro
@@ -11018,8 +11018,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-03'
-  last_verified: '2026-12-04'
-  probe_failures: 1
+  last_verified: '2026-12-07'
+  probe_failures: 0
   provisional: false
   rank: 89
 - id: deepsource
@@ -12862,8 +12862,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-30'
-  last_verified: '2026-11-30'
-  probe_failures: 2
+  last_verified: '2026-12-07'
+  probe_failures: 0
   provisional: true
   rank: 81
 - id: ccode
@@ -13190,8 +13190,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-30'
-  last_verified: '2026-12-04'
-  probe_failures: 1
+  last_verified: '2026-12-07'
+  probe_failures: 0
   provisional: true
   rank: 105
 - id: qiniu-conatus

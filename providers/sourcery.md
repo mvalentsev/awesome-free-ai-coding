@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'Sourcery free tier: limits, free models, verified 2026-12-04'
+title: 'Sourcery free tier: limits, free models, verified 2026-12-07'
 description: AI pull-request reviews, security checks and suggested fixes for public repositories, with a separate no-card trial for private repositories. Install the GitHub or GitLab integration and grant repository access. Public repositories receive ongoing Free reviews. The separate organization trial…
 permalink: /providers/sourcery/
 last_modified_at: 2026-12-07
@@ -11,7 +11,7 @@ crumb: Sourcery
 
 # Sourcery free tier
 
-🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-04; the probe since has not found that evidence, and 3 misses in a row archive the row · [sourcery.ai](https://www.sourcery.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-07 · [sourcery.ai](https://www.sourcery.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

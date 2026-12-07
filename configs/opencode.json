@@ -1250,6 +1250,25 @@
         }
       }
     },
+    "freeinference": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "FreeInference (Harvard SEAS)",
+      "options": {
+        "baseURL": "https://freeinference.org/v1",
+        "apiKey": "{env:FREEINFERENCE_API_KEY}"
+      },
+      "models": {
+        "glm-5.3-flash": {
+          "name": "glm-5.3-flash"
+        },
+        "deepseek-v4-flash": {
+          "name": "deepseek-v4-flash"
+        },
+        "qwen3.6-35b": {
+          "name": "qwen3.6-35b"
+        }
+      }
+    },
     "hpc-ai": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "HPC-AI Model APIs",
@@ -1326,6 +1345,25 @@
       "models": {
         "glm-5.3-flash": {
           "name": "glm-5.3-flash"
+        }
+      }
+    },
+    "routerplex": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "RouterPlex",
+      "options": {
+        "baseURL": "https://api.routerplex.com/v1",
+        "apiKey": "{env:ROUTERPLEX_API_KEY}"
+      },
+      "models": {
+        "deepseek-v4-flash": {
+          "name": "deepseek-v4-flash"
+        },
+        "glm-5.3-flash": {
+          "name": "glm-5.3-flash"
+        },
+        "claude-sonnet-4-6": {
+          "name": "claude-sonnet-4-6"
         }
       }
     },
@@ -1635,6 +1673,18 @@
         },
         "plamo-3.0-prime": {
           "name": "plamo-3.0-prime"
+        }
+      }
+    },
+    "pollinations": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Pollinations.AI",
+      "options": {
+        "baseURL": "https://text.pollinations.ai/openai"
+      },
+      "models": {
+        "openai-fast": {
+          "name": "openai-fast"
         }
       }
     },

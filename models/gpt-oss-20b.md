@@ -79,7 +79,7 @@ EU (Italian) zero-retention inference; a month of full model access on a daily t
 
 ## Rows that listed it before
 
-- [Pollinations.AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/pollinations/) — listed 2026-09-25 to 2026-12-07; the row itself is archived
+- [Pollinations.AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/pollinations/) — listed 2026-09-25 to 2026-12-07
 
 ## Related models
 

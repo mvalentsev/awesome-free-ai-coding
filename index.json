@@ -1282,8 +1282,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-30",
-      "probe_failures": 2,
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 78,
       "no_account": false,
@@ -3866,12 +3866,12 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-11-26",
-      "probe_failures": 3,
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 98,
       "no_account": true,
-      "archived": true,
+      "archived": false,
       "search": {
         "name": "Pollinations.AI",
         "models": [],
@@ -3880,7 +3880,7 @@
         ],
         "what": "Classic OpenAI-compatible text API with an anonymous, rate-limited route.",
         "limits": "Classic anonymous text: Usage allowance: amount not published (period not published); scope not published\n\nThe Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. The separate current API requires a personal key for generation and uses purchased credit or eligible Quest credit.",
-        "why": "3 failed probes in a row, last passed 2026-11-26",
+        "why": "",
         "access": "",
         "modelAccess": {},
         "section": {
@@ -3891,7 +3891,6 @@
           "nokey"
         ]
       },
-      "archived_because": "3 failed probes in a row, last passed 2026-11-26",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/pollinations/"
     },
     {
@@ -8643,8 +8642,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-02",
-      "last_verified": "2026-12-04",
-      "probe_failures": 1,
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 28,
       "no_account": false,
@@ -9953,8 +9952,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-02",
-      "last_verified": "2026-11-30",
-      "probe_failures": 2,
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 82,
       "no_account": false,
@@ -10009,12 +10008,12 @@
       "free_part": "models",
       "models": [
         {
-          "family": "deepseek-v4-flash",
-          "aa_model": "deepseek-v4-flash"
-        },
-        {
           "family": "glm-5.3-flash",
           "aa_model": "glm-5-3-flash"
+        },
+        {
+          "family": "deepseek-v4-flash",
+          "aa_model": "deepseek-v4-flash"
         },
         {
           "family": "qwen3.6"
@@ -10083,12 +10082,12 @@
         }
       },
       "first_seen": "2026-09-05",
-      "last_verified": "2026-11-19",
-      "probe_failures": 3,
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 91,
       "no_account": false,
-      "archived": true,
+      "archived": false,
       "search": {
         "name": "FreeInference (Harvard SEAS)",
         "models": [
@@ -10103,7 +10102,7 @@
         ],
         "what": "Harvard SEAS's MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup",
         "limits": "Usage allowance: amount varies (period not published) per account (Renews daily at 00:00 UTC.)\n\nNo card. This is an experimental research service with capacity-dependent limits. Prompts and responses may be logged for research; sanitized content, usage statistics and routing metrics may be published or open-sourced.",
-        "why": "3 failed probes in a row, last passed 2026-11-19",
+        "why": "",
         "access": "",
         "modelAccess": {
           "deepseek-v4-flash": "",
@@ -10118,7 +10117,6 @@
           "claude"
         ]
       },
-      "archived_because": "3 failed probes in a row, last passed 2026-11-19",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/"
     },
     {
@@ -10468,8 +10466,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-21",
-      "last_verified": "2026-11-30",
-      "probe_failures": 2,
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 96,
       "no_account": false,
@@ -10798,12 +10796,12 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-11",
-      "last_verified": "2026-11-26",
-      "probe_failures": 3,
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 93,
       "no_account": false,
-      "archived": true,
+      "archived": false,
       "search": {
         "name": "RouterPlex",
         "models": [],
@@ -10814,7 +10812,7 @@
         ],
         "what": "A one-time $1 of free credit on a prepaid reseller that bills its catalog at vendor list prices with 0% markup, no card — one key on both wires, OpenAI-compatible Chat Completions and an Anthropic Messages base Claude Code takes as it is",
         "limits": "Key-creation grant: $1 once per account\n\nTrial traffic: 10 requests/minute; 250,000 tokens/minute; 4 requests at once per account\n\nThe key-creation grant is for an account with no earlier paid top-up, existing credit or setup grant; signup has no payment step and the grant does not expire. Terms allow one account per person and make promotional credit subject to eligibility. Check your account for which models accept the grant. Continuing requires at least $5 by card or $15 by crypto.",
-        "why": "3 failed probes in a row, last passed 2026-11-26",
+        "why": "",
         "access": "",
         "modelAccess": {},
         "section": {
@@ -10825,7 +10823,6 @@
           "claude"
         ]
       },
-      "archived_because": "3 failed probes in a row, last passed 2026-11-26",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/routerplex/"
     },
     {
@@ -11454,12 +11451,12 @@
         "model_name_source": "https://www.jetbrains.com/help/ai-assistant/code-completion.html"
       },
       "first_seen": "2026-09-14",
-      "last_verified": "2026-11-26",
-      "probe_failures": 3,
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 65,
       "no_account": false,
-      "archived": true,
+      "archived": false,
       "search": {
         "name": "JetBrains AI (AI Free)",
         "models": [
@@ -11468,7 +11465,7 @@
         "ids": [],
         "what": "AI Free in eligible JetBrains IDEs, with code completion and a recurring cloud AI allowance.",
         "limits": "AI Free: 3 credits/30 days per account (The window starts at first use of the AI licence.)\n\nUnmetered completions per account\n\nActivation depends on the IDE and licence. The AI Free tier excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs without their respective Ultimate or Pro subscriptions.",
-        "why": "3 failed probes in a row, last passed 2026-11-26",
+        "why": "",
         "access": "",
         "modelAccess": {
           "mellum": ""
@@ -11480,7 +11477,6 @@
           "nocard"
         ]
       },
-      "archived_because": "3 failed probes in a row, last passed 2026-11-26",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/jetbrains-ai/"
     },
     {
@@ -16264,8 +16260,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-14",
-      "last_verified": "2026-12-04",
-      "probe_failures": 1,
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 65,
       "no_account": false,
@@ -17213,19 +17209,19 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-31",
-      "last_verified": "2026-11-26",
-      "probe_failures": 3,
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 100,
       "no_account": false,
-      "archived": true,
+      "archived": false,
       "search": {
         "name": "CodeAnt AI",
         "models": [],
         "ids": [],
         "what": "CodeAnt Free includes AI pull-request reviews for existing repositories and access through the CLI and IDE, without a card.",
         "limits": "AI pull-request reviews: 50 reviews/month per organization (Other built-in checks also use this allowance.)\n\nThe Free plan covers all public repositories and up to 10 private repositories up to 250K lines. Up to 10 contributing developers can participate. CodeAnt counts contributors who committed to a connected private repository in the last 90 days, excluding bots. Connect your code-host account to use the CLI and reviews.",
-        "why": "3 failed probes in a row, last passed 2026-11-26",
+        "why": "",
         "access": "",
         "modelAccess": {},
         "section": {
@@ -17235,7 +17231,6 @@
           "nocard"
         ]
       },
-      "archived_because": "3 failed probes in a row, last passed 2026-11-26",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/codeant/"
     },
     {
@@ -17962,8 +17957,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-03",
-      "last_verified": "2026-12-04",
-      "probe_failures": 1,
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 89,
       "no_account": false,
@@ -20720,8 +20715,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-30",
-      "last_verified": "2026-11-30",
-      "probe_failures": 2,
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
       "provisional": true,
       "rank": 81,
       "no_account": false,
@@ -21260,8 +21255,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-30",
-      "last_verified": "2026-12-04",
-      "probe_failures": 1,
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
       "provisional": true,
       "rank": 105,
       "no_account": false,
@@ -22893,10 +22888,12 @@
       "inception-labs",
       "novai",
       "infron",
+      "freeinference",
       "hpc-ai",
       "fireworks-ai",
       "qiniu-conatus",
       "logfare",
+      "routerplex",
       "wallaby",
       "abliteration-ai",
       "impossibl",
@@ -22914,6 +22911,7 @@
       "sail-research",
       "mixedbread",
       "plamo",
+      "pollinations",
       "bytez",
       "mixlayer",
       "upstage",
@@ -22974,10 +22972,12 @@
       "inception-labs",
       "novai",
       "infron",
+      "freeinference",
       "hpc-ai",
       "fireworks-ai",
       "qiniu-conatus",
       "logfare",
+      "routerplex",
       "wallaby",
       "abliteration-ai",
       "impossibl",
@@ -22994,6 +22994,7 @@
       "sail-research",
       "mixedbread",
       "plamo",
+      "pollinations",
       "bytez",
       "mixlayer",
       "upstage",
@@ -23024,8 +23025,10 @@
       "the-grid",
       "gonka-broker",
       "moark",
+      "freeinference",
       "fireworks-ai",
       "logfare",
+      "routerplex",
       "abliteration-ai",
       "impossibl",
       "standardcompute",
@@ -23077,10 +23080,12 @@
       "inception-labs",
       "novai",
       "infron",
+      "freeinference",
       "hpc-ai",
       "fireworks-ai",
       "qiniu-conatus",
       "logfare",
+      "routerplex",
       "wallaby",
       "abliteration-ai",
       "impossibl",
@@ -23097,6 +23102,7 @@
       "sail-research",
       "mixedbread",
       "plamo",
+      "pollinations",
       "bytez",
       "mixlayer",
       "upstage",
@@ -23160,6 +23166,7 @@
         "aihubmix",
         "amd-token-factory",
         "zcode",
+        "freeinference",
         "orcarouter",
         "beatapi"
       ],
@@ -23444,6 +23451,7 @@
         "alibaba-model-studio",
         "bazaarlink",
         "atomcode",
+        "freeinference",
         "orcarouter"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/"
@@ -23809,6 +23817,12 @@
       ]
     },
     {
+      "family": "mellum",
+      "rows": [
+        "jetbrains-ai"
+      ]
+    },
+    {
       "family": "mimo-v2-flash",
       "rows": [
         "aihubmix"
@@ -24044,6 +24058,7 @@
       "family": "qwen3.6",
       "rows": [
         "hetzner-inference",
+        "freeinference",
         "ovh-ai-endpoints"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.6/"

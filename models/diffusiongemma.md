@@ -60,7 +60,7 @@ GPU-served models are public and anonymous; frontier models require paid access.
 
 ## Rows that listed it before
 
-- [FreeInference (Harvard SEAS)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/) — listed 2026-09-24 to 2026-10-26; the row itself is archived
+- [FreeInference (Harvard SEAS)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/) — listed 2026-09-24 to 2026-10-26
 
 ---
 

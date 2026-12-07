@@ -203,6 +203,20 @@ claude-moark() {
   claude "$@"
 }
 
+# ── FreeInference (Harvard SEAS) · get a key: https://freeinference.org
+#    free ids: glm-5.3-flash, deepseek-v4-flash, qwen3.6-35b
+claude-freeinference() {
+  if [ -z "${FREEINFERENCE_API_KEY:-}" ]; then
+    echo "claude-freeinference: set FREEINFERENCE_API_KEY first (configs/free-llm.env.example)" >&2
+    return 1
+  fi
+  ANTHROPIC_BASE_URL="https://freeinference.org/anthropic" \
+  ANTHROPIC_AUTH_TOKEN="$FREEINFERENCE_API_KEY" \
+  ANTHROPIC_API_KEY="" \
+  ANTHROPIC_MODEL="glm-5.3-flash" \
+  claude "$@"
+}
+
 # ── Fireworks AI · get a key: https://app.fireworks.ai/settings/users/api-keys
 #    free ids: accounts/fireworks/models/deepseek-v4p1-flash, accounts/fireworks/models/glm-5p3-flash, accounts/fireworks/models/minimax-m3, accounts/fireworks/models/glm-5p3, accounts/fireworks/models/kimi-k3
 claude-fireworks-ai() {
@@ -228,6 +242,20 @@ claude-logfare() {
   ANTHROPIC_AUTH_TOKEN="$LOGFARE_API_KEY" \
   ANTHROPIC_API_KEY="" \
   ANTHROPIC_MODEL="glm-5.3-flash" \
+  claude "$@"
+}
+
+# ── RouterPlex · get a key: https://routerplex.com/sign-up
+#    free ids: deepseek-v4-flash, glm-5.3-flash, claude-sonnet-4-6
+claude-routerplex() {
+  if [ -z "${ROUTERPLEX_API_KEY:-}" ]; then
+    echo "claude-routerplex: set ROUTERPLEX_API_KEY first (configs/free-llm.env.example)" >&2
+    return 1
+  fi
+  ANTHROPIC_BASE_URL="https://api.routerplex.com" \
+  ANTHROPIC_AUTH_TOKEN="$ROUTERPLEX_API_KEY" \
+  ANTHROPIC_API_KEY="" \
+  ANTHROPIC_MODEL="deepseek-v4-flash" \
   claude "$@"
 }
 

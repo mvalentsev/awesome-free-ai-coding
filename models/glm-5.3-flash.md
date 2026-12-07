@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'glm-5.3-flash free: 6 providers, limits and ids, provider probes 2026-12-07'
-description: glm-5.3-flash is served free by NVIDIA NIM (build.nvidia.com), AIHubMix (free models), AMD Radeon Cloud Token Factory, ZCode (Z.ai), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'glm-5.3-flash free: 7 providers, limits and ids, provider probes 2026-12-07'
+description: glm-5.3-flash is served free by NVIDIA NIM (build.nvidia.com), AIHubMix (free models), AMD Radeon Cloud Token Factory, ZCode (Z.ai), FreeInference (Harvard SEAS), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and…
 permalink: /models/glm-5.3-flash/
 last_modified_at: 2026-12-07
 crumb: glm-5.3-flash
@@ -11,7 +11,7 @@ crumb: glm-5.3-flash
 
 # Where glm-5.3-flash is free
 
-**6 rows on the list serve `glm-5.3-flash` free:** NVIDIA NIM (build.nvidia.com), AIHubMix (free models), AMD Radeon Cloud Token Factory, ZCode (Z.ai), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-07; their offers are rechecked twice a week.
+**7 rows on the list serve `glm-5.3-flash` free:** NVIDIA NIM (build.nvidia.com), AIHubMix (free models), AMD Radeon Cloud Token Factory, ZCode (Z.ai), FreeInference (Harvard SEAS), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-07; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -107,6 +107,26 @@ Use the Start Plan in the official app. BigModel publishes separate daily model 
 - No API endpoint to paste: this row is a tool you install or sign in to.
 - What you send is not used to train models ([the vendor's words](https://zcode.z.ai/en/privacy)).
 
+### [FreeInference (Harvard SEAS)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/)
+
+🔌 LLM APIs with free tier · no card · last probe 2026-12-07 · listed since 2026-12-07
+
+Harvard SEAS's MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: Usage allowance: amount varies (period not published) per account (Renews daily at 00:00 UTC.)
+
+No card. This is an experimental research service with capacity-dependent limits. Prompts and responses may be logged for research; sanitized content, usage statistics and routing metrics may be published or open-sourced.
+
+</details>
+
+- Base URL: `https://freeinference.org/v1`
+- Key: `FREEINFERENCE_API_KEY` — get one at <https://freeinference.org>
+- Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://freeinference.org/anthropic`
+- Callable ids: `glm-5.3-flash`
+
 ### [OrcaRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/orcarouter/)
 
 🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-07 · listed since 2026-11-22
@@ -151,7 +171,6 @@ Free calls are counted separately from paid rate limits, but can also be refused
 
 ## Rows that listed it before
 
-- [FreeInference (Harvard SEAS)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/) — listed 2026-09-05 to 2026-12-07; the row itself is archived
 - [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) — listed 2026-11-02 to 2026-11-18
 - [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/) — listed 2026-09-02 to 2026-10-06, 2026-10-06 to 2026-11-14
 - [Dahl Inference](https://mvalentsev.github.io/awesome-free-ai-coding/providers/dahl-inference/) — listed 2026-09-21 to 2026-09-25
