@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'JetBrains AI (AI Free) free tier (archived): what it offered, and why it left the list'
-description: 'AI Free in eligible JetBrains IDEs, with Mellum code completion and a recurring cloud AI allowance. Free models: mellum. Activation depends on the IDE and licence. The AI Free tier excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs without their…'
+description: 'AI Free in eligible JetBrains IDEs, with code completion and a recurring cloud AI allowance. Free models: mellum. Activation depends on the IDE and licence. The AI Free tier excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs without their respective…'
 permalink: /providers/jetbrains-ai/
 last_modified_at: 2026-12-07
 crumb: JetBrains AI (AI Free)
@@ -15,7 +15,7 @@ crumb: JetBrains AI (AI Free)
 
 ## What it offered
 
-AI Free in eligible JetBrains IDEs, with Mellum code completion and a recurring cloud AI allowance.
+AI Free in eligible JetBrains IDEs, with code completion and a recurring cloud AI allowance.
 
 ## Free models it listed
 

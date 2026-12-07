@@ -11191,7 +11191,7 @@
         "https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-territory/"
       ],
       "card_required": false,
-      "offering": "AI Free in eligible JetBrains IDEs, with Mellum code completion and a recurring cloud AI allowance.",
+      "offering": "AI Free in eligible JetBrains IDEs, with code completion and a recurring cloud AI allowance.",
       "limits": "AI Free: 3 credits/30 days per account (The window starts at first use of the AI licence.)\n\nUnmetered completions per account\n\nActivation depends on the IDE and licence. The AI Free tier excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs without their respective Ultimate or Pro subscriptions.",
       "quotas": [
         {
@@ -11466,7 +11466,7 @@
           "mellum"
         ],
         "ids": [],
-        "what": "AI Free in eligible JetBrains IDEs, with Mellum code completion and a recurring cloud AI allowance.",
+        "what": "AI Free in eligible JetBrains IDEs, with code completion and a recurring cloud AI allowance.",
         "limits": "AI Free: 3 credits/30 days per account (The window starts at first use of the AI licence.)\n\nUnmetered completions per account\n\nActivation depends on the IDE and licence. The AI Free tier excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs without their respective Ultimate or Pro subscriptions.",
         "why": "3 failed probes in a row, last passed 2026-11-26",
         "access": "",

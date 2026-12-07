@@ -6563,8 +6563,8 @@ entries:
   - https://www.jetbrains.com/help/ai-assistant/jetbrains-ai-subscription.html
   - https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-territory/
   card_required: false
-  offering: AI Free in eligible JetBrains IDEs, with Mellum code completion and a
-    recurring cloud AI allowance.
+  offering: AI Free in eligible JetBrains IDEs, with code completion and a recurring
+    cloud AI allowance.
   limits: Activation depends on the IDE and licence. The AI Free tier excludes Android
     Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs
     without their respective Ultimate or Pro subscriptions.
