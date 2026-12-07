@@ -499,3 +499,4 @@
 {"ts": "2026-12-07T17:19:32.718234Z", "event": "archived", "id": "jetbrains-ai", "name": "JetBrains AI (AI Free)", "url": "https://www.jetbrains.com/ai/", "models": ["mellum"], "detail": "3 failed probes in a row, last passed 2026-11-26"}
 {"ts": "2026-12-07T17:19:32.718234Z", "event": "archived", "id": "pollinations", "name": "Pollinations.AI", "url": "https://pollinations.ai", "models": ["gpt-oss-20b"], "detail": "3 failed probes in a row, last passed 2026-11-26"}
 {"ts": "2026-12-07T17:19:32.718234Z", "event": "archived", "id": "routerplex", "name": "RouterPlex", "url": "https://routerplex.com", "models": [], "detail": "3 failed probes in a row, last passed 2026-11-26"}
+{"ts": "2026-12-07T21:57:05.177962Z", "event": "models", "id": "llmtr", "name": "LLMTR", "url": "https://llmtr.com", "models": ["nemotron-3-ultra", "qwen3.8-27b", "nemotron-3.5-super-vl-120b-a12b", "kimi-k3.1-pro", "sage-s2.1-flash"], "detail": "dropped mark-1x-27b"}

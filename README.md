@@ -3,7 +3,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/hero-narrow.svg">
-  <img alt="awesome-free-ai-coding — 122 live offers, 117 need no card, 151 free models, 83 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
+  <img alt="awesome-free-ai-coding — 122 live offers, 117 need no card, 150 free models, 83 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
 </picture>
 
 [![pipeline](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml/badge.svg)](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml)
@@ -63,7 +63,7 @@
 
 </details>
 
-[All 151 free model families](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index), including those without current scores, remain in the model index.
+[All 150 free model families](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index), including those without current scores, remain in the model index.
 
 **Or pick by what you need:**
 
@@ -208,7 +208,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Requesty](https://www.requesty.ai)** 👁 — OpenAI-compatible router with free models beside a metered catalog, routing, caching and fallbacks<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/requesty/) · [🔑 key](https://app.requesty.ai/api-keys) · [`nemotron-3-ultra`][] · [`muse-glimmer-30b`][] · [`nemotron-3.5-lightning`][] · [`gemma-4-31b`][] · [`ling-3.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/ling-3.1-flash/) · `leanstral-1.5` · [+2 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/requesty/)</sub>
 - **[AIHubMix (free models)](https://aihubmix.com)** — OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/) · [🔑 key](https://console.aihubmix.com/workspaces/default/keys) · [`mimo-v2.6-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-pro/) · [`glm-5.3-flash`][] · [`mimo-v2.6-flash`][] · [`nemotron-3-ultra`][] · [`nemotron-3.5-lightning`][] · [`gemma-4-31b`][] · [+26 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)</sub>
 - **[Routeway](https://routeway.ai)** — OpenAI-compatible gateway with a rotating :free chat-model lane beside metered models<br><sub>[verified 2026-11-23](https://mvalentsev.github.io/awesome-free-ai-coding/providers/routeway/) · [🔑 key](https://routeway.ai/dashboard/keys) · [`muse-glimmer-30b`][]</sub>
-- **[LLMTR](https://llmtr.com)** 👁 — Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) · [🔑 key](https://llmtr.com/dashboard/api-keys) · [`nemotron-3.5-super-vl-120b-a12b`][] · [`nemotron-3-ultra`][] · [`kimi-k3.1-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/) (until 2026-12-14) · [`mark-1x-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mark-1x-27b/) (until 2026-12-08) · [`qwen3.8-27b`][] · [`sage-s2.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/sage-s2.1-flash/) (until 2027-01-01)</sub>
+- **[LLMTR](https://llmtr.com)** 👁 — Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) · [🔑 key](https://llmtr.com/dashboard/api-keys) · [`nemotron-3.5-super-vl-120b-a12b`][] · [`nemotron-3-ultra`][] · [`kimi-k3.1-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/) (until 2026-12-14) · [`qwen3.8-27b`][] · [`sage-s2.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/sage-s2.1-flash/) (until 2027-01-01)</sub>
 - **[Vercel AI Gateway](https://vercel.com/ai-gateway)** 💳 👁 — OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/) · [🔑 key](https://vercel.com/dashboard/ai-gateway/api-keys) · [`nemotron-3.5-lightning`][] · [`beam-1.0`][] · [`laguna-s-2.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/laguna-s-2.1/)</sub>
 - **[BazaarLink](https://bazaarlink.ai)** — OpenAI-compatible gateway with a shared free allowance on selected models and an auto:free router<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/bazaarlink/) · [🔑 key](https://bazaarlink.ai/keys) · [`nemotron-3.5-lightning`][] · [`deepseek-v4-flash`][] · [`qwen3.7-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.7-flash/)</sub>
 - **[Inferbase](https://inferbase.ai)** — OpenAI-compatible managed inference on a permanent $0 Free plan, with a shared daily usage budget and no card required<br><sub>[verified 2026-12-04](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferbase/) · [🔑 key](https://inferbase.ai/docs/getting-started/quickstart)</sub>
@@ -230,7 +230,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[JZS Token](https://jzstoken.com)** (requires $1.5 top-up) — A temporary free model API with a dedicated key and prepaid account<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/jzstoken/) · [🔑 key](https://jzstoken.com/dashboard/keys)</sub>
 - **[CrowLLM (free models)](https://crowllm.com)** 🧪 — Free OpenAI-compatible Chat Completions with an account API key<br><sub>[verified 2026-11-30](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/) · [🔑 key](https://crowllm.com/keys)</sub>
 
-**🧠 Looking for one model in particular?** [The website's model index](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index) names all 151 model families on the list and everyone who serves each one free; the comparison is [under Start here](#-start-here). A model gets [a page of its own](https://mvalentsev.github.io/awesome-free-ai-coding/models/) once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion.
+**🧠 Looking for one model in particular?** [The website's model index](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index) names all 150 model families on the list and everyone who serves each one free; the comparison is [under Start here](#-start-here). A model gets [a page of its own](https://mvalentsev.github.io/awesome-free-ai-coding/models/) once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion.
 
 <details>
 <summary><b>🕰 What changed</b> — the last 5 registry events, and an <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a> of each new one</summary>
@@ -238,11 +238,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2026-12-07` | 🔄 Free models changed **[LLMTR](https://llmtr.com)** | <sub>dropped mark-1x-27b</sub> |
 | `2026-12-07` | 📦 Archived **[CodeAnt AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codeant/)** | <sub>3 failed probes in a row, last passed 2026-11-26</sub> |
 | `2026-12-07` | 📦 Archived **[FreeInference (Harvard SEAS)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/)** | <sub>3 failed probes in a row, last passed 2026-11-19</sub> |
 | `2026-12-07` | 📦 Archived **[JetBrains AI (AI Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/jetbrains-ai/)** | <sub>3 failed probes in a row, last passed 2026-11-26</sub> |
 | `2026-12-07` | 📦 Archived **[Pollinations.AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/pollinations/)** | <sub>3 failed probes in a row, last passed 2026-11-26</sub> |
-| `2026-12-07` | 📦 Archived **[RouterPlex](https://mvalentsev.github.io/awesome-free-ai-coding/providers/routerplex/)** | <sub>3 failed probes in a row, last passed 2026-11-26</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 

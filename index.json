@@ -9310,10 +9310,6 @@
           "aa_auto": false
         },
         {
-          "family": "mark-1x-27b",
-          "aa_auto": false
-        },
-        {
           "family": "qwen3.8-27b",
           "aa_model": "qwen3-8-27b"
         },
@@ -9334,7 +9330,6 @@
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
           "lgai/k-exaone-2.5",
-          "saanora/mark-1x-27b-free",
           "moonshot/kimi-k3.1-pro-free",
           "internlm/sage-s2.1-flash-free"
         ],
@@ -9662,7 +9657,8 @@
           "creekside/gemma-4-31b-it-creekside-free",
           "creekside/muse-glimmer-30b-creekside-free",
           "creekside/qwen3.6-35b-a3b-creekside-free",
-          "creekside/qwen3.8-27b-creekside-free"
+          "creekside/qwen3.8-27b-creekside-free",
+          "saanora/mark-1x-27b-free"
         ],
         "no_family_ids": [
           "liquid/lfm3-1.7b-free",
@@ -9704,7 +9700,6 @@
           "nemotron-3-ultra",
           "qwen3.8-27b",
           "nemotron-3.5-super-vl-120b-a12b",
-          "mark-1x-27b",
           "kimi-k3.1-pro",
           "sage-s2.1-flash"
         ],
@@ -9715,7 +9710,6 @@
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
           "lgai/k-exaone-2.5",
-          "saanora/mark-1x-27b-free",
           "moonshot/kimi-k3.1-pro-free",
           "internlm/sage-s2.1-flash-free"
         ],
@@ -9727,7 +9721,6 @@
           "nemotron-3-ultra": "",
           "qwen3.8-27b": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "mark-1x-27b": "until 2026-12-08",
           "kimi-k3.1-pro": "until 2026-12-14",
           "sage-s2.1-flash": "until 2027-01-01"
         },
@@ -9744,7 +9737,6 @@
           "nemotron-3-ultra": "",
           "qwen3.8-27b": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "mark-1x-27b": "until 2026-12-08",
           "kimi-k3.1-pro": "until 2026-12-14",
           "sage-s2.1-flash": "until 2027-01-01"
         },
@@ -9755,7 +9747,6 @@
           "liquid/lfm3-1.7b-free": "free until 2026-12-30 23:59+03:00",
           "parallel/parallel-free": "free until 2027-01-04 23:59+03:00",
           "lgai/k-exaone-2.5": "",
-          "saanora/mark-1x-27b-free": "free until 2026-12-08 00:00+03:00",
           "moonshot/kimi-k3.1-pro-free": "free until 2026-12-14 23:59+03:00",
           "internlm/sage-s2.1-flash-free": "free until 2027-01-01 00:00+03:00"
         }
@@ -23818,13 +23809,6 @@
       ]
     },
     {
-      "family": "mark-1x-27b",
-      "rows": [
-        "llmtr"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/mark-1x-27b/"
-    },
-    {
       "family": "mimo-v2-flash",
       "rows": [
         "aihubmix"
@@ -24327,6 +24311,11 @@
       "family": "longcat-2.5-preview",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/longcat-2.5-preview/"
+    },
+    {
+      "family": "mark-1x-27b",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/mark-1x-27b/"
     },
     {
       "family": "mimo-v2-omni",

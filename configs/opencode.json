@@ -494,13 +494,6 @@
             "max_tokens": 8192
           }
         },
-        "saanora/mark-1x-27b-free": {
-          "name": "saanora/mark-1x-27b-free (until 2026-12-08)",
-          "options": {
-            "max_completion_tokens": 65536,
-            "max_tokens": 65536
-          }
-        },
         "moonshot/kimi-k3.1-pro-free": {
           "name": "moonshot/kimi-k3.1-pro-free (until 2026-12-14)",
           "limit": {

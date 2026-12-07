@@ -5314,8 +5314,6 @@ entries:
     aa_model: qwen3-8-27b
   - family: nemotron-3.5-super-vl-120b-a12b
     aa_model: nemotron-3-5-super-vl
-  - family: mark-1x-27b
-    aa_auto: false
   - family: kimi-k3.1-pro
     aa_auto: false
   - family: sage-s2.1-flash
@@ -5332,7 +5330,6 @@ entries:
     - liquid/lfm3-1.7b-free
     - parallel/parallel-free
     - lgai/k-exaone-2.5
-    - saanora/mark-1x-27b-free
     - moonshot/kimi-k3.1-pro-free
     - internlm/sage-s2.1-flash-free
     model_bindings:
@@ -5577,6 +5574,7 @@ entries:
     - creekside/muse-glimmer-30b-creekside-free
     - creekside/qwen3.6-35b-a3b-creekside-free
     - creekside/qwen3.8-27b-creekside-free
+    - saanora/mark-1x-27b-free
     no_family_ids:
     - liquid/lfm3-1.7b-free
     - parallel/parallel-free

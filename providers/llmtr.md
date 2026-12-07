@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'LLMTR free tier: limits, free models, verified 2026-12-07'
-description: 'Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up. Free models: nemotron-3.5-super-vl-120b-a12b, nemotron-3-ultra, kimi-k3.1-pro, mark-1x-27b, qwen3.8-27b, sage-s2.1-flash. Some free chat routes are available with zero…'
+description: 'Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up. Free models: nemotron-3.5-super-vl-120b-a12b, nemotron-3-ultra, kimi-k3.1-pro, qwen3.8-27b, sage-s2.1-flash. Some free chat routes are available with zero balance…'
 permalink: /providers/llmtr/
 last_modified_at: 2026-12-07
 crumb: LLMTR
@@ -20,7 +20,7 @@ Turkish OpenAI-compatible gateway with free models on a zero balance and dated p
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="nemotron-3-ultra">[`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/)</span>, <span data-model-family="kimi-k3.1-pro">[`kimi-k3.1-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/) (until 2026-12-14)</span>, <span data-model-family="mark-1x-27b">[`mark-1x-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mark-1x-27b/) (until 2026-12-08)</span>, <span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span>, <span data-model-family="sage-s2.1-flash">[`sage-s2.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/sage-s2.1-flash/) (until 2027-01-01)</span></span>
+<span data-model-sort-inline><span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="nemotron-3-ultra">[`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/)</span>, <span data-model-family="kimi-k3.1-pro">[`kimi-k3.1-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/) (until 2026-12-14)</span>, <span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span>, <span data-model-family="sage-s2.1-flash">[`sage-s2.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/sage-s2.1-flash/) (until 2027-01-01)</span></span>
 
 ## Limits, in the vendor's words
 
@@ -46,9 +46,8 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 - Base URL: `https://llmtr.com/v1`
 - Key: `LLMTR_API_KEY` — get one at <https://llmtr.com/dashboard/api-keys>
-- Callable ids: `nvidia/nemotron-3.5-super-vl-free`, `nvidia/nemotron-3-ultra-550b-a55b`, `moonshot/kimi-k3.1-pro-free`, `saanora/mark-1x-27b-free`, `qwen/qwen3.8-27b-free`, `internlm/sage-s2.1-flash-free`, `lgai/k-exaone-2.5`, `liquid/lfm3-1.7b-free`, `parallel/parallel-free`
+- Callable ids: `nvidia/nemotron-3.5-super-vl-free`, `nvidia/nemotron-3-ultra-550b-a55b`, `moonshot/kimi-k3.1-pro-free`, `qwen/qwen3.8-27b-free`, `internlm/sage-s2.1-flash-free`, `lgai/k-exaone-2.5`, `liquid/lfm3-1.7b-free`, `parallel/parallel-free`
 - `moonshot/kimi-k3.1-pro-free`: free until 2026-12-14 23:59+03:00 ([conditions](https://llmtr.com/en/models/moonshot/kimi-k3.1-pro-free))
-- `saanora/mark-1x-27b-free`: free until 2026-12-08 00:00+03:00 ([conditions](https://llmtr.com/en/models/saanora/mark-1x-27b-free))
 - `internlm/sage-s2.1-flash-free`: free until 2027-01-01 00:00+03:00 ([conditions](https://llmtr.com/en/models/internlm/sage-s2.1-flash-free))
 - `liquid/lfm3-1.7b-free`: free until 2026-12-30 23:59+03:00 ([conditions](https://llmtr.com/models/liquid/lfm3-1.7b-free))
 - `parallel/parallel-free`: free until 2027-01-04 23:59+03:00 ([conditions](https://llmtr.com/models/parallel/parallel-free))
@@ -125,6 +124,7 @@ curl -s https://llmtr.com/v1/chat/completions \
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-07` — Free models changed: dropped mark-1x-27b
 - `2026-12-03` — Free models changed: added kimi-k3.1-pro, mark-1x-27b, sage-s2.1-flash
 - `2026-11-23` — Free models changed: dropped gemma-4-31b, muse-glimmer-30b, qwen3.6-35b-a3b
 - `2026-11-17` — Free models changed: dropped ernie-5.5-flash-preview
