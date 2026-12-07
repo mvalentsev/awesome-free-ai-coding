@@ -30,6 +30,12 @@ def test_generated_client_command_changes_trigger_the_real_client_conformance_ru
     assert source in trigger["paths"]
 
 
+def test_opencode_availability_is_reported_with_its_registered_sentence():
+    finding = Finding("opencode-availability", "ok", "configuration", "known refusals excluded")
+    assert "known refusals excluded" in summary([finding], ["1.98"], ["0.134"])
+    assert "opencode-availability" not in missing_sentences(ROOT)
+
+
 @pytest.mark.parametrize("fields, valid", [
     ({"max_completion_tokens": 8000}, True),
     ({"max_completion_tokens": 4096, "max_tokens": 4096}, True),

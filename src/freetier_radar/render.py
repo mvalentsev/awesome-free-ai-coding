@@ -1886,6 +1886,8 @@ def build_llms_txt(entries: list[Entry], today: date, pages: set[str] | None = N
 def build_opencode_config(entries: list[Entry], today: date) -> dict:
     providers = {}
     for e in _configurable(entries, today):
+        if e.api.opencode_unavailable:
+            continue
         options: dict = {"baseURL": e.api.base_url}
         if e.api.key_kind != "none":
             options["apiKey"] = "{env:" + env_var(e.id) + "}"
@@ -2331,11 +2333,13 @@ def build_claude_code_sh(entries: list[Entry], today: date) -> str:
         key_hint = f" · get a key: {e.api.key_url}" if e.api.key_url else ""
         lines.append(f"# ── {e.name}{card}{key_hint}")
         lines += _access_comments(e)
+        if e.free_part is not FreePart.MODELS:
+            lines.append(f"#    Free offer conditions: {provider_page_url(e.id)}")
         if not e.api.model_ids:
-            lines.append("#    the row lists no callable id: pass ANTHROPIC_MODEL=<a free id> "
+            lines.append("#    the row lists no callable id: pass ANTHROPIC_MODEL=<model id> "
                          "before the function, or set it inside")
         else:
-            lines.append(f"#    free ids: {', '.join(e.api.model_ids)}")
+            lines.append(f"#    callable ids: {', '.join(e.api.model_ids)}")
         lines.append(f"claude-{e.id}() {{")
         if e.api.key_kind != "none":
             var = env_var(e.id)
@@ -2507,6 +2511,9 @@ def _connect_lines(e: Entry, ids: list[str], *, include_waiting: bool = False,
 def _connect_section(e: Entry, scores: dict | None = None) -> list[str]:
     lane = lane_ids(e)
     out = ["## Connect", "", *_connect_lines(e, lane.model_ids if lane else [], include_waiting=True, scores=scores)]
+    if e.api and (notice := e.api.opencode_unavailable):
+        source = f" ([source]({notice.url}))" if notice.url else ""
+        out.append(f"- OpenCode: {notice.text}{source}")
     if e.api and e.api.base_url and e.api.note:
         out.append(f"- Note: {e.api.note}")
     return out + [""] + _try_it(e)

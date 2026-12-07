@@ -1676,18 +1676,6 @@
         }
       }
     },
-    "pollinations": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Pollinations.AI",
-      "options": {
-        "baseURL": "https://text.pollinations.ai/openai"
-      },
-      "models": {
-        "openai-fast": {
-          "name": "openai-fast"
-        }
-      }
-    },
     "bytez": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Bytez",

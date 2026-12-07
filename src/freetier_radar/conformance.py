@@ -116,6 +116,8 @@ SENTENCES: dict[str, Sentence] = {
                                        + r" or later; the file goes where Codex keeps its "
                                          r"config, ~/\.codex unless CODEX_HOME says otherwise"),
     "selector-model": Sentence("index.html", r'id="client-configs"'),
+    "opencode-availability": Sentence(CONTRIBUTING,
+                                      r"The lane stays out of the OpenCode configuration and selector\."),
     "router-pools": Sentence(LITELLM_YAML, r"Automatic routers are excluded from measured model pools\."),
     "no-keys": Sentence(LITELLM_PROFILE, r"A lane whose key is not set is skipped, and "
                                          r"free/nokey needs none, so the profile answers before "
@@ -1287,9 +1289,15 @@ def run_checks(root: Path, litellm: dict[str, str], codex: dict[str, str],
                  f"{litellm_versions[0]} and Codex {codex_versions[0]}; the files ask for "
                  f"{want_litellm} and {want_codex}")
     config = yaml.safe_load((root / LITELLM_YAML).read_text(encoding="utf-8"))
-    violations = routed_pool_violations(load_registry(root / 'registry.yaml'), config)
+    entries = load_registry(root / 'registry.yaml')
+    violations = routed_pool_violations(entries, config)
     run.note('router-pools', 'violation' if violations else 'ok', 'configuration',
              '; '.join(violations) if violations else 'automatic selection stays outside measured model pools')
+    opencode = json.loads((root / 'configs/opencode.json').read_text(encoding='utf-8'))['provider']
+    unavailable = sorted(e.id for e in entries if e.api and e.api.opencode_unavailable and e.id in opencode)
+    run.note('opencode-availability', 'violation' if unavailable else 'ok', 'configuration',
+             'unavailable providers in the OpenCode config: ' + ', '.join(unavailable) if unavailable
+             else 'known OpenCode refusals stay out of the config')
     run_argv = printed_run((root / LITELLM_YAML).read_text(encoding="utf-8"))
     profile_argv, _, _ = printed_profile((root / LITELLM_PROFILE).read_text(encoding="utf-8"))
     lanes_ = lanes(config)

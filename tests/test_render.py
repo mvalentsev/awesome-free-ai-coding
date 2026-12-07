@@ -105,6 +105,27 @@ def test_every_provider_uses_the_shared_section_contract(committed_registry):
         assert headings == required + [h for h in optional if h in headings] + ending, e.id
 
 
+def test_an_opencode_refusal_does_not_remove_a_working_api_lane():
+    from freetier_radar.render import _site_client_configs, build_provider_page
+
+    reason = "The service rejects a standard OpenCode agent request because of its size."
+    source = "https://x.ai/limits"
+    api = {"base_url": "https://x.ai/v1", "model_ids": ["alpha"], "auth": "none"}
+    blocked = make(id="limited", api={**api, "opencode_unavailable": {
+        "since": TODAY, "text": reason, "url": source,
+    }})
+    peer = make(id="working", api=api)
+    entries = [blocked, peer]
+    assert set(build_opencode_config(entries, TODAY)["provider"]) == {"working"}
+    choices = _site_client_configs(entries, TODAY)
+    assert {row["id"] for row in choices["opencode"]} == {"working"}
+    assert {row["id"] for row in choices["litellm"]} == {"working", "limited"}
+    page = build_provider_page(blocked, [], TODAY)
+    connect = page.split("## Connect\n", 1)[1].split("## Evidence\n", 1)[0]
+    assert reason in connect and source in connect
+    assert 'Callable ids: `alpha`' in connect
+
+
 def test_model_pages_separate_their_allowance_from_provider_and_other_model_limits():
     from freetier_radar.render import build_model_page, build_provider_page
 
@@ -1708,6 +1729,7 @@ def test_claude_code_picks_and_connections_come_from_the_anthropic_field(tmp_pat
                   "anthropic_base_url": "https://one.example",
                   "model_ids": ["vendor/model-a:free", "vendor/model-b:free"]}),
         make(id="gw-card", name="GwCard", rank=1, category="aggregator", card_required=True,
+             free_part="unnamed",
              api={"base_url": "https://card.example/v1", "anthropic_base_url": "https://card.example"}),
         make(id="gw-plain", name="GwPlain", rank=5, category="aggregator",
              api={"base_url": "https://plain.example/v1"}),
@@ -1723,6 +1745,9 @@ def test_claude_code_picks_and_connections_come_from_the_anthropic_field(tmp_pat
     sh = build_claude_code_sh(entries, TODAY)
     assert "claude-gw-one()" in sh and "claude-gw-noids()" in sh and "claude-gw-card()" in sh
     assert "claude-gw-plain" not in sh
+    assert "#    callable ids: vendor/model-a:free, vendor/model-b:free" in sh
+    assert "ANTHROPIC_MODEL=<model id>" in sh
+    assert f"#    Free offer conditions: {provider_page_url('gw-card')}" in sh
     def body(name: str) -> str:
         return sh.split(f"{name}() {{")[1].split("\n}\n")[0]
 

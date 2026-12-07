@@ -1255,6 +1255,9 @@ class ApiInfo(BaseModel):
         default_factory=dict, exclude_if=lambda v: not v)
     opencode_output_sources: dict[str, OutputBudgetSource] = Field(
         default_factory=dict, exclude_if=lambda v: not v)
+    # A dated failure of the normal OpenCode agent request. The API can still
+    # serve smaller requests, so other clients keep their own compatibility.
+    opencode_unavailable: Notice | None = Field(default=None, exclude_if=lambda v: v is None)
     # Zero-priced ids the catalog carries that are deliberately not in
     # model_ids — an image generator, a row whose own description says it was
     # removed, a lane the row does not track — with the reason in the commit
@@ -1351,6 +1354,8 @@ class ApiInfo(BaseModel):
                 raise ValueError("opencode_output_tokens exceeds the catalog output limit")
         if self.opencode_output_tokens and (not self.base_url or not self.openai_compatible):
             raise ValueError("opencode_output_tokens needs an OpenAI-compatible endpoint")
+        if self.opencode_unavailable and (not self.base_url or not self.openai_compatible):
+            raise ValueError("opencode_unavailable needs an OpenAI-compatible endpoint")
         return self
 
     @property

@@ -1795,7 +1795,8 @@ entries:
   card_required: false
   offering: Classic OpenAI-compatible text API with an anonymous, rate-limited route.
   limits: The Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b
-    alias currently answers as gpt-6-luna-classic. The separate current API requires
+    alias currently answers as gpt-6-luna-classic. Classic caps the prompt at 16,000
+    characters, counting messages and tool definitions. The separate current API requires
     a personal key for generation and uses purchased credit or eligible Quest credit.
   quotas:
   - unit: usage
@@ -1817,6 +1818,10 @@ entries:
         family: gpt-6-luna
         source: https://text.pollinations.ai/models
         quote: '"description":"GPT-6 Luna, no reasoning (Azure)"'
+    opencode_unavailable:
+      since: '2026-12-07'
+      text: A standard agent turn exceeds the Classic request limit. Short API requests
+        work.
     free_since:
     - id: openai-fast
       'on': '2026-11-29'

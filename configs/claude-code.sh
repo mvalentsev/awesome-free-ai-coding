@@ -8,7 +8,7 @@
 # gateway the next credential it holds, your own sign-in included.
 
 # ── OpenRouter (free models) · get a key: https://openrouter.ai/settings/keys
-#    free ids: nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3.5-lightning:free, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, google/gemma-4-31b-it:free, google/gemma-4-26b-a4b-it:free, cohere/north-mini-code:free, dots-studio/dots-3-note-preview:free, openrouter/free, nvidia/nemotron-3.5-super-vl:free, recursive/flint-v1.1:free, liquid/lfm-3-1.7b:free, thinkingmachines/inkling-2-small:free, baidu/ernie-5.5-flash-preview:free, particle-ai/particle-1:free
+#    callable ids: nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3.5-lightning:free, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, google/gemma-4-31b-it:free, google/gemma-4-26b-a4b-it:free, cohere/north-mini-code:free, dots-studio/dots-3-note-preview:free, openrouter/free, nvidia/nemotron-3.5-super-vl:free, recursive/flint-v1.1:free, liquid/lfm-3-1.7b:free, thinkingmachines/inkling-2-small:free, baidu/ernie-5.5-flash-preview:free, particle-ai/particle-1:free
 claude-openrouter-free() {
   if [ -z "${OPENROUTER_API_KEY:-}" ]; then
     echo "claude-openrouter-free: set OPENROUTER_API_KEY first (configs/free-llm.env.example)" >&2
@@ -22,7 +22,7 @@ claude-openrouter-free() {
 }
 
 # ── Requesty · get a key: https://app.requesty.ai/api-keys
-#    free ids: nvidia/nemotron-3-ultra-550b-a55b, nvidia/nemotron-3-nano-30b-a3b, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, google/gemma-4-31b-it, mistral/leanstral-1-5, nvidia/muse-glimmer-30b, nvidia/nemotron-3.5-lightning-30b-a3b, novita/ling-3.1-flash
+#    callable ids: nvidia/nemotron-3-ultra-550b-a55b, nvidia/nemotron-3-nano-30b-a3b, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, google/gemma-4-31b-it, mistral/leanstral-1-5, nvidia/muse-glimmer-30b, nvidia/nemotron-3.5-lightning-30b-a3b, novita/ling-3.1-flash
 claude-requesty() {
   if [ -z "${REQUESTY_API_KEY:-}" ]; then
     echo "claude-requesty: set REQUESTY_API_KEY first (configs/free-llm.env.example)" >&2
@@ -36,7 +36,7 @@ claude-requesty() {
 }
 
 # ── AIHubMix (free models) · get a key: https://console.aihubmix.com/workspaces/default/keys
-#    free ids: coding-glm-5.2-free, coding-glm-5.1-free, coding-kimi-k3-free, kimi-for-coding-free, north-mini-code-free, nemotron-3-ultra-550b-a55b-free, agents-a1-free, coding-glm-4.6-free, coding-glm-4.7-free, coding-glm-5-free, coding-glm-5-turbo-free, coding-glm-5.3-flash-free, coding-glm-5.3-free, coding-glm-5.4-free, coding-minimax-m2-free, coding-minimax-m2.1-free, coding-minimax-m2.5-free, coding-minimax-m2.7-free, coding-minimax-m3-free, dots-3-note-preview-free, glm-4.7-flash-free, intern-s2-free, k2.6-code-preview-free, lfm-2.5-2.6b-free, mimo-v2-flash-free, nemotron-3-nano-omni-30b-a3b-reasoning-free, nemotron-3.5-lightning-free, xiaomi-mimo-v2.6-flash-free, xiaomi-mimo-v2.6-pro-free, gemma-4-26b-a4b-it-free, gemma-4-31b-it-free, flint-v1.0-free, nemotron-3.5-super-vl-free, ernie-5.5-flash-preview-free, particle-1-free, lfm-3-1.7b-free
+#    callable ids: coding-glm-5.2-free, coding-glm-5.1-free, coding-kimi-k3-free, kimi-for-coding-free, north-mini-code-free, nemotron-3-ultra-550b-a55b-free, agents-a1-free, coding-glm-4.6-free, coding-glm-4.7-free, coding-glm-5-free, coding-glm-5-turbo-free, coding-glm-5.3-flash-free, coding-glm-5.3-free, coding-glm-5.4-free, coding-minimax-m2-free, coding-minimax-m2.1-free, coding-minimax-m2.5-free, coding-minimax-m2.7-free, coding-minimax-m3-free, dots-3-note-preview-free, glm-4.7-flash-free, intern-s2-free, k2.6-code-preview-free, lfm-2.5-2.6b-free, mimo-v2-flash-free, nemotron-3-nano-omni-30b-a3b-reasoning-free, nemotron-3.5-lightning-free, xiaomi-mimo-v2.6-flash-free, xiaomi-mimo-v2.6-pro-free, gemma-4-26b-a4b-it-free, gemma-4-31b-it-free, flint-v1.0-free, nemotron-3.5-super-vl-free, ernie-5.5-flash-preview-free, particle-1-free, lfm-3-1.7b-free
 claude-aihubmix() {
   if [ -z "${AIHUBMIX_API_KEY:-}" ]; then
     echo "claude-aihubmix: set AIHUBMIX_API_KEY first (configs/free-llm.env.example)" >&2
@@ -50,7 +50,7 @@ claude-aihubmix() {
 }
 
 # ── Z.ai (Zhipu GLM) · get a key: https://z.ai/manage-apikey/apikey-list
-#    free ids: glm-4.7-flash, glm-4.5-flash, glm-4.6v-flash
+#    callable ids: glm-4.7-flash, glm-4.5-flash, glm-4.6v-flash
 claude-zai-glm() {
   if [ -z "${ZAI_GLM_API_KEY:-}" ]; then
     echo "claude-zai-glm: set ZAI_GLM_API_KEY first (configs/free-llm.env.example)" >&2
@@ -64,7 +64,7 @@ claude-zai-glm() {
 }
 
 # ── Vercel AI Gateway · card required · get a key: https://vercel.com/dashboard/ai-gateway/api-keys
-#    free ids: nvidia/nemotron-3.5-lightning-free, poolside/laguna-s-2.1-free, stealth/glyph-cluster, stealth/tinsel-alpha, recursive/flint-v1.1
+#    callable ids: nvidia/nemotron-3.5-lightning-free, poolside/laguna-s-2.1-free, stealth/glyph-cluster, stealth/tinsel-alpha, recursive/flint-v1.1
 claude-vercel-ai-gateway() {
   if [ -z "${VERCEL_AI_GATEWAY_API_KEY:-}" ]; then
     echo "claude-vercel-ai-gateway: set VERCEL_AI_GATEWAY_API_KEY first (configs/free-llm.env.example)" >&2
@@ -78,7 +78,8 @@ claude-vercel-ai-gateway() {
 }
 
 # ── Inferbase · get a key: https://inferbase.ai/docs/getting-started/quickstart
-#    free ids: auto
+#    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferbase/
+#    callable ids: auto
 claude-inferbase() {
   if [ -z "${INFERBASE_API_KEY:-}" ]; then
     echo "claude-inferbase: set INFERBASE_API_KEY first (configs/free-llm.env.example)" >&2
@@ -92,7 +93,7 @@ claude-inferbase() {
 }
 
 # ── KRAFTON Raon · get a key: https://raon-console.krafton.ai/
-#    free ids: raon-1-mini
+#    callable ids: raon-1-mini
 claude-krafton-raon() {
   if [ -z "${KRAFTON_RAON_API_KEY:-}" ]; then
     echo "claude-krafton-raon: set KRAFTON_RAON_API_KEY first (configs/free-llm.env.example)" >&2
@@ -106,7 +107,7 @@ claude-krafton-raon() {
 }
 
 # ── Token Harbor · get a key: https://tokenharbor.ai/dashboard/api-keys
-#    free ids: deepseek-v4.1-flash:free, mimo-v2.6-flash:free
+#    callable ids: deepseek-v4.1-flash:free, mimo-v2.6-flash:free
 claude-token-harbor() {
   if [ -z "${TOKEN_HARBOR_API_KEY:-}" ]; then
     echo "claude-token-harbor: set TOKEN_HARBOR_API_KEY first (configs/free-llm.env.example)" >&2
@@ -120,7 +121,7 @@ claude-token-harbor() {
 }
 
 # ── AMD Radeon Cloud Token Factory · get a key: https://developer.amd.com.cn/login?source=bjOVsdlfc
-#    free ids: MiMo-V2.6-Flash, DeepSeek-V4.1-Flash, DeepSeek-V4-Flash, GLM-5.3-Flash, Qwen3.8-27B, Gemma-4-31B-IT, MiniCPM-V-4.7-35B-A3B, MiniCPM-V-4.7-1B, MiniCPM5-2B, Hy4-flash, Inkling-2-Mini, Qwen3.8-Flash-Next
+#    callable ids: MiMo-V2.6-Flash, DeepSeek-V4.1-Flash, DeepSeek-V4-Flash, GLM-5.3-Flash, Qwen3.8-27B, Gemma-4-31B-IT, MiniCPM-V-4.7-35B-A3B, MiniCPM-V-4.7-1B, MiniCPM5-2B, Hy4-flash, Inkling-2-Mini, Qwen3.8-Flash-Next
 claude-amd-token-factory() {
   if [ -z "${AMD_TOKEN_FACTORY_API_KEY:-}" ]; then
     echo "claude-amd-token-factory: set AMD_TOKEN_FACTORY_API_KEY first (configs/free-llm.env.example)" >&2
@@ -134,7 +135,7 @@ claude-amd-token-factory() {
 }
 
 # ── Opper · get a key: https://platform.opper.ai/settings/api-keys
-#    free ids: gemini/gemma-4-31b
+#    callable ids: gemini/gemma-4-31b
 claude-opper() {
   if [ -z "${OPPER_API_KEY:-}" ]; then
     echo "claude-opper: set OPPER_API_KEY first (configs/free-llm.env.example)" >&2
@@ -148,7 +149,7 @@ claude-opper() {
 }
 
 # ── cheapllm.shop · get a key: https://cheapllm.shop/signup
-#    free ids: deepseek-v4.1-flash-1017
+#    callable ids: deepseek-v4.1-flash-1017
 claude-cheapllm-shop() {
   if [ -z "${CHEAPLLM_SHOP_API_KEY:-}" ]; then
     echo "claude-cheapllm-shop: set CHEAPLLM_SHOP_API_KEY first (configs/free-llm.env.example)" >&2
@@ -162,7 +163,8 @@ claude-cheapllm-shop() {
 }
 
 # ── The Grid · get a key: https://app.thegrid.ai/profile
-#    free ids: agent-prime, code-prime, agent-max
+#    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/the-grid/
+#    callable ids: agent-prime, code-prime, agent-max
 claude-the-grid() {
   if [ -z "${THE_GRID_API_KEY:-}" ]; then
     echo "claude-the-grid: set THE_GRID_API_KEY first (configs/free-llm.env.example)" >&2
@@ -176,7 +178,8 @@ claude-the-grid() {
 }
 
 # ── Gonka Broker · get a key: https://app.gonkabroker.com/signup
-#    free ids: MiniMaxAI/MiniMax-M2.7, deepseek-ai/DeepSeek-V4-Flash-0731, zai-org/GLM-5.3-Flash
+#    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/gonka-broker/
+#    callable ids: MiniMaxAI/MiniMax-M2.7, deepseek-ai/DeepSeek-V4-Flash-0731, zai-org/GLM-5.3-Flash
 claude-gonka-broker() {
   if [ -z "${GONKA_BROKER_API_KEY:-}" ]; then
     echo "claude-gonka-broker: set GONKA_BROKER_API_KEY first (configs/free-llm.env.example)" >&2
@@ -190,7 +193,7 @@ claude-gonka-broker() {
 }
 
 # ── Moark (Gitee AI) · get a key: https://moark.com/dashboard/tokens
-#    free ids: deepseek-v4-flash-0731
+#    callable ids: deepseek-v4-flash-0731
 claude-moark() {
   if [ -z "${MOARK_API_KEY:-}" ]; then
     echo "claude-moark: set MOARK_API_KEY first (configs/free-llm.env.example)" >&2
@@ -204,7 +207,7 @@ claude-moark() {
 }
 
 # ── FreeInference (Harvard SEAS) · get a key: https://freeinference.org
-#    free ids: glm-5.3-flash, deepseek-v4-flash, qwen3.6-35b
+#    callable ids: glm-5.3-flash, deepseek-v4-flash, qwen3.6-35b
 claude-freeinference() {
   if [ -z "${FREEINFERENCE_API_KEY:-}" ]; then
     echo "claude-freeinference: set FREEINFERENCE_API_KEY first (configs/free-llm.env.example)" >&2
@@ -218,7 +221,8 @@ claude-freeinference() {
 }
 
 # ── Fireworks AI · get a key: https://app.fireworks.ai/settings/users/api-keys
-#    free ids: accounts/fireworks/models/deepseek-v4p1-flash, accounts/fireworks/models/glm-5p3-flash, accounts/fireworks/models/minimax-m3, accounts/fireworks/models/glm-5p3, accounts/fireworks/models/kimi-k3
+#    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/fireworks-ai/
+#    callable ids: accounts/fireworks/models/deepseek-v4p1-flash, accounts/fireworks/models/glm-5p3-flash, accounts/fireworks/models/minimax-m3, accounts/fireworks/models/glm-5p3, accounts/fireworks/models/kimi-k3
 claude-fireworks-ai() {
   if [ -z "${FIREWORKS_AI_API_KEY:-}" ]; then
     echo "claude-fireworks-ai: set FIREWORKS_AI_API_KEY first (configs/free-llm.env.example)" >&2
@@ -232,7 +236,7 @@ claude-fireworks-ai() {
 }
 
 # ── Logfare (Standard models) · get a key: https://logfare.ai/register
-#    free ids: glm-5.3-flash
+#    callable ids: glm-5.3-flash
 claude-logfare() {
   if [ -z "${LOGFARE_API_KEY:-}" ]; then
     echo "claude-logfare: set LOGFARE_API_KEY first (configs/free-llm.env.example)" >&2
@@ -246,7 +250,8 @@ claude-logfare() {
 }
 
 # ── RouterPlex · get a key: https://routerplex.com/sign-up
-#    free ids: deepseek-v4-flash, glm-5.3-flash, claude-sonnet-4-6
+#    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/routerplex/
+#    callable ids: deepseek-v4-flash, glm-5.3-flash, claude-sonnet-4-6
 claude-routerplex() {
   if [ -z "${ROUTERPLEX_API_KEY:-}" ]; then
     echo "claude-routerplex: set ROUTERPLEX_API_KEY first (configs/free-llm.env.example)" >&2
@@ -260,7 +265,8 @@ claude-routerplex() {
 }
 
 # ── abliteration.ai · get a key: https://abliteration.ai/console
-#    free ids: abliterated-model-large-flash, abliterated-model-large-v2, abliterated-model, abliterated-model-large
+#    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/abliteration-ai/
+#    callable ids: abliterated-model-large-flash, abliterated-model-large-v2, abliterated-model, abliterated-model-large
 claude-abliteration-ai() {
   if [ -z "${ABLITERATION_AI_API_KEY:-}" ]; then
     echo "claude-abliteration-ai: set ABLITERATION_AI_API_KEY first (configs/free-llm.env.example)" >&2
@@ -274,7 +280,8 @@ claude-abliteration-ai() {
 }
 
 # ── Impossibl · get a key: https://impossibl.com/dashboard
-#    free ids: zai/glm-5.3-flash, deepseek/deepseek-v4.1-flash, qwen/qwen3.8-27b
+#    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/impossibl/
+#    callable ids: zai/glm-5.3-flash, deepseek/deepseek-v4.1-flash, qwen/qwen3.8-27b
 claude-impossibl() {
   if [ -z "${IMPOSSIBL_API_KEY:-}" ]; then
     echo "claude-impossibl: set IMPOSSIBL_API_KEY first (configs/free-llm.env.example)" >&2
@@ -288,7 +295,8 @@ claude-impossibl() {
 }
 
 # ── Standard Compute · get a key: https://standardcompute.com/signup
-#    free ids: anthropic/claude-standardcompute, StandardCompute
+#    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/standardcompute/
+#    callable ids: anthropic/claude-standardcompute, StandardCompute
 claude-standardcompute() {
   if [ -z "${STANDARDCOMPUTE_API_KEY:-}" ]; then
     echo "claude-standardcompute: set STANDARDCOMPUTE_API_KEY first (configs/free-llm.env.example)" >&2
@@ -302,7 +310,8 @@ claude-standardcompute() {
 }
 
 # ── ModelScope API-Inference (Alibaba) · get a key: https://modelscope.cn/my/myaccesstoken
-#    free ids: deepseek-ai/DeepSeek-V4.1-Flash, deepseek-ai/DeepSeek-V4-Pro, ZhipuAI/GLM-5.2, MiniMax/MiniMax-M3, Qwen/Qwen3.8-27B, Qwen/Qwen3.8-Flash-Next, stepfun-ai/Step-3.7-Flash, Qwen/Qwen3.5-397B-A17B, nex-agi/Nex-N2.5-Pro, deepseek-ai/DeepSeek-V4-Flash-0731, ZhipuAI/GLM-4.7-Flash
+#    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/modelscope/
+#    callable ids: deepseek-ai/DeepSeek-V4.1-Flash, deepseek-ai/DeepSeek-V4-Pro, ZhipuAI/GLM-5.2, MiniMax/MiniMax-M3, Qwen/Qwen3.8-27B, Qwen/Qwen3.8-Flash-Next, stepfun-ai/Step-3.7-Flash, Qwen/Qwen3.5-397B-A17B, nex-agi/Nex-N2.5-Pro, deepseek-ai/DeepSeek-V4-Flash-0731, ZhipuAI/GLM-4.7-Flash
 claude-modelscope() {
   if [ -z "${MODELSCOPE_API_KEY:-}" ]; then
     echo "claude-modelscope: set MODELSCOPE_API_KEY first (configs/free-llm.env.example)" >&2
@@ -316,7 +325,7 @@ claude-modelscope() {
 }
 
 # ── Tencent Cloud TokenHub · get a key: https://console.cloud.tencent.com/tokenhub/apikey
-#    free ids: kimi-k3, glm-5.3, hy3, minimax-m3
+#    callable ids: kimi-k3, glm-5.3, hy3, minimax-m3
 claude-tencent-tokenhub() {
   if [ -z "${TENCENT_TOKENHUB_API_KEY:-}" ]; then
     echo "claude-tencent-tokenhub: set TENCENT_TOKENHUB_API_KEY first (configs/free-llm.env.example)" >&2
@@ -330,7 +339,7 @@ claude-tencent-tokenhub() {
 }
 
 # ── SiliconFlow (China) · get a key: https://cloud.siliconflow.cn/account/ak
-#    free ids: XingChenAGI/Xing4.0-29B, Qwen/Qwen3-8B, THUDM/GLM-4-9B-0414, THUDM/GLM-Z1-9B-0414, deepseek-ai/DeepSeek-R1-0528-Qwen3-8B, Qwen/Qwen3.5-4B, Qwen/Qwen2.5-7B-Instruct
+#    callable ids: XingChenAGI/Xing4.0-29B, Qwen/Qwen3-8B, THUDM/GLM-4-9B-0414, THUDM/GLM-Z1-9B-0414, deepseek-ai/DeepSeek-R1-0528-Qwen3-8B, Qwen/Qwen3.5-4B, Qwen/Qwen2.5-7B-Instruct
 claude-siliconflow-cn() {
   if [ -z "${SILICONFLOW_CN_API_KEY:-}" ]; then
     echo "claude-siliconflow-cn: set SILICONFLOW_CN_API_KEY first (configs/free-llm.env.example)" >&2

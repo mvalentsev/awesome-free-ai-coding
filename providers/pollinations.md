@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Pollinations.AI free tier: limits, free models, verified 2026-12-07'
-description: Classic OpenAI-compatible text API with an anonymous, rate-limited route. The Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. The separate current API requires a personal key for generation and uses purchased credit or eligible…
+description: Classic OpenAI-compatible text API with an anonymous, rate-limited route. The Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. Classic caps the prompt at 16,000 characters, counting messages and tool definitions. The separate…
 permalink: /providers/pollinations/
 last_modified_at: 2026-12-07
 crumb: Pollinations.AI
@@ -25,7 +25,7 @@ No free model family is currently listed here; callable ids, where the row has t
 
 Classic anonymous text: Usage allowance: amount not published (period not published); scope not published
 
-The Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. The separate current API requires a personal key for generation and uses purchased credit or eligible Quest credit.
+The Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. Classic caps the prompt at 16,000 characters, counting messages and tool definitions. The separate current API requires a personal key for generation and uses purchased credit or eligible Quest credit.
 
 ## Where it is offered
 
@@ -36,6 +36,7 @@ The vendor names no country it keeps the offer from ([source](https://pollinatio
 - Base URL: `https://text.pollinations.ai/openai`
 - Key: none — the lane is anonymous
 - Callable ids: `openai-fast`
+- OpenCode: A standard agent turn exceeds the Classic request limit. Short API requests work.
 
 Try it from your terminal — the lane takes no key:
 

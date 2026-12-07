@@ -682,6 +682,12 @@ The verification and expiry writers explicitly dispatch this workflow when
 their pushed commit changes watched paths. An automatic dispatch names the
 commit, which the run checks before downloading clients.
 
+When a real OpenCode agent turn fails on a lane that still answers ordinary
+API requests, record the dated check and reader-facing reason in
+`api.opencode_unavailable`. The lane stays out of the OpenCode configuration
+and selector. The provider's Connect section carries the reason. Keep the
+live request evidence privately and repeat the agent check before clearing it.
+
 **`api.model_ids` is checked against the catalog in both directions.** On an
 `api-models` probe every id must still be present, callable and — where
 `require_zero_price` is set — priced 0. A dead id is reported as `stale-ids`,
