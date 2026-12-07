@@ -41,7 +41,7 @@ What you send is not used to train models. In the vendor's words: “do not use 
 
 ## Evidence
 
-- Probe: the page at <https://www.sourcery.ai/pricing>, anchored on `Open Source`, `Free forever`, `AI reviews on public repos`, `No credit card needed`
+- Probe: the page at <https://www.sourcery.ai/pricing>, anchored on `Open Source`, `10,000 lines reviewed a month on public repos`, `Install Sourcery on your public repositories on GitHub or GitLab and it reviews every pull request and checks each one for security issues.`, `No credit card needed`
 - Source: <https://www.sourcery.ai/pricing>
 - Source: <https://docs.sourcery.ai/Code-Review/Integrations/GitHub/>
 - Source: <https://docs.sourcery.ai/Code-Review/Integrations/GitLab/>

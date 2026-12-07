@@ -50,7 +50,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 ## Evidence
 
-- Probe: the page at <https://freebuff.com/llms.txt>, anchored on `you don’t need a plan, a card or an API key`, `Ads pay for it`
+- Probe: the page at <https://freebuff.com/llms.txt>, anchored on `Freebuff is completely free: unlimited usage of powerful coding models funded by ads, with no subscription, credit card, API key or monthly cap.`, `funded by ads, with no subscription, credit card, API key or monthly cap.`
 - Source: <https://freebuff.com/>
 - Source: <https://freebuff.com/cli>
 - Source: <https://freebuff.com/plans>

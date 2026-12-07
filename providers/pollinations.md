@@ -29,7 +29,7 @@ The legacy keyless host lists openai-fast, GPT-OSS 20B on OVH, in the anonymous 
 
 ## Evidence
 
-- Probe: the page at <https://text.pollinations.ai/models>, anchored on `"tier":"anonymous"`, `GPT-OSS 20B`
+- Probe: the page at <https://text.pollinations.ai/models>, anchored on `"tier":"anonymous"`, `gpt-oss-20b`
 - Source: <https://text.pollinations.ai/models>
 - Source: <https://raw.githubusercontent.com/pollinations/pollinations/HEAD/APIDOCS.md>
 

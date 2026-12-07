@@ -31,7 +31,7 @@ The key-creation grant is for an account with no earlier paid top-up, existing c
 
 ## Evidence
 
-- Probe: the page at <https://routerplex.com/>, anchored on `Get $1 in free credit`, `Signup and guided setup have no payment step`
+- Probe: the page at <https://routerplex.com/>, anchored on `Eligible verified accounts get $1 free credit once, no card needed.`, `Signup and guided setup have no payment step`
 - Source: <https://routerplex.com/>
 - Source: <https://routerplex.com/pricing>
 - Source: <https://docs.routerplex.com/>

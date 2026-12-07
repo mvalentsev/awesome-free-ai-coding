@@ -37,7 +37,7 @@ The vendor names no country it keeps the offer from ([source](https://vectoree.a
 
 ## Evidence
 
-- Probe: the page at <https://vectoree.ai/dashboard/login>, anchored on `$5 welcome credit after CLI login and link`
+- Probe: the page at <https://vectoree.ai/dashboard/login>, anchored on `Up to $3 welcome credit across 3 onboarding steps`, `pay-as-you-go wallet billing`
 - Source: <https://vectoree.ai/dashboard/login>
 - Source: <https://docs.vectoree.ai/codex>
 - Source: <https://vectoree.ai/terms>

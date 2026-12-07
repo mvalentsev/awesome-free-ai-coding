@@ -519,8 +519,10 @@ entries:
     type: page-keywords
     endpoint: https://docs.mistral.ai/admin/billing-usage/usage-limits
     keywords:
-    - Free mode includes a monthly usage budget for trying Vibe and Studio
-    - It doesn't include API access
+    - Free mode includes a monthly allowance for trying Vibe and Studio, but no API
+      usage.
+    - Model requests made with them, such as chat completions, fail with HTTP status
+      402
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -1825,7 +1827,7 @@ entries:
     endpoint: https://text.pollinations.ai/models
     keywords:
     - '"tier":"anonymous"'
-    - GPT-OSS 20B
+    - gpt-oss-20b
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -4799,8 +4801,9 @@ entries:
     type: page-keywords
     endpoint: https://freebuff.com/llms.txt
     keywords:
-    - you don’t need a plan, a card or an API key
-    - Ads pay for it
+    - 'Freebuff is completely free: unlimited usage of powerful coding models funded
+      by ads, with no subscription, credit card, API key or monthly cap.'
+    - funded by ads, with no subscription, credit card, API key or monthly cap.
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -5740,7 +5743,7 @@ entries:
     - 100 credits
     - Base and bonus credits are issued monthly and are valid for that month
     - Individual Plans
-    - CodeBuddy offers the following plans
+    - WorkBuddy Code offers the following plans
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -6087,7 +6090,7 @@ entries:
     type: page-keywords
     endpoint: https://www.sailresearch.com/
     keywords:
-    - $5 in free credits every month when you attach a payment method
+    - $5 in monthly free credits for anything on Sail
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -6324,7 +6327,7 @@ entries:
     type: page-keywords
     endpoint: https://routerplex.com/
     keywords:
-    - Get $1 in free credit
+    - Eligible verified accounts get $1 free credit once, no card needed.
     - Signup and guided setup have no payment step
     free_marker: ''
     require_zero_price: false
@@ -9847,7 +9850,7 @@ entries:
     type: page-keywords
     endpoint: https://inferbase.ai/pricing
     keywords:
-    - 100 requests and $0.50 of model usage a day
+    - 50 requests and $0.50 of model usage a day
     - no card is required
     free_marker: ''
     require_zero_price: false
@@ -11024,8 +11027,9 @@ entries:
     endpoint: https://www.sourcery.ai/pricing
     keywords:
     - Open Source
-    - Free forever
-    - AI reviews on public repos
+    - 10,000 lines reviewed a month on public repos
+    - Install Sourcery on your public repositories on GitHub or GitLab and it reviews
+      every pull request and checks each one for security issues.
     - No credit card needed
     free_marker: ''
     require_zero_price: false
@@ -13195,7 +13199,8 @@ entries:
     type: page-keywords
     endpoint: https://vectoree.ai/dashboard/login
     keywords:
-    - $5 welcome credit after CLI login and link
+    - Up to $3 welcome credit across 3 onboarding steps
+    - pay-as-you-go wallet billing
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []

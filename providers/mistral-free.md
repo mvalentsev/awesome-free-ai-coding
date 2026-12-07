@@ -41,7 +41,7 @@ What you send may be used to train or improve models unless you turn that off. I
 
 ## Evidence
 
-- Probe: the page at <https://docs.mistral.ai/admin/billing-usage/usage-limits>, anchored on `Free mode includes a monthly usage budget for trying Vibe and Studio`, `It doesn't include API access`
+- Probe: the page at <https://docs.mistral.ai/admin/billing-usage/usage-limits>, anchored on `Free mode includes a monthly allowance for trying Vibe and Studio, but no API usage.`, `Model requests made with them, such as chat completions, fail with HTTP status 402`
 - Source: <https://mistral.ai/pricing>
 - Source: <https://docs.mistral.ai/admin/billing-usage/subscriptions>
 - Source: <https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key>
