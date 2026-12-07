@@ -779,10 +779,22 @@ def probe_check_sync(entry: Entry, client: httpx.Client,
     if problem is None:
         # The run only flags a live row for this (see `unevidenced_families`); a
         # proposal or a correction has nothing live to protect and is refused.
-        unevidenced = unevidenced_families(resp, entry)
+        models_page = resp
+        if (plan := entry.probe.model_plan) and plan.source:
+            if time_left is not None and time_left() <= 0:
+                return "model table: current plan source could not be read"
+            try:
+                models_page = client.get(plan.source, follow_redirects=True)
+                models_page = recover_page_sync(client, models_page,
+                    time_left=time_left() if time_left is not None else None)
+            except httpx.HTTPError:
+                models_page = None
+            if models_page is not None and not page_response_ok(models_page):
+                models_page = None
+        unevidenced = unevidenced_families(models_page, entry) if models_page is not None else []
         notes = (["listed families the page does not name: " + ", ".join(unevidenced)]
                  if unevidenced else [])
-        notes.extend(model_table_findings(resp, entry, today))
+        notes.extend(model_table_findings(models_page, entry, today, offer_response=resp))
         sources = [exclusion.source for exclusion in entry.probe.model_exclusions]
         if entry.remaining_free:
             sources.append(entry.remaining_free.source)
@@ -1065,8 +1077,8 @@ def supersede_proposals(entries: list[Entry], supersede: list[dict],
 
 def named_by_row(client: httpx.Client, time_left: Callable[[], float] | None = None,
                  ) -> Callable[[Entry, str], bool | None]:
-    """`family_named` against each row's own probe endpoint, read once a row
-    however often it is asked. None — nothing known — when the endpoint cannot
+    """`family_named` against each row's model source, read once a row however
+    often it is asked. None — nothing known — when the source cannot
     be read or the run's budget is spent, so an unchecked bump still reaches a
     human."""
     responses: dict[str, httpx.Response | None] = {}
@@ -1076,7 +1088,9 @@ def named_by_row(client: httpx.Client, time_left: Callable[[], float] | None = N
             if time_left is not None and time_left() <= 0:
                 return None
             try:
-                resp = client.get(probe_page_url_sync(client, entry.probe), follow_redirects=True)
+                plan = entry.probe.model_plan
+                url = plan.source if plan and plan.source else probe_page_url_sync(client, entry.probe)
+                resp = client.get(url, follow_redirects=True)
                 if entry.probe.type is ProbeType.PAGE_KEYWORDS:
                     resp = recover_page_sync(client, resp,
                         time_left=time_left() if time_left is not None else None)

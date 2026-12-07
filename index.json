@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-06",
+  "generated": "2026-12-07",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -180,7 +180,10 @@
       "Gonka Broker",
       "Vectoree",
       "Qiniu Cloud Conatus",
-      "UncensoredLabs"
+      "UncensoredLabs",
+      "HeyDeer",
+      "TheGitAI",
+      "AetherComputee"
     ],
     "sections": [
       {
@@ -21500,6 +21503,359 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/uncensoredlabs/"
+    },
+    {
+      "id": "heydeer",
+      "name": "HeyDeer",
+      "category": "agent-cli",
+      "url": "https://heydeer.ai/",
+      "source_urls": [
+        "https://heydeer.ai/docs/plans",
+        "https://heydeer.ai/docs/cli",
+        "https://heydeer.ai/security"
+      ],
+      "card_required": false,
+      "offering": "AI reviews of GitHub pull requests and local Git changes with bundled Free workspace credits, including private repositories.",
+      "limits": "First month: 1,000 credits/month per workspace\n\nFollowing months: 300 credits/month per workspace\n\nPull request reviews: 1 review at once per repository\n\nLocal CLI reviews: 30 reviews/hour per person\n\nSign in with GitHub and select a workspace. Local reviews draw from the same balance, including for public repositories. Separately, \"Reviews of public repositories are free up to a fair-use limit.\" Credits expire at the monthly refresh. Paid plans include Deep reviews.",
+      "quotas": [
+        {
+          "amount": 1000.0,
+          "unit": "credits",
+          "period": "month",
+          "scope": "workspace",
+          "label": "First month",
+          "source": "https://heydeer.ai/pricing",
+          "quote": "1,000 credits in your first month"
+        },
+        {
+          "amount": 300.0,
+          "unit": "credits",
+          "period": "month",
+          "scope": "workspace",
+          "label": "Following months",
+          "source": "https://heydeer.ai/pricing",
+          "quote": "300 monthly credits"
+        },
+        {
+          "amount": 1.0,
+          "unit": "reviews",
+          "period": "concurrent",
+          "scope": "repository",
+          "label": "Pull request reviews",
+          "source": "https://heydeer.ai/docs/plans",
+          "quote": "runs 1 review at a time in each repository"
+        },
+        {
+          "amount": 30.0,
+          "unit": "reviews",
+          "period": "hour",
+          "scope": "person",
+          "label": "Local CLI reviews",
+          "source": "https://heydeer.ai/docs/cli",
+          "quote": "Each person can run up to 30 reviews per hour."
+        }
+      ],
+      "free_part": "unnamed",
+      "models": [],
+      "data_use": {
+        "trains": "unknown",
+        "quote": "HeyDeer does not use your source code, instructions, or review and fix results to train its own AI models.",
+        "url": "https://heydeer.ai/security"
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-07",
+        "source": "https://heydeer.ai/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://heydeer.ai/pricing",
+        "keywords": [
+          "Free plan. No credit card required.",
+          "Individuals and teams can use Free, including private repositories."
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-07",
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 89,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "HeyDeer",
+        "models": [],
+        "ids": [],
+        "what": "AI reviews of GitHub pull requests and local Git changes with bundled Free workspace credits, including private repositories.",
+        "limits": "First month: 1,000 credits/month per workspace\n\nFollowing months: 300 credits/month per workspace\n\nPull request reviews: 1 review at once per repository\n\nLocal CLI reviews: 30 reviews/hour per person\n\nSign in with GitHub and select a workspace. Local reviews draw from the same balance, including for public repositories. Separately, \"Reviews of public repositories are free up to a fair-use limit.\" Credits expire at the monthly refresh. Paid plans include Deep reviews.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "agent-cli"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/heydeer/"
+    },
+    {
+      "id": "thegitai",
+      "name": "TheGitAI",
+      "category": "agent-cli",
+      "url": "https://thegit.ai",
+      "source_urls": [
+        "https://thegit.ai/docs/getting-started/installation",
+        "https://thegit.ai/docs/getting-started/authentication",
+        "https://thegit.ai/desktop"
+      ],
+      "card_required": false,
+      "offering": "Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.",
+      "limits": "Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. \"Usage resets on its 5-hour, weekly and monthly windows, and the CLI shows when.\" The vendor does not publish fixed amounts for those windows. Its model page also describes preview access to the full picker before paid plans open.",
+      "free_part": "models",
+      "models": [],
+      "newcomers": [
+        {
+          "family": "gpt-6-luna",
+          "on": "2026-12-07",
+          "source": "https://thegit.ai/models",
+          "table_name": "GPT-6 Luna"
+        },
+        {
+          "family": "gpt-6.1-terra",
+          "on": "2026-12-07",
+          "source": "https://thegit.ai/models",
+          "table_name": "GPT-6.1 Terra"
+        },
+        {
+          "family": "gpt-6.2-sol",
+          "on": "2026-12-07",
+          "source": "https://thegit.ai/models",
+          "table_name": "GPT-6.2 Sol"
+        },
+        {
+          "family": "claude-haiku-5.5",
+          "on": "2026-12-07",
+          "source": "https://thegit.ai/models",
+          "table_name": "Claude Haiku 5.5"
+        },
+        {
+          "family": "deepseek-v4.1-flash-1017",
+          "on": "2026-12-07",
+          "source": "https://thegit.ai/models",
+          "table_name": "DeepSeek V4.1 Flash 1017"
+        },
+        {
+          "family": "kimi-k3.1-pro",
+          "on": "2026-12-07",
+          "source": "https://thegit.ai/models",
+          "table_name": "Kimi K3.1 Pro"
+        },
+        {
+          "family": "glm-5.4",
+          "on": "2026-12-07",
+          "source": "https://thegit.ai/models",
+          "table_name": "GLM 5.4"
+        },
+        {
+          "family": "glm-5.3-flash",
+          "on": "2026-12-07",
+          "source": "https://thegit.ai/models",
+          "table_name": "GLM 5.3 Flash"
+        },
+        {
+          "family": "minimax-m3.1-flash",
+          "on": "2026-12-07",
+          "source": "https://thegit.ai/models",
+          "table_name": "MiniMax M3.1 Flash"
+        },
+        {
+          "family": "inkling-2-small",
+          "on": "2026-12-07",
+          "source": "https://thegit.ai/models",
+          "table_name": "Inkling 2 Small"
+        },
+        {
+          "family": "grok-4.7",
+          "on": "2026-12-07",
+          "source": "https://thegit.ai/models",
+          "table_name": "Grok 4.7"
+        }
+      ],
+      "data_use": {
+        "trains": "no",
+        "quote": "Very few providers may keep prompts for abuse monitoring, and they never train on them.",
+        "url": "https://thegit.ai/privacy"
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-07",
+        "source": "https://thegit.ai/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://thegit.ai/pricing",
+        "keywords": [
+          "Included usage for real repository work, with the full agent workflow.",
+          "No credit card"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": [],
+        "model_plan": {
+          "headers": [
+            "Model",
+            "Plans"
+          ],
+          "name_column": "Model",
+          "plan_column": "Plans",
+          "included_value": "All plans",
+          "source": "https://thegit.ai/models"
+        }
+      },
+      "first_seen": "2026-12-07",
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 70,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "TheGitAI",
+        "models": [],
+        "ids": [],
+        "what": "Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.",
+        "limits": "Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. \"Usage resets on its 5-hour, weekly and monthly windows, and the CLI shows when.\" The vendor does not publish fixed amounts for those windows. Its model page also describes preview access to the full picker before paid plans open.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "agent-cli"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/"
+    },
+    {
+      "id": "aethercomputee",
+      "name": "AetherComputee",
+      "category": "api-free-tier",
+      "url": "https://aethercomputee.com/",
+      "source_urls": [
+        "https://aethercomputee.com/docs",
+        "https://aethercomputee.com/privacy"
+      ],
+      "card_required": false,
+      "offering": "OpenAI-compatible gateway with a recurring Free token pool for the models included in its base plan.",
+      "limits": "50,000,000 tokens/month; 30 requests/minute per account\n\nManual claim: 5,000,000 tokens/day per account\n\nSign in, create a key and claim the daily allocation in the console. Calls draw from the shared pool, subject to its monthly cap. The catalog publishes separate metered rates. The terms say request payloads and completions are retained \"for a rolling 30-day window\". The documentation also advertises a Claude request quota whose interaction with the shared pool is unclear.",
+      "quotas": [
+        {
+          "amount": 50000000.0,
+          "unit": "tokens",
+          "period": "month",
+          "scope": "account",
+          "source": "https://aethercomputee.com/terms",
+          "quote": "50M tokens/month capacity"
+        },
+        {
+          "amount": 5000000.0,
+          "unit": "tokens",
+          "period": "day",
+          "scope": "account",
+          "label": "Manual claim",
+          "source": "https://aethercomputee.com/",
+          "quote": "click Claim 5M Daily Tokens in the console once per day after midnight IST"
+        },
+        {
+          "amount": 30.0,
+          "unit": "requests",
+          "period": "minute",
+          "scope": "account",
+          "source": "https://aethercomputee.com/terms",
+          "quote": "30 RPM rate limit"
+        }
+      ],
+      "free_part": "sum",
+      "models": [],
+      "api": {
+        "base_url": "https://api.aethercomputee.com/v1",
+        "key_url": "https://aethercomputee.com/",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "deepseek-v4.1-flash",
+          "glm-5.3-flash",
+          "mimo-2.6-flash",
+          "gpt-6-luna"
+        ],
+        "note": "Use a console API key for Chat Completions. Check your Free balance in the console before use."
+      },
+      "data_use": {
+        "trains": "unknown",
+        "quote": "AetherComputee does not use your prompts, code snippets, or completions to train or fine-tune public foundation models.",
+        "url": "https://aethercomputee.com/"
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-07",
+        "source": "https://aethercomputee.com/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://aethercomputee.com/",
+        "keywords": [
+          "with zero credit card required",
+          "claim daily free tokens"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "catalog": "https://api.aethercomputee.com/v1/models",
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-07",
+      "last_verified": "2026-12-07",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 96,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "AetherComputee",
+        "models": [],
+        "ids": [
+          "deepseek-v4.1-flash",
+          "glm-5.3-flash",
+          "mimo-2.6-flash",
+          "gpt-6-luna"
+        ],
+        "what": "OpenAI-compatible gateway with a recurring Free token pool for the models included in its base plan.",
+        "limits": "50,000,000 tokens/month; 30 requests/minute per account\n\nManual claim: 5,000,000 tokens/day per account\n\nSign in, create a key and claim the daily allocation in the console. Calls draw from the shared pool, subject to its monthly cap. The catalog publishes separate metered rates. The terms say request payloads and completions are retained \"for a rolling 30-day window\". The documentation also advertises a Claude request quota whose interaction with the shared pool is unclear.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "api-free-tier"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/aethercomputee/"
     }
   ],
   "countries": [
@@ -22565,6 +22921,7 @@
       "orcarouter",
       "ovh-ai-endpoints",
       "standardcompute",
+      "aethercomputee",
       "anyapi",
       "beatapi",
       "llm-kiwi",
@@ -22647,6 +23004,7 @@
       "notrack-ai",
       "orcarouter",
       "standardcompute",
+      "aethercomputee",
       "anyapi",
       "beatapi",
       "llm-kiwi",
@@ -22754,6 +23112,7 @@
       "notrack-ai",
       "orcarouter",
       "standardcompute",
+      "aethercomputee",
       "anyapi",
       "beatapi",
       "llm-kiwi",

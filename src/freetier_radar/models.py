@@ -5,6 +5,7 @@ from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta, timezone
 from enum import Enum
+from itertools import groupby
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -373,6 +374,14 @@ class ModelPlanTable(BaseModel):
     name_column: str
     plan_column: str
     included_value: str = "✅"
+    source: str | None = None
+
+    @field_validator("source")
+    @classmethod
+    def _public_source(cls, value: str | None) -> str | None:
+        if value is not None and not valid_source_url(value):
+            raise ValueError("model_plan.source needs a public HTTPS page")
+        return value
 
     @model_validator(mode="after")
     def _columns_are_bound(self):
@@ -381,7 +390,7 @@ class ModelPlanTable(BaseModel):
             raise ValueError("model_plan needs distinct name and plan columns in its headers")
         if len(set(self.headers)) != len(self.headers):
             raise ValueError("model_plan headers must be distinct")
-        if self.included_value.casefold() not in {"yes", "true", "included", "free", "✅", "✓", "✔"}:
+        if self.included_value.casefold() not in {"yes", "true", "included", "free", "all plans", "✅", "✓", "✔"}:
             raise ValueError("model_plan included_value must be an explicit inclusion mark")
         return self
 
@@ -1912,6 +1921,25 @@ class Entry(BaseModel):
             bound[i] = {**quotas[i], "source": source}
         return {**data, "probe": probe, "quotas": bound}
 
+    @field_validator("newcomers", mode="before")
+    @classmethod
+    def _expand_newcomer_groups(cls, records):
+        if not isinstance(records, list):
+            return records
+        newcomers = []
+        for record in records:
+            if not isinstance(record, dict) or "models" not in record:
+                newcomers.append(record)
+                continue
+            models = record["models"]
+            if set(record) != {"on", "source", "models"} or not isinstance(models, list) or not models:
+                raise ValueError("a newcomer group needs a date, a source and at least one model")
+            for model in models:
+                if not isinstance(model, dict) or set(model) - {"family", "table_name"}:
+                    raise ValueError("a grouped newcomer can only name a family and table row")
+                newcomers.append({**model, "on": record["on"], "source": record["source"]})
+        return newcomers
+
     @model_validator(mode="before")
     @classmethod
     def _inherited_prose_model_sources(cls, data):
@@ -2847,8 +2875,13 @@ def _row_payload(e: Entry) -> dict:
         if e.limits == e.remaining_free.limits_text:
             row.pop("limits")
     for i, quota in enumerate(e.quotas):
+        quota_payload = row["quotas"][i]
+        if quota.amount_from_quote:
+            del quota_payload["amount"]
         if quota.follow is None and quota.source == e.probe.quota_source(quota.read):
-            del row["quotas"][i]["source"]
+            del quota_payload["source"]
+    if (plan := e.probe.model_plan) and plan.source == e.probe.endpoint and e.probe.follow is None:
+        row["probe"]["model_plan"].pop("source")
     for family, condition in e.model_access.items():
         if family not in e.expired_models and condition.source == e.probe.endpoint:
             del row["model_access"][family]["source"]
@@ -2872,6 +2905,16 @@ def _row_payload(e: Entry) -> dict:
             raise ValueError("page_catalog derived models/newcomers diverged before saving")
         row.pop("models", None)
         row.pop("newcomers", None)
+    elif e.newcomers:
+        groups = []
+        for (on, source), items in groupby(row["newcomers"], lambda item: (item["on"], item["source"])):
+            records = list(items)
+            if len(records) == 1:
+                groups.extend(records)
+            else:
+                models = [{k: v for k, v in record.items() if k not in ("on", "source")} for record in records]
+                groups.append({"on": on, "source": source, "models": models})
+        row["newcomers"] = groups
     if e.border is not None:
         # Only what the row says: the defaults — no quote, a page read, no names
         # outside the list — are left out.

@@ -329,6 +329,8 @@ def row_urls(entry: Entry, page: str | None = None, *, historical_quotas: bool =
     index to it, the endpoint otherwise — its catalog, the page its word on
     training is quoted from and the page that sets Codex up on its lane."""
     urls = [*entry.primary_sources, page or entry.probe.endpoint]
+    if (plan := entry.probe.model_plan) and plan.source:
+        urls.append(plan.source)
     if entry.api:
         urls.extend(router.source for mid, router in entry.api.free_routers.items() if mid in entry.api.model_ids)
     if entry.archive_review:

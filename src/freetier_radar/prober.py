@@ -170,10 +170,13 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
         # flagged column leads the verdict and the read goes on: every later
         # note follows it after " | ", where the fix prompt looks for the half
         # that is not the model's to repair (see for_a_human).
-        unevidenced = unevidenced_families(resp, entry)
+        models_page = resp
+        if (plan := entry.probe.model_plan) and plan.source:
+            models_page, _ = await read_source(plan.source)
+        unevidenced = unevidenced_families(models_page, entry) if models_page is not None else []
         if unevidenced:
             column = "listed families the page does not name: " + ", ".join(unevidenced)
-        inventory = model_table_findings(resp, entry, today)
+        inventory = model_table_findings(models_page, entry, today, offer_response=resp)
 
         def verdict(status: ProbeStatus, note: str = "") -> ProbeResult:
             if inventory:
@@ -2106,11 +2109,15 @@ def free_table_models(resp: httpx.Response, entry: Entry) -> list[str] | None:
     return None
 
 
-def model_table_findings(resp: httpx.Response, entry: Entry, today: date) -> list[str]:
+def model_table_findings(resp: httpx.Response | None, entry: Entry, today: date, *,
+                         offer_response: httpx.Response | None = None) -> list[str]:
     """Account for every eligible row without promoting a waiting family."""
     from .quotas import review_due
     from .quotes import prose_model_access_changes
-    notes = prose_model_access_changes(entry, {entry.probe.endpoint: resp.text})
+    offer = offer_response if offer_response is not None else resp
+    notes = prose_model_access_changes(entry, {entry.probe.endpoint: offer.text} if offer is not None else {})
+    if resp is None:
+        return notes + ["model table: current plan source could not be read"]
     free = free_table_models(resp, entry)
     if free is None:
         if (entry.probe.type is ProbeType.PAGE_KEYWORDS and entry.page_catalog is None

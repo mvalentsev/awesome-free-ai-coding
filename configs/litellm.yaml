@@ -1661,6 +1661,30 @@ model_list:
     api_base: https://api.stdcmpt.com/v1
     api_key: os.environ/STANDARDCOMPUTE_API_KEY
     use_chat_completions_api: true
+- model_name: aethercomputee/deepseek-v4.1-flash
+  litellm_params:
+    model: openai/deepseek-v4.1-flash
+    api_base: https://api.aethercomputee.com/v1
+    api_key: os.environ/AETHERCOMPUTEE_API_KEY
+    use_chat_completions_api: true
+- model_name: aethercomputee/glm-5.3-flash
+  litellm_params:
+    model: openai/glm-5.3-flash
+    api_base: https://api.aethercomputee.com/v1
+    api_key: os.environ/AETHERCOMPUTEE_API_KEY
+    use_chat_completions_api: true
+- model_name: aethercomputee/mimo-2.6-flash
+  litellm_params:
+    model: openai/mimo-2.6-flash
+    api_base: https://api.aethercomputee.com/v1
+    api_key: os.environ/AETHERCOMPUTEE_API_KEY
+    use_chat_completions_api: true
+- model_name: aethercomputee/gpt-6-luna
+  litellm_params:
+    model: openai/gpt-6-luna
+    api_base: https://api.aethercomputee.com/v1
+    api_key: os.environ/AETHERCOMPUTEE_API_KEY
+    use_chat_completions_api: true
 - model_name: anyapi/qwen/qwen3.8-27b:free
   litellm_params:
     model: openai/qwen/qwen3.8-27b:free

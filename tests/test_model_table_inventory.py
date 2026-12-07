@@ -2,7 +2,7 @@
 import httpx
 import pytest
 
-from freetier_radar.models import Entry, utc_today
+from freetier_radar.models import Entry, _row_payload, utc_today
 from freetier_radar.prober import ProbeStatus, for_a_human, probe_entry
 from datetime import date, timedelta
 
@@ -34,6 +34,25 @@ def html(kind, *, beta=True):
         '<tr>'+''.join('<td>'+v+'</td>' for v in [name, *values])+'</tr>' for name, values in rows) + '</table>'
 
 
+def test_waiting_models_share_one_source_record_without_losing_provenance():
+    payload = table_entry('plan', newcomers=['beta-2', 'gamma-3', 'delta-4']).model_dump(mode='json')
+    beta, gamma, delta = payload['newcomers']
+    gamma['table_name'] = 'Gamma 3 Free'
+    delta.update(on='2026-10-26', source='https://vendor.example/other-date')
+    entry = Entry.model_validate(payload)
+
+    written = _row_payload(entry)
+    assert written['newcomers'] == [
+        {'on': beta['on'], 'source': beta['source'],
+         'models': [{'family': 'beta-2'}, {'family': 'gamma-3', 'table_name': 'Gamma 3 Free'}]},
+        delta,
+    ]
+    assert Entry.model_validate(written).newcomers == entry.newcomers
+    written['newcomers'][0]['models'][0]['source'] = delta['source']
+    with pytest.raises(ValueError, match='only name a family and table row'):
+        Entry.model_validate(written)
+
+
 @pytest.mark.parametrize('state', ['extra-column', 'invalid-span'])
 async def test_shared_model_table_keeps_extra_columns_but_rejects_unreadable_spans(state):
     entry = table_entry('prices')
@@ -62,6 +81,36 @@ async def test_unrecorded_free_table_arrival_is_a_human_finding_not_a_silent_pas
     assert 'Beta 2' in result.detail and 'Paid 3' not in result.detail
     assert for_a_human(result.detail) == result.detail
     assert calls == [entry.probe.endpoint]
+
+
+@pytest.mark.parametrize(('offer_active', 'table_readable', 'status'), [
+    (True, True, ProbeStatus.PASS),
+    (True, False, ProbeStatus.STALE_IDS),
+    (False, True, ProbeStatus.FAIL),
+])
+async def test_separate_price_and_model_pages_are_rechecked(offer_active, table_readable, status):
+    from freetier_radar.scout import named_by_row, probe_check_sync
+
+    raw = table_entry('plan', newcomers=['beta-2']).model_dump()
+    model_url = raw['probe']['endpoint']
+    raw['probe'].update(endpoint='https://vendor.example/pricing', keywords=['Recurring free code usage'])
+    raw['probe']['model_plan']['source'] = model_url
+    entry = Entry.model_validate(raw)
+    calls = []
+
+    def respond(request):
+        calls.append(str(request.url))
+        if str(request.url) == model_url:
+            return httpx.Response(200, text=html('plan')) if table_readable else httpx.Response(503)
+        return httpx.Response(200, text='Recurring free code usage' if offer_active else 'Paid plans only')
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
+        result = await probe_entry(client, entry, attempts=1, backoff=0)
+    assert result.status is status
+    assert calls == [entry.probe.endpoint] + ([model_url] if offer_active else [])
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        assert (probe_check_sync(entry, client) is None) is (status is ProbeStatus.PASS)
+        assert named_by_row(client)(entry, 'alpha-1') is (True if table_readable else None)
 
 
 @pytest.mark.parametrize('kind', ['prices', 'plan'])

@@ -11431,7 +11431,7 @@ entries:
     on HTTP 429. The pricing docs describe the listed Free models as permanently free.
     The public terms page is a review draft without an effective date.
   quotas:
-  - amount: 30.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: key
@@ -11439,7 +11439,7 @@ entries:
     quote: On the free tier, the API allows 30 requests per minute per API key, enforced
       as one request every two seconds.
     value_phrase: 30 requests per minute per API key
-  - amount: 1.0
+  - amount_from_quote: true
     unit: requests
     period: second
     window: 2
@@ -12857,15 +12857,12 @@ entries:
   free_part: models
   models: []
   newcomers:
-  - family: lfm2-8b-a1b
-    'on': '2026-11-30'
+  - 'on': '2026-11-30'
     source: https://nandai.org/ai
-  - family: inkling-2-mini
-    'on': '2026-11-30'
-    source: https://nandai.org/ai
-  - family: qwen3.8-27b
-    'on': '2026-11-30'
-    source: https://nandai.org/ai
+    models:
+    - family: lfm2-8b-a1b
+    - family: inkling-2-mini
+    - family: qwen3.8-27b
   border:
     left_out: []
     'on': '2026-11-30'
@@ -13335,3 +13332,218 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 115
+- id: heydeer
+  name: HeyDeer
+  category: agent-cli
+  url: https://heydeer.ai/
+  source_urls:
+  - https://heydeer.ai/docs/plans
+  - https://heydeer.ai/docs/cli
+  - https://heydeer.ai/security
+  card_required: false
+  offering: AI reviews of GitHub pull requests and local Git changes with bundled
+    Free workspace credits, including private repositories.
+  limits: Sign in with GitHub and select a workspace. Local reviews draw from the
+    same balance, including for public repositories. Separately, "Reviews of public
+    repositories are free up to a fair-use limit." Credits expire at the monthly refresh.
+    Paid plans include Deep reviews.
+  quotas:
+  - amount_from_quote: true
+    unit: credits
+    period: month
+    scope: workspace
+    label: First month
+    quote: 1,000 credits in your first month
+  - amount_from_quote: true
+    unit: credits
+    period: month
+    scope: workspace
+    label: Following months
+    quote: 300 monthly credits
+  - amount_from_quote: true
+    unit: reviews
+    period: concurrent
+    scope: repository
+    label: Pull request reviews
+    source: https://heydeer.ai/docs/plans
+    quote: runs 1 review at a time in each repository
+  - amount_from_quote: true
+    unit: reviews
+    period: hour
+    scope: person
+    label: Local CLI reviews
+    source: https://heydeer.ai/docs/cli
+    quote: Each person can run up to 30 reviews per hour.
+  free_part: unnamed
+  models: []
+  data_use:
+    trains: unknown
+    quote: HeyDeer does not use your source code, instructions, or review and fix
+      results to train its own AI models.
+    url: https://heydeer.ai/security
+  border:
+    left_out: []
+    'on': '2026-12-07'
+    source: https://heydeer.ai/terms
+  probe:
+    type: page-keywords
+    endpoint: https://heydeer.ai/pricing
+    keywords:
+    - Free plan. No credit card required.
+    - Individuals and teams can use Free, including private repositories.
+    free_marker: ''
+    require_zero_price: false
+    machinery_keywords: []
+  first_seen: '2026-12-07'
+  last_verified: '2026-12-07'
+  probe_failures: 0
+  provisional: true
+  rank: 89
+- id: thegitai
+  name: TheGitAI
+  category: agent-cli
+  url: https://thegit.ai
+  source_urls:
+  - https://thegit.ai/docs/getting-started/installation
+  - https://thegit.ai/docs/getting-started/authentication
+  - https://thegit.ai/desktop
+  card_required: false
+  offering: Coding agent for existing repositories in a terminal and desktop app,
+    with ongoing bundled usage for models marked available on every plan.
+  limits: Sign in through a browser and approve the device. Free covers one account
+    per person and may require phone verification. "Usage resets on its 5-hour, weekly
+    and monthly windows, and the CLI shows when." The vendor does not publish fixed
+    amounts for those windows. Its model page also describes preview access to the
+    full picker before paid plans open.
+  free_part: models
+  models: []
+  newcomers:
+  - 'on': '2026-12-07'
+    source: https://thegit.ai/models
+    models:
+    - family: gpt-6-luna
+      table_name: GPT-6 Luna
+    - family: gpt-6.1-terra
+      table_name: GPT-6.1 Terra
+    - family: gpt-6.2-sol
+      table_name: GPT-6.2 Sol
+    - family: claude-haiku-5.5
+      table_name: Claude Haiku 5.5
+    - family: deepseek-v4.1-flash-1017
+      table_name: DeepSeek V4.1 Flash 1017
+    - family: kimi-k3.1-pro
+      table_name: Kimi K3.1 Pro
+    - family: glm-5.4
+      table_name: GLM 5.4
+    - family: glm-5.3-flash
+      table_name: GLM 5.3 Flash
+    - family: minimax-m3.1-flash
+      table_name: MiniMax M3.1 Flash
+    - family: inkling-2-small
+      table_name: Inkling 2 Small
+    - family: grok-4.7
+      table_name: Grok 4.7
+  data_use:
+    trains: 'no'
+    quote: Very few providers may keep prompts for abuse monitoring, and they never
+      train on them.
+    url: https://thegit.ai/privacy
+  border:
+    left_out: []
+    'on': '2026-12-07'
+    source: https://thegit.ai/terms
+  probe:
+    type: page-keywords
+    endpoint: https://thegit.ai/pricing
+    keywords:
+    - Included usage for real repository work, with the full agent workflow.
+    - No credit card
+    free_marker: ''
+    require_zero_price: false
+    machinery_keywords: []
+    model_plan:
+      headers:
+      - Model
+      - Plans
+      name_column: Model
+      plan_column: Plans
+      included_value: All plans
+      source: https://thegit.ai/models
+  first_seen: '2026-12-07'
+  last_verified: '2026-12-07'
+  probe_failures: 0
+  provisional: true
+  rank: 70
+- id: aethercomputee
+  name: AetherComputee
+  category: api-free-tier
+  url: https://aethercomputee.com/
+  source_urls:
+  - https://aethercomputee.com/docs
+  - https://aethercomputee.com/privacy
+  card_required: false
+  offering: OpenAI-compatible gateway with a recurring Free token pool for the models
+    included in its base plan.
+  limits: Sign in, create a key and claim the daily allocation in the console. Calls
+    draw from the shared pool, subject to its monthly cap. The catalog publishes separate
+    metered rates. The terms say request payloads and completions are retained "for
+    a rolling 30-day window". The documentation also advertises a Claude request quota
+    whose interaction with the shared pool is unclear.
+  quotas:
+  - amount_from_quote: true
+    unit: tokens
+    period: month
+    scope: account
+    source: https://aethercomputee.com/terms
+    quote: 50M tokens/month capacity
+  - amount_from_quote: true
+    unit: tokens
+    period: day
+    scope: account
+    label: Manual claim
+    quote: click Claim 5M Daily Tokens in the console once per day after midnight
+      IST
+  - amount_from_quote: true
+    unit: requests
+    period: minute
+    scope: account
+    source: https://aethercomputee.com/terms
+    quote: 30 RPM rate limit
+  free_part: sum
+  models: []
+  api:
+    base_url: https://api.aethercomputee.com/v1
+    key_url: https://aethercomputee.com/
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - deepseek-v4.1-flash
+    - glm-5.3-flash
+    - mimo-2.6-flash
+    - gpt-6-luna
+    note: Use a console API key for Chat Completions. Check your Free balance in the
+      console before use.
+  data_use:
+    trains: unknown
+    quote: AetherComputee does not use your prompts, code snippets, or completions
+      to train or fine-tune public foundation models.
+    url: https://aethercomputee.com/
+  border:
+    left_out: []
+    'on': '2026-12-07'
+    source: https://aethercomputee.com/terms
+  probe:
+    type: page-keywords
+    endpoint: https://aethercomputee.com/
+    keywords:
+    - with zero credit card required
+    - claim daily free tokens
+    free_marker: ''
+    require_zero_price: false
+    catalog: https://api.aethercomputee.com/v1/models
+    machinery_keywords: []
+  first_seen: '2026-12-07'
+  last_verified: '2026-12-07'
+  probe_failures: 0
+  provisional: true
+  rank: 96

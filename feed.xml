@@ -5,8 +5,29 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-04T21:02:50Z</updated>
+  <updated>2026-12-07T13:39:56Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/aethercomputee/20261207T133956Z</id>
+    <title>Added: AetherComputee</title>
+    <link rel="alternate" href="https://aethercomputee.com/"/>
+    <updated>2026-12-07T13:39:56Z</updated>
+    <summary type="text">OpenAI-compatible gateway with a recurring Free token pool for the models included in its base plan.</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/heydeer/20261207T133956Z</id>
+    <title>Added: HeyDeer</title>
+    <link rel="alternate" href="https://heydeer.ai/"/>
+    <updated>2026-12-07T13:39:56Z</updated>
+    <summary type="text">AI reviews of GitHub pull requests and local Git changes with bundled Free workspace credits, including private repositories.</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/thegitai/20261207T133956Z</id>
+    <title>Added: TheGitAI</title>
+    <link rel="alternate" href="https://thegit.ai"/>
+    <updated>2026-12-07T13:39:56Z</updated>
+    <summary type="text">Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/windsurf/20261204T210250Z</id>
     <title>Free models changed: Devin Desktop (formerly Windsurf)</title>
@@ -335,26 +356,5 @@
     <link rel="alternate" href="https://opencode.ai"/>
     <updated>2026-11-18T14:03:37Z</updated>
     <summary type="text">dropped glm-5.3-flash · free models: big-pickle, nemotron-3-ultra, nemotron-3.5-lightning, mimo-v2.6-flash, deepseek-v4.1-flash, nemotron-3.5-super-vl-120b-a12b, flint-v1.0, beam-1.0</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/amd-token-factory/20261118T134721Z</id>
-    <title>Added: AMD Radeon Cloud Token Factory</title>
-    <link rel="alternate" href="https://developer.amd.com.cn/login?source=bjOVsdlfc"/>
-    <updated>2026-11-18T13:47:21Z</updated>
-    <summary type="text">Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/llmtr/20261117T214436Z</id>
-    <title>Free models changed: LLMTR</title>
-    <link rel="alternate" href="https://llmtr.com"/>
-    <updated>2026-11-17T21:44:36Z</updated>
-    <summary type="text">dropped ernie-5.5-flash-preview · free models: nemotron-3-ultra, qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b, qwen3.6-35b-a3b, gemma-4-31b, muse-glimmer-30b</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/kilo-code/20261117T010835Z</id>
-    <title>Free models changed: Kilo Code</title>
-    <link rel="alternate" href="https://kilo.ai"/>
-    <updated>2026-11-17T01:08:35Z</updated>
-    <summary type="text">dropped xing4.0-29b-a4b · free models: nemotron-3-ultra, north-mini-code, nemotron-3.5-lightning, dots-3-note, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, flint-v1.0</summary>
   </entry>
 </feed>

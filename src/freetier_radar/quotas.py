@@ -285,6 +285,7 @@ def _numbers(text: str) -> set[float]:
 class UsageQuota(BaseModel):
     model_config = ConfigDict(extra='forbid')
     amount: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    amount_from_quote: bool = Field(default=False, strict=True, exclude_if=lambda v: not v)
     unit: Literal['requests','queries','tokens','neurons','credits','USD','tasks','one-hour sessions','list-price value','usage',
                   'messages','completions','edit predictions','points','CUH','input tokens','output tokens',
                   'Hypercredits','AnyTokens','weighted units','interactions','INR','reviews','sessions']
@@ -292,7 +293,8 @@ class UsageQuota(BaseModel):
     window: int = Field(default=1, gt=0, exclude_if=lambda v: v == 1)
     rolling: bool = Field(default=False, exclude_if=lambda v: not v)
     scope: Literal['account','person','ip','account-model','project','key','unspecified','ip-model',
-                   'organization','organization-model','project-model','key-model','plan','team','workspace','endpoint','disputed']
+                   'organization','organization-model','project-model','key-model','plan','team','workspace','repository',
+                   'endpoint','disputed']
     state: Literal['variable','unmetered','account-specific','disputed'] | None = None
     label: str = Field(default='', max_length=120, exclude_if=lambda v: not v)
     condition: str = Field(default='', max_length=200, exclude_if=lambda v: not v)
@@ -355,6 +357,15 @@ class UsageQuota(BaseModel):
     def _evidence(self):
         if '…' in self.quote or '...' in self.quote:
             raise ValueError('quota.quote needs one complete source fragment')
+        if self.amount_from_quote:
+            if self.read not in ('page', 'catalog'):
+                raise ValueError('quota.amount_from_quote needs a page or catalog quote')
+            values = _numbers(self.value_phrase or self.quote)
+            if len(values) != 1 or not 0 < (amount := next(iter(values))) < float('inf'):
+                raise ValueError('quota.amount_from_quote needs one positive amount in its source phrase')
+            if self.amount is not None and self.amount != amount:
+                raise ValueError('quota.amount does not match the amount in its source phrase')
+            self.amount = amount
         if self.amount is not None and self.read not in ('table','catalog-field','script-field') and self.amount not in _numbers(self.quote):
             raise ValueError('quota.amount is not a number in its source quote')
         if self.window > 1 and self.window not in _numbers(self.quote):
@@ -558,7 +569,7 @@ async def quota_moved(client, entry: Entry, probed, attempts: int, backoff: floa
 
 
 SCOPE_WORDS = {'account':'per account','person':'per person','ip':'per IP','account-model':'per account per model',
-               'workspace':'per workspace',
+               'workspace':'per workspace','repository':'per repository',
                'project':'per project','key':'per key','unspecified':'scope not published',
                'ip-model':'per IP per model','organization':'per organization',
                'organization-model':'per organization per model','project-model':'per project per model','key-model':'per key per model',
@@ -603,7 +614,8 @@ def quota_value(q: UsageQuota) -> str:
 
 
 def structured_quotas(entry: Entry) -> list[dict]:
-    rows = [{**q.model_dump(mode='json', exclude_none=True), 'amount': q.amount, 'period':q.period}
+    rows = [{**q.model_dump(mode='json', exclude_none=True, exclude={'amount_from_quote'}),
+             'amount': q.amount, 'period': q.period}
             for _, q in active_quotas(entry)]
     if entry.page_catalog and entry.page_catalog.limited_allowance:
         quote = entry.page_catalog.limited_allowance

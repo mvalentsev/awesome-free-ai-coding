@@ -339,9 +339,11 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
             if current is not None:
                 if continuing is None and (content := check_content(current, entry, today=today)):
                     findings.append(content)
-                if missing := unevidenced_families(current, entry):
+                plan = entry.probe.model_plan
+                models_page = response(plan.source) if plan and plan.source else current
+                if models_page is not None and (missing := unevidenced_families(models_page, entry)):
                     findings.append('listed families not evidenced: ' + ', '.join(missing))
-                findings.extend(model_table_findings(current, entry, today))
+                findings.extend(model_table_findings(models_page, entry, today, offer_response=current))
                 catalog = current if entry.probe.type is ProbeType.API_MODELS else response(entry.probe.catalog) if entry.probe.catalog else None
                 if entry.probe.catalog and catalog is None:
                     findings.append('current model catalog unreadable')

@@ -19,6 +19,45 @@ def quota_text(quota):
     return quota_summary(Entry.model_validate({**BASE, 'quotas': [quota]}))
 
 
+@pytest.mark.parametrize('published', [200, 150])
+@respx.mock
+async def test_quota_amount_from_quote_round_trips_and_rechecks(published):
+    from freetier_radar.models import _row_payload
+    from freetier_radar.quotas import quota_summary, structured_quotas
+
+    entry = Entry.model_validate({**BASE, 'quotas': [
+        {**QUOTA, 'amount_from_quote': True, 'amount': 200},
+    ]})
+    row = _row_payload(entry)
+    assert 'amount' not in row['quotas'][0]
+    entry = Entry.model_validate(row)
+    assert '200 requests/hour' in quota_summary(entry)
+    quota = structured_quotas(entry)[0]
+    assert quota['amount'] == 200
+    assert 'amount_from_quote' not in quota
+
+    respx.get(entry.probe.endpoint).respond(200, text=entry.probe.keywords[0])
+    respx.get(QUOTA['source']).respond(200, text=f'{published} requests per hour per IP')
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, entry, attempts=1, backoff=0)
+    assert result.status is (ProbeStatus.PASS if published == 200 else ProbeStatus.STALE_IDS)
+
+
+@pytest.mark.parametrize(('overrides', 'expected'), [
+    ({'amount': 150}, 'does not match'),
+    ({'quote': '200 requests per hour with 50 queued'}, 'one positive amount'),
+    ({'quote': 'requests per hour'}, 'one positive amount'),
+    ({'quote': '0 requests per hour'}, 'one positive amount'),
+    ({'read': 'constant'}, 'page or catalog'),
+])
+def test_derived_quota_rejects_unreliable_number_evidence(overrides, expected):
+    from freetier_radar.quotas import UsageQuota
+
+    quota = {k: v for k, v in QUOTA.items() if k != 'amount'}
+    with pytest.raises(ValueError, match=expected):
+        UsageQuota.model_validate({**quota, 'amount_from_quote': True, **overrides})
+
+
 @pytest.mark.parametrize('changed', [None, 0, 1, 2])
 @respx.mock
 async def test_concurrency_counts_follow_the_http_source(changed):

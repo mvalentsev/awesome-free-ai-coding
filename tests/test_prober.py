@@ -260,14 +260,15 @@ async def test_page_models_require_free_input_and_output_in_the_bound_table(tabl
 
 
 @pytest.mark.parametrize("table_state", ["present", "missing", "ambiguous", "duplicate-model", "duplicate-header"])
+@pytest.mark.parametrize("included", ["✅", "All plans"])
 @respx.mock
-async def test_page_models_require_inclusion_in_the_bound_free_plan(table_state):
+async def test_page_models_require_inclusion_in_the_bound_free_plan(table_state, included):
     row = page_entry().model_dump()
     row["models"] = [{"family": name} for name in ("alpha", "beta", "gamma")]
     row["probe"]["keywords"] = ["Alpha model free access"]
     row["probe"]["model_plan"] = {"headers": ["Model", "Free", "Enterprise"],
                                    "name_column": "Model", "plan_column": "Free",
-                                   "included_value": "✅"}
+                                   "included_value": included}
     body = '<p>Alpha model free access. Beta and Gamma are available.</p><table>' \
            '<tr><th>Model</th><th>Free</th><th>Enterprise</th></tr>' \
            '<tr><td>Alpha</td><td>✅</td><td>✅</td></tr>' \
@@ -283,6 +284,9 @@ async def test_page_models_require_inclusion_in_the_bound_free_plan(table_state)
         body += body[body.index('<table>'):]
     elif table_state == "duplicate-header":
         body = body.replace('<th>Enterprise</th>', '<th>Free</th><th>Enterprise</th>')
+    if included == "All plans":
+        body = body.replace('<td>Alpha</td><td>✅', '<td>Alpha</td><td>All plans')
+        body = body.replace('<td>❌</td>', '<td>Plus and Pro</td>')
     respx.get(row["probe"]["endpoint"]).respond(200, text=body)
     async with httpx.AsyncClient() as client:
         result = await probe_entry(client, Entry.model_validate(row), backoff=0)

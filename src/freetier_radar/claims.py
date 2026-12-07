@@ -29,7 +29,7 @@ from .bars import BAR_DAYS
 from .gate import EARNED
 from .history import EventType
 from .layout import BROWSE_PAGE, CI_WORKFLOW, INDEXNOW_WORKFLOW, MAP, PROJECT_FILE, Kind
-from .models import ApiInfo, ArchiveReview, CatalogCondition, Category, ClientLane, FreeAccess, RemainingFree, ModelBinding, ModelFamily, ModelLimits, ModelTableExclusion, Newcomer, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD, PageModel, Probe, ProseModelAccess, SessionEligibility, utc_today
+from .models import ApiInfo, ArchiveReview, CatalogCondition, Category, ClientLane, FreeAccess, RemainingFree, ModelBinding, ModelFamily, ModelLimits, ModelPlanTable, ModelTableExclusion, Newcomer, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD, PageModel, Probe, ProseModelAccess, SessionEligibility, utc_today
 from .page_dates import MODIFIED
 from .models import (ANCHOR_PHRASE_WORDS, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAILURES, AvailableThrough,
                      CODEX_LITELLM_PROFILE, Entry, NOTICE_HOLD_DAYS,
@@ -635,9 +635,18 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r'exclusion\s+needs another manual review after (\d+) days',
           lambda root: (str(UNKNOWN_RECHECK_DAYS),),
           "prober.model_table_findings; dated source and exclusion controls in tests/test_model_table_inventory.py", generated=True),
-    Claim("CONTRIBUTING.md", r'`newcomers\[\]\.(table_name)` binds',
+    Claim("CONTRIBUTING.md", r'On a newcomer, `(table_name)` binds',
           lambda root: tuple(k for k in Newcomer.model_fields if k == 'table_name'),
           "models.Newcomer; exact eligible row-label check in prober.model_table_findings"),
+    Claim("CONTRIBUTING.md", r'share one `(on)` and `(source)` with a `models` list',
+          lambda root: tuple(k for k in Newcomer.model_fields if k in ('on', 'source')),
+          "models.Entry and the registry writer; provenance round trip in tests/test_model_table_inventory.py"),
+    Claim("CONTRIBUTING.md", r'the table URL in `probe.model_plan\.(source)`',
+          lambda root: tuple(k for k in ModelPlanTable.model_fields if k == 'source'),
+          "models.ModelPlanTable and the separate pricing/model HTTP controls in tests/test_model_table_inventory.py"),
+    Claim("CONTRIBUTING.md", r'Set `(amount_from_quote): true` on a page or catalog',
+          lambda root: tuple(k for k in UsageQuota.model_fields if k == 'amount_from_quote'),
+          "quotas.UsageQuota; registry round trip and HTTP drift controls in tests/test_quotas.py"),
     Claim("CONTRIBUTING.md", r'`archive_review` pairs\s+`(checked_on)` with `(sources)`',
           lambda root: tuple(ArchiveReview.model_fields),
           "models.ArchiveReview; canonical current-source and date controls in tests/test_archive_review.py"),
@@ -848,7 +857,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           lambda root: (_weeks(BAR_DAYS),), "bars.BAR_DAYS", generated=True),
     Claim("CONTRIBUTING.md", rf"and joins `models\[\]` ({_DURATION}) later",
           lambda root: (_weeks(BAR_DAYS),), "bars.BAR_DAYS", generated=True),
-    Claim("CONTRIBUTING.md", rf"The report counts ({_DURATION})\s+from that date",
+    Claim("CONTRIBUTING.md", rf"The report counts ({_DURATION})\s+from each model's\s+recorded date",
           lambda root: (_weeks(BAR_DAYS),), "bars.BAR_DAYS", generated=True),
     Claim("CONTRIBUTING.md", r"`offering`, the first (\w+)\s+model families and the date",
           lambda root: (_word(README_MODELS),), "render.README_MODELS", generated=True),

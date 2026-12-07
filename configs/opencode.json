@@ -1516,6 +1516,28 @@
         }
       }
     },
+    "aethercomputee": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "AetherComputee",
+      "options": {
+        "baseURL": "https://api.aethercomputee.com/v1",
+        "apiKey": "{env:AETHERCOMPUTEE_API_KEY}"
+      },
+      "models": {
+        "deepseek-v4.1-flash": {
+          "name": "deepseek-v4.1-flash"
+        },
+        "glm-5.3-flash": {
+          "name": "glm-5.3-flash"
+        },
+        "mimo-2.6-flash": {
+          "name": "mimo-2.6-flash"
+        },
+        "gpt-6-luna": {
+          "name": "gpt-6-luna"
+        }
+      }
+    },
     "anyapi": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "AnyAPI",

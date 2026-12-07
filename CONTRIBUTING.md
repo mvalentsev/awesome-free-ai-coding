@@ -298,7 +298,11 @@ delisted row with its reason if an earlier change deleted it.
 its source and exact quote. A catalog quota can inherit the model catalog URL.
 Other quotas can inherit the direct page probe URL. Keep a separate source for
 independent pages and indexed documents. Conditions and reset words need
-evidence on the same source. The scheduled probe flags changed or unreadable quotas beside a
+evidence on the same source. Set `amount_from_quote: true` on a page or catalog
+quota whose quote supplies one positive amount. Use `value_phrase` to identify
+the amount when the quote contains other numbers. The registry writer saves the
+quote as the source of the amount, and the published quota still includes the
+numeric amount. The scheduled probe flags changed or unreadable quotas beside a
 still-live offer. Catalog checks bind the quote to each named model ID; constant
 checks compare the numeric JavaScript value. Read modes are `page`, `catalog`, `constant`, `table`, `catalog-field`, and `script-field`. Table bindings identify
 the plan, model row and value column; catalog fields identify the model and tier.
@@ -552,8 +556,10 @@ family already names. An older record that proves an id was free belongs in
 record goes when the family joins.
 
 A row with no lane or structured page catalog records a page-only model in
-`newcomers`: its family, first free date and source. The report counts two weeks
-from that date, validation refuses `newcomers` beside a lane or sum, and
+`newcomers`: its family, first free date and source. Models first observed
+together can share one `on` and `source` with a `models` list of their families
+and optional exact table labels. The report counts two weeks from each model's
+recorded date, validation refuses `newcomers` beside a lane or sum, and
 `freetier-check` refuses a newcomer whose family is already in the column.
 
 Discovery checks every available catalog row marked or priced free, even when
@@ -615,8 +621,10 @@ names elsewhere on the page.
 
 Bound model tables are checked in both directions: every eligible row must be
 accounted for by a listed family, a waiting newcomer, or a sourced exclusion.
+When plan pricing and the eligible-model table are on different pages, put the
+offer anchor on `probe.endpoint` and the table URL in `probe.model_plan.source`.
 Newcomers that lose Free eligibility are flagged before their promotion date.
-`newcomers[].table_name` binds a waiting offer to its exact table label where
+On a newcomer, `table_name` binds a waiting offer to its exact table label where
 that label differs from the eventual family; it does not prove model identity.
 `models[].table_name` binds a qualified family to an exact vendor label too,
 including its variant or footnote, without making broader names cover new rows.
