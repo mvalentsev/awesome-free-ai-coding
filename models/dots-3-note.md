@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'dots-3-note free: 3 providers, limits and ids, provider probes 2026-12-07'
-description: dots-3-note is served free by OpenRouter (free models), Kilo Code and AIHubMix (free models). None asks for a card; Kilo Code answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'dots-3-note free: 1 provider, limits and ids, provider probes 2026-12-07'
+description: dots-3-note is served free by AIHubMix (free models). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/dots-3-note/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-08
 crumb: dots-3-note
 ---
 
@@ -11,50 +11,11 @@ crumb: dots-3-note
 
 # Where dots-3-note is free
 
-**3 rows on the list serve `dots-3-note` free:** OpenRouter (free models), Kilo Code and AIHubMix (free models). None asks for a card; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-07; their offers are rechecked twice a week.
+**One row on the list serves `dots-3-note` free:** AIHubMix (free models). It asks for no card. The provider's last scheduled probe was on 2026-12-07; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## Who serves it free
-
-### [OpenRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/)
-
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-07 · listed since 2026-09-24
-
-One API key for a rotating set of :free model variants, open-weight and stealth models among them
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: 50 requests/day; 20 requests/minute per account
-
-1,000 requests/day per account (with at least 9 credits purchased all-time)
-
-OpenRouter's FAQ says its free models "have low rate limits" and "are usually not suitable for production use", and its limits page warns that a negative credit balance can produce errors "including for free models" and that a 429 can come from the upstream provider rather than the platform (read 2026-09-27). The docs define the daily counter as "Free-model requests recorded so far in the current UTC day".
-
-</details>
-
-- Base URL: `https://openrouter.ai/api/v1`
-- Key: `OPENROUTER_API_KEY` — get one at <https://openrouter.ai/settings/keys>
-- Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://openrouter.ai/api`
-- Codex CLI: [`configs/codex/openrouter-free.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/openrouter-free.config.toml) — copy it to `~/.codex/`, then `codex -p openrouter-free -m dots-studio/dots-3-note-preview:free`; set up on the lane by the vendor's own page, <https://openrouter.ai/docs/cookbook/coding-agents/codex-cli>: "Configure Codex for OpenRouter"
-- Callable ids: `dots-studio/dots-3-note-preview:free`
-- What you send may be used to train or improve models unless you turn that off ([the vendor's words](https://openrouter.ai/docs/guides/privacy/provider-logging)).
-
-### [Kilo Code](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/)
-
-🤖 Coding agents & CLIs · no card · not offered in Iran, Syria, Cuba and 1 more place · last probe 2026-12-07 · listed since 2026-09-24
-
-Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models
-
-- Limits, in the vendor's words: 200 requests/hour per IP
-
-The free-model lineup rotates. Auto Free routes over the free models in the catalog's autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.
-- Base URL: `https://api.kilo.ai/api/gateway`
-- Key: none — the lane is anonymous
-- Codex CLI: [`configs/codex/kilo-code.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/kilo-code.config.toml) — copy it to `~/.codex/`, then `codex -p kilo-code -m dots-studio/dots-3-note-preview:free`
-- Callable ids: `dots-studio/dots-3-note-preview:free`
-- What you send may be used to train or improve models ([the vendor's words](https://api.kilo.ai/api/gateway/models)).
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
@@ -76,6 +37,11 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://aihubmix.com`
 - Codex CLI: [`configs/codex/aihubmix.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/aihubmix.config.toml) — copy it to `~/.codex/`, then `codex -p aihubmix -m dots-3-note-preview-free`; set up on the lane by the vendor's own page, <https://docs.aihubmix.com/en/api/Codex-CLI>: "Connect AIHubMix in Codex (CLI and desktop app)"
 - Callable ids: `dots-3-note-preview-free`
+
+## Rows that listed it before
+
+- [Kilo Code](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/) — listed 2026-09-24 to 2026-12-08
+- [OpenRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/) — listed 2026-09-24 to 2026-12-08
 
 ---
 

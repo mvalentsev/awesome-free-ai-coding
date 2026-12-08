@@ -107,18 +107,6 @@ model_list:
     api_base: https://openrouter.ai/api/v1
     api_key: os.environ/OPENROUTER_API_KEY
     use_chat_completions_api: true
-- model_name: openrouter-free/cohere/north-mini-code:free
-  litellm_params:
-    model: openai/cohere/north-mini-code:free
-    api_base: https://openrouter.ai/api/v1
-    api_key: os.environ/OPENROUTER_API_KEY
-    use_chat_completions_api: true
-- model_name: openrouter-free/dots-studio/dots-3-note-preview:free
-  litellm_params:
-    model: openai/dots-studio/dots-3-note-preview:free
-    api_base: https://openrouter.ai/api/v1
-    api_key: os.environ/OPENROUTER_API_KEY
-    use_chat_completions_api: true
 - model_name: openrouter-free/openrouter/free
   litellm_params:
     model: openai/openrouter/free
@@ -144,19 +132,6 @@ model_list:
     api_key: os.environ/OPENROUTER_API_KEY
     use_chat_completions_api: true
     max_tokens: 8192
-- model_name: openrouter-free/thinkingmachines/inkling-2-small:free
-  litellm_params:
-    model: openai/thinkingmachines/inkling-2-small:free
-    api_base: https://openrouter.ai/api/v1
-    api_key: os.environ/OPENROUTER_API_KEY
-    use_chat_completions_api: true
-- model_name: openrouter-free/baidu/ernie-5.5-flash-preview:free
-  litellm_params:
-    model: openai/baidu/ernie-5.5-flash-preview:free
-    api_base: https://openrouter.ai/api/v1
-    api_key: os.environ/OPENROUTER_API_KEY
-    use_chat_completions_api: true
-    max_tokens: 921600
 - model_name: openrouter-free/particle-ai/particle-1:free
   litellm_params:
     model: openai/particle-ai/particle-1:free

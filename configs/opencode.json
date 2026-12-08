@@ -61,12 +61,6 @@
         "google/gemma-4-26b-a4b-it:free": {
           "name": "google/gemma-4-26b-a4b-it:free"
         },
-        "cohere/north-mini-code:free": {
-          "name": "cohere/north-mini-code:free"
-        },
-        "dots-studio/dots-3-note-preview:free": {
-          "name": "dots-studio/dots-3-note-preview:free"
-        },
         "openrouter/free": {
           "name": "openrouter/free"
         },
@@ -81,16 +75,6 @@
           "limit": {
             "context": 262144,
             "output": 8192
-          }
-        },
-        "thinkingmachines/inkling-2-small:free": {
-          "name": "thinkingmachines/inkling-2-small:free"
-        },
-        "baidu/ernie-5.5-flash-preview:free": {
-          "name": "baidu/ernie-5.5-flash-preview:free",
-          "limit": {
-            "context": 1024000,
-            "output": 921600
           }
         },
         "particle-ai/particle-1:free": {
@@ -142,12 +126,6 @@
         },
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
           "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
-        },
-        "cohere/north-mini-code:free": {
-          "name": "cohere/north-mini-code:free"
-        },
-        "dots-studio/dots-3-note-preview:free": {
-          "name": "dots-studio/dots-3-note-preview:free"
         },
         "stealth/glyph-cluster": {
           "name": "stealth/glyph-cluster"

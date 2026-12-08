@@ -389,17 +389,6 @@
           "aa_model": "gemma-4-26b-a4b"
         },
         {
-          "family": "north-mini-code",
-          "aa_model": "north-mini-code"
-        },
-        {
-          "family": "dots-3-note"
-        },
-        {
-          "family": "ernie-5.5-flash-preview",
-          "aa_auto": false
-        },
-        {
           "family": "nemotron-3-nano-omni",
           "aa_model": "nemotron-3-nano-omni-30b-a3b"
         },
@@ -419,14 +408,10 @@
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "google/gemma-4-31b-it:free",
           "google/gemma-4-26b-a4b-it:free",
-          "cohere/north-mini-code:free",
-          "dots-studio/dots-3-note-preview:free",
           "openrouter/free",
           "nvidia/nemotron-3.5-super-vl:free",
           "recursive/flint-v1.1:free",
           "liquid/lfm-3-1.7b:free",
-          "thinkingmachines/inkling-2-small:free",
-          "baidu/ernie-5.5-flash-preview:free",
           "particle-ai/particle-1:free"
         ],
         "model_bindings": {
@@ -440,11 +425,6 @@
           "liquid/lfm-3-1.7b:free": {
             "context_tokens": 262144,
             "output_tokens": 8192,
-            "source": "https://openrouter.ai/api/v1/models"
-          },
-          "baidu/ernie-5.5-flash-preview:free": {
-            "context_tokens": 1024000,
-            "output_tokens": 921600,
             "source": "https://openrouter.ai/api/v1/models"
           },
           "particle-ai/particle-1:free": {
@@ -504,12 +484,9 @@
           "nemotron-3-ultra",
           "gemma-4-31b",
           "gemma-4-26b-a4b",
-          "north-mini-code",
           "nemotron-3.5-lightning",
-          "dots-3-note",
           "nemotron-3-nano-omni",
           "nemotron-3.5-super-vl-120b-a12b",
-          "ernie-5.5-flash-preview",
           "particle-1"
         ],
         "ids": [
@@ -518,14 +495,10 @@
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "google/gemma-4-31b-it:free",
           "google/gemma-4-26b-a4b-it:free",
-          "cohere/north-mini-code:free",
-          "dots-studio/dots-3-note-preview:free",
           "openrouter/free",
           "nvidia/nemotron-3.5-super-vl:free",
           "recursive/flint-v1.1:free",
           "liquid/lfm-3-1.7b:free",
-          "thinkingmachines/inkling-2-small:free",
-          "baidu/ernie-5.5-flash-preview:free",
           "particle-ai/particle-1:free"
         ],
         "what": "One API key for a rotating set of :free model variants, open-weight and stealth models among them",
@@ -536,12 +509,9 @@
           "nemotron-3-ultra": "",
           "gemma-4-31b": "",
           "gemma-4-26b-a4b": "",
-          "north-mini-code": "",
           "nemotron-3.5-lightning": "",
-          "dots-3-note": "",
           "nemotron-3-nano-omni": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "ernie-5.5-flash-preview": "",
           "particle-1": ""
         },
         "section": {
@@ -1776,15 +1746,8 @@
           "aa_model": "nemotron-3-5-lightning"
         },
         {
-          "family": "north-mini-code",
-          "aa_model": "north-mini-code"
-        },
-        {
           "family": "beam-1.0",
           "aa_auto": false
-        },
-        {
-          "family": "dots-3-note"
         },
         {
           "family": "ernie-5.5-flash-preview",
@@ -1810,8 +1773,6 @@
           "nvidia/nemotron-3-ultra-550b-a55b:free",
           "nvidia/nemotron-3.5-lightning:free",
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-          "cohere/north-mini-code:free",
-          "dots-studio/dots-3-note-preview:free",
           "stealth/glyph-cluster",
           "nvidia/nemotron-3.5-super-vl:free",
           "liquid/lfm-3-1.7b:free",
@@ -1929,9 +1890,7 @@
         "name": "Kilo Code",
         "models": [
           "nemotron-3-ultra",
-          "north-mini-code",
           "nemotron-3.5-lightning",
-          "dots-3-note",
           "nemotron-3-nano-omni",
           "nemotron-3.5-super-vl-120b-a12b",
           "ernie-5.5-flash-preview",
@@ -1944,8 +1903,6 @@
           "nvidia/nemotron-3-ultra-550b-a55b:free",
           "nvidia/nemotron-3.5-lightning:free",
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-          "cohere/north-mini-code:free",
-          "dots-studio/dots-3-note-preview:free",
           "stealth/glyph-cluster",
           "nvidia/nemotron-3.5-super-vl:free",
           "liquid/lfm-3-1.7b:free",
@@ -1959,9 +1916,7 @@
         "access": "",
         "modelAccess": {
           "nemotron-3-ultra": "",
-          "north-mini-code": "",
           "nemotron-3.5-lightning": "",
-          "dots-3-note": "",
           "nemotron-3-nano-omni": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
           "ernie-5.5-flash-preview": "",
@@ -23310,8 +23265,6 @@
     {
       "family": "north-mini-code",
       "rows": [
-        "openrouter-free",
-        "kilo-code",
         "aihubmix",
         "cohere"
       ],
@@ -23496,8 +23449,6 @@
     {
       "family": "dots-3-note",
       "rows": [
-        "openrouter-free",
-        "kilo-code",
         "aihubmix"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/dots-3-note/"
@@ -23505,7 +23456,6 @@
     {
       "family": "ernie-5.5-flash-preview",
       "rows": [
-        "openrouter-free",
         "kilo-code",
         "aihubmix"
       ],

@@ -90,17 +90,12 @@ entries:
     aa_model: gemma-4-31b
   - family: gemma-4-26b-a4b
     aa_model: gemma-4-26b-a4b
-  - family: north-mini-code
-    aa_model: north-mini-code
   - family: nemotron-3.5-lightning
     aa_model: nemotron-3-5-lightning
-  - family: dots-3-note
   - family: nemotron-3-nano-omni
     aa_model: nemotron-3-nano-omni-30b-a3b
   - family: nemotron-3.5-super-vl-120b-a12b
     aa_model: nemotron-3-5-super-vl
-  - family: ernie-5.5-flash-preview
-    aa_auto: false
   - family: particle-1
     aa_auto: false
   api:
@@ -114,14 +109,10 @@ entries:
     - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
     - google/gemma-4-31b-it:free
     - google/gemma-4-26b-a4b-it:free
-    - cohere/north-mini-code:free
-    - dots-studio/dots-3-note-preview:free
     - openrouter/free
     - nvidia/nemotron-3.5-super-vl:free
     - recursive/flint-v1.1:free
     - liquid/lfm-3-1.7b:free
-    - thinkingmachines/inkling-2-small:free
-    - baidu/ernie-5.5-flash-preview:free
     - particle-ai/particle-1:free
     model_bindings:
       nvidia/nemotron-3.5-super-vl:free:
@@ -132,9 +123,6 @@ entries:
       liquid/lfm-3-1.7b:free:
         context_tokens: 262144
         output_tokens: 8192
-      baidu/ernie-5.5-flash-preview:free:
-        context_tokens: 1024000
-        output_tokens: 921600
       particle-ai/particle-1:free:
         context_tokens: 1048576
         output_tokens: 943718
@@ -832,11 +820,8 @@ entries:
   models:
   - family: nemotron-3-ultra
     aa_model: nvidia-nemotron-3-ultra-550b-a55b
-  - family: north-mini-code
-    aa_model: north-mini-code
   - family: nemotron-3.5-lightning
     aa_model: nemotron-3-5-lightning
-  - family: dots-3-note
   - family: nemotron-3-nano-omni
     aa_model: nemotron-3-nano-omni-30b-a3b
   - family: nemotron-3.5-super-vl-120b-a12b
@@ -858,8 +843,6 @@ entries:
     - nvidia/nemotron-3-ultra-550b-a55b:free
     - nvidia/nemotron-3.5-lightning:free
     - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
-    - cohere/north-mini-code:free
-    - dots-studio/dots-3-note-preview:free
     - stealth/glyph-cluster
     - nvidia/nemotron-3.5-super-vl:free
     - liquid/lfm-3-1.7b:free

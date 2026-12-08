@@ -5,8 +5,22 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-08T12:10:36Z</updated>
+  <updated>2026-12-08T19:47:26Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/kilo-code/20261208T194726Z</id>
+    <title>Free models changed: Kilo Code</title>
+    <link rel="alternate" href="https://kilo.ai"/>
+    <updated>2026-12-08T19:47:26Z</updated>
+    <summary type="text">dropped dots-3-note, north-mini-code · free models: nemotron-3-ultra, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, ernie-5.5-flash-preview, beam-1.0, particle-1</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/openrouter-free/20261208T194726Z</id>
+    <title>Free models changed: OpenRouter (free models)</title>
+    <link rel="alternate" href="https://openrouter.ai"/>
+    <updated>2026-12-08T19:47:26Z</updated>
+    <summary type="text">dropped dots-3-note, ernie-5.5-flash-preview, north-mini-code · free models: nemotron-3-ultra, gemma-4-31b, gemma-4-26b-a4b, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, particle-1</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/antigravity/20261208T121036Z</id>
     <title>Free models changed: Google Antigravity</title>
@@ -342,19 +356,5 @@
     <link rel="alternate" href="https://kilo.ai"/>
     <updated>2026-11-26T09:06:07Z</updated>
     <summary type="text">added beam-1.0, ernie-5.5-flash-preview · free models: nemotron-3-ultra, north-mini-code, nemotron-3.5-lightning, dots-3-note, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, flint-v1.0, ernie-5.5-flash-preview, beam-1.0</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/openrouter-free/20261126T090607Z</id>
-    <title>Free models changed: OpenRouter (free models)</title>
-    <link rel="alternate" href="https://openrouter.ai"/>
-    <updated>2026-11-26T09:06:07Z</updated>
-    <summary type="text">added ernie-5.5-flash-preview · free models: nemotron-3-ultra, gemma-4-31b, gemma-4-26b-a4b, north-mini-code, nemotron-3.5-lightning, dots-3-note, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, flint-v1.0, ernie-5.5-flash-preview</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/cheapllm-shop/20261124T070912Z</id>
-    <title>Free models changed: cheapllm.shop</title>
-    <link rel="alternate" href="https://cheapllm.shop"/>
-    <updated>2026-11-24T07:09:12Z</updated>
-    <summary type="text">added deepseek-v4.1-flash-1017 · free models: deepseek-v4.1-flash-1017</summary>
   </entry>
 </feed>
