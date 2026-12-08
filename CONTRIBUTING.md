@@ -367,6 +367,9 @@ Set `probe.catalog_requirements` on a page probe when its catalog publishes
 the access terms for configured model IDs. Each requirement matches a
 top-level field with the exact string or boolean value. A missing or changed
 field means that ID cannot verify the advertised lane.
+For a field containing a list of routes, use a mapping of exact conditions.
+One route must match every condition in the mapping. A paused Standard route
+alongside an active Premium route cannot confirm Standard access.
 
 **A page that moves with every release is read through the index that names
 it.** Set `probe.endpoint` to the index, `probe.follow.field` to the dotted path

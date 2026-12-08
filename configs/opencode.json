@@ -1327,8 +1327,8 @@
         "apiKey": "{env:LOGFARE_API_KEY}"
       },
       "models": {
-        "glm-5.3-flash": {
-          "name": "glm-5.3-flash"
+        "deepseek-v4.1-flash": {
+          "name": "deepseek-v4.1-flash"
         }
       }
     },

@@ -450,6 +450,15 @@ def _catalog_requirement_fields(root: Path) -> tuple[str, ...]:
     return ('probe.catalog_requirements',) if 'catalog_requirements' in Probe.model_fields else ()
 
 
+def _catalog_route_policy(root: Path) -> tuple[str, ...]:
+    from .prober import _matches_catalog_requirement
+    required = {'access_tier': 'standard', 'paused': False}
+    routes = [{'access_tier': 'standard', 'paused': True},
+              {'access_tier': 'premium', 'paused': False}]
+    return ('One route',) if (not _matches_catalog_requirement(routes, required)
+                              and _matches_catalog_requirement([*routes, required], required)) else ()
+
+
 def _catalog_binding_source(root: Path) -> tuple[str, ...]:
     endpoint = 'https://vendor.example/models'
     raw = {'probe': {'type': 'api-models', 'endpoint': endpoint},
@@ -587,6 +596,9 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           r'field means that ID cannot verify the advertised lane\.',
           _catalog_requirement_fields,
           'models.Probe and prober._catalog_ids; HTTP access and earned-field controls in tests/test_prober.py'),
+    Claim('CONTRIBUTING.md', r'(One route) must match every condition in the mapping',
+          _catalog_route_policy,
+          'prober._matches_catalog_requirement; HTTP route controls in tests/test_prober.py'),
     Claim('CONTRIBUTING.md', r'Set `probe\.(authenticated_models)` for an own-key OpenAI-compatible lane',
           lambda root: tuple(name for name in ('authenticated_models',) if name in Probe.model_fields),
           'models.Entry and prober.probe_entry; HTTP models reachability and earned-field controls in tests/test_prober.py'),

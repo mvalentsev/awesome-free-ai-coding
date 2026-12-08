@@ -3137,7 +3137,10 @@ entries:
     quote: Unlimited Tab completions
     reviewed_on: '2026-12-04'
   free_part: models
-  models: []
+  models:
+  - family: gemini-4-hydrogen
+    table_name: Gemini 4 Hydrogen
+    aa_auto: false
   model_access:
     gemini-3.8-flash:
       source: https://antigravity.google/docs/models
@@ -3164,11 +3167,6 @@ entries:
   - claude-sonnet-4.6
   - gemini-3.8-flash
   - gpt-oss-120b
-  newcomers:
-  - family: gemini-4-hydrogen
-    'on': '2026-11-24'
-    source: https://antigravity.google/docs/models
-    table_name: Gemini 4 Hydrogen
   data_use:
     trains: opt-out
     quote: We use Interactions to evaluate, develop, and improve Google and Alphabet
@@ -12065,13 +12063,13 @@ entries:
   limits: One account per person; Discord verification and continued server membership
     are required. New-account limits apply for the first 24 hours. Account limits
     are shared across models, keys and apps; minute/hour, network and provider caps
-    also apply. Some Standard models bypass request allowances, while concurrency
-    and provider caps remain. Automation is allowed; honor Retry-After on 429/503.
-    Standard traffic is logged for internal evaluation, with an evaluation opt-out.
-    Optional Premium requires training consent; Pro additionally requires data-sale
-    consent. Raw prompts reach changing upstream providers under their own policies.
-    The privacy policy says API keys are stored in plain text, while current docs
-    describe fingerprints only.
+    also apply. Models marked request-limit exempt bypass request allowances, while
+    concurrency and provider caps still apply. Automation is allowed. Honor Retry-After
+    on 429/503. Standard traffic is logged for internal evaluation, with an evaluation
+    opt-out. Optional Premium requires training consent; Pro additionally requires
+    data-sale consent. Raw prompts reach changing upstream providers under their own
+    policies. The privacy policy says API keys are stored in plain text, while current
+    docs describe fingerprints only.
   quotas:
   - amount: 2500.0
     unit: requests
@@ -12219,17 +12217,16 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - glm-5.3-flash
+    - deepseek-v4.1-flash
     free_since:
-    - id: glm-5.3-flash
-      'on': '2026-11-24'
+    - id: deepseek-v4.1-flash
+      'on': '2026-12-08'
       source: https://logfare.ai/v1/models
     anthropic_base_url: https://logfare.ai
-    note: Check the public catalog before using the configured GLM ID; account availability
-      is unconfirmed. Standard requires no training or data-sale opt-in. Register,
-      link Discord and keep server membership; each key is shown once. Chat, tools
-      and streaming use /chat/completions; Messages use /v1/messages. Premium and
-      Pro require separate data consents.
+    note: The configured ID has a public Standard route without training or data-sale
+      opt-in. Register, link Discord and keep server membership. Chat, tools and streaming
+      use /chat/completions. Messages use /v1/messages. Premium and Pro require separate
+      data consents.
   data_use:
     trains: 'yes'
     quote: If — and only if — you opt in at /consent, your post-scrub request and
@@ -12253,6 +12250,10 @@ entries:
       requires_training_optin: false
       requires_data_sale_optin: false
       chat_only: false
+      routes:
+        access_tier: standard
+        chat_only: false
+        paused: false
     machinery_keywords: []
   first_seen: '2026-11-11'
   last_verified: '2026-12-04'

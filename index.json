@@ -5940,7 +5940,13 @@
         }
       ],
       "free_part": "models",
-      "models": [],
+      "models": [
+        {
+          "family": "gemini-4-hydrogen",
+          "table_name": "Gemini 4 Hydrogen",
+          "aa_auto": false
+        }
+      ],
       "model_access": {
         "gemini-3.8-flash": {
           "source": "https://antigravity.google/docs/models",
@@ -5972,14 +5978,6 @@
         "claude-sonnet-4.6",
         "gemini-3.8-flash",
         "gpt-oss-120b"
-      ],
-      "newcomers": [
-        {
-          "family": "gemini-4-hydrogen",
-          "on": "2026-11-24",
-          "source": "https://antigravity.google/docs/models",
-          "table_name": "Gemini 4 Hydrogen"
-        }
       ],
       "data_use": {
         "trains": "opt-out",
@@ -6251,13 +6249,17 @@
       "archived": false,
       "search": {
         "name": "Google Antigravity",
-        "models": [],
+        "models": [
+          "gemini-4-hydrogen"
+        ],
         "ids": [],
         "what": "Google's agent-first app, IDE and CLI with a $0 Individual plan",
         "limits": "Agent allowance: Weekly usage allowance: amount not published per account\n\nTab: Unmetered completions per account\n\nFollow the Free & Google AI Plus column of the model table. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity.",
         "why": "",
         "access": "",
-        "modelAccess": {},
+        "modelAccess": {
+          "gemini-4-hydrogen": ""
+        },
         "section": {
           "id": "agent-cli"
         },
@@ -6267,7 +6269,9 @@
       },
       "access_labels": {
         "offer": "",
-        "models": {},
+        "models": {
+          "gemini-4-hydrogen": ""
+        },
         "ids": {}
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/antigravity/"
@@ -19541,7 +19545,7 @@
       ],
       "card_required": false,
       "offering": "Free OpenAI-compatible model gateway operated by Solexsis Research LLC, with a Standard tier and optional data-consent tiers",
-      "limits": "Regular account: 2,500 requests/day; 3 requests at once per account\n\nPremium account: 5,000 requests/day; 6 requests at once per account\n\nPro account: 10,000 requests/day; 12 requests at once per account\n\nNew account: 500 requests/day; 1 request at once per account\n\nShared network / IP: 40,000 requests/day per IP (a window bypasses the network counter when the account's own allowance is higher or unlimited)\n\nOne account per person; Discord verification and continued server membership are required. New-account limits apply for the first 24 hours. Account limits are shared across models, keys and apps; minute/hour, network and provider caps also apply. Some Standard models bypass request allowances, while concurrency and provider caps remain. Automation is allowed; honor Retry-After on 429/503. Standard traffic is logged for internal evaluation, with an evaluation opt-out. Optional Premium requires training consent; Pro additionally requires data-sale consent. Raw prompts reach changing upstream providers under their own policies. The privacy policy says API keys are stored in plain text, while current docs describe fingerprints only.",
+      "limits": "Regular account: 2,500 requests/day; 3 requests at once per account\n\nPremium account: 5,000 requests/day; 6 requests at once per account\n\nPro account: 10,000 requests/day; 12 requests at once per account\n\nNew account: 500 requests/day; 1 request at once per account\n\nShared network / IP: 40,000 requests/day per IP (a window bypasses the network counter when the account's own allowance is higher or unlimited)\n\nOne account per person; Discord verification and continued server membership are required. New-account limits apply for the first 24 hours. Account limits are shared across models, keys and apps; minute/hour, network and provider caps also apply. Models marked request-limit exempt bypass request allowances, while concurrency and provider caps still apply. Automation is allowed. Honor Retry-After on 429/503. Standard traffic is logged for internal evaluation, with an evaluation opt-out. Optional Premium requires training consent; Pro additionally requires data-sale consent. Raw prompts reach changing upstream providers under their own policies. The privacy policy says API keys are stored in plain text, while current docs describe fingerprints only.",
       "quotas": [
         {
           "amount": 2500.0,
@@ -19717,17 +19721,17 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "glm-5.3-flash"
+          "deepseek-v4.1-flash"
         ],
         "free_since": [
           {
-            "id": "glm-5.3-flash",
-            "on": "2026-11-24",
+            "id": "deepseek-v4.1-flash",
+            "on": "2026-12-08",
             "source": "https://logfare.ai/v1/models"
           }
         ],
         "anthropic_base_url": "https://logfare.ai",
-        "note": "Check the public catalog before using the configured GLM ID; account availability is unconfirmed. Standard requires no training or data-sale opt-in. Register, link Discord and keep server membership; each key is shown once. Chat, tools and streaming use /chat/completions; Messages use /v1/messages. Premium and Pro require separate data consents."
+        "note": "The configured ID has a public Standard route without training or data-sale opt-in. Register, link Discord and keep server membership. Chat, tools and streaming use /chat/completions. Messages use /v1/messages. Premium and Pro require separate data consents."
       },
       "data_use": {
         "trains": "yes",
@@ -19756,7 +19760,12 @@
           "access_tier": "standard",
           "requires_training_optin": false,
           "requires_data_sale_optin": false,
-          "chat_only": false
+          "chat_only": false,
+          "routes": {
+            "access_tier": "standard",
+            "chat_only": false,
+            "paused": false
+          }
         },
         "machinery_keywords": []
       },
@@ -19771,10 +19780,10 @@
         "name": "Logfare (Standard models)",
         "models": [],
         "ids": [
-          "glm-5.3-flash"
+          "deepseek-v4.1-flash"
         ],
         "what": "Free OpenAI-compatible model gateway operated by Solexsis Research LLC, with a Standard tier and optional data-consent tiers",
-        "limits": "Regular account: 2,500 requests/day; 3 requests at once per account\n\nPremium account: 5,000 requests/day; 6 requests at once per account\n\nPro account: 10,000 requests/day; 12 requests at once per account\n\nNew account: 500 requests/day; 1 request at once per account\n\nShared network / IP: 40,000 requests/day per IP (a window bypasses the network counter when the account's own allowance is higher or unlimited)\n\nOne account per person; Discord verification and continued server membership are required. New-account limits apply for the first 24 hours. Account limits are shared across models, keys and apps; minute/hour, network and provider caps also apply. Some Standard models bypass request allowances, while concurrency and provider caps remain. Automation is allowed; honor Retry-After on 429/503. Standard traffic is logged for internal evaluation, with an evaluation opt-out. Optional Premium requires training consent; Pro additionally requires data-sale consent. Raw prompts reach changing upstream providers under their own policies. The privacy policy says API keys are stored in plain text, while current docs describe fingerprints only.",
+        "limits": "Regular account: 2,500 requests/day; 3 requests at once per account\n\nPremium account: 5,000 requests/day; 6 requests at once per account\n\nPro account: 10,000 requests/day; 12 requests at once per account\n\nNew account: 500 requests/day; 1 request at once per account\n\nShared network / IP: 40,000 requests/day per IP (a window bypasses the network counter when the account's own allowance is higher or unlimited)\n\nOne account per person; Discord verification and continued server membership are required. New-account limits apply for the first 24 hours. Account limits are shared across models, keys and apps; minute/hour, network and provider caps also apply. Models marked request-limit exempt bypass request allowances, while concurrency and provider caps still apply. Automation is allowed. Honor Retry-After on 429/503. Standard traffic is logged for internal evaluation, with an evaluation opt-out. Optional Premium requires training consent; Pro additionally requires data-sale consent. Raw prompts reach changing upstream providers under their own policies. The privacy policy says API keys are stored in plain text, while current docs describe fingerprints only.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -23587,8 +23596,10 @@
     {
       "family": "gemini-4-hydrogen",
       "rows": [
-        "google-ai-studio"
-      ]
+        "google-ai-studio",
+        "antigravity"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-4-hydrogen/"
     },
     {
       "family": "gemma-4",

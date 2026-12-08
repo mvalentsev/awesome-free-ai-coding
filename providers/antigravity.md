@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Google Antigravity free tier: limits, free models, verified 2026-12-07'
-description: Google's agent-first app, IDE and CLI with a $0 Individual plan. Follow the Free & Google AI Plus column of the model table. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity.
+description: 'Google''s agent-first app, IDE and CLI with a $0 Individual plan. Free models: gemini-4-hydrogen. Follow the Free & Google AI Plus column of the model table. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity.'
 permalink: /providers/antigravity/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-08
 crumb: Google Antigravity
 ---
 
@@ -19,7 +19,7 @@ Google's agent-first app, IDE and CLI with a $0 Individual plan
 
 ## Free models
 
-No free model family is currently listed here; callable ids, where the row has them, are under Connect.
+[`gemini-4-hydrogen`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-4-hydrogen/)
 
 ## Limits, in the vendor's words
 
@@ -54,6 +54,7 @@ What you send may be used to train or improve models unless you turn that off. I
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-08` — Free models changed: added gemini-4-hydrogen
 - `2026-12-01` — Free models changed: dropped claude-opus-4.6, claude-sonnet-4.6, gemini-3.8-flash, gpt-oss-120b
 - `2026-10-20` — Free models changed: dropped gemini-3.1-pro, gemini-3.6-flash, gemini-3.7-flash
 - `2026-09-25` — Free models changed: added gpt-oss-120b; dropped gpt-oss

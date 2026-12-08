@@ -3,7 +3,7 @@ layout: default
 title: 'Google AI Studio (Gemini API) free tier: limits, free models, verified 2026-12-07'
 description: 'Free tier on the Gemini API, priced model by model rather than as one account quota. Free models: gemini-3.5-flash-lite, gemini-2.5-flash-lite, gemini-3-flash, gemini-3.1-flash-lite, gemini-3.6-flash, gemini-3.8-flash and 2 more. Free eligibility is priced per model. The current Flash, Flash-Lite…'
 permalink: /providers/google-ai-studio/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-08
 crumb: Google AI Studio (Gemini API)
 model_sort: true
 ---
@@ -20,7 +20,7 @@ Free tier on the Gemini API, priced model by model rather than as one account qu
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="gemini-3.5-flash-lite">[`gemini-3.5-flash-lite`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.5-flash-lite/)</span>, <span data-model-family="gemini-2.5-flash-lite">`gemini-2.5-flash-lite`</span>, <span data-model-family="gemini-3-flash">[`gemini-3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3-flash/)</span>, <span data-model-family="gemini-3.1-flash-lite">[`gemini-3.1-flash-lite`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.1-flash-lite/)</span>, <span data-model-family="gemini-3.6-flash">[`gemini-3.6-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.6-flash/)</span>, <span data-model-family="gemini-3.8-flash">[`gemini-3.8-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.8-flash/)</span>, <span data-model-family="gemini-4-hydrogen">`gemini-4-hydrogen`</span>, <span data-model-family="gemma-4">`gemma-4`</span></span>
+<span data-model-sort-inline><span data-model-family="gemini-3.5-flash-lite">[`gemini-3.5-flash-lite`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.5-flash-lite/)</span>, <span data-model-family="gemini-2.5-flash-lite">`gemini-2.5-flash-lite`</span>, <span data-model-family="gemini-3-flash">[`gemini-3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3-flash/)</span>, <span data-model-family="gemini-3.1-flash-lite">[`gemini-3.1-flash-lite`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.1-flash-lite/)</span>, <span data-model-family="gemini-3.6-flash">[`gemini-3.6-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.6-flash/)</span>, <span data-model-family="gemini-3.8-flash">[`gemini-3.8-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.8-flash/)</span>, <span data-model-family="gemini-4-hydrogen">[`gemini-4-hydrogen`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-4-hydrogen/)</span>, <span data-model-family="gemma-4">`gemma-4`</span></span>
 
 ## Limits, in the vendor's words
 

@@ -3,7 +3,7 @@ layout: default
 title: 'Logfare (Standard models) free tier: limits, free models, verified 2026-12-04'
 description: Free OpenAI-compatible model gateway operated by Solexsis Research LLC, with a Standard tier and optional data-consent tiers. One account per person; Discord verification and continued server membership are required. New-account limits apply for the first 24 hours. Account limits are shared across…
 permalink: /providers/logfare/
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-08
 crumb: Logfare (Standard models)
 ---
 
@@ -33,7 +33,7 @@ New account: 500 requests/day; 1 request at once per account
 
 Shared network / IP: 40,000 requests/day per IP (a window bypasses the network counter when the account's own allowance is higher or unlimited)
 
-One account per person; Discord verification and continued server membership are required. New-account limits apply for the first 24 hours. Account limits are shared across models, keys and apps; minute/hour, network and provider caps also apply. Some Standard models bypass request allowances, while concurrency and provider caps remain. Automation is allowed; honor Retry-After on 429/503. Standard traffic is logged for internal evaluation, with an evaluation opt-out. Optional Premium requires training consent; Pro additionally requires data-sale consent. Raw prompts reach changing upstream providers under their own policies. The privacy policy says API keys are stored in plain text, while current docs describe fingerprints only.
+One account per person; Discord verification and continued server membership are required. New-account limits apply for the first 24 hours. Account limits are shared across models, keys and apps; minute/hour, network and provider caps also apply. Models marked request-limit exempt bypass request allowances, while concurrency and provider caps still apply. Automation is allowed. Honor Retry-After on 429/503. Standard traffic is logged for internal evaluation, with an evaluation opt-out. Optional Premium requires training consent; Pro additionally requires data-sale consent. Raw prompts reach changing upstream providers under their own policies. The privacy policy says API keys are stored in plain text, while current docs describe fingerprints only.
 
 ## Where it is offered
 
@@ -48,8 +48,8 @@ What you send may be used to train or improve models. In the vendor's words: “
 - Base URL: `https://logfare.ai/v1`
 - Key: `LOGFARE_API_KEY` — get one at <https://logfare.ai/register>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://logfare.ai`
-- Callable ids: `glm-5.3-flash`
-- Note: Check the public catalog before using the configured GLM ID; account availability is unconfirmed. Standard requires no training or data-sale opt-in. Register, link Discord and keep server membership; each key is shown once. Chat, tools and streaming use /chat/completions; Messages use /v1/messages. Premium and Pro require separate data consents.
+- Callable ids: `deepseek-v4.1-flash`
+- Note: The configured ID has a public Standard route without training or data-sale opt-in. Register, link Discord and keep server membership. Chat, tools and streaming use /chat/completions. Messages use /v1/messages. Premium and Pro require separate data consents.
 
 Try it from your terminal with your key in `LOGFARE_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
@@ -57,7 +57,7 @@ Try it from your terminal with your key in `LOGFARE_API_KEY` — it goes from yo
 curl -s https://logfare.ai/v1/chat/completions \
   -H "Authorization: Bearer $LOGFARE_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model":"glm-5.3-flash","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+  -d '{"model":"deepseek-v4.1-flash","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
 ```
 
 ## Evidence

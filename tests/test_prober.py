@@ -2252,6 +2252,43 @@ async def test_page_catalog_requires_exact_access_metadata(models, configured, e
     assert entry.probe_failures == 0
 
 
+@pytest.mark.parametrize('routes,expected', [
+    (None, ProbeStatus.INCONCLUSIVE),
+    ([], ProbeStatus.INCONCLUSIVE),
+    ([{'access_tier': 'standard', 'paused': 0, 'chat_only': False}], ProbeStatus.INCONCLUSIVE),
+    ([{'access_tier': 'standard', 'paused': True, 'chat_only': False},
+      {'access_tier': 'premium', 'paused': False, 'chat_only': False}], ProbeStatus.INCONCLUSIVE),
+    ([{'access_tier': 'standard', 'paused': False, 'chat_only': True}], ProbeStatus.INCONCLUSIVE),
+    ([{'access_tier': 'premium', 'paused': False, 'chat_only': False},
+      {'access_tier': 'standard', 'paused': False, 'chat_only': False}], ProbeStatus.PASS),
+])
+@respx.mock
+async def test_page_catalog_requires_one_route_to_meet_all_conditions(routes, expected):
+    entry = catalog_entry('published')
+    entry.free_part = FreePart.MODELS
+    entry.provisional = True
+    entry.last_verified = date(2026, 7, 10)
+    entry.probe = type(entry.probe).model_validate({**entry.probe.model_dump(), 'catalog_requirements': {
+        'access_tier': 'standard', 'routes': {'access_tier': 'standard', 'paused': False, 'chat_only': False},
+    }})
+    model = {'id': 'published', 'access_tier': 'standard'}
+    if routes is not None:
+        model['routes'] = routes
+    page = respx.get('https://x.ai/pricing').respond(200, text=PAGE_OK)
+    catalog = respx.get('https://api.x.ai/v1/models').respond(200, json={'data': [model]})
+    today = date(2026, 7, 19)
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, entry, attempts=1, backoff=0, today=today)
+    assert result.status is expected
+    assert page.call_count == catalog.call_count == 1
+    if expected is ProbeStatus.INCONCLUSIVE:
+        assert 'catalog requirements: routes' in result.detail
+    apply_results([entry], {entry.id: result}, today)
+    assert entry.last_verified == (today if expected is ProbeStatus.PASS else date(2026, 7, 10))
+    assert entry.provisional is (expected is ProbeStatus.INCONCLUSIVE)
+    assert entry.probe_failures == 0
+
+
 @pytest.mark.parametrize('model,price,expected', [
     ('other/paid', '1', ProbeStatus.INCONCLUSIVE),
     ('qwen/qwen3-coder:free', '1', ProbeStatus.FAIL),

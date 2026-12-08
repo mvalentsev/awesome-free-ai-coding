@@ -236,7 +236,7 @@ claude-fireworks-ai() {
 }
 
 # ── Logfare (Standard models) · get a key: https://logfare.ai/register
-#    callable ids: glm-5.3-flash
+#    callable ids: deepseek-v4.1-flash
 claude-logfare() {
   if [ -z "${LOGFARE_API_KEY:-}" ]; then
     echo "claude-logfare: set LOGFARE_API_KEY first (configs/free-llm.env.example)" >&2
@@ -245,7 +245,7 @@ claude-logfare() {
   ANTHROPIC_BASE_URL="https://logfare.ai" \
   ANTHROPIC_AUTH_TOKEN="$LOGFARE_API_KEY" \
   ANTHROPIC_API_KEY="" \
-  ANTHROPIC_MODEL="glm-5.3-flash" \
+  ANTHROPIC_MODEL="deepseek-v4.1-flash" \
   claude "$@"
 }
 

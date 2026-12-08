@@ -2240,6 +2240,18 @@ def family_named(resp: httpx.Response, entry: Entry, family: str) -> bool | None
     return not unevidenced_families(resp, asked)
 
 
+def _matches_catalog_requirement(actual: object, expected: str | bool | dict[str, str | bool]) -> bool:
+    if not isinstance(expected, dict):
+        return type(actual) is type(expected) and actual == expected
+    # One route must meet all the conditions. An active paid route and a
+    # paused free route cannot establish active free access together.
+    return isinstance(actual, list) and any(
+        isinstance(route, dict) and all(
+            type(value := route.get(field)) is type(required) and value == required
+            for field, required in expected.items())
+        for route in actual)
+
+
 def dead_model_ids(resp: httpx.Response, entry: Entry, *, items: list[dict] | None = None) -> list[str]:
     """Ids in `api.model_ids` that the catalog no longer answers for: not in it,
     retired by its own date, marked unavailable, missing required access
@@ -2275,7 +2287,7 @@ def dead_model_ids(resp: httpx.Response, entry: Entry, *, items: list[dict] | No
             catalog.setdefault(mid, model)
         if mid in required_ids:
             changed = {name for name, expected in requirements.items()
-                       if type(actual := model.get(name)) is not type(expected) or actual != expected}
+                       if not _matches_catalog_requirement(model.get(name), expected)}
             if changed:
                 incompatible.setdefault(mid, set()).update(changed)
     dead = []

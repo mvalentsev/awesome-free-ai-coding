@@ -438,8 +438,11 @@ class Probe(BaseModel):
     # vendor that keeps its offer on one page and its ids at another url
     catalog: str | None = None
     authenticated_models: bool = Field(default=False, exclude_if=lambda v: not v)
-    catalog_requirements: dict[Annotated[str, Field(min_length=1)], StrictStr | StrictBool] = Field(
-        default_factory=dict, exclude_if=lambda v: not v)
+    catalog_requirements: dict[
+        Annotated[str, Field(min_length=1)],
+        StrictStr | StrictBool | Annotated[
+            dict[Annotated[str, Field(min_length=1)], StrictStr | StrictBool], Field(min_length=1)],
+    ] = Field(default_factory=dict, exclude_if=lambda v: not v)
     # page-keywords: keywords the vendor serves only inside the page's machinery
     # — a framework state blob, an OpenAPI enum, an i18n bundle. `keywords` is
     # read against what the page renders, because an id left behind in a script

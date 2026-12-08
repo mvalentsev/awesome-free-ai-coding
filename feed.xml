@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-08T04:16:21Z</updated>
+  <updated>2026-12-08T12:10:36Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/antigravity/20261208T121036Z</id>
+    <title>Free models changed: Google Antigravity</title>
+    <link rel="alternate" href="https://antigravity.google"/>
+    <updated>2026-12-08T12:10:36Z</updated>
+    <summary type="text">added gemini-4-hydrogen · free models: gemini-4-hydrogen</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/hetzner-inference/20261208T041621Z</id>
     <title>Archived: Hetzner Inference API</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://cheapllm.shop"/>
     <updated>2026-11-24T07:09:12Z</updated>
     <summary type="text">added deepseek-v4.1-flash-1017 · free models: deepseek-v4.1-flash-1017</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/llmtr/20261123T211440Z</id>
-    <title>Free models changed: LLMTR</title>
-    <link rel="alternate" href="https://llmtr.com"/>
-    <updated>2026-11-23T21:14:40Z</updated>
-    <summary type="text">dropped gemma-4-31b, muse-glimmer-30b, qwen3.6-35b-a3b · free models: nemotron-3-ultra, qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b</summary>
   </entry>
 </feed>
