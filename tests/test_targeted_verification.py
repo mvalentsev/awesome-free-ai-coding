@@ -138,7 +138,7 @@ uv() {{
         if [ "$(cat history.jsonl)" != "verified history" ]; then return 1; fi
         printf 'new provider event\\n' >> history.jsonl
     elif [ "$2" = freetier-check ]; then
-        if rg -q "broken repair" registry.yaml || [ "{int(candidate_fails)}" = 1 ]; then return 1; fi
+        if [[ $(< registry.yaml) == *"broken repair"* ]] || [ "{int(candidate_fails)}" = 1 ]; then return 1; fi
     fi
 }}
 '''
