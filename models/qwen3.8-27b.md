@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'qwen3.8-27b free: 9 providers, limits and ids, provider probes 2026-12-04 or later'
-description: qwen3.8-27b is served free by Groq, LLMTR, Hetzner Inference API, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, VLM Run Gateway, AMD Radeon Cloud Token Factory, OVHcloud AI Endpoints and AnyAPI. None asks for a card; VLM Run Gateway and OVHcloud AI Endpoints answer with no…
+title: 'qwen3.8-27b free: 8 providers, limits and ids, provider probes 2026-12-07'
+description: qwen3.8-27b is served free by Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, VLM Run Gateway, AMD Radeon Cloud Token Factory, OVHcloud AI Endpoints and AnyAPI. None asks for a card; VLM Run Gateway and OVHcloud AI Endpoints answer with no account at all. Each one's…
 permalink: /models/qwen3.8-27b/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-08
 crumb: qwen3.8-27b
 ---
 
@@ -11,7 +11,7 @@ crumb: qwen3.8-27b
 
 # Where qwen3.8-27b is free
 
-**9 rows on the list serve `qwen3.8-27b` free:** Groq, LLMTR, Hetzner Inference API, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, VLM Run Gateway, AMD Radeon Cloud Token Factory, OVHcloud AI Endpoints and AnyAPI. None asks for a card; VLM Run Gateway and OVHcloud AI Endpoints answer with no account at all. The providers' last scheduled probes were on 2026-12-04 or later; their offers are rechecked twice a week.
+**8 rows on the list serve `qwen3.8-27b` free:** Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, VLM Run Gateway, AMD Radeon Cloud Token Factory, OVHcloud AI Endpoints and AnyAPI. None asks for a card; VLM Run Gateway and OVHcloud AI Endpoints answer with no account at all. The providers' last scheduled probes were on 2026-12-07; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -56,26 +56,6 @@ Turkish OpenAI-compatible gateway with free models on a zero balance and dated p
 - Key: `LLMTR_API_KEY` — get one at <https://llmtr.com/dashboard/api-keys>
 - Callable ids: `qwen/qwen3.8-27b-free`
 - What you send may be used to train or improve models ([the vendor's words](https://llmtr.com/en/blog/veri-egitim-riski-olmadan-coklu-llm-gateway)).
-
-### [Hetzner Inference API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/hetzner-inference/)
-
-🔌 LLM APIs with free tier · no card · last probe 2026-12-04 · listed since 2026-09-17
-
-OpenAI-compatible API on Hetzner's own EU hardware, free for as long as the experiment runs
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: 4,000,000 input tokens/60 seconds; 100,000 output tokens/60 seconds; 10 requests/60 seconds per key
-
-Free while the Inference API remains experimental. Hetzner says “This Experiment will end on 8 December 2026.” Per-key request and token windows both apply, with HTTP 429 at a cap. No daily, monthly or lifetime cap is published. The service is offered as is for experimental use, without guaranteed availability or backups. Minting a token needs a Hetzner account; payment verification can include a card charge or other routes.
-
-</details>
-
-- Base URL: `https://inference.hetzner.com/v1`
-- Key: `HETZNER_INFERENCE_API_KEY` — get one at <https://experiments.hetzner.com/inference>
-- Callable ids: `Qwen3.8-27B`
-- What you send is not used to train models ([the vendor's words](https://www.hetzner.com/legal/privacy-policy/)).
 
 ### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
 
@@ -206,6 +186,7 @@ AnyTokens are internal billing units, not model tokens. The daily wallet does no
 
 ## Rows that listed it before
 
+- [Hetzner Inference API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/hetzner-inference/) — listed 2026-09-17 to 2026-12-08; the row itself is archived
 - [IteraCompute](https://mvalentsev.github.io/awesome-free-ai-coding/providers/iteracompute/) — listed 2026-10-21 to 2026-11-26
 - [LLM Tech](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtech/) — listed 2026-09-18 to 2026-11-01; the row itself is archived
 - [OpenRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/) — listed 2026-10-02 to 2026-10-06

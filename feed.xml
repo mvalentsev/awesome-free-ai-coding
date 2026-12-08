@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-07T22:17:32Z</updated>
+  <updated>2026-12-08T04:16:21Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/hetzner-inference/20261208T041621Z</id>
+    <title>Archived: Hetzner Inference API</title>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/hetzner-inference/"/>
+    <updated>2026-12-08T04:16:21Z</updated>
+    <summary type="text">vendor-announced shutdown on 2026-12-08</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/restored/codeant/20261207T221732Z</id>
     <title>Restored: CodeAnt AI</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://llmtr.com"/>
     <updated>2026-11-23T21:14:40Z</updated>
     <summary type="text">dropped gemma-4-31b, muse-glimmer-30b, qwen3.6-35b-a3b · free models: nemotron-3-ultra, qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/crowllm/20261123T193228Z</id>
-    <title>Added: CrowLLM (free models)</title>
-    <link rel="alternate" href="https://crowllm.com"/>
-    <updated>2026-11-23T19:32:28Z</updated>
-    <summary type="text">Free OpenAI-compatible Chat Completions with an account API key</summary>
   </entry>
 </feed>

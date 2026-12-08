@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'qwen3.6 free: 3 providers, limits and ids, provider probes 2026-12-04 or later'
-description: qwen3.6 is served free by Hetzner Inference API, FreeInference (Harvard SEAS) and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'qwen3.6 free: 2 providers, limits and ids, provider probes 2026-12-07'
+description: qwen3.6 is served free by FreeInference (Harvard SEAS) and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/qwen3.6/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-08
 crumb: qwen3.6
 ---
 
@@ -11,31 +11,11 @@ crumb: qwen3.6
 
 # Where qwen3.6 is free
 
-**3 rows on the list serve `qwen3.6` free:** Hetzner Inference API, FreeInference (Harvard SEAS) and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. The providers' last scheduled probes were on 2026-12-04 or later; their offers are rechecked twice a week.
+**2 rows on the list serve `qwen3.6` free:** FreeInference (Harvard SEAS) and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. The providers' last scheduled probes were on 2026-12-07; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## Who serves it free
-
-### [Hetzner Inference API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/hetzner-inference/)
-
-🔌 LLM APIs with free tier · no card · last probe 2026-12-04 · listed since 2026-08-30
-
-OpenAI-compatible API on Hetzner's own EU hardware, free for as long as the experiment runs
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: 4,000,000 input tokens/60 seconds; 100,000 output tokens/60 seconds; 10 requests/60 seconds per key
-
-Free while the Inference API remains experimental. Hetzner says “This Experiment will end on 8 December 2026.” Per-key request and token windows both apply, with HTTP 429 at a cap. No daily, monthly or lifetime cap is published. The service is offered as is for experimental use, without guaranteed availability or backups. Minting a token needs a Hetzner account; payment verification can include a card charge or other routes.
-
-</details>
-
-- Base URL: `https://inference.hetzner.com/v1`
-- Key: `HETZNER_INFERENCE_API_KEY` — get one at <https://experiments.hetzner.com/inference>
-- Callable ids: `Qwen/Qwen3.6-35B-A3B-FP8`
-- What you send is not used to train models ([the vendor's words](https://www.hetzner.com/legal/privacy-policy/)).
 
 ### [FreeInference (Harvard SEAS)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/)
 
@@ -79,6 +59,7 @@ The documentation attributes the anonymous cap to IP and model. Tests on 2026-09
 
 ## Rows that listed it before
 
+- [Hetzner Inference API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/hetzner-inference/) — listed 2026-08-30 to 2026-12-08; the row itself is archived
 - [Groq](https://mvalentsev.github.io/awesome-free-ai-coding/providers/groq-free/) — listed 2026-08-14 to 2026-09-27
 - [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) — listed 2026-09-02 to 2026-09-21
 

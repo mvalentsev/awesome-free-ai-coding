@@ -3,7 +3,7 @@ layout: default
 title: 'qwen3.6-27b free: 1 provider, limits and ids, provider probes 2026-12-07'
 description: qwen3.6-27b is served free by Alibaba Cloud Model Studio (DashScope, international). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/qwen3.6-27b/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-08
 crumb: qwen3.6-27b
 ---
 
@@ -41,7 +41,7 @@ Free token grants apply in Singapore (international), independently per model an
 
 ## Related models
 
-- [`qwen3.6`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.6/) — free at Hetzner Inference API, FreeInference (Harvard SEAS) and OVHcloud AI Endpoints
+- [`qwen3.6`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.6/) — free at FreeInference (Harvard SEAS) and OVHcloud AI Endpoints
 - [`qwen3.6-35b-a3b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.6-35b-a3b/) — free at Alibaba Cloud Model Studio (DashScope, international)
 - [`qwen3.6-plus`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.6-plus/) — free at Alibaba Cloud Model Studio (DashScope, international)
 

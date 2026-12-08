@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-08",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -7953,7 +7953,7 @@
       "provisional": false,
       "rank": 55,
       "no_account": false,
-      "archived": false,
+      "archived": true,
       "search": {
         "name": "Hetzner Inference API",
         "models": [
@@ -7966,7 +7966,7 @@
         ],
         "what": "OpenAI-compatible API on Hetzner's own EU hardware, free for as long as the experiment runs",
         "limits": "4,000,000 input tokens/60 seconds; 100,000 output tokens/60 seconds; 10 requests/60 seconds per key\n\nFree while the Inference API remains experimental. Hetzner says “This Experiment will end on 8 December 2026.” Per-key request and token windows both apply, with HTTP 429 at a cap. No daily, monthly or lifetime cap is published. The service is offered as is for experimental use, without guaranteed availability or backups. Minting a token needs a Hetzner account; payment verification can include a card charge or other routes.",
-        "why": "",
+        "why": "vendor-announced shutdown on 2026-12-08",
         "access": "",
         "modelAccess": {
           "qwen3.6": "",
@@ -7979,6 +7979,7 @@
           "nocard"
         ]
       },
+      "archived_because": "vendor-announced shutdown on 2026-12-08",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/hetzner-inference/"
     },
     {
@@ -22859,7 +22860,6 @@
       "routeway",
       "llmtr",
       "vercel-ai-gateway",
-      "hetzner-inference",
       "alibaba-model-studio",
       "bazaarlink",
       "inferbase",
@@ -22943,7 +22943,6 @@
       "routeway",
       "llmtr",
       "vercel-ai-gateway",
-      "hetzner-inference",
       "alibaba-model-studio",
       "bazaarlink",
       "inferbase",
@@ -23051,7 +23050,6 @@
       "routeway",
       "llmtr",
       "vercel-ai-gateway",
-      "hetzner-inference",
       "alibaba-model-studio",
       "bazaarlink",
       "inferbase",
@@ -24060,7 +24058,6 @@
     {
       "family": "qwen3.6",
       "rows": [
-        "hetzner-inference",
         "freeinference",
         "ovh-ai-endpoints"
       ],
@@ -24127,7 +24124,6 @@
       "rows": [
         "groq-free",
         "llmtr",
-        "hetzner-inference",
         "alibaba-model-studio",
         "regolo",
         "vlm-run-gateway",
