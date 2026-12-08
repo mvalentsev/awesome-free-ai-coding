@@ -818,8 +818,17 @@ The export supplies vendor links for review. Proposals still need primary-source
 evidence and a live probe. The `scout-discovery` artifact records
 collected links and page-read coverage before the model runs. If the proposal
 cannot pass the branch checks, the `scout-proposal` artifact keeps its base
-commit, registry patch and report for review. Maintainers review the verification findings and scout PR;
-a green workflow does not establish that every vendor fact is current.
+commit, registry patch and report for review. Scout runs discovery before
+repairs. Failed or missing discovery makes the run fail. When a source section
+outgrows its prompt budget, the `scout-discovery` artifact keeps the omitted
+public links and the run reports incomplete coverage. Split a growing source
+at its headings and compare the resulting sections with the original scope.
+
+If the combined proposal fails the checks, the workflow checks the additions
+alone against the verification commit. It may open a pull request from that
+tree once the same checks pass. The combined failure remains visible in the
+workflow result and its artifact. Maintainers review the verification findings
+and scout PR. A green run confirms the checks that ran.
 
 The README is the landing page, and the site is the reference. The README
 carries the hero, recent additions, picks, comparison, quickstart and one

@@ -306,8 +306,8 @@ class DeadlineExceeded(RuntimeError):
 class Deadline:
     """The run's remaining wall-clock time, shared by every phase and every call.
 
-    One budget rather than a per-phase allowance: the phases run in order of
-    value — fixes, then discovery, then the optional sweeps — so a slow first
+    One budget rather than a per-phase allowance: discovery runs before
+    repairs and optional sweeps, so a slow first
     phase eats into the last one, not into the job.
     """
 
@@ -472,7 +472,7 @@ class LLMClient:
         backends.append(("ovh-anonymous", self._ovh))
         return backends
 
-    def complete(self, prompt: str) -> str:
+    def complete(self, prompt: str, *, validate: Callable[[str], object] | None = None) -> str:
         self.answered_by = None
         self.answered_model = None
         backends = self._backends()
@@ -495,6 +495,8 @@ class LLMClient:
                 text = fn(prompt)
                 if not isinstance(text, str) or not text.strip():
                     raise RuntimeError("empty completion")
+                if validate is not None:
+                    validate(text)
                 # Name the backend and the model that answered: a run that fell
                 # through the chain otherwise reads like a healthy one.
                 model = f" ({self.answered_model})" if self.answered_model else ""
@@ -513,6 +515,9 @@ class LLMClient:
                 print(f"scout backend {name} failed: {reason}")
                 errors.append(f"{name}: {reason}")
         raise RuntimeError("all LLM backends failed: " + "; ".join(errors))
+
+    def complete_discovery(self, prompt: str) -> list:
+        return _parse_discovery(self.complete(prompt, validate=_parse_discovery))
 
     def describe(self) -> str:
         """One line for the PR body: what the chain was, and who answered."""
@@ -714,6 +719,27 @@ def extract_yaml_block(text: str) -> str:
 def _parse(text: str) -> dict:
     data = yaml.safe_load(extract_yaml_block(text))
     return data if isinstance(data, dict) else {}
+
+
+def _parse_discovery(text: str) -> list:
+    try:
+        proposals = _parse(text).get("new_entries")
+    except yaml.YAMLError:
+        raise ValueError("unparseable discovery reply") from None
+    if not isinstance(proposals, list):
+        raise ValueError("discovery reply must include a new_entries list")
+    return proposals
+
+
+def _ask_discovery(llm, prompt: str) -> list:
+    if (complete := getattr(llm, "complete_discovery", None)) is not None:
+        return complete(prompt)
+    for _ in range(2):
+        try:
+            return _parse_discovery(llm.complete(prompt))
+        except ValueError:
+            continue
+    raise RuntimeError("no valid discovery reply")
 
 
 def _ask(llm, prompt: str, attempts: int = 2) -> dict:
@@ -1206,6 +1232,29 @@ def run_scout(llm, entries: list[Entry], failures: list[dict],
         print(f"{phase} skipped: {exc}")
         result["llm_outages"].append(phase)
 
+    if evidence is not None and evidence.is_empty():
+        print("discovery skipped: the configured sources supplied no usable evidence")
+        result["skipped"].append("discovery")
+    elif evidence is not None and within_budget("discovery"):
+        try:
+            proposals = _ask_discovery(llm, DISCOVER_PROMPT.format(
+                anchor_phrase_words=number(ANCHOR_PHRASE_WORDS),
+                max_new_proposals=MAX_NEW_PROPOSALS,
+                existing=", ".join(e.id for e in entries),
+                domains=", ".join(sorted({site_of(e.url) for e in entries})),
+                blocked=", ".join(sorted(blocklist)) if blocklist else "none",
+                watched=format_watchlist(watchlist or [], today),
+                evidence=format_evidence(evidence),
+            ))
+            result["new"], rejected = apply_new(
+                entries, proposals[:MAX_NEW_PROPOSALS], today, verifier, blocklist, watchlist,
+                pages=evidence.pages)
+            result["rejected"] += rejected
+            if len(proposals) > MAX_NEW_PROPOSALS:
+                result["rejected"].append(f"discovery: reviewed only the first {MAX_NEW_PROPOSALS} proposals")
+        except RuntimeError as exc:
+            lost_to_backends("discovery", exc)
+
     # A stale-ids row is not sent to the model. It needs an exact id copied out
     # of a vendor catalog into or out of `api.model_ids` (or `api.ignored_ids`),
     # `api` is not a key the prompt may write, and every key it may write is
@@ -1223,10 +1272,13 @@ def run_scout(llm, entries: list[Entry], failures: list[dict],
             + "\n".join(f"PAGE {u}:\n{pages.get(u, '')}" for u in urls_by_entry[e.id])
             for e in ctx_entries
         )
-        data = _ask(llm, FIX_PROMPT.format(context=context,
-                                         anchor_phrase_words=number(ANCHOR_PHRASE_WORDS)))
-        result["updates"], rejected = apply_updates(entries, data.get("updates") or [], verifier)
-        result["rejected"] += rejected
+        try:
+            data = _ask(llm, FIX_PROMPT.format(context=context,
+                                             anchor_phrase_words=number(ANCHOR_PHRASE_WORDS)))
+            result["updates"], rejected = apply_updates(entries, data.get("updates") or [], verifier)
+            result["rejected"] += rejected
+        except RuntimeError as exc:
+            lost_to_backends("fixes", exc)
 
     # Everything the probe flagged that the run did not repair goes into the PR
     # with its verdict: the fixes phase can be skipped, the model can decline,
@@ -1240,33 +1292,6 @@ def run_scout(llm, entries: list[Entry], failures: list[dict],
             result["unfixed"].append(f"{f['id']}: {f.get('status', 'fail')} — {detail}".strip(" —"))
         elif rest := for_a_human(detail):
             result["unfixed"].append(f"{f['id']}: {rest}")
-
-    if evidence is not None and not evidence.is_empty() and within_budget("discovery"):
-        # Discovery carries the longest prompt of the run, so it is the phase
-        # most likely to exhaust a backend. Losing it must not also throw away
-        # the fixes the previous phase already made.
-        try:
-            data = _ask(llm, DISCOVER_PROMPT.format(
-                anchor_phrase_words=number(ANCHOR_PHRASE_WORDS),
-                max_new_proposals=MAX_NEW_PROPOSALS,
-                existing=", ".join(e.id for e in entries),
-                domains=", ".join(sorted({site_of(e.url) for e in entries})),
-                blocked=", ".join(sorted(blocklist)) if blocklist else "none",
-                watched=format_watchlist(watchlist or [], today),
-                evidence=format_evidence(evidence),
-            ))
-            proposals = data.get("new_entries") or []
-            if not isinstance(proposals, list):
-                result["rejected"].append("discovery: new_entries must be a list")
-            else:
-                result["new"], rejected = apply_new(
-                    entries, proposals[:MAX_NEW_PROPOSALS], today, verifier, blocklist, watchlist,
-                    pages=evidence.pages)
-                result["rejected"] += rejected
-                if len(proposals) > MAX_NEW_PROPOSALS:
-                    result["rejected"].append(f"discovery: reviewed only the first {MAX_NEW_PROPOSALS} proposals")
-        except RuntimeError as exc:
-            lost_to_backends("discovery", exc)
 
     # Sweep every live entry for a shutdown announcement, which the probe would
     # otherwise only notice on the day the free tier dies.
@@ -1310,18 +1335,21 @@ def run_scout(llm, entries: list[Entry], failures: list[dict],
 
 
 def _write_status(path: Path, outages: list[str], aborted: str | None,
-                  feed_warnings: list[str] | None = None) -> None:
+                  feed_warnings: list[str] | None = None, *, discovery_skipped: bool = False,
+                  discovery_incomplete: bool = False) -> None:
     """The one machine-readable line the workflow reads once everything else is
     written and pushed.
 
     The scout exits 0 whatever happens (see `main`), so the job's colour is
     decided by a last step reading this file, after the pull request exists — a
-    notification, not an invitation to rerun. Feed warnings ride along as
-    annotations and never turn the run red: a list that went quiet costs leads,
-    not the run (`_read_feed` in discovery)."""
-    path.write_text(json.dumps({"llm_outages": outages, "aborted": aborted,
-                                "feed_warnings": feed_warnings or []}),
-                    encoding="utf-8")
+    notification, not an invitation to rerun. An oversized section retains its
+    omitted destinations in the discovery artifact and marks coverage incomplete."""
+    status = {"llm_outages": outages, "aborted": aborted, "feed_warnings": feed_warnings or []}
+    if discovery_skipped:
+        status["discovery_skipped"] = True
+    if discovery_incomplete:
+        status["discovery_incomplete"] = True
+    path.write_text(json.dumps(status), encoding="utf-8")
 
 
 def main() -> None:
@@ -1335,6 +1363,8 @@ def main() -> None:
     parser.add_argument("--pr-body", type=Path, default=Path("scout-pr.md"))
     parser.add_argument("--discovery-report", type=Path,
                         help="write search coverage before using an LLM")
+    parser.add_argument("--candidate-dir", type=Path,
+                        help="write a proposal with just the verified additions, for the branch checks")
     parser.add_argument(
         "--status", type=Path, default=Path("scout-status.json"),
         help="where to record whether the run's LLM work actually happened — "
@@ -1418,6 +1448,20 @@ def main() -> None:
         _write_status(args.status, [], aborted=str(exc), feed_warnings=evidence.feed_warnings)
         return
 
+    if args.candidate_dir and result["new"]:
+        added = set(result["new"])
+        candidates = [e for e in entries if e.id in added and not is_archived(e, today)]
+        if candidates:
+            args.candidate_dir.mkdir(parents=True, exist_ok=True)
+            save_registry(args.candidate_dir / "registry.yaml", load_registry(args.registry) + candidates)
+            names = ", ".join(e.id for e in candidates)
+            (args.candidate_dir / "report.md").write_text(
+                f"## Scout discovery proposals\n\n"
+                f"New entries (probe-verified): {names}\n\n"
+                "The combined proposal failed its branch checks. Find its patch and full report "
+                "in the workflow's `scout-proposal` artifact.\n",
+                encoding="utf-8")
+
     if args.dry_run:
         print("dry run: registry left untouched")
     else:
@@ -1446,5 +1490,7 @@ def main() -> None:
         llm_outages=", ".join(result["llm_outages"]) or "—",
     ), encoding="utf-8")
     _write_status(args.status, result["llm_outages"], aborted=None,
-                  feed_warnings=evidence.feed_warnings)
+                  feed_warnings=evidence.feed_warnings,
+                  discovery_skipped="discovery" in result["skipped"],
+                  discovery_incomplete=bool(evidence.feed_overflow))
     print(f"scout: {result}")

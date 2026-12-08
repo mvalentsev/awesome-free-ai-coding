@@ -10,7 +10,7 @@ import yaml
 from freetier_radar import scout
 from freetier_radar.discovery import Evidence, Hit, fetch_page_texts
 from freetier_radar.models import (SOURCE_RECHECK_DAYS, WATCH_RECHECK_DAYS, Entry, Source,
-                                   Watched, save_registry)
+                                   Watched, load_registry, save_registry)
 from freetier_radar.scout import (
     FALLBACK_OPENROUTER_MODEL, OPENROUTER_BASE_URL, OVH_BASE_URL, Deadline, LLMClient, _ask,
     RETIREMENT_PAGE_CHARS, apply_new, apply_retirements, apply_updates, extract_yaml_block,
@@ -722,7 +722,7 @@ def test_run_scout_orchestration(monkeypatch):
     assert any(line.startswith("mismatch:") and "no longer names Canada" in line
                for line in result["rejected"])
     assert "discovery: reviewed only the first 4 proposals" in result["rejected"]
-    assert verified == ["x", "new1"]
+    assert verified == ["new1", "x"]
     assert entries[-1].border.on == TODAY
     assert result["supersede"] == ["x: old → cur"]
     assert result["providers"] == ["hn"]
@@ -766,10 +766,10 @@ def test_run_scout_reports_rejected_fixes_alongside_rejected_proposals():
                        evidence=evidence, verifier=lambda e: None)
     assert result["updates"] == []
     # Both halves name the field that failed, not the exception's class.
-    assert result["rejected"] == ["x: invalid update to probe — probe.type: Input should be "
-                                  "'api-models' or 'page-keywords'; probe.endpoint: Field required",
-                                  "broken: invalid — name: Field required; "
-                                  "category: Field required; url: Field required"]
+    assert result["rejected"] == ["broken: invalid — name: Field required; "
+                                  "category: Field required; url: Field required",
+                                  "x: invalid update to probe — probe.type: Input should be "
+                                  "'api-models' or 'page-keywords'; probe.endpoint: Field required"]
     # The row the scout could not repair is still failing, and says so.
     assert result["unfixed"] == ["x: fail — boom"]
 
@@ -897,6 +897,65 @@ def test_a_dead_backend_chain_keeps_the_fixes_the_scout_already_made():
                        evidence=evidence, verifier=lambda e: None)
     assert result["updates"] == ["x"] and entries[0].limits == "fixed"
     assert result["new"] == [] and result["supersede"] == []
+
+
+def test_discovery_runs_before_a_slow_repair_spends_the_remaining_budget():
+    clock = [0.0]
+
+    class SlowRepair(StubLLM):
+        def complete(self, prompt):
+            if "FIX-FAILED" in prompt:
+                clock[0] += 20
+            return super().complete(prompt)
+
+    llm = SlowRepair({"FIX-FAILED": "updates: []",
+                      "DISCOVER-NEW": yaml.safe_dump({"new_entries": [proposal()]})})
+    evidence = Evidence(pages={"https://n.ai": "n-flash-1 free"})
+    entries = [make()]
+    result = run_scout(llm, entries, [{"id": "x", "status": "fail"}],
+                       lambda urls: {}, TODAY, evidence=evidence,
+                       deadline=Deadline(10, clock=lambda: clock[0]))
+    assert result["new"] == ["new1"]
+    assert "DISCOVER-NEW" in llm.prompts[0]
+
+
+def test_a_repair_outage_does_not_discard_discovery():
+    class DeadRepair(StubLLM):
+        def complete(self, prompt):
+            if "FIX-FAILED" in prompt:
+                raise RuntimeError("all backends failed during repair")
+            return super().complete(prompt)
+
+    llm = DeadRepair({"DISCOVER-NEW": yaml.safe_dump({"new_entries": [proposal()]})})
+    result = run_scout(llm, [make()], [{"id": "x", "status": "fail"}],
+                       lambda urls: {}, TODAY,
+                       evidence=Evidence(pages={"https://n.ai": "n-flash-1 free"}))
+    assert result["new"] == ["new1"]
+    assert result["llm_outages"] == ["fixes"]
+
+
+@pytest.mark.parametrize("reply", ["message: declined", "new_entries: null", "new_entries: {malformed"])
+def test_invalid_discovery_is_distinct_from_an_explicit_empty_proposal_list(reply):
+    evidence = Evidence(pages={"https://n.ai": "n-flash-1 free"})
+    for answer, outages in [(reply, ["discovery"]), ("new_entries: []", [])]:
+        result = run_scout(StubLLM({"DISCOVER-NEW": answer}), [make()], [], lambda urls: {}, TODAY,
+                           evidence=evidence)
+        assert result["llm_outages"] == outages
+
+
+@respx.mock
+def test_discovery_tries_another_backend_when_the_reply_has_no_proposal_list():
+    first = respx.post("https://first.example/v1/chat/completions").respond(
+        200, json={"choices": [{"message": {"content": "message: declined"}}]})
+    second = respx.post("https://second.example/v1/chat/completions").respond(
+        200, json={"choices": [{"message": {"content": "new_entries: []"}}]})
+    with httpx.Client() as client:
+        llm = LLMClient(custom_base_url="https://first.example/v1", custom_model="first",
+                        fallback_base_url="https://second.example/v1", fallback_model="second",
+                        http=client)
+        assert llm.complete_discovery("find offers") == []
+        assert llm.answered_by == "custom-fallback"
+    assert first.call_count == second.call_count == 1
 
 
 def test_run_scout_skips_discovery_without_evidence():
@@ -1438,7 +1497,7 @@ def test_run_scout_skips_its_phases_when_the_budget_is_spent():
                        lambda urls: {u: "the free tier will be discontinued" for u in urls},
                        TODAY, evidence=evidence, verifier=lambda e: None,
                        deadline=Deadline(0.0, clock=ticking(1.0)))
-    assert result["skipped"] == ["fixes", "discovery", "retirement sweep", "generation check"]
+    assert result["skipped"] == ["discovery", "fixes", "retirement sweep", "generation check"]
     assert llm.prompts == []
 
 
@@ -1667,6 +1726,29 @@ def test_a_feed_that_went_quiet_reaches_the_status_file_and_the_pull_request(
     assert json.loads((tmp_path / "scout-status.json").read_text())["feed_warnings"] == [warning]
     assert f"Curated feeds that need a look: {warning}" in (tmp_path / "scout-pr.md").read_text()
     assert f"feed warning: {warning}" in capsys.readouterr().out
+
+
+def test_main_keeps_a_candidate_tree_without_the_existing_row_repairs(tmp_path, monkeypatch):
+    registry = tmp_path / "registry.yaml"
+    parent = make()
+    save_registry(registry, [parent])
+    monkeypatch.setattr(scout, "utc_today", lambda: TODAY)
+    monkeypatch.setattr(scout, "gather_evidence", lambda *a, **k: Evidence())
+
+    def run(llm, entries, *args, **kwargs):
+        entries[0].limits = "a change that fails the branch checks"
+        entries.append(make(id="new1", url="https://n.ai"))
+        return {**EMPTY_RUN, "new": ["new1"], "updates": [parent.id]}
+
+    monkeypatch.setattr(scout, "run_scout", run)
+    candidates = tmp_path / "candidates"
+    monkeypatch.setattr(sys, "argv", _scout_argv(tmp_path, "--candidate-dir", str(candidates)))
+    scout.main()
+
+    original, added = load_registry(candidates / "registry.yaml")
+    assert original == parent and added.id == "new1"
+    assert load_registry(registry)[0].limits == "a change that fails the branch checks"
+    assert "New entries (probe-verified): new1" in (candidates / "report.md").read_text()
 
 
 @respx.mock

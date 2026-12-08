@@ -26,6 +26,7 @@ import httpx
 from .page_reader import public_page_url, read_public_page, recover_page_sync
 from .models import domain_of, is_covered, under
 from .prober import TAG, UA, _rendered, page_response_ok
+from .review_leads import collect_leads
 from .source_urls import valid_source_url
 
 TIMEOUT = httpx.Timeout(30.0, connect=10.0)
@@ -47,9 +48,10 @@ CURATED_FEEDS = [
     # "no auth" channels for proprietary CLIs — claims still need official-page proof.
     # FREE_TIERS.md is the file the project edits when a free tier moves: a row per
     # provider with a free type, a monthly figure and a ToS flag, and notes on what
-    # it has just removed as well as added. Read from its per-provider table up to
-    # the glossary; the head is methodology.
-    "https://raw.githubusercontent.com/cheaper-inference/OmniRoute/HEAD/docs/reference/FREE_TIERS.md#per-provider-free-tier:glossary",
+    # it has just removed as well as added. Read the table and corrections as
+    # separate bounded sections, reusing one HTTP response. Checked 2026-12-08.
+    "https://raw.githubusercontent.com/cheaper-inference/OmniRoute/HEAD/docs/reference/FREE_TIERS.md#per-provider-free-tier:what-changed-since-the-shipped-catalog",
+    "https://raw.githubusercontent.com/cheaper-inference/OmniRoute/HEAD/docs/reference/FREE_TIERS.md#what-changed-since-the-shipped-catalog:glossary",
     # A directory rather than a router: one table of providers with a free-model
     # count and a "Credit Card?" column per row, regenerated daily from freellm.net.
     # Leads only. Read from its provider directory up to its per-model catalog: the
@@ -70,18 +72,19 @@ CURATED_FEEDS = [
     "https://raw.githubusercontent.com/for-the-zero/Free-LLM-Collection/HEAD/README.md",
     # A "Credit Card?" column and a base URL per row, so a lead arrives already
     # shaped like an entry. Leads only: its limits can contradict the vendor's own
-    # docs. The directory and base-URL table are separate bounded reads: together
-    # they exceed the excerpt budget (source checked 2026-11-06).
-    "https://raw.githubusercontent.com/nejib1/Free-LLM/HEAD/README.md#provider-directory:quick-reference",
+    # docs. The directory now needs two bounded reads, followed by its base-URL
+    # table (source checked 2026-12-08).
+    "https://raw.githubusercontent.com/nejib1/Free-LLM/HEAD/README.md#provider-directory:one-time-trial-credits",
+    "https://raw.githubusercontent.com/nejib1/Free-LLM/HEAD/README.md#one-time-trial-credits:quick-reference",
     "https://raw.githubusercontent.com/nejib1/Free-LLM/HEAD/README.md#quick-reference:guides",
     # A proxy that runs Claude Code, Codex and other agents on other providers'
     # models, and the providers it takes keys for: one table row each with the
     # page that issues the key and an example model id. It is read because it
     # adds a provider soon after one opens a free lane. Leads only: the table has
     # no free-tier column, and it takes paid APIs and subscription sign-ins
-    # (ChatGPT, GitHub Copilot, Kimi Code) beside the free ones. Read from its
-    # provider catalog up to the part about connecting clients.
-    "https://raw.githubusercontent.com/Alishahryar1/free-claude-code/HEAD/README.md#choose-a-provider:connect-your-client",
+    # (ChatGPT, GitHub Copilot, Kimi Code) beside the free ones. Read its hosted
+    # catalog through the heading for local clients (checked 2026-12-08).
+    "https://raw.githubusercontent.com/Alishahryar1/free-claude-code/HEAD/README.md#choose-a-provider:lm-studio",
     # Coding-tool vendor sections, reviewed 2026-11-02. Keep clients and code
     # review agents in scope without reading entire framework/resource lists.
     # Entries are leads; bundled free usage still needs primary vendor proof.
@@ -136,9 +139,6 @@ PROMPT_HIT_LIMIT = 40
 # The characters of a feed's section that reach the prompt; a longer section
 # loses its middle (see _feed_excerpt).
 FEED_TEXT_LIMIT = 20000
-# Past this share of a feed's section falling in the elided middle, the run says
-# so: a list that grows keeps its head and tail and loses its middle unseen.
-FEED_ELIDED_WARN = 0.25
 
 
 @dataclass
@@ -162,6 +162,7 @@ class Evidence:
     # One line per curated feed that is failing the scout, for the run's log and
     # status file — never for the prompt. See `_read_feed`.
     feed_warnings: list[str] = field(default_factory=list)
+    feed_overflow: dict[str, dict] = field(default_factory=dict)
     # Unavailable pages are logged separately; their bodies never enter prompts.
     page_warnings: list[str] = field(default_factory=list)
     # The number returned by each adapter, or its failure before filtering.
@@ -202,7 +203,7 @@ class Evidence:
         return {"searches": self.search_outcomes, "hits": hits,
                 "offer_catalog": self.offer_catalog,
                 "feeds": list(self.feeds), "digests": list(self.digests),
-                "feed_warnings": self.feed_warnings}
+                "feed_warnings": self.feed_warnings, "feed_overflow": self.feed_overflow}
 
 
 def tavily_search(client: httpx.Client, key: str, query: str, count: int = 6) -> list[Hit]:
@@ -311,40 +312,52 @@ def _feed_name(url: str) -> str:
 
 
 def _read_feed(client: httpx.Client, feed: str, env: Mapping[str, str],
-               responses: dict[str, httpx.Response] | None = None) -> tuple[str | None, list[str]]:
+               responses: dict[str, httpx.Response],
+               overflow: dict[str, dict]) -> tuple[str | None, list[str]]:
     """The excerpt of one curated feed the scout reads, and what is wrong with it:
-    a feed that could not be read, a start heading gone, more than
-    FEED_ELIDED_WARN of its section elided, or an archived repository. None of
+    a feed that could not be read, a heading gone, an elided section,
+    or an archived repository. None of
     these fails the run; each is a line in the log saying what to do about it."""
     name = _feed_name(feed)
     try:
         source, _ = urldefrag(feed)
-        r = responses.get(source) if responses is not None else None
+        r = responses.get(source)
         if r is None:
             r = client.get(source)
-            if responses is not None:
-                responses[source] = r
+            responses[source] = r
         r.raise_for_status()
     except httpx.HTTPError as exc:
         failure = (f"HTTP {exc.response.status_code}" if isinstance(exc, httpx.HTTPStatusError)
                    else type(exc).__name__)
         return None, [f"{name}: not read — {failure}"]
     warnings = []
+    begin, _, until = urlparse(feed).fragment.partition(":")
     bounds = _section_bounds(r.text, feed)
     if bounds is None:
-        begin = urlparse(feed).fragment.partition(":")[0]
         warnings.append(f"{name}: no heading matches #{begin} any more, "
                         "so the whole file was read")
+    elif until and bounds[1] == len(r.text):
+        warnings.append(f"{name}: no end heading matches #{until} any more, "
+                        "so the section runs to end of file")
     section = r.text if bounds is None else r.text[bounds[0]:bounds[1]]
+    excerpt = _feed_excerpt(section, FEED_TEXT_LIMIT)
     elided = len(section) - FEED_TEXT_LIMIT
-    if elided > FEED_ELIDED_WARN * len(section):
+    if elided > 0:
         warnings.append(f"{name}: {elided:,} of its {len(section):,} characters "
                         f"({100 * elided // len(section)}%) never reach the scout — point the "
                         "feed at the part that is the list")
+        # Preserve overflow destinations for review without adding unbounded
+        # text to the prompt or copying query parameters into public artifacts.
+        found = {lead["url"] for lead in collect_leads({feed: section}, set())}
+        sent = {lead["url"] for lead in collect_leads({feed: excerpt}, set())}
+        omitted_urls = sorted({urlsplit(url)._replace(query="", fragment="").geturl()
+                               for url in found - sent})
+        overflow[feed] = {"section_characters": len(section), "omitted_characters": elided,
+                          "omitted_urls": omitted_urls}
     archived = _archived_repo(client, feed, env)
     if archived:
         warnings.append(archived)
-    return _feed_excerpt(section, FEED_TEXT_LIMIT), warnings
+    return excerpt, warnings
 
 
 def _archived_repo(client: httpx.Client, feed: str, env: Mapping[str, str]) -> str | None:
@@ -629,7 +642,7 @@ def gather_evidence(queries: list[str], known_domains: set[str], env: Mapping[st
         for feed in CURATED_FEEDS:
             if spent():
                 break
-            excerpt, warnings = _read_feed(client, feed, env, feed_responses)
+            excerpt, warnings = _read_feed(client, feed, env, feed_responses, ev.feed_overflow)
             ev.feed_warnings.extend(warnings)
             if excerpt is not None:
                 ev.feeds[feed] = excerpt

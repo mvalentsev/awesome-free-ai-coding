@@ -237,10 +237,28 @@ def _indexnow_delivery(root: Path) -> tuple[str, str, str]:
     return (PAGES_ENVIRONMENT, DELIVERY_REF, f"{PAGES_REPAIR_GRACE:g}")
 
 
+def _update_steps(root: Path) -> list[dict]:
+    return yaml.safe_load((root / '.github/workflows/update.yml').read_text())['jobs']['update']['steps']
+
+
 def _scout_proposal_artifact(root: Path) -> tuple[str, ...]:
-    steps = yaml.safe_load((root / '.github/workflows/update.yml').read_text())['jobs']['update']['steps']
-    return tuple(step['with']['name'] for step in steps
+    return tuple(step['with']['name'] for step in _update_steps(root)
                  if step.get('with', {}).get('path') == '${{ env.SCOUT_PROPOSAL_DIR }}')
+
+
+def _scout_order(root: Path) -> tuple[str, ...]:
+    source = (root / 'src/freetier_radar/scout.py').read_text()
+    discovery = source.find('within_budget("discovery")')
+    repairs = source.find('within_budget("fixes")')
+    return ('discovery', 'repairs') if 0 <= discovery < repairs else ()
+
+
+def _scout_candidate_checks(root: Path) -> tuple[str, ...]:
+    check = next(s for s in _update_steps(root) if s.get('id') == 'scout_checks')['run']
+    if all(text in check for text in ('SCOUT_CANDIDATE_DIR', 'git restore --source=HEAD',
+                                      'freetier-render && check_proposal', 'candidates_ready=true')):
+        return ('additions',)
+    return ()
 
 
 def _unpriced_catalog_tier(root: Path) -> tuple[str, ...]:
@@ -487,6 +505,10 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r'branch checks, the `([^`]+)` artifact keeps its base\s+commit, registry patch and report',
           _scout_proposal_artifact, "update.yml and the replay check in tests/test_targeted_verification.py",
           generated=True),
+    Claim("CONTRIBUTING.md", r'Scout runs (discovery) before\s+(repairs)\.',
+          _scout_order, "scout.run_scout and the spent-budget control in tests/test_scout.py"),
+    Claim("CONTRIBUTING.md", r'workflow checks the (additions)\s+alone against the verification commit',
+          _scout_candidate_checks, "update.yml and the failed-repair replay in tests/test_targeted_verification.py"),
     Claim("CONTRIBUTING.md", rf"scheduled run does this ({_FREQUENCY})\b",
           lambda root: (probe_frequency(),),
           "models.PROBE_WEEKDAYS", generated=True),

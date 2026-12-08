@@ -52,6 +52,7 @@ jobs:
     timeout-minutes: 60
     env:
       SCOUT_PROPOSAL_DIR: failures/scout-proposal
+      SCOUT_CANDIDATE_DIR: failures/scout-candidates
     steps:
       # The whole history: freetier-bars dates every id a free lane lists
       # from the commits that added it to registry.yaml. The branch as it is
@@ -245,7 +246,7 @@ jobs:
           SCOUT_FORCE_BACKEND: ${{ inputs.scout_backend }}
           SCOUT_DEADLINE_SECONDS: ${{ vars.SCOUT_DEADLINE_SECONDS }}
         run: |
-          uv run freetier-scout --registry registry.yaml --failures failures/failures.json --pr-body scout-pr.md --discovery-report failures/scout-discovery.json
+          uv run freetier-scout --registry registry.yaml --failures failures/failures.json --pr-body scout-pr.md --discovery-report failures/scout-discovery.json --candidate-dir "$SCOUT_CANDIDATE_DIR"
           if [ -n "$(git status --porcelain -- registry.yaml)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
@@ -256,45 +257,62 @@ jobs:
 
       # CI runs on a pull request this workflow opens only once someone with
       # write access approves them (GITHUB_TOKEN), so the checks run here on the
-      # changed tree. A failed check keeps the report in the summary and stops
-      # the PR. The verification tree already passed before the scout ran.
+      # changed tree. If a repair breaks the combined proposal, preserve it and
+      # give independently verified additions the same checks atop verification.
       - name: Check the scout's branch
         id: scout_checks
         if: steps.scout.outputs.changed == 'true'
         run: |
-          failed=0
-          {
-            echo "## Checks on this branch"
-            echo
-            echo "These checks ran on the proposal before opening a pull request:"
-            echo
-            for cmd in "freetier-check" "freetier-render --check" "freetier-gate diff HEAD --earned" "pytest -q"; do
-              if out=$(uv run $cmd 2>&1); then
-                echo "- ✓ \`$cmd\`"
-              else
-                failed=1
-                printf '%s\n' "$out" >&2
-                echo "- ✗ \`$cmd\`"
-                echo
-                echo '```'
-                echo "$out" | tail -30
-                echo '```'
-              fi
-            done
-            echo
-            cat scout-pr.md
-          } > scout-pr.checked.md
-          mv scout-pr.checked.md scout-pr.md
-          exit "$failed"
+          check_proposal() {
+            local failed=0 cmd out
+            {
+              echo "## Checks on this branch"
+              echo
+              echo "These checks ran on the proposal before opening a pull request:"
+              echo
+              for cmd in "freetier-check" "freetier-render --check" "freetier-gate diff HEAD --earned" "pytest -q"; do
+                if out=$(uv run $cmd 2>&1); then
+                  echo "- ✓ \`$cmd\`"
+                else
+                  failed=1
+                  printf '%s\n' "$out" >&2
+                  echo "- ✗ \`$cmd\`"
+                  echo
+                  echo '```'
+                  echo "$out" | tail -30
+                  echo '```'
+                fi
+              done
+              echo
+              cat scout-pr.md
+            } > scout-pr.checked.md || return 1
+            mv scout-pr.checked.md scout-pr.md || return 1
+            return "$failed"
+          }
+          if check_proposal; then exit 0; fi
+          if [ -f "${SCOUT_CANDIDATE_DIR:-}/registry.yaml" ]; then
+            mkdir -p "$SCOUT_PROPOSAL_DIR"
+            git diff --binary HEAD -- registry.yaml > "$SCOUT_PROPOSAL_DIR/registry.patch"
+            cp scout-pr.md "$SCOUT_PROPOSAL_DIR/report.md"
+            git rev-parse HEAD > "$SCOUT_PROPOSAL_DIR/base.txt"
+            cp "$SCOUT_CANDIDATE_DIR/registry.yaml" registry.yaml
+            cp "$SCOUT_CANDIDATE_DIR/report.md" scout-pr.md
+            git restore --source=HEAD -- history.jsonl
+            if uv run freetier-render && check_proposal; then
+              printf 'candidates_ready=true\n' >> "$GITHUB_OUTPUT"
+            fi
+          fi
+          exit 1
 
       - name: Save the unchecked Scout proposal
         id: scout_proposal
         if: ${{ always() && !inputs.provider_ids && steps.scout.outputs.changed == 'true' && steps.scout_checks.outcome != 'success' }}
         run: |
+          if [ -f "$SCOUT_PROPOSAL_DIR/base.txt" ]; then exit 0; fi
           mkdir -p "$SCOUT_PROPOSAL_DIR"
-          git rev-parse HEAD > "$SCOUT_PROPOSAL_DIR/base.txt"
           git diff --binary HEAD -- registry.yaml > "$SCOUT_PROPOSAL_DIR/registry.patch"
           cp scout-pr.md "$SCOUT_PROPOSAL_DIR/report.md"
+          git rev-parse HEAD > "$SCOUT_PROPOSAL_DIR/base.txt"
 
       - name: Preserve the unchecked Scout proposal
         uses: actions/upload-artifact@v7
@@ -310,8 +328,11 @@ jobs:
         if: ${{ always() && !inputs.provider_ids }}
         run: cat scout-pr.md >> "$GITHUB_STEP_SUMMARY" || true
 
+      # Use the explicit cancellation check so a verified additions-only
+      # proposal can reach a PR after the combined check failed. GitHub Actions
+      # status check functions documentation, checked 2026-12-08.
       - name: Open scout PR
-        if: ${{ !inputs.dry_run && steps.scout_checks.outcome == 'success' }}
+        if: ${{ !cancelled() && !inputs.dry_run && !inputs.provider_ids && (steps.scout_checks.outcome == 'success' || steps.scout_checks.outputs.candidates_ready == 'true') }}
         uses: peter-evans/create-pull-request@v8
         with:
           branch: scout/weekly
@@ -336,16 +357,19 @@ jobs:
           import json, sys
           status = json.load(open("scout-status.json"))
           aborted, outages = status.get("aborted"), status.get("llm_outages") or []
-          # A curated feed that stopped carrying its list is a notice, never a
-          # red run: it costs leads, and the rest of the run is sound.
+          # Keep source warnings beside any partial result.
           for warning in status.get("feed_warnings") or []:
               print(f"::warning::curated feed: {warning}")
           if aborted:
               print(f"::error::scout aborted: {aborted}")
           if outages:
-              print("::error::no backend in the chain answered for "
-                    + ", ".join(outages) + " — those phases did not run")
-          sys.exit(1 if aborted or outages else 0)
+              print("::error::no backend returned a usable result for " + ", ".join(outages))
+          if status.get("discovery_skipped"):
+              print("::error::Scout skipped discovery")
+          if status.get("discovery_incomplete"):
+              print("::error::Scout feed coverage incomplete; omitted URLs are in scout-discovery")
+          sys.exit(1 if aborted or outages or status.get("discovery_skipped")
+                   or status.get("discovery_incomplete") else 0)
           PY
 
       - name: Require selected providers to verify

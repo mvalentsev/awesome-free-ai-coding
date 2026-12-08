@@ -248,6 +248,7 @@ def test_curated_directory_keeps_middle_providers_and_key_links_with_one_read(mo
     monkeypatch.setattr(disc, "CURATED_FEEDS", feeds)
     _quiet_searches()
     body = ("## Provider Directory\n" + "other model details\n" * 850 +
+            "### One-time trial credits\n"
             "| [Middle provider](https://middle.example/free) | Recurring free quota |\n" +
             "## Quick Reference — Base URLs & API Keys\n" +
             "| Middle provider | [Get key](https://middle.example/keys) |\n" +
@@ -261,6 +262,27 @@ def test_curated_directory_keeps_middle_providers_and_key_links_with_one_read(mo
     assert "https://middle.example/free" in rendered
     assert "Recurring free quota" in rendered
     assert "https://middle.example/keys" in rendered
+    assert not evidence.feed_warnings
+    assert route.call_count == 1
+
+
+@respx.mock
+def test_omniroute_reaches_the_prompt_with_the_complete_table_and_corrections(monkeypatch):
+    import freetier_radar.discovery as disc
+
+    url = "https://raw.githubusercontent.com/cheaper-inference/OmniRoute/HEAD/docs/reference/FREE_TIERS.md"
+    monkeypatch.setattr(disc, "CURATED_FEEDS", [feed for feed in disc.CURATED_FEEDS if feed.startswith(url + "#")])
+    _quiet_searches()
+    table = "## Per-provider free-tier (catalog audited)\n\n" + "| Known | Free with an account |\n" * 410
+    change = "- Corrected terms: https://provider.example/pricing has a limited trial.\n"
+    corrections = "## What changed since the shipped catalog (`freeNote`)\n\n"
+    corrections += change + "- An unrelated older note from the feed.\n" * 220
+    route = respx.get(url).mock(return_value=httpx.Response(200, text=table+corrections+"## Glossary\n"))
+    respx.get("https://api.github.com/repos/cheaper-inference/OmniRoute").respond(200, json={"archived": False})
+    with httpx.Client() as client:
+        evidence = gather_evidence(["q1"], set(), env={}, http=client)
+    assert list(evidence.feeds.values()) == [table, corrections]
+    assert change.strip() in format_evidence(evidence)
     assert not evidence.feed_warnings
     assert route.call_count == 1
 
@@ -296,6 +318,26 @@ def test_a_feed_that_degrades_says_so_instead_of_going_quiet(monkeypatch):
 
 
 @respx.mock
+def test_even_small_feed_overflow_keeps_the_omitted_public_link_without_its_query(monkeypatch):
+    import freetier_radar.discovery as disc
+
+    feed = "https://raw.example.com/provider-list.md"
+    monkeypatch.setattr(disc, "CURATED_FEEDS", [feed])
+    monkeypatch.setattr(disc, "FEED_TEXT_LIMIT", 240)
+    _quiet_searches()
+    url = "https://vendor.example/pricing?access=private"
+    body = "p" * 182 + "\n" + url + "\n" + "t" * 62
+    respx.get(feed).respond(200, text=body)
+    with httpx.Client() as client:
+        evidence = gather_evidence(["q1"], set(), env={}, http=client)
+    overflow = evidence.discovery_report()["feed_overflow"][feed]
+    assert overflow == {"section_characters": len(body), "omitted_characters": len(body)-240,
+                        "omitted_urls": ["https://vendor.example/pricing"]}
+    assert evidence.feed_warnings
+    assert "private" not in repr(overflow)
+
+
+@respx.mock
 def test_a_fragment_can_name_where_the_list_ends_too(monkeypatch):
     """`#from:until` stops at the first heading after the start whose anchor
     begins with `until`, for a list whose table sits between a pitch and a longer
@@ -321,6 +363,7 @@ def test_a_fragment_can_name_where_the_list_ends_too(monkeypatch):
     with httpx.Client() as c:
         ev = gather_evidence(["q1"], set(), env={}, http=c)
     assert ev.feeds[feed].startswith("## Provider Directory") and ev.feeds[feed].endswith("## Links\n")
+    assert "no end heading matches #best-free-models" in ev.feed_warnings[0]
 
 
 def test_a_github_call_carries_the_token_only_where_one_is_given():
