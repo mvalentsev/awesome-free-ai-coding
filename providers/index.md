@@ -3,7 +3,7 @@ layout: default
 title: Every free LLM API and coding agent on the list, with its evidence
 description: 'One page per provider: the free tier in the vendor''s own words, connection details, the evidence a live probe reads twice a week, and the row''s history.'
 permalink: /providers/
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-09
 ---
 
 {% raw %}
@@ -78,7 +78,6 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [AetherComputee](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aethercomputee/) — verified 2026-12-07
 - [LLM.kiwi](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llm-kiwi/) — verified 2026-12-07
 - [MIAPI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/miapi/) — verified 2026-12-07
-- [Novita AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/novita/) — verified 2026-11-16 · [`apodex-1.1-mini`](https://mvalentsev.github.io/awesome-free-ai-coding/models/apodex-1.1-mini/)
 - [Sail Research](https://mvalentsev.github.io/awesome-free-ai-coding/providers/sail-research/) 💳 — verified 2026-12-07
 - [PLaMo API (Preferred Networks)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/plamo/) — verified 2026-12-07
 - [Pollinations.AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/pollinations/) — verified 2026-12-07
@@ -114,6 +113,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [Impossibl](https://mvalentsev.github.io/awesome-free-ai-coding/providers/impossibl/) — verified 2026-12-07
 - [NoTrack API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/notrack-ai/) — verified 2026-12-07
 - [Standard Compute](https://mvalentsev.github.io/awesome-free-ai-coding/providers/standardcompute/) — verified 2026-12-07
+- [Novita AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/novita/) — verified 2026-11-16
 - [Mixedbread](https://mvalentsev.github.io/awesome-free-ai-coding/providers/mixedbread/) — verified 2026-12-07
 - [Upstage (Solar API)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/upstage/) — verified 2026-12-07 · [`solar-pro-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-pro-4/) (until 2027-03-31)
 - [DeepSource](https://mvalentsev.github.io/awesome-free-ai-coding/providers/deepsource/) — verified 2026-12-07

@@ -148,19 +148,9 @@ async def test_unreadable_authoritative_billing_lines_cannot_confirm_free_access
     ({"input_token_price_per_m": 0, "output_token_price_per_m": None}, False),
     ({"input_token_price_per_m": False, "output_token_price_per_m": 0}, False),
 ])
-async def test_the_published_novita_offer_checks_both_current_catalog_prices(registry_entry, prices, free):
-    row = registry_entry('novita')
-    model = {"id": "apodex/apodex-1.1-mini", "status": 1, **prices}
-
-    def respond(request):
-        if str(request.url) == "https://api.novita.ai/openai/v1/models":
-            return httpx.Response(200, json={"data": [model]})
-        # The public page can lag behind current API billing.
-        return httpx.Response(200, text="apodex/apodex-1.1-mini Input $0 / M Tokens Output $0 / M Tokens")
-
-    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
-        # Saved billing responses belong to the fixture's review date; quota
-        # expiry has separate HTTP controls in test_quotas.py.
-        review_day = max(q.reviewed_on for q in row.quotas if q.reviewed_on)
-        result = await probe_entry(client, row, attempts=1, backoff=0, today=review_day)
-    assert (result.status is ProbeStatus.PASS) is free, result.detail
+async def test_per_million_token_catalog_prices_require_both_rates(prices, free):
+    model = {"id": "qwen3-coder", "status": 1, **prices}
+    transport = httpx.MockTransport(lambda request: httpx.Response(200, json={"data": [model]}))
+    async with httpx.AsyncClient(transport=transport) as client:
+        result = await probe_entry(client, entry(), attempts=1, backoff=0)
+    assert result.status is (ProbeStatus.PASS if free else ProbeStatus.FAIL), result.detail

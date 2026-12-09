@@ -3,7 +3,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/hero-narrow.svg">
-  <img alt="awesome-free-ai-coding — 126 live offers, 121 need no card, 151 free models, 85 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
+  <img alt="awesome-free-ai-coding — 126 live offers, 121 need no card, 150 free models, 85 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
 </picture>
 
 [![pipeline](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml/badge.svg)](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml)
@@ -63,7 +63,7 @@
 
 </details>
 
-[All 151 free model families](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index), including those without current scores, remain in the model index.
+[All 150 free model families](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index), including those without current scores, remain in the model index.
 
 **Or pick by what you need:**
 
@@ -130,7 +130,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[CodeAnt AI](https://codeant.ai)** — CodeAnt Free includes AI pull-request reviews for existing repositories and access through the CLI and IDE, without a card.<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codeant/)</sub>
 
 ### 🔌 LLM APIs with free tier
-<sub>**42** live · **39** of them ask for no card · sorted by how much work you can get done for free</sub>
+<sub>**41** live · **38** of them ask for no card · sorted by how much work you can get done for free</sub>
 
 - **[Google AI Studio (Gemini API)](https://aistudio.google.com)** 👁 — Free tier on the Gemini API, priced model by model rather than as one account quota<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/google-ai-studio/) · [🔑 key](https://aistudio.google.com/apikey) · [`gemini-3.5-flash-lite`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.5-flash-lite/) · `gemini-2.5-flash-lite` · [`gemini-3-flash`][] · [`gemini-3.1-flash-lite`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.1-flash-lite/) · [`gemini-3.6-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.6-flash/) · [`gemini-3.8-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.8-flash/) · [+2 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/google-ai-studio/)</sub>
 - **[Groq](https://groq.com)** — Fast inference against a free plan Groq publishes as a per-model rate table<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/groq-free/) · [🔑 key](https://console.groq.com/keys) · [`gpt-oss-120b`][] · [`gpt-oss-20b`][] · [`qwen3.8-27b`][]</sub>
@@ -160,7 +160,6 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[AetherComputee](https://aethercomputee.com/)** 🧪 — OpenAI-compatible gateway with a recurring Free token pool for the models included in its base plan.<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aethercomputee/) · [🔑 key](https://aethercomputee.com/)</sub>
 - **[LLM.kiwi](https://llm.kiwi)** — Hosted OpenAI-compatible API with a no-card Free plan and an automatic model router<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llm-kiwi/) · [🔑 key](https://llm.kiwi/login)</sub>
 - **[MIAPI](https://miapi.uk)** — A monthly free API allowance for web-grounded answers with citations<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/miapi/) · [🔑 key](https://miapi.uk/signup.html)</sub>
-- **[Novita AI](https://novita.ai/)** — Inference cloud with an OpenAI-compatible API, including tool calling and structured output<br><sub>[verified 2026-11-16](https://mvalentsev.github.io/awesome-free-ai-coding/providers/novita/) · [🔑 key](https://novita.ai/settings/key-management) · [`apodex-1.1-mini`](https://mvalentsev.github.io/awesome-free-ai-coding/models/apodex-1.1-mini/)</sub>
 - **[Sail Research](https://www.sailresearch.com)** 💳 — Open-weight models for long-running agents — Kimi K3, GLM-5.3, DeepSeek V4 Pro — behind OpenAI- and Anthropic-compatible APIs, with $5 of free credit every month once a payment method is on the account<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/sail-research/) · [🔑 key](https://app.sailresearch.com)</sub>
 - **[PLaMo API (Preferred Networks)](https://plamo.preferredai.jp/api)** 👁 — Preferred Networks model API with a Free plan for eligible users in Japan<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/plamo/) · [🔑 key](https://console.platform.preferredai.jp/)</sub>
 - **[Pollinations.AI](https://pollinations.ai)** — Classic OpenAI-compatible text API with an anonymous, rate-limited route.<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/pollinations/)</sub>
@@ -176,7 +175,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Together AI (free model)](https://www.together.ai/models/prism-ml-ternary-bonsai-27b)** (requires $15 top-up) — Zero-priced serverless chat after activation<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/together-ai/) · [🔑 key](https://api.together.ai/settings/api-keys) · `ternary-bonsai-27b` (requires $15 top-up)</sub>
 
 ### 🎁 Trials (no card when possible)
-<sub>**26** live · not one of them asks for a card · sorted by how much work you can get done for free</sub>
+<sub>**27** live · not one of them asks for a card · sorted by how much work you can get done for free</sub>
 
 - **[Gemini Enterprise Agent Platform express mode (formerly Vertex AI)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview)** — Google Cloud's express mode: an API key and 90 days of Gemini models within the free tier's quotas, with no billing information, for a new Google Cloud user on a @gmail.com account<br><sub>[verified 2026-12-04](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vertex-ai-express/) · [🔑 key](https://console.cloud.google.com/expressmode) · [`gemini-2.5-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-2.5-flash/) · [`gemini-2.5-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-2.5-pro/) · [`gemini-3-flash`][] · [`gemini-3.1-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.1-pro/)</sub>
 - **[Regolo AI](https://regolo.ai/pricing/)** — EU (Italian) zero-retention inference; a month of full model access on a daily token allowance, no card<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/regolo/) · [🔑 key](https://dashboard.regolo.ai) · [`gemma-4-31b`][] · `mistral-small-4` · [`gpt-oss-120b`][] · `apertus-70b` · [`glm-5.2`][] · [`gpt-oss-20b`][] · [+3 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/regolo/)</sub>
@@ -197,6 +196,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Impossibl](https://impossibl.com)** — Prepaid gateway at provider list prices, Claude, GPT, Gemini, DeepSeek and GLM among its models, whose keyless sign-up funds an account with $0.05 and adds $1 once a person claims it by email — no card<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/impossibl/) · [🔑 key](https://impossibl.com/dashboard)</sub>
 - **[NoTrack API](https://notrack.ai/api)** — Operator-hosted OpenAI-compatible API with a first-key trial budget for its single NoTrack Uncensored model<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/notrack-ai/) · [🔑 key](https://notrack.ai/api-keys)</sub>
 - **[Standard Compute](https://standardcompute.com)** — A one-time $0.25 of smart-routed compute on a flat-rate agent gateway, no card — a real key on both wires, OpenAI-compatible Chat Completions and an Anthropic Messages base Claude Code takes as it is<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/standardcompute/) · [🔑 key](https://standardcompute.com/signup)</sub>
+- **[Novita AI](https://novita.ai/)** — OpenAI-compatible inference API with a documented voucher for first-time users<br><sub>[verified 2026-11-16](https://mvalentsev.github.io/awesome-free-ai-coding/providers/novita/) · [🔑 key](https://novita.ai/settings/key-management)</sub>
 - **[Mixedbread](https://www.mixedbread.com)** — OpenAI-compatible API for the Toast 1 knowledge and search model, with one-time Starter credit and no card required<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/mixedbread/) · [🔑 key](https://platform.mixedbread.com/platform?next=api-keys)</sub>
 - **[Upstage (Solar API)](https://www.upstage.ai/events/ai-initiative-2025-en)** — Approved schools, universities, hospitals and nonprofits get free API model access for up to one year<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/upstage/) · [🔑 key](https://console.upstage.ai/api-keys) · [`solar-pro-4`][] (until 2027-03-31)</sub>
 - **[DeepSource](https://deepsource.com)** — AI code review and suggested fixes on existing repositories, with a no-card introductory trial and bundled AI Review credits<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/deepsource/)</sub>
@@ -234,7 +234,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[JZS Token](https://jzstoken.com)** (requires $1.5 top-up) — A temporary free model API with a dedicated key and prepaid account<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/jzstoken/) · [🔑 key](https://jzstoken.com/dashboard/keys)</sub>
 - **[CrowLLM (free models)](https://crowllm.com)** 🧪 — Free OpenAI-compatible Chat Completions with an account API key<br><sub>[verified 2026-11-30](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/) · [🔑 key](https://crowllm.com/keys)</sub>
 
-**🧠 Looking for one model in particular?** [The website's model index](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index) names all 151 model families on the list and everyone who serves each one free; the comparison is [under Start here](#-start-here). A model gets [a page of its own](https://mvalentsev.github.io/awesome-free-ai-coding/models/) once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion.
+**🧠 Looking for one model in particular?** [The website's model index](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index) names all 150 model families on the list and everyone who serves each one free; the comparison is [under Start here](#-start-here). A model gets [a page of its own](https://mvalentsev.github.io/awesome-free-ai-coding/models/) once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion.
 
 <details>
 <summary><b>🕰 What changed</b> — the last 5 registry events, and an <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a> of each new one</summary>
@@ -242,11 +242,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2026-12-09` | 🔄 Free models changed **[Novita AI](https://novita.ai/)** | <sub>dropped apodex-1.1-mini</sub> |
 | `2026-12-08` | 🔄 Free models changed **[Kilo Code](https://kilo.ai)** | <sub>dropped dots-3-note, north-mini-code</sub> |
 | `2026-12-08` | 🔄 Free models changed **[OpenRouter (free models)](https://openrouter.ai)** | <sub>dropped dots-3-note, ernie-5.5-flash-preview, north-mini-code</sub> |
 | `2026-12-08` | 🔄 Free models changed **[Google Antigravity](https://antigravity.google)** | <sub>added gemini-4-hydrogen</sub> |
 | `2026-12-08` | 📦 Archived **[Hetzner Inference API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/hetzner-inference/)** | <sub>vendor-announced shutdown on 2026-12-08</sub> |
-| `2026-12-07` | ↩ Restored **[CodeAnt AI](https://codeant.ai)** | <sub>CodeAnt Free includes AI pull-request reviews for existing repositories and access through the CLI and IDE, without a card.</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 

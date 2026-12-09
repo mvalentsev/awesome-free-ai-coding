@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-08T19:47:26Z</updated>
+  <updated>2026-12-09T16:15:57Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/novita/20261209T161557Z</id>
+    <title>Free models changed: Novita AI</title>
+    <link rel="alternate" href="https://novita.ai/"/>
+    <updated>2026-12-09T16:15:57Z</updated>
+    <summary type="text">dropped apodex-1.1-mini</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/kilo-code/20261208T194726Z</id>
     <title>Free models changed: Kilo Code</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://iteracompute.com/free/"/>
     <updated>2026-11-26T09:06:07Z</updated>
     <summary type="text">dropped qwen3.8-27b</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/kilo-code/20261126T090607Z</id>
-    <title>Free models changed: Kilo Code</title>
-    <link rel="alternate" href="https://kilo.ai"/>
-    <updated>2026-11-26T09:06:07Z</updated>
-    <summary type="text">added beam-1.0, ernie-5.5-flash-preview · free models: nemotron-3-ultra, north-mini-code, nemotron-3.5-lightning, dots-3-note, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, flint-v1.0, ernie-5.5-flash-preview, beam-1.0</summary>
   </entry>
 </feed>

@@ -1,37 +1,23 @@
 ---
 layout: default
-title: 'apodex-1.1-mini free: 1 provider, limits and ids, provider probes 2026-11-16'
-description: apodex-1.1-mini is served free by Novita AI. It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'apodex-1.1-mini free: no current listing, last listed 2026-12-09'
+description: No row currently lists apodex-1.1-mini under Free models. The list carried it at Novita AI and LLMTR until 2026-12-09. Each row's page gives its current offer.
 permalink: /models/apodex-1.1-mini/
-last_modified_at: 2026-11-24
+last_modified_at: 2026-12-09
 crumb: apodex-1.1-mini
 ---
 
 {% raw %}
 
-# Where apodex-1.1-mini is free
+# apodex-1.1-mini: no current free listing
 
-**One row on the list serves `apodex-1.1-mini` free:** Novita AI. It asks for no card. The provider's last scheduled probe was on 2026-11-16; its offer is rechecked twice a week.
+**No row currently lists `apodex-1.1-mini` under Free models.** The list carried it at Novita AI and LLMTR until 2026-12-09. Each row's page says what it offers now.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
-## Who serves it free
+## Rows that listed it
 
-### [Novita AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/novita/)
-
-🔌 LLM APIs with free tier · no card · last probe 2026-11-16 · listed since 2026-11-09
-
-Inference cloud with an OpenAI-compatible API, including tool calling and structured output
-
-- Limits, in the vendor's words: Configured model: Requests allowance: amount not published (period not published); scope not published
-
-An account and API key are required. The general quickstart asks users to check available credit and model access. Other models are metered.
-- Base URL: `https://api.novita.ai/openai/v1`
-- Key: `NOVITA_API_KEY` — get one at <https://novita.ai/settings/key-management>
-- Callable ids: `apodex/apodex-1.1-mini`
-
-## Rows that listed it before
-
+- [Novita AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/novita/) — listed 2026-11-09 to 2026-12-09
 - [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) — listed 2026-10-06 to 2026-10-10
 
 ---

@@ -1565,11 +1565,7 @@
         "baseURL": "https://api.novita.ai/openai/v1",
         "apiKey": "{env:NOVITA_API_KEY}"
       },
-      "models": {
-        "apodex/apodex-1.1-mini": {
-          "name": "apodex/apodex-1.1-mini"
-        }
-      }
+      "models": {}
     },
     "experiential-labs": {
       "npm": "@ai-sdk/openai-compatible",
