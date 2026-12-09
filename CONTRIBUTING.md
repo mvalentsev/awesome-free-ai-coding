@@ -525,10 +525,12 @@ quote is re-read by the probe. When the last promotion ends, this evidence keeps
 the provider live with that free part and payment condition, without retaining
 an expired model ID or assigning an unconfirmed replacement.
 For a prose-based tool without callable IDs, `model_access` on the entry uses
-the exact family, an eligibility `quote` and a `deadline_quote` beside `until`.
-The same source checks, model labels and expiry writer apply. Ended families
-remain in `expired_models`; their family-bound quotas stay as evidence and are
-excluded from current Limits.
+the exact family, an eligibility `quote` and a `deadline_quote` for dated access.
+The deadline quote supplies `until` when it ends in a date and explicit supported
+time and zone, or specifies availability through a UTC date. For other wording,
+record `until` explicitly along with the quote. The same source checks, model
+labels and expiry writer apply. Ended families remain in `expired_models`; their family-bound
+quotas stay as evidence and are excluded from current Limits.
 Active prose conditions inherit their `source` from `probe.endpoint`. Expired
 conditions retain the historical source. After a partial prose expiry, the
 probe reads `remaining_free` for the offer and the model page for inventory.

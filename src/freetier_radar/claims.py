@@ -576,9 +576,11 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           lambda root: MODEL_ORDER_FIELDS, "render.MODEL_ORDER_FIELDS and shared display ordering; tests/test_render.py"),
     Claim('CONTRIBUTING.md',
           r'For a prose-based tool without callable IDs, `(model_access)` on the entry uses\s+'
-          r'the exact family, an eligibility `(quote)` and a `(deadline_quote)` beside `(until)`\.\s+'
-          r'The same source checks, model labels and expiry writer apply\. Ended families\s+'
-          r'remain in `(expired_models)`;',
+          r'the exact family, an eligibility `(quote)` and a `(deadline_quote)` for dated access\.\s+'
+          r'The deadline quote supplies `(until)` when it ends in a date and explicit supported\s+'
+          r'time and zone, or specifies availability through a UTC date\. For other wording,\s+'
+          r'record `until` explicitly along with the quote\. The same source checks, model\s+'
+          r'labels and expiry writer apply\. Ended families remain in `(expired_models)`;',
           _prose_access_fields,
           'models.Entry and ProseModelAccess; HTTP Free-plan/deadline, writer-clock and scoped-quota controls in tests/test_prose_promotions.py'),
     Claim('CONTRIBUTING.md',

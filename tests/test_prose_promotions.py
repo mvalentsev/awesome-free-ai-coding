@@ -24,13 +24,15 @@ END = datetime(2026, 12, 4, 18, tzinfo=timezone.utc)
 REMAINING = 'The Free plan includes 50 tasks every month.'
 
 
-def entry(*, steady=False, remaining=True):
+def entry(*, steady=False, remaining=True, deadline=DEADLINE, until=None):
+    access = {'source': SOURCE, 'quote': QUOTE, 'deadline_quote': deadline}
+    if until is not None:
+        access['until'] = until
     return Entry.model_validate({
         'id': 'tool', 'name': 'Tool', 'url': 'https://vendor.example', 'category': 'agent-cli',
         'offering': 'A coding agent with a Free plan', 'free_part': 'models',
         'models': [{'family': 'preview-medium'}, *([{'family': 'steady'}] if steady else [])],
-        'model_access': {'preview-medium': {'source': SOURCE, 'quote': QUOTE,
-                                          'deadline_quote': DEADLINE, 'until': END}},
+        'model_access': {'preview-medium': access},
         'remaining_free': {'source': 'https://vendor.example/pricing', 'quote': REMAINING,
                            'free_part': 'unnamed'} if remaining else None,
         'limits': 'Shared account limits apply to the Free plan.',
@@ -77,12 +79,19 @@ def test_prose_promotion_expires_at_the_writer_clock_and_preserves_the_free_plan
     assert REMAINING in current
 
 
-def test_prose_promotion_uses_probe_source_until_the_writer_retires_it(tmp_path):
+@pytest.mark.parametrize('legacy_time_quote', [False, True])
+def test_prose_promotion_uses_probe_source_until_the_writer_retires_it(tmp_path, legacy_time_quote):
     path = tmp_path / 'registry.yaml'
     original = entry()
+    expected = {'quote': QUOTE, 'deadline_quote': DEADLINE}
+    if legacy_time_quote:
+        expected['until_time_quote'] = DEADLINE
+        data = original.model_dump(exclude_none=True)
+        data['model_access']['preview-medium']['until_time_quote'] = DEADLINE
+        original = Entry.model_validate(data)
     save_registry(path, [original])
     (active,) = yaml.safe_load(path.read_text())['entries']
-    assert 'source' not in active['model_access']['preview-medium']
+    assert active['model_access']['preview-medium'] == expected
     (restored,) = load_registry(path)
     assert restored.model_access == original.model_access
     (ended,) = expire_entries([restored], END)
@@ -91,8 +100,35 @@ def test_prose_promotion_uses_probe_source_until_the_writer_retires_it(tmp_path)
     assert 'endpoint' not in archived_promotion['probe']
     assert 'keywords' not in archived_promotion['probe']
     assert 'limits' not in archived_promotion
-    assert archived_promotion['model_access']['preview-medium']['source'] == SOURCE
+    assert archived_promotion['model_access']['preview-medium'] == {**expected, 'source': SOURCE}
     assert load_registry(path) == [ended]
+
+
+def test_prose_deadline_rejects_a_conflicting_manual_value():
+    with pytest.raises(ValidationError, match='until does not match deadline_quote'):
+        entry(until=END + timedelta(days=1))
+
+
+@pytest.mark.parametrize(('deadline', 'until'), [
+    ('Preview Medium is free through December 4, 2026 (UTC).', None),
+    ('Preview Medium will be removed on December 4, 2026 (UTC).', date(2026, 12, 4)),
+])
+def test_prose_date_preserves_inclusive_utc_expiry(tmp_path, deadline, until):
+    row = entry(deadline=deadline, until=until)
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [row])
+    (record,) = yaml.safe_load(path.read_text())['entries']
+    assert ('until' in record['model_access']['preview-medium']) is (until is not None)
+    (restored,) = load_registry(path)
+    end = datetime(2026, 12, 5, tzinfo=timezone.utc)
+    assert restored.model_access['preview-medium'].ends_at == end
+    assert expire_entries([restored], end - timedelta(seconds=1)) == [restored]
+    assert expire_entries([restored], end)[0].expired_models == ['preview-medium']
+
+
+def test_prose_removal_day_without_an_hour_needs_an_explicit_deadline():
+    with pytest.raises(ValidationError, match='free-until deadline'):
+        entry(deadline='Preview Medium will be removed on December 4, 2026 (UTC).')
 
 
 @respx.mock

@@ -1086,7 +1086,6 @@ entries:
   model_access:
     swe-2-flash-medium:
       source: https://docs.devin.ai/desktop/models.md
-      until: '2026-12-04T18:00:00Z'
       quote: SWE-2 Flash Medium is available on the Free plan. SWE-2 Flash High and
         Max require a paid plan.
       deadline_quote: SWE-2 Flash is free until December 4, 2026 at 18:00 UTC.
@@ -3399,7 +3398,7 @@ entries:
     apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI
     advises against agentic coding with the listed LFM models.
   quotas:
-  - amount: 5.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: account-model
@@ -3420,7 +3419,7 @@ entries:
     - coding-minimax-m2.5-free
     - coding-glm-5.4-free
     reviewed_on: '2026-10-06'
-  - amount: 100.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account-model
@@ -3440,7 +3439,7 @@ entries:
     - coding-glm-5-turbo-free
     - coding-glm-5.4-free
     reviewed_on: '2026-10-06'
-  - amount: 1000000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: account-model
@@ -3454,7 +3453,7 @@ entries:
     - coding-glm-5.1-free
     - coding-minimax-m2.7-free
     reviewed_on: '2026-10-06'
-  - amount: 1000000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: account-model
@@ -3468,7 +3467,7 @@ entries:
     - coding-glm-5-turbo-free
     - coding-glm-5.4-free
     reviewed_on: '2026-10-06'
-  - amount: 1000000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: account-model
@@ -3478,7 +3477,7 @@ entries:
     model_ids:
     - coding-glm-5.2-free
     reviewed_on: '2026-10-06'
-  - amount: 5.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: account-model
@@ -3495,7 +3494,7 @@ entries:
     - coding-glm-4.6-free
     - coding-minimax-m2-free
     reviewed_on: '2026-10-06'
-  - amount: 500.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account-model
@@ -3508,7 +3507,7 @@ entries:
     - coding-glm-4.7-free
     - coding-glm-4.6-free
     reviewed_on: '2026-10-06'
-  - amount: 1000000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: account-model
@@ -3518,7 +3517,7 @@ entries:
     model_ids:
     - coding-minimax-m3-free
     reviewed_on: '2026-10-06'
-  - amount: 100.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account-model
@@ -3528,7 +3527,7 @@ entries:
     model_ids:
     - coding-minimax-m2.5-free
     reviewed_on: '2026-10-06'
-  - amount: 1000000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: account-model
@@ -3538,7 +3537,7 @@ entries:
     model_ids:
     - coding-minimax-m2.5-free
     reviewed_on: '2026-10-06'
-  - amount: 1000000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: account-model
@@ -3548,7 +3547,7 @@ entries:
     model_ids:
     - glm-4.7-flash-free
     reviewed_on: '2026-10-06'
-  - amount: 1000000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: account-model
@@ -3559,7 +3558,7 @@ entries:
     - coding-glm-4.7-free
     - coding-glm-4.6-free
     reviewed_on: '2026-10-06'
-  - amount: 500.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account-model
@@ -3572,7 +3571,7 @@ entries:
     - kimi-for-coding-free
     - coding-minimax-m2-free
     reviewed_on: '2026-10-06'
-  - amount: 1000000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: account-model
@@ -9087,7 +9086,7 @@ entries:
     are unconfirmed. The app also supports separately funded coding plans and your
     own API keys.
   quotas:
-  - amount: 3000000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: account-model
@@ -9095,9 +9094,9 @@ entries:
     condition: First 5 days only
     condition_quote: the trial lasts 5 days only
     quote: GLM-5.4 3 million tokens / day
-    value_phrase: GLM-5.4 3 million tokens / day
+    value_phrase: 3 million tokens / day
     reviewed_on: '2026-11-26'
-  - amount: 5000000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: account-model
@@ -9105,7 +9104,7 @@ entries:
     condition: First 5 days only
     condition_quote: the trial lasts 5 days only
     quote: GLM-5.3-Flash 5 million tokens / day
-    value_phrase: GLM-5.3-Flash 5 million tokens / day
+    value_phrase: 5 million tokens / day
     reviewed_on: '2026-11-26'
   free_part: models
   models:

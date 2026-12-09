@@ -808,14 +808,27 @@ class FreeAccess(BaseModel):
     def payment_required(self) -> bool:
         return self.initial_payment_required or self.minimum_balance_usd is not None
 
-    @model_validator(mode="after")
-    def _conditions_are_complete(self) -> FreeAccess:
+    def _quoted_deadline(self) -> tuple[str, datetime | date] | None:
         if self.until_date_quote and self.until_time_quote:
             raise ValueError("a free deadline needs one source quote")
-        if self.until_date_quote or self.until_time_quote:
-            field = "until_time_quote" if self.until_time_quote else "until_date_quote"
-            deadline = (quoted_time_deadline(self.until_time_quote) if self.until_time_quote
-                        else quoted_utc_deadline(self.until_date_quote))
+        if self.until_time_quote:
+            value = quoted_time_deadline(self.until_time_quote)
+            if value is None:
+                raise ValueError("until_time_quote needs a complete source fragment ending "
+                                 "in one date, 24-hour time and zone")
+            return "until_time_quote", value
+        if self.until_date_quote:
+            value = quoted_utc_deadline(self.until_date_quote)
+            if value is None:
+                raise ValueError("until_date_quote needs a complete source fragment ending "
+                                 "in one UTC date without a time")
+            return "until_date_quote", value
+        return None
+
+    @model_validator(mode="after")
+    def _conditions_are_complete(self) -> FreeAccess:
+        if quoted := self._quoted_deadline():
+            field, deadline = quoted
             if self.until is not None and self.until != deadline:
                 raise ValueError(f"until does not match {field}")
             self.until = deadline
@@ -841,6 +854,16 @@ class ProseModelAccess(FreeAccess):
     quote: str = Field(min_length=12, max_length=SOURCE_TEXT_LIMIT)
     deadline_quote: str | None = Field(default=None, min_length=12, max_length=SOURCE_TEXT_LIMIT,
                                        exclude_if=lambda value: value is None)
+
+    def _quoted_deadline(self) -> tuple[str, datetime | date] | None:
+        inherited = super()._quoted_deadline()
+        quote = self.deadline_quote
+        if quote and (value := quoted_time_deadline(quote)
+                      or quoted_utc_deadline(quote, require_through=True)):
+            if inherited and inherited[1] != value:
+                raise ValueError(f"{inherited[0]} does not match deadline_quote")
+            return "deadline_quote", value
+        return inherited
 
     @model_validator(mode="after")
     def _dated_offer_has_its_deadline_words(self):
@@ -1729,34 +1752,36 @@ def announcement_date(quote: str) -> date | None:
     return next(iter(dates)) if len(dates) == 1 else None
 
 
-def quoted_utc_deadline(quote: str) -> date:
+def quoted_utc_deadline(quote: str, *, require_through: bool = False) -> date | None:
     utc = re.search(r' (?:UTC|\(UTC\))[.!]?$', ' '.join(quote.split()))
     if utc and '…' not in quote and '...' not in quote:
         value = utc.string[:utc.start()]
-        if any(match.end() == len(value) for match in _ANNOUNCEMENT_DATE.finditer(value)):
+        if any(match.end() == len(value)
+               and (not require_through or re.search(r'\bthrough $', value[:match.start()], re.I))
+               for match in _ANNOUNCEMENT_DATE.finditer(value)):
             deadline = announcement_date(value)
             if deadline is not None and deadline != date.max:
                 return deadline
-    raise ValueError('until_date_quote needs a complete source fragment ending in one UTC date without a time')
+    return None
 
 
 # TRT is Türkiye's UTC+03:00 time. Require the zone and clock in the quote.
 _DEADLINE_ZONES = {"UTC": timezone.utc, "TRT": timezone(timedelta(hours=3))}
 
 
-def quoted_time_deadline(quote: str) -> datetime:
+def quoted_time_deadline(quote: str) -> datetime | None:
     text = " ".join(quote.split())
-    clock = re.search(r",? ([0-9]{2}):([0-9]{2}) \(([A-Z]+)\)[.!]?$", text)
+    clock = re.search(r"(?: at |,? )([0-9]{2}):([0-9]{2}) (?:\(([A-Z]+)\)|([A-Z]+))[.!]?$", text)
     if clock and "…" not in quote and "..." not in quote:
         day_text = text[:clock.start()]
         if any(match.end() == len(day_text) for match in _ANNOUNCEMENT_DATE.finditer(day_text)):
             day = announcement_date(day_text)
-            zone = _DEADLINE_ZONES.get(clock[3])
+            zone = _DEADLINE_ZONES.get(clock[3] or clock[4])
             hour, minute = int(clock[1]), int(clock[2])
             valid_clock = hour < 24 and minute < 60 or (hour, minute) == (24, 0)
             if day is not None and zone is not None and valid_clock and (day != date.max or hour < 24):
                 return datetime.combine(day, time.min, zone) + timedelta(hours=hour, minutes=minute)
-    raise ValueError("until_time_quote needs a complete source fragment ending in one date, 24-hour time and zone")
+    return None
 
 
 class AvailableThrough(BaseModel):
@@ -2878,8 +2903,10 @@ def _row_payload(e: Entry) -> dict:
     row = e.model_dump(mode="json", exclude_none=True)
     for block in (row, row.get('api'), row.get('client_lane'), row.get('page_catalog')):
         if block:
-            for access in block.get('model_access', {}).values():
-                if 'until_date_quote' in access or 'until_time_quote' in access:
+            for name, access in block.get('model_access', {}).items():
+                prose = e.model_access.get(name) if block is row else None
+                if ('until_date_quote' in access or 'until_time_quote' in access
+                        or (prose and prose._quoted_deadline())):
                     access.pop('until')
                 if ('balance_quote' in access and quoted_usd_amount(access['balance_quote'])
                         == access['minimum_balance_usd']):
