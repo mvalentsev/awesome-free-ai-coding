@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'Novita AI free tier: limits, free models, verified 2026-11-16'
+title: 'Novita AI free tier: limits, free models, verified 2026-12-09'
 description: OpenAI-compatible inference API with a documented voucher for first-time users. Check for the voucher in Billing and Payments before making requests with your API key. Novita does not state when the voucher expires.
 permalink: /providers/novita/
 last_modified_at: 2026-12-09
@@ -11,7 +11,7 @@ crumb: Novita AI
 
 # Novita AI free tier
 
-🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-11-16; the 2 probes since have not found that evidence, and 3 misses in a row archive the row · [novita.ai](https://novita.ai/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-09 · [novita.ai](https://novita.ai/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

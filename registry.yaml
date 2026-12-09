@@ -8363,8 +8363,8 @@ entries:
     catalog: https://api.novita.ai/openai/v1/models
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-11-16'
-  probe_failures: 2
+  last_verified: '2026-12-09'
+  probe_failures: 0
   provisional: false
   rank: 96
 - id: longcat
