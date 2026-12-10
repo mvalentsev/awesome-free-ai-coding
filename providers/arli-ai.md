@@ -3,7 +3,7 @@ layout: default
 title: 'Arli AI free tier (archived): what it offered, and why it left the list'
 description: OpenAI-compatible inference for testing open models. Availability of the former Free allowance is unconfirmed. The earlier offer applied separately to each model. The current text generation guide describes limits by account plan. The public pricing page lists paid subscriptions and gives no…
 permalink: /providers/arli-ai/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: Arli AI
 ---
 
@@ -11,7 +11,7 @@ crumb: Arli AI
 
 # Arli AI free tier (archived)
 
-🔌 LLM APIs with free tier · no card · **archived** — 5 failed probes in a row, last passed 2026-11-19 · [arliai.com](https://www.arliai.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **archived** — 6 failed probes in a row, last passed 2026-11-19 · [arliai.com](https://www.arliai.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What it offered
 

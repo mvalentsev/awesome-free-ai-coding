@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'north-mini-code free: 2 providers, limits and ids, provider probes 2026-12-07'
+title: 'north-mini-code free: 2 providers, limits and ids, provider probes 2026-12-10'
 description: north-mini-code is served free by AIHubMix (free models) and Cohere (trial keys). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/north-mini-code/
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-10
 crumb: north-mini-code
 ---
 
@@ -11,7 +11,7 @@ crumb: north-mini-code
 
 # Where north-mini-code is free
 
-**2 rows on the list serve `north-mini-code` free:** AIHubMix (free models) and Cohere (trial keys). None asks for a card. The providers' last scheduled probes were on 2026-12-07; their offers are rechecked twice a week.
+**2 rows on the list serve `north-mini-code` free:** AIHubMix (free models) and Cohere (trial keys). None asks for a card. The providers' last scheduled probes were on 2026-12-10; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: north-mini-code
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-07 · listed since 2026-08-14
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-08-14
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
@@ -40,7 +40,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 ### [Cohere (trial keys)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cohere/)
 
-🔌 LLM APIs with free tier · no card · not offered in mainland China, Russia, Hong Kong and 6 more places · last probe 2026-12-07 · listed since 2026-08-14
+🔌 LLM APIs with free tier · no card · not offered in mainland China, Russia, Hong Kong and 6 more places · last probe 2026-12-10 · listed since 2026-08-14
 
 Cohere's Command models via free trial API keys that never expire, plus a 30B/3B Apache-2.0 coding model Cohere prices at zero on every key type
 

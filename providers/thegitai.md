@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'TheGitAI free tier: limits, free models, verified 2026-12-07'
+title: 'TheGitAI free tier: limits, free models, verified 2026-12-10'
 description: Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan. Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. "Usage resets on its 5-hour, weekly…
 permalink: /providers/thegitai/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: TheGitAI
 ---
 
@@ -11,7 +11,7 @@ crumb: TheGitAI
 
 # TheGitAI free tier
 
-🤖 Coding agents & CLIs · no card · provisional — added on 2026-12-07, a regular row from the first probe it passes on or after 2026-12-21 · **live** — last verified by a probe on 2026-12-07 · [thegit.ai](https://thegit.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · provisional — added on 2026-12-07, a regular row from the first probe it passes on or after 2026-12-21 · **live** — last verified by a probe on 2026-12-10 · [thegit.ai](https://thegit.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

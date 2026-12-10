@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Qiniu Cloud Conatus free tier: limits, free models, verified 2026-12-07'
+title: 'Qiniu Cloud Conatus free tier: limits, free models, verified 2026-12-10'
 description: Free chat API for verified mainland China accounts. Complete real-name verification before calling Conatus. Input and output, including cached input, share the daily account quota across all API keys. Calls stop when the quota is spent. The promotion has no paid overage.
 permalink: /providers/qiniu-conatus/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: Qiniu Cloud Conatus
 ---
 
@@ -11,7 +11,7 @@ crumb: Qiniu Cloud Conatus
 
 # Qiniu Cloud Conatus free tier
 
-🔌 LLM APIs with free tier · no card · offered only in mainland China · provisional — added on 2026-11-30, a regular row from the first probe it passes on or after 2026-12-14 · **live** — last verified by a probe on 2026-12-07 · [qiniu.com](https://www.qiniu.com/ai/free-models/conatus-2026) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · offered only in mainland China · provisional — added on 2026-11-30, a regular row from the first probe it passes on or after 2026-12-14 · **live** — last verified by a probe on 2026-12-10 · [qiniu.com](https://www.qiniu.com/ai/free-models/conatus-2026) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

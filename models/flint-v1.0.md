@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'flint-v1.0 free: 2 providers, limits and ids, provider probes 2026-12-07'
+title: 'flint-v1.0 free: 2 providers, limits and ids, provider probes 2026-12-10'
 description: flint-v1.0 is served free by opencode and AIHubMix (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/flint-v1.0/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: flint-v1.0
 ---
 
@@ -11,7 +11,7 @@ crumb: flint-v1.0
 
 # Where flint-v1.0 is free
 
-**2 rows on the list serve `flint-v1.0` free:** opencode and AIHubMix (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-07; their offers are rechecked twice a week.
+**2 rows on the list serve `flint-v1.0` free:** opencode and AIHubMix (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-10; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: flint-v1.0
 
 ### [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-07 · listed since 2026-11-10
+🤖 Coding agents & CLIs · no card · last probe 2026-12-10 · listed since 2026-11-10
 
 Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK
 
@@ -38,7 +38,7 @@ Free models work only inside OpenCode; other clients receive `403 FreeTierError:
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-07 · listed since 2026-11-09
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-11-09
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 

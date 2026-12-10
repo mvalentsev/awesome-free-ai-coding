@@ -17,8 +17,10 @@
 # chat completions; codex/litellm.config.toml is Codex's profile for this
 # file.
 #
-# Or ask for a group instead of a model: free/nokey pools its eligible lanes —
-# set only the keys you have, and a lane without one is skipped.
+# Or ask for a group instead of a model: free/strong or free/nokey pool every
+# lane of that tier, and a call falls back down that order when a lane runs
+# out of quota or has no key set here — set only the keys you have, and a lane
+# without one is skipped.
 # Left out: Kilo Code — its keyless lane answers only a call with no Authorization header, and LiteLLM sends one on every call.
 # Left out: VLM Run Gateway — its keyless lane answers only a call with no Authorization header, and LiteLLM sends one on every call.
 # Left out: OVHcloud AI Endpoints — its keyless lane answers only a call with no Authorization header, and LiteLLM sends one on every call.
@@ -1120,18 +1122,6 @@ model_list:
     api_base: https://api.opper.ai/v3/compat
     api_key: os.environ/OPPER_API_KEY
     use_chat_completions_api: true
-- model_name: simplellm/free-gemma-4-E4B
-  litellm_params:
-    model: openai/free-gemma-4-E4B
-    api_base: https://api.simplellm.eu/v1
-    api_key: os.environ/SIMPLELLM_API_KEY
-    use_chat_completions_api: true
-- model_name: simplellm/free-Llama-3.1-8B-Instruct
-  litellm_params:
-    model: openai/free-Llama-3.1-8B-Instruct
-    api_base: https://api.simplellm.eu/v1
-    api_key: os.environ/SIMPLELLM_API_KEY
-    use_chat_completions_api: true
 - model_name: blockrun/nvidia/nemotron-3.5-bolt
   litellm_params:
     model: openai/nvidia/nemotron-3.5-bolt
@@ -1815,12 +1805,6 @@ model_list:
     access: requires $1.5 one-time top-up; requires a balance of at least $10; free
       until 2027-01-31 UTC
     source: https://jzstoken.com/model-pricing/jzs-max-3.0
-- model_name: crowllm/gemma-4-31b-it:free
-  litellm_params:
-    model: openai/gemma-4-31b-it:free
-    api_base: https://crowllm.com/v1
-    api_key: os.environ/CROWLLM_API_KEY
-    use_chat_completions_api: true
 - model_name: modelscope/deepseek-ai/DeepSeek-V4.1-Flash
   litellm_params:
     model: openai/deepseek-ai/DeepSeek-V4.1-Flash
@@ -1986,6 +1970,17 @@ model_list:
   model_info:
     access: requires $15 one-time top-up
     source: https://docs.together.ai/docs/billing-credits
+- model_name: free/strong
+  litellm_params:
+    model: openai/coding-glm-5.4-free
+    api_base: https://aihubmix.com/v1
+    api_key: os.environ/AIHUBMIX_API_KEY
+    use_chat_completions_api: true
+  model_info:
+    allowed_fails_policy:
+      AuthenticationErrorAllowedFails: 0
+      InternalServerErrorAllowedFails: 0
+      RateLimitErrorAllowedFails: 0
 - model_name: free/nokey
   litellm_params:
     model: openai/nvidia/nemotron-3.5-bolt
@@ -2022,3 +2017,6 @@ model_list:
 router_settings:
   routing_strategy: simple-shuffle
   num_retries: 3
+  fallbacks:
+  - free/strong:
+    - free/nokey

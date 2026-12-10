@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'qwen3.5-4b free: 2 providers, limits and ids, provider probes 2026-12-07'
+title: 'qwen3.5-4b free: 2 providers, limits and ids, provider probes 2026-12-07 or later'
 description: qwen3.5-4b is served free by Mixlayer and SiliconFlow (China). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/qwen3.5-4b/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: qwen3.5-4b
 ---
 
@@ -11,7 +11,7 @@ crumb: qwen3.5-4b
 
 # Where qwen3.5-4b is free
 
-**2 rows on the list serve `qwen3.5-4b` free:** Mixlayer and SiliconFlow (China). None asks for a card. The providers' last scheduled probes were on 2026-12-07; their offers are rechecked twice a week.
+**2 rows on the list serve `qwen3.5-4b` free:** Mixlayer and SiliconFlow (China). None asks for a card. The providers' last scheduled probes were on 2026-12-07 or later; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -34,7 +34,7 @@ Free models do not need prepaid credit; paid models return 402 when the balance 
 
 ### [SiliconFlow (China)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/siliconflow-cn/)
 
-🔌 LLM APIs with free tier · no card · offered only in mainland China, Hong Kong, Taiwan and Macao · last probe 2026-12-07 · listed since 2026-10-03
+🔌 LLM APIs with free tier · no card · offered only in mainland China, Hong Kong, Taiwan and Macao · last probe 2026-12-10 · listed since 2026-10-03
 
 Zero-priced small chat models on SiliconFlow China, after real-name verification with accepted mainland, Hong Kong, Macau or Taiwan documents
 

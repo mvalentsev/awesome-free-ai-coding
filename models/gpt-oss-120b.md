@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'gpt-oss-120b free: 3 providers, limits and ids, provider probes 2026-12-07'
+title: 'gpt-oss-120b free: 3 providers, limits and ids, provider probes 2026-12-10'
 description: gpt-oss-120b is served free by Groq, Regolo AI and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gpt-oss-120b/
 last_modified_at: 2026-12-10
@@ -11,7 +11,7 @@ crumb: gpt-oss-120b
 
 # Where gpt-oss-120b is free
 
-**3 rows on the list serve `gpt-oss-120b` free:** Groq, Regolo AI and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. The providers' last scheduled probes were on 2026-12-07; their offers are rechecked twice a week.
+**3 rows on the list serve `gpt-oss-120b` free:** Groq, Regolo AI and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. The providers' last scheduled probes were on 2026-12-10; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: gpt-oss-120b
 
 ### [Groq](https://mvalentsev.github.io/awesome-free-ai-coding/providers/groq-free/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-07 · listed since 2026-09-25
+🔌 LLM APIs with free tier · no card · last probe 2026-12-10 · listed since 2026-09-25
 
 Fast inference against a free plan Groq publishes as a per-model rate table
 
@@ -39,7 +39,7 @@ Fast inference against a free plan Groq publishes as a per-model rate table
 
 ### [Regolo AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/regolo/)
 
-🎁 Trials (no card when possible) · no card · last probe 2026-12-07 · listed since 2026-09-25
+🎁 Trials (no card when possible) · no card · last probe 2026-12-10 · listed since 2026-09-25
 
 EU (Italian) zero-retention inference; a month of full model access on a daily token allowance, no card
 
@@ -59,7 +59,7 @@ EU (Italian) zero-retention inference; a month of full model access on a daily t
 
 ### [OVHcloud AI Endpoints](https://mvalentsev.github.io/awesome-free-ai-coding/providers/ovh-ai-endpoints/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-07 · listed since 2026-09-25
+🔌 LLM APIs with free tier · no card · last probe 2026-12-10 · listed since 2026-09-25
 
 EU-hosted serverless API for open models, with anonymous OpenAI-compatible access and no signup, key or card
 

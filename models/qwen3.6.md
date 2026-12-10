@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'qwen3.6 free: 2 providers, limits and ids, provider probes 2026-12-07'
+title: 'qwen3.6 free: 2 providers, limits and ids, provider probes 2026-12-10'
 description: qwen3.6 is served free by FreeInference (Harvard SEAS) and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/qwen3.6/
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-10
 crumb: qwen3.6
 ---
 
@@ -11,7 +11,7 @@ crumb: qwen3.6
 
 # Where qwen3.6 is free
 
-**2 rows on the list serve `qwen3.6` free:** FreeInference (Harvard SEAS) and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. The providers' last scheduled probes were on 2026-12-07; their offers are rechecked twice a week.
+**2 rows on the list serve `qwen3.6` free:** FreeInference (Harvard SEAS) and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. The providers' last scheduled probes were on 2026-12-10; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: qwen3.6
 
 ### [FreeInference (Harvard SEAS)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-07 · listed since 2026-12-07
+🔌 LLM APIs with free tier · no card · last probe 2026-12-10 · listed since 2026-12-07
 
 Harvard SEAS's MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup
 
@@ -39,7 +39,7 @@ No card. This is an experimental research service with capacity-dependent limits
 
 ### [OVHcloud AI Endpoints](https://mvalentsev.github.io/awesome-free-ai-coding/providers/ovh-ai-endpoints/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-07 · listed since 2026-08-19
+🔌 LLM APIs with free tier · no card · last probe 2026-12-10 · listed since 2026-08-19
 
 EU-hosted serverless API for open models, with anonymous OpenAI-compatible access and no signup, key or card
 

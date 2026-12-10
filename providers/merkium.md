@@ -12,7 +12,7 @@ model_sort: true
 
 # Merkium free tier
 
-🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-07 · [merkium.nl](https://www.merkium.nl) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-07; the probe since has not found that evidence, and 3 misses in a row archive the row · [merkium.nl](https://www.merkium.nl) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

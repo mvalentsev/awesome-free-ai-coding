@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'CodeAnt AI free tier: limits, free models, verified 2026-12-07'
+title: 'CodeAnt AI free tier: limits, free models, verified 2026-12-10'
 description: CodeAnt Free includes AI pull-request reviews for existing repositories and access through the CLI and IDE, without a card. The Free plan covers all public repositories and up to 10 private repositories up to 250K lines. Up to 10 contributing developers can participate. CodeAnt counts contributors…
 permalink: /providers/codeant/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: CodeAnt AI
 ---
 
@@ -11,7 +11,7 @@ crumb: CodeAnt AI
 
 # CodeAnt AI free tier
 
-🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-07 · [codeant.ai](https://codeant.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-10 · [codeant.ai](https://codeant.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

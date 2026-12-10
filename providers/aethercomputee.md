@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'AetherComputee free tier: limits, free models, verified 2026-12-07'
+title: 'AetherComputee free tier: limits, free models, verified 2026-12-10'
 description: OpenAI-compatible gateway with a recurring Free token pool for the models included in its base plan. Sign in, create a key and claim the daily allocation in the console. Calls draw from the shared pool, subject to its monthly cap. The catalog publishes separate metered rates. The terms say request…
 permalink: /providers/aethercomputee/
 last_modified_at: 2026-12-10
@@ -11,7 +11,7 @@ crumb: AetherComputee
 
 # AetherComputee free tier
 
-🔌 LLM APIs with free tier · no card · provisional — added on 2026-12-07, a regular row from the first probe it passes on or after 2026-12-21 · **live** — last verified by a probe on 2026-12-07 · [aethercomputee.com](https://aethercomputee.com/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · provisional — added on 2026-12-07, a regular row from the first probe it passes on or after 2026-12-21 · **live** — last verified by a probe on 2026-12-10 · [aethercomputee.com](https://aethercomputee.com/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

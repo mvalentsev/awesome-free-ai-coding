@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'glm-5.4 free: 2 providers, limits and ids, provider probes 2026-12-07'
+title: 'glm-5.4 free: 2 providers, limits and ids, provider probes 2026-12-10'
 description: glm-5.4 is served free by AIHubMix (free models) and ZCode (Z.ai). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-5.4/
 last_modified_at: 2026-12-10
@@ -11,7 +11,7 @@ crumb: glm-5.4
 
 # Where glm-5.4 is free
 
-**2 rows on the list serve `glm-5.4` free:** AIHubMix (free models) and ZCode (Z.ai). None asks for a card. The providers' last scheduled probes were on 2026-12-07; their offers are rechecked twice a week.
+**2 rows on the list serve `glm-5.4` free:** AIHubMix (free models) and ZCode (Z.ai). None asks for a card. The providers' last scheduled probes were on 2026-12-10; their offers are rechecked twice a week. It measures **strong**: within 25 points of the top of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/glm-5-4).
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: glm-5.4
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-07 · listed since 2026-12-10
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-12-10
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
@@ -40,7 +40,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 ### [ZCode (Z.ai)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zcode/)
 
-🎁 Trials (no card when possible) · no card · last probe 2026-12-07 · listed since 2026-12-10
+🎁 Trials (no card when possible) · no card · last probe 2026-12-10 · listed since 2026-12-10
 
 A desktop coding agent with a no-cost Start Plan that new users can claim after signing in.
 

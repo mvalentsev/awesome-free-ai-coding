@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'ZCode (Z.ai) free tier: limits, free models, verified 2026-12-07'
-description: 'A desktop coding agent with a no-cost Start Plan that new users can claim after signing in. Free models: glm-5.3-flash, glm-5-turbo, glm-5.3, glm-5.4. Use the Start Plan in the official app. BigModel publishes separate daily model quotas. Global Z.ai also offers a Start Plan and shows the exact…'
+title: 'ZCode (Z.ai) free tier: limits, free models, verified 2026-12-10'
+description: 'A desktop coding agent with a no-cost Start Plan that new users can claim after signing in. Free models: glm-5.4, glm-5.3-flash, glm-5-turbo, glm-5.3. Use the Start Plan in the official app. BigModel publishes separate daily model quotas. Global Z.ai also offers a Start Plan and shows the exact…'
 permalink: /providers/zcode/
 last_modified_at: 2026-12-10
 crumb: ZCode (Z.ai)
@@ -12,7 +12,7 @@ model_sort: true
 
 # ZCode (Z.ai) free tier
 
-🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-07 · [zcode.z.ai](https://zcode.z.ai/en) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-10 · [zcode.z.ai](https://zcode.z.ai/en) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 
@@ -20,7 +20,7 @@ A desktop coding agent with a no-cost Start Plan that new users can claim after 
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="glm-5.3-flash">[`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/)</span>, <span data-model-family="glm-5-turbo">[`glm-5-turbo`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5-turbo/)</span>, <span data-model-family="glm-5.3">[`glm-5.3`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3/)</span>, <span data-model-family="glm-5.4">[`glm-5.4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/)</span></span>
+<span data-model-sort-inline><span data-model-family="glm-5.4">[`glm-5.4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/)</span>, <span data-model-family="glm-5.3-flash">[`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/)</span>, <span data-model-family="glm-5-turbo">[`glm-5-turbo`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5-turbo/)</span>, <span data-model-family="glm-5.3">[`glm-5.3`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3/)</span></span>
 
 ## Limits, in the vendor's words
 

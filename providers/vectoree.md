@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Vectoree free tier: limits, free models, verified 2026-12-07'
+title: 'Vectoree free tier: limits, free models, verified 2026-12-10'
 description: Welcome credit for an OpenAI-compatible gateway. Sign up and create a project to start onboarding. The gateway bills later model calls from the organization's wallet at the applicable model prices.
 permalink: /providers/vectoree/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: Vectoree
 ---
 
@@ -11,7 +11,7 @@ crumb: Vectoree
 
 # Vectoree free tier
 
-🎁 Trials (no card when possible) · no card · provisional — added on 2026-11-30, a regular row from the first probe it passes on or after 2026-12-14 · **live** — last verified by a probe on 2026-12-07 · [vectoree.ai](https://vectoree.ai/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · provisional — added on 2026-11-30, a regular row from the first probe it passes on or after 2026-12-14 · **live** — last verified by a probe on 2026-12-10 · [vectoree.ai](https://vectoree.ai/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

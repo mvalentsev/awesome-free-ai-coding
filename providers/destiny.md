@@ -3,7 +3,7 @@ layout: default
 title: 'Destiny free tier: limits, free models, verified 2026-12-07'
 description: Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories. Requires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The optional "no-card 14-day Pro trial" returns to…
 permalink: /providers/destiny/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: Destiny
 ---
 
@@ -11,7 +11,7 @@ crumb: Destiny
 
 # Destiny free tier
 
-🤖 Coding agents & CLIs · no card · provisional — added on 2026-11-30, a regular row from the first probe it passes on or after 2026-12-14 · **live** — last verified by a probe on 2026-12-07 · [nandai.org](https://nandai.org/ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · provisional — added on 2026-11-30, a regular row from the first probe it passes on or after 2026-12-14 · **live** — last verified by a probe on 2026-12-07; the probe since has not found that evidence, and 3 misses in a row archive the row · [nandai.org](https://nandai.org/ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

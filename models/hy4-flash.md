@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'hy4-flash free: 2 providers, limits and ids, provider probes 2026-12-07'
+title: 'hy4-flash free: 2 providers, limits and ids, provider probes 2026-12-10'
 description: hy4-flash is served free by opencode and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/hy4-flash/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: hy4-flash
 ---
 
@@ -11,7 +11,7 @@ crumb: hy4-flash
 
 # Where hy4-flash is free
 
-**2 rows on the list serve `hy4-flash` free:** opencode and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-07; their offers are rechecked twice a week.
+**2 rows on the list serve `hy4-flash` free:** opencode and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-10; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: hy4-flash
 
 ### [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-07 · listed since 2026-12-01
+🤖 Coding agents & CLIs · no card · last probe 2026-12-10 · listed since 2026-12-01
 
 Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK
 
@@ -38,7 +38,7 @@ Free models work only inside OpenCode; other clients receive `403 FreeTierError:
 
 ### [BeatAPI (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-07 · listed since 2026-12-03
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-12-03
 
 A no-top-up API for free text-model variants
 

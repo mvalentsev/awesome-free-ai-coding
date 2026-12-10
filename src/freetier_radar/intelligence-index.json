@@ -1,5 +1,5 @@
 {
-  "read_on": "2026-12-07",
+  "read_on": "2026-12-10",
   "source": "https://artificialanalysis.ai/leaderboards/models",
   "version": "5.0.2",
   "top": {
@@ -7,7 +7,7 @@
     "name": "Claude Fable 5.2 (Max, Default Fallback)",
     "index": 64.8
   },
-  "median": 29.8,
+  "median": 30.2,
   "families": {
     "command-a-plus": {
       "slug": "command-a-plus",
@@ -47,6 +47,11 @@
     "glm-5.3-flash": {
       "slug": "glm-5-3-flash",
       "index": 27.7,
+      "estimated": false
+    },
+    "glm-5.4": {
+      "slug": "glm-5-4",
+      "index": 41.7,
       "estimated": false
     },
     "gpt-6-luna": {
@@ -289,7 +294,7 @@
     },
     "qwen3.6-35b-a3b": {
       "slug": "qwen3-6-35b-a3b",
-      "reason": "unscored"
+      "reason": "deprecated"
     },
     "qwen3.6-plus": {
       "slug": "qwen3-6-plus",

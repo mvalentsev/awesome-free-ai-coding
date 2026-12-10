@@ -898,22 +898,6 @@
         }
       }
     },
-    "simplellm": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "SimpleLLM",
-      "options": {
-        "baseURL": "https://api.simplellm.eu/v1",
-        "apiKey": "{env:SIMPLELLM_API_KEY}"
-      },
-      "models": {
-        "free-gemma-4-E4B": {
-          "name": "free-gemma-4-E4B"
-        },
-        "free-Llama-3.1-8B-Instruct": {
-          "name": "free-Llama-3.1-8B-Instruct"
-        }
-      }
-    },
     "blockrun": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "BlockRun (free models)",
@@ -1717,19 +1701,6 @@
       "models": {
         "jzs-max-3.0": {
           "name": "jzs-max-3.0 (requires $1.5 top-up; requires a balance of at least $10; until 2027-01-31)"
-        }
-      }
-    },
-    "crowllm": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "CrowLLM (free models)",
-      "options": {
-        "baseURL": "https://crowllm.com/v1",
-        "apiKey": "{env:CROWLLM_API_KEY}"
-      },
-      "models": {
-        "gemma-4-31b-it:free": {
-          "name": "gemma-4-31b-it:free"
         }
       }
     },

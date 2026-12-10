@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'HeyDeer free tier: limits, free models, verified 2026-12-07'
+title: 'HeyDeer free tier: limits, free models, verified 2026-12-10'
 description: AI reviews of GitHub pull requests and local Git changes with bundled Free workspace credits, including private repositories. Sign in with GitHub and select a workspace. Local reviews draw from the same balance, including for public repositories. Separately, "Reviews of public repositories are…
 permalink: /providers/heydeer/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: HeyDeer
 ---
 
@@ -11,7 +11,7 @@ crumb: HeyDeer
 
 # HeyDeer free tier
 
-🤖 Coding agents & CLIs · no card · provisional — added on 2026-12-07, a regular row from the first probe it passes on or after 2026-12-21 · **live** — last verified by a probe on 2026-12-07 · [heydeer.ai](https://heydeer.ai/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · provisional — added on 2026-12-07, a regular row from the first probe it passes on or after 2026-12-21 · **live** — last verified by a probe on 2026-12-10 · [heydeer.ai](https://heydeer.ai/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

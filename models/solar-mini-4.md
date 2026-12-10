@@ -3,7 +3,7 @@ layout: default
 title: 'solar-mini-4 free: 2 providers, limits and ids, provider probes 2026-12-04 or later'
 description: solar-mini-4 is served free by Freebuff and Nous Portal (Hermes Agent). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/solar-mini-4/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: solar-mini-4
 ---
 
@@ -19,7 +19,7 @@ crumb: solar-mini-4
 
 ### [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/)
 
-🤖 Coding agents & CLIs · no card · Unmetered offer · last probe 2026-12-07 · listed since 2026-10-10
+🤖 Coding agents & CLIs · no card · Unmetered offer · last probe 2026-12-10 · listed since 2026-10-10
 
 Ad-funded coding agent for CLI, desktop, web, cloud and chat, with daily regional allowances and conditional free-session access
 

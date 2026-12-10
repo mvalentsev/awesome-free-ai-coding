@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Google Antigravity free tier: limits, free models, verified 2026-12-07'
+title: 'Google Antigravity free tier: limits, free models, verified 2026-12-10'
 description: 'Google''s agent-first app, IDE and CLI with a $0 Individual plan. Free models: gemini-4-hydrogen. Follow the Free & Google AI Plus column of the model table. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity.'
 permalink: /providers/antigravity/
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-10
 crumb: Google Antigravity
 ---
 
@@ -11,7 +11,7 @@ crumb: Google Antigravity
 
 # Google Antigravity free tier
 
-🤖 Coding agents & CLIs · no card · not offered in mainland China, Russia, Iran and 19 more places · **live** — last verified by a probe on 2026-12-07 · [antigravity.google](https://antigravity.google) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · not offered in mainland China, Russia, Iran and 19 more places · **live** — last verified by a probe on 2026-12-10 · [antigravity.google](https://antigravity.google) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

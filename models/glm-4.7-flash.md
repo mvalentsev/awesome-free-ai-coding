@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'glm-4.7-flash free: 5 providers, limits and ids, provider probes 2026-12-07'
+title: 'glm-4.7-flash free: 5 providers, limits and ids, provider probes 2026-12-10'
 description: glm-4.7-flash is served free by AIHubMix (free models), Z.ai (Zhipu GLM), Kiosapi.id, NovAI and MegaNova. Free usage is subject to the access conditions below. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-4.7-flash/
 last_modified_at: 2026-12-10
@@ -11,7 +11,7 @@ crumb: glm-4.7-flash
 
 # Where glm-4.7-flash is free
 
-**5 rows on the list serve `glm-4.7-flash` free:** AIHubMix (free models), Z.ai (Zhipu GLM), Kiosapi.id, NovAI and MegaNova. Free usage is subject to the access conditions below. The providers' last scheduled probes were on 2026-12-07; their offers are rechecked twice a week.
+**5 rows on the list serve `glm-4.7-flash` free:** AIHubMix (free models), Z.ai (Zhipu GLM), Kiosapi.id, NovAI and MegaNova. Free usage is subject to the access conditions below. The providers' last scheduled probes were on 2026-12-10; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: glm-4.7-flash
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-07 · listed since 2026-09-24
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-09-24
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
@@ -40,7 +40,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 ### [Z.ai (Zhipu GLM)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zai-glm/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-07 · listed since 2026-07-27
+🔌 LLM APIs with free tier · no card · last probe 2026-12-10 · listed since 2026-07-27
 
 GLM Flash models free on the API, vision included (OpenAI-compatible at api.z.ai/api/paas/v4)
 
@@ -61,7 +61,7 @@ GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash have free input and output price
 
 ### [Kiosapi.id](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kiosapi-id/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-07 · listed since 2026-11-16
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-11-16
 
 Indonesian OpenAI-compatible gateway from PT Mura Teras Kreatif with a daily free allowance on selected open models, independent of its prepaid models
 
@@ -82,7 +82,7 @@ A verified email is required. Free requests do not spend prepaid credit and need
 
 ### [NovAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/novai/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-07 · listed since 2026-11-05
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-11-05
 
 Hong Kong OpenAI-compatible gateway with a recurring free allowance on selected text and vision models, separate from its signup credit
 
@@ -107,7 +107,7 @@ The daily allowance is shared across free chat, image and video models; media ke
 
 ### [MegaNova](https://mvalentsev.github.io/awesome-free-ai-coding/providers/meganova/)
 
-🧭 Aggregators (one key, many providers) · not offered in Hong Kong, Venezuela, Azerbaijan and 40 more places · last probe 2026-12-07 · listed since 2026-10-01
+🧭 Aggregators (one key, many providers) · not offered in Hong Kong, Venezuela, Azerbaijan and 40 more places · last probe 2026-12-10 · listed since 2026-10-01
 
 OpenAI-compatible gateway with daily free model quotas: no-card Tier 1, plus additional free access after a one-time deposit
 
@@ -133,6 +133,7 @@ Tier 1 registration needs no card. A $1 deposit unlocks Tier 2's separate per-mo
 
 ## Related models
 
+- [`glm-5.4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/) — free at AIHubMix (free models) and ZCode (Z.ai)
 - [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/) — free at NVIDIA NIM (build.nvidia.com), AIHubMix (free models), AMD Radeon Cloud Token Factory, ZCode (Z.ai), FreeInference (Harvard SEAS), OrcaRouter (free models) and BeatAPI (free models)
 - [`glm-4.6`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.6/) — free at AIHubMix (free models)
 - [`glm-4.6v-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.6v-flash/) — free at Z.ai (Zhipu GLM) and NovAI
@@ -142,7 +143,6 @@ Tier 1 registration needs no card. A $1 deposit unlocks Tier 2's separate per-mo
 - [`glm-5.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.1/) — free at AIHubMix (free models) and Alibaba Cloud Model Studio (DashScope, international)
 - [`glm-5.2`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.2/) — free at AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international), Regolo AI and AtomCode
 - [`glm-5.3`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3/) — free at AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international) and ZCode (Z.ai)
-- [`glm-5.4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/) — free at AIHubMix (free models) and ZCode (Z.ai)
 
 ---
 

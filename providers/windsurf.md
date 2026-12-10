@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Devin Desktop (formerly Windsurf) free tier: limits, free models, verified 2026-12-07'
+title: 'Devin Desktop (formerly Windsurf) free tier: limits, free models, verified 2026-12-10'
 description: 'Free plan of Cognition''s desktop and terminal coding agents, alongside its paid plans. Free models: swe-1.6. Windsurf is now Devin Desktop. Free models do not consume the plan''s usage quota. Metered models consume daily and weekly token budgets; Free must wait for a reset after either allowance is…'
 permalink: /providers/windsurf/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: Devin Desktop (formerly Windsurf)
 ---
 
@@ -11,7 +11,7 @@ crumb: Devin Desktop (formerly Windsurf)
 
 # Devin Desktop (formerly Windsurf) free tier
 
-🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-07 · [devin.ai](https://devin.ai/desktop) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-10 · [devin.ai](https://devin.ai/desktop) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

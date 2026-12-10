@@ -5,8 +5,22 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-10T09:44:34Z</updated>
+  <updated>2026-12-10T21:05:03Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/crowllm/20261210T210503Z</id>
+    <title>Archived: CrowLLM (free models)</title>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/"/>
+    <updated>2026-12-10T21:05:03Z</updated>
+    <summary type="text">3 failed probes in a row, last passed 2026-11-30</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/simplellm/20261210T210503Z</id>
+    <title>Archived: SimpleLLM</title>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/simplellm/"/>
+    <updated>2026-12-10T21:05:03Z</updated>
+    <summary type="text">3 failed probes in a row, last passed 2026-11-30</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/myspec/20261210T094434Z</id>
     <title>Added: MySpec</title>
@@ -342,19 +356,5 @@
     <link rel="alternate" href="https://kilo.ai"/>
     <updated>2026-11-27T08:51:02Z</updated>
     <summary type="text">added particle-1 · free models: nemotron-3-ultra, north-mini-code, nemotron-3.5-lightning, dots-3-note, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, flint-v1.0, ernie-5.5-flash-preview, beam-1.0, particle-1</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/openrouter-free/20261127T085102Z</id>
-    <title>Free models changed: OpenRouter (free models)</title>
-    <link rel="alternate" href="https://openrouter.ai"/>
-    <updated>2026-11-27T08:51:02Z</updated>
-    <summary type="text">added particle-1 · free models: nemotron-3-ultra, gemma-4-31b, gemma-4-26b-a4b, north-mini-code, nemotron-3.5-lightning, dots-3-note, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, flint-v1.0, ernie-5.5-flash-preview, particle-1</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/llm7/20261126T153113Z</id>
-    <title>Archived: LLM7.io</title>
-    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/llm7/"/>
-    <updated>2026-11-26T15:31:13Z</updated>
-    <summary type="text">3 failed probes in a row, last passed 2026-11-16</summary>
   </entry>
 </feed>

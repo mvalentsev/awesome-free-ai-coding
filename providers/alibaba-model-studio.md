@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Alibaba Cloud Model Studio (DashScope, international) free tier: limits, free models, verified 2026-12-07'
+title: 'Alibaba Cloud Model Studio (DashScope, international) free tier: limits, free models, verified 2026-12-10'
 description: 'Model-specific free token grants in Singapore, typically one million tokens valid for 90 days; some models retain only previously issued allowances; OpenAI-compatible. Free models: qwen3.8-flash, deepseek-v4-pro, deepseek-v4-flash, deepseek-v4.1-flash, glm-5.1, glm-5.2 and 22 more. Free token…'
 permalink: /providers/alibaba-model-studio/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: Alibaba Cloud Model Studio (DashScope, international)
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # Alibaba Cloud Model Studio (DashScope, international) free tier
 
-🔌 LLM APIs with free tier · no card · not offered in mainland China · **live** — last verified by a probe on 2026-12-07 · [alibabacloud.com](https://www.alibabacloud.com/en/product/modelstudio) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · not offered in mainland China · **live** — last verified by a probe on 2026-12-10 · [alibabacloud.com](https://www.alibabacloud.com/en/product/modelstudio) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

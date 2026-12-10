@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'gemini-4-hydrogen free: 2 providers, limits and ids, provider probes 2026-12-07'
+title: 'gemini-4-hydrogen free: 2 providers, limits and ids, provider probes 2026-12-10'
 description: gemini-4-hydrogen is served free by Google AI Studio (Gemini API) and Google Antigravity. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemini-4-hydrogen/
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-10
 crumb: gemini-4-hydrogen
 ---
 
@@ -11,7 +11,7 @@ crumb: gemini-4-hydrogen
 
 # Where gemini-4-hydrogen is free
 
-**2 rows on the list serve `gemini-4-hydrogen` free:** Google AI Studio (Gemini API) and Google Antigravity. None asks for a card. The providers' last scheduled probes were on 2026-12-07; their offers are rechecked twice a week.
+**2 rows on the list serve `gemini-4-hydrogen` free:** Google AI Studio (Gemini API) and Google Antigravity. None asks for a card. The providers' last scheduled probes were on 2026-12-10; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: gemini-4-hydrogen
 
 ### [Google AI Studio (Gemini API)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/google-ai-studio/)
 
-🔌 LLM APIs with free tier · no card · not offered in mainland China, Russia, Hong Kong and 12 more places · last probe 2026-12-07 · listed since 2026-11-26
+🔌 LLM APIs with free tier · no card · not offered in mainland China, Russia, Hong Kong and 12 more places · last probe 2026-12-10 · listed since 2026-11-26
 
 Free tier on the Gemini API, priced model by model rather than as one account quota
 
@@ -39,7 +39,7 @@ Free eligibility is priced per model. The current Flash, Flash-Lite and Gemma ro
 
 ### [Google Antigravity](https://mvalentsev.github.io/awesome-free-ai-coding/providers/antigravity/)
 
-🤖 Coding agents & CLIs · no card · not offered in mainland China, Russia, Iran and 19 more places · last probe 2026-12-07 · listed since 2026-12-08
+🤖 Coding agents & CLIs · no card · not offered in mainland China, Russia, Iran and 19 more places · last probe 2026-12-10 · listed since 2026-12-08
 
 Google's agent-first app, IDE and CLI with a $0 Individual plan
 

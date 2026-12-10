@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'sage-s2.1-flash free: 1 provider, limits and ids, provider probes 2026-12-07'
+title: 'sage-s2.1-flash free: 1 provider, limits and ids, provider probes 2026-12-10'
 description: sage-s2.1-flash is served free by LLMTR. It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/sage-s2.1-flash/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: sage-s2.1-flash
 ---
 
@@ -11,7 +11,7 @@ crumb: sage-s2.1-flash
 
 # Where sage-s2.1-flash is free
 
-**One row on the list serves `sage-s2.1-flash` free:** LLMTR. It asks for no card. The provider's last scheduled probe was on 2026-12-07; its offer is rechecked twice a week.
+**One row on the list serves `sage-s2.1-flash` free:** LLMTR. It asks for no card. The provider's last scheduled probe was on 2026-12-10; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: sage-s2.1-flash
 
 ### [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-07 · listed since 2026-12-03
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-12-03
 
 Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up
 

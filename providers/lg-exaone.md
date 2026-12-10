@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'LG AI Research EXAONE free tier: limits, free models, verified 2026-12-07'
+title: 'LG AI Research EXAONE free tier: limits, free models, verified 2026-12-10'
 description: 'Free non-commercial API from LG AI Research. Free models: k-exaone-2.5. Sign in and create an API key. The rate-limit docs describe response headers and a higher daily limit for users who opt in to data use for training. They do not publish a plan-wide numeric cap or a free end date.'
 permalink: /providers/lg-exaone/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: LG AI Research EXAONE
 ---
 
@@ -11,7 +11,7 @@ crumb: LG AI Research EXAONE
 
 # LG AI Research EXAONE free tier
 
-🔌 LLM APIs with free tier · no card · provisional — added on 2026-11-30, a regular row from the first probe it passes on or after 2026-12-14 · **live** — last verified by a probe on 2026-12-07 · [docs.exaone.ai](https://docs.exaone.ai/en/docs/overview) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · provisional — added on 2026-11-30, a regular row from the first probe it passes on or after 2026-12-14 · **live** — last verified by a probe on 2026-12-10 · [docs.exaone.ai](https://docs.exaone.ai/en/docs/overview) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

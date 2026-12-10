@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'AMD Radeon Cloud Token Factory free tier: limits, free models, verified 2026-12-07'
+title: 'AMD Radeon Cloud Token Factory free tier: limits, free models, verified 2026-12-10'
 description: 'Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance. Free models: deepseek-v4-flash-0731, deepseek-v4.1-flash-1017, gemma-4-31b, glm-5.3-flash, mimo-v2.6-flash, minicpm5-2b and 3 more. China-site AMD AI Developer Program account and API key required…'
 permalink: /providers/amd-token-factory/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: AMD Radeon Cloud Token Factory
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # AMD Radeon Cloud Token Factory free tier
 
-🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-07 · [developer.amd.com.cn](https://developer.amd.com.cn/login?source=bjOVsdlfc) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-10 · [developer.amd.com.cn](https://developer.amd.com.cn/login?source=bjOVsdlfc) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 
