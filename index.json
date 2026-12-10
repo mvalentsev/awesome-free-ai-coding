@@ -18515,7 +18515,7 @@
       ],
       "card_required": false,
       "offering": "Free OpenAI-compatible API access to Merkium's own listed models",
-      "limits": "30 requests/minute; 1 request/rolling 2 seconds per key\n\nSign in and create a free API key in the Console; no card or billing step. The spacing limit applies to each step of a tool-call round trip. Honor Retry-After on HTTP 429. The pricing docs describe the listed Free models as permanently free. The public terms page is a review draft without an effective date.",
+      "limits": "30 requests/minute; 1 request/rolling 2 seconds per key\n\nSign in and create a free API key in the Console; no card or billing step. The spacing limit applies to each step of a tool-call round trip. Honor Retry-After on HTTP 429. The pricing docs list legacy models as free. The operator reports a smaller live catalog. The public terms page is a review draft without an effective date.",
       "quotas": [
         {
           "amount": 30.0,
@@ -18584,7 +18584,7 @@
           "pluto-1.1-flash",
           "pluto-1.1-pro"
         ],
-        "note": "Create a key in the Console API tab. Set the OpenAI-compatible base URL verbatim and use /chat/completions for chat, streaming and tool calls. Use the same key to check the current callable IDs in /models."
+        "note": "Create a key in the Console API tab. Set the OpenAI-compatible base URL verbatim and use /chat/completions for chat, streaming and tool calls. Use the same key to check /models before selecting a legacy ID. The operator confirmed ganymede-1.1 on the Free API."
       },
       "data_use": {
         "trains": "no",
@@ -18648,7 +18648,7 @@
           "pluto-1.1-pro"
         ],
         "what": "Free OpenAI-compatible API access to Merkium's own listed models",
-        "limits": "30 requests/minute; 1 request/rolling 2 seconds per key\n\nSign in and create a free API key in the Console; no card or billing step. The spacing limit applies to each step of a tool-call round trip. Honor Retry-After on HTTP 429. The pricing docs describe the listed Free models as permanently free. The public terms page is a review draft without an effective date.",
+        "limits": "30 requests/minute; 1 request/rolling 2 seconds per key\n\nSign in and create a free API key in the Console; no card or billing step. The spacing limit applies to each step of a tool-call round trip. Honor Retry-After on HTTP 429. The pricing docs list legacy models as free. The operator reports a smaller live catalog. The public terms page is a review draft without an effective date.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -21722,7 +21722,7 @@
       ],
       "card_required": false,
       "offering": "OpenAI-compatible gateway with a recurring Free token pool for the models included in its base plan.",
-      "limits": "50,000,000 tokens/month; 30 requests/minute per account\n\nManual claim: 5,000,000 tokens/day per account\n\nSign in, create a key and claim the daily allocation in the console. Calls draw from the shared pool, subject to its monthly cap. The catalog publishes separate metered rates. The terms say request payloads and completions are retained \"for a rolling 30-day window\". The documentation also advertises a Claude request quota whose interaction with the shared pool is unclear.",
+      "limits": "50,000,000 tokens/month; 30 requests/minute per account\n\nManual claim: 5,000,000 tokens/day per account\n\nSign in, create a key and claim the daily allocation in the console. Calls draw from the shared pool, subject to its monthly cap. The catalog publishes separate metered rates. The terms say request payloads and completions are retained \"for a rolling 30-day window\". The site lists both a Fable-specific request cap and a shared frontier pool. Check your console before using frontier models.",
       "quotas": [
         {
           "amount": 50000000.0,
@@ -21807,7 +21807,7 @@
           "gpt-6-luna"
         ],
         "what": "OpenAI-compatible gateway with a recurring Free token pool for the models included in its base plan.",
-        "limits": "50,000,000 tokens/month; 30 requests/minute per account\n\nManual claim: 5,000,000 tokens/day per account\n\nSign in, create a key and claim the daily allocation in the console. Calls draw from the shared pool, subject to its monthly cap. The catalog publishes separate metered rates. The terms say request payloads and completions are retained \"for a rolling 30-day window\". The documentation also advertises a Claude request quota whose interaction with the shared pool is unclear.",
+        "limits": "50,000,000 tokens/month; 30 requests/minute per account\n\nManual claim: 5,000,000 tokens/day per account\n\nSign in, create a key and claim the daily allocation in the console. Calls draw from the shared pool, subject to its monthly cap. The catalog publishes separate metered rates. The terms say request payloads and completions are retained \"for a rolling 30-day window\". The site lists both a Fable-specific request cap and a shared frontier pool. Check your console before using frontier models.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -21824,7 +21824,7 @@
       "id": "myspec",
       "name": "MySpec",
       "category": "agent-cli",
-      "url": "https://myspec.dev/?utm_source=github&utm_medium=referral&utm_campaign=github-awesome-free-ai-coding",
+      "url": "https://myspec.dev/",
       "source_urls": [
         "https://docs.myspec.dev/guides/usage-and-limits/",
         "https://docs.myspec.dev/mcp/local-server/"

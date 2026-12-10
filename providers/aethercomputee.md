@@ -3,7 +3,7 @@ layout: default
 title: 'AetherComputee free tier: limits, free models, verified 2026-12-07'
 description: OpenAI-compatible gateway with a recurring Free token pool for the models included in its base plan. Sign in, create a key and claim the daily allocation in the console. Calls draw from the shared pool, subject to its monthly cap. The catalog publishes separate metered rates. The terms say request…
 permalink: /providers/aethercomputee/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: AetherComputee
 ---
 
@@ -27,7 +27,7 @@ The free offer is a budget for model usage across the catalog. See Limits for it
 
 Manual claim: 5,000,000 tokens/day per account
 
-Sign in, create a key and claim the daily allocation in the console. Calls draw from the shared pool, subject to its monthly cap. The catalog publishes separate metered rates. The terms say request payloads and completions are retained "for a rolling 30-day window". The documentation also advertises a Claude request quota whose interaction with the shared pool is unclear.
+Sign in, create a key and claim the daily allocation in the console. Calls draw from the shared pool, subject to its monthly cap. The catalog publishes separate metered rates. The terms say request payloads and completions are retained "for a rolling 30-day window". The site lists both a Fable-specific request cap and a shared frontier pool. Check your console before using frontier models.
 
 ## Where it is offered
 

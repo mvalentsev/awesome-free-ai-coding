@@ -232,16 +232,24 @@ def family_names(family: str, model_id: str) -> bool:
     render reading an id's tier, freetier-check and freetier-bars asking which
     ids a row's column already names. A substring of the squashed id, so
     `glm-5.3` also names a `glm-5.3-flash` id — give a family the most
-    specific name the lane serves — and see names_family for a
+    specific name the lane serves. Numeric endings keep distinct releases
+    separate, while dated snapshots and size suffixes stay in the family. See names_family for a
     mixture-of-experts name without its active parameters."""
+    if family[-1:].isdigit() and _id_squash(family) in _id_squash(model_id):
+        # Keep individual version components when comparing numeric endings.
+        # A snapshot date or a parameter count can follow an otherwise exact ID.
+        components = _id_squash(family)
+        spelling = r"[\s_.-]*".join(map(re.escape, components))
+        continuation = r"(?!\d|\.\d|[-_]\d{1,3}(?![a-z0-9]))"
+        return re.search(spelling + continuation, model_id.casefold()) is not None
     return names_family(family, _id_squash(model_id), _id_squash)
 
 
 def id_family(families: Iterable[str], model_id: str) -> str | None:
     """The family an id is, among a row's families: the most specific one that
     names it. A family names every id it is a substring of, so where a row
-    carries glm-5 beside glm-5.2, coding-glm-5.2-free names both and is
-    glm-5.2's. Whose id it is — on a model page, for a tier, for the probe — is
+    carries glm-5.3 beside glm-5.3-flash, an ID ending in glm-5.3-flash
+    belongs to the latter. Whose id it is — on a model page, for a tier, for the probe — is
     decided here."""
     named = [f for f in families if family_names(f, model_id)]
     return max(named, key=lambda f: len(_id_squash(f)), default=None)

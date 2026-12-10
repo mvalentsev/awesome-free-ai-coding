@@ -140,6 +140,16 @@ def test_an_id_no_family_names_is_due_two_weeks_after_it_arrived():
     assert [w.due_on <= TODAY for w in rows] == [True, False]
 
 
+def test_numeric_releases_do_not_inherit_the_parent_family():
+    releases = ["v/big-1.2-free", "v/big-1-2:free", "v/big-10-free"]
+    controls = ["v/big-1-20260924", "v/big-1-32b", "v/big-1-free"]
+    row = _gateway(model_ids=releases + controls)
+    assert {w.model_id for w in waiting([row], {}, TODAY)} == set(releases)
+    dated = make(id="peer", models=[{"family": "qwen3.8"}],
+                 api={"base_url": "https://p.ai/v1", "model_ids": ["qwen-3.8-27b"]})
+    assert waiting([dated], {}, TODAY) == []
+
+
 def test_an_id_the_history_has_not_seen_arrives_today():
     rows = waiting([_gateway(model_ids=["v/big-1:free", "v/new-2:free"])], {}, TODAY)
     assert [(w.model_id, w.since) for w in rows] == [("v/new-2:free", TODAY)]

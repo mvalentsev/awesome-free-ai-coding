@@ -126,7 +126,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[HeyDeer](https://heydeer.ai/)** 🧪 — AI reviews of GitHub pull requests and local Git changes with bundled Free workspace credits, including private repositories.<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/heydeer/)</sub>
 - **[Sourcery](https://www.sourcery.ai)** — AI pull-request reviews, security checks and suggested fixes for public repositories, with a separate no-card trial for private repositories<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/sourcery/)</sub>
 - **[Codacy](https://www.codacy.com)** — AI pull-request reviews for public open-source GitHub repositories, with a separate no-card trial for private repositories<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codacy/)</sub>
-- **[MySpec](https://myspec.dev/?utm_source=github&utm_medium=referral&utm_campaign=github-awesome-free-ai-coding)** 🧪 — Spec-driven AI software architect and MCP server (web app plus local stdio CLI) with bundled Free AI usage to draft four-file spec bundles for coding agents.<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/myspec/)</sub>
+- **[MySpec](https://myspec.dev/)** 🧪 — Spec-driven AI software architect and MCP server (web app plus local stdio CLI) with bundled Free AI usage to draft four-file spec bundles for coding agents.<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/myspec/)</sub>
 - **[Evot](https://evot.ai/)** 🧪 — Terminal coding agent with hosted inference<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/evot/)</sub>
 - **[CodeAnt AI](https://codeant.ai)** — CodeAnt Free includes AI pull-request reviews for existing repositories and access through the CLI and IDE, without a card.<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codeant/)</sub>
 
@@ -243,7 +243,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
-| `2026-12-10` | ➕ Added **[MySpec](https://myspec.dev/?utm_source=github&utm_medium=referral&utm_campaign=github-awesome-free-ai-coding)** | <sub>Spec-driven AI software architect and MCP server (web app plus local stdio CLI) with bundled Free AI usage to draft four-file spec bundles for coding agents.</sub> |
+| `2026-12-10` | ➕ Added **[MySpec](https://myspec.dev/)** | <sub>Spec-driven AI software architect and MCP server (web app plus local stdio CLI) with bundled Free AI usage to draft four-file spec bundles for coding agents.</sub> |
 | `2026-12-10` | 🔄 Free models changed **[AIHubMix (free models)](https://aihubmix.com)** | <sub>added glm-5.4</sub> |
 | `2026-12-10` | 🔄 Free models changed **[ZCode (Z.ai)](https://zcode.z.ai/en)** | <sub>added glm-5.4</sub> |
 | `2026-12-09` | 🔄 Free models changed **[Novita AI](https://novita.ai/)** | <sub>dropped apodex-1.1-mini</sub> |
