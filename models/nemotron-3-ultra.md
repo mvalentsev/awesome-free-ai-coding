@@ -3,7 +3,7 @@ layout: default
 title: 'nemotron-3-ultra free: 6 providers, limits and ids, provider probes 2026-12-07'
 description: nemotron-3-ultra is served free by OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models) and LLMTR. None asks for a card; Kilo Code answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe…
 permalink: /models/nemotron-3-ultra/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: nemotron-3-ultra
 ---
 
@@ -118,7 +118,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up
 
-- Limits, in the vendor's words: Nemotron Ultra and Qwen3.8 27B: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`
+- Limits, in the vendor's words: Nemotron Ultra and Qwen3.8 27B: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`
 
 <details markdown="block">
 <summary>Provider-wide limits</summary>

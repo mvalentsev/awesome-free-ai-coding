@@ -67,11 +67,7 @@ DeepSeek V4.1 Flash Fast is the default at full access. At limited access the de
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
-- Limits, in the vendor's words: Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-kimi-k3-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`
-
-Coding routes: 5 requests/minute; 100 requests/day per account per model; for `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `coding-glm-5.2-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-glm-5.4-free`
-
-Coding routes: 5 requests/minute per account per model; for `coding-minimax-m2.5-free`
+- Limits, in the vendor's words: Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-flash-free`
 
 <details markdown="block">
 <summary>Provider-wide limits</summary>

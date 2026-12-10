@@ -133,6 +133,9 @@ def test_model_pages_separate_their_allowance_from_provider_and_other_model_limi
         limits='Shared provider conditions. ' * 10,
         api={'base_url': 'https://api.x.ai/v1', 'model_ids': ['alpha', 'beta']},
         quotas=[
+            {'amount': 5, 'unit': 'requests', 'period': 'minute', 'scope': 'account-model',
+             'label': 'Coding routes', 'model_ids': ['alpha', 'beta'],
+             'source': 'https://x.ai/models', 'quote': '5 requests per minute'},
             {'amount': 200, 'unit': 'requests', 'period': 'hour', 'scope': 'ip',
              'source': 'https://x.ai/limits', 'quote': '200 requests per hour'},
             {'amount': 20, 'unit': 'requests', 'period': 'day', 'scope': 'account-model',
@@ -145,6 +148,8 @@ def test_model_pages_separate_their_allowance_from_provider_and_other_model_limi
     for family, own, other in [('alpha', 'Alpha allowance', 'Beta allowance'),
                                ('beta', 'Beta allowance', 'Alpha allowance')]:
         page = build_model_page(family, [row], [], TODAY)
+        quota = next(line for line in page.splitlines() if 'Coding routes:' in line)
+        assert quota.endswith(f'for `{family}`')
         assert own in page and other not in page
         shared = page.split('<summary>Provider-wide limits</summary>', 1)[1].split('</details>', 1)[0]
         assert own not in shared

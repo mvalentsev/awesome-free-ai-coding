@@ -3,7 +3,7 @@ layout: default
 title: 'gpt-oss-20b free: 3 providers, limits and ids, provider probes 2026-12-07'
 description: gpt-oss-20b is served free by Groq, NVIDIA NIM (build.nvidia.com) and Regolo AI. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gpt-oss-20b/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: gpt-oss-20b
 ---
 
@@ -23,7 +23,7 @@ crumb: gpt-oss-20b
 
 Fast inference against a free plan Groq publishes as a per-model rate table
 
-- Limits, in the vendor's words: Coding models: 30 requests/minute; 1,000 requests/day; 8,000 tokens/minute; 200,000 tokens/day per organization per model; for `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`
+- Limits, in the vendor's words: Coding models: 30 requests/minute; 1,000 requests/day; 8,000 tokens/minute; 200,000 tokens/day per organization per model; for `openai/gpt-oss-20b`
 
 <details markdown="block">
 <summary>Provider-wide limits</summary>

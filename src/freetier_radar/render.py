@@ -2916,8 +2916,12 @@ def _model_row(e: Entry, family: str, events: list[Event]) -> list[str]:
         # First, as on the row's page: before a reader copies the base URL.
         out += [_notice_quote(e.api.notice), ""]
     from .quotas import quota_summary
-    model_quotas = [q for q in e.quotas if family in q.families
-                    or (q.model_ids and set(q.model_ids) & set(ids))]
+    model_quotas = []
+    for quota in e.quotas:
+        if family in quota.families:
+            model_quotas.append(quota.model_copy(update={"families": [family]}))
+        elif matching_ids := [mid for mid in quota.model_ids if mid in ids]:
+            model_quotas.append(quota.model_copy(update={"model_ids": matching_ids}))
     specific = quota_summary(e.model_copy(update={"quotas": model_quotas, "page_catalog": None}))
     shared = limits_text(e.model_copy(update={"quotas": [q for q in e.quotas if not q.subjects]}))
     if shared and len(families) > 1 and len(shared) > README_LIMITS_COLLAPSE:

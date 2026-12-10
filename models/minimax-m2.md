@@ -23,9 +23,7 @@ crumb: minimax-m2
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
-- Limits, in the vendor's words: Coding routes: 5 requests/minute per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-glm-4.6-free`
-
-Coding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `k2.6-code-preview-free`, `coding-minimax-m2.1-free`, `kimi-for-coding-free`, `coding-minimax-m2-free`
+- Limits, in the vendor's words: Coding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m2-free`
 
 <details markdown="block">
 <summary>Provider-wide limits</summary>
