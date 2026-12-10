@@ -13528,3 +13528,50 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 96
+- id: myspec
+  name: MySpec
+  category: agent-cli
+  url: https://myspec.dev/?utm_source=github&utm_medium=referral&utm_campaign=github-awesome-free-ai-coding
+  source_urls:
+  - https://docs.myspec.dev/guides/usage-and-limits/
+  - https://docs.myspec.dev/mcp/local-server/
+  card_required: false
+  offering: Spec-driven AI software architect and MCP server (web app plus local stdio
+    CLI) with bundled Free AI usage to draft four-file spec bundles for coding agents.
+  limits: Sign in to use the hosted architect. The open beta is for evaluation. After
+    beta, the advertised Free plan includes "20 projects, 100 spec files" per organization.
+    Deleting a project or file frees capacity. The plan also includes "20 public share
+    links / month". Check the organization's Usage page for its AI allowance.
+  quotas:
+  - unit: usage
+    scope: organization
+    state: unmetered
+    label: Open beta
+    quote: OPEN BETA - UNLIMITED AI
+    reviewed_on: '2026-12-10'
+  free_part: unnamed
+  models: []
+  data_use:
+    trains: unknown
+    quote: We never use Your Content to train or fine-tune AI or machine learning
+      models, and we use provider no-retention or zero-data-retention modes where
+      available.
+    url: https://myspec.dev/privacy
+  border:
+    left_out: []
+    'on': '2026-12-10'
+    source: https://myspec.dev/terms
+  probe:
+    type: page-keywords
+    endpoint: https://myspec.dev/
+    keywords:
+    - An AI Senior Architect that uncovers edge cases and drafts the 4-file spec bundle
+    - START ON FREE - NO CREDIT CARD REQUIRED
+    free_marker: ''
+    require_zero_price: false
+    machinery_keywords: []
+  first_seen: '2026-12-10'
+  last_verified: '2026-12-10'
+  probe_failures: 0
+  provisional: true
+  rank: 92

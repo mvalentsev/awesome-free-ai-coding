@@ -45,6 +45,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [HeyDeer](https://mvalentsev.github.io/awesome-free-ai-coding/providers/heydeer/) — verified 2026-12-07
 - [Sourcery](https://mvalentsev.github.io/awesome-free-ai-coding/providers/sourcery/) — verified 2026-12-07
 - [Codacy](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codacy/) — verified 2026-12-07
+- [MySpec](https://mvalentsev.github.io/awesome-free-ai-coding/providers/myspec/) — verified 2026-12-10
 - [Evot](https://mvalentsev.github.io/awesome-free-ai-coding/providers/evot/) — verified 2026-12-07
 - [CodeAnt AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codeant/) — verified 2026-12-07
 
