@@ -3,7 +3,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/hero-narrow.svg">
-  <img alt="awesome-free-ai-coding — 126 live offers, 121 need no card, 151 free models, 85 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
+  <img alt="awesome-free-ai-coding — 127 live offers, 122 need no card, 151 free models, 85 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
 </picture>
 
 [![pipeline](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml/badge.svg)](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml)
@@ -16,7 +16,7 @@
 
 > Live probes check every row against the vendor's API or pricing page twice a week. Ended offers move to the [Archive](#-archive); verified dates link to the evidence.
 
-🆕 **New this week:** [AetherComputee](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aethercomputee/) · [HeyDeer](https://mvalentsev.github.io/awesome-free-ai-coding/providers/heydeer/) · [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/) · [UncensoredLabs](https://mvalentsev.github.io/awesome-free-ai-coding/providers/uncensoredlabs/)
+🆕 **New this week:** [MySpec](https://mvalentsev.github.io/awesome-free-ai-coding/providers/myspec/) · [AetherComputee](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aethercomputee/) · [HeyDeer](https://mvalentsev.github.io/awesome-free-ai-coding/providers/heydeer/) · [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/) · [UncensoredLabs](https://mvalentsev.github.io/awesome-free-ai-coding/providers/uncensoredlabs/)
 
 ## 🚀 Start here
 
@@ -90,10 +90,10 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 ## 📋 The list
 
-<sub>**💳** — card required: 5 of 126 · **👁** — what you send may be used to train models · **🧪** — provisional for two weeks of probes · **verified** — latest probe date; opens limits, evidence and history</sub>
+<sub>**💳** — card required: 5 of 127 · **👁** — what you send may be used to train models · **🧪** — provisional for two weeks of probes · **verified** — latest probe date; opens limits, evidence and history</sub>
 
 ### 🤖 Coding agents & CLIs
-<sub>**33** live · not one of them asks for a card · sorted by how much work you can get done for free</sub>
+<sub>**34** live · not one of them asks for a card · sorted by how much work you can get done for free</sub>
 
 - **[GitHub Copilot Free](https://github.com/features/copilot)** 👁 — Free Copilot plan for individual developers in VS Code, JetBrains, Visual Studio and CLI; completions, limited chat and agent usage<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/github-copilot-free/)</sub>
 - **[opencode](https://opencode.ai)** 👁 — Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) · [`mimo-v2.6-flash`][] · [`nemotron-3.5-super-vl-120b-a12b`][] · [`nemotron-3.5-lightning`][] · `big-pickle` · [`deepseek-v4.1-flash`][] · [`flint-v1.0`](https://mvalentsev.github.io/awesome-free-ai-coding/models/flint-v1.0/) · [+1 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)</sub>
@@ -126,6 +126,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[HeyDeer](https://heydeer.ai/)** 🧪 — AI reviews of GitHub pull requests and local Git changes with bundled Free workspace credits, including private repositories.<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/heydeer/)</sub>
 - **[Sourcery](https://www.sourcery.ai)** — AI pull-request reviews, security checks and suggested fixes for public repositories, with a separate no-card trial for private repositories<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/sourcery/)</sub>
 - **[Codacy](https://www.codacy.com)** — AI pull-request reviews for public open-source GitHub repositories, with a separate no-card trial for private repositories<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codacy/)</sub>
+- **[MySpec](https://myspec.dev/?utm_source=github&utm_medium=referral&utm_campaign=github-awesome-free-ai-coding)** 🧪 — Spec-driven AI software architect and MCP server (web app plus local stdio CLI) with bundled Free AI usage to draft four-file spec bundles for coding agents.<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/myspec/)</sub>
 - **[Evot](https://evot.ai/)** 🧪 — Terminal coding agent with hosted inference<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/evot/)</sub>
 - **[CodeAnt AI](https://codeant.ai)** — CodeAnt Free includes AI pull-request reviews for existing repositories and access through the CLI and IDE, without a card.<br><sub>[verified 2026-12-07](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codeant/)</sub>
 
@@ -242,11 +243,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2026-12-10` | ➕ Added **[MySpec](https://myspec.dev/?utm_source=github&utm_medium=referral&utm_campaign=github-awesome-free-ai-coding)** | <sub>Spec-driven AI software architect and MCP server (web app plus local stdio CLI) with bundled Free AI usage to draft four-file spec bundles for coding agents.</sub> |
 | `2026-12-10` | 🔄 Free models changed **[AIHubMix (free models)](https://aihubmix.com)** | <sub>added glm-5.4</sub> |
 | `2026-12-10` | 🔄 Free models changed **[ZCode (Z.ai)](https://zcode.z.ai/en)** | <sub>added glm-5.4</sub> |
 | `2026-12-09` | 🔄 Free models changed **[Novita AI](https://novita.ai/)** | <sub>dropped apodex-1.1-mini</sub> |
 | `2026-12-08` | 🔄 Free models changed **[Kilo Code](https://kilo.ai)** | <sub>dropped dots-3-note, north-mini-code</sub> |
-| `2026-12-08` | 🔄 Free models changed **[OpenRouter (free models)](https://openrouter.ai)** | <sub>dropped dots-3-note, ernie-5.5-flash-preview, north-mini-code</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 
