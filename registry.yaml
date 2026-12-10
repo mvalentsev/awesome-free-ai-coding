@@ -3402,7 +3402,7 @@ entries:
     unit: requests
     period: minute
     scope: account-model
-    label: 100/day coding routes
+    label: Coding routes
     quote: 5 requests per minute
     read: catalog
     model_ids:
@@ -3423,7 +3423,7 @@ entries:
     unit: requests
     period: day
     scope: account-model
-    label: 100/day coding routes
+    label: Coding routes
     quote: 100 requests per day
     read: catalog
     model_ids:
@@ -3443,7 +3443,7 @@ entries:
     unit: tokens
     period: day
     scope: account-model
-    label: 100/day coding routes
+    label: Coding routes
     quote: 1 million tokens per day
     read: catalog
     model_ids:
@@ -3457,7 +3457,7 @@ entries:
     unit: tokens
     period: day
     scope: account-model
-    label: 100/day coding routes
+    label: Coding routes
     quote: daily token allowance of 1 million
     read: catalog
     model_ids:
@@ -3471,7 +3471,7 @@ entries:
     unit: tokens
     period: day
     scope: account-model
-    label: 100/day coding routes
+    label: Coding routes
     quote: 1 million free tokens per day
     read: catalog
     model_ids:
@@ -3481,7 +3481,7 @@ entries:
     unit: requests
     period: minute
     scope: account-model
-    label: 500/day coding routes
+    label: Coding routes
     quote: 5 requests per minute
     read: catalog
     model_ids:
@@ -3498,7 +3498,7 @@ entries:
     unit: requests
     period: day
     scope: account-model
-    label: 500/day coding routes
+    label: Coding routes
     quote: 500 requests per day
     read: catalog
     model_ids:
@@ -3511,7 +3511,7 @@ entries:
     unit: tokens
     period: day
     scope: account-model
-    label: 500/day coding routes
+    label: Coding routes
     quote: 1 million tokens per day
     read: catalog
     model_ids:
@@ -3521,7 +3521,7 @@ entries:
     unit: requests
     period: day
     scope: account-model
-    label: 100/day coding routes
+    label: Coding routes
     quote: 100 total requests per day
     read: catalog
     model_ids:
@@ -3531,7 +3531,7 @@ entries:
     unit: tokens
     period: day
     scope: account-model
-    label: 100/day coding routes
+    label: Coding routes
     quote: daily quota of 1 million tokens
     read: catalog
     model_ids:
@@ -3541,7 +3541,7 @@ entries:
     unit: tokens
     period: day
     scope: account-model
-    label: 500/day coding routes
+    label: Coding routes
     quote: daily usage quota of 1 million tokens
     read: catalog
     model_ids:
@@ -3551,7 +3551,7 @@ entries:
     unit: tokens
     period: day
     scope: account-model
-    label: 500/day coding routes
+    label: Coding routes
     quote: daily token allowance of 1 million
     read: catalog
     model_ids:
@@ -3562,7 +3562,7 @@ entries:
     unit: requests
     period: day
     scope: account-model
-    label: 500/day coding routes
+    label: Coding routes
     quote: 500 total requests per day
     read: catalog
     model_ids:
@@ -3575,7 +3575,7 @@ entries:
     unit: tokens
     period: day
     scope: account-model
-    label: 500/day coding routes
+    label: Coding routes
     quote: daily quota of 1 million tokens
     read: catalog
     model_ids:
@@ -3599,7 +3599,7 @@ entries:
       and sustained task execution.
     model_ids:
     - agents-a1-free
-    reviewed_on: '2026-11-26'
+    reviewed_on: '2026-12-10'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3615,7 +3615,7 @@ entries:
       reasoning and multimodal capabilities.
     model_ids:
     - intern-s2-free
-    reviewed_on: '2026-11-26'
+    reviewed_on: '2026-12-10'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3627,7 +3627,7 @@ entries:
       an accessible way to experience the capabilities of the Dots 3 architecture.
     model_ids:
     - dots-3-note-preview-free
-    reviewed_on: '2026-11-26'
+    reviewed_on: '2026-12-10'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3638,7 +3638,7 @@ entries:
       However, the developer advises against using this model for agentic coding tasks.
     model_ids:
     - lfm-2.5-2.6b-free
-    reviewed_on: '2026-11-26'
+    reviewed_on: '2026-12-10'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3654,7 +3654,7 @@ entries:
       and advanced reasoning.'
     model_ids:
     - nemotron-3.5-lightning-free
-    reviewed_on: '2026-11-26'
+    reviewed_on: '2026-12-10'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3666,7 +3666,7 @@ entries:
       multimodal comprehension tailored for complex enterprise workflows.
     model_ids:
     - nemotron-3-nano-omni-30b-a3b-reasoning-free
-    reviewed_on: '2026-11-26'
+    reviewed_on: '2026-12-10'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3678,7 +3678,7 @@ entries:
       is designed to support sophisticated reasoning and complex task orchestration.
     model_ids:
     - nemotron-3-ultra-550b-a55b-free
-    reviewed_on: '2026-11-26'
+    reviewed_on: '2026-12-10'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3690,7 +3690,7 @@ entries:
       is well-suited for handling complex developer workflows and large codebases.
     model_ids:
     - north-mini-code-free
-    reviewed_on: '2026-11-26'
+    reviewed_on: '2026-12-10'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3705,7 +3705,7 @@ entries:
       comparable to Claude Sonnet 4.5 while costing only about 3.5% as much.'
     model_ids:
     - mimo-v2-flash-free
-    reviewed_on: '2026-11-26'
+    reviewed_on: '2026-12-10'
   - unit: usage
     scope: unspecified
     label: Gemma 4 free routes
@@ -3717,7 +3717,7 @@ entries:
     read: catalog
     model_ids:
     - gemma-4-26b-a4b-it-free
-    reviewed_on: '2026-11-26'
+    reviewed_on: '2026-12-10'
   - unit: usage
     scope: unspecified
     label: Gemma 4 free routes
@@ -3729,7 +3729,7 @@ entries:
     read: catalog
     model_ids:
     - gemma-4-31b-it-free
-    reviewed_on: '2026-11-26'
+    reviewed_on: '2026-12-10'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3738,7 +3738,7 @@ entries:
     read: catalog
     model_ids:
     - particle-1-free
-    reviewed_on: '2026-11-26'
+    reviewed_on: '2026-12-10'
   - unit: usage
     scope: unspecified
     label: LFM3 free route
@@ -3749,9 +3749,10 @@ entries:
       featuring an expansive 256K-token context window.
     model_ids:
     - lfm-3-1.7b-free
-    reviewed_on: '2026-11-26'
+    reviewed_on: '2026-12-10'
   free_part: models
   models:
+  - family: glm-5.4
   - family: glm-5.3
     aa_model: glm-5-3
   - family: glm-5.3-flash
@@ -3853,6 +3854,8 @@ entries:
     - ernie-5.5-flash-preview-free
     - particle-1-free
     - lfm-3-1.7b-free
+    - flint-v1.1-free
+    - muse-ember-1.1-free
     model_bindings:
       intern-s2-free:
         family: intern-s2-preview-35b
@@ -3870,6 +3873,9 @@ entries:
         context_tokens: 1048576
         output_tokens: 943718
     ignored_ids:
+    - flint-latest-free
+    - happywan
+    - happywan-prime
     - qwen3.6-plus-preview-free
     - gpt-live-transcribe
     - jina-ocr-v1
@@ -3890,6 +3896,13 @@ entries:
     - k2.6-code-preview-free
     - lfm-2.5-2.6b-free
     - lfm-3-1.7b-free
+    free_since:
+    - id: flint-v1.1-free
+      'on': '2026-12-03'
+      source: https://aihubmix.com/models/flint-v1.0-free
+    - id: muse-ember-1.1-free
+      'on': '2026-12-09'
+      source: https://aihubmix.com/models/muse-ember-1.1-free
     anthropic_base_url: https://aihubmix.com
     codex:
       base_url: https://aihubmix.com/v1
@@ -9083,34 +9096,35 @@ entries:
     unit: tokens
     period: day
     scope: account-model
-    label: 'BigModel trial: GLM-5.4'
+    label: BigModel Start Plan
     condition: First 5 days only
     condition_quote: the trial lasts 5 days only
     quote: GLM-5.4 3 million tokens / day
     value_phrase: 3 million tokens / day
+    families:
+    - glm-5.4
     reviewed_on: '2026-11-26'
   - amount_from_quote: true
     unit: tokens
     period: day
     scope: account-model
-    label: 'BigModel trial: GLM-5.3-Flash'
+    label: BigModel Start Plan
     condition: First 5 days only
     condition_quote: the trial lasts 5 days only
     quote: GLM-5.3-Flash 5 million tokens / day
     value_phrase: 5 million tokens / day
+    families:
+    - glm-5.3-flash
     reviewed_on: '2026-11-26'
   free_part: models
   models:
+  - family: glm-5.4
   - family: glm-5.3
     aa_model: glm-5-3
   - family: glm-5-turbo
     aa_model: glm-5-turbo
   - family: glm-5.3-flash
     aa_model: glm-5-3-flash
-  newcomers:
-  - family: glm-5.4
-    'on': '2026-11-26'
-    source: https://zcode.z.ai/en/docs/configuration
   data_use:
     trains: 'no'
     quote: The Optimization Program is turned off by default. Before you actively
@@ -9128,9 +9142,8 @@ entries:
     type: page-keywords
     endpoint: https://zcode.z.ai/en/docs/configuration
     keywords:
-    - the trial lasts 5 days only
-    - GLM-5.4 3 million tokens / day
-    - GLM-5.3-Flash 5 million tokens / day
+    - New users can claim a Start Plan after signing in to ZCode
+    - It is free and meant for trying ZCode Agent in real projects
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []

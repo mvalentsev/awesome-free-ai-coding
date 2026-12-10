@@ -373,6 +373,12 @@
         },
         "lfm-3-1.7b-free": {
           "name": "lfm-3-1.7b-free"
+        },
+        "flint-v1.1-free": {
+          "name": "flint-v1.1-free"
+        },
+        "muse-ember-1.1-free": {
+          "name": "muse-ember-1.1-free"
         }
       }
     },

@@ -3,7 +3,7 @@ layout: default
 title: 'glm-4.6v-flash free: 2 providers, limits and ids, provider probes 2026-12-07'
 description: glm-4.6v-flash is served free by Z.ai (Zhipu GLM) and NovAI. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-4.6v-flash/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: glm-4.6v-flash
 ---
 
@@ -78,6 +78,7 @@ The daily allowance is shared across free chat, image and video models; media ke
 - [`glm-5.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.1/) — free at AIHubMix (free models) and Alibaba Cloud Model Studio (DashScope, international)
 - [`glm-5.2`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.2/) — free at AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international), Regolo AI and AtomCode
 - [`glm-5.3`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3/) — free at AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international) and ZCode (Z.ai)
+- [`glm-5.4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/) — free at AIHubMix (free models) and ZCode (Z.ai)
 
 ---
 

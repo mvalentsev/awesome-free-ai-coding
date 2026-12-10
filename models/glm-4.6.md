@@ -3,7 +3,7 @@ layout: default
 title: 'glm-4.6 free: 1 provider, limits and ids, provider probes 2026-12-07'
 description: glm-4.6 is served free by AIHubMix (free models). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-4.6/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: glm-4.6
 ---
 
@@ -23,11 +23,11 @@ crumb: glm-4.6
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
-- Limits, in the vendor's words: 500/day coding routes: 5 requests/minute; 500 requests/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`
+- Limits, in the vendor's words: Coding routes: 5 requests/minute; 500 requests/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`
 
-500/day coding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-glm-4.7-free`, `coding-glm-4.6-free`
+Coding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-glm-4.7-free`, `coding-glm-4.6-free`
 
-500/day coding routes: 5 requests/minute per account per model; for `k2.6-code-preview-free`, `coding-minimax-m2.1-free`, `kimi-for-coding-free`, `coding-minimax-m2-free`
+Coding routes: 5 requests/minute per account per model; for `k2.6-code-preview-free`, `coding-minimax-m2.1-free`, `kimi-for-coding-free`, `coding-minimax-m2-free`
 
 <details markdown="block">
 <summary>Provider-wide limits</summary>
@@ -53,6 +53,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 - [`glm-5.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.1/) — free at AIHubMix (free models) and Alibaba Cloud Model Studio (DashScope, international)
 - [`glm-5.2`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.2/) — free at AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international), Regolo AI and AtomCode
 - [`glm-5.3`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3/) — free at AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international) and ZCode (Z.ai)
+- [`glm-5.4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/) — free at AIHubMix (free models) and ZCode (Z.ai)
 
 ---
 

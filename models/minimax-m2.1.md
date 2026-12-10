@@ -3,7 +3,7 @@ layout: default
 title: 'minimax-m2.1 free: 2 providers, limits and ids, provider probes 2026-12-07'
 description: minimax-m2.1 is served free by Kiro and AIHubMix (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/minimax-m2.1/
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-10
 crumb: minimax-m2.1
 ---
 
@@ -41,9 +41,9 @@ Requires social login or AWS Builder ID. Credits do not roll over. Free requests
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
-- Limits, in the vendor's words: 500/day coding routes: 5 requests/minute per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-glm-4.6-free`
+- Limits, in the vendor's words: Coding routes: 5 requests/minute per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-glm-4.6-free`
 
-500/day coding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `k2.6-code-preview-free`, `coding-minimax-m2.1-free`, `kimi-for-coding-free`, `coding-minimax-m2-free`
+Coding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `k2.6-code-preview-free`, `coding-minimax-m2.1-free`, `kimi-for-coding-free`, `coding-minimax-m2-free`
 
 <details markdown="block">
 <summary>Provider-wide limits</summary>

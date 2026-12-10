@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09",
+  "generated": "2026-12-10",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -6522,14 +6522,14 @@
       ],
       "card_required": false,
       "offering": "OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients",
-      "limits": "100/day coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-kimi-k3-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\n500/day coding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `k2.6-code-preview-free`, `coding-minimax-m2.1-free`, `kimi-for-coding-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `dots-3-note-preview-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply to their named model IDs; the remaining routes have no numerical budget published. Request limits and campaign durations apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI advises against agentic coding with the listed LFM models.",
+      "limits": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-kimi-k3-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `k2.6-code-preview-free`, `coding-minimax-m2.1-free`, `kimi-for-coding-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `dots-3-note-preview-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply to their named model IDs; the remaining routes have no numerical budget published. Request limits and campaign durations apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI advises against agentic coding with the listed LFM models.",
       "quotas": [
         {
           "amount": 5.0,
           "unit": "requests",
           "period": "minute",
           "scope": "account-model",
-          "label": "100/day coding routes",
+          "label": "Coding routes",
           "source": "https://aihubmix.com/api/v1/models",
           "quote": "5 requests per minute",
           "read": "catalog",
@@ -6554,7 +6554,7 @@
           "unit": "requests",
           "period": "day",
           "scope": "account-model",
-          "label": "100/day coding routes",
+          "label": "Coding routes",
           "source": "https://aihubmix.com/api/v1/models",
           "quote": "100 requests per day",
           "read": "catalog",
@@ -6578,7 +6578,7 @@
           "unit": "tokens",
           "period": "day",
           "scope": "account-model",
-          "label": "100/day coding routes",
+          "label": "Coding routes",
           "source": "https://aihubmix.com/api/v1/models",
           "quote": "1 million tokens per day",
           "read": "catalog",
@@ -6596,7 +6596,7 @@
           "unit": "tokens",
           "period": "day",
           "scope": "account-model",
-          "label": "100/day coding routes",
+          "label": "Coding routes",
           "source": "https://aihubmix.com/api/v1/models",
           "quote": "daily token allowance of 1 million",
           "read": "catalog",
@@ -6614,7 +6614,7 @@
           "unit": "tokens",
           "period": "day",
           "scope": "account-model",
-          "label": "100/day coding routes",
+          "label": "Coding routes",
           "source": "https://aihubmix.com/api/v1/models",
           "quote": "1 million free tokens per day",
           "read": "catalog",
@@ -6628,7 +6628,7 @@
           "unit": "requests",
           "period": "minute",
           "scope": "account-model",
-          "label": "500/day coding routes",
+          "label": "Coding routes",
           "source": "https://aihubmix.com/api/v1/models",
           "quote": "5 requests per minute",
           "read": "catalog",
@@ -6649,7 +6649,7 @@
           "unit": "requests",
           "period": "day",
           "scope": "account-model",
-          "label": "500/day coding routes",
+          "label": "Coding routes",
           "source": "https://aihubmix.com/api/v1/models",
           "quote": "500 requests per day",
           "read": "catalog",
@@ -6666,7 +6666,7 @@
           "unit": "tokens",
           "period": "day",
           "scope": "account-model",
-          "label": "500/day coding routes",
+          "label": "Coding routes",
           "source": "https://aihubmix.com/api/v1/models",
           "quote": "1 million tokens per day",
           "read": "catalog",
@@ -6680,7 +6680,7 @@
           "unit": "requests",
           "period": "day",
           "scope": "account-model",
-          "label": "100/day coding routes",
+          "label": "Coding routes",
           "source": "https://aihubmix.com/api/v1/models",
           "quote": "100 total requests per day",
           "read": "catalog",
@@ -6694,7 +6694,7 @@
           "unit": "tokens",
           "period": "day",
           "scope": "account-model",
-          "label": "100/day coding routes",
+          "label": "Coding routes",
           "source": "https://aihubmix.com/api/v1/models",
           "quote": "daily quota of 1 million tokens",
           "read": "catalog",
@@ -6708,7 +6708,7 @@
           "unit": "tokens",
           "period": "day",
           "scope": "account-model",
-          "label": "500/day coding routes",
+          "label": "Coding routes",
           "source": "https://aihubmix.com/api/v1/models",
           "quote": "daily usage quota of 1 million tokens",
           "read": "catalog",
@@ -6722,7 +6722,7 @@
           "unit": "tokens",
           "period": "day",
           "scope": "account-model",
-          "label": "500/day coding routes",
+          "label": "Coding routes",
           "source": "https://aihubmix.com/api/v1/models",
           "quote": "daily token allowance of 1 million",
           "read": "catalog",
@@ -6737,7 +6737,7 @@
           "unit": "requests",
           "period": "day",
           "scope": "account-model",
-          "label": "500/day coding routes",
+          "label": "Coding routes",
           "source": "https://aihubmix.com/api/v1/models",
           "quote": "500 total requests per day",
           "read": "catalog",
@@ -6754,7 +6754,7 @@
           "unit": "tokens",
           "period": "day",
           "scope": "account-model",
-          "label": "500/day coding routes",
+          "label": "Coding routes",
           "source": "https://aihubmix.com/api/v1/models",
           "quote": "daily quota of 1 million tokens",
           "read": "catalog",
@@ -6775,7 +6775,7 @@
           "model_ids": [
             "agents-a1-free"
           ],
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-10",
           "amount": null,
           "period": null
         },
@@ -6788,7 +6788,7 @@
           "model_ids": [
             "intern-s2-free"
           ],
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-10",
           "amount": null,
           "period": null
         },
@@ -6801,7 +6801,7 @@
           "model_ids": [
             "dots-3-note-preview-free"
           ],
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-10",
           "amount": null,
           "period": null
         },
@@ -6814,7 +6814,7 @@
           "model_ids": [
             "lfm-2.5-2.6b-free"
           ],
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-10",
           "amount": null,
           "period": null
         },
@@ -6827,7 +6827,7 @@
           "model_ids": [
             "nemotron-3.5-lightning-free"
           ],
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-10",
           "amount": null,
           "period": null
         },
@@ -6840,7 +6840,7 @@
           "model_ids": [
             "nemotron-3-nano-omni-30b-a3b-reasoning-free"
           ],
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-10",
           "amount": null,
           "period": null
         },
@@ -6853,7 +6853,7 @@
           "model_ids": [
             "nemotron-3-ultra-550b-a55b-free"
           ],
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-10",
           "amount": null,
           "period": null
         },
@@ -6866,7 +6866,7 @@
           "model_ids": [
             "north-mini-code-free"
           ],
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-10",
           "amount": null,
           "period": null
         },
@@ -6879,7 +6879,7 @@
           "model_ids": [
             "mimo-v2-flash-free"
           ],
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-10",
           "amount": null,
           "period": null
         },
@@ -6893,7 +6893,7 @@
           "model_ids": [
             "gemma-4-26b-a4b-it-free"
           ],
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-10",
           "amount": null,
           "period": null
         },
@@ -6907,7 +6907,7 @@
           "model_ids": [
             "gemma-4-31b-it-free"
           ],
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-10",
           "amount": null,
           "period": null
         },
@@ -6921,7 +6921,7 @@
           "model_ids": [
             "particle-1-free"
           ],
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-10",
           "amount": null,
           "period": null
         },
@@ -6936,7 +6936,7 @@
           "model_ids": [
             "lfm-3-1.7b-free"
           ],
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-10",
           "amount": null,
           "period": null
         }
@@ -7020,6 +7020,9 @@
         {
           "family": "glm-5.3",
           "aa_model": "glm-5-3"
+        },
+        {
+          "family": "glm-5.4"
         },
         {
           "family": "intern-s2-preview-35b"
@@ -7108,7 +7111,9 @@
           "nemotron-3.5-super-vl-free",
           "ernie-5.5-flash-preview-free",
           "particle-1-free",
-          "lfm-3-1.7b-free"
+          "lfm-3-1.7b-free",
+          "flint-v1.1-free",
+          "muse-ember-1.1-free"
         ],
         "model_bindings": {
           "intern-s2-free": {
@@ -7132,6 +7137,9 @@
           }
         },
         "ignored_ids": [
+          "flint-latest-free",
+          "happywan",
+          "happywan-prime",
           "qwen3.6-plus-preview-free",
           "gpt-live-transcribe",
           "jina-ocr-v1",
@@ -7153,6 +7161,18 @@
           "k2.6-code-preview-free",
           "lfm-2.5-2.6b-free",
           "lfm-3-1.7b-free"
+        ],
+        "free_since": [
+          {
+            "id": "flint-v1.1-free",
+            "on": "2026-12-03",
+            "source": "https://aihubmix.com/models/flint-v1.0-free"
+          },
+          {
+            "id": "muse-ember-1.1-free",
+            "on": "2026-12-09",
+            "source": "https://aihubmix.com/models/muse-ember-1.1-free"
+          }
         ],
         "anthropic_base_url": "https://aihubmix.com",
         "codex": {
@@ -7188,6 +7208,7 @@
       "search": {
         "name": "AIHubMix (free models)",
         "models": [
+          "glm-5.4",
           "glm-5.3",
           "glm-5.3-flash",
           "kimi-k3",
@@ -7257,13 +7278,16 @@
           "nemotron-3.5-super-vl-free",
           "ernie-5.5-flash-preview-free",
           "particle-1-free",
-          "lfm-3-1.7b-free"
+          "lfm-3-1.7b-free",
+          "flint-v1.1-free",
+          "muse-ember-1.1-free"
         ],
         "what": "OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients",
-        "limits": "100/day coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-kimi-k3-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\n500/day coding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `k2.6-code-preview-free`, `coding-minimax-m2.1-free`, `kimi-for-coding-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `dots-3-note-preview-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply to their named model IDs; the remaining routes have no numerical budget published. Request limits and campaign durations apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI advises against agentic coding with the listed LFM models.",
+        "limits": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-kimi-k3-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `k2.6-code-preview-free`, `coding-minimax-m2.1-free`, `kimi-for-coding-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `dots-3-note-preview-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply to their named model IDs; the remaining routes have no numerical budget published. Request limits and campaign durations apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI advises against agentic coding with the listed LFM models.",
         "why": "",
         "access": "",
         "modelAccess": {
+          "glm-5.4": "",
           "glm-5.3": "",
           "glm-5.3-flash": "",
           "kimi-k3": "",
@@ -15122,19 +15146,22 @@
       ],
       "card_required": false,
       "offering": "A desktop coding agent with a no-cost Start Plan that new users can claim after signing in.",
-      "limits": "BigModel trial: GLM-5.4: 3,000,000 tokens/day per account per model (First 5 days only)\n\nBigModel trial: GLM-5.3-Flash: 5,000,000 tokens/day per account per model (First 5 days only)\n\nUse the Start Plan in the official app. BigModel publishes separate daily model quotas. Global Z.ai also offers a Start Plan and shows the exact models and allowances after sign-in. Its former GLM-5.3 and GLM-5-Turbo trial allocations are unconfirmed. The app also supports separately funded coding plans and your own API keys.",
+      "limits": "BigModel Start Plan: 3,000,000 tokens/day per account per model (First 5 days only); for `glm-5.4`\n\nBigModel Start Plan: 5,000,000 tokens/day per account per model (First 5 days only); for `glm-5.3-flash`\n\nUse the Start Plan in the official app. BigModel publishes separate daily model quotas. Global Z.ai also offers a Start Plan and shows the exact models and allowances after sign-in. Its former GLM-5.3 and GLM-5-Turbo trial allocations are unconfirmed. The app also supports separately funded coding plans and your own API keys.",
       "quotas": [
         {
           "amount": 3000000.0,
           "unit": "tokens",
           "period": "day",
           "scope": "account-model",
-          "label": "BigModel trial: GLM-5.4",
+          "label": "BigModel Start Plan",
           "condition": "First 5 days only",
           "condition_quote": "the trial lasts 5 days only",
           "source": "https://zcode.z.ai/en/docs/configuration",
           "quote": "GLM-5.4 3 million tokens / day",
           "value_phrase": "3 million tokens / day",
+          "families": [
+            "glm-5.4"
+          ],
           "reviewed_on": "2026-11-26"
         },
         {
@@ -15142,12 +15169,15 @@
           "unit": "tokens",
           "period": "day",
           "scope": "account-model",
-          "label": "BigModel trial: GLM-5.3-Flash",
+          "label": "BigModel Start Plan",
           "condition": "First 5 days only",
           "condition_quote": "the trial lasts 5 days only",
           "source": "https://zcode.z.ai/en/docs/configuration",
           "quote": "GLM-5.3-Flash 5 million tokens / day",
           "value_phrase": "5 million tokens / day",
+          "families": [
+            "glm-5.3-flash"
+          ],
           "reviewed_on": "2026-11-26"
         }
       ],
@@ -15164,13 +15194,9 @@
         {
           "family": "glm-5.3",
           "aa_model": "glm-5-3"
-        }
-      ],
-      "newcomers": [
+        },
         {
-          "family": "glm-5.4",
-          "on": "2026-11-26",
-          "source": "https://zcode.z.ai/en/docs/configuration"
+          "family": "glm-5.4"
         }
       ],
       "data_use": {
@@ -15197,9 +15223,8 @@
         "type": "page-keywords",
         "endpoint": "https://zcode.z.ai/en/docs/configuration",
         "keywords": [
-          "the trial lasts 5 days only",
-          "GLM-5.4 3 million tokens / day",
-          "GLM-5.3-Flash 5 million tokens / day"
+          "New users can claim a Start Plan after signing in to ZCode",
+          "It is free and meant for trying ZCode Agent in real projects"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -15215,16 +15240,18 @@
       "search": {
         "name": "ZCode (Z.ai)",
         "models": [
+          "glm-5.4",
           "glm-5.3",
           "glm-5-turbo",
           "glm-5.3-flash"
         ],
         "ids": [],
         "what": "A desktop coding agent with a no-cost Start Plan that new users can claim after signing in.",
-        "limits": "BigModel trial: GLM-5.4: 3,000,000 tokens/day per account per model (First 5 days only)\n\nBigModel trial: GLM-5.3-Flash: 5,000,000 tokens/day per account per model (First 5 days only)\n\nUse the Start Plan in the official app. BigModel publishes separate daily model quotas. Global Z.ai also offers a Start Plan and shows the exact models and allowances after sign-in. Its former GLM-5.3 and GLM-5-Turbo trial allocations are unconfirmed. The app also supports separately funded coding plans and your own API keys.",
+        "limits": "BigModel Start Plan: 3,000,000 tokens/day per account per model (First 5 days only); for `glm-5.4`\n\nBigModel Start Plan: 5,000,000 tokens/day per account per model (First 5 days only); for `glm-5.3-flash`\n\nUse the Start Plan in the official app. BigModel publishes separate daily model quotas. Global Z.ai also offers a Start Plan and shows the exact models and allowances after sign-in. Its former GLM-5.3 and GLM-5-Turbo trial allocations are unconfirmed. The app also supports separately funded coding plans and your own API keys.",
         "why": "",
         "access": "",
         "modelAccess": {
+          "glm-5.4": "",
           "glm-5.3": "",
           "glm-5-turbo": "",
           "glm-5.3-flash": ""
@@ -23625,6 +23652,14 @@
         "zcode"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3/"
+    },
+    {
+      "family": "glm-5.4",
+      "rows": [
+        "aihubmix",
+        "zcode"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/"
     },
     {
       "family": "glm-z1-9b-0414",
