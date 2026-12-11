@@ -174,26 +174,14 @@
         "nvidia/nemotron-3-ultra-550b-a55b": {
           "name": "nvidia/nemotron-3-ultra-550b-a55b"
         },
-        "nvidia/nemotron-3-nano-30b-a3b": {
-          "name": "nvidia/nemotron-3-nano-30b-a3b"
-        },
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
           "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
         },
         "google/gemma-4-31b-it": {
           "name": "google/gemma-4-31b-it"
         },
-        "mistral/leanstral-1-5": {
-          "name": "mistral/leanstral-1-5"
-        },
-        "nvidia/muse-glimmer-30b": {
-          "name": "nvidia/muse-glimmer-30b"
-        },
         "nvidia/nemotron-3.5-lightning-30b-a3b": {
           "name": "nvidia/nemotron-3.5-lightning-30b-a3b"
-        },
-        "novita/ling-3.1-flash": {
-          "name": "novita/ling-3.1-flash"
         }
       }
     },

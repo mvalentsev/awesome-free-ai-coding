@@ -3,7 +3,7 @@ layout: default
 title: 'ling-3.0-flash-fin free: 1 provider, limits and ids, provider probes 2026-12-10'
 description: ling-3.0-flash-fin is served free by AnyAPI. It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/ling-3.0-flash-fin/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 crumb: ling-3.0-flash-fin
 ---
 
@@ -47,7 +47,6 @@ AnyTokens are internal billing units, not model tokens. The daily wallet does no
 
 ## Related models
 
-- [`ling-3.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/ling-3.1-flash/) — free at Requesty
 - [`ling-3.0-flash-sante`](https://mvalentsev.github.io/awesome-free-ai-coding/models/ling-3.0-flash-sante/) — free at AnyAPI
 
 ---

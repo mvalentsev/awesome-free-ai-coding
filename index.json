@@ -5687,7 +5687,6 @@
         "https://www.requesty.ai/pricing",
         "https://docs.requesty.ai/quickstart",
         "https://router.requesty.ai/v1/models",
-        "https://api.novita.ai/v3/openai/models",
         "https://docs.requesty.ai/integrations/claude-code"
       ],
       "card_required": false,
@@ -5701,7 +5700,6 @@
           "scope": "account",
           "source": "https://www.requesty.ai/pricing",
           "quote": "200 requests per day",
-          "value_phrase": "200 requests per day",
           "reviewed_on": "2026-10-06"
         }
       ],
@@ -5712,27 +5710,12 @@
           "aa_model": "nvidia-nemotron-3-ultra-550b-a55b"
         },
         {
-          "family": "muse-glimmer-30b",
-          "aa_model": "muse-glimmer"
-        },
-        {
           "family": "nemotron-3.5-lightning",
           "aa_model": "nemotron-3-5-lightning"
         },
         {
           "family": "gemma-4-31b",
           "aa_model": "gemma-4-31b"
-        },
-        {
-          "family": "ling-3.1-flash",
-          "tier": "notable",
-          "aa_model": "ling-3-1-flash-1019"
-        },
-        {
-          "family": "leanstral-1.5"
-        },
-        {
-          "family": "nemotron-3-nano-30b"
         },
         {
           "family": "nemotron-3-nano-omni",
@@ -5746,23 +5729,19 @@
         "openai_compatible": true,
         "model_ids": [
           "nvidia/nemotron-3-ultra-550b-a55b",
-          "nvidia/nemotron-3-nano-30b-a3b",
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
           "google/gemma-4-31b-it",
-          "mistral/leanstral-1-5",
-          "nvidia/muse-glimmer-30b",
-          "nvidia/nemotron-3.5-lightning-30b-a3b",
-          "novita/ling-3.1-flash"
+          "nvidia/nemotron-3.5-lightning-30b-a3b"
         ],
         "ignored_ids": [
           "nvidia/nemotron-3.5-content-safety"
         ],
         "anthropic_base_url": "https://router.requesty.ai",
-        "note": "Free-plan IDs are priced zero and have no expired retirement date; they carry no :free suffix. NVIDIA rows disclose training use and 30-day retention. For Claude Code, set ANTHROPIC_BASE_URL=https://router.requesty.ai, or https://router.eu.requesty.ai for EU residency."
+        "note": "Use the exact ID shown for the free route. The catalog discloses provider training use on the listed NVIDIA routes. The EU endpoint is available for EU data residency."
       },
       "data_use": {
         "trains": "yes",
-        "quote": "Where a Model Provider trains on prompts, we label that model a Training Permitted Model so you can see exactly which ones they are, and every model we label that way is offered free of charge. Requesty's own use of content for training is limited to free plan accounts.",
+        "quote": "The only exception is a request made on our free plan to a Training Permitted Model",
         "url": "https://www.requesty.ai/privacy"
       },
       "border": {
@@ -5793,22 +5772,14 @@
         "models": [
           "nemotron-3-ultra",
           "gemma-4-31b",
-          "muse-glimmer-30b",
           "nemotron-3.5-lightning",
-          "leanstral-1.5",
-          "nemotron-3-nano-30b",
-          "nemotron-3-nano-omni",
-          "ling-3.1-flash"
+          "nemotron-3-nano-omni"
         ],
         "ids": [
           "nvidia/nemotron-3-ultra-550b-a55b",
-          "nvidia/nemotron-3-nano-30b-a3b",
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
           "google/gemma-4-31b-it",
-          "mistral/leanstral-1-5",
-          "nvidia/muse-glimmer-30b",
-          "nvidia/nemotron-3.5-lightning-30b-a3b",
-          "novita/ling-3.1-flash"
+          "nvidia/nemotron-3.5-lightning-30b-a3b"
         ],
         "what": "OpenAI-compatible router with free models beside a metered catalog, routing, caching and fallbacks",
         "limits": "200 requests/day per account\n\nNo credit card for the Free plan, which serves free models only. Routing, caching, fallbacks, spend tracking and EU data residency are included. Past the free allowance the same key moves to pay-as-you-go.",
@@ -5817,12 +5788,8 @@
         "modelAccess": {
           "nemotron-3-ultra": "",
           "gemma-4-31b": "",
-          "muse-glimmer-30b": "",
           "nemotron-3.5-lightning": "",
-          "leanstral-1.5": "",
-          "nemotron-3-nano-30b": "",
-          "nemotron-3-nano-omni": "",
-          "ling-3.1-flash": ""
+          "nemotron-3-nano-omni": ""
         },
         "section": {
           "id": "aggregator"
@@ -23327,7 +23294,6 @@
     {
       "family": "muse-glimmer-30b",
       "rows": [
-        "requesty",
         "nvidia-nim"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-glimmer-30b/"
@@ -23399,14 +23365,6 @@
         "cohere"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/north-mini-code/"
-    },
-    {
-      "family": "ling-3.1-flash",
-      "rows": [
-        "requesty"
-      ],
-      "tier": "notable",
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/ling-3.1-flash/"
     },
     {
       "family": "agents-a1",
@@ -23862,12 +23820,6 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/laguna-xs-2.1/"
     },
     {
-      "family": "leanstral-1.5",
-      "rows": [
-        "requesty"
-      ]
-    },
-    {
       "family": "ling-3.0-flash-fin",
       "rows": [
         "anyapi"
@@ -23973,13 +23925,6 @@
       "rows": [
         "meganova"
       ]
-    },
-    {
-      "family": "nemotron-3-nano-30b",
-      "rows": [
-        "requesty"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-nano-30b/"
     },
     {
       "family": "nemotron-3-nano-omni",
@@ -24405,6 +24350,11 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/ling-3.0-tiny/"
     },
     {
+      "family": "ling-3.1-flash",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/ling-3.1-flash/"
+    },
+    {
       "family": "longcat-2.0",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/longcat-2.0/"
@@ -24458,6 +24408,11 @@
       "family": "muse-spark-1.3-contributor",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-spark-1.3-contributor/"
+    },
+    {
+      "family": "nemotron-3-nano-30b",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-nano-30b/"
     },
     {
       "family": "nemotron-3-super",

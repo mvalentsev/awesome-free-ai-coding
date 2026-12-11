@@ -22,7 +22,7 @@ claude-openrouter-free() {
 }
 
 # ── Requesty · get a key: https://app.requesty.ai/api-keys
-#    callable ids: nvidia/nemotron-3-ultra-550b-a55b, nvidia/nemotron-3-nano-30b-a3b, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, google/gemma-4-31b-it, mistral/leanstral-1-5, nvidia/muse-glimmer-30b, nvidia/nemotron-3.5-lightning-30b-a3b, novita/ling-3.1-flash
+#    callable ids: nvidia/nemotron-3-ultra-550b-a55b, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, google/gemma-4-31b-it, nvidia/nemotron-3.5-lightning-30b-a3b
 claude-requesty() {
   if [ -z "${REQUESTY_API_KEY:-}" ]; then
     echo "claude-requesty: set REQUESTY_API_KEY first (configs/free-llm.env.example)" >&2

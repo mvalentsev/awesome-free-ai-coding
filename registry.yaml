@@ -3001,7 +3001,6 @@ entries:
   - https://www.requesty.ai/pricing
   - https://docs.requesty.ai/quickstart
   - https://router.requesty.ai/v1/models
-  - https://api.novita.ai/v3/openai/models
   - https://docs.requesty.ai/integrations/claude-code
   card_required: false
   offering: OpenAI-compatible router with free models beside a metered catalog, routing,
@@ -3010,13 +3009,12 @@ entries:
     caching, fallbacks, spend tracking and EU data residency are included. Past the
     free allowance the same key moves to pay-as-you-go.
   quotas:
-  - amount: 200.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account
     source: https://www.requesty.ai/pricing
     quote: 200 requests per day
-    value_phrase: 200 requests per day
     reviewed_on: '2026-10-06'
   free_part: models
   models:
@@ -3024,17 +3022,10 @@ entries:
     aa_model: nvidia-nemotron-3-ultra-550b-a55b
   - family: gemma-4-31b
     aa_model: gemma-4-31b
-  - family: muse-glimmer-30b
-    aa_model: muse-glimmer
   - family: nemotron-3.5-lightning
     aa_model: nemotron-3-5-lightning
-  - family: leanstral-1.5
-  - family: nemotron-3-nano-30b
   - family: nemotron-3-nano-omni
     aa_model: nemotron-3-nano-omni-30b-a3b
-  - family: ling-3.1-flash
-    tier: notable
-    aa_model: ling-3-1-flash-1019
   api:
     base_url: https://router.requesty.ai/v1
     key_url: https://app.requesty.ai/api-keys
@@ -3042,26 +3033,19 @@ entries:
     openai_compatible: true
     model_ids:
     - nvidia/nemotron-3-ultra-550b-a55b
-    - nvidia/nemotron-3-nano-30b-a3b
     - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
     - google/gemma-4-31b-it
-    - mistral/leanstral-1-5
-    - nvidia/muse-glimmer-30b
     - nvidia/nemotron-3.5-lightning-30b-a3b
-    - novita/ling-3.1-flash
     ignored_ids:
     - nvidia/nemotron-3.5-content-safety
     anthropic_base_url: https://router.requesty.ai
-    note: Free-plan IDs are priced zero and have no expired retirement date; they
-      carry no :free suffix. NVIDIA rows disclose training use and 30-day retention.
-      For Claude Code, set ANTHROPIC_BASE_URL=https://router.requesty.ai, or https://router.eu.requesty.ai
-      for EU residency.
+    note: Use the exact ID shown for the free route. The catalog discloses provider
+      training use on the listed NVIDIA routes. The EU endpoint is available for EU
+      data residency.
   data_use:
     trains: 'yes'
-    quote: Where a Model Provider trains on prompts, we label that model a Training
-      Permitted Model so you can see exactly which ones they are, and every model
-      we label that way is offered free of charge. Requesty's own use of content for
-      training is limited to free plan accounts.
+    quote: The only exception is a request made on our free plan to a Training Permitted
+      Model
     url: https://www.requesty.ai/privacy
   border:
     left_out: []

@@ -165,12 +165,6 @@ model_list:
     api_base: https://router.requesty.ai/v1
     api_key: os.environ/REQUESTY_API_KEY
     use_chat_completions_api: true
-- model_name: requesty/nvidia/nemotron-3-nano-30b-a3b
-  litellm_params:
-    model: openai/nvidia/nemotron-3-nano-30b-a3b
-    api_base: https://router.requesty.ai/v1
-    api_key: os.environ/REQUESTY_API_KEY
-    use_chat_completions_api: true
 - model_name: requesty/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
   litellm_params:
     model: openai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
@@ -183,27 +177,9 @@ model_list:
     api_base: https://router.requesty.ai/v1
     api_key: os.environ/REQUESTY_API_KEY
     use_chat_completions_api: true
-- model_name: requesty/mistral/leanstral-1-5
-  litellm_params:
-    model: openai/mistral/leanstral-1-5
-    api_base: https://router.requesty.ai/v1
-    api_key: os.environ/REQUESTY_API_KEY
-    use_chat_completions_api: true
-- model_name: requesty/nvidia/muse-glimmer-30b
-  litellm_params:
-    model: openai/nvidia/muse-glimmer-30b
-    api_base: https://router.requesty.ai/v1
-    api_key: os.environ/REQUESTY_API_KEY
-    use_chat_completions_api: true
 - model_name: requesty/nvidia/nemotron-3.5-lightning-30b-a3b
   litellm_params:
     model: openai/nvidia/nemotron-3.5-lightning-30b-a3b
-    api_base: https://router.requesty.ai/v1
-    api_key: os.environ/REQUESTY_API_KEY
-    use_chat_completions_api: true
-- model_name: requesty/novita/ling-3.1-flash
-  litellm_params:
-    model: openai/novita/ling-3.1-flash
     api_base: https://router.requesty.ai/v1
     api_key: os.environ/REQUESTY_API_KEY
     use_chat_completions_api: true

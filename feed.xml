@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-11T08:02:41Z</updated>
+  <updated>2026-12-11T08:19:00Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/requesty/20261211T081900Z</id>
+    <title>Free models changed: Requesty</title>
+    <link rel="alternate" href="https://www.requesty.ai"/>
+    <updated>2026-12-11T08:19:00Z</updated>
+    <summary type="text">dropped leanstral-1.5, ling-3.1-flash, muse-glimmer-30b, nemotron-3-nano-30b · free models: nemotron-3-ultra, gemma-4-31b, nemotron-3.5-lightning, nemotron-3-nano-omni</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/restored/crowllm/20261211T080241Z</id>
     <title>Restored: CrowLLM (free models)</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://nandai.org/ai"/>
     <updated>2026-11-30T07:05:37Z</updated>
     <summary type="text">Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/freebuff/20261128T204056Z</id>
-    <title>Free models changed: Freebuff</title>
-    <link rel="alternate" href="https://freebuff.com"/>
-    <updated>2026-11-28T20:40:56Z</updated>
-    <summary type="text">added beam-1.0, nemotron-3.5-lightning · free models: solar-pro-4, solar-mini-4, mimo-v2.6-flash, deepseek-v4.1-flash-1017, beam-1.0, nemotron-3.5-lightning</summary>
   </entry>
 </feed>

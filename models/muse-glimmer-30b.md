@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'muse-glimmer-30b free: 2 providers, limits and ids, provider probes 2026-12-10'
-description: muse-glimmer-30b is served free by Requesty and NVIDIA NIM (build.nvidia.com). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'muse-glimmer-30b free: 1 provider, limits and ids, provider probes 2026-12-10'
+description: muse-glimmer-30b is served free by NVIDIA NIM (build.nvidia.com). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/muse-glimmer-30b/
 last_modified_at: 2026-12-11
 crumb: muse-glimmer-30b
@@ -11,26 +11,11 @@ crumb: muse-glimmer-30b
 
 # Where muse-glimmer-30b is free
 
-**2 rows on the list serve `muse-glimmer-30b` free:** Requesty and NVIDIA NIM (build.nvidia.com). None asks for a card. The providers' last scheduled probes were on 2026-12-10; their offers are rechecked twice a week.
+**One row on the list serves `muse-glimmer-30b` free:** NVIDIA NIM (build.nvidia.com). It asks for no card. The provider's last scheduled probe was on 2026-12-10; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## Who serves it free
-
-### [Requesty](https://mvalentsev.github.io/awesome-free-ai-coding/providers/requesty/)
-
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-09-17
-
-OpenAI-compatible router with free models beside a metered catalog, routing, caching and fallbacks
-
-- Limits, in the vendor's words: 200 requests/day per account
-
-No credit card for the Free plan, which serves free models only. Routing, caching, fallbacks, spend tracking and EU data residency are included. Past the free allowance the same key moves to pay-as-you-go.
-- Base URL: `https://router.requesty.ai/v1`
-- Key: `REQUESTY_API_KEY` — get one at <https://app.requesty.ai/api-keys>
-- Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://router.requesty.ai`
-- Callable ids: `nvidia/muse-glimmer-30b`
-- What you send may be used to train or improve models ([the vendor's words](https://www.requesty.ai/privacy)).
 
 ### [NVIDIA NIM (build.nvidia.com)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/)
 
@@ -55,6 +40,7 @@ No card, but an API key requires an NVIDIA Developer Program account and phone v
 ## Rows that listed it before
 
 - [Routeway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/routeway/) — listed 2026-09-14 to 2026-12-11
+- [Requesty](https://mvalentsev.github.io/awesome-free-ai-coding/providers/requesty/) — listed 2026-09-17 to 2026-12-11
 - [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) — listed 2026-11-17 to 2026-11-23
 
 ---

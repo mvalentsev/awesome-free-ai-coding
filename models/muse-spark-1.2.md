@@ -22,7 +22,7 @@ crumb: muse-spark-1.2
 
 ## Related models
 
-- [`muse-glimmer-30b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-glimmer-30b/) — free at Requesty and NVIDIA NIM (build.nvidia.com)
+- [`muse-glimmer-30b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-glimmer-30b/) — free at NVIDIA NIM (build.nvidia.com)
 
 ---
 
