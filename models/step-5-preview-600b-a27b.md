@@ -3,7 +3,7 @@ layout: default
 title: 'step-5-preview-600b-a27b free: 1 provider, limits and ids, provider probes 2026-12-10'
 description: step-5-preview-600b-a27b is served free by NVIDIA NIM (build.nvidia.com). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/step-5-preview-600b-a27b/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 crumb: step-5-preview-600b-a27b
 ---
 
@@ -36,10 +36,6 @@ No card, but an API key requires an NVIDIA Developer Program account and phone v
 - Key: `NVIDIA_NIM_API_KEY` — get one at <https://build.nvidia.com>
 - Callable ids: `stepfun-ai/step-5-preview`
 - What you send may be used to train or improve models ([the vendor's words](https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b)).
-
-## Related models
-
-- [`step-3.7-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/step-3.7-flash/) — free at Nous Portal (Hermes Agent)
 
 ---
 

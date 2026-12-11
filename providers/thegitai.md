@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'TheGitAI free tier: limits, free models, verified 2026-12-10'
-description: Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan. Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. "Usage resets on its 5-hour, weekly…
+description: Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan. Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. “Usage resets on its 5-hour, weekly…
 permalink: /providers/thegitai/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 crumb: TheGitAI
 ---
 
@@ -23,7 +23,7 @@ No free model family is currently listed here; callable ids, where the row has t
 
 ## Limits, in the vendor's words
 
-Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. "Usage resets on its 5-hour, weekly and monthly windows, and the CLI shows when." The vendor does not publish fixed amounts for those windows. Its model page also describes preview access to the full picker before paid plans open.
+Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. “Usage resets on its 5-hour, weekly and monthly windows, and the CLI, desktop app, and dashboard show when.” Use /usage in the CLI or Settings → Usage in the desktop app. Models marked Plus and Pro require a paid subscription.
 
 ## Where it is offered
 
@@ -44,6 +44,7 @@ What you send is not used to train models. In the vendor's words: “Very few pr
 - Source: <https://thegit.ai/docs/getting-started/installation>
 - Source: <https://thegit.ai/docs/getting-started/authentication>
 - Source: <https://thegit.ai/desktop>
+- Source: <https://thegit.ai/docs/getting-started/plans-and-usage>
 
 ## History
 

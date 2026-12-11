@@ -47,6 +47,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 from .models import Entry, Tier, is_archived, load_registry, save_registry, utc_today
 from .prober import UA
+from .page_reader import flight_payload as _flight_payload, flight_props
 
 LEADERBOARD_URL = "https://artificialanalysis.ai/leaderboards/models"
 # What --write keeps of the board it read: the day, the top, the median and the
@@ -64,10 +65,8 @@ INDEX_VERSION = "5.0.2"
 
 # Artificial Analysis /leaderboards/models, checked 2026-10-19: Next.js ships
 # string chunks; scored rows use initialModels, older pages used models.
-_FLIGHT_CHUNK = re.compile(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)')
 _MODELS_ARRAY = re.compile(r'"(?:models|initialModels)"\s*:\s*(\[)')
 _MANIFEST = re.compile(r'"manifest"\s*:\s*')
-_FLIGHT_PROPS = re.compile(r'\[\s*"\$"\s*,\s*"[^"]+"\s*,\s*null\s*,\s*(\{)')
 _INDEX_VERSION = re.compile(
     r'"name"\s*:\s*"Artificial Analysis Intelligence Index v(\d+(?:\.\d+)+)"')
 TABLE_BYTES = 8 * 1024 * 1024
@@ -80,10 +79,6 @@ class Scored:
     index: float | None
     deprecated: bool
     estimated: bool
-
-
-def _flight_payload(page: str) -> str:
-    return "".join(json.loads(chunk) for chunk in _FLIGHT_CHUNK.findall(page))
 
 
 def index_version(page: str) -> str:
@@ -221,14 +216,8 @@ async def _linked_variant_rows(client: httpx.AsyncClient, page: str, rows: list)
     if len(response.content) > TABLE_BYTES:
         raise ValueError("leaderboard variant chart exceeds the read budget")
     index_version(response.text)
-    payload = _flight_payload(response.text)
-    decoder = json.JSONDecoder()
     manifests = []
-    for match in _FLIGHT_PROPS.finditer(payload):
-        try:
-            props, _ = decoder.raw_decode(payload, match.start(1))
-        except ValueError:
-            continue
+    for props in flight_props(response.text):
         if "manifest" in props and isinstance(props.get("defaultModels"), (list, str)):
             manifests.append(props["manifest"])
     if len(manifests) != 1:

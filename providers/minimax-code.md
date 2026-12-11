@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'MiniMax Code free tier: limits, free models, verified 2026-12-10'
-description: MiniMax's coding agent — a desktop app for macOS and Windows, with an open-source CLI beside it — whose daily check-in in the app earns free points to spend on its tasks, coding among them. The higher day-4 and day-7 check-ins replace the normal daily award rather than add to it. Check-in points…
+description: Daily check-in credits for MiniMax Code tasks, including programming. Sign in to claim daily credits. The desktop app shows your credit balance and usage in Settings. In the terminal, /checkin shows the reward and expiry. The current usage guide directs users to their account for billing rules. It…
 permalink: /providers/minimax-code/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 crumb: MiniMax Code
 ---
 
@@ -11,11 +11,11 @@ crumb: MiniMax Code
 
 # MiniMax Code free tier
 
-🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-10 · [agent.minimax.io](https://agent.minimax.io/download) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-10 · [code.minimax.io](https://code.minimax.io/about) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 
-MiniMax's coding agent — a desktop app for macOS and Windows, with an open-source CLI beside it — whose daily check-in in the app earns free points to spend on its tasks, coding among them
+Daily check-in credits for MiniMax Code tasks, including programming.
 
 ## Free models
 
@@ -23,11 +23,9 @@ The free offer is a budget for model usage across the catalog. See Limits for it
 
 ## Limits, in the vendor's words
 
-Standard check-in: 400 points/day per account (Points valid for 30 days)
+Daily check-in: Daily points allowance: amount not published per account
 
-Check-in days 4 and 7: 1,000 points/day per account (Points valid for 30 days)
-
-The higher day-4 and day-7 check-ins replace the normal daily award rather than add to it. Check-in points cover MiniMax Code task scenarios; their spending value follows the product UI. The desktop check-in names no payment step. Global and mainland accounts use separate sites. The CLI accepts account credits or BYOK, but no source establishes check-in-point eligibility there. Users must be at least 16.
+Sign in to claim daily credits. The desktop app shows your credit balance and usage in Settings. In the terminal, /checkin shows the reward and expiry. The current usage guide directs users to their account for billing rules. It gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.
 
 ## Where it is offered
 
@@ -39,9 +37,9 @@ The vendor names no country it keeps the offer from ([source](https://agent.mini
 
 ## Evidence
 
-- Probe: the page at <https://agent.minimax.io/docs/code/account/usage>, anchored on `400 points`, `valid for 30 days from the day they are credited`
-- Source: <https://agent.minimax.io/docs/code/account/usage>
-- Source: <https://agent.minimax.io/download>
+- Probe: the page at <https://code.minimax.io/about>, anchored on `Log in daily to claim free credits and try programming, office work, content creation, and other tasks.`
+- Source: <https://code.minimax.io/docs/code/account/usage>
+- Source: <https://code.minimax.io/about>
 - Source: <https://agent.minimax.io/docs/changelog>
 - Source: <https://github.com/MiniMax-AI/minimax-code>
 - Source: <https://agent.minimax.io/doc/en/terms-of-service.html>

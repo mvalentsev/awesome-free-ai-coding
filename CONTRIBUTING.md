@@ -357,6 +357,10 @@ say in `limits` where the evidence lives. Rendered whitespace is normalized and
 comments are ignored, so a sentence split by a template still matches as a
 reader sees it.
 
+Set `probe.keywords_in_actions` when the provider says a signup grant is
+available while a named button or link is present. Each keyword must be the
+label of an enabled action. Help text may describe it throughout the year.
+
 When an own-key row of named free models configures IDs and its probe reads a
 catalog, at least one of those IDs needs current catalog evidence. An unreadable
 catalog or no backed ID leaves verification inconclusive, without incrementing
@@ -367,6 +371,7 @@ Set `probe.catalog_requirements` on a page probe when its catalog publishes
 the access terms for configured model IDs. Each requirement matches a
 top-level field with the exact string or boolean value. A missing or changed
 field means that ID cannot verify the advertised lane.
+Use a dotted path for a field inside an object, such as a model's tool support.
 For a field containing a list of routes, use a mapping of exact conditions.
 One route must match every condition in the mapping. A paused Standard route
 alongside an active Premium route cannot confirm Standard access.
@@ -448,6 +453,15 @@ another gateway can serve a different variant under the same short ID.
 Family matching, model pages, tiers, age reports and promotion expiry use the
 same binding. A binding cannot make a paid or unavailable ID free.
 
+Set `module_price_model` to the exact model or group caption when the
+provider's pricing page serves its Free input and output rates in a JavaScript
+module. Use that pricing page for the row URL and a current guide naming the
+eligible API IDs for the probe. The check reads the module linked by the page,
+matches one static model record, and requires both Free prices to be zero.
+Verification and source review read the same record. The review bundle keeps
+the pricing page and the exact same-origin module it declared. An ambiguous
+record, a computed price, or an unreadable module needs review.
+
 **A page catalog keeps the complete picker separate from free families.**
 `page_catalog` derives `models` and `newcomers`; the registry writer saves only
 the catalog for these rows. Record each picker or specialist model once, with
@@ -480,6 +494,15 @@ free-family qualification and review remain required.
 An offer that uses no hours can use an `unmetered` condition with a model-specific quote
 on its source. The probe rechecks the quote alongside picker and limited-mode
 membership; the family's own first-free date still sets its waiting period.
+
+Set `plan_hour_model` when the source for the example budget publishes a
+full-access and limited-access price matrix. Name the model whose hour uses
+one hour of the allowance. The probe checks the zero-price Free plan, both
+access gates and the unit prices behind the full-access hour estimates. A
+model offered only in the pricing table can carry its checked hours and
+`in_picker: false` while the FAQ still omits it. A budget can omit its
+country codes or numeric amount when its country quote or separate amount
+quote supplies them unambiguously.
 
 A page catalog's `free-session` condition needs `eligibility`: a named `plan`,
 an exact model/plan `table` binding, the free cell's `value`, and a `plan_price`
@@ -1099,6 +1122,11 @@ The sources phase rechecks quota review deadlines and recorded territory lists
 with the verification checks. Reading a matching quote does not renew a manual review.
 An HTML response with an empty app mount and a client bootstrap is unreadable;
 its title and metadata cannot establish the page's offer or terms.
+
+If both committed versions already show a probe-archived offer, source review
+records an absent signup action in `recovery_checks`. The grant must still be
+described on the readable page, and its current terms and quotas must pass.
+A returning action calls for verification before the row is restored.
 
 The sources phase records unmatched hyperlinks and same-site provider comparison
 links in `lead_inventory`; it does not infer a vendor domain from a comparison

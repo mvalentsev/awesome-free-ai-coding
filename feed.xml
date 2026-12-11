@@ -5,8 +5,36 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-11T08:19:00Z</updated>
+  <updated>2026-12-11T21:33:01Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/freebuff/20261211T213301Z</id>
+    <title>Free models changed: Freebuff</title>
+    <link rel="alternate" href="https://freebuff.com"/>
+    <updated>2026-12-11T21:33:01Z</updated>
+    <summary type="text">dropped solar-mini-4 · free models: solar-pro-4, mimo-v2.6-flash, deepseek-v4.1-flash-1017, beam-1.0, nemotron-3.5-lightning</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/kiosapi-id/20261211T213301Z</id>
+    <title>Free models changed: Kiosapi.id</title>
+    <link rel="alternate" href="https://kiosapi.id"/>
+    <updated>2026-12-11T21:33:01Z</updated>
+    <summary type="text">dropped llama-3.1-8b, qwen3-30b · free models: glm-4.7-flash, gemma-4-26b-a4b, sea-lion-27b</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/nous-portal/20261211T213301Z</id>
+    <title>Free models changed: Nous Portal (Hermes Agent)</title>
+    <link rel="alternate" href="https://portal.nousresearch.com"/>
+    <updated>2026-12-11T21:33:01Z</updated>
+    <summary type="text">dropped solar-mini-4, step-3.7-flash</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/plamo/20261211T213301Z</id>
+    <title>Free models changed: PLaMo API (Preferred Networks)</title>
+    <link rel="alternate" href="https://plamo.preferredai.jp/api"/>
+    <updated>2026-12-11T21:33:01Z</updated>
+    <summary type="text">added plamo-3.0-prime, plamo-3.1-prime · free models: plamo-3.1-prime, plamo-3.0-prime</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/requesty/20261211T081900Z</id>
     <title>Free models changed: Requesty</title>
@@ -328,33 +356,5 @@
     <link rel="alternate" href="https://docs.exaone.ai/en/docs/overview"/>
     <updated>2026-11-30T10:33:39Z</updated>
     <summary type="text">Free non-commercial API from LG AI Research · free models: k-exaone-2.5</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/qiniu-conatus/20261130T103339Z</id>
-    <title>Added: Qiniu Cloud Conatus</title>
-    <link rel="alternate" href="https://www.qiniu.com/ai/free-models/conatus-2026"/>
-    <updated>2026-11-30T10:33:39Z</updated>
-    <summary type="text">Free chat API for verified mainland China accounts</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/vectoree/20261130T103339Z</id>
-    <title>Added: Vectoree</title>
-    <link rel="alternate" href="https://vectoree.ai/"/>
-    <updated>2026-11-30T10:33:39Z</updated>
-    <summary type="text">Welcome credit for an OpenAI-compatible gateway</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/ccode/20261130T075400Z</id>
-    <title>Added: CCode</title>
-    <link rel="alternate" href="https://ccode.si/"/>
-    <updated>2026-11-30T07:54:00Z</updated>
-    <summary type="text">Terminal coding agent with hosted model credits that renew on the Free plan.</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/destiny/20261130T070537Z</id>
-    <title>Added: Destiny</title>
-    <link rel="alternate" href="https://nandai.org/ai"/>
-    <updated>2026-11-30T07:05:37Z</updated>
-    <summary type="text">Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.</summary>
   </entry>
 </feed>

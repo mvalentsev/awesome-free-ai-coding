@@ -3978,3 +3978,41 @@ async def test_a_row_s_word_on_training_is_read_back_off_its_page():
         result = await probe_entry(client, entry, backoff=0, attempts=1)
     assert result.status is ProbeStatus.STALE_IDS
     assert result.detail == "data_use could not be checked against https://x.ai/privacy: answered HTTP 404"
+
+
+@pytest.mark.parametrize(("action", "passes"), [
+    ("<button>Claim <span>complimentary signup credits</span></button>", True),
+    ('<a href="/claim">Claim complimentary signup credits</a>', True),
+    ("<p>Claim complimentary signup credits</p>", False),
+    ("<button disabled>Claim complimentary signup credits</button>", False),
+    ('<div aria-hidden="true"><button>Claim complimentary signup credits</button></div>', False),
+    ("<template><a href='/claim'>Claim complimentary signup credits</a></template>", False),
+    ("<button>Learn about Claim complimentary signup credits</button>", False),
+])
+@respx.mock
+async def test_offer_keywords_can_require_a_current_signup_action(action, passes):
+    page = "https://x.ai/pricing"
+    label = "Claim complimentary signup credits"
+    entry = Entry.model_validate({**BASE, "probe": {"type": "page-keywords", "endpoint": page,
+                                "keywords": [label], "keywords_in_actions": True}})
+    respx.get(page).respond(200, html="<p>The help page calls the button ‘" + label + "’.</p>" + action)
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, entry, attempts=1)
+    assert (result.status is ProbeStatus.PASS) == passes
+
+
+@pytest.mark.parametrize("capabilities,expected", [({"tools":True}, ProbeStatus.PASS),
+            ({"tools":False}, ProbeStatus.INCONCLUSIVE), ({"tools":1}, ProbeStatus.INCONCLUSIVE),
+            ([], ProbeStatus.INCONCLUSIVE), ({}, ProbeStatus.INCONCLUSIVE)])
+@respx.mock
+async def test_catalog_binds_the_models_nested_tool_support(capabilities, expected):
+    entry = catalog_entry("current")
+    entry.free_part = FreePart.MODELS
+    entry.probe.catalog_requirements = {"chat_capabilities.tools":True}
+    respx.get("https://x.ai/pricing").respond(200, text=PAGE_OK)
+    respx.get("https://api.x.ai/v1/models").respond(200, json={"data":[
+        {"id":"current","chat_capabilities":capabilities},
+        {"id":"other","chat_capabilities":{"tools":True}}]})
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, entry, attempts=1)
+    assert result.status is expected, result.detail

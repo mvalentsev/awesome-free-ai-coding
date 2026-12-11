@@ -17,7 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_
 from .words import number
 from .quotas import UsageQuota, QuotaTable, _numbers
 from .source_urls import valid_source_url
-from .countries import quoted_codes
+from .countries import ordered_quoted_codes, quoted_codes
 from .yaml_data import load_yaml
 
 # Words every vendor keeps on the page long after the offer is gone. A probe
@@ -457,6 +457,8 @@ class Probe(BaseModel):
     # tag outlives the offer it was anchoring. Where the data blob IS the
     # evidence, say so here and the whole response is searched.
     machinery_keywords: list[str] = []
+    keywords_in_actions: bool = Field(default=False, exclude_if=lambda v: not v)
+    module_price_model: str | None = Field(default=None, min_length=1, exclude_if=lambda value: value is None)
     model_prices: ModelPriceTable | None = Field(default=None, exclude_if=lambda v: v is None)
     model_plan: ModelPlanTable | None = Field(default=None, exclude_if=lambda v: v is None)
     model_name_source: str | None = None
@@ -509,6 +511,8 @@ class Probe(BaseModel):
 
     @model_validator(mode="after")
     def _model_prices_read_a_page(self) -> Probe:
+        if self.module_price_model and (self.type is not ProbeType.PAGE_KEYWORDS or self.model_prices or self.model_plan):
+            raise ValueError("module_price_model requires a page-keywords probe without another price or plan table")
         if self.model_prices is not None and self.type is not ProbeType.PAGE_KEYWORDS:
             raise ValueError("model_prices belongs on a page-keywords probe")
         if self.model_plan is not None and self.type is not ProbeType.PAGE_KEYWORDS:
@@ -572,6 +576,8 @@ class Probe(BaseModel):
 
     @model_validator(mode="after")
     def _machinery_belongs_to_a_page(self) -> Probe:
+        if self.keywords_in_actions and (self.type is not ProbeType.PAGE_KEYWORDS or not self.keywords):
+            raise ValueError("keywords_in_actions needs at least one page keyword")
         if self.type is not ProbeType.PAGE_KEYWORDS and self.machinery_keywords:
             raise ValueError(
                 f"probe {self.endpoint}: machinery_keywords is a page-keywords field — "
@@ -917,6 +923,7 @@ class CatalogRead(BaseModel):
     model_config = ConfigDict(extra="forbid", str_min_length=1)
     format: Literal['html','markdown'] = Field(default='html', exclude_if=lambda v: v == 'html')
     table_heading: str | None = None
+    plan_hour_model: str | None = Field(default=None, min_length=1, exclude_if=lambda value: value is None)
     models_question: str
     budgets_question: str
     limited_question: str
@@ -935,6 +942,13 @@ class CreditBudget(BaseModel):
     scope: Literal["countries", "else", "vpn"] = Field(
         default="countries", exclude_if=lambda v: v == "countries")
     countries: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _countries_from_quote(cls, data):
+        if isinstance(data, dict) and data.get("scope", "countries") == "countries" and "countries" not in data and data.get("quote"):
+            return {**data, "countries": ordered_quoted_codes(data["quote"])}
+        return data
 
     @field_validator('amount_source')
     @classmethod
@@ -1079,10 +1093,33 @@ class PageCatalog(BaseModel):
     def _source_is_https(cls, value: str) -> str:
         return FreeAccess._source_is_https(value)
 
+    @property
+    def example(self) -> CreditBudget:
+        return next(budget for budget in self.budgets if budget.id == self.example_budget)
+
+    @staticmethod
+    def quoted_amount(quote: str | None, unit: str) -> int | None:
+        amounts = re.findall(rf"(?<![\w.,-])(\d+)\s+{re.escape(unit)}\b", quote or "", re.I)
+        return int(amounts[0]) if len(amounts) == 1 and int(amounts[0]) > 0 else None
+
+    @model_validator(mode="before")
+    @classmethod
+    def _amounts_from_plan(cls, data):
+        if not isinstance(data, dict) or not isinstance(data.get("unit"), str):
+            return data
+        budgets = data.get("budgets")
+        if not isinstance(budgets, list):
+            return data
+        return {**data, "budgets": [
+            {**b, "amount": cls.quoted_amount(b.get("amount_quote"), data["unit"])}
+            if isinstance(b, dict) and "amount" not in b and b.get("amount_quote") else b
+            for b in budgets
+        ]}
+
     def independently_free(self, model: PageModel) -> bool:
         return not model.expired and (model.hours == "unlimited" or (
             model.condition is not None and self.conditions[model.condition].kind in ('free-session', 'unmetered')) or (
-            model.limited and self.limited_allowance is not None
+            model.limited and (self.limited_allowance is not None or self.read.plan_hour_model is not None)
             and (model.hours is not None or (model.condition and self.conditions[model.condition].kind == 'wallet'))
             and (model.model is None or model.first_free is not None)))
 
@@ -1105,7 +1142,7 @@ class PageCatalog(BaseModel):
                     raise ValueError('budget amount must match its evidence quote')
                 if budget.countries and set(budget.countries) != quoted_codes(budget.quote):
                     raise ValueError('budget countries must match their evidence quote')
-        if self.read.table_heading is None:
+        if not self.read.table_heading and not self.read.plan_hour_model:
             if any(m.hours is not None for m in self.models):
                 raise ValueError('published hour amounts need a checked table heading')
             if self.reviewed_on is None:
@@ -1120,7 +1157,12 @@ class PageCatalog(BaseModel):
             raise ValueError("page catalog has duplicate or overlapping budgets")
         if self.example_budget not in ids:
             raise ValueError("example_budget must name a budget")
-        if any(m.hours is not None for m in self.models) and next(b for b in self.budgets if b.id == self.example_budget).amount is None:
+        if self.read.plan_hour_model and (self.read.table_heading or not self.example.amount_source
+                or not re.search(r"\bFree\s+\$0(?:\.0+)?(?![\d.])", self.example.amount_quote or "", re.I)
+                or not any(m.name == self.read.plan_hour_model and m.in_picker and not m.expired
+                           and type(m.hours) is int for m in self.models)):
+            raise ValueError("plan_hour_model needs a current metered reference model and a sourced zero-price Free plan budget")
+        if any(m.hours is not None for m in self.models) and self.example.amount is None:
             raise ValueError('model hour examples need a published example budget amount')
         if any(not note.strip() or len(note) > SOURCE_TEXT_LIMIT for note in self.notes):
             raise ValueError(f"catalog notes must be nonempty sourced sentences of at most {SOURCE_TEXT_LIMIT} characters")
@@ -1132,7 +1174,7 @@ class PageCatalog(BaseModel):
         published = []
         for m in self.models:
             free = self.independently_free(m)
-            if not m.in_picker:
+            if not m.in_picker and not (self.read.plan_hour_model and m.hours is not None):
                 condition = self.conditions.get(m.condition)
                 if (condition is None or not condition.source
                         or m.name.casefold() not in (condition.quote or condition.note).casefold()):
@@ -2958,6 +3000,11 @@ def _row_payload(e: Entry) -> dict:
             raise ValueError("page_catalog derived models/newcomers diverged before saving")
         row.pop("models", None)
         row.pop("newcomers", None)
+        for saved, budget in zip(row["page_catalog"]["budgets"], e.page_catalog.budgets):
+            if budget.countries and budget.countries == ordered_quoted_codes(budget.quote or ""):
+                saved.pop("countries", None)
+            if budget.amount is not None and budget.amount == e.page_catalog.quoted_amount(budget.amount_quote, e.page_catalog.unit):
+                saved.pop("amount", None)
     elif e.newcomers:
         groups = []
         for (on, source), items in groupby(row["newcomers"], lambda item: (item["on"], item["source"])):

@@ -1,44 +1,23 @@
 ---
 layout: default
-title: 'step-3.7-flash free: 1 provider, limits and ids, provider probes 2026-12-04'
-description: step-3.7-flash is served free by Nous Portal (Hermes Agent). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'step-3.7-flash free: no current listing, last listed 2026-12-11'
+description: No row currently lists step-3.7-flash under Free models. The list carried it at Nous Portal (Hermes Agent), Kilo Code, Kenari and Routeway until 2026-12-11. Each row's page gives its current offer.
 permalink: /models/step-3.7-flash/
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-11
 crumb: step-3.7-flash
 ---
 
 {% raw %}
 
-# Where step-3.7-flash is free
+# step-3.7-flash: no current free listing
 
-**One row on the list serves `step-3.7-flash` free:** Nous Portal (Hermes Agent). It asks for no card. The provider's last scheduled probe was on 2026-12-04; its offer is rechecked twice a week.
+**No row currently lists `step-3.7-flash` under Free models.** The list carried it at Nous Portal (Hermes Agent), Kilo Code, Kenari and Routeway until 2026-12-11. Each row's page says what it offers now.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
-## Who serves it free
+## Rows that listed it
 
-### [Nous Portal (Hermes Agent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nous-portal/)
-
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-04 · listed since 2026-09-16
-
-Nous Research's inference portal with a $0 Free plan for :free models, accessible through an OpenAI-compatible API and Hermes Agent
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Free models: Usage allowance: amount not published (period not published) per account
-
-Choose the Free plan and use exact :free IDs; they are zero-priced, while metered routes are outside it. Use a portal key with ordinary API clients; the catalog itself is public. The Free plan publishes no card requirement or numerical rate cap.
-
-</details>
-
-- Base URL: `https://inference-api.nousresearch.com/v1`
-- Key: `NOUS_PORTAL_API_KEY` — get one at <https://portal.nousresearch.com>
-- Callable ids: `stepfun/step-3.7-flash:free`
-- What you send may be used to train or improve models unless you turn that off ([the vendor's words](https://portal.nousresearch.com/privacy)).
-
-## Rows that listed it before
-
+- [Nous Portal (Hermes Agent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nous-portal/) — listed 2026-09-16 to 2026-12-11
 - [Kilo Code](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/) — listed 2026-08-11 to 2026-10-12
 - [Kenari](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kenari/) — listed 2026-09-02 to 2026-09-16; the row itself is archived
 - [Routeway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/routeway/) — listed 2026-08-05 to 2026-08-30

@@ -130,22 +130,15 @@ watched:
 
   - domains: [privatemode.ai]
     name: Privatemode
-    checked_on: '2026-11-02'
+    checked_on: '2026-12-11'
     reason: >-
-      Current pricing advertises a one-time 5-million-token organization quota,
-      but billing and rate-limit documentation say a payment card may be needed
-      to unlock it. An obtainable no-card API grant is not established; this is
-      not a claim that every account requires a card or that the quota ended.
-      No recurring free API allowance is documented. API clients use the SDK
-      or proxy for attestation and encryption. Sources:
-      https://docs.privatemode.ai/pricing/,
-      https://docs.privatemode.ai/portal/billing/ and
-      https://docs.privatemode.ai/rate-limits/.
+      The pricing FAQ says “New organizations start without free credit.”
+      API usage draws on purchased credit. Guests can try the browser chat
+      within its limits. The Free rate-limit table describes request ceilings.
+      https://www.privatemode.ai/pricing and https://docs.privatemode.ai/rate-limits/.
     reopen_if: >-
-      Current primary documentation or an existing authorized account establishes
-      usable no-card API credits, or a recurring free API mode becomes available.
-      Recheck activation, every advertised free mode and client requirements;
-      paid model prices alone do not negate the shared introductory quota.
+      The provider introduces an obtainable API credit grant or recurring
+      free API usage. Verify the funding and activation requirements.
   - domains: [aws.amazon.com]
     name: Amazon Q Developer
     checked_on: '2026-10-26'
@@ -3903,3 +3896,19 @@ watched:
       Official documentation establishes an obtainable free API model allowance
       or a coding agent with bundled model usage that works on existing code.
       Assess that access separately from transcription and MCP context tools.
+
+
+  - domains: [opencsg.com]
+    name: OpenCSG
+    checked_on: '2026-12-11'
+    reason: >-
+      The Yancheng hackathon offers token vouchers to applicants who bind a
+      project account and submit a proposal for review. The gift terms allow
+      discretionary grants. Billing accepts eligible model vouchers for API
+      calls. The general registration and billing guides do not establish a
+      guaranteed signup voucher. The event rules, gift terms and billing guide
+      are at https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a,
+      https://opencsg.com/policy#benefits and https://opencsg.com/docs/en/billing/.
+    reopen_if: >-
+      Official terms document an obtainable signup model voucher, including
+      identity and payment requirements, eligible API usage and expiry.

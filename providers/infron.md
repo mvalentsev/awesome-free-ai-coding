@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Infron free tier: limits, free models, verified 2026-12-10'
-description: OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance. Keep at least $5 in account credit to use standard :free models. Free requests do not consume that balance. New accounts start at $0. Top-ups add a 5% platform fee plus $0.35 per…
+description: OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance. Free requests share the daily allowance and do not consume the required balance. New accounts start with no credit. Top-ups also carry a fixed $0.35 transaction fee. Cards and…
 permalink: /providers/infron/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 crumb: Infron
 ---
 
@@ -25,7 +25,7 @@ No free model family is currently listed here; callable ids, where the row has t
 
 Standard free models: 1,000 requests/day per account. 00:00 UTC
 
-Keep at least $5 in account credit to use standard :free models. Free requests do not consume that balance. New accounts start at $0. Top-ups add a 5% platform fee plus $0.35 per transaction; payment methods include cards and Alipay. Ordinary per-account rate limits also apply. Free routes can use different providers from paid variants, share capacity and have no SLA. The separate Qwen Max Preview promotion ended on July 28, 2026. Unused purchased credit may expire after 365 days. Infron does not store prompts or responses by default; upstream retention varies and an account setting excludes providers that train on prompts.
+Free requests share the daily allowance and do not consume the required balance. New accounts start with no credit. Top-ups also carry a fixed $0.35 transaction fee. Cards and Alipay are accepted. Free routes may use different providers from paid variants and have no SLA. The pricing guide describes credits as non-expiring. The terms reserve the right to expire unused credits 365 days after purchase. Infron stores request metadata. Prompt and response logging is off by default. Upstream retention depends on the provider.
 
 ## Where it is offered
 
@@ -39,8 +39,8 @@ What you send may be used to train or improve models unless you turn that off. I
 
 - Base URL: `https://llm.onerouter.pro/v1`
 - Key: `INFRON_API_KEY` — get one at <https://infron.ai/dashboard/apiKeys>
-- Callable ids: `apodex/apodex-1.1-mini:free`, `internlm/atria-dawn-preview:free`, `qwen/qwen3.8-27b-abliterated-cyber:free`, `qwen/qwen3.8-27b:free`
-- Note: Use an Infron account key and exact :free IDs. Among these four retained IDs, the public catalog currently lists only qwen/qwen3.8-27b:free, labelled Uncensored; availability of the other three is unconfirmed. Free requests share the daily pool and retain the required balance. Authenticated generation and account eligibility have not been checked here.
+- Callable ids: `deepseek/deepseek-v4.1-flash-1017:free`, `moonshotai/kimi-k3.1-pro:free`, `qwen/qwen3.8-27b:free`, `qwen/qwen4-35b-a3b-uncensored:free`, `z-ai/glm-5.3:free`
+- Note: Use an Infron account key and select the exact :free ID. The Qwen3.8 27B model card calls its route Uncensored. The provider catalog uses the standard name for the same ID.
 
 Try it from your terminal with your key in `INFRON_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
@@ -61,6 +61,7 @@ curl -s https://llm.onerouter.pro/v1/chat/completions \
 - Source: <https://infron.ai/terms-of-use>
 - Source: <https://infron.ai/privacy-policy>
 - Source: <https://llm.onerouter.pro/v1/models>
+- Source: <https://infron.ai/models/qwen/qwen3.8-27b:free>
 
 ## History
 

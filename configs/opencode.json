@@ -650,17 +650,11 @@
         "apiKey": "{env:NOUS_PORTAL_API_KEY}"
       },
       "models": {
-        "stepfun/step-3.7-flash:free": {
-          "name": "stepfun/step-3.7-flash:free"
-        },
-        "upstage/solar-mini4:free": {
-          "name": "upstage/solar-mini4:free"
-        },
-        "tencent/hy4-flash:free": {
-          "name": "tencent/hy4-flash:free",
+        "upstage/solar-mini-4-5:free": {
+          "name": "upstage/solar-mini-4-5:free",
           "limit": {
-            "context": 1048576,
-            "output": 65536
+            "context": 524288,
+            "output": 131072
           }
         }
       }
@@ -1084,14 +1078,8 @@
         "zai/glm-4.7-flash": {
           "name": "zai/glm-4.7-flash"
         },
-        "qwen/qwen3-30b": {
-          "name": "qwen/qwen3-30b"
-        },
         "google/gemma-4-26b": {
           "name": "google/gemma-4-26b"
-        },
-        "meta/llama-3.1-8b": {
-          "name": "meta/llama-3.1-8b"
         },
         "aisingapore/sea-lion-27b": {
           "name": "aisingapore/sea-lion-27b"
@@ -1172,14 +1160,17 @@
         "qwen/qwen3.8-27b:free": {
           "name": "qwen/qwen3.8-27b:free (requires $5 top-up + 5% fee)"
         },
-        "qwen/qwen3.8-27b-abliterated-cyber:free": {
-          "name": "qwen/qwen3.8-27b-abliterated-cyber:free (requires $5 top-up + 5% fee)"
+        "z-ai/glm-5.3:free": {
+          "name": "z-ai/glm-5.3:free (requires $5 top-up + 5% fee)"
         },
-        "internlm/atria-dawn-preview:free": {
-          "name": "internlm/atria-dawn-preview:free (requires $5 top-up + 5% fee)"
+        "moonshotai/kimi-k3.1-pro:free": {
+          "name": "moonshotai/kimi-k3.1-pro:free (requires $5 top-up + 5% fee)"
         },
-        "apodex/apodex-1.1-mini:free": {
-          "name": "apodex/apodex-1.1-mini:free (requires $5 top-up + 5% fee)"
+        "qwen/qwen4-35b-a3b-uncensored:free": {
+          "name": "qwen/qwen4-35b-a3b-uncensored:free (requires $5 top-up + 5% fee)"
+        },
+        "deepseek/deepseek-v4.1-flash-1017:free": {
+          "name": "deepseek/deepseek-v4.1-flash-1017:free (requires $5 top-up + 5% fee)"
         }
       }
     },
@@ -1278,6 +1269,12 @@
       "models": {
         "deepseek-v4.1-flash": {
           "name": "deepseek-v4.1-flash"
+        },
+        "qwen-3.8-27b": {
+          "name": "qwen-3.8-27b"
+        },
+        "amazon/ergo-1.0": {
+          "name": "amazon/ergo-1.0"
         }
       }
     },
@@ -1545,7 +1542,14 @@
         "baseURL": "https://api.experientiallabs.ai/v1",
         "apiKey": "{env:EXPERIENTIAL_LABS_API_KEY}"
       },
-      "models": {}
+      "models": {
+        "gpt-6.3-astra:free": {
+          "name": "gpt-6.3-astra:free (requires $1 card verification)"
+        },
+        "qwen4-35b-a3b-uncensored:free": {
+          "name": "qwen4-35b-a3b-uncensored:free (requires $1 card verification)"
+        }
+      }
     },
     "sail-research": {
       "npm": "@ai-sdk/openai-compatible",

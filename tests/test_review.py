@@ -1892,3 +1892,86 @@ async def test_sources_collect_and_recheck_client_limits_outside_source_urls(tmp
     assert result['passed'] is not changed
     assert any('api.model_limits alpha:' in note
                for record in result['model_checks'] for note in record['notes']) is changed
+
+
+@pytest.mark.parametrize('change', ['none', 'priced-output', 'asset-redirect', 'shell-redirect',
+                                    'wrong-mime', 'two-modules', 'ordinary-empty'])
+@pytest.mark.respx(assert_all_called=False)
+async def test_sources_preserve_declared_price_table_and_its_raw_module(history_repo, change, respx_mock):
+    home = 'https://vendor.example/prices'
+    guide = 'https://vendor.example/guide'
+    asset = 'https://vendor.example/assets/current.js'
+    ordinary = 'https://vendor.example/other'
+    offsite = 'https://other.example/file'
+    row = {'id': 'vendor', 'name': 'Vendor', 'category': 'api-free-tier', 'url': home,
+           'offering': 'Free text generation on the Free plan', 'source_urls': [guide],
+           'first_seen': '2026-01-01', 'last_verified': '2026-12-01',
+           'probe': {'type': 'page-keywords', 'endpoint': guide, 'keywords': ['Free text generation for both models'],
+                     'module_price_model': 'Model A'}}
+    (history_repo / 'registry.yaml').write_text(json.dumps({'entries': [row]}))
+    subprocess.run(['git', '-C', str(history_repo), 'commit', '-qam', 'feat: priced model'], check=True)
+    bundle = review.Bundle(history_repo / '.evidence/table', history_repo)
+    review.prepare(history_repo, 'HEAD~1', 'HEAD', bundle)
+    script = '<script type="module" src="/assets/current.js"></script>'
+    shell = '<html><head>' + script * (2 if change == 'two-modules' else 1) + '</head><body id="root"></body></html>'
+    output = 1 if change == 'priced-output' else 0
+    data = f'const prices=[{{model:"Model A",standard:{{input:0,output:0}},free:{{input:0,output:{output}}}}}];'
+    respx_mock.get(guide).respond(200, text='Free text generation for both models')
+    respx_mock.get(ordinary).respond(200, html=shell)
+    foreign = respx_mock.get(offsite).respond(200, text=data)
+    if change == 'shell-redirect':
+        respx_mock.get(home).respond(302, headers={'Location': offsite})
+    else:
+        respx_mock.get(home).respond(200, html=shell)
+    if change == 'asset-redirect':
+        respx_mock.get(asset).respond(302, headers={'Location': offsite})
+    else:
+        mime = 'text/html' if change == 'wrong-mime' else 'text/javascript'
+        respx_mock.get(asset).respond(200, content=data.encode(), headers={'Content-Type': mime})
+    result = await review.sources(bundle, [ordinary] if change == 'ordinary-empty' else [])
+    assert not foreign.called
+    assert result['passed'] == (change == 'none')
+    if change not in ('two-modules', 'shell-redirect'):
+        assert {home, asset, guide} <= set(result['by_row']['vendor'])
+    if change in ('none', 'priced-output', 'wrong-mime'):
+        receipts = {r['url']: (bundle.out / r['file']).read_bytes() for r in result['checks']}
+        assert receipts[home] == shell.encode()
+        assert receipts[asset] == data.encode()
+    checks = result['model_checks']
+    assert len(checks) == 1
+    assert checks[0]['passed'] == (change in ('none', 'ordinary-empty'))
+
+
+@pytest.mark.parametrize(("state", "published_archive", "passes"), [
+    ("faq", True, True), ("faq", False, False), ("returned", True, False),
+    ("returned", False, True), ("unreadable", True, False), ("changed terms", True, False),
+])
+@respx.mock
+async def test_review_preserves_an_archived_offers_missing_action_without_certifying_a_return(
+        tmp_path, monkeypatch, state, published_archive, passes):
+    from datetime import date
+    from test_render import make
+    from freetier_radar.models import ARCHIVE_AFTER_FAILURES, _row_payload
+
+    page = "https://vendor.example/pricing"
+    label = "Claim complimentary signup credits"
+    row = make(id="vendor", url=page, source_urls=[page], last_verified=date.today(),
+               probe_failures=ARCHIVE_AFTER_FAILURES if published_archive else 0,
+               probe={"type":"page-keywords", "endpoint":page, "keywords":[label], "keywords_in_actions":True},
+               quotas=[{"amount":20, "unit":"requests", "period":"day", "scope":"account", "source":page,
+                        "quote":"Free accounts receive 20 requests per day"}])
+    monkeypatch.setattr(review, "blob", lambda *args: json.dumps({"entries":[_row_payload(row)]}).encode())
+    bundle = review.Bundle(tmp_path / "evidence", tmp_path)
+    bundle.save("scope", {"base":"a"*40, "sha":"b"*40, "rows":["vendor"], "paths":[],
+                          "retained_archives":["vendor"] if published_archive else []})
+    body = "<p>The FAQ calls it “" + label + "”.</p>"
+    if state == "returned":
+        body += "<button>" + label + "</button>"
+    if state != "changed terms":
+        body += "<p>Free accounts receive 20 requests per day</p>"
+    respx.get(page).respond(403 if state == "unreadable" else 200, html=body)
+    result = await review.sources(bundle, [])
+    assert result['passed'] == passes
+    if published_archive and state == "faq":
+        assert result['recovery_checks'][0]['found'] is False
+        assert not result['historical_checks']['sources']

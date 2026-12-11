@@ -236,7 +236,7 @@ claude-fireworks-ai() {
 }
 
 # ── Logfare (Standard models) · get a key: https://logfare.ai/register
-#    callable ids: deepseek-v4.1-flash
+#    callable ids: deepseek-v4.1-flash, qwen-3.8-27b, amazon/ergo-1.0
 claude-logfare() {
   if [ -z "${LOGFARE_API_KEY:-}" ]; then
     echo "claude-logfare: set LOGFARE_API_KEY first (configs/free-llm.env.example)" >&2

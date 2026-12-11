@@ -848,25 +848,13 @@ model_list:
     api_base: https://api.exaone.ai/v1
     api_key: os.environ/LG_EXAONE_API_KEY
     use_chat_completions_api: true
-- model_name: nous-portal/stepfun/step-3.7-flash:free
+- model_name: nous-portal/upstage/solar-mini-4-5:free
   litellm_params:
-    model: openai/stepfun/step-3.7-flash:free
+    model: openai/upstage/solar-mini-4-5:free
     api_base: https://inference-api.nousresearch.com/v1
     api_key: os.environ/NOUS_PORTAL_API_KEY
     use_chat_completions_api: true
-- model_name: nous-portal/upstage/solar-mini4:free
-  litellm_params:
-    model: openai/upstage/solar-mini4:free
-    api_base: https://inference-api.nousresearch.com/v1
-    api_key: os.environ/NOUS_PORTAL_API_KEY
-    use_chat_completions_api: true
-- model_name: nous-portal/tencent/hy4-flash:free
-  litellm_params:
-    model: openai/tencent/hy4-flash:free
-    api_base: https://inference-api.nousresearch.com/v1
-    api_key: os.environ/NOUS_PORTAL_API_KEY
-    use_chat_completions_api: true
-    max_tokens: 65536
+    max_tokens: 131072
 - model_name: krafton-raon/raon-1-mini
   litellm_params:
     model: openai/raon-1-mini
@@ -1248,21 +1236,9 @@ model_list:
     api_base: https://api.kiosapi.id/v1
     api_key: os.environ/KIOSAPI_ID_API_KEY
     use_chat_completions_api: true
-- model_name: kiosapi-id/qwen/qwen3-30b
-  litellm_params:
-    model: openai/qwen/qwen3-30b
-    api_base: https://api.kiosapi.id/v1
-    api_key: os.environ/KIOSAPI_ID_API_KEY
-    use_chat_completions_api: true
 - model_name: kiosapi-id/google/gemma-4-26b
   litellm_params:
     model: openai/google/gemma-4-26b
-    api_base: https://api.kiosapi.id/v1
-    api_key: os.environ/KIOSAPI_ID_API_KEY
-    use_chat_completions_api: true
-- model_name: kiosapi-id/meta/llama-3.1-8b
-  litellm_params:
-    model: openai/meta/llama-3.1-8b
     api_base: https://api.kiosapi.id/v1
     api_key: os.environ/KIOSAPI_ID_API_KEY
     use_chat_completions_api: true
@@ -1347,27 +1323,36 @@ model_list:
   model_info:
     access: requires $5 one-time top-up + 5% fee
     source: https://infronai.gitbook.io/docs/overview/free-models
-- model_name: infron/qwen/qwen3.8-27b-abliterated-cyber:free
+- model_name: infron/z-ai/glm-5.3:free
   litellm_params:
-    model: openai/qwen/qwen3.8-27b-abliterated-cyber:free
+    model: openai/z-ai/glm-5.3:free
     api_base: https://llm.onerouter.pro/v1
     api_key: os.environ/INFRON_API_KEY
     use_chat_completions_api: true
   model_info:
     access: requires $5 one-time top-up + 5% fee
     source: https://infronai.gitbook.io/docs/overview/free-models
-- model_name: infron/internlm/atria-dawn-preview:free
+- model_name: infron/moonshotai/kimi-k3.1-pro:free
   litellm_params:
-    model: openai/internlm/atria-dawn-preview:free
+    model: openai/moonshotai/kimi-k3.1-pro:free
     api_base: https://llm.onerouter.pro/v1
     api_key: os.environ/INFRON_API_KEY
     use_chat_completions_api: true
   model_info:
     access: requires $5 one-time top-up + 5% fee
     source: https://infronai.gitbook.io/docs/overview/free-models
-- model_name: infron/apodex/apodex-1.1-mini:free
+- model_name: infron/qwen/qwen4-35b-a3b-uncensored:free
   litellm_params:
-    model: openai/apodex/apodex-1.1-mini:free
+    model: openai/qwen/qwen4-35b-a3b-uncensored:free
+    api_base: https://llm.onerouter.pro/v1
+    api_key: os.environ/INFRON_API_KEY
+    use_chat_completions_api: true
+  model_info:
+    access: requires $5 one-time top-up + 5% fee
+    source: https://infronai.gitbook.io/docs/overview/free-models
+- model_name: infron/deepseek/deepseek-v4.1-flash-1017:free
+  litellm_params:
+    model: openai/deepseek/deepseek-v4.1-flash-1017:free
     api_base: https://llm.onerouter.pro/v1
     api_key: os.environ/INFRON_API_KEY
     use_chat_completions_api: true
@@ -1452,6 +1437,18 @@ model_list:
 - model_name: logfare/deepseek-v4.1-flash
   litellm_params:
     model: openai/deepseek-v4.1-flash
+    api_base: https://logfare.ai/v1
+    api_key: os.environ/LOGFARE_API_KEY
+    use_chat_completions_api: true
+- model_name: logfare/qwen-3.8-27b
+  litellm_params:
+    model: openai/qwen-3.8-27b
+    api_base: https://logfare.ai/v1
+    api_key: os.environ/LOGFARE_API_KEY
+    use_chat_completions_api: true
+- model_name: logfare/amazon/ergo-1.0
+  litellm_params:
+    model: openai/amazon/ergo-1.0
     api_base: https://logfare.ai/v1
     api_key: os.environ/LOGFARE_API_KEY
     use_chat_completions_api: true
@@ -1647,6 +1644,24 @@ model_list:
     api_base: https://api.miapi.uk/v1
     api_key: os.environ/MIAPI_API_KEY
     use_chat_completions_api: true
+- model_name: experiential-labs/gpt-6.3-astra:free
+  litellm_params:
+    model: openai/gpt-6.3-astra:free
+    api_base: https://api.experientiallabs.ai/v1
+    api_key: os.environ/EXPERIENTIAL_LABS_API_KEY
+    use_chat_completions_api: true
+  model_info:
+    access: requires $1 one-time card verification
+    source: https://www.experientiallabs.ai/pricing
+- model_name: experiential-labs/qwen4-35b-a3b-uncensored:free
+  litellm_params:
+    model: openai/qwen4-35b-a3b-uncensored:free
+    api_base: https://api.experientiallabs.ai/v1
+    api_key: os.environ/EXPERIENTIAL_LABS_API_KEY
+    use_chat_completions_api: true
+  model_info:
+    access: requires $1 one-time card verification
+    source: https://www.experientiallabs.ai/pricing
 - model_name: sail-research/moonshotai/Kimi-K3
   litellm_params:
     model: openai/moonshotai/Kimi-K3

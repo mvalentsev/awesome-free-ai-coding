@@ -211,6 +211,57 @@ def page(*, amount=100, hours=10, names=("Alpha", "Beta", "Gamma"), rows=None,
 
 
 @respx.mock
+async def test_free_plan_prices_are_bound_to_the_model_and_access_mode(tmp_path):
+    from freetier_radar.models import load_registry, save_registry
+    data = catalog_data()
+    plan = "https://vendor.example/plans"
+    data["read"].pop("table_heading")
+    data["read"]["plan_hour_model"] = "Beta"
+    data["models"][1]["hours"] = 100
+    amount_quote = "Free $0 plan includes 100 Credits"
+    data["budgets"][0] = {"id": "us", "quote": "US: 100 Credits a day",
+                          "amount_source": plan, "amount_quote": amount_quote}
+    data["budgets"][1]["quote"] = "Everywhere else: 25"
+    data["budgets"][2]["quote"] = "Any VPN or proxy: 20"
+    model = entry(data)
+    path = tmp_path / "registry.yaml"
+    save_registry(path, [model])
+    saved = path.read_text().split("- id: us", 1)[1].split("- id: other", 1)[0]
+    assert "countries:" not in saved and "    amount:" not in saved
+    assert load_registry(path)[0].page_catalog.example.amount == 100
+
+    def matrix(limited_gate="open", beta_price=5, duplicate=False):
+        rows = [{"displayName": name, "columns": {"full": {"gate": gate, "price": price},
+                "limited": {"gate": limited_gate if name == "Alpha" else gate, "price": price}}}
+                for name, gate, price in [("Alpha", "open", 0), ("Beta", "open", beta_price), ("Gamma", "plan", 0)]]
+        if duplicate:
+            rows.append(rows[0])
+        component = json.dumps(["$", "$L1", None, {"catalogRows": rows}], separators=(",", ":"))
+        return (f"<p>{amount_quote}. An hour on Beta uses one hour.</p>"
+                f"<script>self.__next_f.push([1,{json.dumps(component)}])</script>")
+
+    respx.get(data["source"]).respond(200, text=page())
+    plan_read = respx.get(plan)
+    async with httpx.AsyncClient() as client:
+        for content, expected in [(matrix(), None), (matrix(limited_gate="plan"), "Alpha: limited"),
+                                  (matrix(beta_price=0), "reference model"),
+                                  (matrix(duplicate=True), "duplicate model"),
+                                  (matrix().replace(amount_quote, amount_quote.replace("$0", "$8")), "current Free plan"),
+                                  (matrix().replace(amount_quote, "<!--" + amount_quote + "-->"), "current Free plan"),
+                                  ("<template>" + matrix() + "</template>", "comparison missing"),
+                                  ("<!--" + matrix() + "-->", "comparison missing"),
+                                  (matrix().replace("<script>", '<script type="text/plain">'), "comparison missing"),
+                                  (matrix().replace("<script>", "<script>//"), "comparison missing"),
+                                  (amount_quote, "comparison missing")]:
+            plan_read.respond(200, text=content)
+            result = await probe_entry(client, model, attempts=1, backoff=0)
+            if expected is None:
+                assert result.status is ProbeStatus.PASS, result.detail
+            else:
+                assert expected in result.detail
+
+
+@respx.mock
 async def test_catalog_picker_label_can_differ_from_its_canonical_family():
     data = session_catalog_data()
     data['models'][0].update(name='Quick Choice', listed=True)

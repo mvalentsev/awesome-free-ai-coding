@@ -4313,7 +4313,8 @@
         "https://api.experientiallabs.ai/api/models/deepseek-v4.1-flash",
         "https://api.experientiallabs.ai/api/models/clef-flash",
         "https://api.experientiallabs.ai/api/models/gpt-6-astra",
-        "https://api.experientiallabs.ai/api/models/claude-fable-5.1"
+        "https://api.experientiallabs.ai/api/models/claude-fable-5.1",
+        "https://docs.experientiallabs.ai/kb/free-models"
       ],
       "card_required": true,
       "access": {
@@ -4322,31 +4323,27 @@
         "payment_kind": "card verification"
       },
       "offering": "Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits",
-      "limits": "Free core models: 10 requests/minute; 250,000 tokens/minute; 1,000,000 tokens/day per service plan. reset at 00:00 UTC\n\nThe pricing page advertises Luna and DeepSeek chat in the Free core pool, but their current model catalog applies zero-price plan discounts only on paid plans. This eligibility conflict remains unresolved. The earlier Astra and Fable promotional free tiers have ended. Free has no general monthly credits. A temporary $1 card verification is refunded rather than credited to the wallet. Clef and Luna Decisions use decision APIs rather than chat. Free prompt and response storage cannot be disabled without a paid plan.",
+      "limits": "Free core models: 10 requests/minute; 250,000 tokens/minute sharing scope disputed\n\nFree core models: 1,000,000 tokens/day per service plan. reset at 00:00 UTC\n\nThe pricing page describes a shared minute allowance for the Free core models. The Free models guide gives each model its own minute allowance. Both share the daily cap across models. The guide includes Luna and DeepSeek on the verified Free plan, while their model cards show plan discounts only for paid plans. Clef uses a decision API. The two free launch promotions have separate allowances. The card hold is refunded. Free prompt and response storage cannot be disabled.",
       "quotas": [
         {
           "amount": 10.0,
           "unit": "requests",
           "period": "minute",
-          "scope": "plan",
+          "scope": "disputed",
           "label": "Free core models",
-          "reset": "reset at 00:00 UTC",
           "source": "https://www.experientiallabs.ai/pricing",
-          "quote": "Free core models share one pool of 10 RPM, 250K TPM and 1M input and output tokens a day, reset at 00:00 UTC.",
-          "value_phrase": "10 RPM",
-          "reviewed_on": "2026-10-29"
+          "quote": "Free core models share one pool of 10 RPM",
+          "reviewed_on": "2026-12-11"
         },
         {
           "amount": 250000.0,
           "unit": "tokens",
           "period": "minute",
-          "scope": "plan",
+          "scope": "disputed",
           "label": "Free core models",
-          "reset": "reset at 00:00 UTC",
           "source": "https://www.experientiallabs.ai/pricing",
-          "quote": "Free core models share one pool of 10 RPM, 250K TPM and 1M input and output tokens a day, reset at 00:00 UTC.",
-          "value_phrase": "250K TPM",
-          "reviewed_on": "2026-10-29"
+          "quote": "250K tokens a minute",
+          "reviewed_on": "2026-12-11"
         },
         {
           "amount": 1000000.0,
@@ -4356,7 +4353,7 @@
           "label": "Free core models",
           "reset": "reset at 00:00 UTC",
           "source": "https://www.experientiallabs.ai/pricing",
-          "quote": "Free core models share one pool of 10 RPM, 250K TPM and 1M input and output tokens a day, reset at 00:00 UTC.",
+          "quote": "1M input and output tokens a day, reset at 00:00 UTC.",
           "value_phrase": "1M input and output tokens a day",
           "reviewed_on": "2026-10-29"
         }
@@ -4368,9 +4365,23 @@
         "key_url": "https://platform.experientiallabs.ai",
         "auth": "api-key",
         "openai_compatible": true,
-        "model_ids": [],
-        "no_ids": "Current pricing advertises Free core chat, but the model catalog discounts it only on paid plans; confirm eligible IDs in your account.",
-        "note": "An API key is required. There is no ready-to-use free chat ID listed while the pricing-page core offers conflict with the model catalog. The earlier Astra and Fable :free promotions have ended; plain model IDs can spend paid credit. Confirm account-specific eligibility before calling a model."
+        "model_ids": [
+          "gpt-6.3-astra:free",
+          "qwen4-35b-a3b-uncensored:free"
+        ],
+        "model_bindings": {
+          "gpt-6.3-astra:free": {
+            "family": "gpt-6.3-astra",
+            "source": "https://platform.experientiallabs.ai/models/gpt-6.3-astra",
+            "quote": "Promotion Free as gpt-6.3-astra:free"
+          },
+          "qwen4-35b-a3b-uncensored:free": {
+            "family": "qwen4-35b-a3b-uncensored",
+            "source": "https://platform.experientiallabs.ai/models/qwen4-35b-a3b-uncensored",
+            "quote": "Promotion Free as qwen4-35b-a3b-uncensored:free"
+          }
+        },
+        "note": "Use the exact :free ID for a launch promotion. Requests stop when its allowance runs out. A plain model ID can spend credit. Your authenticated model list shows which promotions your organization can use."
       },
       "border": {
         "left_out": [],
@@ -4401,9 +4412,12 @@
       "search": {
         "name": "Experiential Labs",
         "models": [],
-        "ids": [],
+        "ids": [
+          "gpt-6.3-astra:free",
+          "qwen4-35b-a3b-uncensored:free"
+        ],
         "what": "Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits",
-        "limits": "Free core models: 10 requests/minute; 250,000 tokens/minute; 1,000,000 tokens/day per service plan. reset at 00:00 UTC\n\nThe pricing page advertises Luna and DeepSeek chat in the Free core pool, but their current model catalog applies zero-price plan discounts only on paid plans. This eligibility conflict remains unresolved. The earlier Astra and Fable promotional free tiers have ended. Free has no general monthly credits. A temporary $1 card verification is refunded rather than credited to the wallet. Clef and Luna Decisions use decision APIs rather than chat. Free prompt and response storage cannot be disabled without a paid plan.",
+        "limits": "Free core models: 10 requests/minute; 250,000 tokens/minute sharing scope disputed\n\nFree core models: 1,000,000 tokens/day per service plan. reset at 00:00 UTC\n\nThe pricing page describes a shared minute allowance for the Free core models. The Free models guide gives each model its own minute allowance. Both share the daily cap across models. The guide includes Luna and DeepSeek on the verified Free plan, while their model cards show plan discounts only for paid plans. Clef uses a decision API. The two free launch promotions have separate allowances. The card hold is refunded. Free prompt and response storage cannot be disabled.",
         "why": "",
         "access": "requires $1 card verification",
         "modelAccess": {},
@@ -4415,7 +4429,10 @@
       "access_labels": {
         "offer": "requires $1 card verification",
         "models": {},
-        "ids": {}
+        "ids": {
+          "gpt-6.3-astra:free": "requires $1 one-time card verification",
+          "qwen4-35b-a3b-uncensored:free": "requires $1 one-time card verification"
+        }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/experiential-labs/"
     },
@@ -8191,8 +8208,8 @@
         "https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts"
       ],
       "card_required": false,
-      "offering": "Ad-funded coding agent for CLI, desktop, web, cloud and chat, with daily regional allowances and conditional free-session access",
-      "limits": "Session-based limited mode: 6 one-hour sessions per day per account\n\nThe Free plan names DeepSeek V4.1 Flash variants. “Accounts created before November 3 keep their other models until those are retired.” Available models depend on the app, account and access level. “Promotional prices are temporary, and any price may change.” “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. Check the balance and picker in your app. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, France, Spain, Italy, Portugal, Belgium, Switzerland, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: 5 hours per day; VPN or proxy: 4 hours per day.\n\nCheck your account's picker for current model hour prices. Solar Pro 4: unmetered offer; available in limited mode; Solar Mini 4: unmetered offer; available in limited mode; MiMo v2.6 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash: shared daily hours; available in limited mode; DeepSeek V4.1 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash Efficient: shared daily hours; available in limited mode; Beam 1.0: unmetered offer; available in limited mode; Nemotron 3.5 Lightning: unmetered offer; available in limited mode; Glyph Cluster: unmetered offer; available in limited mode; GPT-6 Luna: paid plan; Muse Spark 1.3: paid plan; Muse Ember: paid plan; Claude Haiku 5.5 · 100k context: paid plan; GPT-6.1 Terra: paid plan; GLM 5.3 Flash: offer ended 2026-11-06 05:00+00:00; Gemini 4 Argon: offer ended 2026-10-27 UTC; Gemini 3.8 Flash: offer ended 2026-10-27 UTC; MiMo 2.6 Pro: offer ended 2026-10-29 UTC; GPT-6.1 Sol: offer ended 2026-11-04 UTC; DeepSeek V4.1 Flash Fast 10/17: offer ended 2026-11-08 UTC; Gemini 3.1 Flash Lite: specialist tasks only.\n\nYour balance is measured in hours. GPT-6 Luna, Muse Spark 1.3, Muse Ember, Claude Haiku 5.5 · 100k context: These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement. (source: https://freebuff.com/plans). GPT-6.1 Terra: OpenAI's model, on paid plans, two sessions a day. MiMo v2.6 Flash Fast: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. (source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts). Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research. Beam 1.0: Free experimental model that uses none of your hours. Nemotron 3.5 Lightning: Free experimental model that uses none of your hours. Glyph Cluster: Free experimental model that uses none of your hours. Right now Solar Pro 4 and Solar Mini 4 don’t either, under a promotion that may end.\n\nDeepSeek V4.1 Flash Fast is the default at full access. At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan. Daily hours refill at midnight in your local timezone and unused daily hours do not carry over. Older app versions show the same balance as Freebucks, five to an hour. (source: https://freebuff.com/llms.txt).",
+      "offering": "Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.",
+      "limits": "“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” The Free pricing table includes Muse Ember 1.1. The FAQ does not yet list it in the picker. “Promotional prices are temporary, and any price may change.” “Your daily hours reset at midnight in your local timezone.” “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).\n\nHour estimates use the full-access allowance on one model. Solar Pro 4: unmetered offer; available in limited mode; Solar Mini 4.5: unmetered offer; available in limited mode; MiMo v2.6 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash: shared daily hours; 15 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Fast: shared daily hours; 10 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Efficient: shared daily hours; 30 hours with the whole allowance; available in limited mode; Beam 1.0: unmetered offer; available in limited mode; Nemotron 3.5 Lightning: unmetered offer; available in limited mode; Muse Ember 1.1: unmetered offer; available in limited mode; Glyph Cluster: unmetered offer; available in limited mode; GPT-6 Luna: paid plan; Muse Spark 1.3: paid plan; Muse Ember: paid plan; Claude Haiku 5.5 · 100k context: paid plan; GPT-6.1 Terra: paid plan; GLM 5.3 Flash: offer ended 2026-11-06 05:00+00:00; Gemini 4 Argon: offer ended 2026-10-27 UTC; Gemini 3.8 Flash: offer ended 2026-10-27 UTC; MiMo 2.6 Pro: offer ended 2026-10-29 UTC; GPT-6.1 Sol: offer ended 2026-11-04 UTC; DeepSeek V4.1 Flash Fast 10/17: offer ended 2026-11-08 UTC; Gemini 3.1 Flash Lite: specialist tasks only.\n\nGPT-6 Luna, Muse Spark 1.3, Muse Ember, Claude Haiku 5.5 · 100k context: These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement. (source: https://freebuff.com/plans). GPT-6.1 Terra: OpenAI's model, on paid plans, two sessions a day. MiMo v2.6 Flash Fast: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. (source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts). Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research.\n\nDeepSeek V4.1 Flash Fast is the default at full access. At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan. (source: https://freebuff.com/llms.txt).",
       "free_part": "models",
       "models": [
         {
@@ -8213,10 +8230,19 @@
           "aa_auto": false
         },
         {
-          "family": "solar-mini-4"
+          "family": "solar-pro-4"
+        }
+      ],
+      "newcomers": [
+        {
+          "family": "solar-mini-4.5",
+          "on": "2026-12-04",
+          "source": "https://raw.githubusercontent.com/CodebuffAI/codebuff/1b11d3d67571f37d4c0133f9397ff9775f13c099/common/src/constants/freebuff-models.ts"
         },
         {
-          "family": "solar-pro-4"
+          "family": "muse-ember-1.1",
+          "on": "2026-12-11",
+          "source": "https://freebuff.com/plans"
         }
       ],
       "page_catalog": {
@@ -8246,12 +8272,12 @@
               "LU",
               "IS",
               "DE",
+              "CH",
               "FR",
               "ES",
               "IT",
               "PT",
               "BE",
-              "CH",
               "LI",
               "MT",
               "KR"
@@ -8259,35 +8285,37 @@
           },
           {
             "id": "else",
-            "amount": 5,
-            "quote": "the free limited-access allowance is 5 hours a day",
-            "scope": "else"
+            "quote": "Anywhere else, or over a VPN, Freebuff still works for free in limited mode.",
+            "scope": "else",
+            "amount": null
           },
           {
             "id": "vpn",
-            "amount": 4,
-            "quote": "4 hours on a VPN or proxy",
-            "scope": "vpn"
+            "quote": "Limited mode lets you use Freebuff for free outside full-access countries or while using a VPN.",
+            "scope": "vpn",
+            "amount": null
           }
         ],
         "example_budget": "full",
         "read": {
           "format": "markdown",
+          "plan_hour_model": "DeepSeek V4.1 Flash Efficient",
           "models_question": "What models do you use?",
           "budgets_question": "What is limited mode?",
           "limited_question": "What is limited mode?",
           "limited_prefix": "Without a plan it opens ",
-          "limited_suffix": "; a paid plan"
+          "limited_suffix": ", with no card or API key required"
         },
         "conditions": {
           "wallet": {
             "kind": "wallet",
-            "quote": "Your balance is measured in hours."
+            "quote": "Usage is measured in hours.",
+            "source": "https://freebuff.com/plans"
           },
           "paid": {
             "kind": "paid",
             "note": "These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement.",
-            "reviewed_on": "2026-11-28",
+            "reviewed_on": "2026-12-11",
             "source": "https://freebuff.com/plans"
           },
           "terra": {
@@ -8298,32 +8326,12 @@
           "legacy-mimo": {
             "kind": "wallet",
             "note": "MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it.",
-            "reviewed_on": "2026-11-28",
+            "reviewed_on": "2026-12-11",
             "source": "https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts"
           },
           "specialist": {
             "kind": "specialist",
             "quote": "Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research."
-          },
-          "beam-1.0": {
-            "kind": "unmetered",
-            "quote": "Beam 1.0: Free experimental model that uses none of your hours.",
-            "source": "https://freebuff.com/llms.txt"
-          },
-          "nemotron-3.5-lightning": {
-            "kind": "unmetered",
-            "quote": "Nemotron 3.5 Lightning: Free experimental model that uses none of your hours.",
-            "source": "https://freebuff.com/llms.txt"
-          },
-          "glyph-cluster": {
-            "kind": "unmetered",
-            "quote": "Glyph Cluster: Free experimental model that uses none of your hours.",
-            "source": "https://freebuff.com/llms.txt"
-          },
-          "solar-hour-exemption": {
-            "kind": "unmetered",
-            "quote": "Right now Solar Pro 4 and Solar Mini 4 don’t either, under a promotion that may end.",
-            "source": "https://freebuff.com/llms.txt"
           }
         },
         "models": [
@@ -8332,8 +8340,8 @@
             "model": {
               "family": "solar-pro-4"
             },
+            "hours": "unlimited",
             "limited": true,
-            "condition": "solar-hour-exemption",
             "first_free": {
               "on": "2026-09-22",
               "source": "https://web.archive.org/web/20260922002138/https://freebuff.com/"
@@ -8341,17 +8349,16 @@
             "listed": true
           },
           {
-            "name": "Solar Mini 4",
+            "name": "Solar Mini 4.5",
             "model": {
-              "family": "solar-mini-4"
+              "family": "solar-mini-4.5"
             },
+            "hours": "unlimited",
             "limited": true,
-            "condition": "solar-hour-exemption",
             "first_free": {
-              "on": "2026-09-26",
-              "source": "https://web.archive.org/web/20260926080857/https://freebuff.com/"
-            },
-            "listed": true
+              "on": "2026-12-04",
+              "source": "https://raw.githubusercontent.com/CodebuffAI/codebuff/1b11d3d67571f37d4c0133f9397ff9775f13c099/common/src/constants/freebuff-models.ts"
+            }
           },
           {
             "name": "MiMo v2.6 Flash Fast",
@@ -8375,8 +8382,8 @@
               "tier": "notable",
               "aa_model": "deepseek-v4-1-flash-1017"
             },
+            "hours": 15,
             "limited": true,
-            "condition": "wallet",
             "first_free": {
               "on": "2026-10-23",
               "source": "https://freebuff.com/llms.txt"
@@ -8385,13 +8392,13 @@
           },
           {
             "name": "DeepSeek V4.1 Flash Fast",
-            "limited": true,
-            "condition": "wallet"
+            "hours": 10,
+            "limited": true
           },
           {
             "name": "DeepSeek V4.1 Flash Efficient",
-            "limited": true,
-            "condition": "wallet"
+            "hours": 30,
+            "limited": true
           },
           {
             "name": "Beam 1.0",
@@ -8399,8 +8406,8 @@
               "family": "beam-1.0",
               "aa_auto": false
             },
+            "hours": "unlimited",
             "limited": true,
-            "condition": "beam-1.0",
             "first_free": {
               "on": "2026-11-14",
               "source": "https://freebuff.com/llms.txt"
@@ -8413,8 +8420,8 @@
               "family": "nemotron-3.5-lightning",
               "aa_auto": false
             },
+            "hours": "unlimited",
             "limited": true,
-            "condition": "nemotron-3.5-lightning",
             "first_free": {
               "on": "2026-11-14",
               "source": "https://freebuff.com/llms.txt"
@@ -8422,9 +8429,22 @@
             "listed": true
           },
           {
-            "name": "Glyph Cluster",
+            "name": "Muse Ember 1.1",
+            "model": {
+              "family": "muse-ember-1.1"
+            },
+            "hours": "unlimited",
             "limited": true,
-            "condition": "glyph-cluster"
+            "first_free": {
+              "on": "2026-12-11",
+              "source": "https://freebuff.com/plans"
+            },
+            "in_picker": false
+          },
+          {
+            "name": "Glyph Cluster",
+            "hours": "unlimited",
+            "limited": true
           },
           {
             "name": "GPT-6 Luna",
@@ -8543,14 +8563,11 @@
             "until": "2026-11-08"
           }
         },
-        "limited_allowance": "6 one-hour sessions per day",
         "notes": [
           "DeepSeek V4.1 Flash Fast is the default at full access.",
-          "At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan.",
-          "Daily hours refill at midnight in your local timezone and unused daily hours do not carry over.",
-          "Older app versions show the same balance as Freebucks, five to an hour."
+          "At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan."
         ],
-        "reviewed_on": "2026-11-28"
+        "reviewed_on": "2026-12-11"
       },
       "data_use": {
         "trains": "yes",
@@ -8581,40 +8598,27 @@
       "provisional": false,
       "rank": 28,
       "no_account": false,
-      "quotas": [
-        {
-          "amount": 6,
-          "unit": "one-hour sessions",
-          "period": "day",
-          "scope": "account",
-          "label": "Session-based limited mode",
-          "source": "https://freebuff.com/llms.txt",
-          "quote": "6 one-hour sessions per day"
-        }
-      ],
       "archived": false,
       "search": {
         "name": "Freebuff",
         "models": [
           "solar-pro-4",
-          "solar-mini-4",
           "mimo-v2.6-flash",
           "deepseek-v4.1-flash-1017",
           "beam-1.0",
           "nemotron-3.5-lightning"
         ],
         "ids": [],
-        "what": "Ad-funded coding agent for CLI, desktop, web, cloud and chat, with daily regional allowances and conditional free-session access",
-        "limits": "Session-based limited mode: 6 one-hour sessions per day per account\n\nThe Free plan names DeepSeek V4.1 Flash variants. “Accounts created before November 3 keep their other models until those are retired.” Available models depend on the app, account and access level. “Promotional prices are temporary, and any price may change.” “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. Check the balance and picker in your app. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, France, Spain, Italy, Portugal, Belgium, Switzerland, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: 5 hours per day; VPN or proxy: 4 hours per day.\n\nCheck your account's picker for current model hour prices. Solar Pro 4: unmetered offer; available in limited mode; Solar Mini 4: unmetered offer; available in limited mode; MiMo v2.6 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash: shared daily hours; available in limited mode; DeepSeek V4.1 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash Efficient: shared daily hours; available in limited mode; Beam 1.0: unmetered offer; available in limited mode; Nemotron 3.5 Lightning: unmetered offer; available in limited mode; Glyph Cluster: unmetered offer; available in limited mode; GPT-6 Luna: paid plan; Muse Spark 1.3: paid plan; Muse Ember: paid plan; Claude Haiku 5.5 · 100k context: paid plan; GPT-6.1 Terra: paid plan; GLM 5.3 Flash: offer ended 2026-11-06 05:00+00:00; Gemini 4 Argon: offer ended 2026-10-27 UTC; Gemini 3.8 Flash: offer ended 2026-10-27 UTC; MiMo 2.6 Pro: offer ended 2026-10-29 UTC; GPT-6.1 Sol: offer ended 2026-11-04 UTC; DeepSeek V4.1 Flash Fast 10/17: offer ended 2026-11-08 UTC; Gemini 3.1 Flash Lite: specialist tasks only.\n\nYour balance is measured in hours. GPT-6 Luna, Muse Spark 1.3, Muse Ember, Claude Haiku 5.5 · 100k context: These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement. (source: https://freebuff.com/plans). GPT-6.1 Terra: OpenAI's model, on paid plans, two sessions a day. MiMo v2.6 Flash Fast: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. (source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts). Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research. Beam 1.0: Free experimental model that uses none of your hours. Nemotron 3.5 Lightning: Free experimental model that uses none of your hours. Glyph Cluster: Free experimental model that uses none of your hours. Right now Solar Pro 4 and Solar Mini 4 don’t either, under a promotion that may end.\n\nDeepSeek V4.1 Flash Fast is the default at full access. At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan. Daily hours refill at midnight in your local timezone and unused daily hours do not carry over. Older app versions show the same balance as Freebucks, five to an hour. (source: https://freebuff.com/llms.txt).",
+        "what": "Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.",
+        "limits": "“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” The Free pricing table includes Muse Ember 1.1. The FAQ does not yet list it in the picker. “Promotional prices are temporary, and any price may change.” “Your daily hours reset at midnight in your local timezone.” “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).\n\nHour estimates use the full-access allowance on one model. Solar Pro 4: unmetered offer; available in limited mode; Solar Mini 4.5: unmetered offer; available in limited mode; MiMo v2.6 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash: shared daily hours; 15 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Fast: shared daily hours; 10 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Efficient: shared daily hours; 30 hours with the whole allowance; available in limited mode; Beam 1.0: unmetered offer; available in limited mode; Nemotron 3.5 Lightning: unmetered offer; available in limited mode; Muse Ember 1.1: unmetered offer; available in limited mode; Glyph Cluster: unmetered offer; available in limited mode; GPT-6 Luna: paid plan; Muse Spark 1.3: paid plan; Muse Ember: paid plan; Claude Haiku 5.5 · 100k context: paid plan; GPT-6.1 Terra: paid plan; GLM 5.3 Flash: offer ended 2026-11-06 05:00+00:00; Gemini 4 Argon: offer ended 2026-10-27 UTC; Gemini 3.8 Flash: offer ended 2026-10-27 UTC; MiMo 2.6 Pro: offer ended 2026-10-29 UTC; GPT-6.1 Sol: offer ended 2026-11-04 UTC; DeepSeek V4.1 Flash Fast 10/17: offer ended 2026-11-08 UTC; Gemini 3.1 Flash Lite: specialist tasks only.\n\nGPT-6 Luna, Muse Spark 1.3, Muse Ember, Claude Haiku 5.5 · 100k context: These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement. (source: https://freebuff.com/plans). GPT-6.1 Terra: OpenAI's model, on paid plans, two sessions a day. MiMo v2.6 Flash Fast: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. (source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts). Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research.\n\nDeepSeek V4.1 Flash Fast is the default at full access. At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan. (source: https://freebuff.com/llms.txt).",
         "why": "",
         "access": "",
         "modelAccess": {
           "solar-pro-4": "Unmetered offer",
-          "solar-mini-4": "Unmetered offer",
           "mimo-v2.6-flash": "MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it.",
           "deepseek-v4.1-flash-1017": "",
-          "beam-1.0": "Beam 1.0: Free experimental model that uses none of your hours.",
-          "nemotron-3.5-lightning": "Nemotron 3.5 Lightning: Free experimental model that uses none of your hours."
+          "beam-1.0": "Unmetered offer",
+          "nemotron-3.5-lightning": "Unmetered offer"
         },
         "section": {
           "id": "agent-cli"
@@ -8627,11 +8631,10 @@
         "offer": "",
         "models": {
           "solar-pro-4": "Unmetered offer",
-          "solar-mini-4": "Unmetered offer",
           "mimo-v2.6-flash": "MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it.",
           "deepseek-v4.1-flash-1017": "",
-          "beam-1.0": "Beam 1.0: Free experimental model that uses none of your hours.",
-          "nemotron-3.5-lightning": "Nemotron 3.5 Lightning: Free experimental model that uses none of your hours."
+          "beam-1.0": "Unmetered offer",
+          "nemotron-3.5-lightning": "Unmetered offer"
         },
         "ids": {}
       },
@@ -11723,6 +11726,7 @@
       "url": "https://portal.nousresearch.com",
       "source_urls": [
         "https://portal.nousresearch.com/",
+        "https://portal.nousresearch.com/models",
         "https://hermes-agent.nousresearch.com/docs/guides/run-nemotron-3-ultra-free",
         "https://inference-api.nousresearch.com/v1/models",
         "https://portal.nousresearch.com/terms",
@@ -11730,7 +11734,7 @@
       ],
       "card_required": false,
       "offering": "Nous Research's inference portal with a $0 Free plan for :free models, accessible through an OpenAI-compatible API and Hermes Agent",
-      "limits": "Free models: Usage allowance: amount not published (period not published) per account\n\nChoose the Free plan and use exact :free IDs; they are zero-priced, while metered routes are outside it. Use a portal key with ordinary API clients; the catalog itself is public. The Free plan publishes no card requirement or numerical rate cap.",
+      "limits": "Free models: Usage allowance: amount not published (period not published) per account\n\nThe Free plan covers the models on the portal’s Free Models list and includes no monthly credits. Choose the exact :free variant in Hermes or use a portal key with an API client. Discounted models draw on a paid credit balance.",
       "quotas": [
         {
           "unit": "usage",
@@ -11738,39 +11742,29 @@
           "label": "Free models",
           "source": "https://portal.nousresearch.com/",
           "quote": "Standard rate limits",
-          "reviewed_on": "2026-11-25",
+          "reviewed_on": "2026-12-11",
           "amount": null,
           "period": null
         }
       ],
       "free_part": "models",
-      "models": [
-        {
-          "family": "solar-mini-4"
-        },
-        {
-          "family": "step-3.7-flash",
-          "aa_model": "step-3-7-flash"
-        }
-      ],
+      "models": [],
       "api": {
         "base_url": "https://inference-api.nousresearch.com/v1",
         "key_url": "https://portal.nousresearch.com",
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "stepfun/step-3.7-flash:free",
-          "upstage/solar-mini4:free",
-          "tencent/hy4-flash:free"
+          "upstage/solar-mini-4-5:free"
         ],
         "model_limits": {
-          "tencent/hy4-flash:free": {
-            "context_tokens": 1048576,
-            "output_tokens": 65536,
+          "upstage/solar-mini-4-5:free": {
+            "context_tokens": 524288,
+            "output_tokens": 131072,
             "source": "https://inference-api.nousresearch.com/v1/models"
           }
         },
-        "note": "Select a current :free model and use your Nous Portal key; paid variants are outside the Free plan."
+        "note": "For saved configurations using upstage/solar-mini4:free, the API returned a zero-amount x402 quote on December 11, 2026. The portal no longer lists that ID, and the quote does not identify its current model version."
       },
       "data_use": {
         "trains": "opt-out",
@@ -11802,23 +11796,15 @@
       "archived": false,
       "search": {
         "name": "Nous Portal (Hermes Agent)",
-        "models": [
-          "step-3.7-flash",
-          "solar-mini-4"
-        ],
+        "models": [],
         "ids": [
-          "stepfun/step-3.7-flash:free",
-          "upstage/solar-mini4:free",
-          "tencent/hy4-flash:free"
+          "upstage/solar-mini-4-5:free"
         ],
         "what": "Nous Research's inference portal with a $0 Free plan for :free models, accessible through an OpenAI-compatible API and Hermes Agent",
-        "limits": "Free models: Usage allowance: amount not published (period not published) per account\n\nChoose the Free plan and use exact :free IDs; they are zero-priced, while metered routes are outside it. Use a portal key with ordinary API clients; the catalog itself is public. The Free plan publishes no card requirement or numerical rate cap.",
+        "limits": "Free models: Usage allowance: amount not published (period not published) per account\n\nThe Free plan covers the models on the portal’s Free Models list and includes no monthly credits. Choose the exact :free variant in Hermes or use a portal key with an API client. Discounted models draw on a paid credit balance.",
         "why": "",
         "access": "",
-        "modelAccess": {
-          "step-3.7-flash": "",
-          "solar-mini-4": ""
-        },
+        "modelAccess": {},
         "section": {
           "id": "aggregator"
         },
@@ -15710,10 +15696,10 @@
       "id": "minimax-code",
       "name": "MiniMax Code",
       "category": "agent-cli",
-      "url": "https://agent.minimax.io/download",
+      "url": "https://code.minimax.io/about",
       "source_urls": [
-        "https://agent.minimax.io/docs/code/account/usage",
-        "https://agent.minimax.io/download",
+        "https://code.minimax.io/docs/code/account/usage",
+        "https://code.minimax.io/about",
         "https://agent.minimax.io/docs/changelog",
         "https://github.com/MiniMax-AI/minimax-code",
         "https://agent.minimax.io/doc/en/terms-of-service.html",
@@ -15721,34 +15707,18 @@
         "https://agent.minimaxi.com/docs/cli/quick-start"
       ],
       "card_required": false,
-      "offering": "MiniMax's coding agent — a desktop app for macOS and Windows, with an open-source CLI beside it — whose daily check-in in the app earns free points to spend on its tasks, coding among them",
-      "limits": "Standard check-in: 400 points/day per account (Points valid for 30 days)\n\nCheck-in days 4 and 7: 1,000 points/day per account (Points valid for 30 days)\n\nThe higher day-4 and day-7 check-ins replace the normal daily award rather than add to it. Check-in points cover MiniMax Code task scenarios; their spending value follows the product UI. The desktop check-in names no payment step. Global and mainland accounts use separate sites. The CLI accepts account credits or BYOK, but no source establishes check-in-point eligibility there. Users must be at least 16.",
+      "offering": "Daily check-in credits for MiniMax Code tasks, including programming.",
+      "limits": "Daily check-in: Daily points allowance: amount not published per account\n\nSign in to claim daily credits. The desktop app shows your credit balance and usage in Settings. In the terminal, /checkin shows the reward and expiry. The current usage guide directs users to their account for billing rules. It gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
       "quotas": [
         {
-          "amount": 400.0,
           "unit": "points",
           "period": "day",
           "scope": "account",
-          "label": "Standard check-in",
-          "condition": "Points valid for 30 days",
-          "condition_quote": "valid for 30 days from the day they are credited",
-          "source": "https://agent.minimax.io/docs/code/account/usage",
-          "quote": "Daily check-ins earn 400 points",
-          "value_phrase": "Daily check-ins earn 400 points",
-          "reviewed_on": "2026-10-29"
-        },
-        {
-          "amount": 1000.0,
-          "unit": "points",
-          "period": "day",
-          "scope": "account",
-          "label": "Check-in days 4 and 7",
-          "condition": "Points valid for 30 days",
-          "condition_quote": "valid for 30 days from the day they are credited",
-          "source": "https://agent.minimax.io/docs/code/account/usage",
-          "quote": "Check-ins on day 4 and day 7 award 1,000 points per day",
-          "value_phrase": "Check-ins on day 4 and day 7 award 1,000 points per day",
-          "reviewed_on": "2026-10-29"
+          "label": "Daily check-in",
+          "source": "https://code.minimax.io/about",
+          "quote": "Log in daily to claim free credits and try programming, office work, content creation, and other tasks.",
+          "reviewed_on": "2026-12-11",
+          "amount": null
         }
       ],
       "free_part": "sum",
@@ -15763,10 +15733,9 @@
       },
       "probe": {
         "type": "page-keywords",
-        "endpoint": "https://agent.minimax.io/docs/code/account/usage",
+        "endpoint": "https://code.minimax.io/about",
         "keywords": [
-          "400 points",
-          "valid for 30 days from the day they are credited"
+          "Log in daily to claim free credits and try programming, office work, content creation, and other tasks."
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -15783,8 +15752,8 @@
         "name": "MiniMax Code",
         "models": [],
         "ids": [],
-        "what": "MiniMax's coding agent — a desktop app for macOS and Windows, with an open-source CLI beside it — whose daily check-in in the app earns free points to spend on its tasks, coding among them",
-        "limits": "Standard check-in: 400 points/day per account (Points valid for 30 days)\n\nCheck-in days 4 and 7: 1,000 points/day per account (Points valid for 30 days)\n\nThe higher day-4 and day-7 check-ins replace the normal daily award rather than add to it. Check-in points cover MiniMax Code task scenarios; their spending value follows the product UI. The desktop check-in names no payment step. Global and mainland accounts use separate sites. The CLI accepts account credits or BYOK, but no source establishes check-in-point eligibility there. Users must be at least 16.",
+        "what": "Daily check-in credits for MiniMax Code tasks, including programming.",
+        "limits": "Daily check-in: Daily points allowance: amount not published per account\n\nSign in to claim daily credits. The desktop app shows your credit balance and usage in Settings. In the terminal, /checkin shows the reward and expiry. The current usage guide directs users to their account for billing rules. It gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -17279,7 +17248,8 @@
         "https://infronai.gitbook.io/docs/llm-apis",
         "https://infron.ai/terms-of-use",
         "https://infron.ai/privacy-policy",
-        "https://llm.onerouter.pro/v1/models"
+        "https://llm.onerouter.pro/v1/models",
+        "https://infron.ai/models/qwen/qwen3.8-27b:free"
       ],
       "card_required": false,
       "access": {
@@ -17288,7 +17258,7 @@
         "topup_fee_percent": 5.0
       },
       "offering": "OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance",
-      "limits": "Standard free models: 1,000 requests/day per account. 00:00 UTC\n\nKeep at least $5 in account credit to use standard :free models. Free requests do not consume that balance. New accounts start at $0. Top-ups add a 5% platform fee plus $0.35 per transaction; payment methods include cards and Alipay. Ordinary per-account rate limits also apply. Free routes can use different providers from paid variants, share capacity and have no SLA. The separate Qwen Max Preview promotion ended on July 28, 2026. Unused purchased credit may expire after 365 days. Infron does not store prompts or responses by default; upstream retention varies and an account setting excludes providers that train on prompts.",
+      "limits": "Standard free models: 1,000 requests/day per account. 00:00 UTC\n\nFree requests share the daily allowance and do not consume the required balance. New accounts start with no credit. Top-ups also carry a fixed $0.35 transaction fee. Cards and Alipay are accepted. Free routes may use different providers from paid variants and have no SLA. The pricing guide describes credits as non-expiring. The terms reserve the right to expire unused credits 365 days after purchase. Infron stores request metadata. Prompt and response logging is off by default. Upstream retention depends on the provider.",
       "quotas": [
         {
           "amount": 1000.0,
@@ -17299,7 +17269,6 @@
           "reset": "00:00 UTC",
           "source": "https://infronai.gitbook.io/docs/overview/free-models",
           "quote": "1000 requests per day per account",
-          "value_phrase": "1000 requests",
           "period_quote": "per day",
           "reviewed_on": "2026-11-15"
         }
@@ -17313,11 +17282,12 @@
         "openai_compatible": true,
         "model_ids": [
           "qwen/qwen3.8-27b:free",
-          "qwen/qwen3.8-27b-abliterated-cyber:free",
-          "internlm/atria-dawn-preview:free",
-          "apodex/apodex-1.1-mini:free"
+          "z-ai/glm-5.3:free",
+          "moonshotai/kimi-k3.1-pro:free",
+          "qwen/qwen4-35b-a3b-uncensored:free",
+          "deepseek/deepseek-v4.1-flash-1017:free"
         ],
-        "note": "Use an Infron account key and exact :free IDs. Among these four retained IDs, the public catalog currently lists only qwen/qwen3.8-27b:free, labelled Uncensored; availability of the other three is unconfirmed. Free requests share the daily pool and retain the required balance. Authenticated generation and account eligibility have not been checked here."
+        "note": "Use an Infron account key and select the exact :free ID. The Qwen3.8 27B model card calls its route Uncensored. The provider catalog uses the standard name for the same ID."
       },
       "data_use": {
         "trains": "opt-out",
@@ -17352,12 +17322,13 @@
         "models": [],
         "ids": [
           "qwen/qwen3.8-27b:free",
-          "qwen/qwen3.8-27b-abliterated-cyber:free",
-          "internlm/atria-dawn-preview:free",
-          "apodex/apodex-1.1-mini:free"
+          "z-ai/glm-5.3:free",
+          "moonshotai/kimi-k3.1-pro:free",
+          "qwen/qwen4-35b-a3b-uncensored:free",
+          "deepseek/deepseek-v4.1-flash-1017:free"
         ],
         "what": "OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance",
-        "limits": "Standard free models: 1,000 requests/day per account. 00:00 UTC\n\nKeep at least $5 in account credit to use standard :free models. Free requests do not consume that balance. New accounts start at $0. Top-ups add a 5% platform fee plus $0.35 per transaction; payment methods include cards and Alipay. Ordinary per-account rate limits also apply. Free routes can use different providers from paid variants, share capacity and have no SLA. The separate Qwen Max Preview promotion ended on July 28, 2026. Unused purchased credit may expire after 365 days. Infron does not store prompts or responses by default; upstream retention varies and an account setting excludes providers that train on prompts.",
+        "limits": "Standard free models: 1,000 requests/day per account. 00:00 UTC\n\nFree requests share the daily allowance and do not consume the required balance. New accounts start with no credit. Top-ups also carry a fixed $0.35 transaction fee. Cards and Alipay are accepted. Free routes may use different providers from paid variants and have no SLA. The pricing guide describes credits as non-expiring. The terms reserve the right to expire unused credits 365 days after purchase. Infron stores request metadata. Prompt and response logging is off by default. Upstream retention depends on the provider.",
         "why": "",
         "access": "requires $5 top-up + 5% fee",
         "modelAccess": {},
@@ -17373,9 +17344,10 @@
         "models": {},
         "ids": {
           "qwen/qwen3.8-27b:free": "requires $5 one-time top-up + 5% fee",
-          "qwen/qwen3.8-27b-abliterated-cyber:free": "requires $5 one-time top-up + 5% fee",
-          "internlm/atria-dawn-preview:free": "requires $5 one-time top-up + 5% fee",
-          "apodex/apodex-1.1-mini:free": "requires $5 one-time top-up + 5% fee"
+          "z-ai/glm-5.3:free": "requires $5 one-time top-up + 5% fee",
+          "moonshotai/kimi-k3.1-pro:free": "requires $5 one-time top-up + 5% fee",
+          "qwen/qwen4-35b-a3b-uncensored:free": "requires $5 one-time top-up + 5% fee",
+          "deepseek/deepseek-v4.1-flash-1017:free": "requires $5 one-time top-up + 5% fee"
         }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/infron/"
@@ -17391,7 +17363,7 @@
         "https://kiosapi.id/docs/agents",
         "https://kiosapi.id/terms",
         "https://kiosapi.id/privacy",
-        "https://ai.google.dev/gemma/docs/core/model_card_4"
+        "https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/"
       ],
       "card_required": false,
       "offering": "Indonesian OpenAI-compatible gateway from PT Mura Teras Kreatif with a daily free allowance on selected open models, independent of its prepaid models",
@@ -17416,8 +17388,7 @@
           "label": "Free rate limit",
           "source": "https://kiosapi.id/docs",
           "quote": "Rate limit free: 5 req/menit",
-          "value_phrase": "5 req/menit",
-          "reviewed_on": "2026-11-25"
+          "reviewed_on": "2026-12-11"
         }
       ],
       "free_part": "models",
@@ -17428,14 +17399,6 @@
         },
         {
           "family": "glm-4.7-flash",
-          "aa_auto": false
-        },
-        {
-          "family": "llama-3.1-8b",
-          "aa_auto": false
-        },
-        {
-          "family": "qwen3-30b",
           "aa_auto": false
         },
         {
@@ -17450,19 +17413,17 @@
         "openai_compatible": true,
         "model_ids": [
           "zai/glm-4.7-flash",
-          "qwen/qwen3-30b",
           "google/gemma-4-26b",
-          "meta/llama-3.1-8b",
           "aisingapore/sea-lion-27b"
         ],
         "model_bindings": {
           "google/gemma-4-26b": {
             "family": "gemma-4-26b-a4b",
-            "source": "https://ai.google.dev/gemma/docs/core/model_card_4",
-            "quote": "Gemma 4 26B A4B"
+            "source": "https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/",
+            "quote": "@cf/google/gemma-4-26b-a4b-it"
           }
         },
-        "note": "Use a live key. Test keys return fixed mock responses without calling a model. The hosted Agents API accepts paid models only; ordinary Free Chat Completions is separate. The public catalog lists function tools on GLM and Gemma. SEA-LION has no function tools. Qwen and Llama are absent from that catalog and their availability is unconfirmed."
+        "note": "Use a live key for Chat Completions. Test keys return fixed responses. GLM and Gemma accept function tools. SEA-LION accepts text without function tools. The hosted Agents API requires a paid model."
       },
       "border": {
         "left_out": [],
@@ -17491,16 +17452,12 @@
         "name": "Kiosapi.id",
         "models": [
           "glm-4.7-flash",
-          "qwen3-30b",
           "gemma-4-26b-a4b",
-          "llama-3.1-8b",
           "sea-lion-27b"
         ],
         "ids": [
           "zai/glm-4.7-flash",
-          "qwen/qwen3-30b",
           "google/gemma-4-26b",
-          "meta/llama-3.1-8b",
           "aisingapore/sea-lion-27b"
         ],
         "what": "Indonesian OpenAI-compatible gateway from PT Mura Teras Kreatif with a daily free allowance on selected open models, independent of its prepaid models",
@@ -17509,9 +17466,7 @@
         "access": "",
         "modelAccess": {
           "glm-4.7-flash": "",
-          "qwen3-30b": "",
           "gemma-4-26b-a4b": "",
-          "llama-3.1-8b": "",
           "sea-lion-27b": ""
         },
         "section": {
@@ -18852,9 +18807,29 @@
       ],
       "card_required": false,
       "offering": "Preferred Networks model API with a Free plan for eligible users in Japan",
-      "limits": "Registration and use are limited to adults resident in Japan or Japanese entities. Free inputs and outputs are stored and used for training; personal information must not be submitted. Usage and rate limits apply; the public limits table does not separate Free-plan amounts. Web search and Deep Research are \"charged by the number of searches, separately from token charges.\"",
+      "limits": "Prime on the Free plan: 20 requests/minute per organization per model\n\nRegistration and use are limited to adults resident in Japan or Japanese entities. Free inputs and outputs are stored and used for training; personal information must not be submitted. API and Chat usage are combined per tenant. Web search and Deep Research have separate per-search charges. The vendor will add token and 24-hour limits by plan starting February 1, 2027.",
+      "quotas": [
+        {
+          "amount": 20.0,
+          "unit": "requests",
+          "period": "minute",
+          "scope": "organization-model",
+          "label": "Prime on the Free plan",
+          "source": "https://docs.plamo.preferredai.jp/en/limit",
+          "quote": "20 requests per minute on the Free plan"
+        }
+      ],
       "free_part": "models",
-      "models": [],
+      "models": [
+        {
+          "family": "plamo-3.0-prime",
+          "aa_auto": false
+        },
+        {
+          "family": "plamo-3.1-prime",
+          "aa_auto": false
+        }
+      ],
       "api": {
         "base_url": "https://api.platform.preferredai.jp/v1",
         "key_url": "https://console.platform.preferredai.jp/",
@@ -18895,13 +18870,14 @@
       },
       "probe": {
         "type": "page-keywords",
-        "endpoint": "https://docs.plamo.preferredai.jp/en/pricing",
+        "endpoint": "https://docs.plamo.preferredai.jp/en/limit",
         "keywords": [
-          "On the Free plan, input and output are stored and used for training in every feature"
+          "For plamo-3.0-prime and plamo-3.1-prime"
         ],
         "free_marker": "",
         "require_zero_price": false,
-        "machinery_keywords": []
+        "machinery_keywords": [],
+        "module_price_model": "PLaMo 3.0 / 3.1 Prime"
       },
       "first_seen": "2026-11-08",
       "last_verified": "2026-12-10",
@@ -18912,16 +18888,22 @@
       "archived": false,
       "search": {
         "name": "PLaMo API (Preferred Networks)",
-        "models": [],
+        "models": [
+          "plamo-3.1-prime",
+          "plamo-3.0-prime"
+        ],
         "ids": [
           "plamo-3.1-prime",
           "plamo-3.0-prime"
         ],
         "what": "Preferred Networks model API with a Free plan for eligible users in Japan",
-        "limits": "Registration and use are limited to adults resident in Japan or Japanese entities. Free inputs and outputs are stored and used for training; personal information must not be submitted. Usage and rate limits apply; the public limits table does not separate Free-plan amounts. Web search and Deep Research are \"charged by the number of searches, separately from token charges.\"",
+        "limits": "Prime on the Free plan: 20 requests/minute per organization per model\n\nRegistration and use are limited to adults resident in Japan or Japanese entities. Free inputs and outputs are stored and used for training; personal information must not be submitted. API and Chat usage are combined per tenant. Web search and Deep Research have separate per-search charges. The vendor will add token and 24-hour limits by plan starting February 1, 2027.",
         "why": "",
         "access": "",
-        "modelAccess": {},
+        "modelAccess": {
+          "plamo-3.1-prime": "",
+          "plamo-3.0-prime": ""
+        },
         "section": {
           "id": "api-free-tier"
         },
@@ -19670,7 +19652,9 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "deepseek-v4.1-flash"
+          "deepseek-v4.1-flash",
+          "qwen-3.8-27b",
+          "amazon/ergo-1.0"
         ],
         "free_since": [
           {
@@ -19680,7 +19664,7 @@
           }
         ],
         "anthropic_base_url": "https://logfare.ai",
-        "note": "The configured ID has a public Standard route without training or data-sale opt-in. Register, link Discord and keep server membership. Chat, tools and streaming use /chat/completions. Messages use /v1/messages. Premium and Pro require separate data consents."
+        "note": "Register, link Discord and keep server membership. The listed IDs have an active Standard route with tools. Chat and streaming use /chat/completions. Messages use /v1/messages. Premium and Pro require separate data consents."
       },
       "data_use": {
         "trains": "yes",
@@ -19710,6 +19694,7 @@
           "requires_training_optin": false,
           "requires_data_sale_optin": false,
           "chat_only": false,
+          "chat_capabilities.tools": true,
           "routes": {
             "access_tier": "standard",
             "chat_only": false,
@@ -19729,7 +19714,9 @@
         "name": "Logfare (Standard models)",
         "models": [],
         "ids": [
-          "deepseek-v4.1-flash"
+          "deepseek-v4.1-flash",
+          "qwen-3.8-27b",
+          "amazon/ergo-1.0"
         ],
         "what": "Free OpenAI-compatible model gateway operated by Solexsis Research LLC, with a Standard tier and optional data-consent tiers",
         "limits": "Regular account: 2,500 requests/day; 3 requests at once per account\n\nPremium account: 5,000 requests/day; 6 requests at once per account\n\nPro account: 10,000 requests/day; 12 requests at once per account\n\nNew account: 500 requests/day; 1 request at once per account\n\nShared network / IP: 40,000 requests/day per IP (a window bypasses the network counter when the account's own allowance is higher or unlimited)\n\nOne account per person; Discord verification and continued server membership are required. New-account limits apply for the first 24 hours. Account limits are shared across models, keys and apps; minute/hour, network and provider caps also apply. Models marked request-limit exempt bypass request allowances, while concurrency and provider caps still apply. Automation is allowed. Honor Retry-After on 429/503. Standard traffic is logged for internal evaluation, with an evaluation opt-out. Optional Premium requires training consent; Pro additionally requires data-sale consent. Raw prompts reach changing upstream providers under their own policies. The privacy policy says API keys are stored in plain text, while current docs describe fingerprints only.",
@@ -19764,7 +19751,7 @@
       ],
       "card_required": false,
       "offering": "Independent prepaid API gateway with discretionary signup credit",
-      "limits": "Discretionary signup credit: One-time credits allowance: amount not published per account\n\nEmail verification and an account key are required. The vendor says signup credit is usually unavailable and advertises it on the homepage when offered. No signup-credit amount or expiry is published. The vendor says prepaid balances do not expire. Optional top-ups start at $1. Models and channels depend on account access. Requests go to configured upstream providers; usage, billing and audit records are retained for operational, accounting, security and legal needs. Upstream retention and training rules are not established.",
+      "limits": "Discretionary signup credit: One-time credits allowance: amount not published per account\n\nEmail verification and an account key are required. The vendor says signup credit is usually unavailable and advertises it on the homepage when offered. The amount appears on an eligible account. Signed-in users can check the homepage gift for eligibility. A platform administrator can separately grant test credit for real requests. The vendor publishes no expiry for signup credit. Purchased balances do not expire. The pricing page says “Minimum top-up $3”. Models and channels depend on account access. Requests go to configured upstream providers; usage, billing and audit records are retained for operational, accounting, security and legal needs. Upstream retention and training rules are not established.",
       "quotas": [
         {
           "unit": "credits",
@@ -19772,8 +19759,8 @@
           "scope": "account",
           "label": "Discretionary signup credit",
           "source": "https://teapotrouter.com",
-          "quote": "Whether sign-up credit is granted is decided by our risk-control policy - usually it is not; when it is, the homepage shows it.",
-          "reviewed_on": "2026-11-20",
+          "quote": "Whether sign-up credit is granted is decided by our risk-control policy — usually it is not",
+          "reviewed_on": "2026-12-11",
           "amount": null
         }
       ],
@@ -19801,11 +19788,12 @@
         "type": "page-keywords",
         "endpoint": "https://teapotrouter.com",
         "keywords": [
-          "Sign-up includes a small amount of trial credit"
+          "signup includes complimentary credits"
         ],
         "free_marker": "",
         "require_zero_price": false,
-        "machinery_keywords": []
+        "machinery_keywords": [],
+        "keywords_in_actions": true
       },
       "first_seen": "2026-11-17",
       "last_verified": "2026-11-19",
@@ -19821,7 +19809,7 @@
           "gpt-6.1-sol"
         ],
         "what": "Independent prepaid API gateway with discretionary signup credit",
-        "limits": "Discretionary signup credit: One-time credits allowance: amount not published per account\n\nEmail verification and an account key are required. The vendor says signup credit is usually unavailable and advertises it on the homepage when offered. No signup-credit amount or expiry is published. The vendor says prepaid balances do not expire. Optional top-ups start at $1. Models and channels depend on account access. Requests go to configured upstream providers; usage, billing and audit records are retained for operational, accounting, security and legal needs. Upstream retention and training rules are not established.",
+        "limits": "Discretionary signup credit: One-time credits allowance: amount not published per account\n\nEmail verification and an account key are required. The vendor says signup credit is usually unavailable and advertises it on the homepage when offered. The amount appears on an eligible account. Signed-in users can check the homepage gift for eligibility. A platform administrator can separately grant test credit for real requests. The vendor publishes no expiry for signup credit. Purchased balances do not expire. The pricing page says “Minimum top-up $3”. Models and channels depend on account access. Requests go to configured upstream providers; usage, billing and audit records are retained for operational, accounting, security and legal needs. Upstream retention and training rules are not established.",
         "why": "6 failed probes in a row, last passed 2026-11-19",
         "access": "",
         "modelAccess": {},
@@ -21593,11 +21581,12 @@
       "source_urls": [
         "https://thegit.ai/docs/getting-started/installation",
         "https://thegit.ai/docs/getting-started/authentication",
-        "https://thegit.ai/desktop"
+        "https://thegit.ai/desktop",
+        "https://thegit.ai/docs/getting-started/plans-and-usage"
       ],
       "card_required": false,
       "offering": "Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.",
-      "limits": "Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. \"Usage resets on its 5-hour, weekly and monthly windows, and the CLI shows when.\" The vendor does not publish fixed amounts for those windows. Its model page also describes preview access to the full picker before paid plans open.",
+      "limits": "Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. “Usage resets on its 5-hour, weekly and monthly windows, and the CLI, desktop app, and dashboard show when.” Use /usage in the CLI or Settings → Usage in the desktop app. Models marked Plus and Pro require a paid subscription.",
       "free_part": "models",
       "models": [],
       "newcomers": [
@@ -21694,10 +21683,10 @@
         "model_plan": {
           "headers": [
             "Model",
-            "Plans"
+            "Plan access"
           ],
           "name_column": "Model",
-          "plan_column": "Plans",
+          "plan_column": "Plan access",
           "included_value": "All plans",
           "source": "https://thegit.ai/models"
         }
@@ -21714,7 +21703,7 @@
         "models": [],
         "ids": [],
         "what": "Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.",
-        "limits": "Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. \"Usage resets on its 5-hour, weekly and monthly windows, and the CLI shows when.\" The vendor does not publish fixed amounts for those windows. Its model page also describes preview access to the full picker before paid plans open.",
+        "limits": "Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. “Usage resets on its 5-hour, weekly and monthly windows, and the CLI, desktop app, and dashboard show when.” Use /usage in the CLI or Settings → Usage in the desktop app. Models marked Plus and Pro require a paid subscription.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -22978,6 +22967,7 @@
       "beatapi",
       "llm-kiwi",
       "miapi",
+      "experiential-labs",
       "sail-research",
       "mixedbread",
       "plamo",
@@ -23056,6 +23046,7 @@
       "beatapi",
       "llm-kiwi",
       "miapi",
+      "experiential-labs",
       "sail-research",
       "mixedbread",
       "plamo",
@@ -23160,6 +23151,7 @@
       "beatapi",
       "llm-kiwi",
       "miapi",
+      "experiential-labs",
       "sail-research",
       "mixedbread",
       "plamo",
@@ -23834,13 +23826,6 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/ling-3.0-flash-sante/"
     },
     {
-      "family": "llama-3.1-8b",
-      "rows": [
-        "kiosapi-id"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/llama-3.1-8b/"
-    },
-    {
       "family": "llama-3.2-11b-vision",
       "rows": [
         "nvidia-nim"
@@ -23954,6 +23939,18 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/particle-1/"
     },
     {
+      "family": "plamo-3.0-prime",
+      "rows": [
+        "plamo"
+      ]
+    },
+    {
+      "family": "plamo-3.1-prime",
+      "rows": [
+        "plamo"
+      ]
+    },
+    {
       "family": "pluto-1.1-flash",
       "rows": [
         "merkium"
@@ -23989,12 +23986,6 @@
         "siliconflow-cn"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3-8b/"
-    },
-    {
-      "family": "qwen3-30b",
-      "rows": [
-        "kiosapi-id"
-      ]
     },
     {
       "family": "qwen3-coder-flash",
@@ -24206,27 +24197,12 @@
       ]
     },
     {
-      "family": "solar-mini-4",
-      "rows": [
-        "freebuff",
-        "nous-portal"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-mini-4/"
-    },
-    {
       "family": "solar-pro-4",
       "rows": [
         "freebuff",
         "upstage"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-pro-4/"
-    },
-    {
-      "family": "step-3.7-flash",
-      "rows": [
-        "nous-portal"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/step-3.7-flash/"
     },
     {
       "family": "step-5-preview-600b-a27b",
@@ -24355,6 +24331,11 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/ling-3.1-flash/"
     },
     {
+      "family": "llama-3.1-8b",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/llama-3.1-8b/"
+    },
+    {
       "family": "longcat-2.0",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/longcat-2.0/"
@@ -24435,6 +24416,16 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/sage-a1.5/"
     },
     {
+      "family": "solar-mini-4",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-mini-4/"
+    },
+    {
+      "family": "step-3.7-flash",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/step-3.7-flash/"
+    },
+    {
       "family": "swe-2-flash-medium",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/swe-2-flash-medium/"
@@ -24512,9 +24503,9 @@
         "privatemode.ai"
       ],
       "name": "Privatemode",
-      "checked_on": "2026-11-02",
-      "reason": "Current pricing advertises a one-time 5-million-token organization quota, but billing and rate-limit documentation say a payment card may be needed to unlock it. An obtainable no-card API grant is not established; this is not a claim that every account requires a card or that the quota ended. No recurring free API allowance is documented. API clients use the SDK or proxy for attestation and encryption. Sources: https://docs.privatemode.ai/pricing/, https://docs.privatemode.ai/portal/billing/ and https://docs.privatemode.ai/rate-limits/.",
-      "reopen_if": "Current primary documentation or an existing authorized account establishes usable no-card API credits, or a recurring free API mode becomes available. Recheck activation, every advertised free mode and client requirements; paid model prices alone do not negate the shared introductory quota.",
+      "checked_on": "2026-12-11",
+      "reason": "The pricing FAQ says “New organizations start without free credit.” API usage draws on purchased credit. Guests can try the browser chat within its limits. The Free rate-limit table describes request ceilings. https://www.privatemode.ai/pricing and https://docs.privatemode.ai/rate-limits/.",
+      "reopen_if": "The provider introduces an obtainable API credit grant or recurring free API usage. Verify the funding and activation requirements.",
       "current": true
     },
     {
@@ -27162,6 +27153,16 @@
       "checked_on": "2026-11-07",
       "reason": "OneMira C1 includes offline transcription and meeting-note organization. Its MCP server and Mira CLI expose recordings and Wiki context to existing agents; optional model services use the user's own provider key. The inspected product and integration docs do not establish hosted free model access or a coding agent with bundled usage for existing source code. The hardware purchase is not the reason for exclusion. Sources: https://onemira.com/products/c1, https://onemira.com/docs/mcp-integration and https://github.com/onemira-space/onemira-mcp.",
       "reopen_if": "Official documentation establishes an obtainable free API model allowance or a coding agent with bundled model usage that works on existing code. Assess that access separately from transcription and MCP context tools.",
+      "current": true
+    },
+    {
+      "domains": [
+        "opencsg.com"
+      ],
+      "name": "OpenCSG",
+      "checked_on": "2026-12-11",
+      "reason": "The Yancheng hackathon offers token vouchers to applicants who bind a project account and submit a proposal for review. The gift terms allow discretionary grants. Billing accepts eligible model vouchers for API calls. The general registration and billing guides do not establish a guaranteed signup voucher. The event rules, gift terms and billing guide are at https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a, https://opencsg.com/policy#benefits and https://opencsg.com/docs/en/billing/.",
+      "reopen_if": "Official terms document an obtainable signup model voucher, including identity and payment requirements, eligible API usage and expiry.",
       "current": true
     }
   ]

@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Experiential Labs free tier: limits, free models, verified 2026-12-10'
-description: Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits. The pricing page advertises Luna and DeepSeek chat in the Free core pool, but their current model catalog applies zero-price plan discounts only on paid…
+description: Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits. The pricing page describes a shared minute allowance for the Free core models. The Free models guide gives each model its own minute allowance. Both share…
 permalink: /providers/experiential-labs/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 crumb: Experiential Labs
 ---
 
@@ -23,9 +23,11 @@ No free model family is currently listed here; callable ids, where the row has t
 
 ## Limits, in the vendor's words
 
-Free core models: 10 requests/minute; 250,000 tokens/minute; 1,000,000 tokens/day per service plan. reset at 00:00 UTC
+Free core models: 10 requests/minute; 250,000 tokens/minute sharing scope disputed
 
-The pricing page advertises Luna and DeepSeek chat in the Free core pool, but their current model catalog applies zero-price plan discounts only on paid plans. This eligibility conflict remains unresolved. The earlier Astra and Fable promotional free tiers have ended. Free has no general monthly credits. A temporary $1 card verification is refunded rather than credited to the wallet. Clef and Luna Decisions use decision APIs rather than chat. Free prompt and response storage cannot be disabled without a paid plan.
+Free core models: 1,000,000 tokens/day per service plan. reset at 00:00 UTC
+
+The pricing page describes a shared minute allowance for the Free core models. The Free models guide gives each model its own minute allowance. Both share the daily cap across models. The guide includes Luna and DeepSeek on the verified Free plan, while their model cards show plan discounts only for paid plans. Clef uses a decision API. The two free launch promotions have separate allowances. The card hold is refunded. Free prompt and response storage cannot be disabled.
 
 ## Where it is offered
 
@@ -35,14 +37,16 @@ The vendor names no country it keeps the offer from ([source](https://www.experi
 
 - Base URL: `https://api.experientiallabs.ai/v1`
 - Key: `EXPERIENTIAL_LABS_API_KEY` — get one at <https://platform.experientiallabs.ai>
-- Callable ids: none listed — Current pricing advertises Free core chat, but the model catalog discounts it only on paid plans; confirm eligible IDs in your account.
-- Note: An API key is required. There is no ready-to-use free chat ID listed while the pricing-page core offers conflict with the model catalog. The earlier Astra and Fable :free promotions have ended; plain model IDs can spend paid credit. Confirm account-specific eligibility before calling a model.
+- Callable ids: `gpt-6.3-astra:free`, `qwen4-35b-a3b-uncensored:free`
+- Note: Use the exact :free ID for a launch promotion. Requests stop when its allowance runs out. A plain model ID can spend credit. Your authenticated model list shows which promotions your organization can use.
 
-Check your key from your terminal — with it in `EXPERIENTIAL_LABS_API_KEY`, the vendor's catalog lists the models it can call:
+Try it from your terminal with your key in `EXPERIENTIAL_LABS_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
 ```sh
-curl -s https://api.experientiallabs.ai/v1/models \
-  -H "Authorization: Bearer $EXPERIENTIAL_LABS_API_KEY"
+curl -s https://api.experientiallabs.ai/v1/chat/completions \
+  -H "Authorization: Bearer $EXPERIENTIAL_LABS_API_KEY" \
+  -H 'Content-Type: application/json' \
+  -d '{"model":"gpt-6.3-astra:free","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
 ```
 
 ## Evidence
@@ -57,6 +61,7 @@ curl -s https://api.experientiallabs.ai/v1/models \
 - Source: <https://api.experientiallabs.ai/api/models/clef-flash>
 - Source: <https://api.experientiallabs.ai/api/models/gpt-6-astra>
 - Source: <https://api.experientiallabs.ai/api/models/claude-fable-5.1>
+- Source: <https://docs.experientiallabs.ai/kb/free-models>
 
 ## History
 

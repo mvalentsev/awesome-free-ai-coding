@@ -25,6 +25,67 @@ from curl_cffi.curl import CURL_WRITEFUNC_ERROR
 
 from .models import CHALLENGE_MARKERS
 
+
+_FLIGHT_CHUNK = re.compile(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)')
+_FLIGHT_PROPS = re.compile(r'\[\s*"\$"\s*,\s*"[^"]+"\s*,\s*null\s*,\s*(\{)')
+
+
+class _Scripts(HTMLParser):
+    CDATA_CONTENT_ELEMENTS = (*HTMLParser.CDATA_CONTENT_ELEMENTS, "noscript", "textarea", "title")
+
+    def __init__(self):
+        super().__init__()
+        self.scripts = []
+        self.current = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            attrs = dict(attrs)
+            kind = (attrs.get("type") or "").strip().lower()
+            if kind in ("", "module", "text/javascript", "application/javascript"):
+                self.current = (attrs, [])
+
+    def handle_data(self, data):
+        if self.current is not None:
+            self.current[1].append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self.current is not None:
+            attrs, parts = self.current
+            self.scripts.append((attrs, "".join(parts)))
+            self.current = None
+
+
+def page_scripts(page: str) -> list[tuple[dict, str]]:
+    parser = _Scripts()
+    parser.feed(without_templates(page))
+    parser.close()
+    return parser.scripts
+
+
+def flight_payload(page: str) -> str:
+    """Join the JSON string chunks sent by Next.js to the page's components."""
+    chunks = []
+    for attrs, script in page_scripts(page):
+        if 'src' in attrs or not script.lstrip().startswith('self.__next_f.push('):
+            continue
+        # Only literal push statements carry component data. An example or a
+        # commented-out call can survive after a page has removed a price.
+        if not _FLIGHT_CHUNK.sub('', script).strip(' ;\r\n\t'):
+            chunks.extend(json.loads(chunk) for chunk in _FLIGHT_CHUNK.findall(script))
+    return "".join(chunks)
+
+
+def flight_props(page: str) -> Iterator[dict]:
+    payload = flight_payload(page)
+    decoder = json.JSONDecoder()
+    for match in _FLIGHT_PROPS.finditer(payload):
+        try:
+            props, _ = decoder.raw_decode(payload, match.start(1))
+        except ValueError:
+            continue
+        yield props
+
 RECOVERY_SECONDS = 20
 RECOVERY_REDIRECTS = 5
 RECOVERY_BYTES = 8 * 1024 * 1024

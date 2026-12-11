@@ -3,7 +3,7 @@ layout: default
 title: 'Logfare (Standard models) free tier: limits, free models, verified 2026-12-10'
 description: Free OpenAI-compatible model gateway operated by Solexsis Research LLC, with a Standard tier and optional data-consent tiers. One account per person; Discord verification and continued server membership are required. New-account limits apply for the first 24 hours. Account limits are shared across…
 permalink: /providers/logfare/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 crumb: Logfare (Standard models)
 ---
 
@@ -48,8 +48,8 @@ What you send may be used to train or improve models. In the vendor's words: “
 - Base URL: `https://logfare.ai/v1`
 - Key: `LOGFARE_API_KEY` — get one at <https://logfare.ai/register>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://logfare.ai`
-- Callable ids: `deepseek-v4.1-flash`
-- Note: The configured ID has a public Standard route without training or data-sale opt-in. Register, link Discord and keep server membership. Chat, tools and streaming use /chat/completions. Messages use /v1/messages. Premium and Pro require separate data consents.
+- Callable ids: `amazon/ergo-1.0`, `deepseek-v4.1-flash`, `qwen-3.8-27b`
+- Note: Register, link Discord and keep server membership. The listed IDs have an active Standard route with tools. Chat and streaming use /chat/completions. Messages use /v1/messages. Premium and Pro require separate data consents.
 
 Try it from your terminal with your key in `LOGFARE_API_KEY` — it goes from your machine to the vendor and nowhere else:
 

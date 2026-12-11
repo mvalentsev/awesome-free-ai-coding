@@ -7,6 +7,7 @@ from collections.abc import Iterator
 from html.parser import HTMLParser
 from datetime import date
 from typing import TYPE_CHECKING, Literal
+from .html_actions import VOID_TAGS
 from .source_urls import valid_source_url
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -46,6 +47,14 @@ class QuotaScriptField(BaseModel):
     field: str = Field(pattern=r'^[\w./-]+$')
 
 
+def json_field(value: object, path: str) -> object:
+    for key in path.split('.'):
+        if not isinstance(value, dict):
+            return None
+        value = value.get(key)
+    return value
+
+
 def _script_value(body: str, binding: QuotaScriptField):
     from .page_reader import without_templates
 
@@ -69,28 +78,21 @@ def _script_value(body: str, binding: QuotaScriptField):
                 self.values.append(''.join(self.current))
                 self.current = None
 
-    def field(value, path):
-        for key in path.split('.'):
-            if not isinstance(value, dict):
-                return None
-            value = value.get(key)
-        return value
-
     parser = Scripts()
     parser.feed(without_templates(body))
     if parser.matches != 1 or len(parser.values) != 1:
         return None
     try:
-        rows = field(json.loads(parser.values[0]), binding.collection)
+        rows = json_field(json.loads(parser.values[0]), binding.collection)
     except (ValueError, TypeError):
         return None
     if not isinstance(rows, list):
         return None
     selected = [row for row in rows if isinstance(row, dict)
-                and all(field(row, key) == value for key, value in binding.where.items())]
+                and all(json_field(row, key) == value for key, value in binding.where.items())]
     if len(selected) != 1:
         return None
-    value = field(selected[0], binding.field)
+    value = json_field(selected[0], binding.field)
     return value if type(value) in (int, float) else None
 
 
@@ -129,7 +131,7 @@ class _Tables(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
         semantic = {'table':'table','row':'tr','columnheader':'th','cell':'td'}.get(attributes.get('role'),tag)
-        if tag not in ('area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'):
+        if tag not in VOID_TAGS:
             self.stack.append(semantic)
         tag = semantic
         if tag == 'table':
@@ -161,7 +163,7 @@ class _Tables(HTMLParser):
 
     def handle_startendtag(self,tag,attrs):
         self.handle_starttag(tag,attrs)
-        if tag not in ('area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'):
+        if tag not in VOID_TAGS:
             self.handle_endtag(tag)
 
     def handle_endtag(self, tag):

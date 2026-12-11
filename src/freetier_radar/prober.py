@@ -21,6 +21,7 @@ from .models import QUALIFICATION_DAYS as PROVISIONAL_PROMOTE_DAYS
 from .page_reader import (browser_challenge, empty_app_page, empty_framer_page,
                           page_evidence, recover_page, recover_page_sync)
 from .source_urls import valid_source_url
+from .quotas import json_field
 
 from .models import (
     utc_today,
@@ -152,6 +153,13 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
     if (detail is not None and entry.probe.type is ProbeType.API_MODELS
             and any(family_named(resp, entry, m.family) for m in entry.models)):
         column, detail = detail, None
+    if detail is None and entry.probe.module_price_model:
+        from .module_prices import module_tariff_finding
+        async def read_direct(url):
+            response, _ = await _ask(lambda: client.get(url, timeout=TIMEOUT, follow_redirects=False), attempts, backoff)
+            return response
+        if finding := await module_tariff_finding(entry.url, entry.probe.module_price_model, read_direct):
+            return ProbeResult(ProbeStatus.INCONCLUSIVE, finding)
     if detail is None:
         # A row published as keyless is only as live as a call without a
         # key, and one the vendor prints a key for as a call with that key:
@@ -284,9 +292,9 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
             for source in catalog_sources(entry.page_catalog):
                 response, _ = await read_source(source)
                 if response is not None:condition_bodies[source]=response.text
-            changes = check_page_catalog(page.text, entry.page_catalog, condition_bodies, today=today)
             eligibility = check_model_eligibility(entry.page_catalog,
                                                   {entry.page_catalog.source: page.text, **condition_bodies})
+            changes = check_page_catalog(page.text, entry.page_catalog, condition_bodies, today=today, include_eligibility=False)
             if eligibility:
                 column = "free-model eligibility: " + "; ".join(eligibility)
             if changes:
@@ -393,11 +401,7 @@ async def _read(client: httpx.AsyncClient, url: str, attempts: int, backoff: flo
 def followed_url(index: object, follow: Follow) -> str | None:
     """The page a JSON index names at `follow.field`, with `follow.suffix` after
     it, or None where the index names no https URL there."""
-    value = index
-    for part in follow.field.split("."):
-        if not isinstance(value, dict) or part not in value:
-            return None
-        value = value[part]
+    value = json_field(index, follow.field)
     if not isinstance(value, str):
         return None
     url = value.rstrip("/") + follow.suffix
@@ -2099,6 +2103,10 @@ def _rendered(text: str) -> str:
     return _COMMENT.sub("", without_templates(_SCRIPT_OR_STYLE.sub(cut, text)))
 
 
+class MissingOfferAction(str):
+    """The offer is described on a readable page, but its signup action is absent."""
+
+
 def _check_page_keywords(resp: httpx.Response, entry: Entry) -> str | None:
     from .quotes import flatten
     rendered = flatten(TAG.sub(" ", _rendered(resp.text)))
@@ -2122,6 +2130,11 @@ def _check_page_keywords(resp: httpx.Response, entry: Entry) -> str | None:
     if entry.probe.machinery_keywords:
         missing += [k for k in entry.probe.machinery_keywords if flatten(k) not in whole]
     if not missing:
+        if entry.probe.keywords_in_actions:
+            from .html_actions import action_labels
+            labels = action_labels(resp.text)
+            if unavailable := [key for key in entry.probe.keywords if flatten(key) not in labels]:
+                return MissingOfferAction("offer action unavailable: " + ", ".join(unavailable))
         return None
     # And the size: a page that answers 200 with a shell or a variant is a
     # different size, the only trace of it left in the log.
@@ -2338,7 +2351,7 @@ def dead_model_ids(resp: httpx.Response, entry: Entry, *, items: list[dict] | No
             catalog.setdefault(mid, model)
         if mid in required_ids:
             changed = {name for name, expected in requirements.items()
-                       if not _matches_catalog_requirement(model.get(name), expected)}
+                       if not _matches_catalog_requirement(model[name] if name in model else json_field(model, name), expected)}
             if changed:
                 incompatible.setdefault(mid, set()).update(changed)
     dead = []

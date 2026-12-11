@@ -31,7 +31,7 @@ from .history import EventType
 from .layout import BROWSE_PAGE, CI_WORKFLOW, INDEXNOW_WORKFLOW, MAP, PROJECT_FILE, Kind
 from .models import ApiInfo, ArchiveReview, CatalogCondition, Category, ClientLane, FreeAccess, RemainingFree, ModelBinding, ModelFamily, ModelLimits, ModelPlanTable, ModelTableExclusion, Newcomer, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD, PageModel, Probe, ProseModelAccess, SessionEligibility, utc_today
 from .page_dates import MODIFIED
-from .models import (ANCHOR_PHRASE_WORDS, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAILURES, AvailableThrough,
+from .models import (ANCHOR_PHRASE_WORDS, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAILURES, AvailableThrough, CatalogRead,
                      CODEX_LITELLM_PROFILE, Entry, NOTICE_HOLD_DAYS,
                      SOURCE_RECHECK_DAYS, TIMES_A_WEEK, WATCH_RECHECK_DAYS,
                      load_registry, probe_cron, probe_frequency)
@@ -832,6 +832,15 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           "quotas.UsageQuota; nullable-window regression in tests/test_quotas.py"),
     RegistryClaim("CONTRIBUTING.md", r"`page_catalog` derives `(models)` and `(newcomers)`",
                   _page_catalog_views, "models.PageCatalog, Entry and _row_payload; tests/test_page_catalog.py"),
+    Claim("CONTRIBUTING.md", r"Set `probe\.(keywords_in_actions)` when the provider says a signup grant",
+          lambda root: ("keywords_in_actions",) if "keywords_in_actions" in Probe.model_fields else (),
+          "prober._check_page_keywords and the signup action and archived source controls in tests/test_prober.py and tests/test_review.py"),
+    Claim("CONTRIBUTING.md", r"Set `(module_price_model)` to the exact model or group caption",
+          lambda root: ("module_price_model",) if "module_price_model" in Probe.model_fields else (),
+          "module_prices.free_module_tariff and the model/plan/host controls in tests/test_module_prices.py"),
+    Claim("CONTRIBUTING.md", r"Set `(plan_hour_model)` when the source for the example budget",
+          lambda root: tuple(name for name in CatalogRead.model_fields if name == "plan_hour_model"),
+          "page_catalog.check_model_eligibility and the Free-plan price matrix HTTP regression in tests/test_page_catalog.py"),
     Claim("CONTRIBUTING.md", r"saved selection can set `(in_picker: false)`",
           lambda root: ('in_picker: false',) if PageModel.model_fields['in_picker'].default is True else (),
           "models.PageCatalog source/identity validation; prober.unevidenced_families and page_catalog.check_page_catalog; HTTP saved-access and withdrawal controls in tests/test_page_catalog.py"),

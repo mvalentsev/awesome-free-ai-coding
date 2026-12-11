@@ -1,11 +1,10 @@
 ---
 layout: default
 title: 'Nous Portal (Hermes Agent) free tier: limits, free models, verified 2026-12-04'
-description: 'Nous Research''s inference portal with a $0 Free plan for :free models, accessible through an OpenAI-compatible API and Hermes Agent. Free models: solar-mini-4, step-3.7-flash. Choose the Free plan and use exact :free IDs; they are zero-priced, while metered routes are outside it. Use a portal key…'
+description: Nous Research's inference portal with a $0 Free plan for :free models, accessible through an OpenAI-compatible API and Hermes Agent. The Free plan covers the models on the portal’s Free Models list and includes no monthly credits. Choose the exact :free variant in Hermes or use a portal key with…
 permalink: /providers/nous-portal/
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-11
 crumb: Nous Portal (Hermes Agent)
-model_sort: true
 ---
 
 {% raw %}
@@ -20,13 +19,13 @@ Nous Research's inference portal with a $0 Free plan for :free models, accessibl
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="solar-mini-4">[`solar-mini-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-mini-4/)</span>, <span data-model-family="step-3.7-flash">[`step-3.7-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/step-3.7-flash/)</span></span>
+No free model family is currently listed here; callable ids, where the row has them, are under Connect.
 
 ## Limits, in the vendor's words
 
 Free models: Usage allowance: amount not published (period not published) per account
 
-Choose the Free plan and use exact :free IDs; they are zero-priced, while metered routes are outside it. Use a portal key with ordinary API clients; the catalog itself is public. The Free plan publishes no card requirement or numerical rate cap.
+The Free plan covers the models on the portal’s Free Models list and includes no monthly credits. Choose the exact :free variant in Hermes or use a portal key with an API client. Discounted models draw on a paid credit balance.
 
 ## Where it is offered
 
@@ -40,8 +39,8 @@ What you send may be used to train or improve models unless you turn that off. I
 
 - Base URL: `https://inference-api.nousresearch.com/v1`
 - Key: `NOUS_PORTAL_API_KEY` — get one at <https://portal.nousresearch.com>
-- Callable ids: `upstage/solar-mini4:free`, `stepfun/step-3.7-flash:free`, `tencent/hy4-flash:free`
-- Note: Select a current :free model and use your Nous Portal key; paid variants are outside the Free plan.
+- Callable ids: `upstage/solar-mini-4-5:free`
+- Note: For saved configurations using upstage/solar-mini4:free, the API returned a zero-amount x402 quote on December 11, 2026. The portal no longer lists that ID, and the quote does not identify its current model version.
 
 Try it from your terminal with your key in `NOUS_PORTAL_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
@@ -49,13 +48,14 @@ Try it from your terminal with your key in `NOUS_PORTAL_API_KEY` — it goes fro
 curl -s https://inference-api.nousresearch.com/v1/chat/completions \
   -H "Authorization: Bearer $NOUS_PORTAL_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model":"stepfun/step-3.7-flash:free","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+  -d '{"model":"upstage/solar-mini-4-5:free","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
 ```
 
 ## Evidence
 
 - Probe: the models catalog at <https://inference-api.nousresearch.com/v1/models>, free rows carrying `:free`, each listed family checked for a zero price
 - Source: <https://portal.nousresearch.com/>
+- Source: <https://portal.nousresearch.com/models>
 - Source: <https://hermes-agent.nousresearch.com/docs/guides/run-nemotron-3-ultra-free>
 - Source: <https://inference-api.nousresearch.com/v1/models>
 - Source: <https://portal.nousresearch.com/terms>
@@ -65,6 +65,7 @@ curl -s https://inference-api.nousresearch.com/v1/chat/completions \
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-11` — Free models changed: dropped solar-mini-4, step-3.7-flash
 - `2026-11-17` — Free models changed: dropped beam-1.0
 - `2026-11-02` — Free models changed: added beam-1.0
 - `2026-11-01` — Free models changed: dropped laguna-s-2.1, laguna-xs-2.1

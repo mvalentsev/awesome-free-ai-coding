@@ -213,7 +213,10 @@ def prepare(repo: Path, base: str, head: str, bundle: Bundle, verification_run: 
             # Older writers ran IndexNow inline.
             required.discard(indexnow['name'])
         required.add(workflow['name'])
+    def archived_ids(index):
+        return {entry['id'] for entry in index.get('entries', []) if entry.get('archived')}
     scope = {'base': base, 'sha': sha, 'paths': paths, 'deleted_paths': deleted_paths, 'rows': rows,
+             'retained_archives': sorted(set(rows) & archived_ids(before) & archived_ids(after)),
              'eligibility': eligibility, 'withdrawals': facts['withdrawals'],
              'push_base': push_base, 'push_paths': push_paths,
              'families': families,
@@ -226,12 +229,12 @@ def prepare(repo: Path, base: str, head: str, bundle: Bundle, verification_run: 
 
 async def fetch(client: httpx.AsyncClient, url: str, bundle: Bundle, *,
                 expected: bytes | None = None, expected_status: int = 200, backoff: float = 2,
-                page: bool = False) -> dict:
+                page: bool = False, follow_redirects: bool = True) -> dict:
     attempts = []
     prefix = 'http/' + digest(url.encode())[:20] + '-' + uuid.uuid4().hex[:8]
     async def send():
         try:
-            response = await client.get(url, follow_redirects=True)
+            response = await client.get(url, follow_redirects=follow_redirects)
         except httpx.HTTPError as exc:
             attempts.append({'at': now(), 'error': str(exc) or type(exc).__name__})
             raise
@@ -305,14 +308,36 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
         if 'src/freetier_radar/intelligence-index.json' in scope['paths']:
             urls.add(json.loads(blob(bundle.repo, scope['sha'], 'src/freetier_radar/intelligence-index.json'))['source'])
         checks.extend(await asyncio.gather(*(one(u) for u in sorted(urls - index_urls))))
+        # The module is structured price data. Keep both direct responses in
+        # the release bundle while the ordinary document/quote reads stay strict.
+        from .module_prices import module_tariff_finding
+        tariff_findings, price_reads = {}, {}
+        async def read_price(url):
+            if url not in price_reads:
+                price_reads[url] = await fetch(client, url, bundle, follow_redirects=False)
+            receipt = price_reads[url]
+            if receipt['passed']:
+                return httpx.Response(200, content=(bundle.out / receipt['file']).read_bytes(),
+                                      headers={'content-type': receipt['content_type']},
+                                      request=httpx.Request('GET', receipt['final_url']))
+            return None
+        for entry in entries:
+            if label := entry.probe.module_price_model:
+                async def read_for_row(url):
+                    if url not in by_row[entry.id]:
+                        by_row[entry.id].append(url)
+                    return await read_price(url)
+                tariff_findings[entry.id] = await module_tariff_finding(entry.url, label, read_for_row)
+        checks.extend(price_reads.values())
     raw_bodies = {r['url']: (bundle.out / r['file']).read_text(errors='replace')
                   for r in checks if r['passed']}
-    bodies = {url: page_texts(body) for url, body in raw_bodies.items()}
-    quotes, catalogs, quotas, model_checks = [], [], [], []
+    quote_urls = set().union(*documents.values())
+    bodies = {url: page_texts(body) for url, body in raw_bodies.items() if url in quote_urls}
+    quotes, catalogs, quotas, model_checks, recovery_checks = [], [], [], [], []
     for entry in entries:
-        from .prober import (border_changes, check_content, join_free_list, stale_ids,
+        from .prober import (MissingOfferAction, border_changes, check_content, join_free_list, stale_ids,
                              unevidenced_families, model_table_findings)
-        from .models import ProbeType
+        from .models import ArchiveRule, ProbeType, archive_rule
         def response(url):
             body = raw_bodies.get(url)
             return (httpx.Response(200, text=body, request=httpx.Request('GET', url))
@@ -321,6 +346,8 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
         current = response(inventory_url)
         continuing = entry.continuing_prose_offer
         findings = []
+        if finding := tariff_findings.get(entry.id):
+            findings.append(finding)
         if continuing and (finding := remaining_free_finding(continuing, raw_bodies.get(continuing.source))):
             findings.append(finding)
         if current is None:
@@ -337,8 +364,17 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
                     if failure:
                         findings.append(failure)
             if current is not None:
-                if continuing is None and (content := check_content(current, entry, today=today)):
-                    findings.append(content)
+                if continuing is None:
+                    content = check_content(current, entry, today=today)
+                    recovery = (entry.probe.keywords_in_actions and entry.id in scope.get('retained_archives', [])
+                                and archive_rule(entry, today) in {ArchiveRule.FAILED, ArchiveRule.STALE})
+                    if recovery and (content is None or isinstance(content, MissingOfferAction)):
+                        recovery_checks.append({'row': entry.id, 'source': inventory_url, 'found': content is None,
+                                                'finding': content or 'offer action present; verification must review restoration'})
+                        if content is None:
+                            findings.append(recovery_checks[-1]['finding'])
+                    elif content:
+                        findings.append(content)
                 model_source = entry.probe.model_inventory_source
                 models_page = response(model_source) if model_source else current
                 if models_page is None and entry.probe.model_name_source:
@@ -421,6 +457,7 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
                                   'page_catalogs': catalogs,
                                   'quotas': quotas,
                                   'model_checks': model_checks,
+                                  'recovery_checks': recovery_checks,
                                   'historical_rows': sorted(historical_ids),
                                   'historical_checks': historical_checks,
                                   'passed': all(r['passed'] for r in checks if r['url'] not in historical_urls)

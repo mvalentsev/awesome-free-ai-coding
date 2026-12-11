@@ -8,6 +8,7 @@ unrelated model illustrations are deliberately outside the hours table.
 from __future__ import annotations
 
 import html
+import math
 import re
 from datetime import date
 from html.parser import HTMLParser
@@ -137,14 +138,15 @@ def catalog_sources(catalog: PageCatalog) -> list[str]:
 
 
 def check_page_catalog(body: str, catalog: PageCatalog, condition_bodies: dict[str,str] | None = None,
-                       today: date | None = None) -> list[str]:
+                       today: date | None = None, *, include_eligibility: bool = True) -> list[str]:
     """Notes for a reviewer; a changed price does not end the whole service."""
     from .quotes import page_texts, quote_found
     today = today or utc_today()
     page = _Markdown(body) if catalog.read.format == 'markdown' else _Page(body)
-    notes = check_model_eligibility(catalog, {catalog.source: body, **(condition_bodies or {})})
+    notes = (check_model_eligibility(catalog, {catalog.source: body, **(condition_bodies or {})})
+             if include_eligibility else [])
     for model in catalog.models:
-        if not model.in_picker and not model.expired:
+        if not model.in_picker and not model.expired and model.condition:
             condition = catalog.conditions[model.condition]
             if condition.source != catalog.source and condition.source not in (condition_bodies or {}):
                 notes.append(f'{model.name} unlisted access source unreadable')
@@ -181,7 +183,7 @@ def check_page_catalog(body: str, catalog: PageCatalog, condition_bodies: dict[s
         notes += _differences("hours table models", set(expected_hours), set(hours))
         notes += [f"hours {name}: {hours[name]} (recorded {amount})"
                   for name, amount in expected_hours.items() if name in hours and hours[name] != amount]
-        example = next(b for b in catalog.budgets if b.id == catalog.example_budget)
+        example = catalog.example
         pattern = rf"\b([0-9]+)\s+{re.escape(catalog.unit)}\s+(?:every|per|a)\s+{catalog.period}\b"
         amounts = [int(m[1]) for _, tag, text in table if tag == "p" for m in re.finditer(pattern, text, re.I)]
         if amounts != [example.amount]:
@@ -225,7 +227,7 @@ def check_page_catalog(body: str, catalog: PageCatalog, condition_bodies: dict[s
         current = page_texts(answer or "") if field == "page_catalog.limited_allowance" else pages
         if not quote_found(quote, current):
             notes.append(f"{field} no longer evidenced")
-    if (catalog.read.table_heading is None or any(b.amount is None for b in catalog.budgets)) and catalog.reviewed_on:
+    if (not (catalog.read.table_heading or catalog.read.plan_hour_model) or any(b.amount is None for b in catalog.budgets)) and catalog.reviewed_on:
         if review_due(catalog.reviewed_on, today):
             notes.append('unpublished model hour prices or budget amounts need a fresh dated review')
     for key, condition in catalog.conditions.items():
@@ -235,10 +237,63 @@ def check_page_catalog(body: str, catalog: PageCatalog, condition_bodies: dict[s
     return notes
 
 
+def _plan_price_changes(catalog: PageCatalog, body: str) -> list[str]:
+    """Check the comparison used by the Free plan tab (freebuff.com/plans, 2026-12-11)."""
+    from .page_reader import flight_props
+    from .quotes import page_texts, quote_found
+    try:
+        tables = [props["catalogRows"] for props in flight_props(body) if "catalogRows" in props]
+    except ValueError:
+        return ["malformed plan price comparison"]
+    # Only the rendered pricing component's prop supplies the matrix. A label
+    # or an example elsewhere on the page cannot establish a plan entitlement.
+    if len(tables) != 1 or not isinstance(tables[0], list):
+        return ["plan price comparison missing or ambiguous"]
+    try:
+        rows = tables[0]
+        columns = {r["displayName"]: r["columns"] for r in rows}
+        if any(not isinstance(name, str) or not name.strip() for name in columns):
+            return ["invalid model name in plan price comparison"]
+        if len(columns) != len(rows):
+            return ["duplicate model in plan price comparison"]
+        for cells in columns.values():
+            for scope in ("full", "limited"):
+                cell = cells[scope]
+                price = cell["price"]
+                if (cell["gate"] not in ("open", "plan", "pro") or type(price) not in (int, float)
+                        or isinstance(price, float) and not math.isfinite(price) or price < 0):
+                    return ["invalid gate or unit price in plan price comparison"]
+        reference = columns[catalog.read.plan_hour_model]["full"]
+    except (KeyError, TypeError, ValueError):
+        return ["unreadable model or reference in plan price comparison"]
+    reference_quote = f"An hour on {catalog.read.plan_hour_model} uses one hour"
+    visible = page_texts(body)[:1]
+    if not quote_found(catalog.example.amount_quote, visible):
+        return ["current Free plan and its hour allowance could not be confirmed"]
+    if reference["gate"] != "open" or reference["price"] <= 0 or not quote_found(reference_quote, visible):
+        return ["reference model no longer establishes the price of an hour"]
+    expected = {m.name: m for m in catalog.models if not m.expired and
+                (m.hours is not None or m.in_picker and funding(catalog, m) != "specialist")}
+    notes = _differences("plan price comparison", set(expected), set(columns))
+    for name in sorted(expected.keys() & columns.keys()):
+        model = expected[name]
+        kind = funding(catalog, model)
+        for scope in ("full", "limited"):
+            cell = columns[name][scope]
+            wants_open = kind != "paid" and (scope == "full" or model.limited)
+            if ((cell["gate"] == "open") != wants_open
+                    or wants_open and (cell["price"] == 0) != (kind == "unmetered")):
+                notes.append(f"{name}: {scope} plan price or access changed")
+        if type(model.hours) is int and columns[name]["full"]["price"] * model.hours != catalog.example.amount * reference["price"]:
+            notes.append(f"{name}: full-access hour estimate changed")
+    return notes
+
+
 def check_model_eligibility(catalog: PageCatalog, bodies: dict[str, str]) -> list[str]:
     """A matching promotion sentence is not proof of a current free-plan cell."""
     from .quotas import table_values, _numbers
-    notes = []
+    notes = (_plan_price_changes(catalog, bodies.get(catalog.example.amount_source, ""))
+             if catalog.read.plan_hour_model else [])
     for model in catalog.models:
         if model.expired or not model.condition:
             continue
@@ -322,20 +377,24 @@ def catalog_words(catalog: PageCatalog, *, include_session: bool = True) -> str:
         amount = (f"{b.amount} {catalog.unit} per {catalog.period}" if b.amount is not None
                   else f"amount not published ({catalog.unit} per {catalog.period})")
         budgets.append(f"{budget_scope(b)}: {amount}")
-    example = next(b for b in catalog.budgets if b.id == catalog.example_budget)
+    example = catalog.example
     scope = budget_scope(example)
     offers = []
     for m in catalog.models:
         kind = funding(catalog, m)
         text = f"{m.name}: {funding_words(catalog, m).lower()}"
         if m.hours is not None and not m.expired:
-            text += "; unlimited hours" if m.hours == "unlimited" else f"; {m.hours} hours with the whole {example.amount}-{catalog.unit} allowance"
+            if not catalog.read.plan_hour_model:
+                text += "; unlimited hours" if m.hours == "unlimited" else f"; {m.hours} hours with the whole {example.amount}-{catalog.unit} allowance"
+            elif type(m.hours) is int:
+                text += f"; {m.hours} hours with the whole allowance"
         if kind in ("wallet", "unmetered"):
             text += "; available in limited mode" if m.limited else "; full access only"
         if access := offer_access(catalog, m):
             text = f'{m.name}: {access}' if m.expired else text + '; ' + access
         offers.append(text)
-    intro=(f"Credit-funded hour examples use the whole allowance for {scope} on one model; they are not added together. "
+    intro=("Hour estimates use the full-access allowance on one model. " if catalog.read.plan_hour_model else
+           f"Credit-funded hour examples use the whole allowance for {scope} on one model; they are not added together. "
            if any(m.hours is not None for m in catalog.models)
            else "Check your account's picker for current model hour prices. ")
     out = (PERIOD_WORDS[catalog.period] + " allowance — " + "; ".join(budgets) + ".\n\n" + intro
@@ -345,13 +404,16 @@ def catalog_words(catalog: PageCatalog, *, include_session: bool = True) -> str:
     if catalog.conditions:
         conditions = []
         for key, condition in catalog.conditions.items():
+            names = [m.name for m in catalog.models if m.condition == key and not m.expired]
+            if not names:
+                continue
             text = f'“{condition.quote}”' if condition.quote else condition.note
             if condition.source and condition.source != catalog.source:
-                names = ", ".join(m.name for m in catalog.models if m.condition == key)
-                conditions.append(f'{names}: {text} (source: {condition.source}).')
+                conditions.append(f'{", ".join(names)}: {text} (source: {condition.source}).')
             else:
                 conditions.append(condition.quote or condition.note)
-        out += "\n\n" + " ".join(conditions)
+        if conditions:
+            out += "\n\n" + " ".join(conditions)
     if catalog.notes:
         out += "\n\n" + " ".join(catalog.notes)
     return out + f" (source: {catalog.source})."
@@ -385,6 +447,8 @@ def catalog_index(catalog: PageCatalog) -> dict:
 def family_condition(entry: Entry, family: str) -> str:
     if entry.page_catalog:
         for m in entry.page_catalog.models:
+            if entry.page_catalog.read.plan_hour_model and m.model and m.model.family == family and m.listed and m.hours == "unlimited":
+                return funding_words(entry.page_catalog, m)
             if m.model and m.model.family == family and m.listed and m.condition and (
                     not m.in_picker or entry.page_catalog.conditions[m.condition].kind != 'wallet'):
                 condition = entry.page_catalog.conditions[m.condition]
