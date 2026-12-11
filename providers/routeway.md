@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'Routeway free tier: limits, free models, verified 2026-11-23'
+title: 'Routeway free tier: limits, free models, verified 2026-12-11'
 description: OpenAI-compatible gateway with a rotating :free chat-model lane beside metered models. The FAQ and rate-limit docs disagree on the per-minute cap. Free IDs end in :free, rotate and may be removed at any time. At a cap they return 429; paid twins require a positive balance. The FAQ describes signup…
 permalink: /providers/routeway/
 last_modified_at: 2026-12-11
@@ -11,7 +11,7 @@ crumb: Routeway
 
 # Routeway free tier
 
-🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-11-23; the 2 probes since have not found that evidence, and 3 misses in a row archive the row · [routeway.ai](https://routeway.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-11 · [routeway.ai](https://routeway.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

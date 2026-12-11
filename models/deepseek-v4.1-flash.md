@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'deepseek-v4.1-flash free: 7 providers, limits and ids, provider probes 2026-12-04 or later'
+title: 'deepseek-v4.1-flash free: 7 providers, limits and ids, provider probes 2026-12-10 or later'
 description: deepseek-v4.1-flash is served free by opencode, NVIDIA NIM (build.nvidia.com), Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and…
 permalink: /models/deepseek-v4.1-flash/
 last_modified_at: 2026-12-11
@@ -11,7 +11,7 @@ crumb: deepseek-v4.1-flash
 
 # Where deepseek-v4.1-flash is free
 
-**7 rows on the list serve `deepseek-v4.1-flash` free:** opencode, NVIDIA NIM (build.nvidia.com), Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-04 or later; their offers are rechecked twice a week.
+**7 rows on the list serve `deepseek-v4.1-flash` free:** opencode, NVIDIA NIM (build.nvidia.com), Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-10 or later; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -106,7 +106,7 @@ Enable explicit :free routes in the dashboard before calling them; the rotating 
 
 ### [Zro (MoonMath)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zro/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-04 · listed since 2026-11-15
+🔌 LLM APIs with free tier · no card · last probe 2026-12-11 · listed since 2026-11-15
 
 OpenAI-compatible inference for coding agents from MoonMath, with a recurring Free plan on selected Flash models
 

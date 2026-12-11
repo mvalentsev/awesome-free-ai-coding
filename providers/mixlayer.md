@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'Mixlayer free tier: limits, free models, verified 2026-12-07'
+title: 'Mixlayer free tier: limits, free models, verified 2026-12-11'
 description: 'Serverless open models priced per token, one of them at $0 and callable without prepaid credit. Free models: qwen3.5-4b. The free route can be used without prepaid credit. Paid models require a funded balance. The zero-priced Qwen route is separate from metered models. Rate limits are set per…'
 permalink: /providers/mixlayer/
 last_modified_at: 2026-12-11
@@ -11,7 +11,7 @@ crumb: Mixlayer
 
 # Mixlayer free tier
 
-🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-07; the probe since has not found that evidence, and 3 misses in a row archive the row · [mixlayer.com](https://www.mixlayer.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-11 · [mixlayer.com](https://www.mixlayer.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'Free LLM models by name: who serves each one free, provider probes 2026-11-23 or later'
-description: 150 model families the list's 125 live rows serve free, and every row that serves each one; 92 of them have a page of their own with the limits in the vendor's words and the ids to call.
+title: 'Free LLM models by name: who serves each one free, provider probes 2026-12-04 or later'
+description: 150 model families the list's 126 live rows serve free, and every row that serves each one; 92 of them have a page of their own with the limits in the vendor's words and the ids to call.
 permalink: /models/
 last_modified_at: 2026-12-11
 model_sort: true

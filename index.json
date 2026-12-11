@@ -5654,8 +5654,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-08-05",
-      "last_verified": "2026-11-23",
-      "probe_failures": 2,
+      "last_verified": "2026-12-11",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 40,
       "no_account": false,
@@ -12902,8 +12902,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
-      "last_verified": "2026-12-07",
-      "probe_failures": 1,
+      "last_verified": "2026-12-11",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 99,
       "no_account": false,
@@ -15068,8 +15068,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-09-23",
-      "last_verified": "2026-12-04",
-      "probe_failures": 2,
+      "last_verified": "2026-12-11",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 45,
       "no_account": false,
@@ -16215,8 +16215,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-14",
-      "last_verified": "2026-12-07",
-      "probe_failures": 1,
+      "last_verified": "2026-12-11",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 65,
       "no_account": false,
@@ -16892,8 +16892,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-10-31",
-      "last_verified": "2026-12-07",
-      "probe_failures": 1,
+      "last_verified": "2026-12-11",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 85,
       "no_account": false,
@@ -17270,8 +17270,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-01",
-      "last_verified": "2026-12-04",
-      "probe_failures": 2,
+      "last_verified": "2026-12-11",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 88,
       "no_account": false,
@@ -18599,8 +18599,8 @@
         }
       },
       "first_seen": "2026-11-05",
-      "last_verified": "2026-12-07",
-      "probe_failures": 1,
+      "last_verified": "2026-12-11",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 89,
       "no_account": false,
@@ -19480,8 +19480,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-10",
-      "last_verified": "2026-12-07",
-      "probe_failures": 1,
+      "last_verified": "2026-12-11",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 85,
       "no_account": false,
@@ -20628,12 +20628,12 @@
         "free_list": "https://crowllm.com/api/pricing"
       },
       "first_seen": "2026-11-23",
-      "last_verified": "2026-11-30",
-      "probe_failures": 3,
-      "provisional": true,
+      "last_verified": "2026-12-11",
+      "probe_failures": 0,
+      "provisional": false,
       "rank": 100,
       "no_account": false,
-      "archived": true,
+      "archived": false,
       "search": {
         "name": "CrowLLM (free models)",
         "models": [],
@@ -20660,7 +20660,7 @@
         ],
         "what": "Free OpenAI-compatible Chat Completions with an account API key",
         "limits": "The Free account queues requests with a low request ceiling and no burst headroom. The free model cards specify no credit card and no trial timer. Other models in the same account group may be metered.",
-        "why": "3 failed probes in a row, last passed 2026-11-30",
+        "why": "",
         "access": "",
         "modelAccess": {},
         "section": {
@@ -20670,7 +20670,6 @@
           "nocard"
         ]
       },
-      "archived_because": "3 failed probes in a row, last passed 2026-11-30",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/"
     },
     {
@@ -20747,8 +20746,8 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-11-30",
-      "last_verified": "2026-12-07",
-      "probe_failures": 1,
+      "last_verified": "2026-12-11",
+      "probe_failures": 0,
       "provisional": true,
       "rank": 81,
       "no_account": false,
@@ -23020,6 +23019,7 @@
       "upstage",
       "aion-labs",
       "jzstoken",
+      "crowllm",
       "modelscope",
       "sensenova",
       "tencent-tokenhub",
@@ -23098,6 +23098,7 @@
       "upstage",
       "aion-labs",
       "jzstoken",
+      "crowllm",
       "modelscope",
       "sensenova",
       "tencent-tokenhub",
@@ -23201,6 +23202,7 @@
       "upstage",
       "aion-labs",
       "jzstoken",
+      "crowllm",
       "modelscope",
       "sensenova",
       "tencent-tokenhub",

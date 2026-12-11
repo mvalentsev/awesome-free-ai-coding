@@ -516,3 +516,4 @@
 {"ts": "2026-12-10T21:05:03.277250Z", "event": "archived", "id": "crowllm", "name": "CrowLLM (free models)", "url": "https://crowllm.com", "models": [], "detail": "3 failed probes in a row, last passed 2026-11-30"}
 {"ts": "2026-12-10T21:05:03.277250Z", "event": "archived", "id": "simplellm", "name": "SimpleLLM", "url": "https://simplellm.eu", "models": ["gemma-4-e4b", "llama-3.1-8b"], "detail": "3 failed probes in a row, last passed 2026-11-30"}
 {"ts": "2026-12-11T07:47:44.275623Z", "event": "models", "id": "routeway", "name": "Routeway", "url": "https://routeway.ai", "models": [], "detail": "dropped muse-glimmer-30b"}
+{"ts": "2026-12-11T08:02:41.586521Z", "event": "restored", "id": "crowllm", "name": "CrowLLM (free models)", "url": "https://crowllm.com", "models": [], "detail": "Free OpenAI-compatible Chat Completions with an account API key"}

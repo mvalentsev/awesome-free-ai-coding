@@ -2989,8 +2989,8 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-08-05'
-  last_verified: '2026-11-23'
-  probe_failures: 2
+  last_verified: '2026-12-11'
+  probe_failures: 0
   provisional: false
   rank: 40
 - id: requesty
@@ -7618,8 +7618,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-17'
-  last_verified: '2026-12-07'
-  probe_failures: 1
+  last_verified: '2026-12-11'
+  probe_failures: 0
   provisional: false
   rank: 99
 - id: blue-claw
@@ -9056,8 +9056,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-23'
-  last_verified: '2026-12-04'
-  probe_failures: 2
+  last_verified: '2026-12-11'
+  probe_failures: 0
   provisional: false
   rank: 45
 - id: zcode
@@ -9823,8 +9823,8 @@ entries:
     catalog: https://api.inferbase.ai/v1/models
     machinery_keywords: []
   first_seen: '2026-10-14'
-  last_verified: '2026-12-07'
-  probe_failures: 1
+  last_verified: '2026-12-11'
+  probe_failures: 0
   provisional: false
   rank: 65
 - id: simplellm
@@ -10298,8 +10298,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-10-31'
-  last_verified: '2026-12-07'
-  probe_failures: 1
+  last_verified: '2026-12-11'
+  probe_failures: 0
   provisional: false
   rank: 85
 - id: greptile
@@ -10563,8 +10563,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-01'
-  last_verified: '2026-12-04'
-  probe_failures: 2
+  last_verified: '2026-12-11'
+  probe_failures: 0
   provisional: false
   rank: 88
 - id: infron
@@ -11474,8 +11474,8 @@ entries:
       plan_column: Price
       included_value: Free
   first_seen: '2026-11-05'
-  last_verified: '2026-12-07'
-  probe_failures: 1
+  last_verified: '2026-12-11'
+  probe_failures: 0
   provisional: false
   rank: 89
 - id: jzstoken
@@ -12042,8 +12042,8 @@ entries:
     catalog: https://cheapllm.shop/v1/models
     machinery_keywords: []
   first_seen: '2026-11-10'
-  last_verified: '2026-12-07'
-  probe_failures: 1
+  last_verified: '2026-12-11'
+  probe_failures: 0
   provisional: false
   rank: 85
 - id: logfare
@@ -12830,9 +12830,9 @@ entries:
     machinery_keywords: []
     free_list: https://crowllm.com/api/pricing
   first_seen: '2026-11-23'
-  last_verified: '2026-11-30'
-  probe_failures: 3
-  provisional: true
+  last_verified: '2026-12-11'
+  probe_failures: 0
+  provisional: false
   rank: 100
 - id: destiny
   name: Destiny
@@ -12888,8 +12888,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-30'
-  last_verified: '2026-12-07'
-  probe_failures: 1
+  last_verified: '2026-12-11'
+  probe_failures: 0
   provisional: true
   rank: 81
 - id: ccode

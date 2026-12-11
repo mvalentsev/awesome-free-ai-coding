@@ -1697,6 +1697,73 @@
         }
       }
     },
+    "crowllm": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "CrowLLM (free models)",
+      "options": {
+        "baseURL": "https://crowllm.com/v1",
+        "apiKey": "{env:CROWLLM_API_KEY}"
+      },
+      "models": {
+        "minimax-m3.1-flash:free": {
+          "name": "minimax-m3.1-flash:free"
+        },
+        "gemma-4-31b-uncensored:free": {
+          "name": "gemma-4-31b-uncensored:free"
+        },
+        "glm-4.6v-flash:free": {
+          "name": "glm-4.6v-flash:free"
+        },
+        "jais-3-mova-36b-a4b:free": {
+          "name": "jais-3-mova-36b-a4b:free"
+        },
+        "k2-horizon-375b-a23b-uncensored:free": {
+          "name": "k2-horizon-375b-a23b-uncensored:free"
+        },
+        "k2-horizon-375b-a23b:free": {
+          "name": "k2-horizon-375b-a23b:free"
+        },
+        "laguna-xs-2.1:free": {
+          "name": "laguna-xs-2.1:free"
+        },
+        "nemotron-3-ultra-550b-a55b-uncensored:free": {
+          "name": "nemotron-3-ultra-550b-a55b-uncensored:free"
+        },
+        "nemotron-3-ultra-550b-a55b:free": {
+          "name": "nemotron-3-ultra-550b-a55b:free"
+        },
+        "nemotron-3.5-bolt-e4b:free": {
+          "name": "nemotron-3.5-bolt-e4b:free"
+        },
+        "nemotron-3.5-lightning-30b-a3b-uncensored:free": {
+          "name": "nemotron-3.5-lightning-30b-a3b-uncensored:free"
+        },
+        "nemotron-3.5-lightning-30b-a3b:free": {
+          "name": "nemotron-3.5-lightning-30b-a3b:free"
+        },
+        "nemotron-3.5-super-vl-120b-a12b:free": {
+          "name": "nemotron-3.5-super-vl-120b-a12b:free"
+        },
+        "nemotron-3.5-super-vl:free": {
+          "name": "nemotron-3.5-super-vl:free"
+        },
+        "particle-1-uncensored:free": {
+          "name": "particle-1-uncensored:free"
+        },
+        "particle-1:free": {
+          "name": "particle-1:free"
+        },
+        "solar-mini4:free": {
+          "name": "solar-mini4:free"
+        },
+        "step-5-preview:free": {
+          "name": "step-5-preview:free"
+        },
+        "typhoon-v2.5-30b-a3b-instruct": {
+          "name": "typhoon-v2.5-30b-a3b-instruct"
+        }
+      }
+    },
     "modelscope": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "ModelScope API-Inference (Alibaba)",

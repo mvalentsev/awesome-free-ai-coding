@@ -1793,6 +1793,120 @@ model_list:
     access: requires $1.5 one-time top-up; requires a balance of at least $10; free
       until 2027-01-31 UTC
     source: https://jzstoken.com/model-pricing/jzs-max-3.0
+- model_name: crowllm/minimax-m3.1-flash:free
+  litellm_params:
+    model: openai/minimax-m3.1-flash:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/gemma-4-31b-uncensored:free
+  litellm_params:
+    model: openai/gemma-4-31b-uncensored:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/glm-4.6v-flash:free
+  litellm_params:
+    model: openai/glm-4.6v-flash:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/jais-3-mova-36b-a4b:free
+  litellm_params:
+    model: openai/jais-3-mova-36b-a4b:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/k2-horizon-375b-a23b-uncensored:free
+  litellm_params:
+    model: openai/k2-horizon-375b-a23b-uncensored:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/k2-horizon-375b-a23b:free
+  litellm_params:
+    model: openai/k2-horizon-375b-a23b:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/laguna-xs-2.1:free
+  litellm_params:
+    model: openai/laguna-xs-2.1:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/nemotron-3-ultra-550b-a55b-uncensored:free
+  litellm_params:
+    model: openai/nemotron-3-ultra-550b-a55b-uncensored:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/nemotron-3-ultra-550b-a55b:free
+  litellm_params:
+    model: openai/nemotron-3-ultra-550b-a55b:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/nemotron-3.5-bolt-e4b:free
+  litellm_params:
+    model: openai/nemotron-3.5-bolt-e4b:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/nemotron-3.5-lightning-30b-a3b-uncensored:free
+  litellm_params:
+    model: openai/nemotron-3.5-lightning-30b-a3b-uncensored:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/nemotron-3.5-lightning-30b-a3b:free
+  litellm_params:
+    model: openai/nemotron-3.5-lightning-30b-a3b:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/nemotron-3.5-super-vl-120b-a12b:free
+  litellm_params:
+    model: openai/nemotron-3.5-super-vl-120b-a12b:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/nemotron-3.5-super-vl:free
+  litellm_params:
+    model: openai/nemotron-3.5-super-vl:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/particle-1-uncensored:free
+  litellm_params:
+    model: openai/particle-1-uncensored:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/particle-1:free
+  litellm_params:
+    model: openai/particle-1:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/solar-mini4:free
+  litellm_params:
+    model: openai/solar-mini4:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/step-5-preview:free
+  litellm_params:
+    model: openai/step-5-preview:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/typhoon-v2.5-30b-a3b-instruct
+  litellm_params:
+    model: openai/typhoon-v2.5-30b-a3b-instruct
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
 - model_name: modelscope/deepseek-ai/DeepSeek-V4.1-Flash
   litellm_params:
     model: openai/deepseek-ai/DeepSeek-V4.1-Flash

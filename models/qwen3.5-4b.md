@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'qwen3.5-4b free: 2 providers, limits and ids, provider probes 2026-12-07 or later'
+title: 'qwen3.5-4b free: 2 providers, limits and ids, provider probes 2026-12-10 or later'
 description: qwen3.5-4b is served free by Mixlayer and SiliconFlow (China). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/qwen3.5-4b/
 last_modified_at: 2026-12-11
@@ -11,7 +11,7 @@ crumb: qwen3.5-4b
 
 # Where qwen3.5-4b is free
 
-**2 rows on the list serve `qwen3.5-4b` free:** Mixlayer and SiliconFlow (China). None asks for a card. The providers' last scheduled probes were on 2026-12-07 or later; their offers are rechecked twice a week.
+**2 rows on the list serve `qwen3.5-4b` free:** Mixlayer and SiliconFlow (China). None asks for a card. The providers' last scheduled probes were on 2026-12-10 or later; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: qwen3.5-4b
 
 ### [Mixlayer](https://mvalentsev.github.io/awesome-free-ai-coding/providers/mixlayer/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-07 · listed since 2026-09-17
+🔌 LLM APIs with free tier · no card · last probe 2026-12-11 · listed since 2026-09-17
 
 Serverless open models priced per token, one of them at $0 and callable without prepaid credit
 
