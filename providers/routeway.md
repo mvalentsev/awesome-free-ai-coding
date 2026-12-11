@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Routeway free tier: limits, free models, verified 2026-11-23'
-description: 'OpenAI-compatible gateway with a rotating :free chat-model lane beside metered models. Free models: muse-glimmer-30b. The FAQ and rate-limit docs disagree on the per-minute cap; both publish the same daily cap. Free IDs end in :free, rotate and may be removed at any time. At a cap they return 429…'
+description: OpenAI-compatible gateway with a rotating :free chat-model lane beside metered models. The FAQ and rate-limit docs disagree on the per-minute cap. Free IDs end in :free, rotate and may be removed at any time. At a cap they return 429; paid twins require a positive balance. The FAQ describes signup…
 permalink: /providers/routeway/
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-11
 crumb: Routeway
 ---
 
@@ -19,7 +19,7 @@ OpenAI-compatible gateway with a rotating :free chat-model lane beside metered m
 
 ## Free models
 
-[`muse-glimmer-30b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-glimmer-30b/)
+No free model family is currently listed here; callable ids, where the row has them, are under Connect.
 
 ## Limits, in the vendor's words
 
@@ -29,7 +29,7 @@ FAQ: 20 requests/minute (published sources disagree) per account
 
 Free models: 200 requests/day per account
 
-The FAQ and rate-limit docs disagree on the per-minute cap; both publish the same daily cap. Free IDs end in :free, rotate and may be removed at any time. At a cap they return 429; paid twins require a positive balance. The FAQ describes signup and key creation without payment, but the older terms list a payment method. No legal entity is named; support is email and Discord.
+The FAQ and rate-limit docs disagree on the per-minute cap. Free IDs end in :free, rotate and may be removed at any time. At a cap they return 429; paid twins require a positive balance. The FAQ describes signup and key creation without payment, but the older terms list a payment method. No legal entity is named; support is email and Discord.
 
 ## Where it is offered
 
@@ -39,17 +39,14 @@ The vendor names no country it keeps the offer from ([source](https://routeway.a
 
 - Base URL: `https://api.routeway.ai/v1`
 - Key: `ROUTEWAY_API_KEY` — get one at <https://routeway.ai/dashboard/keys>
-- Codex CLI: [`configs/codex/routeway.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/routeway.config.toml) — copy it to `~/.codex/`, then `codex -p routeway`; set up on the lane by the vendor's own page, <https://docs.routeway.ai/integrations/agents/codex>: "Use OpenAI’s Codex with Routeway by adding a custom provider"
-- Callable ids: `muse-glimmer-30b:free`, `deepseek-v4.1-flash:free`, `minimax-m3.1-flash:free`
-- Note: Only IDs ending :free are free; the same catalog meters Claude, GPT and other paid models. Some zero-priced community fine-tunes are intended for expressive writing and roleplay.
+- Callable ids: none listed — The current zero-priced catalog consists of community creative fine-tunes. Check the live catalog for a free coding model.
+- Note: Starter includes experimental models on a shared low-priority queue. Check the catalog before generating a key. Paid subscriptions include a separate DeepSeek token budget.
 
-Try it from your terminal with your key in `ROUTEWAY_API_KEY` — it goes from your machine to the vendor and nowhere else:
+Check your key from your terminal — with it in `ROUTEWAY_API_KEY`, the vendor's catalog lists the models it can call:
 
 ```sh
-curl -s https://api.routeway.ai/v1/chat/completions \
-  -H "Authorization: Bearer $ROUTEWAY_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{"model":"deepseek-v4.1-flash:free","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+curl -s https://api.routeway.ai/v1/models \
+  -H "Authorization: Bearer $ROUTEWAY_API_KEY"
 ```
 
 ## Evidence
@@ -64,6 +61,7 @@ curl -s https://api.routeway.ai/v1/chat/completions \
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-11` — Free models changed: dropped muse-glimmer-30b
 - `2026-11-01` — Free models changed: dropped deepseek-v4-flash, minimax-m2.7
 - `2026-09-16` — Free models changed: added deepseek-v4-flash, minimax-m2.7
 - `2026-09-14` — Free models changed: added muse-glimmer-30b

@@ -402,7 +402,13 @@ class UsageQuota(BaseModel):
                        'concurrent':r'\b(?:concurrent|concurrency|simultaneous|simultaneously|in flight|at a time|at once)\b|并发',
                        None:''}[self.period]
             period_evidence = self.period_quote or phrase
-            if not re.search(units, phrase, re.I) or (periods and not re.search(periods, period_evidence, re.I)):
+            unit_phrase = phrase
+            if self.unit == 'input tokens' and re.search(
+                    re.escape(phrase) + r'\s+and\s+[\d,]+\s+output tokens?\b', self.quote, re.I
+            ) and phrase.casefold().endswith(' input'):
+                # In "N input and M output tokens", both counts share the noun.
+                unit_phrase += ' tokens'
+            if not re.search(units, unit_phrase, re.I) or (periods and not re.search(periods, period_evidence, re.I)):
                 raise ValueError('quota unit and period need evidence in their source quote')
         if (self.amount is None or self.period is None or self.state or self.scope in ('unspecified','disputed')) and self.reviewed_on is None:
             raise ValueError('an unresolved quota needs a dated review')

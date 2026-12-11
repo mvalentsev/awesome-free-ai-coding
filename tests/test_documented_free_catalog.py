@@ -9,23 +9,27 @@ import pytest
 from freetier_radar.prober import ProbeStatus, probe_entry
 
 
-@pytest.mark.parametrize('input_floor,expected', [(5000, ProbeStatus.PASS), (4000, ProbeStatus.STALE_IDS)])
-async def test_cheapllm_current_beta_and_after_beta_floor_remain_distinct(registry_entry, input_floor, expected):
-    # https://cheapllm.shop/docs and /terms, checked 2026-11-24.
+@pytest.mark.parametrize('current_input,minimum_input,expected', [
+    (25000, 5000, ProbeStatus.PASS),
+    (20000, 5000, ProbeStatus.STALE_IDS),
+    (25000, 4000, ProbeStatus.STALE_IDS),
+])
+async def test_cheapllm_current_and_guaranteed_allowances_are_checked_independently(
+        registry_entry, current_input, minimum_input, expected):
+    # https://cheapllm.shop/docs and /terms, checked 2026-12-11.
     entry = registry_entry('cheapllm-shop')
-    docs = '''Free during the beta. After it, every account keeps a <b>permanent free tier</b>,
-    no card: <b>at least 5,000 input and 1,000 output tokens per hour</b>, per account over a rolling hour.
-    GET /v1/models lists one model: deepseek-v4.1-flash-1017.'''
-    terms = f'''During the beta it is free and has no rate limit.
-    When the beta ends, every account keeps a free tier of at least {input_floor:,} input tokens and
-    1,000 output tokens per hour, without a card; usage beyond it is billed at the prices shown on the site at that time.'''
+    docs = f"""Free accounts get {current_input:,} input and 2,000 output tokens per hour on
+    deepseek-v4.1-flash-1017. qwen4-35b-a3b is free with no hourly limit.
+    Every account has a permanent free tier, per account over a rolling hour."""
+    terms = f"""Every account keeps a free tier on the main model of at least {minimum_input:,}
+    input tokens and 1,000 output tokens per hour, without a card."""
     def respond(request):
         if request.url.path == '/docs':
             return httpx.Response(200, text=docs)
         if request.url.path == '/terms':
             return httpx.Response(200, text=terms)
         if request.url.path == '/v1/models':
-            return httpx.Response(200, json={'data': [{'id': 'deepseek-v4.1-flash-1017'}]})
+            return httpx.Response(200, json={'data': [{'id': mid} for mid in ('deepseek-v4.1-flash-1017', 'qwen4-35b-a3b')]})
         return httpx.Response(401)
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
         result = await probe_entry(client, entry, attempts=1, backoff=0)

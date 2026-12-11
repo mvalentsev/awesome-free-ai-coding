@@ -3,7 +3,7 @@ layout: default
 title: 'deepseek-v4.1-flash-1017 free: 3 providers, limits and ids, provider probes 2026-12-07 or later'
 description: deepseek-v4.1-flash-1017 is served free by Freebuff, AMD Radeon Cloud Token Factory and cheapllm.shop. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4.1-flash-1017/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 crumb: deepseek-v4.1-flash-1017
 ---
 
@@ -72,11 +72,13 @@ China-site AMD AI Developer Program account and API key required. Registration a
 
 🔌 LLM APIs with free tier · no card · last probe 2026-12-07 · listed since 2026-11-24
 
-OpenAI- and Anthropic-compatible model API with free beta access and a permanent hourly Free tier
+OpenAI- and Anthropic-compatible model API with a permanent Free allowance
 
-- Limits, in the vendor's words: Minimum after-beta Free allowance: 5,000 input tokens/rolling hour; 1,000 output tokens/rolling hour per account (after the beta ends)
+- Limits, in the vendor's words: Current allowance: 25,000 input tokens/rolling hour; 2,000 output tokens/rolling hour per account per model; for `deepseek-v4.1-flash-1017`
 
-Email registration and an API key are required; no card. "During the beta it is free and has no rate limit." The beta has no published end date. Requests may queue for 30 seconds before a 503 with Retry-After. Charges require adding a payment method. "Free requests are for your own use only: no reselling, no proxy or pool of keys for people without their own account." Optional priority credit pays for "going ahead in the line". The operator says API prompts and answers are not stored; request metadata is retained. Signed-in browser-chat conversations are stored separately.
+Guaranteed minimum: 5,000 input tokens/rolling hour; 1,000 output tokens/rolling hour per account per model; for `deepseek-v4.1-flash-1017`
+
+Email registration and an API key are required. All keys and signed-in chat share the account allowance. Beyond it, paid use draws on purchased priority credit. Free requests are for personal use and may not be resold or proxied for other users. Busy requests can return 503 with Retry-After. The operator says API prompts and answers are not stored. Request metadata and signed-in chat history are retained.
 - Base URL: `https://cheapllm.shop/v1`
 - Key: `CHEAPLLM_SHOP_API_KEY` — get one at <https://cheapllm.shop/signup>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://cheapllm.shop`

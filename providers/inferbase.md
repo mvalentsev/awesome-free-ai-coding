@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Inferbase free tier: limits, free models, verified 2026-12-07'
-description: OpenAI-compatible managed inference on a permanent $0 Free plan, with a shared daily usage budget and no card required. Managed chat, embeddings and rerank share the daily allowance. BYOK requests also count toward the monthly request ceiling, but their tokens are billed by the connected provider…
+description: Managed chat, embeddings and reranking on a card-free trial for new organizations. The daily managed allowance covers chat, embeddings and rerank on models priced up to $2 per million output tokens. Managed inference is free for a new organization’s first 10 days. A purchase of $10 or more in…
 permalink: /providers/inferbase/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 crumb: Inferbase
 ---
 
@@ -11,11 +11,11 @@ crumb: Inferbase
 
 # Inferbase free tier
 
-🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-07; the probe since has not found that evidence, and 3 misses in a row archive the row · [inferbase.ai](https://inferbase.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-07; the probe since has not found that evidence, and 3 misses in a row archive the row · [inferbase.ai](https://inferbase.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 
-OpenAI-compatible managed inference on a permanent $0 Free plan, with a shared daily usage budget and no card required
+Managed chat, embeddings and reranking on a card-free trial for new organizations
 
 ## Free models
 
@@ -29,7 +29,7 @@ Managed inference: 50 requests/day; $0.5/day; 10 requests/minute per organizatio
 
 60 requests/minute per key
 
-Managed chat, embeddings and rerank share the daily allowance. BYOK requests also count toward the monthly request ceiling, but their tokens are billed by the connected provider. Managed requests allow at most 8,192 input and 1,024 output tokens; these are request budgets, not full model context windows. Monthly requests reset on the 1st at 00:00 UTC. Exhausted allowances return 402. Managed image, audio and video generation require Pro.
+The daily managed allowance covers chat, embeddings and rerank on models priced up to $2 per million output tokens. Managed inference is free for a new organization’s first 10 days. A purchase of $10 or more in credit keeps the daily allowance. BYOK requests also count toward the monthly request ceiling, but their tokens are billed by the connected provider. Managed requests allow at most 8,192 input and 1,024 output tokens; these are request budgets, not full model context windows. Monthly requests reset on the 1st at 00:00 UTC. Exhausted allowances return 402. Managed media and higher-priced models use purchased credit.
 
 ## Where it is offered
 
@@ -54,7 +54,7 @@ curl -s https://api.inferbase.ai/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://inferbase.ai/pricing>, anchored on `50 requests and $0.50 of model usage a day`, `no card is required`; ids checked in <https://api.inferbase.ai/v1/models>
+- Probe: the page at <https://inferbase.ai/pricing>, anchored on `A free plan with a 10-day trial on Inferbase's own models`, `no card is required`, `one purchase of $10 of credit or more keeps them with no time limit`; ids checked in <https://api.inferbase.ai/v1/models>
 - Source: <https://inferbase.ai/pricing>
 - Source: <https://inferbase.ai/terms>
 - Source: <https://inferbase.ai/subprocessors>

@@ -3,7 +3,7 @@ layout: default
 title: 'qwen3.5-4b free: 2 providers, limits and ids, provider probes 2026-12-07 or later'
 description: qwen3.5-4b is served free by Mixlayer and SiliconFlow (China). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/qwen3.5-4b/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 crumb: qwen3.5-4b
 ---
 
@@ -25,7 +25,7 @@ Serverless open models priced per token, one of them at $0 and callable without 
 
 - Limits, in the vendor's words: Usage allowance: see your account for values (period not published) per organization per model
 
-Free models do not need prepaid credit; paid models return 402 when the balance is empty. The zero-priced Qwen route is separate from metered models. Rate limits are set per organization and model, with actual values unpublished. The operator is Mixlayer Labs Inc.
+The free route can be used without prepaid credit. Paid models require a funded balance. The zero-priced Qwen route is separate from metered models. Rate limits are set per organization and model, with actual values unpublished. The operator is Mixlayer Labs Inc.
 - Base URL: `https://models.mixlayer.ai/v1`
 - Key: `MIXLAYER_API_KEY` — get one at <https://console.mixlayer.com/app/api-keys>
 - Codex CLI: [`configs/codex/mixlayer.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/mixlayer.config.toml) — copy it to `~/.codex/`, then `codex -p mixlayer`; set up on the lane by the vendor's own page, <https://docs.mixlayer.com/codex-cli>: "A separate profile keeps Mixlayer isolated from your default Codex configuration"

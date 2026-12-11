@@ -413,9 +413,9 @@ allowance. A shared credit wallet is insufficient. The same
 **A catalog that prices nothing takes its free marks from the vendor's own
 list.** Set `probe.free_list` to the keyless document that carries the vendor's
 free marks and keep `require_zero_price: true`. The probe joins those marks to
-the API catalog and treats dated retirement as unavailable. This adapter reads the
-NGC catalog shape used by `nvidia-nim`; other response shapes are reported,
-never guessed. An unreadable list is `inconclusive`; a readable list that marks
+the API catalog and treats dated retirement as unavailable. NGC uses its published Free Endpoint labels. Account-group pricing
+tables join exact callable IDs to the free group's token or per-request tariff.
+The date a tariff row was added does not date a free grant. An unreadable list is `inconclusive`; a readable list that marks
 nothing free fails the row.
 
 ### Model identity and free eligibility

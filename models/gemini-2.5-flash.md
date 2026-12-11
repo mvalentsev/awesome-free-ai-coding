@@ -3,7 +3,7 @@ layout: default
 title: 'gemini-2.5-flash free: 1 provider, limits and ids, provider probes 2026-12-04'
 description: gemini-2.5-flash is served free by Gemini Enterprise Agent Platform express mode (formerly Vertex AI). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemini-2.5-flash/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 crumb: gemini-2.5-flash
 ---
 
@@ -23,7 +23,7 @@ crumb: gemini-2.5-flash
 
 Google Cloud's express mode: an API key and 90 days of Gemini models within the free tier's quotas, with no billing information, for a new Google Cloud user on a @gmail.com account
 
-- Limits, in the vendor's words: Stable Gemini models: 10 requests/minute per project per model (Free express trial lasts up to 90 days); for `gemini-2.5-flash`
+- Limits, in the vendor's words: Stable Gemini models: 10 requests/minute per project per model; for `gemini-2.5-flash`
 
 <details markdown="block">
 <summary>Provider-wide limits</summary>

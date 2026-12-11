@@ -386,7 +386,13 @@ def test_the_request_codex_sends_is_held_to_the_runs_whole():
     sent = codex_probe_body("m")
     sent["tools"] = sent["tools"] + [{"type": "custom", "name": "apply_patch"}]
     diff = shape_differences(sent, probe, exact=True)
-    assert any("of kind ['custom', 'function']" in d for d in diff)
+    assert any("of kind ['custom', 'function', 'namespace']" in d for d in diff)
+
+    sent = codex_probe_body("m")
+    flat, namespace = sent["tools"]
+    sent["tools"] = [flat, {**namespace, "tools": [{"type": "custom", "name": "edit"}]}]
+    assert any(d.startswith("Inside a namespace: Codex offers tools of kind")
+               for d in shape_differences(sent, probe, exact=True))
 
 
 def test_an_older_codex_is_held_only_to_asking_nothing_the_run_leaves_out():

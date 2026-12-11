@@ -284,14 +284,17 @@ async def test_the_call_is_the_request_codex_sends_under_this_lists_profiles():
     route = respx.post("https://open.x.ai/v1/responses").mock(return_value=COMPLETED)
     async with httpx.AsyncClient() as client:
         await probe_entry(client, codex_keyless(codex=KEYLESS_CODEX), backoff=0)
-    sent = route.calls.last.request
+    sent = route.calls[0].request
+    legacy = json.loads(route.calls[1].request.content)
+    assert [t["type"] for t in legacy["tools"]] == ["function"]
     body = json.loads(sent.content)
     assert body["model"] == "gpt-oss-120b"
     assert body["stream"] is True and body["store"] is False
     assert body["include"] == ["reasoning.encrypted_content"]
     assert body["reasoning"] == {}
     assert body["tool_choice"] == "auto" and body["parallel_tool_calls"] is True
-    assert [t["type"] for t in body["tools"]] == ["function"]
+    assert [t["type"] for t in body["tools"]] == ["function", "namespace"]
+    assert body["tools"][1]["tools"][0]["type"] == "function"
     assert body["input"][0]["content"][0]["type"] == "input_text"
     assert body["prompt_cache_key"] and body["client_metadata"]["session_id"]
     assert sent.headers["accept"] == "text/event-stream"

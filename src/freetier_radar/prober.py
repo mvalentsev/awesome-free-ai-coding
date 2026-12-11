@@ -519,11 +519,9 @@ async def anthropic_route_missing(client: httpx.AsyncClient, entry: Entry, attem
     return None
 
 
-# The request Codex CLI sends a provider under this list's profiles (captured
-# from Codex 0.157.1 with the profiles' settings on), cut to one tool and one
-# message. Every field is one a lane could refuse — OVHcloud's /responses
-# refused `include`, which Codex sends on every call and no setting removes —
-# so none is left out, and it asks for the stream Codex reads.
+# The floor and current CLI both send flat functions. The 0.176.0 capture
+# also includes namespaces with multi_agent disabled (2026-12-11).
+# One representative of each tool shape keeps the live probe small.
 CODEX_PROBE_TOOL = {
     "type": "function", "name": "exec_command", "strict": False,
     "description": "Runs a command in a PTY, returning output or a session ID for ongoing "
@@ -531,6 +529,13 @@ CODEX_PROBE_TOOL = {
     "parameters": {"type": "object", "additionalProperties": False, "required": ["cmd"],
                    "properties": {"cmd": {"type": "string",
                                           "description": "Shell command to execute."}}},
+}
+CODEX_PROBE_NAMESPACE = {
+    "type": "namespace", "name": "goals", "description": "Tools in the goals namespace.",
+    "tools": [{"type": "function", "name": "get_goal", "strict": False,
+               "description": "Get the current goal for this thread.",
+               "parameters": {"type": "object", "properties": {}, "required": [],
+                              "additionalProperties": False}}],
 }
 # The events that end a Responses stream: only the first ends a turn Codex can
 # use.
@@ -562,6 +567,7 @@ def codex_probe_body(model: str, *, legacy_instructions: bool = False) -> dict:
     if legacy_instructions:
         body["instructions"] = instructions
     else:
+        body["tools"].append(CODEX_PROBE_NAMESPACE)
         body["input"].insert(0, {"type": "message", "role": "developer", "content": [
             {"type": "input_text", "text": instructions}]})
     return body
@@ -1672,6 +1678,36 @@ def _free_endpoints(resp: httpx.Response) -> dict[str, dict] | str:
     return free
 
 
+def _account_group_prices(response: httpx.Response) -> dict[str, bool] | str | None:
+    """CrowLLM /api/pricing, checked 2026-12-11. Account groups share a
+    tariff table. Join exact API IDs and require a zero charge in the free group."""
+    try:
+        body = response.json()
+    except ValueError:
+        return None
+    if not isinstance(body, dict) or "usable_group" not in body:
+        return None
+    groups, rows = body["usable_group"], body.get("data")
+    if body.get("success") is not True or not isinstance(groups, dict) or not isinstance(rows, list):
+        return "unreadable account-group pricing table"
+    prices = {}
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get("model_name"), str):
+            return "unreadable model in the account-group pricing table"
+        mid, allowed = row["model_name"], row.get("enable_groups")
+        if not isinstance(allowed, list):
+            return f"missing account groups for {mid}"
+        if "free" not in allowed or "free" not in groups:
+            continue
+        kind = _number(row.get("quota_type"))
+        rates = _multiplier_price_of(row)
+        if kind not in (0, 1) or rates is None:
+            return f"unreadable free-group tariff for {mid}"
+        eligible = all(rate == 0 for rate in rates) and _is_free(row) and not _is_withdrawn(row)
+        prices[mid] = prices.get(mid, True) and eligible
+    return prices
+
+
 def free_list_marks(resp: httpx.Response) -> dict[str, str] | str:
     """The endpoints a free list marks free, keyed as `_free_endpoints` keys
     them, each with the date the vendor retires it or "" — or, where the
@@ -1701,6 +1737,10 @@ def free_list_dates(resp: httpx.Response, model_ids: list[str]) -> dict[str, dat
     a marked endpoint is the day the free id began — the vendor's date the
     two-week bar counts from where it is earlier (see freetier_radar.bars). An
     endpoint with no readable stamp gives no date rather than a guess."""
+    prices = _account_group_prices(resp)
+    if prices is not None:
+        # The tariff's added_at dates the catalog entry, not its free price.
+        return prices if isinstance(prices, str) else {}
     endpoints = _free_endpoints(resp)
     if isinstance(endpoints, str):
         return endpoints
@@ -1739,6 +1779,17 @@ def join_free_list(catalog: httpx.Response, free_list: httpx.Response,
     and the unlisted ones read it as they read Kilo's isFree or Routeway's
     available. A catalog that is not JSON is handed back as it came, for the
     check that reads it to report."""
+    prices = _account_group_prices(free_list)
+    if isinstance(prices, str):
+        return None, prices
+    if prices is not None:
+        try:
+            data = catalog.json()
+        except ValueError:
+            return catalog, ""
+        for model in _rows(data, lane):
+            model["free"] = prices.get(_model_id(model), False)
+        return httpx.Response(catalog.status_code, json=data, request=catalog.request), ""
     marks = free_list_marks(free_list)
     if isinstance(marks, str):
         return None, marks

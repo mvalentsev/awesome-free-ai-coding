@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'muse-glimmer-30b free: 3 providers, limits and ids, provider probes 2026-11-23 or later'
-description: muse-glimmer-30b is served free by Requesty, NVIDIA NIM (build.nvidia.com) and Routeway. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'muse-glimmer-30b free: 2 providers, limits and ids, provider probes 2026-12-10'
+description: muse-glimmer-30b is served free by Requesty and NVIDIA NIM (build.nvidia.com). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/muse-glimmer-30b/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 crumb: muse-glimmer-30b
 ---
 
@@ -11,7 +11,7 @@ crumb: muse-glimmer-30b
 
 # Where muse-glimmer-30b is free
 
-**3 rows on the list serve `muse-glimmer-30b` free:** Requesty, NVIDIA NIM (build.nvidia.com) and Routeway. None asks for a card. The providers' last scheduled probes were on 2026-11-23 or later; their offers are rechecked twice a week.
+**2 rows on the list serve `muse-glimmer-30b` free:** Requesty and NVIDIA NIM (build.nvidia.com). None asks for a card. The providers' last scheduled probes were on 2026-12-10; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -52,26 +52,9 @@ No card, but an API key requires an NVIDIA Developer Program account and phone v
 - Callable ids: `meta/muse-glimmer-30b`
 - What you send may be used to train or improve models ([the vendor's words](https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b)).
 
-### [Routeway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/routeway/)
-
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-11-23 · listed since 2026-09-14
-
-OpenAI-compatible gateway with a rotating :free chat-model lane beside metered models
-
-- Limits, in the vendor's words: Rate-limits documentation: 5 requests/minute (published sources disagree) per account
-
-FAQ: 20 requests/minute (published sources disagree) per account
-
-Free models: 200 requests/day per account
-
-The FAQ and rate-limit docs disagree on the per-minute cap; both publish the same daily cap. Free IDs end in :free, rotate and may be removed at any time. At a cap they return 429; paid twins require a positive balance. The FAQ describes signup and key creation without payment, but the older terms list a payment method. No legal entity is named; support is email and Discord.
-- Base URL: `https://api.routeway.ai/v1`
-- Key: `ROUTEWAY_API_KEY` — get one at <https://routeway.ai/dashboard/keys>
-- Codex CLI: [`configs/codex/routeway.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/routeway.config.toml) — copy it to `~/.codex/`, then `codex -p routeway -m muse-glimmer-30b:free`; set up on the lane by the vendor's own page, <https://docs.routeway.ai/integrations/agents/codex>: "Use OpenAI’s Codex with Routeway by adding a custom provider"
-- Callable ids: `muse-glimmer-30b:free`
-
 ## Rows that listed it before
 
+- [Routeway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/routeway/) — listed 2026-09-14 to 2026-12-11
 - [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) — listed 2026-11-17 to 2026-11-23
 
 ---

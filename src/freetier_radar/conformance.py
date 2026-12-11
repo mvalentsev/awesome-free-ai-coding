@@ -465,12 +465,19 @@ def shape_differences(sent: dict, probe: dict, exact: bool) -> list[str]:
     def tool_fields(body: dict) -> set[tuple[str, ...]]:
         return {tuple(sorted(t)) for t in body.get("tools") or []}
 
+    def nested_tools(body: dict) -> dict:
+        return {"tools": [child for tool in body.get("tools") or []
+                          for child in tool.get("tools", [])]}
+
     if kinds(sent) - kinds(probe) or (exact and kinds(sent) != kinds(probe)):
         out.append(f"Codex offers tools of kind {sorted(kinds(sent))} and the run's request "
                    f"{sorted(kinds(probe))}")
     if tool_fields(sent) - tool_fields(probe):
         out.append(f"Codex's tools carry {sorted(tool_fields(sent))} and the run's "
                    f"{sorted(tool_fields(probe))}")
+    nested, expected = nested_tools(sent), nested_tools(probe)
+    if nested["tools"] or expected["tools"]:
+        out.extend("Inside a namespace: " + diff for diff in shape_differences(nested, expected, exact))
     if exact:
         for s in SETTINGS:
             if s in sent and s in probe and sent[s] != probe[s]:
@@ -1208,7 +1215,9 @@ def _check_capture(run: _Run, served: _Lanes, base: str, codex_versions: list[st
                          v + (" (newest)" if newest else ""), "; ".join(diff) or same)
             else:
                 kinds = sorted({str(t.get("type")) for t in sent.get("tools") or []})
-                run.note(sentence, "ok" if "namespace" in kinds else "drift", v,
+                has_spawn = any(child.get("name") == "spawn_agent" for tool in sent.get("tools", [])
+                                if tool.get("type") == "namespace" for child in tool.get("tools", []))
+                run.note(sentence, "ok" if has_spawn else "drift", v,
                          f"with {override}, Codex offered tools of kind {kinds}")
 
 

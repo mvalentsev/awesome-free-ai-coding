@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10",
+  "generated": "2026-12-11",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -5583,7 +5583,7 @@
       ],
       "card_required": false,
       "offering": "OpenAI-compatible gateway with a rotating :free chat-model lane beside metered models",
-      "limits": "Rate-limits documentation: 5 requests/minute (published sources disagree) per account\n\nFAQ: 20 requests/minute (published sources disagree) per account\n\nFree models: 200 requests/day per account\n\nThe FAQ and rate-limit docs disagree on the per-minute cap; both publish the same daily cap. Free IDs end in :free, rotate and may be removed at any time. At a cap they return 429; paid twins require a positive balance. The FAQ describes signup and key creation without payment, but the older terms list a payment method. No legal entity is named; support is email and Discord.",
+      "limits": "Rate-limits documentation: 5 requests/minute (published sources disagree) per account\n\nFAQ: 20 requests/minute (published sources disagree) per account\n\nFree models: 200 requests/day per account\n\nThe FAQ and rate-limit docs disagree on the per-minute cap. Free IDs end in :free, rotate and may be removed at any time. At a cap they return 429; paid twins require a positive balance. The FAQ describes signup and key creation without payment, but the older terms list a payment method. No legal entity is named; support is email and Discord.",
       "quotas": [
         {
           "amount": 5.0,
@@ -5594,8 +5594,7 @@
           "label": "Rate-limits documentation",
           "source": "https://docs.routeway.ai/getting-started/rate-limits.md",
           "quote": "5 Requests Per Minute (RPM)",
-          "value_phrase": "5 Requests Per Minute (RPM)",
-          "reviewed_on": "2026-11-17"
+          "reviewed_on": "2026-12-11"
         },
         {
           "amount": 20.0,
@@ -5606,8 +5605,7 @@
           "label": "FAQ",
           "source": "https://docs.routeway.ai/getting-started/faq.md",
           "quote": "20 requests/minute",
-          "value_phrase": "20 requests/minute",
-          "reviewed_on": "2026-11-17"
+          "reviewed_on": "2026-12-11"
         },
         {
           "amount": 200.0,
@@ -5617,27 +5615,17 @@
           "label": "Free models",
           "source": "https://docs.routeway.ai/getting-started/rate-limits.md",
           "quote": "200 Requests Per Day (RPD)",
-          "value_phrase": "200 Requests Per Day (RPD)",
-          "reviewed_on": "2026-10-06"
+          "reviewed_on": "2026-12-11"
         }
       ],
       "free_part": "models",
-      "models": [
-        {
-          "family": "muse-glimmer-30b",
-          "aa_model": "muse-glimmer"
-        }
-      ],
+      "models": [],
       "api": {
         "base_url": "https://api.routeway.ai/v1",
         "key_url": "https://routeway.ai/dashboard/keys",
         "auth": "api-key",
         "openai_compatible": true,
-        "model_ids": [
-          "deepseek-v4.1-flash:free",
-          "minimax-m3.1-flash:free",
-          "muse-glimmer-30b:free"
-        ],
+        "model_ids": [],
         "ignored_ids": [
           "gemma-4-26b-a4b-it-meromero:free",
           "gemma-4-26b-a4b-it-chimerax:free",
@@ -5646,12 +5634,8 @@
           "gemma-4-26b-a4b-it-moonlight:free",
           "gemma-4-26b-a4b-it-musica:free"
         ],
-        "codex": {
-          "base_url": "https://api.routeway.ai/v1",
-          "source": "https://docs.routeway.ai/integrations/agents/codex",
-          "quote": "Use OpenAI’s Codex with Routeway by adding a custom provider"
-        },
-        "note": "Only IDs ending :free are free; the same catalog meters Claude, GPT and other paid models. Some zero-priced community fine-tunes are intended for expressive writing and roleplay."
+        "no_ids": "The current zero-priced catalog consists of community creative fine-tunes. Check the live catalog for a free coding model.",
+        "note": "Starter includes experimental models on a shared low-priority queue. Check the catalog before generating a key. Paid subscriptions include a separate DeepSeek token budget."
       },
       "border": {
         "left_out": [],
@@ -5678,21 +5662,13 @@
       "archived": false,
       "search": {
         "name": "Routeway",
-        "models": [
-          "muse-glimmer-30b"
-        ],
-        "ids": [
-          "deepseek-v4.1-flash:free",
-          "minimax-m3.1-flash:free",
-          "muse-glimmer-30b:free"
-        ],
+        "models": [],
+        "ids": [],
         "what": "OpenAI-compatible gateway with a rotating :free chat-model lane beside metered models",
-        "limits": "Rate-limits documentation: 5 requests/minute (published sources disagree) per account\n\nFAQ: 20 requests/minute (published sources disagree) per account\n\nFree models: 200 requests/day per account\n\nThe FAQ and rate-limit docs disagree on the per-minute cap; both publish the same daily cap. Free IDs end in :free, rotate and may be removed at any time. At a cap they return 429; paid twins require a positive balance. The FAQ describes signup and key creation without payment, but the older terms list a payment method. No legal entity is named; support is email and Discord.",
+        "limits": "Rate-limits documentation: 5 requests/minute (published sources disagree) per account\n\nFAQ: 20 requests/minute (published sources disagree) per account\n\nFree models: 200 requests/day per account\n\nThe FAQ and rate-limit docs disagree on the per-minute cap. Free IDs end in :free, rotate and may be removed at any time. At a cap they return 429; paid twins require a positive balance. The FAQ describes signup and key creation without payment, but the older terms list a payment method. No legal entity is named; support is email and Discord.",
         "why": "",
         "access": "",
-        "modelAccess": {
-          "muse-glimmer-30b": ""
-        },
+        "modelAccess": {},
         "section": {
           "id": "aggregator"
         },
@@ -12866,7 +12842,7 @@
       ],
       "card_required": false,
       "offering": "Serverless open models priced per token, one of them at $0 and callable without prepaid credit",
-      "limits": "Usage allowance: see your account for values (period not published) per organization per model\n\nFree models do not need prepaid credit; paid models return 402 when the balance is empty. The zero-priced Qwen route is separate from metered models. Rate limits are set per organization and model, with actual values unpublished. The operator is Mixlayer Labs Inc.",
+      "limits": "Usage allowance: see your account for values (period not published) per organization per model\n\nThe free route can be used without prepaid credit. Paid models require a funded balance. The zero-priced Qwen route is separate from metered models. Rate limits are set per organization and model, with actual values unpublished. The operator is Mixlayer Labs Inc.",
       "quotas": [
         {
           "unit": "usage",
@@ -12874,7 +12850,7 @@
           "state": "account-specific",
           "source": "https://docs.mixlayer.com/credits-and-limits.md",
           "quote": "Mixlayer does not publish fixed limit values because limits can differ by organization and model",
-          "reviewed_on": "2026-11-12",
+          "reviewed_on": "2026-12-11",
           "amount": null,
           "period": null
         }
@@ -12918,8 +12894,8 @@
         "type": "page-keywords",
         "endpoint": "https://www.mixlayer.com/pricing",
         "keywords": [
-          "qwen/qwen3.5-4b-free",
-          "Free models stay free"
+          "qwen/qwen3.5-4b-free Free",
+          "$0.00 $0.00"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -12941,7 +12917,7 @@
           "qwen/qwen3.5-4b-free"
         ],
         "what": "Serverless open models priced per token, one of them at $0 and callable without prepaid credit",
-        "limits": "Usage allowance: see your account for values (period not published) per organization per model\n\nFree models do not need prepaid credit; paid models return 402 when the balance is empty. The zero-priced Qwen route is separate from metered models. Rate limits are set per organization and model, with actual values unpublished. The operator is Mixlayer Labs Inc.",
+        "limits": "Usage allowance: see your account for values (period not published) per organization per model\n\nThe free route can be used without prepaid credit. Paid models require a funded balance. The zero-priced Qwen route is separate from metered models. Rate limits are set per organization and model, with actual values unpublished. The operator is Mixlayer Labs Inc.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -14966,7 +14942,7 @@
       ],
       "card_required": false,
       "offering": "Google Cloud's express mode: an API key and 90 days of Gemini models within the free tier's quotas, with no billing information, for a new Google Cloud user on a @gmail.com account",
-      "limits": "Preview models: Per-minute requests allowance: amount varies per project per model\n\nStable Gemini models: 10 requests/minute per project per model (Free express trial lasts up to 90 days); for `gemini-2.5-pro`, `gemini-2.5-flash`\n\nPreview Gemini models: Per-minute requests allowance: amount varies per project per model (Free express trial lasts up to 90 days); for `gemini-3.1-pro-preview`, `gemini-3-flash-preview`\n\nThe free express trial is for new Google Cloud users and requires no billing information. Stable and Preview model rate policies differ; enabling billing is necessary after the trial. Existing Google Cloud accounts do not get this offer. The separate $300 Cloud Free Trial needs a payment method. Express is Preview and may not process personal data. The Express model list still names gemini-2.5-flash-lite, while its Cloud model card gives a retirement date of \"October 20, 2026\". The documents give conflicting information about its current availability in Express.",
+      "limits": "Preview models: Per-minute requests allowance: amount varies per project per model\n\nStable Gemini models: 10 requests/minute per project per model; for `gemini-2.5-pro`, `gemini-2.5-flash`\n\nPreview Gemini models: Per-minute requests allowance: amount varies per project per model; for `gemini-3.1-pro-preview`, `gemini-3-flash-preview`\n\nThe free express trial is for new Google Cloud users and requires no billing information. Stable and Preview model rate policies differ; enabling billing is necessary after the trial. Existing Google Cloud accounts do not get this offer. The separate $300 Cloud Free Trial needs a payment method. Express is Preview and may not process personal data. The Express model list still names gemini-2.5-flash-lite, while its Cloud model card gives a retirement date of \"October 20, 2026\". The documents give conflicting information about its current availability in Express.",
       "quotas": [
         {
           "unit": "requests",
@@ -14976,7 +14952,7 @@
           "label": "Preview models",
           "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview",
           "quote": "gemini-3.1-pro-preview Dynamic",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-11",
           "amount": null
         },
         {
@@ -14985,8 +14961,6 @@
           "period": "minute",
           "scope": "project-model",
           "label": "Stable Gemini models",
-          "condition": "Free express trial lasts up to 90 days",
-          "condition_quote": "try Agent Platform for free for up to 90 days",
           "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview",
           "quote": "Maximum requests per minute",
           "read": "table",
@@ -15019,8 +14993,6 @@
           "scope": "project-model",
           "state": "variable",
           "label": "Preview Gemini models",
-          "condition": "Free express trial lasts up to 90 days",
-          "condition_quote": "try Agent Platform for free for up to 90 days",
           "source": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview",
           "quote": "gemini-3.1-pro-preview Dynamic gemini-3-flash-preview Dynamic",
           "period_quote": "Maximum requests per minute",
@@ -15028,7 +15000,7 @@
             "gemini-3.1-pro-preview",
             "gemini-3-flash-preview"
           ],
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-11",
           "amount": null
         }
       ],
@@ -15073,7 +15045,7 @@
       },
       "data_use": {
         "trains": "no",
-        "quote": "Google won't use your data to train or fine-tune any AI/ML models without your prior permission or instruction. This applies to all managed models on Gemini Enterprise Agent Platform, including GA and pre-GA models",
+        "quote": "Google won't use your data to train or fine-tune any AI/ML models without your prior permission or instruction.",
         "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention"
       },
       "border": {
@@ -15088,7 +15060,7 @@
         "type": "page-keywords",
         "endpoint": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview",
         "keywords": [
-          "try Agent Platform for free for up to 90 days",
+          "try the Gemini platform for free for up to 90 days",
           "need to provide billing information to sign up in the free tier"
         ],
         "free_marker": "",
@@ -15118,7 +15090,7 @@
           "gemini-2.5-flash-lite"
         ],
         "what": "Google Cloud's express mode: an API key and 90 days of Gemini models within the free tier's quotas, with no billing information, for a new Google Cloud user on a @gmail.com account",
-        "limits": "Preview models: Per-minute requests allowance: amount varies per project per model\n\nStable Gemini models: 10 requests/minute per project per model (Free express trial lasts up to 90 days); for `gemini-2.5-pro`, `gemini-2.5-flash`\n\nPreview Gemini models: Per-minute requests allowance: amount varies per project per model (Free express trial lasts up to 90 days); for `gemini-3.1-pro-preview`, `gemini-3-flash-preview`\n\nThe free express trial is for new Google Cloud users and requires no billing information. Stable and Preview model rate policies differ; enabling billing is necessary after the trial. Existing Google Cloud accounts do not get this offer. The separate $300 Cloud Free Trial needs a payment method. Express is Preview and may not process personal data. The Express model list still names gemini-2.5-flash-lite, while its Cloud model card gives a retirement date of \"October 20, 2026\". The documents give conflicting information about its current availability in Express.",
+        "limits": "Preview models: Per-minute requests allowance: amount varies per project per model\n\nStable Gemini models: 10 requests/minute per project per model; for `gemini-2.5-pro`, `gemini-2.5-flash`\n\nPreview Gemini models: Per-minute requests allowance: amount varies per project per model; for `gemini-3.1-pro-preview`, `gemini-3-flash-preview`\n\nThe free express trial is for new Google Cloud users and requires no billing information. Stable and Preview model rate policies differ; enabling billing is necessary after the trial. Existing Google Cloud accounts do not get this offer. The separate $300 Cloud Free Trial needs a payment method. Express is Preview and may not process personal data. The Express model list still names gemini-2.5-flash-lite, while its Cloud model card gives a retirement date of \"October 20, 2026\". The documents give conflicting information about its current availability in Express.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -16139,7 +16111,7 @@
     {
       "id": "inferbase",
       "name": "Inferbase",
-      "category": "aggregator",
+      "category": "trial",
       "url": "https://inferbase.ai",
       "source_urls": [
         "https://inferbase.ai/pricing",
@@ -16149,8 +16121,8 @@
         "https://inferbase.ai/docs/getting-started/quickstart"
       ],
       "card_required": false,
-      "offering": "OpenAI-compatible managed inference on a permanent $0 Free plan, with a shared daily usage budget and no card required",
-      "limits": "All successful requests: 5,000 requests/month per organization\n\nManaged inference: 50 requests/day; $0.5/day; 10 requests/minute per organization\n\n60 requests/minute per key\n\nManaged chat, embeddings and rerank share the daily allowance. BYOK requests also count toward the monthly request ceiling, but their tokens are billed by the connected provider. Managed requests allow at most 8,192 input and 1,024 output tokens; these are request budgets, not full model context windows. Monthly requests reset on the 1st at 00:00 UTC. Exhausted allowances return 402. Managed image, audio and video generation require Pro.",
+      "offering": "Managed chat, embeddings and reranking on a card-free trial for new organizations",
+      "limits": "All successful requests: 5,000 requests/month per organization\n\nManaged inference: 50 requests/day; $0.5/day; 10 requests/minute per organization\n\n60 requests/minute per key\n\nThe daily managed allowance covers chat, embeddings and rerank on models priced up to $2 per million output tokens. Managed inference is free for a new organization’s first 10 days. A purchase of $10 or more in credit keeps the daily allowance. BYOK requests also count toward the monthly request ceiling, but their tokens are billed by the connected provider. Managed requests allow at most 8,192 input and 1,024 output tokens; these are request budgets, not full model context windows. Monthly requests reset on the 1st at 00:00 UTC. Exhausted allowances return 402. Managed media and higher-priced models use purchased credit.",
       "quotas": [
         {
           "amount": 5000.0,
@@ -16170,9 +16142,9 @@
           "scope": "organization",
           "label": "Managed inference",
           "source": "https://inferbase.ai/pricing",
-          "quote": "50 requests and $0.50 of model usage a day",
+          "quote": "50 requests, $0.50, for 10 days or after one credit top-up",
           "value_phrase": "50 requests",
-          "period_quote": "a day",
+          "period_quote": "Managed inference per day",
           "reviewed_on": "2026-12-07"
         },
         {
@@ -16233,8 +16205,9 @@
         "type": "page-keywords",
         "endpoint": "https://inferbase.ai/pricing",
         "keywords": [
-          "50 requests and $0.50 of model usage a day",
-          "no card is required"
+          "A free plan with a 10-day trial on Inferbase's own models",
+          "no card is required",
+          "one purchase of $10 of credit or more keeps them with no time limit"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -16254,13 +16227,13 @@
         "ids": [
           "auto"
         ],
-        "what": "OpenAI-compatible managed inference on a permanent $0 Free plan, with a shared daily usage budget and no card required",
-        "limits": "All successful requests: 5,000 requests/month per organization\n\nManaged inference: 50 requests/day; $0.5/day; 10 requests/minute per organization\n\n60 requests/minute per key\n\nManaged chat, embeddings and rerank share the daily allowance. BYOK requests also count toward the monthly request ceiling, but their tokens are billed by the connected provider. Managed requests allow at most 8,192 input and 1,024 output tokens; these are request budgets, not full model context windows. Monthly requests reset on the 1st at 00:00 UTC. Exhausted allowances return 402. Managed image, audio and video generation require Pro.",
+        "what": "Managed chat, embeddings and reranking on a card-free trial for new organizations",
+        "limits": "All successful requests: 5,000 requests/month per organization\n\nManaged inference: 50 requests/day; $0.5/day; 10 requests/minute per organization\n\n60 requests/minute per key\n\nThe daily managed allowance covers chat, embeddings and rerank on models priced up to $2 per million output tokens. Managed inference is free for a new organization’s first 10 days. A purchase of $10 or more in credit keeps the daily allowance. BYOK requests also count toward the monthly request ceiling, but their tokens are billed by the connected provider. Managed requests allow at most 8,192 input and 1,024 output tokens; these are request budgets, not full model context windows. Monthly requests reset on the 1st at 00:00 UTC. Exhausted allowances return 402. Managed media and higher-priced models use purchased credit.",
         "why": "",
         "access": "",
         "modelAccess": {},
         "section": {
-          "id": "aggregator"
+          "id": "trial"
         },
         "flags": [
           "nocard",
@@ -16825,7 +16798,7 @@
       ],
       "card_required": false,
       "offering": "Code reviews for local Git changes through an installed CLI or VS Code extension, with an ongoing Free plan alongside a separate introductory trial",
-      "limits": "Free CLI reviews: 3 reviews/rolling hour per person\n\nFree IDE reviews: 3 reviews/rolling hour per person\n\nSign-in is required. New organizations start with a separate \"14-day Advanced trial\". Free PR access provides summaries; open-source PR reviews have a separate allowance. Proprietary code is not used for model training, but open-source code may train the service. Review-personalization data is stored unless you opt out of storage.",
+      "limits": "Free CLI reviews: 3 reviews/rolling hour per person\n\nFree IDE reviews: 3 reviews/rolling hour per person\n\nSign-in is required. Eligible new cloud organizations can opt into a separate Advanced trial. Free PR access provides summaries; open-source PR reviews have a separate allowance. Proprietary code is not used for model training, but open-source code may train the service. Review-personalization data is stored unless you opt out of storage.",
       "quotas": [
         {
           "amount": 3.0,
@@ -16911,8 +16884,8 @@
         "type": "page-keywords",
         "endpoint": "https://docs.coderabbit.ai/management/plans",
         "keywords": [
-          "Unlimited public and private repositories, no credit card required.",
-          "code reviews are available through the VS Code extension and CLI"
+          "Free includes unlimited public and private repositories, PR summaries, and reviews in the VS Code extension and CLI",
+          "No credit card is required for Free or the trial"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -16930,7 +16903,7 @@
         "models": [],
         "ids": [],
         "what": "Code reviews for local Git changes through an installed CLI or VS Code extension, with an ongoing Free plan alongside a separate introductory trial",
-        "limits": "Free CLI reviews: 3 reviews/rolling hour per person\n\nFree IDE reviews: 3 reviews/rolling hour per person\n\nSign-in is required. New organizations start with a separate \"14-day Advanced trial\". Free PR access provides summaries; open-source PR reviews have a separate allowance. Proprietary code is not used for model training, but open-source code may train the service. Review-personalization data is stored unless you opt out of storage.",
+        "limits": "Free CLI reviews: 3 reviews/rolling hour per person\n\nFree IDE reviews: 3 reviews/rolling hour per person\n\nSign-in is required. Eligible new cloud organizations can opt into a separate Advanced trial. Free PR access provides summaries; open-source PR reviews have a separate allowance. Proprietary code is not used for model training, but open-source code may train the service. Review-personalization data is stored unless you opt out of storage.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -17233,7 +17206,7 @@
       ],
       "card_required": false,
       "offering": "OpenAI-compatible inference for coding agents from MoonMath, with a recurring Free plan on selected Flash models",
-      "limits": "Free plan: Daily usage allowance: amount not published; scope not published\n\nReset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage packs. “Zro may retain request content and logs when you use this allowance.” The Terms exclude requests paid by a plan or usage pack from request-body retention, including paid requests made on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Account, billing and operational metadata are retained, and inference providers follow their own operational logging terms. Optional agent tools have separate prices.",
+      "limits": "Free plan: Daily usage allowance: amount not published; scope not published\n\nReset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage packs. Free allowance requests may have content and logs retained. The Terms exclude requests paid by a plan or usage pack from request-body retention, including paid requests made on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Account, billing and operational metadata are retained, and inference providers follow their own operational logging terms. Optional agent tools have separate prices.",
       "quotas": [
         {
           "unit": "usage",
@@ -17271,9 +17244,9 @@
         "note": "Create an account and API key for the Free plan and select the listed Flash ID. Other models and auto routing use metered rates. The vendor documents Chat Completions, Responses and Messages; these configurations use Chat Completions. Authenticated generation and Free activation have not been checked here."
       },
       "data_use": {
-        "trains": "no",
-        "quote": "We do not use customer requests or logs for training, fine-tuning, evaluations, analytics, or other secondary purposes unless you separately and explicitly agree",
-        "url": "https://zro.moonmath.ai/privacy"
+        "trains": "unknown",
+        "quote": "requests made under the Free plan's free daily allowance are not covered by the zero-retention and no-training terms of this section",
+        "url": "https://zro.moonmath.ai/terms"
       },
       "border": {
         "left_out": [],
@@ -17290,7 +17263,7 @@
           "Free daily usage on DeepSeek V4.1 Flash.",
           "Resets every day.",
           "OpenAI-compatible API",
-          "Free plan for Flash models. $0 per month"
+          "Requests using the daily allowance may be retained."
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -17312,7 +17285,7 @@
           "deepseek-v4.1-flash"
         ],
         "what": "OpenAI-compatible inference for coding agents from MoonMath, with a recurring Free plan on selected Flash models",
-        "limits": "Free plan: Daily usage allowance: amount not published; scope not published\n\nReset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage packs. “Zro may retain request content and logs when you use this allowance.” The Terms exclude requests paid by a plan or usage pack from request-body retention, including paid requests made on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Account, billing and operational metadata are retained, and inference providers follow their own operational logging terms. Optional agent tools have separate prices.",
+        "limits": "Free plan: Daily usage allowance: amount not published; scope not published\n\nReset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage packs. Free allowance requests may have content and logs retained. The Terms exclude requests paid by a plan or usage pack from request-body retention, including paid requests made on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Account, billing and operational metadata are retained, and inference providers follow their own operational logging terms. Optional agent tools have separate prices.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -18529,8 +18502,7 @@
           "period": "minute",
           "scope": "key",
           "source": "https://www.merkium.nl/docs/rate-limits",
-          "quote": "On the free tier, the API allows 30 requests per minute per API key, enforced as one request every two seconds.",
-          "value_phrase": "30 requests per minute per API key"
+          "quote": "30 requests per minute per API key"
         },
         {
           "amount": 1.0,
@@ -18609,8 +18581,8 @@
         "type": "page-keywords",
         "endpoint": "https://www.merkium.nl/docs/pricing",
         "keywords": [
-          "free to use through the API, permanently",
-          "not need a credit card or a billing account"
+          "The current models are free permanently, with no credit card and no billing step",
+          "ganymede-1.1"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -19394,38 +19366,72 @@
         "https://cheapllm.shop/privacy"
       ],
       "card_required": false,
-      "offering": "OpenAI- and Anthropic-compatible model API with free beta access and a permanent hourly Free tier",
-      "limits": "Minimum after-beta Free allowance: 5,000 input tokens/rolling hour; 1,000 output tokens/rolling hour per account (after the beta ends)\n\nEmail registration and an API key are required; no card. \"During the beta it is free and has no rate limit.\" The beta has no published end date. Requests may queue for 30 seconds before a 503 with Retry-After. Charges require adding a payment method. \"Free requests are for your own use only: no reselling, no proxy or pool of keys for people without their own account.\" Optional priority credit pays for \"going ahead in the line\". The operator says API prompts and answers are not stored; request metadata is retained. Signed-in browser-chat conversations are stored separately.",
+      "offering": "OpenAI- and Anthropic-compatible model API with a permanent Free allowance",
+      "limits": "Current allowance: 25,000 input tokens/rolling hour; 2,000 output tokens/rolling hour per account per model; for `deepseek-v4.1-flash-1017`\n\nGuaranteed minimum: 5,000 input tokens/rolling hour; 1,000 output tokens/rolling hour per account per model; for `deepseek-v4.1-flash-1017`\n\nEmail registration and an API key are required. All keys and signed-in chat share the account allowance. Beyond it, paid use draws on purchased priority credit. Free requests are for personal use and may not be resold or proxied for other users. Busy requests can return 503 with Retry-After. The operator says API prompts and answers are not stored. Request metadata and signed-in chat history are retained.",
       "quotas": [
+        {
+          "amount": 25000.0,
+          "unit": "input tokens",
+          "period": "hour",
+          "rolling": true,
+          "scope": "account-model",
+          "label": "Current allowance",
+          "source": "https://cheapllm.shop/docs",
+          "quote": "25,000 input and 2,000 output tokens per hour",
+          "value_phrase": "25,000 input",
+          "period_quote": "tokens per hour",
+          "model_ids": [
+            "deepseek-v4.1-flash-1017"
+          ],
+          "reviewed_on": "2026-12-11"
+        },
+        {
+          "amount": 2000.0,
+          "unit": "output tokens",
+          "period": "hour",
+          "rolling": true,
+          "scope": "account-model",
+          "label": "Current allowance",
+          "source": "https://cheapllm.shop/docs",
+          "quote": "25,000 input and 2,000 output tokens per hour",
+          "value_phrase": "2,000 output tokens",
+          "period_quote": "tokens per hour",
+          "model_ids": [
+            "deepseek-v4.1-flash-1017"
+          ],
+          "reviewed_on": "2026-12-11"
+        },
         {
           "amount": 5000.0,
           "unit": "input tokens",
           "period": "hour",
           "rolling": true,
-          "scope": "account",
-          "label": "Minimum after-beta Free allowance",
-          "condition": "after the beta ends",
-          "condition_quote": "When the beta ends",
+          "scope": "account-model",
+          "label": "Guaranteed minimum",
           "source": "https://cheapllm.shop/terms",
           "quote": "at least 5,000 input tokens and 1,000 output tokens per hour",
           "value_phrase": "5,000 input tokens",
           "period_quote": "tokens per hour",
-          "reviewed_on": "2026-11-24"
+          "model_ids": [
+            "deepseek-v4.1-flash-1017"
+          ],
+          "reviewed_on": "2026-12-11"
         },
         {
           "amount": 1000.0,
           "unit": "output tokens",
           "period": "hour",
           "rolling": true,
-          "scope": "account",
-          "label": "Minimum after-beta Free allowance",
-          "condition": "after the beta ends",
-          "condition_quote": "When the beta ends",
+          "scope": "account-model",
+          "label": "Guaranteed minimum",
           "source": "https://cheapllm.shop/terms",
           "quote": "at least 5,000 input tokens and 1,000 output tokens per hour",
           "value_phrase": "1,000 output tokens",
           "period_quote": "tokens per hour",
-          "reviewed_on": "2026-11-24"
+          "model_ids": [
+            "deepseek-v4.1-flash-1017"
+          ],
+          "reviewed_on": "2026-12-11"
         }
       ],
       "free_part": "models",
@@ -19441,7 +19447,8 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "deepseek-v4.1-flash-1017"
+          "deepseek-v4.1-flash-1017",
+          "qwen4-35b-a3b"
         ],
         "anthropic_base_url": "https://cheapllm.shop",
         "codex": {
@@ -19449,7 +19456,7 @@
           "source": "https://cheapllm.shop/docs",
           "quote": "Tools built for the OpenAI Responses API (Codex CLI, recent OpenAI SDK code) can call POST /v1/responses"
         },
-        "note": "Use the exact model ID with your own account key. Chat Completions supports tools and streaming; Messages and Responses adapters are documented. Responses is stateless: store and previous_response_id are not retained."
+        "note": "Use the exact model ID with your account key. DeepSeek supports all listed endpoints. Qwen supports Chat Completions and Messages without an hourly token limit. Choose DeepSeek for Responses and Codex CLI. Responses is stateless."
       },
       "border": {
         "left_out": [],
@@ -19463,13 +19470,13 @@
         "type": "page-keywords",
         "endpoint": "https://cheapllm.shop/docs",
         "keywords": [
-          "Free during the beta.",
           "permanent free tier",
-          "deepseek-v4.1-flash-1017",
-          "per account over a rolling hour"
+          "per account over a rolling hour",
+          "qwen4-35b-a3b is free with no hourly limit"
         ],
         "free_marker": "",
         "require_zero_price": false,
+        "catalog": "https://cheapllm.shop/v1/models",
         "machinery_keywords": []
       },
       "first_seen": "2026-11-10",
@@ -19485,10 +19492,11 @@
           "deepseek-v4.1-flash-1017"
         ],
         "ids": [
-          "deepseek-v4.1-flash-1017"
+          "deepseek-v4.1-flash-1017",
+          "qwen4-35b-a3b"
         ],
-        "what": "OpenAI- and Anthropic-compatible model API with free beta access and a permanent hourly Free tier",
-        "limits": "Minimum after-beta Free allowance: 5,000 input tokens/rolling hour; 1,000 output tokens/rolling hour per account (after the beta ends)\n\nEmail registration and an API key are required; no card. \"During the beta it is free and has no rate limit.\" The beta has no published end date. Requests may queue for 30 seconds before a 503 with Retry-After. Charges require adding a payment method. \"Free requests are for your own use only: no reselling, no proxy or pool of keys for people without their own account.\" Optional priority credit pays for \"going ahead in the line\". The operator says API prompts and answers are not stored; request metadata is retained. Signed-in browser-chat conversations are stored separately.",
+        "what": "OpenAI- and Anthropic-compatible model API with a permanent Free allowance",
+        "limits": "Current allowance: 25,000 input tokens/rolling hour; 2,000 output tokens/rolling hour per account per model; for `deepseek-v4.1-flash-1017`\n\nGuaranteed minimum: 5,000 input tokens/rolling hour; 1,000 output tokens/rolling hour per account per model; for `deepseek-v4.1-flash-1017`\n\nEmail registration and an API key are required. All keys and signed-in chat share the account allowance. Beyond it, paid use draws on purchased priority credit. Free requests are for personal use and may not be resold or proxied for other users. Busy requests can return 503 with Retry-After. The operator says API prompts and answers are not stored. Request metadata and signed-in chat history are retained.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -20560,7 +20568,7 @@
       "category": "aggregator",
       "url": "https://crowllm.com",
       "source_urls": [
-        "https://crowllm.com/models/gemma-4-31b-it%3Afree",
+        "https://crowllm.com/models/minimax-m3.1-flash%3Afree",
         "https://crowllm.com/pricing",
         "https://crowllm.com/v1/models",
         "https://crowllm.com/docs/authentication",
@@ -20568,7 +20576,7 @@
       ],
       "card_required": false,
       "offering": "Free OpenAI-compatible Chat Completions with an account API key",
-      "limits": "The Free plan has a low request ceiling and no burst headroom while requests are queued. The model card gives this route no trial timer.",
+      "limits": "The Free account queues requests with a low request ceiling and no burst headroom. The free model cards specify no credit card and no trial timer. Other models in the same account group may be metered.",
       "free_part": "models",
       "models": [],
       "api": {
@@ -20577,9 +20585,30 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "gemma-4-31b-it:free"
+          "minimax-m3.1-flash:free",
+          "gemma-4-31b-uncensored:free",
+          "glm-4.6v-flash:free",
+          "jais-3-mova-36b-a4b:free",
+          "k2-horizon-375b-a23b-uncensored:free",
+          "k2-horizon-375b-a23b:free",
+          "laguna-xs-2.1:free",
+          "nemotron-3-ultra-550b-a55b-uncensored:free",
+          "nemotron-3-ultra-550b-a55b:free",
+          "nemotron-3.5-bolt-e4b:free",
+          "nemotron-3.5-lightning-30b-a3b-uncensored:free",
+          "nemotron-3.5-lightning-30b-a3b:free",
+          "nemotron-3.5-super-vl-120b-a12b:free",
+          "nemotron-3.5-super-vl:free",
+          "particle-1-uncensored:free",
+          "particle-1:free",
+          "solar-mini4:free",
+          "step-5-preview:free",
+          "typhoon-v2.5-30b-a3b-instruct"
         ],
-        "note": ""
+        "ignored_ids": [
+          "crow-roleplay:free"
+        ],
+        "note": "Create a Free account and API key. Use the exact ID with Chat Completions. Check the model card before choosing a variant. A colon suffix alone does not establish the price."
       },
       "border": {
         "left_out": [],
@@ -20590,18 +20619,13 @@
         "also_named": []
       },
       "probe": {
-        "type": "page-keywords",
-        "endpoint": "https://crowllm.com/models/gemma-4-31b-it%3Afree",
-        "keywords": [
-          "gemma-4-31b-it:free from Google is free on CrowLLM",
-          "no card, no trial timer",
-          "$0 per 1M input tokens and $0 per 1M output tokens",
-          "/v1/chat/completions"
-        ],
+        "type": "api-models",
+        "endpoint": "https://crowllm.com/v1/models",
+        "keywords": [],
         "free_marker": "",
-        "require_zero_price": false,
-        "catalog": "https://crowllm.com/v1/models",
-        "machinery_keywords": []
+        "require_zero_price": true,
+        "machinery_keywords": [],
+        "free_list": "https://crowllm.com/api/pricing"
       },
       "first_seen": "2026-11-23",
       "last_verified": "2026-11-30",
@@ -20614,10 +20638,28 @@
         "name": "CrowLLM (free models)",
         "models": [],
         "ids": [
-          "gemma-4-31b-it:free"
+          "minimax-m3.1-flash:free",
+          "gemma-4-31b-uncensored:free",
+          "glm-4.6v-flash:free",
+          "jais-3-mova-36b-a4b:free",
+          "k2-horizon-375b-a23b-uncensored:free",
+          "k2-horizon-375b-a23b:free",
+          "laguna-xs-2.1:free",
+          "nemotron-3-ultra-550b-a55b-uncensored:free",
+          "nemotron-3-ultra-550b-a55b:free",
+          "nemotron-3.5-bolt-e4b:free",
+          "nemotron-3.5-lightning-30b-a3b-uncensored:free",
+          "nemotron-3.5-lightning-30b-a3b:free",
+          "nemotron-3.5-super-vl-120b-a12b:free",
+          "nemotron-3.5-super-vl:free",
+          "particle-1-uncensored:free",
+          "particle-1:free",
+          "solar-mini4:free",
+          "step-5-preview:free",
+          "typhoon-v2.5-30b-a3b-instruct"
         ],
         "what": "Free OpenAI-compatible Chat Completions with an account API key",
-        "limits": "The Free plan has a low request ceiling and no burst headroom while requests are queued. The model card gives this route no trial timer.",
+        "limits": "The Free account queues requests with a low request ceiling and no burst headroom. The free model cards specify no credit card and no trial timer. Other models in the same account group may be metered.",
         "why": "3 failed probes in a row, last passed 2026-11-30",
         "access": "",
         "modelAccess": {},
@@ -20642,7 +20684,7 @@
       ],
       "card_required": false,
       "offering": "Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.",
-      "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The optional \"no-card 14-day Pro trial\" returns to Free. The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
+      "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The Mac app also offers a separate \"no-card 14-day trial\". The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
       "quotas": [
         {
           "amount": 1.0,
@@ -20651,7 +20693,8 @@
           "scope": "plan",
           "label": "Free plan",
           "source": "https://nandai.org/ai",
-          "quote": "1 task at a time with unlimited local chat"
+          "quote": "1 task at a time with unlimited local chat",
+          "value_phrase": "1 task at a time"
         },
         {
           "unit": "messages",
@@ -20696,7 +20739,7 @@
         "type": "page-keywords",
         "endpoint": "https://nandai.org/ai",
         "keywords": [
-          "Free ($0) runs 1 task at a time with unlimited local chat",
+          "Free ($0 Starter) runs",
           "Signing in with a free Destiny account unlocks"
         ],
         "free_marker": "",
@@ -20715,7 +20758,7 @@
         "models": [],
         "ids": [],
         "what": "Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.",
-        "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The optional \"no-card 14-day Pro trial\" returns to Free. The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
+        "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The Mac app also offers a separate \"no-card 14-day trial\". The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -22917,7 +22960,6 @@
       "aihubmix",
       "zai-glm",
       "cloudflare-workers-ai",
-      "routeway",
       "llmtr",
       "vercel-ai-gateway",
       "alibaba-model-studio",
@@ -22997,7 +23039,6 @@
       "aihubmix",
       "zai-glm",
       "cloudflare-workers-ai",
-      "routeway",
       "llmtr",
       "vercel-ai-gateway",
       "alibaba-model-studio",
@@ -23101,7 +23142,6 @@
       "aihubmix",
       "zai-glm",
       "cloudflare-workers-ai",
-      "routeway",
       "llmtr",
       "vercel-ai-gateway",
       "alibaba-model-studio",
@@ -23286,8 +23326,7 @@
       "family": "muse-glimmer-30b",
       "rows": [
         "requesty",
-        "nvidia-nim",
-        "routeway"
+        "nvidia-nim"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-glimmer-30b/"
     },
@@ -25485,7 +25524,7 @@
       "checked_on": "2026-09-11",
       "reason": "\"An inference API built by Fastino Labs\", surfaced by the provider table of mnfst/llm-gateway. Every model on the home page is priced per token — Claude Sonnet 5 at $2.00 / $10.00, GPT-5.5 at $5.00 / $30.00, Gemma 4 12B at $0.25 / $0.25, GLiNER2 Large at $0.20 / $0.20 per 1M — and pioneer.ai/pricing sells seats: \"PRO $20/seat/month, $40/seat/month in platform credits included\", Enterprise $50/seat. No signup credit and no free lane on either page as rendered here on 2026-09-11; the only \"trial\" in the page text is the name of its web font.",
       "reopen_if": "pioneer.ai/pricing states a free tier or a signup credit.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25495,7 +25534,7 @@
       "checked_on": "2026-09-11",
       "reason": "The product behind ClawLabsAI/free-ai-models, whose README funnels readers to \"one OpenAI-compatible endpoint that auto-routes every request to whichever free model is answering best\". zerolimitai.com/developers does hand out a key — \"OpenAI-compatible · Free tier\", base URL https://www.zerolimitai.com/api/v1, model \"auto\" — but the free key \"expires after 7 days\" and carries no stated quota; the paid tiers are \"Lifetime Core $49 one-time … 2,000 API calls/day\" and \"Lifetime Pro $99 … 10,000 API calls/day\", sold beside \"Unlimited chat\". What the key routes to is \"the best free AI model available — Llama 4 Scout, DeepSeek R1, Qwen3 235B\". The operator publishes terms and a named team. /docs answers 404.",
       "reopen_if": "Confirm the current no-card trial or recurring offer, which coding API the key can call and the published trial and usage conditions.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25505,7 +25544,7 @@
       "checked_on": "2026-09-11",
       "reason": "Named by cuihuan/awesome-ai-gateway's relay watch-list as carrying \"a free GLM/Gemma tier\". allrouter.ai and /pricing are a 2 KB client-rendered shell, /docs is readable (23 KB) and holds no \"free\" wording at all, and api.allrouter.ai does not resolve (2026-09-11). Unreadable rather than absent.",
       "reopen_if": "A page this repository can read states the free tier.",
-      "current": true
+      "current": false
     },
     {
       "domains": [

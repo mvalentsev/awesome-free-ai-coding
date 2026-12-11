@@ -1097,6 +1097,26 @@ async def test_a_catalog_that_prices_nothing_reads_free_off_the_vendor_s_free_li
 
 
 @respx.mock
+async def test_account_group_prices_join_to_exact_callable_ids():
+    # https://crowllm.com/api/pricing and /v1/models, checked 2026-12-11.
+    def price(mid, ratio, *, groups=("free",), per_call=None):
+        return {"model_name": mid, "enable_groups": list(groups), "model_ratio": ratio,
+                "quota_type": int(per_call is not None), "model_price": per_call or 0}
+
+    prices = [price("moonshotai/kimi-k3", 0), price("z-ai/glm-5.3", 0),
+              price("paid", 0, per_call=0.02), price("pro-only", 0, groups=("pro",)),
+              price("not-listed", 0), price("alias-free", 0), price("ambiguous", 0),
+              price("ambiguous", 1)]
+    catalog = nim_catalog("moonshotai/kimi-k3", "z-ai/glm-5.3", "paid", "pro-only",
+                          "alias:free", "ambiguous")
+    tariff = {"success": True, "usable_group": {"free": ""}, "data": prices}
+    mock_nim(catalog, tariff)
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, nim_entry(), backoff=0)
+    assert result.status is ProbeStatus.PASS, result.detail
+
+
+@respx.mock
 async def test_a_family_the_free_list_no_longer_marks_is_no_longer_free():
     """A catalog id the free list no longer marks free fails: the catalog keeps
     the id either way, so the mark is the offer."""

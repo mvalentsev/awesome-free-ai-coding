@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'CodeRabbit free tier: limits, free models, verified 2026-12-07'
-description: Code reviews for local Git changes through an installed CLI or VS Code extension, with an ongoing Free plan alongside a separate introductory trial. Sign-in is required. New organizations start with a separate "14-day Advanced trial". Free PR access provides summaries; open-source PR reviews have…
+description: Code reviews for local Git changes through an installed CLI or VS Code extension, with an ongoing Free plan alongside a separate introductory trial. Sign-in is required. Eligible new cloud organizations can opt into a separate Advanced trial. Free PR access provides summaries; open-source PR…
 permalink: /providers/coderabbit/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 crumb: CodeRabbit
 ---
 
@@ -27,7 +27,7 @@ Free CLI reviews: 3 reviews/rolling hour per person
 
 Free IDE reviews: 3 reviews/rolling hour per person
 
-Sign-in is required. New organizations start with a separate "14-day Advanced trial". Free PR access provides summaries; open-source PR reviews have a separate allowance. Proprietary code is not used for model training, but open-source code may train the service. Review-personalization data is stored unless you opt out of storage.
+Sign-in is required. Eligible new cloud organizations can opt into a separate Advanced trial. Free PR access provides summaries; open-source PR reviews have a separate allowance. Proprietary code is not used for model training, but open-source code may train the service. Review-personalization data is stored unless you opt out of storage.
 
 ## Where it is offered
 
@@ -43,7 +43,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 ## Evidence
 
-- Probe: the page at <https://docs.coderabbit.ai/management/plans>, anchored on `Unlimited public and private repositories, no credit card required.`, `code reviews are available through the VS Code extension and CLI`
+- Probe: the page at <https://docs.coderabbit.ai/management/plans>, anchored on `Free includes unlimited public and private repositories, PR summaries, and reviews in the VS Code extension and CLI`, `No credit card is required for Free or the trial`
 - Source: <https://docs.coderabbit.ai/management/plans>
 - Source: <https://docs.coderabbit.ai/cli>
 - Source: <https://www.coderabbit.ai/terms-of-service>

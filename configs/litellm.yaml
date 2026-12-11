@@ -567,24 +567,6 @@ model_list:
     api_base: https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1
     api_key: os.environ/CLOUDFLARE_WORKERS_AI_API_KEY
     use_chat_completions_api: true
-- model_name: routeway/deepseek-v4.1-flash:free
-  litellm_params:
-    model: openai/deepseek-v4.1-flash:free
-    api_base: https://api.routeway.ai/v1
-    api_key: os.environ/ROUTEWAY_API_KEY
-    use_chat_completions_api: true
-- model_name: routeway/minimax-m3.1-flash:free
-  litellm_params:
-    model: openai/minimax-m3.1-flash:free
-    api_base: https://api.routeway.ai/v1
-    api_key: os.environ/ROUTEWAY_API_KEY
-    use_chat_completions_api: true
-- model_name: routeway/muse-glimmer-30b:free
-  litellm_params:
-    model: openai/muse-glimmer-30b:free
-    api_base: https://api.routeway.ai/v1
-    api_key: os.environ/ROUTEWAY_API_KEY
-    use_chat_completions_api: true
 - model_name: llmtr/nvidia/nemotron-3-ultra-550b-a55b
   litellm_params:
     model: openai/nvidia/nemotron-3-ultra-550b-a55b
@@ -1137,6 +1119,12 @@ model_list:
 - model_name: cheapllm-shop/deepseek-v4.1-flash-1017
   litellm_params:
     model: openai/deepseek-v4.1-flash-1017
+    api_base: https://cheapllm.shop/v1
+    api_key: os.environ/CHEAPLLM_SHOP_API_KEY
+    use_chat_completions_api: true
+- model_name: cheapllm-shop/qwen4-35b-a3b
+  litellm_params:
+    model: openai/qwen4-35b-a3b
     api_base: https://cheapllm.shop/v1
     api_key: os.environ/CHEAPLLM_SHOP_API_KEY
     use_chat_completions_api: true

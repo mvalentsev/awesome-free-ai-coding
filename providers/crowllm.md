@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'CrowLLM (free models) free tier (archived): what it offered, and why it left the list'
-description: Free OpenAI-compatible Chat Completions with an account API key. The Free plan has a low request ceiling and no burst headroom while requests are queued. The model card gives this route no trial timer.
+description: Free OpenAI-compatible Chat Completions with an account API key. The Free account queues requests with a low request ceiling and no burst headroom. The free model cards specify no credit card and no trial timer. Other models in the same account group may be metered.
 permalink: /providers/crowllm/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 crumb: CrowLLM (free models)
 ---
 
@@ -23,12 +23,12 @@ The row named no free model.
 
 ## Limits, in the vendor's words
 
-The Free plan has a low request ceiling and no burst headroom while requests are queued. The model card gives this route no trial timer.
+The Free account queues requests with a low request ceiling and no burst headroom. The free model cards specify no credit card and no trial timer. Other models in the same account group may be metered.
 
 ## Evidence
 
-- Probe: the page at <https://crowllm.com/models/gemma-4-31b-it%3Afree>, anchored on `gemma-4-31b-it:free from Google is free on CrowLLM`, `no card, no trial timer`, `$0 per 1M input tokens and $0 per 1M output tokens`, `/v1/chat/completions`; ids checked in <https://crowllm.com/v1/models>
-- Source: <https://crowllm.com/models/gemma-4-31b-it%3Afree>
+- Probe: the models catalog at <https://crowllm.com/v1/models>, each listed family checked for its free mark on the vendor's free list at <https://crowllm.com/api/pricing>
+- Source: <https://crowllm.com/models/minimax-m3.1-flash%3Afree>
 - Source: <https://crowllm.com/pricing>
 - Source: <https://crowllm.com/v1/models>
 - Source: <https://crowllm.com/docs/authentication>

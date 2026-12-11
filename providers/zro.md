@@ -3,7 +3,7 @@ layout: default
 title: 'Zro (MoonMath) free tier: limits, free models, verified 2026-12-04'
 description: 'OpenAI-compatible inference for coding agents from MoonMath, with a recurring Free plan on selected Flash models. Free models: deepseek-v4.1-flash. Reset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage…'
 permalink: /providers/zro/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 crumb: Zro (MoonMath)
 ---
 
@@ -25,7 +25,7 @@ OpenAI-compatible inference for coding agents from MoonMath, with a recurring Fr
 
 Free plan: Daily usage allowance: amount not published; scope not published
 
-Reset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage packs. “Zro may retain request content and logs when you use this allowance.” The Terms exclude requests paid by a plan or usage pack from request-body retention, including paid requests made on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Account, billing and operational metadata are retained, and inference providers follow their own operational logging terms. Optional agent tools have separate prices.
+Reset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage packs. Free allowance requests may have content and logs retained. The Terms exclude requests paid by a plan or usage pack from request-body retention, including paid requests made on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Account, billing and operational metadata are retained, and inference providers follow their own operational logging terms. Optional agent tools have separate prices.
 
 ## Where it is offered
 
@@ -33,7 +33,7 @@ The vendor names no country it keeps the offer from ([source](https://zro.moonma
 
 ## What happens to what you send
 
-What you send is not used to train models. In the vendor's words: “We do not use customer requests or logs for training, fine-tuning, evaluations, analytics, or other secondary purposes unless you separately and explicitly agree” ([source](https://zro.moonmath.ai/privacy)).
+Training policy not established. In the vendor's words: “requests made under the Free plan's free daily allowance are not covered by the zero-retention and no-training terms of this section” ([source](https://zro.moonmath.ai/terms)).
 
 ## Connect
 
@@ -53,7 +53,7 @@ curl -s https://zro.moonmath.ai/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://zro.moonmath.ai/pricing>, anchored on `Free daily usage on DeepSeek V4.1 Flash.`, `Resets every day.`, `OpenAI-compatible API`, `Free plan for Flash models. $0 per month`
+- Probe: the page at <https://zro.moonmath.ai/pricing>, anchored on `Free daily usage on DeepSeek V4.1 Flash.`, `Resets every day.`, `OpenAI-compatible API`, `Requests using the daily allowance may be retained.`
 - Source: <https://zro.moonmath.ai/docs/models>
 - Source: <https://zro.moonmath.ai/docs/models/retired>
 - Source: <https://zro.moonmath.ai/docs/quickstart>

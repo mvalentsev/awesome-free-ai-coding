@@ -149,7 +149,7 @@ claude-opper() {
 }
 
 # ── cheapllm.shop · get a key: https://cheapllm.shop/signup
-#    callable ids: deepseek-v4.1-flash-1017
+#    callable ids: deepseek-v4.1-flash-1017, qwen4-35b-a3b
 claude-cheapllm-shop() {
   if [ -z "${CHEAPLLM_SHOP_API_KEY:-}" ]; then
     echo "claude-cheapllm-shop: set CHEAPLLM_SHOP_API_KEY first (configs/free-llm.env.example)" >&2

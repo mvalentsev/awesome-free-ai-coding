@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Destiny free tier: limits, free models, verified 2026-12-07'
-description: Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories. Requires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The optional "no-card 14-day Pro trial" returns to…
+description: Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories. Requires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The Mac app also offers a separate "no-card 14-day…
 permalink: /providers/destiny/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 crumb: Destiny
 ---
 
@@ -27,7 +27,7 @@ Free plan: 1 task at once per service plan
 
 Local chat: Unmetered messages per service plan
 
-Requires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The optional "no-card 14-day Pro trial" returns to Free. The starter model's license permits "royalty-free commercial use strictly below $10,000,000 USD combined annual revenue".
+Requires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The Mac app also offers a separate "no-card 14-day trial". The starter model's license permits "royalty-free commercial use strictly below $10,000,000 USD combined annual revenue".
 
 ## Where it is offered
 
@@ -40,7 +40,7 @@ The vendor names no country it keeps the offer from ([source](https://nandai.org
 
 ## Evidence
 
-- Probe: the page at <https://nandai.org/ai>, anchored on `Free ($0) runs 1 task at a time with unlimited local chat`, `Signing in with a free Destiny account unlocks`
+- Probe: the page at <https://nandai.org/ai>, anchored on `Free ($0 Starter) runs`, `Signing in with a free Destiny account unlocks`
 - Source: <https://nandai.org/pricing>
 - Source: <https://nandai.org/offline/offline-local-llm-coding-chat-airplane-mode-mac>
 

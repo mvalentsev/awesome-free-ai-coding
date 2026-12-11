@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Mixlayer free tier: limits, free models, verified 2026-12-07'
-description: 'Serverless open models priced per token, one of them at $0 and callable without prepaid credit. Free models: qwen3.5-4b. Free models do not need prepaid credit; paid models return 402 when the balance is empty. The zero-priced Qwen route is separate from metered models. Rate limits are set per…'
+description: 'Serverless open models priced per token, one of them at $0 and callable without prepaid credit. Free models: qwen3.5-4b. The free route can be used without prepaid credit. Paid models require a funded balance. The zero-priced Qwen route is separate from metered models. Rate limits are set per…'
 permalink: /providers/mixlayer/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-11
 crumb: Mixlayer
 ---
 
@@ -25,7 +25,7 @@ Serverless open models priced per token, one of them at $0 and callable without 
 
 Usage allowance: see your account for values (period not published) per organization per model
 
-Free models do not need prepaid credit; paid models return 402 when the balance is empty. The zero-priced Qwen route is separate from metered models. Rate limits are set per organization and model, with actual values unpublished. The operator is Mixlayer Labs Inc.
+The free route can be used without prepaid credit. Paid models require a funded balance. The zero-priced Qwen route is separate from metered models. Rate limits are set per organization and model, with actual values unpublished. The operator is Mixlayer Labs Inc.
 
 ## Where it is offered
 
@@ -53,7 +53,7 @@ curl -s https://models.mixlayer.ai/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://www.mixlayer.com/pricing>, anchored on `qwen/qwen3.5-4b-free`, `Free models stay free`
+- Probe: the page at <https://www.mixlayer.com/pricing>, anchored on `qwen/qwen3.5-4b-free Free`, `$0.00 $0.00`
 - Source: <https://www.mixlayer.com/pricing>
 - Source: <https://docs.mixlayer.com/credits-and-limits.md>
 - Source: <https://docs.mixlayer.com/introduction.md>
