@@ -2,9 +2,11 @@
 import json
 import html as html_text
 import re
+from html.parser import HTMLParser
 from pathlib import Path
 
 from jinja2 import Environment
+from markdown_it import MarkdownIt
 
 from . import git
 from .indexnow import index_at
@@ -14,6 +16,19 @@ from .review import Bundle, blob, scoped
 
 COVERAGE_PURPOSES = ('changed-content', 'shared-layout')
 VERIFICATION_METADATA = {'last_verified', 'probe_failures', 'provisional'}
+
+
+class _LimitsText(HTMLParser):
+    """Visible text of the committed Limits field, including link labels and inline code."""
+
+    def __init__(self, markdown: str):
+        super().__init__()
+        self.parts: list[str] = []
+        self.feed(MarkdownIt("commonmark").render(markdown))
+        self.close()
+
+    def handle_data(self, data: str) -> None:
+        self.parts.append(data)
 
 
 def _representatives(items: list[dict], features) -> list[dict]:
@@ -174,6 +189,8 @@ def browser_plan(bundle: Bundle) -> dict:
             'chart_date': json.loads(blob(bundle.repo, scope['sha'], 'src/freetier_radar/intelligence-index.json'))['read_on']
                           if 'src/freetier_radar/intelligence-index.json' in scope['paths'] else None,
             'models': execution_models, 'rows': execution_rows, 'folded_targets': folded_targets,
+            'catalog_limits': {row['id']: ''.join(_LimitsText(row['limits']).parts)
+                               for row in execution_rows if row.get('page_catalog')},
             'links': links, 'widths': widths, 'schemes': schemes, 'cases': cases,
             'coverage': coverage,
             'representative_rows': [row['id'] for row in row_controls],

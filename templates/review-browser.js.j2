@@ -215,28 +215,20 @@ async (page) => {
           const optional=['Where it is offered','What happens to what you send'].filter(heading=>headings.includes(heading));
           const expected=[...required,...optional,...(row.archived?[]:['Connect']),'Evidence','History'];
           if(JSON.stringify(headings)!==JSON.stringify(expected)) throw Error('Provider section contract: '+row.id);
+          if(row.page_catalog) {
+            const heading = body.getByRole('heading', {level:2, name:/^Limits,/});
+            const actual = await heading.evaluate(element => {
+              const paragraphs = [];
+              for(let next = element.nextElementSibling; next && next.tagName !== 'H2'; next = next.nextElementSibling) {
+                if(next.checkVisibility()) paragraphs.push(next.innerText);
+              }
+              return paragraphs.join(' ');
+            });
+            if(plain(actual) !== plain(plan.catalog_limits[row.id])) throw Error('Provider catalog limits: '+row.id);
+          }
           if(row.archived) {
             if(!/archived/i.test(text)) throw Error('Provider archive status: '+row.id);
           } else {
-            if(row.page_catalog) {
-              const catalog=row.page_catalog;
-              for(const budget of catalog.budgets) {
-                const amount=budget.amount==null?'amount not published ('+catalog.unit+' per '+catalog.period+')':budget.amount+' '+catalog.unit+' per '+catalog.period;
-                if(!text.includes(amount)) throw Error('Provider budget amount: '+row.id);
-              }
-              const period={day:'daily',week:'weekly',month:'monthly'}[catalog.period];
-              const allowance=catalog.budgets.find(budget=>budget.id===catalog.example_budget);
-              for(const model of catalog.models) {
-                const kind=model.expired?'expired':model.hours==='unlimited'?'unmetered':model.hours!=null?'wallet':catalog.conditions[model.condition].kind;
-                const access={wallet:'shared '+period+' '+catalog.unit.toLowerCase(),unmetered:'unmetered offer','free-session':'free session with conditions',paid:'paid plan',specialist:'specialist tasks only',expired:'offer ended'}[kind];
-                let offer=model.name+': '+access;
-                if(model.hours!=null&&!model.expired) offer+=model.hours==='unlimited'?'; unlimited hours':'; '+model.hours+' hours with the whole '+allowance.amount+'-'+catalog.unit+' allowance';
-                if(['wallet','unmetered'].includes(kind)) offer+=model.limited?'; available in limited mode':'; full access only';
-                if(!text.includes(plain(offer))) throw Error('Provider model access: '+row.id+' '+model.name);
-              }
-              for(const condition of [...Object.values(catalog.conditions).map(c=>c.quote??c.note),...(catalog.notes||[])]) if(!text.includes(plain(condition))) throw Error('Provider condition: '+row.id);
-              if(catalog.limited_allowance&&!text.includes(plain(catalog.limited_allowance))) throw Error('Provider limited allowance: '+row.id);
-            }
             for(const model of row.models) if(!text.includes(model.family)) throw Error('Provider family: '+row.id+' '+model.family);
             for(const id of row.api?.model_ids||[]) if(!text.includes(id)) throw Error('Provider API id: '+row.id+' '+id);
           }

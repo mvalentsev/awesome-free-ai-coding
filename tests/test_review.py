@@ -1216,6 +1216,56 @@ def test_browser_plan_covers_changed_families_and_import_rejects_partial_or_wron
 
 
 @pytest.mark.skipif(shutil.which('node') is None, reason='needs node to run the browser check')
+def test_browser_compares_visible_catalog_limits_with_the_committed_markdown(history_repo):
+    from freetier_radar.review_browser import browser_script
+    from test_page_catalog import catalog_data
+
+    repo = history_repo
+    index_path = repo / 'index.json'
+    index = json.loads(index_path.read_text())
+    row = index['entries'][0]
+    row['page_catalog'] = catalog_data()
+    row['limits'] = ("**Alpha**: unmetered offer.\n\n"
+                     "Beta: 10 hours with the whole allowance. See the [plan](https://vendor.example/plan).")
+    index_path.write_text(json.dumps(index))
+    subprocess.run(['git', '-C', str(repo), 'add', 'index.json'], check=True)
+    subprocess.run(['git', '-C', str(repo), 'commit', '-qm', 'test: catalog limits'], check=True)
+    bundle = review.Bundle(repo / '.evidence', repo)
+    review.prepare(repo, 'HEAD~1', 'HEAD', bundle)
+    bundle.save('scope', {**bundle.load('scope'), 'rows': [row['id']]})
+    script = browser_script(bundle)
+    plan = bundle.load('browser-plan')
+    # Run the generated browser check on a Limits section followed by Evidence.
+    check = script.split("if(JSON.stringify(headings)!==JSON.stringify(expected))", 1)[1]
+    check = check[check.index('if(row.page_catalog) {'):check.index('if(row.archived) {')]
+    harness = """
+        const {row, plan} = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+        const plain = value => value.replace(/\\s+/g, ' ').trim();
+        async function verify(paragraphs, hidden = false) {
+          let node = {tagName:'P', innerText:'Beta: 10 hours with the whole allowance. See the plan.'};
+          node = {tagName:'H2', nextElementSibling:node};
+          for(const text of [...paragraphs].reverse()) {
+            node = {tagName:'P', innerText:text, nextElementSibling:node, checkVisibility:()=>!hidden};
+          }
+          const body = {getByRole:()=>({evaluate:fn=>fn({nextElementSibling:node})})};
+          CHECK
+        }
+        (async()=>{
+          const alpha = 'Alpha: unmetered offer.';
+          const beta = 'Beta: 10 hours with the whole allowance. See the plan.';
+          await verify([alpha, beta]);
+          for(const bad of [[alpha], [alpha, beta.replace('10','30')], [alpha, beta, beta]]) {
+            await require('assert').rejects(verify(bad), /Provider catalog limits/);
+          }
+          await require('assert').rejects(verify([alpha, beta], true), /Provider catalog limits/);
+        })().catch(error=>{console.error(error);process.exitCode=1;});
+    """.replace('CHECK', check)
+    result = subprocess.run(['node', '-e', harness], input=json.dumps({'row': row, 'plan': plan}),
+                            text=True, capture_output=True, timeout=30)
+    assert result.returncode == 0, result.stderr
+
+
+@pytest.mark.skipif(shutil.which('node') is None, reason='needs node to run the browser check')
 @pytest.mark.parametrize('count', [0, 1, 2])
 def test_browser_model_count_accepts_rendered_pages_and_rejects_wrong_intro(count):
     from datetime import timedelta

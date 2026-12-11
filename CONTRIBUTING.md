@@ -1106,6 +1106,8 @@ themes and desktop/mobile widths use representative providers and models,
 including archived, folded and empty states where affected. README images still
 exercise their wide/narrow and light/dark variants. The plan records each case's
 purpose and its representatives; the importer still requires the complete plan.
+For page catalogs, the browser compares the visible Limits section to the committed
+index’s Limits text, including model conditions and regional allowances.
 Internal changes with no browser-facing output add no browser cases. Shared
 layout changes still cover representative provider and model states.
 
