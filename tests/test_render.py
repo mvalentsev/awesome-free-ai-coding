@@ -2030,6 +2030,30 @@ def test_the_evidence_line_names_the_keywords_that_live_in_the_page_data():
            '`"basic_usage_limit":3` in the page\'s own data' in both
 
 
+def test_evidence_combines_id_and_name_checks_only_for_the_same_catalog(tmp_path):
+    from freetier_radar.models import load_registry, save_registry
+    from freetier_radar.render import build_provider_page
+
+    catalog = 'https://x.ai/v1/models'
+    separate = 'https://x.ai/checkpoints'
+    probe = {**BASE['probe'], 'catalog': catalog}
+    for name_source in (catalog, separate):
+        row = make(probe={**probe, 'model_name_source': name_source},
+                   api={'base_url': 'https://x.ai/v1', 'model_ids': ['x-mini-2']})
+        evidence = next(line for line in build_provider_page(row, [], TODAY).splitlines()
+                        if line.startswith('- Probe:'))
+        assert evidence.count(catalog) == 1
+        if name_source == separate:
+            assert f'ids checked in <{catalog}>; model names checked in <{separate}>' in evidence
+        else:
+            assert f'ids and model names checked in <{catalog}>' in evidence
+        path = tmp_path / 'registry.yaml'
+        save_registry(path, [row])
+        saved = yaml.safe_load(path.read_text())['entries'][0]['probe']
+        assert saved['model_name_source'] == ('catalog' if name_source == catalog else separate)
+        assert load_registry(path)[0].probe.model_inventory_source == name_source
+
+
 def test_the_evidence_line_names_the_lane_a_family_must_sit_in():
     """A lane document lists paid models too, so the evidence line names the
     lane: "the models catalog at" that URL would tell a reader every model in it

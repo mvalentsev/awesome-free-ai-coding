@@ -30,7 +30,7 @@ import httpx
 import yaml
 
 from . import git
-from .models import (AvailableThrough, Entry, FreeAccess, FreePart, expire_entries, family_access,
+from .models import (AvailabilityNotice, AvailableThrough, Entry, FreeAccess, FreePart, expire_entries, family_access,
                      entry_id_family, id_access, is_archived, lane_ids, load_registry,
                      retirement_date, withdrawal_rule)
 from .prober import TIMEOUT, UA, free_list_dates
@@ -51,7 +51,8 @@ def _published_lanes(rows: list, through: datetime) -> dict[tuple[str, str], str
         if isinstance(retired_on, str):
             retired_on = date.fromisoformat(retired_on)
         available = AvailableThrough.model_validate(row['available_through']) if row.get('available_through') else None
-        if withdrawal_rule(row.get("delisted") is not None, retirement_date(retired_on, available), day):
+        shutdown = AvailabilityNotice.model_validate(row['shutdown_notice']) if row.get('shutdown_notice') else None
+        if withdrawal_rule(row.get("delisted") is not None, retirement_date(retired_on, available, shutdown), day):
             continue
         field = "api" if row.get("api") is not None else "client_lane"
         lane = row.get(field) or {}
@@ -220,7 +221,14 @@ def report(entries: list[Entry], since: dict[tuple[str, str], date], today: date
         lines.append("")
     if later:
         lines += ["**Waiting:**", ""]
-        lines += [f"- {w.due_on} {w.row}: `{w.model_id}`, {_dated(w)}" for w in later]
+        retirements = {e.id: e.retirement_date for e in entries}
+        for w in sorted(later, key=lambda item: (min(item.due_on, retirements[item.row] or date.max),
+                                                  item.row, item.model_id)):
+            cutoff = retirements[w.row]
+            if cutoff and cutoff <= w.due_on:
+                lines.append(f"- {cutoff} {w.row}: `{w.model_id}`, whole offer ends before qualification on {w.due_on}")
+            else:
+                lines.append(f"- {w.due_on} {w.row}: `{w.model_id}`, {_dated(w)}")
         lines.append("")
     if unread:
         lines += ["**Vendor dates not read:**", ""] + [f"- {line}" for line in unread]

@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 import yaml
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, ValidationInfo, field_validator, model_validator
 
 from .words import number
 from .quotas import UsageQuota, QuotaTable, _numbers
@@ -488,6 +488,15 @@ class Probe(BaseModel):
     @property
     def model_inventory_source(self) -> str | None:
         return self.model_plan.source if self.model_plan else self.model_name_source
+
+    @field_validator("model_name_source", mode="before")
+    @classmethod
+    def _named_in_catalog(cls, value, info: ValidationInfo):
+        if value == "catalog":
+            if not (source := info.data.get("catalog")):
+                raise ValueError("model_name_source: catalog requires a probe catalog")
+            return source
+        return value
 
     def quota_source(self, read: str) -> str | None:
         if read == "catalog":
@@ -1834,8 +1843,8 @@ def quoted_time_deadline(quote: str) -> datetime | None:
     return None
 
 
-class AvailableThrough(BaseModel):
-    """The vendor's inclusive last day of a whole offer."""
+class AvailabilityNotice(BaseModel):
+    """A whole-service availability date quoted from a primary source."""
 
     model_config = ConfigDict(extra='forbid')
     source: str
@@ -1845,14 +1854,14 @@ class AvailableThrough(BaseModel):
     @classmethod
     def _primary_source(cls, value: str) -> str:
         if not valid_source_url(value):
-            raise ValueError('available_through.source needs an HTTPS source without credentials')
+            raise ValueError('an availability notice needs an HTTPS source without credentials')
         return value
 
     @field_validator('quote')
     @classmethod
     def _one_date(cls, value: str) -> str:
         if '...' in value or '…' in value or announcement_date(value) in (None, date.max):
-            raise ValueError('available_through.quote needs a complete source fragment with one explicit date')
+            raise ValueError('an availability notice needs a complete source fragment with one explicit date')
         return value
 
     @property
@@ -1861,16 +1870,20 @@ class AvailableThrough(BaseModel):
         assert on is not None  # The quote validator requires one date.
         return on
 
+
+class AvailableThrough(AvailabilityNotice):
+    """The vendor explicitly includes this last day of availability."""
+
     @property
     def first_inactive_day(self) -> date:
         return self.on + timedelta(days=1)
 
 
-def retirement_date(retired_on: date | None, available_through: AvailableThrough | None) -> date | None:
-    if available_through is None:
-        return retired_on
-    cutoff = available_through.first_inactive_day
-    return min(retired_on, cutoff) if retired_on else cutoff
+def retirement_date(retired_on: date | None, available_through: AvailableThrough | None,
+                    shutdown_notice: AvailabilityNotice | None = None) -> date | None:
+    dates = (retired_on, available_through.first_inactive_day if available_through else None,
+             shutdown_notice.on if shutdown_notice else None)
+    return min((day for day in dates if day is not None), default=None)
 
 
 # The provider pages that are no row's: providers/index.md and
@@ -1909,6 +1922,7 @@ class Entry(BaseModel):
     last_verified: date
     retired_on: date | None = None  # vendor-announced shutdown; archives the row on that day
     available_through: AvailableThrough | None = None
+    shutdown_notice: AvailabilityNotice | None = None
     delisted: Delisting | None = None  # taken off the list by a reviewer; archives the row
     archive_review: ArchiveReview | None = None  # manual judgment and its current primary sources
     # The row that holds this same service, where two rows named one: the id of
@@ -1980,12 +1994,16 @@ class Entry(BaseModel):
 
     @property
     def retirement_date(self) -> date | None:
-        return retirement_date(self.retired_on, self.available_through)
+        return retirement_date(self.retired_on, self.available_through, self.shutdown_notice)
 
     @property
     def primary_sources(self) -> list[str]:
-        notice = self.available_through
-        return list(dict.fromkeys([*self.source_urls, notice.source])) if notice else self.source_urls
+        return list(dict.fromkeys([*self.source_urls, *(notice.source for notice in self.availability_notices.values())]))
+
+    @property
+    def availability_notices(self) -> dict[str, AvailabilityNotice]:
+        return {field: notice for field, notice in (('available_through', self.available_through),
+                                                     ('shutdown_notice', self.shutdown_notice)) if notice is not None}
 
     @model_validator(mode="after")
     def _archive_review_describes_an_archived_row(self) -> Entry:
@@ -2078,6 +2096,35 @@ class Entry(BaseModel):
                 raise ValueError('a quoted deadline needs an explicit source or a directly probed page')
             bound = {mid: {**condition, 'source': probe.endpoint} for mid, condition in to_bind.items()}
             data = {**data, 'probe': probe, field: {**lane, 'model_access': access | bound}}
+        return data
+
+    @model_validator(mode="before")
+    @classmethod
+    def _expand_lane_dates(cls, data):
+        if not isinstance(data, dict) or "probe" not in data:
+            return data
+        for field in ("api", "client_lane"):
+            lane = data.get(field)
+            if not isinstance(lane, dict) or not isinstance(lane.get("free_since"), list):
+                continue
+            catalog = Probe.model_validate(data["probe"]).model_catalog
+            dates = []
+            for record in lane["free_since"]:
+                if not isinstance(record, dict):
+                    dates.append(record)
+                    continue
+                if "source" not in record:
+                    if not catalog:
+                        raise ValueError("free_since needs a dated source or a probe catalog")
+                    record = {**record, "source": catalog}
+                if "ids" not in record:
+                    dates.append(record)
+                    continue
+                ids = record["ids"]
+                if set(record) != {"on", "source", "ids"} or not isinstance(ids, list) or not ids:
+                    raise ValueError("a shared free_since date needs on, a source and a nonempty list of ids")
+                dates.extend({"id": mid, "on": record["on"], "source": record["source"]} for mid in ids)
+            data = {**data, field: {**lane, "free_since": dates}}
         return data
 
     @model_validator(mode="before")
@@ -2977,6 +3024,8 @@ def _row_payload(e: Entry) -> dict:
             del quota_payload["source"]
     if (plan := e.probe.model_plan) and plan.source == e.probe.endpoint and e.probe.follow is None:
         row["probe"]["model_plan"].pop("source")
+    if e.probe.catalog and e.probe.model_name_source == e.probe.catalog:
+        row["probe"]["model_name_source"] = "catalog"
     for family, condition in e.model_access.items():
         if family not in e.expired_models and condition.source == e.probe.endpoint:
             del row["model_access"][family]["source"]
@@ -2986,6 +3035,16 @@ def _row_payload(e: Entry) -> dict:
                 row["api"]["model_limits"][mid].pop("source", None)
     if lane := e.api or e.client_lane:
         field = "api" if e.api else "client_lane"
+        if lane.free_since:
+            dates = []
+            for (on, source), group in groupby(lane.free_since, lambda record: (record.on, record.source)):
+                ids = [record.id for record in group]
+                saved = {"id": ids[0]} if len(ids) == 1 else {"ids": ids}
+                saved["on"] = on.isoformat()
+                if source != e.probe.model_catalog:
+                    saved["source"] = source
+                dates.append(saved)
+            row[field]["free_since"] = dates
         if e.probe.type is ProbeType.PAGE_KEYWORDS and not e.probe.follow:
             for mid, access in lane.model_access.items():
                 if mid in lane.model_ids and access.until_date_quote and access.source == e.probe.endpoint:

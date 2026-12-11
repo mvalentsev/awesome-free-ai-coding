@@ -245,7 +245,9 @@ proposal under an archived row's id instead of dropping it.
 
 When a vendor states the last available day, `available_through` reads the
 inclusive date from its `quote` and rechecks the `source`. The next UTC day is
-the archive boundary. The published limits and archive reason keep the vendor's date.
+the archive boundary. When a vendor names the day it shuts down, `shutdown_notice`
+uses the quoted date as the first inactive day. The published limits and archive
+reason keep the vendor's date.
 
 Returning a legacy row whose history ends in `removed` appends `restored`.
 Its original `first_seen` and the published history are preserved.
@@ -581,7 +583,9 @@ prints ids that are owed a family and names unreadable free lists;
 `freetier-check` refuses an id in `no_family_ids` that the row does not list or a
 family already names. An older record that proves an id was free belongs in
 `api.free_since` (or `client_lane.free_since`) with the id, date and record; the
-record goes when the family joins.
+record goes when the family joins. Multiple IDs observed together can share one `ids` list
+and date. A catalog observation inherits the probe catalog URL. A separate dated
+source keeps its own URL.
 
 A row with no lane or structured page catalog records a page-only model in
 `newcomers`: its family, first free date and source. Models first observed
@@ -652,8 +656,9 @@ accounted for by a listed family, a waiting newcomer, or a sourced exclusion.
 When plan pricing and the eligible-model table are on different pages, put the
 offer anchor on `probe.endpoint` and the table URL in `probe.model_plan.source`.
 If the plan establishes Free access and a separate prose page names the model,
-record the naming page in `probe.model_name_source`. The plan still anchors
-Free eligibility. An unavailable naming page is reported for model review.
+record the naming page in `probe.model_name_source`. Use `catalog` when the
+same probe catalog supplies the IDs and names. The plan still anchors Free
+eligibility. An unavailable naming page is reported for model review.
 Newcomers that lose Free eligibility are flagged before their promotion date.
 On a newcomer, `table_name` binds a waiting offer to its exact table label where
 that label differs from the eventual family; it does not prove model identity.

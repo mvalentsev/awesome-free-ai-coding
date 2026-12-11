@@ -225,7 +225,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Moark (Gitee AI)](https://moark.com)** — Gitee's model platform, formerly Gitee AI — 200+ open models behind OpenAI- and Anthropic-compatible APIs — whose free experience token gives every user 100 calls a day across its featured models, with nothing bought<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/moark/) · [🔑 key](https://moark.com/dashboard/tokens)</sub>
 - **[Kiosapi.id](https://kiosapi.id)** — Indonesian OpenAI-compatible gateway from PT Mura Teras Kreatif with a daily free allowance on selected open models, independent of its prepaid models<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kiosapi-id/) · [🔑 key](https://kiosapi.id/dashboard/keys) · [`gemma-4-26b-a4b`][] · [`glm-4.7-flash`][] · `sea-lion-27b`</sub>
 - **[NovAI](https://aiapi-pro.com)** — Hong Kong OpenAI-compatible gateway with a recurring free allowance on selected text and vision models, separate from its signup credit<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/novai/) · [🔑 key](https://aiapi-pro.com/register.html) · `glm-4.1v-thinking-flash` · [`glm-4.6v-flash`][] · [`glm-4.7-flash`][]</sub>
-- **[Logfare (Standard models)](https://logfare.ai)** 👁 — Free OpenAI-compatible model gateway operated by Solexsis Research LLC, with a Standard tier and optional data-consent tiers<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/logfare/) · [🔑 key](https://logfare.ai/register)</sub>
+- **[Logfare (Standard models)](https://logfare.ai)** 👁 — Free OpenAI-compatible model gateway operated by Solexsis Research LLC, with a Standard tier and optional data-consent tiers<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/logfare/) · [🔑 key](https://logfare.ai/register) · [`deepseek-v4.1-flash`][]</sub>
 - **[1min.AI](https://1min.ai)** — Multi-provider AI platform with a no-card Free plan, credits obtainable without purchase, and an OpenAI-compatible API that spends the same credit balance<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/onemin-ai/) · [🔑 key](https://app.1min.ai/)</sub>
 - **[OrcaRouter (free models)](https://www.orcarouter.ai)** — Free model APIs for accounts with established GitHub linkage<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/orcarouter/) · [🔑 key](https://www.orcarouter.ai) · [`deepseek-v4-flash`][] · [`deepseek-v4.1-flash`][] · [`glm-5.3-flash`][]</sub>
 - **[AnyAPI](https://anyapi.ai)** — A free model API with a separate daily AnyToken allowance<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/anyapi/) · [🔑 key](https://dash.anyapi.ai/?page=api-keys) · [`ling-3.0-flash-fin`](https://mvalentsev.github.io/awesome-free-ai-coding/models/ling-3.0-flash-fin/) · [`ling-3.0-flash-sante`](https://mvalentsev.github.io/awesome-free-ai-coding/models/ling-3.0-flash-sante/) · [`qwen3.8-27b`][]</sub>
@@ -242,11 +242,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2026-12-11` | 🔄 Free models changed **[Logfare (Standard models)](https://logfare.ai)** | <sub>added deepseek-v4.1-flash</sub> |
 | `2026-12-11` | 🔄 Free models changed **[Freebuff](https://freebuff.com)** | <sub>dropped solar-mini-4</sub> |
 | `2026-12-11` | 🔄 Free models changed **[Kiosapi.id](https://kiosapi.id)** | <sub>dropped llama-3.1-8b, qwen3-30b</sub> |
 | `2026-12-11` | 🔄 Free models changed **[Nous Portal (Hermes Agent)](https://portal.nousresearch.com)** | <sub>dropped solar-mini-4, step-3.7-flash</sub> |
 | `2026-12-11` | 🔄 Free models changed **[PLaMo API (Preferred Networks)](https://plamo.preferredai.jp/api)** | <sub>added plamo-3.0-prime, plamo-3.1-prime</sub> |
-| `2026-12-11` | 🔄 Free models changed **[Requesty](https://www.requesty.ai)** | <sub>dropped leanstral-1.5, ling-3.1-flash, muse-glimmer-30b, nemotron-3-nano-30b</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 

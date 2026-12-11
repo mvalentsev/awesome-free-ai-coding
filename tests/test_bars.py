@@ -351,3 +351,33 @@ def test_a_client_lane_s_ids_are_owed_a_family_as_an_api_s_are():
     assert [(w.row, w.model_id, w.due_on) for w in waiting([e], since, TODAY)] == [
         ("cl", "x-free/b-2", date(2026, 9, 28))]
     assert "`x-free/b-2`, in client_lane.model_ids since 2026-09-14" in report([e], since, TODAY)
+
+
+def test_waiting_report_orders_a_shutdown_by_the_day_to_act():
+    ending = _gateway(model_ids=['a']).model_copy(update={'retired_on': date(2026, 9, 25)})
+    other = _gateway(model_ids=['b']).model_copy(update={'id': 'peer'})
+    body = report([other, ending], {('peer', 'b'): date(2026, 9, 15)}, TODAY)
+    assert body.index('2026-09-25 gw:') < body.index('2026-09-29 peer:')
+
+
+def test_lane_dates_round_trip_a_shared_catalog_receipt_and_a_separate_snapshot(tmp_path):
+    from freetier_radar.models import Entry, load_registry, save_registry
+    from freetier_radar.yaml_data import load_yaml
+
+    mids = ['direct', 'sibling', 'separate']
+    data = _gateway(model_ids=mids).model_dump(mode='json')
+    source = data['probe']['endpoint']
+    snapshot = 'https://vendor.example/dated-launch'
+    data['api']['free_since'] = [
+        {'ids': mids[:2], 'on': '2026-09-01'},
+        {'id': mids[2], 'on': '2026-09-03', 'source': snapshot},
+    ]
+    row = Entry.model_validate(data)
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [row])
+    saved = load_yaml(path.read_text())['entries'][0]
+    assert saved['api']['free_since'] == data['api']['free_since']
+    restored = load_registry(path)[0]
+    assert [(s.id, str(s.on), s.source) for s in restored.api.free_since] == [
+        ('direct', '2026-09-01', source), ('sibling', '2026-09-01', source),
+        ('separate', '2026-09-03', snapshot)]

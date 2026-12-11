@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-11T21:33:01Z</updated>
+  <updated>2026-12-11T22:56:59Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/logfare/20261211T225659Z</id>
+    <title>Free models changed: Logfare (Standard models)</title>
+    <link rel="alternate" href="https://logfare.ai"/>
+    <updated>2026-12-11T22:56:59Z</updated>
+    <summary type="text">added deepseek-v4.1-flash · free models: deepseek-v4.1-flash</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/freebuff/20261211T213301Z</id>
     <title>Free models changed: Freebuff</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://raon.krafton.ai/en/"/>
     <updated>2026-11-30T10:33:39Z</updated>
     <summary type="text">KRAFTON's free text generation API preview</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/lg-exaone/20261130T103339Z</id>
-    <title>Added: LG AI Research EXAONE</title>
-    <link rel="alternate" href="https://docs.exaone.ai/en/docs/overview"/>
-    <updated>2026-11-30T10:33:39Z</updated>
-    <summary type="text">Free non-commercial API from LG AI Research · free models: k-exaone-2.5</summary>
   </entry>
 </feed>

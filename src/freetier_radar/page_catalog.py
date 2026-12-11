@@ -422,6 +422,8 @@ def catalog_words(catalog: PageCatalog, *, include_session: bool = True) -> str:
 def availability_words(entry: Entry) -> str:
     if (notice := entry.available_through) and entry.retirement_date == notice.first_inactive_day:
         return f'The vendor says the last day of availability is {notice.on.isoformat()}.'
+    if (notice := entry.shutdown_notice) and entry.retirement_date == notice.on:
+        return f'The vendor announced a shutdown on {notice.on.isoformat()}.'
     return ''
 
 

@@ -2551,6 +2551,7 @@ def _evidence_section(e: Entry, blocked: bool) -> list[str]:
 
     out = ["## Evidence", ""]
     probe = e.probe
+    name_source = probe.model_name_source
     if probe.type is ProbeType.API_MODELS:
         if probe.lane:
             # The document lists paid lanes beside the free one, so naming only
@@ -2592,11 +2593,15 @@ def _evidence_section(e: Entry, blocked: bool) -> list[str]:
             where = f"the page at {at(probe.endpoint)}"
         how = f"- Probe: {where}, anchored on " + " and ".join(shown)
         if probe.catalog:
-            how += f"; ids checked in {at(probe.catalog)}"
+            checks = "ids"
+            if probe.catalog == name_source:
+                checks = "ids and model names"
+                name_source = None
+            how += f"; {checks} checked in {at(probe.catalog)}"
     if (plan := probe.model_plan) and plan.source:
         how += f"; model eligibility checked in {at(plan.source)}"
-    if probe.model_name_source:
-        how += f"; model names checked in {at(probe.model_name_source)}"
+    if name_source:
+        how += f"; model names checked in {at(name_source)}"
     out.append(how)
     for u in e.primary_sources:
         out.append(f"- Source: {at(u)}")

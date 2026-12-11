@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'deepseek-v4.1-flash free: 7 providers, limits and ids, provider probes 2026-12-10 or later'
-description: deepseek-v4.1-flash is served free by opencode, NVIDIA NIM (build.nvidia.com), Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and…
+title: 'deepseek-v4.1-flash free: 8 providers, limits and ids, provider probes 2026-12-10 or later'
+description: deepseek-v4.1-flash is served free by opencode, NVIDIA NIM (build.nvidia.com), Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), Logfare (Standard models), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's…
 permalink: /models/deepseek-v4.1-flash/
 last_modified_at: 2026-12-11
 crumb: deepseek-v4.1-flash
@@ -11,7 +11,7 @@ crumb: deepseek-v4.1-flash
 
 # Where deepseek-v4.1-flash is free
 
-**7 rows on the list serve `deepseek-v4.1-flash` free:** opencode, NVIDIA NIM (build.nvidia.com), Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-10 or later; their offers are rechecked twice a week.
+**8 rows on the list serve `deepseek-v4.1-flash` free:** opencode, NVIDIA NIM (build.nvidia.com), Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), Logfare (Standard models), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-10 or later; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -117,6 +117,31 @@ Reset time and rate limits are not published. An account and API key are require
 - Key: `ZRO_API_KEY` — get one at <https://zro.moonmath.ai/get-started?plan=free>
 - Callable ids: `deepseek-v4.1-flash`
 - Training policy not established ([the vendor's words](https://zro.moonmath.ai/terms)).
+
+### [Logfare (Standard models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/logfare/)
+
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-12-11
+
+Free OpenAI-compatible model gateway operated by Solexsis Research LLC, with a Standard tier and optional data-consent tiers
+
+- Limits, in the vendor's words: Regular account: 2,500 requests/day; 3 requests at once per account
+
+Premium account: 5,000 requests/day; 6 requests at once per account
+
+Pro account: 10,000 requests/day; 12 requests at once per account
+
+New account: 500 requests/day; 1 request at once per account
+
+Shared network / IP: 40,000 requests/day per IP (a window bypasses the network counter when the account's own allowance is higher or unlimited)
+
+One account per person; Discord verification and continued server membership are required. New-account limits apply for the first 24 hours. Account limits are shared across models, keys and apps; minute/hour, network and provider caps also apply. Models marked request-limit exempt bypass request allowances, while concurrency and provider caps still apply. Automation is allowed. Honor Retry-After on 429/503. Standard traffic is logged for internal evaluation, with an evaluation opt-out. Optional Premium requires training consent; Pro additionally requires data-sale consent. Raw prompts reach changing upstream providers under their own policies. The privacy policy says API keys are stored in plain text, while current docs describe fingerprints only. “To have your account and logs deleted, now or after the shutdown, email support@logfare.ai with your username.”
+
+The vendor announced a shutdown on 2026-12-17.
+- Base URL: `https://logfare.ai/v1`
+- Key: `LOGFARE_API_KEY` — get one at <https://logfare.ai/register>
+- Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://logfare.ai`
+- Callable ids: `deepseek-v4.1-flash`
+- What you send may be used to train or improve models ([the vendor's words](https://logfare.ai/privacy)).
 
 ### [OrcaRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/orcarouter/)
 

@@ -467,6 +467,22 @@ def _catalog_binding_source(root: Path) -> tuple[str, ...]:
     return ('inherits',) if bound['api']['model_bindings']['vendor/model'].get('source') == endpoint else ()
 
 
+def _catalog_observation_group(root: Path) -> tuple[str, ...]:
+    source = 'https://vendor.example/models'
+    group = {'ids': ['one', 'two'], 'on': '2026-01-01'}
+    raw = {'probe': {'type': 'api-models', 'endpoint': source}, 'api': {'free_since': [group]}}
+    dates = Entry._expand_lane_dates(raw)['api']['free_since']
+    expected = [{'id': mid, 'on': group['on'], 'source': source} for mid in group['ids']]
+    return ('ids', 'inherits') if dates == expected else ()
+
+
+def _catalog_names(root: Path) -> tuple[str, ...]:
+    source = 'https://vendor.example/models'
+    probe = Probe(type='page-keywords', endpoint='https://vendor.example', keywords=['Free'],
+                  catalog=source, model_name_source='catalog')
+    return ('catalog',) if probe.model_inventory_source == source else ()
+
+
 def _native_audio_policy(root: Path) -> tuple[str, ...]:
     from .prober import _is_free
     models = [{'types': kind, 'pricing': {'input': 0, 'output': 0},
@@ -683,6 +699,10 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r'the naming page in `probe\.(model_name_source)`',
           lambda root: tuple(k for k in Probe.model_fields if k == 'model_name_source'),
           "models.Probe and the separate pricing/model HTTP controls in tests/test_prober.py"),
+    Claim("CONTRIBUTING.md", r'Use `(catalog)` when the\s+same probe catalog supplies the IDs and names',
+          _catalog_names, "models.Probe.model_inventory_source and the writer round trip in tests/test_render.py"),
+    Claim("CONTRIBUTING.md", r'can share one `(ids)` list\s+and date\. A catalog observation (inherits) the probe catalog URL',
+          _catalog_observation_group, "models.Entry._expand_lane_dates and the writer round trip in tests/test_bars.py"),
     Claim("CONTRIBUTING.md", r'Set `(amount_from_quote): true` on a page or catalog',
           lambda root: tuple(k for k in UsageQuota.model_fields if k == 'amount_from_quote'),
           "quotas.UsageQuota; registry round trip and HTTP drift controls in tests/test_quotas.py"),
@@ -865,6 +885,9 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           lambda root: ("available_through", "quote", "source")
           if ("available_through" in Entry.model_fields and {"quote", "source"} <= AvailableThrough.model_fields.keys()) else (),
           "models.AvailableThrough, quotes.row_quotes and the inclusive expiry writer regression in tests/test_free_access.py"),
+    Claim("CONTRIBUTING.md", r"the day it shuts down, `(shutdown_notice)`",
+          lambda root: ("shutdown_notice",) if "shutdown_notice" in Entry.model_fields else (),
+          "models.AvailabilityNotice and the expiry writer regression in tests/test_free_access.py"),
     Claim("CONTRIBUTING.md",
           r"scores within (\d+(?:\.\d+)?) points of the top\s+of the index, counting current models only,"
           r"\s+`strong` within (\d+(?:\.\d+)?)",

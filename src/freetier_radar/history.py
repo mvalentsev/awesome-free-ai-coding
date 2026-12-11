@@ -99,16 +99,17 @@ def archive_reason(entry: Entry, today: date) -> str:
     if rule is ArchiveRule.DELISTED:
         return f"delisted on {entry.delisted.on.isoformat()}: {entry.delisted.reason}"
     if rule is ArchiveRule.RETIRED:
-        if (notice := entry.available_through) and entry.retirement_date == notice.first_inactive_day:
+        cutoff = entry.retirement_date
+        if (notice := entry.available_through) and cutoff == notice.first_inactive_day:
             return f"vendor announced availability through {notice.on.isoformat()}"
         lane = entry.api or entry.client_lane
         scoped = lane.model_access if lane else entry.model_access
         empty = not lane.model_ids if lane else not entry.models
         if empty and entry.free_part is FreePart.MODELS and any(
-                a.until and a.ends_at.astimezone(timezone.utc).date() == entry.retired_on
+                a.until and a.ends_at.astimezone(timezone.utc).date() == cutoff
                 for a in scoped.values()):
-            return f"documented free promotions ended on {entry.retired_on.isoformat()}"
-        return f"vendor-announced shutdown on {entry.retired_on.isoformat()}"
+            return f"documented free promotions ended on {cutoff.isoformat()}"
+        return f"vendor-announced shutdown on {cutoff.isoformat()}"
     if rule is ArchiveRule.FAILED:
         return (f"{entry.probe_failures} failed probes in a row, "
                 f"last passed {entry.last_verified.isoformat()}")

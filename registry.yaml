@@ -6813,6 +6813,9 @@ entries:
       upstage/solar-mini-4-5:free:
         context_tokens: 524288
         output_tokens: 131072
+    free_since:
+    - id: upstage/solar-mini-4-5:free
+      'on': '2026-12-04'
     note: For saved configurations using upstage/solar-mini4:free, the API returned
       a zero-amount x402 quote on December 11, 2026. The portal no longer lists that
       ID, and the quote does not identify its current model version.
@@ -10547,6 +10550,13 @@ entries:
     - moonshotai/kimi-k3.1-pro:free
     - qwen/qwen4-35b-a3b-uncensored:free
     - deepseek/deepseek-v4.1-flash-1017:free
+    free_since:
+    - ids:
+      - z-ai/glm-5.3:free
+      - moonshotai/kimi-k3.1-pro:free
+      'on': '2026-12-04'
+    - id: qwen/qwen4-35b-a3b-uncensored:free
+      'on': '2026-12-05'
     note: Use an Infron account key and select the exact :free ID. The Qwen3.8 27B
       model card calls its route Uncensored. The provider catalog uses the standard
       name for the same ID.
@@ -11998,7 +12008,8 @@ entries:
     opt-out. Optional Premium requires training consent; Pro additionally requires
     data-sale consent. Raw prompts reach changing upstream providers under their own
     policies. The privacy policy says API keys are stored in plain text, while current
-    docs describe fingerprints only.
+    docs describe fingerprints only. “To have your account and logs deleted, now or
+    after the shutdown, email support@logfare.ai with your username.”
   quotas:
   - amount: 2500.0
     unit: requests
@@ -12139,7 +12150,9 @@ entries:
     value_phrase: 40,000 requests per day
     reviewed_on: '2026-11-17'
   free_part: models
-  models: []
+  models:
+  - family: deepseek-v4.1-flash
+    aa_auto: false
   api:
     base_url: https://logfare.ai/v1
     key_url: https://logfare.ai/register
@@ -12149,10 +12162,6 @@ entries:
     - deepseek-v4.1-flash
     - qwen-3.8-27b
     - amazon/ergo-1.0
-    free_since:
-    - id: deepseek-v4.1-flash
-      'on': '2026-12-08'
-      source: https://logfare.ai/v1/models
     anthropic_base_url: https://logfare.ai
     note: Register, link Discord and keep server membership. The listed IDs have an
       active Standard route with tools. Chat and streaming use /chat/completions.
@@ -12186,8 +12195,12 @@ entries:
         chat_only: false
         paused: false
     machinery_keywords: []
+    model_name_source: catalog
   first_seen: '2026-11-11'
   last_verified: '2026-12-10'
+  shutdown_notice:
+    source: https://logfare.ai/
+    quote: Logfare is shutting down on 17 December 2026
   probe_failures: 0
   provisional: false
   rank: 93

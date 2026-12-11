@@ -161,8 +161,7 @@ def row_quotes(entry: Entry) -> list[tuple[str, str]]:
         found.append(("data_use.quote", entry.data_use.quote))
     if entry.remaining_free:
         found.append(("remaining_free.quote", entry.remaining_free.quote))
-    if entry.available_through:
-        found.append(('available_through.quote', entry.available_through.quote))
+    found.extend((f'{field}.quote', notice.quote) for field, notice in entry.availability_notices.items())
     for family, access in entry.model_access.items():
         if family not in entry.expired_models:
             found.append((f'model_access.{family}.quote', access.quote))
@@ -211,8 +210,8 @@ def row_quote_source(entry: Entry, field: str) -> str | None:
         return entry.api.opencode_output_sources[match[1]].source
     if field == "remaining_free.quote" and entry.remaining_free:
         return entry.remaining_free.source
-    if field == 'available_through.quote' and entry.available_through:
-        return entry.available_through.source
+    if attribute == 'quote' and scope in entry.availability_notices:
+        return entry.availability_notices[scope].source
     if match := re.fullmatch(r"probe\.model_exclusions\[(\d+)\]\.quote", field):
         return entry.probe.model_exclusions[int(match[1])].source
     if (match := re.fullmatch(r"(?:api|client_lane)\.model_bindings\.(.+)\.quote", field)) and (lane := entry.api or entry.client_lane):

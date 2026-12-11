@@ -11764,6 +11764,13 @@
             "source": "https://inference-api.nousresearch.com/v1/models"
           }
         },
+        "free_since": [
+          {
+            "id": "upstage/solar-mini-4-5:free",
+            "on": "2026-12-04",
+            "source": "https://inference-api.nousresearch.com/v1/models"
+          }
+        ],
         "note": "For saved configurations using upstage/solar-mini4:free, the API returned a zero-amount x402 quote on December 11, 2026. The portal no longer lists that ID, and the quote does not identify its current model version."
       },
       "data_use": {
@@ -17287,6 +17294,23 @@
           "qwen/qwen4-35b-a3b-uncensored:free",
           "deepseek/deepseek-v4.1-flash-1017:free"
         ],
+        "free_since": [
+          {
+            "id": "z-ai/glm-5.3:free",
+            "on": "2026-12-04",
+            "source": "https://llm.onerouter.pro/v1/models"
+          },
+          {
+            "id": "moonshotai/kimi-k3.1-pro:free",
+            "on": "2026-12-04",
+            "source": "https://llm.onerouter.pro/v1/models"
+          },
+          {
+            "id": "qwen/qwen4-35b-a3b-uncensored:free",
+            "on": "2026-12-05",
+            "source": "https://llm.onerouter.pro/v1/models"
+          }
+        ],
         "note": "Use an Infron account key and select the exact :free ID. The Qwen3.8 27B model card calls its route Uncensored. The provider catalog uses the standard name for the same ID."
       },
       "data_use": {
@@ -19476,7 +19500,7 @@
       ],
       "card_required": false,
       "offering": "Free OpenAI-compatible model gateway operated by Solexsis Research LLC, with a Standard tier and optional data-consent tiers",
-      "limits": "Regular account: 2,500 requests/day; 3 requests at once per account\n\nPremium account: 5,000 requests/day; 6 requests at once per account\n\nPro account: 10,000 requests/day; 12 requests at once per account\n\nNew account: 500 requests/day; 1 request at once per account\n\nShared network / IP: 40,000 requests/day per IP (a window bypasses the network counter when the account's own allowance is higher or unlimited)\n\nOne account per person; Discord verification and continued server membership are required. New-account limits apply for the first 24 hours. Account limits are shared across models, keys and apps; minute/hour, network and provider caps also apply. Models marked request-limit exempt bypass request allowances, while concurrency and provider caps still apply. Automation is allowed. Honor Retry-After on 429/503. Standard traffic is logged for internal evaluation, with an evaluation opt-out. Optional Premium requires training consent; Pro additionally requires data-sale consent. Raw prompts reach changing upstream providers under their own policies. The privacy policy says API keys are stored in plain text, while current docs describe fingerprints only.",
+      "limits": "Regular account: 2,500 requests/day; 3 requests at once per account\n\nPremium account: 5,000 requests/day; 6 requests at once per account\n\nPro account: 10,000 requests/day; 12 requests at once per account\n\nNew account: 500 requests/day; 1 request at once per account\n\nShared network / IP: 40,000 requests/day per IP (a window bypasses the network counter when the account's own allowance is higher or unlimited)\n\nOne account per person; Discord verification and continued server membership are required. New-account limits apply for the first 24 hours. Account limits are shared across models, keys and apps; minute/hour, network and provider caps also apply. Models marked request-limit exempt bypass request allowances, while concurrency and provider caps still apply. Automation is allowed. Honor Retry-After on 429/503. Standard traffic is logged for internal evaluation, with an evaluation opt-out. Optional Premium requires training consent; Pro additionally requires data-sale consent. Raw prompts reach changing upstream providers under their own policies. The privacy policy says API keys are stored in plain text, while current docs describe fingerprints only. “To have your account and logs deleted, now or after the shutdown, email support@logfare.ai with your username.”\n\nThe vendor announced a shutdown on 2026-12-17.",
       "quotas": [
         {
           "amount": 2500.0,
@@ -19645,7 +19669,12 @@
         }
       ],
       "free_part": "models",
-      "models": [],
+      "models": [
+        {
+          "family": "deepseek-v4.1-flash",
+          "aa_auto": false
+        }
+      ],
       "api": {
         "base_url": "https://logfare.ai/v1",
         "key_url": "https://logfare.ai/register",
@@ -19655,13 +19684,6 @@
           "deepseek-v4.1-flash",
           "qwen-3.8-27b",
           "amazon/ergo-1.0"
-        ],
-        "free_since": [
-          {
-            "id": "deepseek-v4.1-flash",
-            "on": "2026-12-08",
-            "source": "https://logfare.ai/v1/models"
-          }
         ],
         "anthropic_base_url": "https://logfare.ai",
         "note": "Register, link Discord and keep server membership. The listed IDs have an active Standard route with tools. Chat and streaming use /chat/completions. Messages use /v1/messages. Premium and Pro require separate data consents."
@@ -19701,28 +19723,38 @@
             "paused": false
           }
         },
-        "machinery_keywords": []
+        "machinery_keywords": [],
+        "model_name_source": "https://logfare.ai/v1/models"
       },
       "first_seen": "2026-11-11",
       "last_verified": "2026-12-10",
+      "shutdown_notice": {
+        "source": "https://logfare.ai/",
+        "quote": "Logfare is shutting down on 17 December 2026"
+      },
       "probe_failures": 0,
       "provisional": false,
       "rank": 93,
+      "retired_on": "2026-12-17",
       "no_account": false,
       "archived": false,
       "search": {
         "name": "Logfare (Standard models)",
-        "models": [],
+        "models": [
+          "deepseek-v4.1-flash"
+        ],
         "ids": [
           "deepseek-v4.1-flash",
           "qwen-3.8-27b",
           "amazon/ergo-1.0"
         ],
         "what": "Free OpenAI-compatible model gateway operated by Solexsis Research LLC, with a Standard tier and optional data-consent tiers",
-        "limits": "Regular account: 2,500 requests/day; 3 requests at once per account\n\nPremium account: 5,000 requests/day; 6 requests at once per account\n\nPro account: 10,000 requests/day; 12 requests at once per account\n\nNew account: 500 requests/day; 1 request at once per account\n\nShared network / IP: 40,000 requests/day per IP (a window bypasses the network counter when the account's own allowance is higher or unlimited)\n\nOne account per person; Discord verification and continued server membership are required. New-account limits apply for the first 24 hours. Account limits are shared across models, keys and apps; minute/hour, network and provider caps also apply. Models marked request-limit exempt bypass request allowances, while concurrency and provider caps still apply. Automation is allowed. Honor Retry-After on 429/503. Standard traffic is logged for internal evaluation, with an evaluation opt-out. Optional Premium requires training consent; Pro additionally requires data-sale consent. Raw prompts reach changing upstream providers under their own policies. The privacy policy says API keys are stored in plain text, while current docs describe fingerprints only.",
+        "limits": "Regular account: 2,500 requests/day; 3 requests at once per account\n\nPremium account: 5,000 requests/day; 6 requests at once per account\n\nPro account: 10,000 requests/day; 12 requests at once per account\n\nNew account: 500 requests/day; 1 request at once per account\n\nShared network / IP: 40,000 requests/day per IP (a window bypasses the network counter when the account's own allowance is higher or unlimited)\n\nOne account per person; Discord verification and continued server membership are required. New-account limits apply for the first 24 hours. Account limits are shared across models, keys and apps; minute/hour, network and provider caps also apply. Models marked request-limit exempt bypass request allowances, while concurrency and provider caps still apply. Automation is allowed. Honor Retry-After on 429/503. Standard traffic is logged for internal evaluation, with an evaluation opt-out. Optional Premium requires training consent; Pro additionally requires data-sale consent. Raw prompts reach changing upstream providers under their own policies. The privacy policy says API keys are stored in plain text, while current docs describe fingerprints only. “To have your account and logs deleted, now or after the shutdown, email support@logfare.ai with your username.”\n\nThe vendor announced a shutdown on 2026-12-17.",
         "why": "",
         "access": "",
-        "modelAccess": {},
+        "modelAccess": {
+          "deepseek-v4.1-flash": ""
+        },
         "section": {
           "id": "aggregator"
         },
@@ -23506,6 +23538,7 @@
         "alibaba-model-studio",
         "token-harbor",
         "zro",
+        "logfare",
         "orcarouter",
         "beatapi"
       ],

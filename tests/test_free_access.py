@@ -141,6 +141,19 @@ def test_published_utc_deadline_drives_the_probe_and_expiry(tmp_path):
     assert load_registry(path)[0].api.model_access['preview'].source == source
 
 
+def test_shutdown_before_the_final_model_deadline_keeps_its_archive_reason():
+    from freetier_radar.history import archive_reason
+    from freetier_radar.models import expire_entries
+
+    row = entry(models=[{"family": "preview"}],
+                api={"base_url": "https://vendor.example/v1", "model_ids": ["preview"],
+                     "model_access": {"preview": PAID}},
+                shutdown_notice={"source": "https://vendor.example", "quote": "We are closing on October 4, 2026."})
+    later = datetime(2026, 10, 7, tzinfo=timezone.utc)
+    ended, = expire_entries([row], later)
+    assert archive_reason(ended, later.date()) == "vendor-announced shutdown on 2026-10-04"
+
+
 def test_utc_calendar_deadline_archives_a_sole_promotion_with_the_right_reason():
     from freetier_radar.history import archive_reason
     from freetier_radar.models import expire_entries
@@ -422,7 +435,13 @@ def test_expiry_writer_archives_a_scheduled_shutdown_without_a_registry_edit(tmp
     assert render_repository(path, templates, tmp_path, now=cutoff, expire_only=True) is None
 
 
-def test_inclusive_availability_drives_copy_sources_and_expiry(tmp_path):
+@pytest.mark.parametrize('field,quote,cutoff_day,wording,reason', [
+    ('available_through', 'The API is available through October 4, 2026.', 5,
+     'last day of availability is', 'vendor announced availability through'),
+    ('shutdown_notice', 'The site and API are shutting down on 4 October 2026.', 4,
+     'announced a shutdown on', 'vendor-announced shutdown on'),
+])
+def test_availability_notice_drives_copy_sources_and_expiry(tmp_path, field, quote, cutoff_day, wording, reason):
     import json
 
     from freetier_radar.history import load_history
@@ -431,23 +450,31 @@ def test_inclusive_availability_drives_copy_sources_and_expiry(tmp_path):
 
     through = date(2026, 10, 4)
     source = 'https://vendor.example/wind-down'
-    quote = 'The API is available through October 4, 2026.'
-    row = entry(available_through={'source': source, 'quote': quote})
+    row = entry(**{field: {'source': source, 'quote': quote}})
     path = tmp_path / 'registry.yaml'
     save_registry(path, [row])
     before = path.read_bytes()
     row = load_registry(path)[0]
-    assert ('available_through.quote', quote) in row_quotes(row)
-    assert row_quote_source(row, 'available_through.quote') == source
+    assert (f'{field}.quote', quote) in row_quotes(row)
+    assert row_quote_source(row, f'{field}.quote') == source
     assert row_urls(row).count(source) == 1
 
     templates = Path('templates')
     page = tmp_path / 'providers/gateway.md'
     config = tmp_path / 'configs/opencode.json'
     index = tmp_path / 'index.json'
-    cutoff = datetime(2026, 10, 5, tzinfo=timezone.utc)
+    cutoff = datetime(2026, 10, cutoff_day, tzinfo=timezone.utc)
+    from freetier_radar.bars import _published_lanes
+    from freetier_radar.yaml_data import load_yaml
+    stored = load_yaml(path.read_text())['entries']
+    assert _published_lanes(stored, cutoff - timedelta(seconds=1))
+    assert not _published_lanes(stored, cutoff)
+    from freetier_radar.bars import report
+    day_before = (cutoff - timedelta(days=1)).date()
+    unlisted = row.model_copy(update={'models': []})
+    assert f'{cutoff.date()} gateway: `steady`, whole offer ends before qualification' in report([unlisted], {}, day_before)
     render_repository(path, templates, tmp_path, now=cutoff - timedelta(seconds=1))
-    assert f'last day of availability is {through.isoformat()}' in page.read_text()
+    assert f'{wording} {through.isoformat()}' in page.read_text()
     assert page.read_text().count(source) == 1
     assert 'gateway' in json.loads(config.read_bytes())['provider']
     published = json.loads(index.read_bytes())['entries'][0]
@@ -460,7 +487,7 @@ def test_inclusive_availability_drives_copy_sources_and_expiry(tmp_path):
     assert '## Connect' not in page.read_text()
     event = load_history(tmp_path / 'history.jsonl')[-1]
     assert event.event.value == 'archived'
-    assert event.detail == f'vendor announced availability through {through.isoformat()}'
+    assert event.detail == f'{reason} {through.isoformat()}'
     assert render_repository(path, templates, tmp_path, now=cutoff, expire_only=True) is None
 
 
