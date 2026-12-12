@@ -752,8 +752,10 @@ remains verified by its page. The field feeds Claude Code connection data and
 `configs/claude-code.sh`.
 
 **`api.codex` is the Codex CLI answer, for a lane Codex calls directly.** Its
-`base_url` stops before `/responses`. Set it only when the vendor documents
-Codex for this exact free lane and model, or a keyless profile request completes.
+`base_url` inherits `api.base_url` when omitted. Set a separate base for a
+distinct Responses endpoint and stop before `/responses`. Add the block when
+the vendor documents Codex for this exact free lane and model, or a keyless
+profile request completes.
 A general Responses reference, a paid plan's guide or a 401 is insufficient.
 A keyed lane carries `source` and a rechecked `quote` naming Codex. The field
 generates `configs/codex/<id>.config.toml` with the first model id, its env key

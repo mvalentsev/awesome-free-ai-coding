@@ -96,8 +96,6 @@ entries:
     aa_model: nemotron-3-nano-omni-30b-a3b
   - family: nemotron-3.5-super-vl-120b-a12b
     aa_model: nemotron-3-5-super-vl
-  - family: particle-1
-    aa_auto: false
   api:
     base_url: https://openrouter.ai/api/v1
     key_url: https://openrouter.ai/settings/keys
@@ -113,7 +111,7 @@ entries:
     - nvidia/nemotron-3.5-super-vl:free
     - recursive/flint-v1.1:free
     - liquid/lfm-3-1.7b:free
-    - particle-ai/particle-1:free
+    - meta/muse-ember-1.1:free
     model_bindings:
       nvidia/nemotron-3.5-super-vl:free:
         family: nemotron-3.5-super-vl-120b-a12b
@@ -123,25 +121,27 @@ entries:
       liquid/lfm-3-1.7b:free:
         context_tokens: 262144
         output_tokens: 8192
-      particle-ai/particle-1:free:
-        context_tokens: 1048576
-        output_tokens: 943718
     ignored_ids:
     - nvidia/nemotron-3.5-content-safety:free
     - google/lyria-3-pro-preview
     - google/lyria-3-clip-preview
+    - scaledown/toolcall:free
+    - ~recursive/flint-latest:free
     no_family_ids:
     - openrouter/free
     - liquid/lfm-3-1.7b:free
+    free_since:
+    - id: meta/muse-ember-1.1:free
+      'on': '2026-12-09'
+      source: https://freetokens.fyi/channels/openrouter
     anthropic_base_url: https://openrouter.ai/api
     codex:
-      base_url: https://openrouter.ai/api/v1
       source: https://openrouter.ai/docs/cookbook/coding-agents/codex-cli
       quote: Configure Codex for OpenRouter
     note: Use IDs with the :free suffix; their input and output prices are zero. openrouter/free
       chooses a free model automatically. LiquidAI advises against agentic coding
-      with the listed LFM models. For Claude Code, set ANTHROPIC_BASE_URL=https://openrouter.ai/api,
-      leave ANTHROPIC_API_KEY empty and use a :free ID as ANTHROPIC_MODEL.
+      with the listed LFM models. For Claude Code, leave ANTHROPIC_API_KEY empty and
+      use a :free ID as ANTHROPIC_MODEL.
   data_use:
     trains: opt-out
     quote: Wherever possible, OpenRouter works with providers to ensure that prompts
@@ -796,10 +796,8 @@ entries:
   url: https://kilo.ai
   source_urls:
   - https://kilo.ai/pricing
-  - https://api.kilo.ai/api/gateway/models
   - https://kilo.ai/docs/gateway/authentication
   - https://kilocode.ai
-  - https://huggingface.co/LiquidAI/LFM3-1.7B
   - https://openrouter.ai/docs/cookbook/get-started/free-models-router-playground
   card_required: false
   offering: Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible
@@ -808,7 +806,7 @@ entries:
     the catalog's autoRouting list. Other models use pay-as-you-go credits or a Kilo
     Pass subscription.
   quotas:
-  - amount: 200.0
+  - amount_from_quote: true
     unit: requests
     period: hour
     scope: ip
@@ -826,11 +824,7 @@ entries:
     aa_model: nemotron-3-nano-omni-30b-a3b
   - family: nemotron-3.5-super-vl-120b-a12b
     aa_model: nemotron-3-5-super-vl
-  - family: ernie-5.5-flash-preview
-    aa_auto: false
   - family: beam-1.0
-    aa_auto: false
-  - family: particle-1
     aa_auto: false
   api:
     base_url: https://api.kilo.ai/api/gateway
@@ -845,10 +839,8 @@ entries:
     - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
     - stealth/glyph-cluster
     - nvidia/nemotron-3.5-super-vl:free
-    - liquid/lfm-3-1.7b:free
-    - baidu/ernie-5.5-flash-preview:free
-    - particle-ai/particle-1:free
     - recursive/flint-v1.1:free
+    - meta/muse-ember-1.1:free
     model_bindings:
       nvidia/nemotron-3.5-super-vl:free:
         family: nemotron-3.5-super-vl-120b-a12b
@@ -864,18 +856,9 @@ entries:
         quote: openrouter/free is a router that selects free models at random from
           the models available on OpenRouter.
     model_limits:
-      liquid/lfm-3-1.7b:free:
-        context_tokens: 262144
-        output_tokens: 8192
-      baidu/ernie-5.5-flash-preview:free:
-        context_tokens: 1024000
-        output_tokens: 921600
       apodex/apodex-1.1-mini:free:
         context_tokens: 262144
         output_tokens: 235929
-      particle-ai/particle-1:free:
-        context_tokens: 1048576
-        output_tokens: 943718
       recursive/flint-v1.1:free:
         context_tokens: 262144
         output_tokens: 235929
@@ -888,17 +871,19 @@ entries:
     - thinkingmachines/inkling-2-small:free
     - nvidia/nemotron-3.5-lightning-free
     - apodex/apodex-1.1-mini:free
+    - scaledown/toolcall:free
     no_family_ids:
     - kilo-auto/free
     - stealth/glyph-cluster
-    - liquid/lfm-3-1.7b:free
+    free_since:
+    - id: meta/muse-ember-1.1:free
+      'on': '2026-12-09'
+      source: https://freetokens.fyi/channels/kilo-code
     refuses_bearer: true
-    codex:
-      base_url: https://api.kilo.ai/api/gateway
+    codex: {}
     note: Use free IDs without a key; metered IDs require sign-in. kilo-auto/free
-      and openrouter/free choose a free model automatically. LiquidAI advises against
-      agentic coding with the listed LFM models. Beam 1.0 Contributor has separate
-      terms. “Reflection may use prompts and outputs to improve its models.”
+      and openrouter/free choose a free model automatically. Beam 1.0 Contributor
+      has separate terms. “Reflection may use prompts and outputs to improve its models.”
   data_use:
     trains: 'yes'
     quote: Prompts may be logged by the upstream provider and used to improve their
@@ -2045,7 +2030,6 @@ entries:
     - Qwen/Qwen3.8-27B
     - zai-org/GLM-5.3-Flash
     codex:
-      base_url: https://router.huggingface.co/v1
       source: https://huggingface.co/docs/inference-providers/integrations/codex
       quote: all Codex requests are routed through Inference Providers
     note: Chat-only; use namespaced model IDs. The listed IDs are examples, and the
@@ -2560,12 +2544,12 @@ entries:
   - https://vercel.com/changelog/reflection-ai-beam-now-available-on-ai-gateway-for-free
   - https://vercel.com/ai-gateway/models/beam
   - https://vercel.com/ai-gateway/models/beam-contributor
-  - https://vercel.com/changelog/tinsel-alpha-is-now-available-in-stealth-for-free-on-ai-gateway
   - https://reflection.ai/legal/terms-of-service
   - https://reflection.ai/legal/privacy-policy
   - https://vercel.com/changelog/minimax-m3-1-flash-now-available-on-ai-gateway-for-free
   - https://vercel.com/ai-gateway/models/ampersand-v0.1
   - https://vercel.com/ai-gateway/models/flint-v1.1
+  - https://vercel.com/ai-gateway/models/subquadratic/subq-savant-1.4
   card_required: true
   offering: OpenAI-compatible model gateway with recurring free credit after adding
     a payment method, plus separate zero-priced model routes
@@ -2600,6 +2584,8 @@ entries:
   - family: nemotron-3.5-lightning
     aa_model: nemotron-3-5-lightning
   - family: beam-1.0
+  - family: muse-ember-1.1
+    aa_auto: false
   api:
     base_url: https://ai-gateway.vercel.sh/v1
     key_url: https://vercel.com/dashboard/ai-gateway/api-keys
@@ -2609,13 +2595,18 @@ entries:
     - nvidia/nemotron-3.5-lightning-free
     - poolside/laguna-s-2.1-free
     - stealth/glyph-cluster
-    - stealth/tinsel-alpha
     - recursive/flint-v1.1
+    - meta/muse-ember-1.1
+    - subquadratic/subq-savant-1.4
     model_bindings:
       reflection/beam-contributor:
         family: beam-1.0
         quote: Beam 1.0 Contributor
         read: catalog
+    model_access:
+      meta/muse-ember-1.1:
+        source: https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free
+        until: '2026-12-15'
     ignored_ids:
     - liquid/d1
     - convaiinnovations/laya
@@ -2633,7 +2624,9 @@ entries:
     - parallel/parallel-decisions-fast
     no_family_ids:
     - stealth/glyph-cluster
-    - stealth/tinsel-alpha
+    free_since:
+    - id: subquadratic/subq-savant-1.4
+      'on': '2026-12-11'
     anthropic_base_url: https://ai-gateway.vercel.sh
     codex:
       base_url: https://ai-gateway.vercel.sh/codex/v1
@@ -2642,8 +2635,9 @@ entries:
     note: Use the IDs listed here. Catalog pricing can depend on the provider and
       change after a promotion. For Claude Code, leave ANTHROPIC_API_KEY empty when
       using the Anthropic-format base above. Laguna Free is absent from the API catalog
-      despite its zero-price model page, so availability is unconfirmed. “Tinsel Alpha
-      does not support Zero Data Retention.”
+      despite its zero-price model page, so availability is unconfirmed. For Muse
+      Ember, “standard billing begins automatically” after the promotion. Its catalog
+      prices web search separately.
   data_use:
     trains: opt-out
     quote: By default, AI Gateway does not route based on the training data policy
@@ -3881,7 +3875,6 @@ entries:
       source: https://aihubmix.com/models/muse-ember-1.1-free
     anthropic_base_url: https://aihubmix.com
     codex:
-      base_url: https://aihubmix.com/v1
       source: https://docs.aihubmix.com/en/api/Codex-CLI
       quote: Connect AIHubMix in Codex (CLI and desktop app)
     note: The listed -free IDs are zero-priced. intern-s2-free serves Intern-S2-Preview
@@ -4368,8 +4361,7 @@ entries:
     - turboderp/Qwen3.8-27B-exl3
     no_family_ids:
     - turboderp/Qwen3.8-27B-exl3
-    codex:
-      base_url: https://hermes.ai.unturf.com/v1
+    codex: {}
     note: 'Send requests without an Authorization header. One model is served at a
       time and it rotates. Hostnames are routing labels: hermes serves a Qwen build.
       Query the catalog for the current callable ID.'
@@ -6744,7 +6736,6 @@ entries:
     - qwen3.8-flash:free
     anthropic_base_url: https://tokenharbor.ai
     codex:
-      base_url: https://tokenharbor.ai/v1
       source: https://tokenharbor.ai/docs/integrations/codex
       quote: Point OpenAI Codex at Token Harbor manually
     note: The :free suffix selects the free route, which has to be switched on in
@@ -7000,7 +6991,6 @@ entries:
     - accounts/fireworks/models/kimi-k3
     anthropic_base_url: https://api.fireworks.ai/inference
     codex:
-      base_url: https://api.fireworks.ai/inference/v1
       source: https://docs.fireworks.ai/nexus/harnesses/codex
       quote: Connect the Codex CLI to Fireworks with the Nexus CLI or manual setup
     note: ''
@@ -7408,7 +7398,6 @@ entries:
     - gemini/gemma-4-31b
     anthropic_base_url: https://api.opper.ai/v3/compat
     codex:
-      base_url: https://api.opper.ai/v3/compat
       source: https://docs.opper.ai/integrations/coding-agents/codex
       quote: Run OpenAI's Codex CLI on any model in the Opper catalog
     note: The signup guide advertises gemini/gemma-4-31b as free before adding a card,
@@ -7542,7 +7531,6 @@ entries:
     model_ids:
     - qwen/qwen3.5-4b-free
     codex:
-      base_url: https://models.mixlayer.ai/v1
       source: https://docs.mixlayer.com/codex-cli
       quote: A separate profile keeps Mixlayer isolated from your default Codex configuration
     note: ''
@@ -7635,6 +7623,62 @@ entries:
   probe_failures: 1
   provisional: false
   rank: 91
+- id: abliterator-ai
+  name: Abliterator.ai
+  category: trial
+  url: https://abliterator.ai
+  source_urls:
+  - https://abliterator.ai/free-uncensored-llm-api
+  - https://abliterator.ai/docs/usage-and-billing
+  - https://abliterator.ai/uncensored-model-for-claude-code
+  - https://abliterator.ai/privacy
+  card_required: false
+  offering: One-time inference credit for eligible new Google sign-ups, with Chat
+    Completions and Messages endpoints.
+  limits: The credit “expires 24 hours after it is granted.” The provider issues “a
+    limited number each day.” Email-code registration creates an account without the
+    credit. Confirm the credit in Account before using the API. Requests use the model’s
+    listed token prices.
+  quotas:
+  - amount_from_quote: true
+    unit: USD
+    period: one-time
+    scope: person
+    quote: Sign up with Google and get $5 of free credit
+  free_part: sum
+  models: []
+  api:
+    base_url: https://abliterator.ai/v1
+    key_url: https://abliterator.ai/keys
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - deepseek-v4.1-flash-abliterated
+    - kimi-k3.1-pro-abliterated
+    anthropic_base_url: https://abliterator.ai
+    note: ''
+  data_use:
+    trains: 'no'
+    quote: We do not train models on your Input or Output.
+    url: https://abliterator.ai/terms
+  border:
+    left_out: []
+    'on': '2026-12-12'
+    source: https://abliterator.ai/terms
+  probe:
+    type: page-keywords
+    endpoint: https://abliterator.ai/keys
+    keywords:
+    - Sign up with Google to get the welcome credit
+    free_marker: ''
+    require_zero_price: false
+    catalog: https://abliterator.ai/v1/models
+    machinery_keywords: []
+  first_seen: '2026-12-12'
+  last_verified: '2026-12-12'
+  probe_failures: 0
+  provisional: true
+  rank: 114
 - id: abliteration-ai
   name: abliteration.ai
   category: trial
@@ -7674,7 +7718,6 @@ entries:
     - abliterated-model-large
     anthropic_base_url: https://api.abliteration.ai
     codex:
-      base_url: https://api.abliteration.ai/v1
       source: https://docs.abliteration.ai/integrations/codex
       quote: To use Codex with Abliteration
     note: Abliterated Large Flash and abliterated-model support image inputs; Large
@@ -8002,7 +8045,6 @@ entries:
     - moonshotai/kimi-k2.7-code
     - minimax/minimax-m3
     codex:
-      base_url: https://api.hpc-ai.com/inference/v1
       source: https://www.hpc-ai.com/doc/docs/Model-APIs/Integration/Codex/
       quote: Codex CLI and the Codex IDE extension share the same config.toml layers
     note: ids are the keyless model list's at www.hpc-ai.com/api/maas/v1/models, 2026-09-17,
@@ -11957,7 +11999,6 @@ entries:
     - qwen4-35b-a3b
     anthropic_base_url: https://cheapllm.shop
     codex:
-      base_url: https://cheapllm.shop/v1
       source: https://cheapllm.shop/docs
       quote: Tools built for the OpenAI Responses API (Codex CLI, recent OpenAI SDK
         code) can call POST /v1/responses
@@ -12484,22 +12525,18 @@ entries:
     free model when an upstream is unavailable. Check the response model even when
     X-Fallback-Model is absent. Paid models use a separate x402 payment flow.
   quotas:
-  - amount: 30.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: ip
     source: https://blockrun.ai/docs/api-reference/rate-limits
-    quote: 30 req / minute and 300 req / hour per IP
-    value_phrase: 30 req / minute
-    reviewed_on: '2026-11-19'
-  - amount: 300.0
+    quote: 10 requests per minute (burst)
+  - amount_from_quote: true
     unit: requests
     period: hour
     scope: ip
     source: https://blockrun.ai/docs/api-reference/rate-limits
-    quote: 30 req / minute and 300 req / hour per IP
-    value_phrase: 300 req / hour
-    reviewed_on: '2026-11-19'
+    quote: 100 requests per hour (sustained)
   free_part: models
   models: []
   api:
@@ -12517,6 +12554,8 @@ entries:
     - nvidia/nemotron-3-ultra-550b
     - cohere/north-mini-code
     - nvidia/minimax-m3.1-flash
+    - stepfun/step-5-preview
+    - thinkingmachines/inkling-2-small
     note: Use the listed IDs against the BlockRun base URL. The response names the
       model that handled the request. A 429 can signal an IP limit or exhausted upstream
       capacity. Follow Retry-After.

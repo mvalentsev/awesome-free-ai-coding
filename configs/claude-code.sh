@@ -8,7 +8,7 @@
 # gateway the next credential it holds, your own sign-in included.
 
 # ── OpenRouter (free models) · get a key: https://openrouter.ai/settings/keys
-#    callable ids: nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3.5-lightning:free, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, google/gemma-4-31b-it:free, google/gemma-4-26b-a4b-it:free, openrouter/free, nvidia/nemotron-3.5-super-vl:free, recursive/flint-v1.1:free, liquid/lfm-3-1.7b:free, particle-ai/particle-1:free
+#    callable ids: nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3.5-lightning:free, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, google/gemma-4-31b-it:free, google/gemma-4-26b-a4b-it:free, openrouter/free, nvidia/nemotron-3.5-super-vl:free, recursive/flint-v1.1:free, liquid/lfm-3-1.7b:free, meta/muse-ember-1.1:free
 claude-openrouter-free() {
   if [ -z "${OPENROUTER_API_KEY:-}" ]; then
     echo "claude-openrouter-free: set OPENROUTER_API_KEY first (configs/free-llm.env.example)" >&2
@@ -64,7 +64,9 @@ claude-zai-glm() {
 }
 
 # ── Vercel AI Gateway · card required · get a key: https://vercel.com/dashboard/ai-gateway/api-keys
-#    callable ids: nvidia/nemotron-3.5-lightning-free, poolside/laguna-s-2.1-free, stealth/glyph-cluster, stealth/tinsel-alpha, recursive/flint-v1.1
+# meta/muse-ember-1.1: free until 2026-12-15 UTC;
+# https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free
+#    callable ids: nvidia/nemotron-3.5-lightning-free, poolside/laguna-s-2.1-free, stealth/glyph-cluster, recursive/flint-v1.1, meta/muse-ember-1.1, subquadratic/subq-savant-1.4
 claude-vercel-ai-gateway() {
   if [ -z "${VERCEL_AI_GATEWAY_API_KEY:-}" ]; then
     echo "claude-vercel-ai-gateway: set VERCEL_AI_GATEWAY_API_KEY first (configs/free-llm.env.example)" >&2
@@ -349,6 +351,21 @@ claude-siliconflow-cn() {
   ANTHROPIC_AUTH_TOKEN="$SILICONFLOW_CN_API_KEY" \
   ANTHROPIC_API_KEY="" \
   ANTHROPIC_MODEL="XingChenAGI/Xing4.0-29B" \
+  claude "$@"
+}
+
+# ── Abliterator.ai · get a key: https://abliterator.ai/keys
+#    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/abliterator-ai/
+#    callable ids: deepseek-v4.1-flash-abliterated, kimi-k3.1-pro-abliterated
+claude-abliterator-ai() {
+  if [ -z "${ABLITERATOR_AI_API_KEY:-}" ]; then
+    echo "claude-abliterator-ai: set ABLITERATOR_AI_API_KEY first (configs/free-llm.env.example)" >&2
+    return 1
+  fi
+  ANTHROPIC_BASE_URL="https://abliterator.ai" \
+  ANTHROPIC_AUTH_TOKEN="$ABLITERATOR_AI_API_KEY" \
+  ANTHROPIC_API_KEY="" \
+  ANTHROPIC_MODEL="deepseek-v4.1-flash-abliterated" \
   claude "$@"
 }
 

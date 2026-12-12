@@ -3,7 +3,7 @@ layout: default
 title: 'muse-spark-1.2 free: no current listing, last listed 2026-09-29'
 description: No row currently lists muse-spark-1.2 under Free models. The list carried it at Freebuff and opencode until 2026-09-29. Each row's page gives its current offer.
 permalink: /models/muse-spark-1.2/
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 crumb: muse-spark-1.2
 ---
 
@@ -23,6 +23,7 @@ crumb: muse-spark-1.2
 ## Related models
 
 - [`muse-glimmer-30b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-glimmer-30b/) — free at NVIDIA NIM (build.nvidia.com)
+- [`muse-ember-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/) — free at Vercel AI Gateway (until 2026-12-15)
 
 ---
 

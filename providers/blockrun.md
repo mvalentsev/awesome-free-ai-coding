@@ -3,7 +3,7 @@ layout: default
 title: 'BlockRun (free models) free tier: limits, free models, verified 2026-12-10'
 description: Keyless OpenAI-compatible chat and tools. Both IP limits apply across the free lane. The gateway can substitute another free model when an upstream is unavailable. Check the response model even when X-Fallback-Model is absent. Paid models use a separate x402 payment flow.
 permalink: /providers/blockrun/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-12
 crumb: BlockRun (free models)
 ---
 
@@ -23,7 +23,7 @@ No free model family is currently listed here; callable ids, where the row has t
 
 ## Limits, in the vendor's words
 
-30 requests/minute; 300 requests/hour per IP
+10 requests/minute; 100 requests/hour per IP
 
 Both IP limits apply across the free lane. The gateway can substitute another free model when an upstream is unavailable. Check the response model even when X-Fallback-Model is absent. Paid models use a separate x402 payment flow.
 

@@ -5,8 +5,36 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-11T22:56:59Z</updated>
+  <updated>2026-12-12T09:56:33Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/abliterator-ai/20261212T095633Z</id>
+    <title>Added: Abliterator.ai</title>
+    <link rel="alternate" href="https://abliterator.ai"/>
+    <updated>2026-12-12T09:56:33Z</updated>
+    <summary type="text">One-time inference credit for eligible new Google sign-ups, with Chat Completions and Messages endpoints.</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/kilo-code/20261212T095633Z</id>
+    <title>Free models changed: Kilo Code</title>
+    <link rel="alternate" href="https://kilo.ai"/>
+    <updated>2026-12-12T09:56:33Z</updated>
+    <summary type="text">dropped ernie-5.5-flash-preview, particle-1 · free models: nemotron-3-ultra, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, beam-1.0</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/openrouter-free/20261212T095633Z</id>
+    <title>Free models changed: OpenRouter (free models)</title>
+    <link rel="alternate" href="https://openrouter.ai"/>
+    <updated>2026-12-12T09:56:33Z</updated>
+    <summary type="text">dropped particle-1 · free models: nemotron-3-ultra, gemma-4-31b, gemma-4-26b-a4b, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/vercel-ai-gateway/20261212T095633Z</id>
+    <title>Free models changed: Vercel AI Gateway</title>
+    <link rel="alternate" href="https://vercel.com/ai-gateway"/>
+    <updated>2026-12-12T09:56:33Z</updated>
+    <summary type="text">added muse-ember-1.1 · free models: laguna-s-2.1, nemotron-3.5-lightning, beam-1.0, muse-ember-1.1</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/logfare/20261211T225659Z</id>
     <title>Free models changed: Logfare (Standard models)</title>
@@ -328,33 +356,5 @@
     <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/arli-ai/"/>
     <updated>2026-11-30T17:09:42Z</updated>
     <summary type="text">3 failed probes in a row, last passed 2026-11-19</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/teapotrouter/20261130T170942Z</id>
-    <title>Archived: Teapot Router</title>
-    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/teapotrouter/"/>
-    <updated>2026-11-30T17:09:42Z</updated>
-    <summary type="text">3 failed probes in a row, last passed 2026-11-19</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/evot/20261130T103339Z</id>
-    <title>Added: Evot</title>
-    <link rel="alternate" href="https://evot.ai/"/>
-    <updated>2026-11-30T10:33:39Z</updated>
-    <summary type="text">Terminal coding agent with hosted inference</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/gonka-broker/20261130T103339Z</id>
-    <title>Added: Gonka Broker</title>
-    <link rel="alternate" href="https://gonkabroker.com/free-llm-api/"/>
-    <updated>2026-11-30T10:33:39Z</updated>
-    <summary type="text">Monthly inference credit on the Gonka network</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/krafton-raon/20261130T103339Z</id>
-    <title>Added: KRAFTON Raon</title>
-    <link rel="alternate" href="https://raon.krafton.ai/en/"/>
-    <updated>2026-11-30T10:33:39Z</updated>
-    <summary type="text">KRAFTON's free text generation API preview</summary>
   </entry>
 </feed>

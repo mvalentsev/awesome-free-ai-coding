@@ -77,12 +77,8 @@
             "output": 8192
           }
         },
-        "particle-ai/particle-1:free": {
-          "name": "particle-ai/particle-1:free",
-          "limit": {
-            "context": 1048576,
-            "output": 943718
-          }
+        "meta/muse-ember-1.1:free": {
+          "name": "meta/muse-ember-1.1:free"
         }
       }
     },
@@ -133,33 +129,15 @@
         "nvidia/nemotron-3.5-super-vl:free": {
           "name": "nvidia/nemotron-3.5-super-vl:free"
         },
-        "liquid/lfm-3-1.7b:free": {
-          "name": "liquid/lfm-3-1.7b:free",
-          "limit": {
-            "context": 262144,
-            "output": 8192
-          }
-        },
-        "baidu/ernie-5.5-flash-preview:free": {
-          "name": "baidu/ernie-5.5-flash-preview:free",
-          "limit": {
-            "context": 1024000,
-            "output": 921600
-          }
-        },
-        "particle-ai/particle-1:free": {
-          "name": "particle-ai/particle-1:free",
-          "limit": {
-            "context": 1048576,
-            "output": 943718
-          }
-        },
         "recursive/flint-v1.1:free": {
           "name": "recursive/flint-v1.1:free",
           "limit": {
             "context": 262144,
             "output": 235929
           }
+        },
+        "meta/muse-ember-1.1:free": {
+          "name": "meta/muse-ember-1.1:free"
         }
       }
     },
@@ -489,11 +467,14 @@
         "stealth/glyph-cluster": {
           "name": "stealth/glyph-cluster"
         },
-        "stealth/tinsel-alpha": {
-          "name": "stealth/tinsel-alpha"
-        },
         "recursive/flint-v1.1": {
           "name": "recursive/flint-v1.1"
+        },
+        "meta/muse-ember-1.1": {
+          "name": "meta/muse-ember-1.1 (until 2026-12-15)"
+        },
+        "subquadratic/subq-savant-1.4": {
+          "name": "subquadratic/subq-savant-1.4"
         }
       }
     },
@@ -1875,6 +1856,22 @@
       "models": {
         "gpt-oss-120b": {
           "name": "gpt-oss-120b"
+        }
+      }
+    },
+    "abliterator-ai": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Abliterator.ai",
+      "options": {
+        "baseURL": "https://abliterator.ai/v1",
+        "apiKey": "{env:ABLITERATOR_AI_API_KEY}"
+      },
+      "models": {
+        "deepseek-v4.1-flash-abliterated": {
+          "name": "deepseek-v4.1-flash-abliterated"
+        },
+        "kimi-k3.1-pro-abliterated": {
+          "name": "kimi-k3.1-pro-abliterated"
         }
       }
     },

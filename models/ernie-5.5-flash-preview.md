@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'ernie-5.5-flash-preview free: 2 providers, limits and ids, provider probes 2026-12-10'
-description: ernie-5.5-flash-preview is served free by Kilo Code and AIHubMix (free models). None asks for a card; Kilo Code answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'ernie-5.5-flash-preview free: 1 provider, limits and ids, provider probes 2026-12-10'
+description: ernie-5.5-flash-preview is served free by AIHubMix (free models). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/ernie-5.5-flash-preview/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-12
 crumb: ernie-5.5-flash-preview
 ---
 
@@ -11,26 +11,11 @@ crumb: ernie-5.5-flash-preview
 
 # Where ernie-5.5-flash-preview is free
 
-**2 rows on the list serve `ernie-5.5-flash-preview` free:** Kilo Code and AIHubMix (free models). None asks for a card; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-10; their offers are rechecked twice a week.
+**One row on the list serves `ernie-5.5-flash-preview` free:** AIHubMix (free models). It asks for no card. The provider's last scheduled probe was on 2026-12-10; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## Who serves it free
-
-### [Kilo Code](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/)
-
-🤖 Coding agents & CLIs · no card · not offered in Iran, Syria, Cuba and 1 more place · last probe 2026-12-10 · listed since 2026-11-26
-
-Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models
-
-- Limits, in the vendor's words: 200 requests/hour per IP
-
-The free-model lineup rotates. Auto Free routes over the free models in the catalog's autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.
-- Base URL: `https://api.kilo.ai/api/gateway`
-- Key: none — the lane is anonymous
-- Codex CLI: [`configs/codex/kilo-code.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/kilo-code.config.toml) — copy it to `~/.codex/`, then `codex -p kilo-code -m baidu/ernie-5.5-flash-preview:free`
-- Callable ids: `baidu/ernie-5.5-flash-preview:free`
-- What you send may be used to train or improve models ([the vendor's words](https://api.kilo.ai/api/gateway/models)).
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
@@ -53,6 +38,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 ## Rows that listed it before
 
+- [Kilo Code](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/) — listed 2026-11-26 to 2026-12-12
 - [OpenRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/) — listed 2026-11-26 to 2026-12-08
 - [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) — listed 2026-11-13 to 2026-11-17
 

@@ -1421,6 +1421,15 @@ class ApiInfo(BaseModel):
     # lane answers again.
     notice: Notice | None = None
 
+    @model_validator(mode="before")
+    @classmethod
+    def _codex_inherits_the_chat_base(cls, data):
+        if not isinstance(data, dict) or not isinstance(codex := data.get("codex"), dict):
+            return data
+        if "base_url" in codex or not data.get("base_url"):
+            return data
+        return {**data, "codex": {**codex, "base_url": data["base_url"]}}
+
     @model_validator(mode="after")
     def _access_names_ids(self) -> ApiInfo:
         _metadata_ids_are_listed(
@@ -2998,6 +3007,8 @@ _RegistryDumper.add_representer(
 
 def _row_payload(e: Entry) -> dict:
     row = e.model_dump(mode="json", exclude_none=True)
+    if e.api and e.api.base_url and e.api.codex and e.api.codex.base_url == e.api.base_url.rstrip("/"):
+        row["api"]["codex"].pop("base_url")
     for block in (row, row.get('api'), row.get('client_lane'), row.get('page_catalog')):
         if block:
             for name, access in block.get('model_access', {}).items():

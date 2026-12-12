@@ -134,13 +134,12 @@ model_list:
     api_key: os.environ/OPENROUTER_API_KEY
     use_chat_completions_api: true
     max_tokens: 8192
-- model_name: openrouter-free/particle-ai/particle-1:free
+- model_name: openrouter-free/meta/muse-ember-1.1:free
   litellm_params:
-    model: openai/particle-ai/particle-1:free
+    model: openai/meta/muse-ember-1.1:free
     api_base: https://openrouter.ai/api/v1
     api_key: os.environ/OPENROUTER_API_KEY
     use_chat_completions_api: true
-    max_tokens: 943718
 - model_name: groq-free/openai/gpt-oss-120b
   litellm_params:
     model: openai/openai/gpt-oss-120b
@@ -626,15 +625,24 @@ model_list:
     api_base: https://ai-gateway.vercel.sh/v1
     api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
     use_chat_completions_api: true
-- model_name: vercel-ai-gateway/stealth/tinsel-alpha
-  litellm_params:
-    model: openai/stealth/tinsel-alpha
-    api_base: https://ai-gateway.vercel.sh/v1
-    api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
-    use_chat_completions_api: true
 - model_name: vercel-ai-gateway/recursive/flint-v1.1
   litellm_params:
     model: openai/recursive/flint-v1.1
+    api_base: https://ai-gateway.vercel.sh/v1
+    api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
+    use_chat_completions_api: true
+- model_name: vercel-ai-gateway/meta/muse-ember-1.1
+  litellm_params:
+    model: openai/meta/muse-ember-1.1
+    api_base: https://ai-gateway.vercel.sh/v1
+    api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
+    use_chat_completions_api: true
+  model_info:
+    access: free until 2026-12-15 UTC
+    source: https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free
+- model_name: vercel-ai-gateway/subquadratic/subq-savant-1.4
+  litellm_params:
+    model: openai/subquadratic/subq-savant-1.4
     api_base: https://ai-gateway.vercel.sh/v1
     api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
     use_chat_completions_api: true
@@ -2041,6 +2049,18 @@ model_list:
     model: openai/gpt-oss-120b
     api_base: https://router.inference.ai.exchange/v1
     api_key: os.environ/LIQUID_INFERENCE_API_KEY
+    use_chat_completions_api: true
+- model_name: abliterator-ai/deepseek-v4.1-flash-abliterated
+  litellm_params:
+    model: openai/deepseek-v4.1-flash-abliterated
+    api_base: https://abliterator.ai/v1
+    api_key: os.environ/ABLITERATOR_AI_API_KEY
+    use_chat_completions_api: true
+- model_name: abliterator-ai/kimi-k3.1-pro-abliterated
+  litellm_params:
+    model: openai/kimi-k3.1-pro-abliterated
+    api_base: https://abliterator.ai/v1
+    api_key: os.environ/ABLITERATOR_AI_API_KEY
     use_chat_completions_api: true
 - model_name: uncensoredlabs/deepseek-v4.1-flash-fast
   litellm_params:

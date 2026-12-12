@@ -518,6 +518,27 @@ def test_a_profile_is_taken_away_with_the_field_and_its_absence_is_checked(tmp_p
     assert f"{render.CODEX_DIR}/gone.config.toml" in stale
 
 
+def test_registry_uses_one_base_url_for_chat_and_codex_on_the_same_lane(tmp_path):
+    base = "https://kilo.example/api/gateway"
+    separate = "https://gate.example/codex/v1"
+    root = _rendered(tmp_path, [
+        _direct(),
+        _direct(id="gate", name="Gate", rank=2,
+                api={"base_url": "https://gate.example/v1", "codex": {"base_url": separate}}),
+    ])
+    registry = root / "registry.yaml"
+    stored = registry.read_text(encoding="utf-8")
+    assert stored.count(base) == 1
+    assert separate in stored
+
+    moved = "https://kilo.example/api/new-gateway"
+    registry.write_text(stored.replace(base, moved), encoding="utf-8")
+    render.render_artifacts(registry, root, today=TODAY)
+    for row_id, expected in (("kilo", moved), ("gate", separate)):
+        profile = root / render.CODEX_DIR / f"{row_id}.config.toml"
+        assert tomllib.loads(profile.read_text(encoding="utf-8"))["model_providers"][row_id]["base_url"] == expected
+
+
 def test_the_pages_that_say_how_to_connect_name_the_rows_codex_profile(tmp_path):
     reg = tmp_path / "registry.yaml"
     save_registry(reg, [_direct(), make(id="other", name="Other", rank=2,

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -106,6 +106,7 @@
       "Moark (Gitee AI)",
       "Mixlayer",
       "Blue Claw Network",
+      "Abliterator.ai",
       "abliteration.ai",
       "Impossibl",
       "The Grid",
@@ -392,10 +393,6 @@
         {
           "family": "nemotron-3-nano-omni",
           "aa_model": "nemotron-3-nano-omni-30b-a3b"
-        },
-        {
-          "family": "particle-1",
-          "aa_auto": false
         }
       ],
       "api": {
@@ -413,7 +410,7 @@
           "nvidia/nemotron-3.5-super-vl:free",
           "recursive/flint-v1.1:free",
           "liquid/lfm-3-1.7b:free",
-          "particle-ai/particle-1:free"
+          "meta/muse-ember-1.1:free"
         ],
         "model_bindings": {
           "nvidia/nemotron-3.5-super-vl:free": {
@@ -427,21 +424,25 @@
             "context_tokens": 262144,
             "output_tokens": 8192,
             "source": "https://openrouter.ai/api/v1/models"
-          },
-          "particle-ai/particle-1:free": {
-            "context_tokens": 1048576,
-            "output_tokens": 943718,
-            "source": "https://openrouter.ai/api/v1/models"
           }
         },
         "ignored_ids": [
           "nvidia/nemotron-3.5-content-safety:free",
           "google/lyria-3-pro-preview",
-          "google/lyria-3-clip-preview"
+          "google/lyria-3-clip-preview",
+          "scaledown/toolcall:free",
+          "~recursive/flint-latest:free"
         ],
         "no_family_ids": [
           "openrouter/free",
           "liquid/lfm-3-1.7b:free"
+        ],
+        "free_since": [
+          {
+            "id": "meta/muse-ember-1.1:free",
+            "on": "2026-12-09",
+            "source": "https://freetokens.fyi/channels/openrouter"
+          }
         ],
         "anthropic_base_url": "https://openrouter.ai/api",
         "codex": {
@@ -449,7 +450,7 @@
           "source": "https://openrouter.ai/docs/cookbook/coding-agents/codex-cli",
           "quote": "Configure Codex for OpenRouter"
         },
-        "note": "Use IDs with the :free suffix; their input and output prices are zero. openrouter/free chooses a free model automatically. LiquidAI advises against agentic coding with the listed LFM models. For Claude Code, set ANTHROPIC_BASE_URL=https://openrouter.ai/api, leave ANTHROPIC_API_KEY empty and use a :free ID as ANTHROPIC_MODEL."
+        "note": "Use IDs with the :free suffix; their input and output prices are zero. openrouter/free chooses a free model automatically. LiquidAI advises against agentic coding with the listed LFM models. For Claude Code, leave ANTHROPIC_API_KEY empty and use a :free ID as ANTHROPIC_MODEL."
       },
       "data_use": {
         "trains": "opt-out",
@@ -487,8 +488,7 @@
           "gemma-4-26b-a4b",
           "nemotron-3.5-lightning",
           "nemotron-3-nano-omni",
-          "nemotron-3.5-super-vl-120b-a12b",
-          "particle-1"
+          "nemotron-3.5-super-vl-120b-a12b"
         ],
         "ids": [
           "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -500,7 +500,7 @@
           "nvidia/nemotron-3.5-super-vl:free",
           "recursive/flint-v1.1:free",
           "liquid/lfm-3-1.7b:free",
-          "particle-ai/particle-1:free"
+          "meta/muse-ember-1.1:free"
         ],
         "what": "One API key for a rotating set of :free model variants, open-weight and stealth models among them",
         "limits": "50 requests/day; 20 requests/minute per account\n\n1,000 requests/day per account (with at least 9 credits purchased all-time)\n\nOpenRouter's FAQ says its free models \"have low rate limits\" and \"are usually not suitable for production use\", and its limits page warns that a negative credit balance can produce errors \"including for free models\" and that a 429 can come from the upstream provider rather than the platform (read 2026-09-27). The docs define the daily counter as \"Free-model requests recorded so far in the current UTC day\".",
@@ -512,8 +512,7 @@
           "gemma-4-26b-a4b": "",
           "nemotron-3.5-lightning": "",
           "nemotron-3-nano-omni": "",
-          "nemotron-3.5-super-vl-120b-a12b": "",
-          "particle-1": ""
+          "nemotron-3.5-super-vl-120b-a12b": ""
         },
         "section": {
           "id": "aggregator"
@@ -1713,10 +1712,8 @@
       "url": "https://kilo.ai",
       "source_urls": [
         "https://kilo.ai/pricing",
-        "https://api.kilo.ai/api/gateway/models",
         "https://kilo.ai/docs/gateway/authentication",
         "https://kilocode.ai",
-        "https://huggingface.co/LiquidAI/LFM3-1.7B",
         "https://openrouter.ai/docs/cookbook/get-started/free-models-router-playground"
       ],
       "card_required": false,
@@ -1751,16 +1748,8 @@
           "aa_auto": false
         },
         {
-          "family": "ernie-5.5-flash-preview",
-          "aa_auto": false
-        },
-        {
           "family": "nemotron-3-nano-omni",
           "aa_model": "nemotron-3-nano-omni-30b-a3b"
-        },
-        {
-          "family": "particle-1",
-          "aa_auto": false
         }
       ],
       "api": {
@@ -1776,10 +1765,8 @@
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "stealth/glyph-cluster",
           "nvidia/nemotron-3.5-super-vl:free",
-          "liquid/lfm-3-1.7b:free",
-          "baidu/ernie-5.5-flash-preview:free",
-          "particle-ai/particle-1:free",
-          "recursive/flint-v1.1:free"
+          "recursive/flint-v1.1:free",
+          "meta/muse-ember-1.1:free"
         ],
         "model_bindings": {
           "nvidia/nemotron-3.5-super-vl:free": {
@@ -1801,24 +1788,9 @@
           }
         },
         "model_limits": {
-          "liquid/lfm-3-1.7b:free": {
-            "context_tokens": 262144,
-            "output_tokens": 8192,
-            "source": "https://api.kilo.ai/api/gateway/models"
-          },
-          "baidu/ernie-5.5-flash-preview:free": {
-            "context_tokens": 1024000,
-            "output_tokens": 921600,
-            "source": "https://api.kilo.ai/api/gateway/models"
-          },
           "apodex/apodex-1.1-mini:free": {
             "context_tokens": 262144,
             "output_tokens": 235929,
-            "source": "https://api.kilo.ai/api/gateway/models"
-          },
-          "particle-ai/particle-1:free": {
-            "context_tokens": 1048576,
-            "output_tokens": 943718,
             "source": "https://api.kilo.ai/api/gateway/models"
           },
           "recursive/flint-v1.1:free": {
@@ -1835,18 +1807,25 @@
           "thinkingmachines/inkling:free",
           "thinkingmachines/inkling-2-small:free",
           "nvidia/nemotron-3.5-lightning-free",
-          "apodex/apodex-1.1-mini:free"
+          "apodex/apodex-1.1-mini:free",
+          "scaledown/toolcall:free"
         ],
         "no_family_ids": [
           "kilo-auto/free",
-          "stealth/glyph-cluster",
-          "liquid/lfm-3-1.7b:free"
+          "stealth/glyph-cluster"
+        ],
+        "free_since": [
+          {
+            "id": "meta/muse-ember-1.1:free",
+            "on": "2026-12-09",
+            "source": "https://freetokens.fyi/channels/kilo-code"
+          }
         ],
         "refuses_bearer": true,
         "codex": {
           "base_url": "https://api.kilo.ai/api/gateway"
         },
-        "note": "Use free IDs without a key; metered IDs require sign-in. kilo-auto/free and openrouter/free choose a free model automatically. LiquidAI advises against agentic coding with the listed LFM models. Beam 1.0 Contributor has separate terms. “Reflection may use prompts and outputs to improve its models.”"
+        "note": "Use free IDs without a key; metered IDs require sign-in. kilo-auto/free and openrouter/free choose a free model automatically. Beam 1.0 Contributor has separate terms. “Reflection may use prompts and outputs to improve its models.”"
       },
       "data_use": {
         "trains": "yes",
@@ -1894,9 +1873,7 @@
           "nemotron-3.5-lightning",
           "nemotron-3-nano-omni",
           "nemotron-3.5-super-vl-120b-a12b",
-          "ernie-5.5-flash-preview",
-          "beam-1.0",
-          "particle-1"
+          "beam-1.0"
         ],
         "ids": [
           "openrouter/free",
@@ -1906,10 +1883,8 @@
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "stealth/glyph-cluster",
           "nvidia/nemotron-3.5-super-vl:free",
-          "liquid/lfm-3-1.7b:free",
-          "baidu/ernie-5.5-flash-preview:free",
-          "particle-ai/particle-1:free",
-          "recursive/flint-v1.1:free"
+          "recursive/flint-v1.1:free",
+          "meta/muse-ember-1.1:free"
         ],
         "what": "Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models",
         "limits": "200 requests/hour per IP\n\nThe free-model lineup rotates. Auto Free routes over the free models in the catalog's autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.",
@@ -1920,9 +1895,7 @@
           "nemotron-3.5-lightning": "",
           "nemotron-3-nano-omni": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "ernie-5.5-flash-preview": "",
-          "beam-1.0": "",
-          "particle-1": ""
+          "beam-1.0": ""
         },
         "section": {
           "id": "agent-cli"
@@ -5024,12 +4997,12 @@
         "https://vercel.com/changelog/reflection-ai-beam-now-available-on-ai-gateway-for-free",
         "https://vercel.com/ai-gateway/models/beam",
         "https://vercel.com/ai-gateway/models/beam-contributor",
-        "https://vercel.com/changelog/tinsel-alpha-is-now-available-in-stealth-for-free-on-ai-gateway",
         "https://reflection.ai/legal/terms-of-service",
         "https://reflection.ai/legal/privacy-policy",
         "https://vercel.com/changelog/minimax-m3-1-flash-now-available-on-ai-gateway-for-free",
         "https://vercel.com/ai-gateway/models/ampersand-v0.1",
-        "https://vercel.com/ai-gateway/models/flint-v1.1"
+        "https://vercel.com/ai-gateway/models/flint-v1.1",
+        "https://vercel.com/ai-gateway/models/subquadratic/subq-savant-1.4"
       ],
       "card_required": true,
       "offering": "OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes",
@@ -5070,6 +5043,10 @@
         },
         {
           "family": "laguna-s-2.1"
+        },
+        {
+          "family": "muse-ember-1.1",
+          "aa_auto": false
         }
       ],
       "api": {
@@ -5081,8 +5058,9 @@
           "nvidia/nemotron-3.5-lightning-free",
           "poolside/laguna-s-2.1-free",
           "stealth/glyph-cluster",
-          "stealth/tinsel-alpha",
-          "recursive/flint-v1.1"
+          "recursive/flint-v1.1",
+          "meta/muse-ember-1.1",
+          "subquadratic/subq-savant-1.4"
         ],
         "model_bindings": {
           "reflection/beam-contributor": {
@@ -5090,6 +5068,12 @@
             "source": "https://ai-gateway.vercel.sh/v1/models",
             "quote": "Beam 1.0 Contributor",
             "read": "catalog"
+          }
+        },
+        "model_access": {
+          "meta/muse-ember-1.1": {
+            "source": "https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free",
+            "until": "2026-12-15"
           }
         },
         "ignored_ids": [
@@ -5109,8 +5093,14 @@
           "parallel/parallel-decisions-fast"
         ],
         "no_family_ids": [
-          "stealth/glyph-cluster",
-          "stealth/tinsel-alpha"
+          "stealth/glyph-cluster"
+        ],
+        "free_since": [
+          {
+            "id": "subquadratic/subq-savant-1.4",
+            "on": "2026-12-11",
+            "source": "https://ai-gateway.vercel.sh/v1/models"
+          }
         ],
         "anthropic_base_url": "https://ai-gateway.vercel.sh",
         "codex": {
@@ -5118,7 +5108,7 @@
           "source": "https://vercel.com/docs/ai-gateway/coding-agents/openai-codex",
           "quote": "Point Codex at its own compatibility endpoint"
         },
-        "note": "Use the IDs listed here. Catalog pricing can depend on the provider and change after a promotion. For Claude Code, leave ANTHROPIC_API_KEY empty when using the Anthropic-format base above. Laguna Free is absent from the API catalog despite its zero-price model page, so availability is unconfirmed. “Tinsel Alpha does not support Zero Data Retention.”"
+        "note": "Use the IDs listed here. Catalog pricing can depend on the provider and change after a promotion. For Claude Code, leave ANTHROPIC_API_KEY empty when using the Anthropic-format base above. Laguna Free is absent from the API catalog despite its zero-price model page, so availability is unconfirmed. For Muse Ember, “standard billing begins automatically” after the promotion. Its catalog prices web search separately."
       },
       "data_use": {
         "trains": "opt-out",
@@ -5153,14 +5143,16 @@
         "models": [
           "laguna-s-2.1",
           "nemotron-3.5-lightning",
-          "beam-1.0"
+          "beam-1.0",
+          "muse-ember-1.1"
         ],
         "ids": [
           "nvidia/nemotron-3.5-lightning-free",
           "poolside/laguna-s-2.1-free",
           "stealth/glyph-cluster",
-          "stealth/tinsel-alpha",
-          "recursive/flint-v1.1"
+          "recursive/flint-v1.1",
+          "meta/muse-ember-1.1",
+          "subquadratic/subq-savant-1.4"
         ],
         "what": "OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes",
         "limits": "Gateway credit: $5/month per team\n\nFree credit rate limits: Requests allowance: amount not published (period not published); scope not published (Limits apply per model.)\n\nA team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Credit spends at provider list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, \"Every request needs one, including BYOK requests.\" The Beam launch offer has ended. Vercel lists a separate zero-priced Beam Contributor route under terms that say “Reflection may use prompts and outputs to improve its models.”",
@@ -5169,7 +5161,8 @@
         "modelAccess": {
           "laguna-s-2.1": "",
           "nemotron-3.5-lightning": "",
-          "beam-1.0": ""
+          "beam-1.0": "",
+          "muse-ember-1.1": "until 2026-12-15"
         },
         "section": {
           "id": "aggregator"
@@ -5177,6 +5170,23 @@
         "flags": [
           "claude"
         ]
+      },
+      "access_labels": {
+        "offer": "",
+        "models": {
+          "laguna-s-2.1": "",
+          "nemotron-3.5-lightning": "",
+          "beam-1.0": "",
+          "muse-ember-1.1": "until 2026-12-15"
+        },
+        "ids": {
+          "nvidia/nemotron-3.5-lightning-free": "",
+          "poolside/laguna-s-2.1-free": "",
+          "stealth/glyph-cluster": "",
+          "recursive/flint-v1.1": "",
+          "meta/muse-ember-1.1": "free until 2026-12-15 UTC",
+          "subquadratic/subq-savant-1.4": ""
+        }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/"
     },
@@ -12991,6 +13001,97 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/blue-claw/"
     },
     {
+      "id": "abliterator-ai",
+      "name": "Abliterator.ai",
+      "category": "trial",
+      "url": "https://abliterator.ai",
+      "source_urls": [
+        "https://abliterator.ai/free-uncensored-llm-api",
+        "https://abliterator.ai/docs/usage-and-billing",
+        "https://abliterator.ai/uncensored-model-for-claude-code",
+        "https://abliterator.ai/privacy"
+      ],
+      "card_required": false,
+      "offering": "One-time inference credit for eligible new Google sign-ups, with Chat Completions and Messages endpoints.",
+      "limits": "$5 once per person\n\nThe credit “expires 24 hours after it is granted.” The provider issues “a limited number each day.” Email-code registration creates an account without the credit. Confirm the credit in Account before using the API. Requests use the model’s listed token prices.",
+      "quotas": [
+        {
+          "amount": 5.0,
+          "unit": "USD",
+          "period": "one-time",
+          "scope": "person",
+          "source": "https://abliterator.ai/keys",
+          "quote": "Sign up with Google and get $5 of free credit"
+        }
+      ],
+      "free_part": "sum",
+      "models": [],
+      "api": {
+        "base_url": "https://abliterator.ai/v1",
+        "key_url": "https://abliterator.ai/keys",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "deepseek-v4.1-flash-abliterated",
+          "kimi-k3.1-pro-abliterated"
+        ],
+        "anthropic_base_url": "https://abliterator.ai",
+        "note": ""
+      },
+      "data_use": {
+        "trains": "no",
+        "quote": "We do not train models on your Input or Output.",
+        "url": "https://abliterator.ai/terms"
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-12",
+        "source": "https://abliterator.ai/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://abliterator.ai/keys",
+        "keywords": [
+          "Sign up with Google to get the welcome credit"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "catalog": "https://abliterator.ai/v1/models",
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-12",
+      "last_verified": "2026-12-12",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 114,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "Abliterator.ai",
+        "models": [],
+        "ids": [
+          "deepseek-v4.1-flash-abliterated",
+          "kimi-k3.1-pro-abliterated"
+        ],
+        "what": "One-time inference credit for eligible new Google sign-ups, with Chat Completions and Messages endpoints.",
+        "limits": "$5 once per person\n\nThe credit “expires 24 hours after it is granted.” The provider issues “a limited number each day.” Email-code registration creates an account without the credit. Confirm the credit in Account before using the API. Requests use the model’s listed token prices.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "trial"
+        },
+        "flags": [
+          "nocard",
+          "claude"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/abliterator-ai/"
+    },
+    {
       "id": "abliteration-ai",
       "name": "abliteration.ai",
       "category": "trial",
@@ -20167,27 +20268,23 @@
       ],
       "card_required": false,
       "offering": "Keyless OpenAI-compatible chat and tools",
-      "limits": "30 requests/minute; 300 requests/hour per IP\n\nBoth IP limits apply across the free lane. The gateway can substitute another free model when an upstream is unavailable. Check the response model even when X-Fallback-Model is absent. Paid models use a separate x402 payment flow.",
+      "limits": "10 requests/minute; 100 requests/hour per IP\n\nBoth IP limits apply across the free lane. The gateway can substitute another free model when an upstream is unavailable. Check the response model even when X-Fallback-Model is absent. Paid models use a separate x402 payment flow.",
       "quotas": [
         {
-          "amount": 30.0,
+          "amount": 10.0,
           "unit": "requests",
           "period": "minute",
           "scope": "ip",
           "source": "https://blockrun.ai/docs/api-reference/rate-limits",
-          "quote": "30 req / minute and 300 req / hour per IP",
-          "value_phrase": "30 req / minute",
-          "reviewed_on": "2026-11-19"
+          "quote": "10 requests per minute (burst)"
         },
         {
-          "amount": 300.0,
+          "amount": 100.0,
           "unit": "requests",
           "period": "hour",
           "scope": "ip",
           "source": "https://blockrun.ai/docs/api-reference/rate-limits",
-          "quote": "30 req / minute and 300 req / hour per IP",
-          "value_phrase": "300 req / hour",
-          "reviewed_on": "2026-11-19"
+          "quote": "100 requests per hour (sustained)"
         }
       ],
       "free_part": "models",
@@ -20207,7 +20304,9 @@
           "nvidia/nemotron-3.5-lightning",
           "nvidia/nemotron-3-ultra-550b",
           "cohere/north-mini-code",
-          "nvidia/minimax-m3.1-flash"
+          "nvidia/minimax-m3.1-flash",
+          "stepfun/step-5-preview",
+          "thinkingmachines/inkling-2-small"
         ],
         "note": "Use the listed IDs against the BlockRun base URL. The response names the model that handled the request. A 429 can signal an IP limit or exhausted upstream capacity. Follow Retry-After."
       },
@@ -20247,7 +20346,7 @@
           "poolside/laguna-xs-2.1"
         ],
         "what": "Keyless OpenAI-compatible chat and tools",
-        "limits": "30 requests/minute; 300 requests/hour per IP\n\nBoth IP limits apply across the free lane. The gateway can substitute another free model when an upstream is unavailable. Check the response model even when X-Fallback-Model is absent. Paid models use a separate x402 payment flow.",
+        "limits": "10 requests/minute; 100 requests/hour per IP\n\nBoth IP limits apply across the free lane. The gateway can substitute another free model when an upstream is unavailable. Check the response model even when X-Fallback-Model is absent. Paid models use a separate x402 payment flow.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -23014,6 +23113,7 @@
       "tencent-tokenhub",
       "siliconflow-cn",
       "liquid-inference",
+      "abliterator-ai",
       "uncensoredlabs",
       "iflytek-spark",
       "together-ai"
@@ -23094,6 +23194,7 @@
       "tencent-tokenhub",
       "siliconflow-cn",
       "liquid-inference",
+      "abliterator-ai",
       "uncensoredlabs",
       "iflytek-spark",
       "together-ai"
@@ -23122,7 +23223,8 @@
       "standardcompute",
       "modelscope",
       "tencent-tokenhub",
-      "siliconflow-cn"
+      "siliconflow-cn",
+      "abliterator-ai"
     ],
     "litellm": [
       "google-ai-studio",
@@ -23199,6 +23301,7 @@
       "tencent-tokenhub",
       "siliconflow-cn",
       "liquid-inference",
+      "abliterator-ai",
       "uncensoredlabs",
       "iflytek-spark",
       "together-ai"
@@ -23562,7 +23665,6 @@
     {
       "family": "ernie-5.5-flash-preview",
       "rows": [
-        "kilo-code",
         "aihubmix"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/ernie-5.5-flash-preview/"
@@ -23945,6 +24047,13 @@
       ]
     },
     {
+      "family": "muse-ember-1.1",
+      "rows": [
+        "vercel-ai-gateway"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/"
+    },
+    {
       "family": "nemotron-3-nano-omni",
       "rows": [
         "openrouter-free",
@@ -23965,8 +24074,6 @@
     {
       "family": "particle-1",
       "rows": [
-        "openrouter-free",
-        "kilo-code",
         "aihubmix"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/particle-1/"
@@ -25556,7 +25663,7 @@
       "checked_on": "2026-09-12",
       "reason": "The one text-LLM row of pacocartones/free-llm-api-hub left without a verdict here, because nothing under the domain answers. clarifai.com and www.clarifai.com time out on 443 and on 80 alike — from this network on 2026-09-05, 2026-09-11 and 2026-09-12, and from a GitHub runner on 2026-09-12, which is what takes a local block off the table — while api.clarifai.com, docs.clarifai.com, status.clarifai.com and portal.clarifai.com every one answer NXDOMAIN on Google's public resolver. The domain's nameservers are dns1 and dns2 at registrar-servers.com, the registrar's own default pair, and www resolves into static.rcn.com. A platform whose API subdomain does not exist in DNS cannot be verified to offer anything, which is the rule that settled Coze and Morph LLM. It is here and not on the blocklist because none of this is a verdict on the company.",
       "reopen_if": "clarifai.com or api.clarifai.com answers an ordinary HTTP client again, and the page it serves states the free tier.",
-      "current": true
+      "current": false
     },
     {
       "domains": [

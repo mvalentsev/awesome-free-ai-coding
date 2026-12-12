@@ -3,7 +3,7 @@ layout: default
 title: 'muse-glimmer-30b free: 1 provider, limits and ids, provider probes 2026-12-10'
 description: muse-glimmer-30b is served free by NVIDIA NIM (build.nvidia.com). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/muse-glimmer-30b/
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-12
 crumb: muse-glimmer-30b
 ---
 
@@ -42,6 +42,10 @@ No card, but an API key requires an NVIDIA Developer Program account and phone v
 - [Routeway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/routeway/) — listed 2026-09-14 to 2026-12-11
 - [Requesty](https://mvalentsev.github.io/awesome-free-ai-coding/providers/requesty/) — listed 2026-09-17 to 2026-12-11
 - [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) — listed 2026-11-17 to 2026-11-23
+
+## Related models
+
+- [`muse-ember-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/) — free at Vercel AI Gateway (until 2026-12-15)
 
 ---
 

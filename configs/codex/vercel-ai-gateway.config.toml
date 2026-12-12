@@ -18,6 +18,8 @@
 # page,
 # https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/
 # — codex -p vercel-ai-gateway -m <id> takes another.
+# meta/muse-ember-1.1: free until 2026-12-15 UTC;
+# https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free
 model = "nvidia/nemotron-3.5-lightning-free"
 model_provider = "vercel-ai-gateway"
 # The same three settings in every Codex profile here, so the request Codex
