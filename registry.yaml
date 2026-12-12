@@ -1486,7 +1486,7 @@ entries:
   - https://build.nvidia.com/minimaxai/minimax-m3.1-flash
   - https://build.nvidia.com/nvidia/nemotron-3.5-bolt-e4b
   - https://build.nvidia.com/z-ai/glm-5-3
-  - https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b
+  - https://build.nvidia.com/meta/llama-3.2-90b-vision-instruct
   - https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b/modelcard
   card_required: false
   offering: Free endpoints for the models build.nvidia.com marks "Free Endpoint",
@@ -1499,23 +1499,21 @@ entries:
     establish working inference. Model pages identify available and deprecated endpoints;
     copy current IDs from the catalog.
   quotas:
-  - amount: 40.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: account
     label: Published ceiling
     source: https://build.nvidia.com/explore/discover
     quote: Up to 40 RPM
-    value_phrase: Up to 40 RPM
     reviewed_on: '2026-10-29'
-  - amount: 10000.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account
     label: Published ceiling
     source: https://build.nvidia.com/explore/discover
     quote: 10,000 requests per day
-    value_phrase: 10,000 requests per day
     reviewed_on: '2026-10-29'
   free_part: models
   models:
@@ -1535,7 +1533,6 @@ entries:
   - family: nemotron-3-nano-omni
     aa_model: nemotron-3-nano-omni-30b-a3b
   - family: diffusiongemma
-  - family: llama-3.2-90b-vision
   - family: llama-3.2-11b-vision
   - family: deepseek-v4.1-flash
     aa_model: deepseek-v4-1-flash
@@ -1562,7 +1559,6 @@ entries:
     - openai/gpt-oss-20b
     - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
     - google/diffusiongemma-26b-a4b-it
-    - meta/llama-3.2-90b-vision-instruct
     - meta/llama-3.2-11b-vision-instruct
     - nvidia/nemotron-3.5-super-vl-120b-a12b
     - stepfun-ai/step-5-preview
@@ -1576,6 +1572,11 @@ entries:
         quote: 'Preview of StepFun''s Step 5: ~600B-total / 27B-active multimodal
           MoE (text and image in, text out) with 1M context, reasoning and tool calling,
           served in NVFP4.'
+    model_access:
+      mistralai/mistral-large-4-1t-a52b:
+        source: https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b
+        until_time_quote: This API will be deprecated on 12/14/2026 and shut down
+          on 12/15/2026 at 1:00 AM PST (09:00 UTC).
     ignored_ids:
     - nvidia/nemotron-3-embed-1b
     - nvidia/nemotron-3.5-content-safety
@@ -1586,10 +1587,12 @@ entries:
     - nvidia/ising-calibration-1.5-31b
     - nvidia/nemotron-3.5-embed-1b
     - nvidia/nemotron-3.5-embed-8b
+    - meta/llama-3.2-90b-vision-instruct
     note: Use available chat endpoints marked Free Endpoint. /v1/models also lists
       older IDs without a free mark, so catalog membership alone does not establish
-      free access. DiffusionGemma and both Llama3.2 Vision IDs are absent from the
-      current API and NGC lists; their hosted availability is unconfirmed.
+      free access. NVIDIA's hosted Llama 3.2 90B Vision endpoint has ended. The DiffusionGemma
+      and Llama 3.2 11B Vision IDs are absent from the current API and NGC lists;
+      their hosted availability is unconfirmed.
   data_use:
     trains: 'yes'
     quote: Your input and output will be recorded to provide you with this trial experience
@@ -2561,14 +2564,13 @@ entries:
     ended. Vercel lists a separate zero-priced Beam Contributor route under terms
     that say “Reflection may use prompts and outputs to improve its models.”
   quotas:
-  - amount: 5.0
+  - amount_from_quote: true
     unit: USD
     period: month
     scope: team
     label: Gateway credit
     source: https://vercel.com/docs/ai-gateway/pricing
     quote: $5/month included
-    value_phrase: $5/month included
     reviewed_on: '2026-10-06'
   - unit: requests
     scope: unspecified
@@ -2606,7 +2608,9 @@ entries:
     model_access:
       meta/muse-ember-1.1:
         source: https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free
-        until: '2026-12-15'
+        until_date_quote: Requests to meta/muse-ember-1.1 are free through Tuesday,
+          December 15, after which standard billing begins automatically.
+        until_year: 2026
     ignored_ids:
     - liquid/d1
     - convaiinnovations/laya
@@ -2635,9 +2639,9 @@ entries:
     note: Use the IDs listed here. Catalog pricing can depend on the provider and
       change after a promotion. For Claude Code, leave ANTHROPIC_API_KEY empty when
       using the Anthropic-format base above. Laguna Free is absent from the API catalog
-      despite its zero-price model page, so availability is unconfirmed. For Muse
-      Ember, “standard billing begins automatically” after the promotion. Its catalog
-      prices web search separately.
+      despite its zero-price model page, so availability is unconfirmed. Standard
+      billing starts after the Muse Ember promotion. Its catalog prices web search
+      separately.
   data_use:
     trains: opt-out
     quote: By default, AI Gateway does not route based on the training data policy

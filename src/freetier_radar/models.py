@@ -790,6 +790,7 @@ class FreeAccess(BaseModel):
     balance_quote: str = Field(default="", max_length=SOURCE_TEXT_LIMIT, exclude_if=lambda v: not v)
     until: datetime | date | None = None
     until_date_quote: str = Field(default="", max_length=SOURCE_TEXT_LIMIT, exclude_if=lambda v: not v)
+    until_year: int | None = Field(default=None, ge=1, le=9999, strict=True)
     until_time_quote: str = Field(default="", max_length=SOURCE_TEXT_LIMIT, exclude_if=lambda v: not v)
 
     @field_validator("source")
@@ -834,15 +835,19 @@ class FreeAccess(BaseModel):
     def _quoted_deadline(self) -> tuple[str, datetime | date] | None:
         if self.until_date_quote and self.until_time_quote:
             raise ValueError("a free deadline needs one source quote")
+        if self.until_year is not None and not self.until_date_quote:
+            raise ValueError("until_year needs an until_date_quote without a year")
         if self.until_time_quote:
             value = quoted_time_deadline(self.until_time_quote)
             if value is None:
-                raise ValueError("until_time_quote needs a complete source fragment ending "
-                                 "in one date, 24-hour time and zone")
+                raise ValueError("until_time_quote needs a quoted date, time and supported zone")
             return "until_time_quote", value
         if self.until_date_quote:
-            value = quoted_utc_deadline(self.until_date_quote)
+            value = (quoted_utc_deadline(self.until_date_quote) if self.until_year is None
+                     else quoted_through_day(self.until_date_quote, self.until_year))
             if value is None:
+                if self.until_year is not None:
+                    raise ValueError("until_year needs an inclusive 'free through' quote with a month and day")
                 raise ValueError("until_date_quote needs a complete source fragment ending "
                                  "in one UTC date without a time")
             return "until_date_quote", value
@@ -1833,14 +1838,48 @@ def quoted_utc_deadline(quote: str, *, require_through: bool = False) -> date | 
     return None
 
 
-# TRT is Türkiye's UTC+03:00 time. Require the zone and clock in the quote.
-_DEADLINE_ZONES = {"UTC": timezone.utc, "TRT": timezone(timedelta(hours=3))}
+def quoted_through_day(quote: str, year: int) -> date | None:
+    """Use a reviewed announcement year for an inclusive day without a clock."""
+    text = ' '.join(quote.split())
+    if '…' in text or '...' in text or text.lower().count('free through ') != 1:
+        return None
+    match = re.search(r"\bfree through (?:(?P<weekday>[a-z]+), )?(?P<day>[a-z]+ \d{1,2})"
+                      r"(?:, after which [a-z ,'-]+)?[.!]?$", text, re.I)
+    if match is None:
+        return None
+    value = announcement_date(f'{match["day"]} {year:04d}')
+    if value is None or value == date.max:
+        return None
+    if match['weekday'] and value.strftime('%A').lower() != match['weekday'].lower():
+        return None
+    return value
+
+
+# Abbreviations in vendor deadline quotes carry these fixed offsets.
+_DEADLINE_ZONES = {"UTC": timezone.utc, "TRT": timezone(timedelta(hours=3)),
+                   "PST": timezone(timedelta(hours=-8)), "PDT": timezone(timedelta(hours=-7))}
+
+
+def quoted_shutdown_time(text: str) -> datetime | None:
+    match = re.search(r'\bshut down on (?P<date>\d{1,2}/\d{1,2}/\d{4}) at '
+                      r'(?P<clock>\d{1,2}:\d{2} [AP]M) (?P<zone>P[SD]T) '
+                      r'\((?P<utc>\d{2}:\d{2}) UTC\)[.!]?$', text)
+    if match is None:
+        return None
+    try:
+        local = datetime.strptime(f'{match["date"]} {match["clock"]}', '%m/%d/%Y %I:%M %p')
+        utc = local.replace(tzinfo=_DEADLINE_ZONES[match['zone']]).astimezone(timezone.utc)
+    except (ValueError, OverflowError):
+        return None
+    return utc if utc.strftime('%H:%M') == match['utc'] else None
 
 
 def quoted_time_deadline(quote: str) -> datetime | None:
     text = " ".join(quote.split())
+    if "…" in text or "..." in text:
+        return None
     clock = re.search(r"(?: at |,? )([0-9]{2}):([0-9]{2}) (?:\(([A-Z]+)\)|([A-Z]+))[.!]?$", text)
-    if clock and "…" not in quote and "..." not in quote:
+    if clock:
         day_text = text[:clock.start()]
         if any(match.end() == len(day_text) for match in _ANNOUNCEMENT_DATE.finditer(day_text)):
             day = announcement_date(day_text)
@@ -1849,7 +1888,7 @@ def quoted_time_deadline(quote: str) -> datetime | None:
             valid_clock = hour < 24 and minute < 60 or (hour, minute) == (24, 0)
             if day is not None and zone is not None and valid_clock and (day != date.max or hour < 24):
                 return datetime.combine(day, time.min, zone) + timedelta(hours=hour, minutes=minute)
-    return None
+    return quoted_shutdown_time(text)
 
 
 class AvailabilityNotice(BaseModel):

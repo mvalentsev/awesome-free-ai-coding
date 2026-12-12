@@ -725,10 +725,20 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           lambda root: ('until_date_quote', 'until')
           if {'until_date_quote', 'until'} <= FreeAccess.model_fields.keys() else (),
           "models.FreeAccess and Entry.page_probe_keywords; HTTP and expiry regression in tests/test_free_access.py"),
+    Claim("CONTRIBUTING.md", r'in `(until_year)` and quote the full deadline wording in `(until_date_quote)`',
+          lambda root: ('until_year', 'until_date_quote')
+          if {'until_year', 'until_date_quote'} <= FreeAccess.model_fields.keys() else (),
+          "models.FreeAccess and quoted_through_day; weekday, HTTP drift and expiry checks in tests/test_free_access.py"),
     Claim("CONTRIBUTING.md", r'`(until_time_quote)` supplies `(until)` for a source with an explicit date',
           lambda root: ('until_time_quote', 'until')
           if {'until_time_quote', 'until'} <= FreeAccess.model_fields.keys() else (),
           "models.FreeAccess and quotes.access_quotes; catalog probe and expiry regression in tests/test_free_access.py"),
+    Claim("CONTRIBUTING.md", r'a shutdown\s+notice with matching Pacific and (UTC) times',
+          lambda root: ("UTC",) if FreeAccess.model_validate({
+              "source": "https://example.com/models/preview",
+              "until_time_quote": "This API will shut down on 10/6/2026 at 1:00 AM PDT (08:00 UTC).",
+          }).until.isoformat() == "2026-10-06T08:00:00+00:00" else (),
+          "models.quoted_shutdown_time; matched and contradictory clocks in tests/test_free_access.py"),
     Claim("CONTRIBUTING.md", r"For a minimum account balance, use `(minimum_balance_usd)` with a `(balance_quote)`",
           lambda root: tuple(key for key in FreeAccess.model_fields
                              if key in ('minimum_balance_usd', 'balance_quote')),

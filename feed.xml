@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-12T09:56:33Z</updated>
+  <updated>2026-12-12T21:10:46Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/nvidia-nim/20261212T211046Z</id>
+    <title>Free models changed: NVIDIA NIM (build.nvidia.com)</title>
+    <link rel="alternate" href="https://build.nvidia.com"/>
+    <updated>2026-12-12T21:10:46Z</updated>
+    <summary type="text">dropped llama-3.2-90b-vision · free models: glm-5.3-flash, nemotron-3-ultra, laguna-xs-2.1, muse-glimmer-30b, nemotron-3.5-lightning, gemma-4-31b, gpt-oss-20b, nemotron-3-nano-omni, diffusiongemma, llama-3.2-11b-vision, deepseek-v4.1-flash, nemotron-3.5-super-vl-120b-a12b, step-5-preview-600b-a27b, minimax-m3.1-flash, nemotron-3.5-bolt-e4b</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/abliterator-ai/20261212T095633Z</id>
     <title>Added: Abliterator.ai</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://antigravity.google"/>
     <updated>2026-12-01T00:20:29Z</updated>
     <summary type="text">dropped claude-opus-4.6, claude-sonnet-4.6, gemini-3.8-flash, gpt-oss-120b</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/arli-ai/20261130T170942Z</id>
-    <title>Archived: Arli AI</title>
-    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/arli-ai/"/>
-    <updated>2026-11-30T17:09:42Z</updated>
-    <summary type="text">3 failed probes in a row, last passed 2026-11-19</summary>
   </entry>
 </feed>

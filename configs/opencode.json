@@ -201,9 +201,6 @@
         "google/diffusiongemma-26b-a4b-it": {
           "name": "google/diffusiongemma-26b-a4b-it"
         },
-        "meta/llama-3.2-90b-vision-instruct": {
-          "name": "meta/llama-3.2-90b-vision-instruct"
-        },
         "meta/llama-3.2-11b-vision-instruct": {
           "name": "meta/llama-3.2-11b-vision-instruct"
         },
@@ -220,7 +217,7 @@
           "name": "nvidia/nemotron-3.5-bolt-e4b"
         },
         "mistralai/mistral-large-4-1t-a52b": {
-          "name": "mistralai/mistral-large-4-1t-a52b"
+          "name": "mistralai/mistral-large-4-1t-a52b (until 2026-12-15)"
         }
       }
     },

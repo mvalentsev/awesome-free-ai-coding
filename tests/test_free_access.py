@@ -69,6 +69,11 @@ def test_detailed_access_labels_preserve_the_exact_deadline_precision():
     {"source": PAID["source"], "until_date_quote": "Free until Oct 6, 2026 9 AM UTC"},
     {"source": PAID["source"], "until_time_quote": "Free until 6 October 2026, 24:01 (TRT)"},
     {"source": PAID["source"], "until_time_quote": "Free until 6 October 2026, 23:59 (XYZ)"},
+    {"source": PAID["source"], "until_time_quote": "This API will shut down on 10/6/2026 at 1:00 AM PST (08:00 UTC)."},
+    {"source": PAID["source"], "until_year": 2026, "until": '2026-10-06'},
+    {"source": PAID["source"], "until_year": 2026, "until_date_quote": "Free through Monday, October 6."},
+    {"source": PAID["source"], "until_year": 2026, "until_date_quote": "Free through Tuesday, October 6 at noon."},
+    {"source": PAID["source"], "until_year": 2026, "until_date_quote": "Free through Tuesday, October 6, 2026."},
     {"source": PAID["source"], "until": "2026-10-07", "until_date_quote": "Free until Oct 6, 2026 (UTC)"},
     {"source": PAID["source"], "balance_quote": "Free above both $10 and $20"},
 ])
@@ -137,6 +142,49 @@ def test_published_utc_deadline_drives_the_probe_and_expiry(tmp_path):
     assert check_content(moved, ended) is None
     assert (field, quote) not in row_quotes(ended)
     assert build_index([row], DAY)['entries'][0]['api']['model_access']['preview']['until'] == '2026-10-06'
+    save_registry(path, [ended])
+    assert load_registry(path)[0].api.model_access['preview'].source == source
+
+
+@pytest.mark.asyncio
+async def test_year_from_announcement_binds_the_catalog_deadline(tmp_path):
+    from freetier_radar.models import expire_entries
+    from freetier_radar.prober import ProbeStatus, probe_entry
+
+    source = 'https://vendor.example/promo'
+    quote = 'Requests to preview are free through Tuesday, October 6, after which standard billing begins automatically.'
+    row = entry(api={'base_url': 'https://vendor.example/v1', 'model_ids': ['steady', 'preview'],
+                     'model_access': {'preview': {'source': source, 'until_date_quote': quote,
+                                                  'until_year': 2026}}})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [row])
+    stored = path.read_text()
+    assert 'until:' not in stored and stored.count(source) == 1
+    [row] = load_registry(path)
+    assert row.api.model_access['preview'].until == date(2026, 10, 6)
+    assert 'free until 2026-10-06 UTC' in build_provider_page(row, [], DAY)
+
+    async def probe(entry, announcement):
+        def serve(request):
+            if str(request.url) == source:
+                return httpx.Response(200, text=f'<p>{announcement}</p>')
+            assert request.url.path == '/v1/models'
+            return httpx.Response(200, json={'data': [
+                {'id': model_id, 'pricing': {'prompt': '0', 'completion': '0'}}
+                for model_id in row.api.model_ids]})
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(serve)) as client:
+            return await probe_entry(client, entry, backoff=0, today=DAY)
+
+    assert (await probe(row, quote)).status is ProbeStatus.PASS
+    changed = quote.replace('Tuesday, October 6', 'Wednesday, October 7')
+    result = await probe(row, changed)
+    assert result.status is ProbeStatus.STALE_IDS
+    assert result.detail == 'api.model_access.preview: deadline source quote missing or changed'
+    cutoff = datetime(2026, 10, 7, tzinfo=timezone.utc)
+    assert expire_entries([row], cutoff - timedelta(seconds=1))[0].api.model_ids == ['steady', 'preview']
+    ended = expire_entries([row], cutoff)[0]
+    assert 'preview' not in build_opencode_config([ended], cutoff.date())['provider']['gateway']['models']
     save_registry(path, [ended])
     assert load_registry(path)[0].api.model_access['preview'].source == source
 
@@ -625,17 +673,21 @@ def test_expiry_command_uses_one_instant_for_deadlines_history_and_pages(tmp_pat
     assert set(config["provider"]) == {"other"}
 
 
-@pytest.mark.parametrize('clock, cutover', [
-    ('24:00', '2026-10-07T00:00:00+03:00'),
-    ('23:59', '2026-10-06T23:59:00+03:00'),
+@pytest.mark.parametrize('quote, changed_quote, cutover', [
+    ('Preview is free until 6 October 2026, 24:00 (TRT)',
+     'Preview is free until 7 October 2026, 24:00 (TRT)', '2026-10-07T00:00:00+03:00'),
+    ('Preview is free until 6 October 2026, 23:59 (TRT)',
+     'Preview is free until 7 October 2026, 23:59 (TRT)', '2026-10-06T23:59:00+03:00'),
+    ('This API will be deprecated on 10/5/2026 and shut down on 10/6/2026 at 1:00 AM PDT (08:00 UTC).',
+     'This API will be deprecated on 10/5/2026 and shut down on 10/7/2026 at 1:00 AM PDT (08:00 UTC).',
+     '2026-10-06T08:00:00Z'),
 ])
 @pytest.mark.asyncio
-async def test_exact_promotion_quote_drives_the_catalog_probe_and_expiry(tmp_path, clock, cutover):
+async def test_exact_promotion_quote_drives_the_catalog_probe_and_expiry(tmp_path, quote, changed_quote, cutover):
     from freetier_radar.models import expire_entries
     from freetier_radar.prober import ProbeStatus, probe_entry
 
     source = 'https://vendor.example/promo'
-    quote = f'Preview is free until 6 October 2026, {clock} (TRT)'
     row = entry(api={'base_url': 'https://vendor.example/v1', 'model_ids': ['steady', 'preview'],
                      'model_access': {'preview': {'until_time_quote': quote}},
                      'model_bindings': {'preview': {'family': 'preview', 'source': source,
@@ -662,7 +714,7 @@ async def test_exact_promotion_quote_drives_the_catalog_probe_and_expiry(tmp_pat
             return await probe_entry(client, entry, backoff=0, today=DAY)
 
     assert (await probe(row, quote)).status is ProbeStatus.PASS
-    drift = await probe(row, quote.replace('6 October', '7 October'))
+    drift = await probe(row, changed_quote)
     assert drift.status is ProbeStatus.STALE_IDS
     assert drift.detail == 'api.model_access.preview: deadline source quote missing or changed'
     assert expire_entries([row], cutoff - timedelta(seconds=1))[0].api.model_ids == ['steady', 'preview']

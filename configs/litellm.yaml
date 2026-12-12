@@ -242,12 +242,6 @@ model_list:
     api_base: https://integrate.api.nvidia.com/v1
     api_key: os.environ/NVIDIA_NIM_API_KEY
     use_chat_completions_api: true
-- model_name: nvidia-nim/meta/llama-3.2-90b-vision-instruct
-  litellm_params:
-    model: openai/meta/llama-3.2-90b-vision-instruct
-    api_base: https://integrate.api.nvidia.com/v1
-    api_key: os.environ/NVIDIA_NIM_API_KEY
-    use_chat_completions_api: true
 - model_name: nvidia-nim/meta/llama-3.2-11b-vision-instruct
   litellm_params:
     model: openai/meta/llama-3.2-11b-vision-instruct
@@ -284,6 +278,9 @@ model_list:
     api_base: https://integrate.api.nvidia.com/v1
     api_key: os.environ/NVIDIA_NIM_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: free until 2026-12-15 09:00+00:00
+    source: https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b
 - model_name: aihubmix/coding-glm-5.2-free
   litellm_params:
     model: openai/coding-glm-5.2-free
