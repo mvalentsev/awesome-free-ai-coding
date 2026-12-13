@@ -3288,33 +3288,11 @@
           "aa_model": "nvidia-nemotron-3-ultra-550b-a55b"
         },
         {
-          "family": "muse-glimmer-30b",
-          "aa_model": "muse-glimmer"
-        },
-        {
           "family": "nemotron-3.5-lightning",
           "aa_model": "nemotron-3-5-lightning"
         },
         {
-          "family": "gemma-4-31b",
-          "aa_model": "gemma-4-31b"
-        },
-        {
-          "family": "deepseek-v4.1-flash",
-          "aa_model": "deepseek-v4-1-flash"
-        },
-        {
-          "family": "diffusiongemma"
-        },
-        {
-          "family": "gpt-oss-20b",
-          "aa_model": "gpt-oss-20b"
-        },
-        {
           "family": "laguna-xs-2.1"
-        },
-        {
-          "family": "llama-3.2-11b-vision"
         },
         {
           "family": "nemotron-3-nano-omni",
@@ -3335,16 +3313,10 @@
         "openai_compatible": true,
         "model_ids": [
           "z-ai/glm-5.3-flash",
-          "deepseek-ai/deepseek-v4.1-flash",
           "nvidia/nemotron-3-ultra-550b-a55b",
           "poolside/laguna-xs-2.1",
-          "google/gemma-4-31b-it",
-          "meta/muse-glimmer-30b",
           "nvidia/nemotron-3.5-lightning-30b-a3b",
-          "openai/gpt-oss-20b",
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-          "google/diffusiongemma-26b-a4b-it",
-          "meta/llama-3.2-11b-vision-instruct",
           "nvidia/nemotron-3.5-super-vl-120b-a12b",
           "stepfun-ai/step-5-preview",
           "minimaxai/minimax-m3.1-flash",
@@ -3375,9 +3347,16 @@
           "nvidia/ising-calibration-1.5-31b",
           "nvidia/nemotron-3.5-embed-1b",
           "nvidia/nemotron-3.5-embed-8b",
-          "meta/llama-3.2-90b-vision-instruct"
+          "meta/llama-3.2-90b-vision-instruct",
+          "deepseek-ai/deepseek-v4.1-flash",
+          "google/gemma-4-31b-it",
+          "meta/muse-glimmer-30b",
+          "openai/gpt-oss-20b",
+          "google/diffusiongemma-26b-a4b-it",
+          "meta/llama-3.2-11b-vision-instruct",
+          "fastino/gliner2-pii"
         ],
-        "note": "Use available chat endpoints marked Free Endpoint. /v1/models also lists older IDs without a free mark, so catalog membership alone does not establish free access. NVIDIA's hosted Llama 3.2 90B Vision endpoint has ended. The DiffusionGemma and Llama 3.2 11B Vision IDs are absent from the current API and NGC lists; their hosted availability is unconfirmed."
+        "note": "Use available chat endpoints marked Free Endpoint. /v1/models also lists older IDs without a free mark, so catalog membership alone does not establish free access."
       },
       "data_use": {
         "trains": "yes",
@@ -3429,14 +3408,8 @@
           "glm-5.3-flash",
           "nemotron-3-ultra",
           "laguna-xs-2.1",
-          "muse-glimmer-30b",
           "nemotron-3.5-lightning",
-          "gemma-4-31b",
-          "gpt-oss-20b",
           "nemotron-3-nano-omni",
-          "diffusiongemma",
-          "llama-3.2-11b-vision",
-          "deepseek-v4.1-flash",
           "nemotron-3.5-super-vl-120b-a12b",
           "step-5-preview-600b-a27b",
           "minimax-m3.1-flash",
@@ -3444,16 +3417,10 @@
         ],
         "ids": [
           "z-ai/glm-5.3-flash",
-          "deepseek-ai/deepseek-v4.1-flash",
           "nvidia/nemotron-3-ultra-550b-a55b",
           "poolside/laguna-xs-2.1",
-          "google/gemma-4-31b-it",
-          "meta/muse-glimmer-30b",
           "nvidia/nemotron-3.5-lightning-30b-a3b",
-          "openai/gpt-oss-20b",
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
-          "google/diffusiongemma-26b-a4b-it",
-          "meta/llama-3.2-11b-vision-instruct",
           "nvidia/nemotron-3.5-super-vl-120b-a12b",
           "stepfun-ai/step-5-preview",
           "minimaxai/minimax-m3.1-flash",
@@ -3468,14 +3435,8 @@
           "glm-5.3-flash": "",
           "nemotron-3-ultra": "",
           "laguna-xs-2.1": "",
-          "muse-glimmer-30b": "",
           "nemotron-3.5-lightning": "",
-          "gemma-4-31b": "",
-          "gpt-oss-20b": "",
           "nemotron-3-nano-omni": "",
-          "diffusiongemma": "",
-          "llama-3.2-11b-vision": "",
-          "deepseek-v4.1-flash": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
           "step-5-preview-600b-a27b": "",
           "minimax-m3.1-flash": "",
@@ -3494,14 +3455,8 @@
           "glm-5.3-flash": "",
           "nemotron-3-ultra": "",
           "laguna-xs-2.1": "",
-          "muse-glimmer-30b": "",
           "nemotron-3.5-lightning": "",
-          "gemma-4-31b": "",
-          "gpt-oss-20b": "",
           "nemotron-3-nano-omni": "",
-          "diffusiongemma": "",
-          "llama-3.2-11b-vision": "",
-          "deepseek-v4.1-flash": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
           "step-5-preview-600b-a27b": "",
           "minimax-m3.1-flash": "",
@@ -3509,16 +3464,10 @@
         },
         "ids": {
           "z-ai/glm-5.3-flash": "",
-          "deepseek-ai/deepseek-v4.1-flash": "",
           "nvidia/nemotron-3-ultra-550b-a55b": "",
           "poolside/laguna-xs-2.1": "",
-          "google/gemma-4-31b-it": "",
-          "meta/muse-glimmer-30b": "",
           "nvidia/nemotron-3.5-lightning-30b-a3b": "",
-          "openai/gpt-oss-20b": "",
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": "",
-          "google/diffusiongemma-26b-a4b-it": "",
-          "meta/llama-3.2-11b-vision-instruct": "",
           "nvidia/nemotron-3.5-super-vl-120b-a12b": "",
           "stepfun-ai/step-5-preview": "",
           "minimaxai/minimax-m3.1-flash": "",
@@ -23447,13 +23396,6 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.5-flash-lite/"
     },
     {
-      "family": "muse-glimmer-30b",
-      "rows": [
-        "nvidia-nim"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-glimmer-30b/"
-    },
-    {
       "family": "command-a-plus",
       "rows": [
         "cohere"
@@ -23481,7 +23423,6 @@
       "rows": [
         "openrouter-free",
         "requesty",
-        "nvidia-nim",
         "aihubmix",
         "regolo",
         "amd-token-factory",
@@ -23665,7 +23606,6 @@
       "family": "deepseek-v4.1-flash",
       "rows": [
         "opencode",
-        "nvidia-nim",
         "alibaba-model-studio",
         "token-harbor",
         "zro",
@@ -23678,7 +23618,6 @@
     {
       "family": "diffusiongemma",
       "rows": [
-        "nvidia-nim",
         "vlm-run-gateway"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/diffusiongemma/"
@@ -23897,7 +23836,6 @@
       "family": "gpt-oss-20b",
       "rows": [
         "groq-free",
-        "nvidia-nim",
         "regolo"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-20b/"
@@ -23987,12 +23925,6 @@
         "anyapi"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/ling-3.0-flash-sante/"
-    },
-    {
-      "family": "llama-3.2-11b-vision",
-      "rows": [
-        "nvidia-nim"
-      ]
     },
     {
       "family": "mellum",
@@ -24541,6 +24473,11 @@
       "family": "motif-3",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/motif-3/"
+    },
+    {
+      "family": "muse-glimmer-30b",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-glimmer-30b/"
     },
     {
       "family": "muse-spark-1.2",

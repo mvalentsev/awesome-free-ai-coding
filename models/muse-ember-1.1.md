@@ -3,7 +3,7 @@ layout: default
 title: 'muse-ember-1.1 free: 1 provider, limits and ids, provider probes 2026-12-10'
 description: muse-ember-1.1 is served free by Vercel AI Gateway. It asks for a card on file. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/muse-ember-1.1/
-last_modified_at: 2026-12-12
+last_modified_at: 2026-12-13
 crumb: muse-ember-1.1
 ---
 
@@ -41,10 +41,6 @@ A team must add a valid payment method before using free credit; otherwise reque
 - Callable ids: `meta/muse-ember-1.1`
 - `meta/muse-ember-1.1`: free until 2026-12-15 UTC ([conditions](https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free))
 - What you send may be used to train or improve models unless you turn that off ([the vendor's words](https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training)).
-
-## Related models
-
-- [`muse-glimmer-30b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-glimmer-30b/) — free at NVIDIA NIM (build.nvidia.com)
 
 ---
 

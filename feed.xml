@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-12T21:10:46Z</updated>
+  <updated>2026-12-13T14:05:51Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/nvidia-nim/20261213T140551Z</id>
+    <title>Free models changed: NVIDIA NIM (build.nvidia.com)</title>
+    <link rel="alternate" href="https://build.nvidia.com"/>
+    <updated>2026-12-13T14:05:51Z</updated>
+    <summary type="text">dropped deepseek-v4.1-flash, diffusiongemma, gemma-4-31b, gpt-oss-20b, llama-3.2-11b-vision, muse-glimmer-30b · free models: glm-5.3-flash, nemotron-3-ultra, laguna-xs-2.1, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, step-5-preview-600b-a27b, minimax-m3.1-flash, nemotron-3.5-bolt-e4b</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/nvidia-nim/20261212T211046Z</id>
     <title>Free models changed: NVIDIA NIM (build.nvidia.com)</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://vercel.com/ai-gateway"/>
     <updated>2026-12-01T08:09:14Z</updated>
     <summary type="text">added flint-v1.0 · free models: laguna-s-2.1, nemotron-3.5-lightning, beam-1.0, flint-v1.0</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/antigravity/20261201T002029Z</id>
-    <title>Free models changed: Google Antigravity</title>
-    <link rel="alternate" href="https://antigravity.google"/>
-    <updated>2026-12-01T00:20:29Z</updated>
-    <summary type="text">dropped claude-opus-4.6, claude-sonnet-4.6, gemini-3.8-flash, gpt-oss-120b</summary>
   </entry>
 </feed>

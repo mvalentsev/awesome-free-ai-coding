@@ -3,7 +3,7 @@ layout: default
 title: 'gpt-6-luna free: 1 provider, limits and ids, provider probes 2026-12-10'
 description: gpt-6-luna is served free by Codex (ChatGPT Free). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gpt-6-luna/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-13
 crumb: gpt-6-luna
 ---
 
@@ -37,7 +37,7 @@ The Free card names GPT-6 Luna. The Plus card explicitly includes web, CLI, IDE 
 ## Related models
 
 - [`gpt-oss-120b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-120b/) — free at Groq, Regolo AI and OVHcloud AI Endpoints
-- [`gpt-oss-20b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-20b/) — free at Groq, NVIDIA NIM (build.nvidia.com) and Regolo AI
+- [`gpt-oss-20b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-20b/) — free at Groq and Regolo AI
 
 ---
 
