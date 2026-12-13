@@ -718,6 +718,11 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r'`payment_kind` accepts `(top-up)`, `(card verification)`, or `(charge)`',
           lambda root: get_args(FreeAccess.model_fields['payment_kind'].annotation),
           "models.FreeAccess; shared payment inheritance and rendering in tests/test_free_access.py"),
+    Claim("CONTRIBUTING.md", r'`(initial_payment_quote)`\s+supplies `(initial_payment_usd)`',
+          lambda root: ('initial_payment_quote', 'initial_payment_usd')
+          if FreeAccess(source='https://vendor.example/billing',
+                        initial_payment_quote='Purchase at least $15 of credits.').initial_payment_usd == 15 else (),
+          "models.FreeAccess and quotes.access_quotes; registry, publication and HTTP controls in tests/test_free_access.py"),
     Claim("CONTRIBUTING.md", r'Set `(prior_topup_required)` when a retained allowance depends on funding',
           lambda root: tuple(key for key in FreeAccess.model_fields if key == 'prior_topup_required'),
           "models.FreeAccess; tests/test_free_access.py checks named deployments and fallback eligibility"),

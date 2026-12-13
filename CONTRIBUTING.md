@@ -47,7 +47,14 @@ account before enrollment closed. Include the amount only if the source specifie
 
 `payment_kind` accepts `top-up`, `card verification`, or `charge`; `top-up` is
 the default. Use `charge` when the vendor requires a settled payment without
-describing it as a credit top-up or card verification. For example:
+describing it as a credit top-up or card verification. `initial_payment_quote`
+supplies `initial_payment_usd` when an exact source fragment contains one
+positive USD amount. The registry writer saves the quote, the published data
+includes the amount, and the scheduled probe checks the quote on its source.
+Whole-offer access can inherit `probe.endpoint` when it is a directly probed
+page. Keep an explicit access source for a separate billing page. Use
+`balance_quote` for a retained balance requirement and explain any separate
+funding fees in Limits. For example:
 
 ```yaml
 model_access:

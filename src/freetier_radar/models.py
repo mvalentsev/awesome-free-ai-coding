@@ -768,7 +768,7 @@ SOURCE_TEXT_LIMIT = 1200
 
 
 def quoted_usd_amount(quote: str) -> float | None:
-    values = re.findall(r'\$\s*([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)(?![\w,]|\.\d)', quote)
+    values = re.findall(r'(?<![-−])\$\s*([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)(?![\w,]|\.\d)', quote)
     if len(values) == 1:
         value = float(values[0].replace(',', ''))
         if 0 < value < float('inf') and _numbers(quote) == {value}:
@@ -781,6 +781,8 @@ class FreeAccess(BaseModel):
     model_config = ConfigDict(extra="forbid")
     source: str
     initial_payment_usd: float | None = Field(default=None, gt=0, allow_inf_nan=False)
+    initial_payment_quote: str = Field(default="", max_length=SOURCE_TEXT_LIMIT,
+                                       exclude_if=lambda v: not v)
     prior_topup_required: bool = Field(default=False, exclude_if=lambda v: not v)
     payment_kind: Literal["top-up", "card verification", "charge"] = Field(
         default="top-up", exclude_if=lambda v: v == "top-up")
@@ -855,6 +857,13 @@ class FreeAccess(BaseModel):
 
     @model_validator(mode="after")
     def _conditions_are_complete(self) -> FreeAccess:
+        if self.initial_payment_quote:
+            amount = quoted_usd_amount(self.initial_payment_quote)
+            if amount is None or '...' in self.initial_payment_quote or '…' in self.initial_payment_quote:
+                raise ValueError("initial_payment_quote needs a complete fragment with one positive USD amount")
+            if self.initial_payment_usd is not None and self.initial_payment_usd != amount:
+                raise ValueError("initial_payment_usd does not match initial_payment_quote")
+            self.initial_payment_usd = amount
         if quoted := self._quoted_deadline():
             field, deadline = quoted
             if self.until is not None and self.until != deadline:
@@ -2148,6 +2157,18 @@ class Entry(BaseModel):
 
     @model_validator(mode="before")
     @classmethod
+    def _inherited_offer_payment_source(cls, data):
+        if not isinstance(data, dict) or not isinstance(access := data.get('access'), dict):
+            return data
+        if 'source' in access or not access.get('initial_payment_quote') or 'probe' not in data:
+            return data
+        probe = Probe.model_validate(data['probe'])
+        if probe.type is not ProbeType.PAGE_KEYWORDS or probe.follow:
+            raise ValueError('a quoted initial payment needs an explicit source or a directly probed page')
+        return {**data, 'probe': probe, 'access': {**access, 'source': probe.endpoint}}
+
+    @model_validator(mode="before")
+    @classmethod
     def _expand_lane_dates(cls, data):
         if not isinstance(data, dict) or "probe" not in data:
             return data
@@ -3046,18 +3067,26 @@ _RegistryDumper.add_representer(
 
 def _row_payload(e: Entry) -> dict:
     row = e.model_dump(mode="json", exclude_none=True)
+    if e.access and e.access.initial_payment_quote and e.probe.type is ProbeType.PAGE_KEYWORDS \
+            and not e.probe.follow and e.access.source == e.probe.endpoint:
+        del row['access']['source']
     if e.api and e.api.base_url and e.api.codex and e.api.codex.base_url == e.api.base_url.rstrip("/"):
         row["api"]["codex"].pop("base_url")
+    access_conditions = [row.get('access'), row.get('remaining_free', {}).get('access')]
     for block in (row, row.get('api'), row.get('client_lane'), row.get('page_catalog')):
         if block:
             for name, access in block.get('model_access', {}).items():
+                access_conditions.append(access)
                 prose = e.model_access.get(name) if block is row else None
                 if ('until_date_quote' in access or 'until_time_quote' in access
                         or (prose and prose._quoted_deadline())):
                     access.pop('until')
-                if ('balance_quote' in access and quoted_usd_amount(access['balance_quote'])
-                        == access['minimum_balance_usd']):
-                    access.pop('minimum_balance_usd')
+    for access in filter(None, access_conditions):
+        if 'initial_payment_quote' in access:
+            del access['initial_payment_usd']
+        if ('balance_quote' in access and quoted_usd_amount(access['balance_quote'])
+                == access['minimum_balance_usd']):
+            del access['minimum_balance_usd']
     if (e.remaining_free and e.free_part == e.remaining_free.free_part and not (e.models or e.newcomers)
             and e.probe == e.remaining_free.offer_probe(e.probe.catalog)):
         # A continuing offer's source and anchor are edited in remaining_free.

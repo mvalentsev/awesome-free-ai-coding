@@ -62,6 +62,10 @@ def test_detailed_access_labels_preserve_the_exact_deadline_precision():
 @pytest.mark.parametrize("access", [
     {**PAID, "initial_payment_usd": 0},
     {**PAID, "initial_payment_usd": -1},
+    {**PAID, "initial_payment_quote": "Purchase at least $10 of credits."},
+    {**PAID, "initial_payment_quote": "Purchase $5 or $10 of credits."},
+    {**PAID, "initial_payment_quote": "Purchase $5 ... of credits."},
+    {**PAID, "initial_payment_quote": "Credit adjustment of -$5."},
     {**PAID, "until": "2026-10-06T23:59:00"},
     {**PAID, "source": "http://vendor.example/promo"},
     {**BALANCE, "balance_quote": "Calls are free when your balance is at least $20."},
@@ -81,6 +85,48 @@ def test_invalid_access_conditions_cannot_be_published(access):
     with pytest.raises(ValidationError):
         entry(api={"base_url": "https://vendor.example/v1", "model_ids": ["steady", "preview"],
                    "model_access": {"preview": access}})
+
+
+@pytest.mark.asyncio
+async def test_initial_payment_quote_drives_the_registry_and_http_probe(tmp_path):
+    from freetier_radar.prober import ProbeStatus, probe_entry
+    from freetier_radar.quotes import row_quote_source, row_quotes
+
+    source = 'https://vendor.example/pricing'
+    anchor = 'A recurring pool of free requests'
+    quote = 'We verify your card with a $15 hold.'
+    row = entry(api=None, models=[], free_part='sum',
+                access={'initial_payment_quote': quote, 'payment_kind': 'card verification'},
+                probe={'type': 'page-keywords', 'endpoint': source, 'keywords': [anchor]})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [row])
+    stored = path.read_text()
+    assert 'initial_payment_usd:' not in stored
+    assert stored.count(source) == 1
+    [row] = load_registry(path)
+    field = 'access.initial_payment_quote'
+    assert (field, quote) in row_quotes(row)
+    assert row_quote_source(row, field) == source
+    assert build_index([row], DAY)['entries'][0]['access']['initial_payment_usd'] == 15
+    assert '$15 one-time card verification' in build_provider_page(row, [], DAY)
+
+    async def probe(published, hidden=''):
+        def serve(request):
+            assert str(request.url) == source
+            return httpx.Response(200, text=f'<p>{anchor}</p><p>{published}</p><script>{hidden}</script>')
+
+        async with httpx.AsyncClient(transport=httpx.MockTransport(serve)) as client:
+            return await probe_entry(client, row, backoff=0, today=DAY)
+
+    assert (await probe(quote)).status is ProbeStatus.PASS
+    changed = quote.replace('$15', '$150')
+    result = await probe(changed, hidden=quote)
+    assert result.status is ProbeStatus.STALE_IDS
+    assert result.detail == 'access: initial payment source quote missing or changed'
+    path.write_text(stored.replace(quote, changed))
+    [updated] = load_registry(path)
+    assert build_index([updated], DAY)['entries'][0]['access']['initial_payment_usd'] == 150
+    assert '$150 one-time card verification' in build_provider_page(updated, [], DAY)
 
 
 def test_utc_calendar_deadline_keeps_its_date_and_expires_after_the_day(tmp_path):

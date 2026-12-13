@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Infron free tier: limits, free models, verified 2026-12-10'
-description: OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance. Free requests share the daily allowance and do not consume the required balance. New accounts start with no credit. Top-ups also carry a fixed $0.35 transaction fee. Cards and…
+description: OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance. Free requests share the daily allowance and do not consume the required balance. New accounts start with no credit. For pay-as-you-go top-ups, the pricing guide lists "Platform…
 permalink: /providers/infron/
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-13
 crumb: Infron
 ---
 
@@ -11,7 +11,7 @@ crumb: Infron
 
 # Infron free tier
 
-🔌 LLM APIs with free tier · no card · requires $5 one-time top-up + 5% fee · **live** — last verified by a probe on 2026-12-10 · [infron.ai](https://infron.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · requires a balance of at least $5 · **live** — last verified by a probe on 2026-12-10 · [infron.ai](https://infron.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 
@@ -25,7 +25,7 @@ No free model family is currently listed here; callable ids, where the row has t
 
 Standard free models: 1,000 requests/day per account. 00:00 UTC
 
-Free requests share the daily allowance and do not consume the required balance. New accounts start with no credit. Top-ups also carry a fixed $0.35 transaction fee. Cards and Alipay are accepted. Free routes may use different providers from paid variants and have no SLA. The pricing guide describes credits as non-expiring. The terms reserve the right to expire unused credits 365 days after purchase. Infron stores request metadata. Prompt and response logging is off by default. Upstream retention depends on the provider.
+Free requests share the daily allowance and do not consume the required balance. New accounts start with no credit. For pay-as-you-go top-ups, the pricing guide lists "Platform Fees (5%+$0.35)". Cards and Alipay are accepted. Free routes may use different providers from paid variants and have no SLA. The pricing guide describes credits as non-expiring. The terms reserve the right to expire unused credits 365 days after purchase. Infron stores request metadata. Prompt and response logging is off by default. Upstream retention depends on the provider.
 
 ## Where it is offered
 

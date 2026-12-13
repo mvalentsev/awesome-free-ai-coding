@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Experiential Labs free tier: limits, free models, verified 2026-12-10'
-description: Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits. The pricing page describes a shared minute allowance for the Free core models. The Free models guide gives each model its own minute allowance. Both share…
+description: Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits. Pricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free core pool. Clef uses a decision API. The card hold is released. The Free models…
 permalink: /providers/experiential-labs/
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-13
 crumb: Experiential Labs
 ---
 
@@ -23,11 +23,11 @@ No free model family is currently listed here; callable ids, where the row has t
 
 ## Limits, in the vendor's words
 
-Free core models: 10 requests/minute; 250,000 tokens/minute sharing scope disputed
+Free core models: 10 requests/minute; 250,000 input tokens/minute per organization per model
 
-Free core models: 1,000,000 tokens/day per service plan. reset at 00:00 UTC
+Free core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC
 
-The pricing page describes a shared minute allowance for the Free core models. The Free models guide gives each model its own minute allowance. Both share the daily cap across models. The guide includes Luna and DeepSeek on the verified Free plan, while their model cards show plan discounts only for paid plans. Clef uses a decision API. The two free launch promotions have separate allowances. The card hold is refunded. Free prompt and response storage cannot be disabled.
+Pricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free core pool. Clef uses a decision API. The card hold is released. The Free models guide also includes payment-verified organizations. Free prompt and response storage cannot be disabled.
 
 ## Where it is offered
 
@@ -37,21 +37,19 @@ The vendor names no country it keeps the offer from ([source](https://www.experi
 
 - Base URL: `https://api.experientiallabs.ai/v1`
 - Key: `EXPERIENTIAL_LABS_API_KEY` — get one at <https://platform.experientiallabs.ai>
-- Callable ids: `gpt-6.3-astra:free`, `qwen4-35b-a3b-uncensored:free`
-- Note: Use the exact :free ID for a launch promotion. Requests stop when its allowance runs out. A plain model ID can spend credit. Your authenticated model list shows which promotions your organization can use.
+- Callable ids: none listed — The documented core routes can draw on credits after the allowance. The provider lists available free promotion IDs in your organization's authenticated model catalog.
+- Note: Use the exact :free ID for a launch promotion. Requests stop when its allowance runs out.
 
-Try it from your terminal with your key in `EXPERIENTIAL_LABS_API_KEY` — it goes from your machine to the vendor and nowhere else:
+Check your key from your terminal — with it in `EXPERIENTIAL_LABS_API_KEY`, the vendor's catalog lists the models it can call:
 
 ```sh
-curl -s https://api.experientiallabs.ai/v1/chat/completions \
-  -H "Authorization: Bearer $EXPERIENTIAL_LABS_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{"model":"gpt-6.3-astra:free","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+curl -s https://api.experientiallabs.ai/v1/models \
+  -H "Authorization: Bearer $EXPERIENTIAL_LABS_API_KEY"
 ```
 
 ## Evidence
 
-- Probe: the page at <https://www.experientiallabs.ai/pricing>, anchored on `Free core models share one pool`, `1M input and output tokens a day`
+- Probe: the page at <https://www.experientiallabs.ai/pricing>, anchored on `tokens/day shared across GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef`
 - Source: <https://www.experientiallabs.ai/pricing>
 - Source: <https://www.experientiallabs.ai/>
 - Source: <https://platform.experientiallabs.ai/models>

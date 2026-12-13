@@ -123,6 +123,7 @@ def current_accesses(entry: Entry) -> dict[str, FreeAccess]:
 
 
 ACCESS_QUOTE_LABELS = {
+    'initial_payment_quote': 'initial payment',
     'balance_quote': 'minimum balance',
     'until_date_quote': 'deadline',
     'until_time_quote': 'deadline',

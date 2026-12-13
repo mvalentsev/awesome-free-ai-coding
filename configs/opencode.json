@@ -1136,19 +1136,19 @@
       },
       "models": {
         "qwen/qwen3.8-27b:free": {
-          "name": "qwen/qwen3.8-27b:free (requires $5 top-up + 5% fee)"
+          "name": "qwen/qwen3.8-27b:free (requires a balance of at least $5)"
         },
         "z-ai/glm-5.3:free": {
-          "name": "z-ai/glm-5.3:free (requires $5 top-up + 5% fee)"
+          "name": "z-ai/glm-5.3:free (requires a balance of at least $5)"
         },
         "moonshotai/kimi-k3.1-pro:free": {
-          "name": "moonshotai/kimi-k3.1-pro:free (requires $5 top-up + 5% fee)"
+          "name": "moonshotai/kimi-k3.1-pro:free (requires a balance of at least $5)"
         },
         "qwen/qwen4-35b-a3b-uncensored:free": {
-          "name": "qwen/qwen4-35b-a3b-uncensored:free (requires $5 top-up + 5% fee)"
+          "name": "qwen/qwen4-35b-a3b-uncensored:free (requires a balance of at least $5)"
         },
         "deepseek/deepseek-v4.1-flash-1017:free": {
-          "name": "deepseek/deepseek-v4.1-flash-1017:free (requires $5 top-up + 5% fee)"
+          "name": "deepseek/deepseek-v4.1-flash-1017:free (requires a balance of at least $5)"
         }
       }
     },
@@ -1520,14 +1520,7 @@
         "baseURL": "https://api.experientiallabs.ai/v1",
         "apiKey": "{env:EXPERIENTIAL_LABS_API_KEY}"
       },
-      "models": {
-        "gpt-6.3-astra:free": {
-          "name": "gpt-6.3-astra:free (requires $1 card verification)"
-        },
-        "qwen4-35b-a3b-uncensored:free": {
-          "name": "qwen4-35b-a3b-uncensored:free (requires $1 card verification)"
-        }
-      }
+      "models": {}
     },
     "sail-research": {
       "npm": "@ai-sdk/openai-compatible",

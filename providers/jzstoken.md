@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'JZS Token free tier: limits, free models, verified 2026-12-10'
-description: A temporary free model API with a dedicated key and prepaid account. Credits do not expire and there is no monthly subscription. Any top-up fee is unpublished. The gateway forwards API content to upstream providers under their own policies; its no-content-storage statement covers the gateway…
+description: A temporary free model API with a dedicated key and prepaid account. Credits do not expire and there is no monthly subscription. Any top-up fee is unpublished. The gateway forwards API content to upstream providers under their own policies; its no-content-storage statement covers the gateway. The…
 permalink: /providers/jzstoken/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-13
 crumb: JZS Token
 ---
 
@@ -23,7 +23,9 @@ No free model family is currently listed here; callable ids, where the row has t
 
 ## Limits, in the vendor's words
 
-Credits do not expire and there is no monthly subscription. Any top-up fee is unpublished. The gateway forwards API content to upstream providers under their own policies; its no-content-storage statement covers the gateway. Per-model output and request limits are unpublished.
+$5/day per account per model; for `jzs-max-3.0`
+
+Credits do not expire and there is no monthly subscription. Any top-up fee is unpublished. The gateway forwards API content to upstream providers under their own policies; its no-content-storage statement covers the gateway. The daily allowance covers usage at list rates. Output and request limits are unpublished.
 
 ## Where it is offered
 
@@ -35,7 +37,7 @@ The vendor names no country it keeps the offer from ([source](https://jzstoken.c
 - Key: `JZSTOKEN_API_KEY` — get one at <https://jzstoken.com/dashboard/keys>
 - Callable ids: `jzs-max-3.0`
 - `jzs-max-3.0`: requires a balance of at least $10; free until 2027-01-31 UTC ([conditions](https://jzstoken.com/model-pricing/jzs-max-3.0))
-- Note: Create a Dedicated key for this model; a Standard key excludes it. Use /chat/completions. The vendor does not certify streaming, tools, structured output or the Messages format separately for every model. All keys share the account balance. The promotion applies to the main account balance. The vendor says "below the balance threshold, calls are billed at those standard rates".
+- Note: Create a Dedicated key for this model; a Standard key excludes it. Use /chat/completions. The vendor does not certify streaming, tools, structured output or the Messages format separately for every model. All keys share the account balance. Standard rates apply below the required balance and after the daily allowance is used.
 
 Try it from your terminal with your key in `JZSTOKEN_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
@@ -48,7 +50,7 @@ curl -s https://jzstoken.com/api/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://jzstoken.com/model-pricing/jzs-max-3.0>, anchored on `jzs-max-3.0`, `Calls are billed at $0 during the promotion`, `Free until Jan 31, 2027 (UTC)`
+- Probe: the page at <https://jzstoken.com/model-pricing/jzs-max-3.0>, anchored on `jzs-max-3.0`, `usage each day is free during the promotion`, `Free until Jan 31, 2027 (UTC)`
 - Source: <https://jzstoken.com/docs/quick-start>
 - Source: <https://jzstoken.com/docs/faq>
 - Source: <https://jzstoken.com/terms>

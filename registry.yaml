@@ -2083,41 +2083,39 @@ entries:
   - https://docs.experientiallabs.ai/kb/free-models
   card_required: true
   access:
-    source: https://www.experientiallabs.ai/pricing
-    initial_payment_usd: 1.0
+    initial_payment_quote: We verify your card with a $1 hold.
     payment_kind: card verification
   offering: Open-source AI gateway backed by Y Combinator; its pricing page advertises
     a recurring Free core-model pool, separate from paid wallet credits
-  limits: The pricing page describes a shared minute allowance for the Free core models.
-    The Free models guide gives each model its own minute allowance. Both share the
-    daily cap across models. The guide includes Luna and DeepSeek on the verified
-    Free plan, while their model cards show plan discounts only for paid plans. Clef
-    uses a decision API. The two free launch promotions have separate allowances.
-    The card hold is refunded. Free prompt and response storage cannot be disabled.
+  limits: Pricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free
+    core pool. Clef uses a decision API. The card hold is released. The Free models
+    guide also includes payment-verified organizations. Free prompt and response storage
+    cannot be disabled.
   quotas:
   - amount_from_quote: true
     unit: requests
     period: minute
-    scope: disputed
+    scope: organization-model
     label: Free core models
-    quote: Free core models share one pool of 10 RPM
-    reviewed_on: '2026-12-11'
+    source: https://docs.experientiallabs.ai/kb/free-models
+    quote: 10 requests and 250,000 input tokens per minute each
+    value_phrase: 10 requests
+    period_quote: per minute each
   - amount_from_quote: true
-    unit: tokens
+    unit: input tokens
     period: minute
-    scope: disputed
+    scope: organization-model
     label: Free core models
-    quote: 250K tokens a minute
-    reviewed_on: '2026-12-11'
+    source: https://docs.experientiallabs.ai/kb/free-models
+    quote: 250,000 input tokens per minute each
   - amount_from_quote: true
     unit: tokens
     period: day
     scope: plan
     label: Free core models
-    reset: reset at 00:00 UTC
-    quote: 1M input and output tokens a day, reset at 00:00 UTC.
-    value_phrase: 1M input and output tokens a day
-    reviewed_on: '2026-10-29'
+    reset: Daily windows reset at 00:00 UTC
+    source: https://docs.experientiallabs.ai/kb/free-models
+    quote: 1 million input plus output tokens per day, shared
   free_part: models
   models: []
   api:
@@ -2125,21 +2123,12 @@ entries:
     key_url: https://platform.experientiallabs.ai
     auth: api-key
     openai_compatible: true
-    model_ids:
-    - gpt-6.3-astra:free
-    - qwen4-35b-a3b-uncensored:free
-    model_bindings:
-      gpt-6.3-astra:free:
-        family: gpt-6.3-astra
-        source: https://platform.experientiallabs.ai/models/gpt-6.3-astra
-        quote: Promotion Free as gpt-6.3-astra:free
-      qwen4-35b-a3b-uncensored:free:
-        family: qwen4-35b-a3b-uncensored
-        source: https://platform.experientiallabs.ai/models/qwen4-35b-a3b-uncensored
-        quote: Promotion Free as qwen4-35b-a3b-uncensored:free
+    model_ids: []
+    no_ids: The documented core routes can draw on credits after the allowance. The
+      provider lists available free promotion IDs in your organization's authenticated
+      model catalog.
     note: Use the exact :free ID for a launch promotion. Requests stop when its allowance
-      runs out. A plain model ID can spend credit. Your authenticated model list shows
-      which promotions your organization can use.
+      runs out.
   border:
     left_out: []
     'on': '2026-09-26'
@@ -2148,8 +2137,7 @@ entries:
     type: page-keywords
     endpoint: https://www.experientiallabs.ai/pricing
     keywords:
-    - Free core models share one pool
-    - 1M input and output tokens a day
+    - tokens/day shared across GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -10561,17 +10549,16 @@ entries:
   card_required: false
   access:
     source: https://infronai.gitbook.io/docs/overview/free-models
-    initial_payment_usd: 5.0
-    topup_fee_percent: 5.0
+    balance_quote: Your account balance must be $5 or more.
   offering: OpenAI-compatible model gateway with a shared recurring Free request allowance,
     unlocked by a retained prepaid balance
   limits: Free requests share the daily allowance and do not consume the required
-    balance. New accounts start with no credit. Top-ups also carry a fixed $0.35 transaction
-    fee. Cards and Alipay are accepted. Free routes may use different providers from
-    paid variants and have no SLA. The pricing guide describes credits as non-expiring.
-    The terms reserve the right to expire unused credits 365 days after purchase.
-    Infron stores request metadata. Prompt and response logging is off by default.
-    Upstream retention depends on the provider.
+    balance. New accounts start with no credit. For pay-as-you-go top-ups, the pricing
+    guide lists "Platform Fees (5%+$0.35)". Cards and Alipay are accepted. Free routes
+    may use different providers from paid variants and have no SLA. The pricing guide
+    describes credits as non-expiring. The terms reserve the right to expire unused
+    credits 365 days after purchase. Infron stores request metadata. Prompt and response
+    logging is off by default. Upstream retention depends on the provider.
   quotas:
   - amount_from_quote: true
     unit: requests
@@ -11464,12 +11451,20 @@ entries:
   card_required: false
   access:
     source: https://jzstoken.com/docs/quick-start
-    initial_payment_usd: 1.5
+    initial_payment_quote: Buy credits (minimum $1.50).
   offering: A temporary free model API with a dedicated key and prepaid account
   limits: Credits do not expire and there is no monthly subscription. Any top-up fee
     is unpublished. The gateway forwards API content to upstream providers under their
-    own policies; its no-content-storage statement covers the gateway. Per-model output
-    and request limits are unpublished.
+    own policies; its no-content-storage statement covers the gateway. The daily allowance
+    covers usage at list rates. Output and request limits are unpublished.
+  quotas:
+  - amount_from_quote: true
+    unit: USD
+    period: day
+    scope: account-model
+    quote: The first $5 of usage each day is free during the promotion
+    model_ids:
+    - jzs-max-3.0
   free_part: models
   models: []
   api:
@@ -11487,9 +11482,8 @@ entries:
     - jzs-max-3.0
     note: Create a Dedicated key for this model; a Standard key excludes it. Use /chat/completions.
       The vendor does not certify streaming, tools, structured output or the Messages
-      format separately for every model. All keys share the account balance. The promotion
-      applies to the main account balance. The vendor says "below the balance threshold,
-      calls are billed at those standard rates".
+      format separately for every model. All keys share the account balance. Standard
+      rates apply below the required balance and after the daily allowance is used.
   border:
     left_out: []
     'on': '2026-11-08'
@@ -11499,7 +11493,7 @@ entries:
     endpoint: https://jzstoken.com/model-pricing/jzs-max-3.0
     keywords:
     - jzs-max-3.0
-    - Calls are billed at $0 during the promotion
+    - usage each day is free during the promotion
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -12702,7 +12696,8 @@ entries:
   card_required: false
   access:
     source: https://docs.together.ai/docs/billing-credits
-    initial_payment_usd: 15.0
+    initial_payment_quote: To use the platform, you must purchase at least $15 of
+      credits.
   offering: Zero-priced serverless chat after activation
   limits: Together documents prepaid activation for new organizations and suspends
     API access at zero balance. Funding can use a card or US bank account. The catalog

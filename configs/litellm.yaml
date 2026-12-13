@@ -1326,7 +1326,7 @@ model_list:
     api_key: os.environ/INFRON_API_KEY
     use_chat_completions_api: true
   model_info:
-    access: requires $5 one-time top-up + 5% fee
+    access: requires a balance of at least $5
     source: https://infronai.gitbook.io/docs/overview/free-models
 - model_name: infron/z-ai/glm-5.3:free
   litellm_params:
@@ -1335,7 +1335,7 @@ model_list:
     api_key: os.environ/INFRON_API_KEY
     use_chat_completions_api: true
   model_info:
-    access: requires $5 one-time top-up + 5% fee
+    access: requires a balance of at least $5
     source: https://infronai.gitbook.io/docs/overview/free-models
 - model_name: infron/moonshotai/kimi-k3.1-pro:free
   litellm_params:
@@ -1344,7 +1344,7 @@ model_list:
     api_key: os.environ/INFRON_API_KEY
     use_chat_completions_api: true
   model_info:
-    access: requires $5 one-time top-up + 5% fee
+    access: requires a balance of at least $5
     source: https://infronai.gitbook.io/docs/overview/free-models
 - model_name: infron/qwen/qwen4-35b-a3b-uncensored:free
   litellm_params:
@@ -1353,7 +1353,7 @@ model_list:
     api_key: os.environ/INFRON_API_KEY
     use_chat_completions_api: true
   model_info:
-    access: requires $5 one-time top-up + 5% fee
+    access: requires a balance of at least $5
     source: https://infronai.gitbook.io/docs/overview/free-models
 - model_name: infron/deepseek/deepseek-v4.1-flash-1017:free
   litellm_params:
@@ -1362,7 +1362,7 @@ model_list:
     api_key: os.environ/INFRON_API_KEY
     use_chat_completions_api: true
   model_info:
-    access: requires $5 one-time top-up + 5% fee
+    access: requires a balance of at least $5
     source: https://infronai.gitbook.io/docs/overview/free-models
 - model_name: freeinference/glm-5.3-flash
   litellm_params:
@@ -1649,24 +1649,6 @@ model_list:
     api_base: https://api.miapi.uk/v1
     api_key: os.environ/MIAPI_API_KEY
     use_chat_completions_api: true
-- model_name: experiential-labs/gpt-6.3-astra:free
-  litellm_params:
-    model: openai/gpt-6.3-astra:free
-    api_base: https://api.experientiallabs.ai/v1
-    api_key: os.environ/EXPERIENTIAL_LABS_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    access: requires $1 one-time card verification
-    source: https://www.experientiallabs.ai/pricing
-- model_name: experiential-labs/qwen4-35b-a3b-uncensored:free
-  litellm_params:
-    model: openai/qwen4-35b-a3b-uncensored:free
-    api_base: https://api.experientiallabs.ai/v1
-    api_key: os.environ/EXPERIENTIAL_LABS_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    access: requires $1 one-time card verification
-    source: https://www.experientiallabs.ai/pricing
 - model_name: sail-research/moonshotai/Kimi-K3
   litellm_params:
     model: openai/moonshotai/Kimi-K3
