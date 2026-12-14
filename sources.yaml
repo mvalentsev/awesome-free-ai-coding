@@ -23,6 +23,20 @@
 # when the answer is that kind of no.
 
 read:
+  - url: https://wool.softsky.site/
+    name: SoftSky Global Free AI & Cloud Resource Radar
+    checked_on: '2026-12-14'
+    reason: >-
+      The RSS links to the directory's own item pages, and its GitHub mirror
+      republishes the same stream. The LLM API category mixes already tracked
+      providers with standalone links to terms and region lists, and with
+      unrelated services. The stream can point to research leads, but a
+      health-checked link does not establish a current free model allowance.
+    reopen_if: >-
+      The directory offers a bounded coding-model feed with direct vendor
+      links and explicit free-access conditions, or surfaces an exact
+      in-scope offer absent from the current register.
+
   - url: https://freellmapi.link/
     name: Free LLM API Tokens Tracker
     checked_on: '2026-11-30'
