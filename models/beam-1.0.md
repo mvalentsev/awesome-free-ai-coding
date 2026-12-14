@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'beam-1.0 free: 3 providers, limits and ids, provider probes 2026-12-10'
+title: 'beam-1.0 free: 3 providers, limits and ids, provider probes 2026-12-14'
 description: beam-1.0 is served free by Kilo Code, Freebuff and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/beam-1.0/
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-14
 crumb: beam-1.0
 ---
 
@@ -11,7 +11,7 @@ crumb: beam-1.0
 
 # Where beam-1.0 is free
 
-**3 rows on the list serve `beam-1.0` free:** Kilo Code, Freebuff and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-10; their offers are rechecked twice a week.
+**3 rows on the list serve `beam-1.0` free:** Kilo Code, Freebuff and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-14; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: beam-1.0
 
 ### [Kilo Code](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/)
 
-🤖 Coding agents & CLIs · no card · not offered in Iran, Syria, Cuba and 1 more place · last probe 2026-12-10 · listed since 2026-11-26
+🤖 Coding agents & CLIs · no card · not offered in Iran, Syria, Cuba and 1 more place · last probe 2026-12-14 · listed since 2026-11-26
 
 Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models
 
@@ -34,7 +34,7 @@ The free-model lineup rotates. Auto Free routes over the free models in the cata
 
 ### [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/)
 
-🤖 Coding agents & CLIs · no card · Unmetered offer · last probe 2026-12-10 · listed since 2026-11-28
+🤖 Coding agents & CLIs · no card · Unmetered offer · last probe 2026-12-14 · listed since 2026-11-28
 
 Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.
 
@@ -58,7 +58,7 @@ DeepSeek V4.1 Flash Fast is the default at full access. At limited access the de
 
 ### [Vercel AI Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/)
 
-🧭 Aggregators (one key, many providers) · card required · last probe 2026-12-10 · listed since 2026-10-30
+🧭 Aggregators (one key, many providers) · card required · last probe 2026-12-14 · listed since 2026-10-30
 
 OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes
 

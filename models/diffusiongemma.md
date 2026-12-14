@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'diffusiongemma free: 1 provider, limits and ids, provider probes 2026-12-10'
+title: 'diffusiongemma free: 1 provider, limits and ids, provider probes 2026-12-14'
 description: diffusiongemma is served free by VLM Run Gateway. It asks for no card; it answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/diffusiongemma/
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-14
 crumb: diffusiongemma
 ---
 
@@ -11,7 +11,7 @@ crumb: diffusiongemma
 
 # Where diffusiongemma is free
 
-**One row on the list serves `diffusiongemma` free:** VLM Run Gateway. It asks for no card; it answers with no account at all. The provider's last scheduled probe was on 2026-12-10; its offer is rechecked twice a week.
+**One row on the list serves `diffusiongemma` free:** VLM Run Gateway. It asks for no card; it answers with no account at all. The provider's last scheduled probe was on 2026-12-14; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: diffusiongemma
 
 ### [VLM Run Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vlm-run-gateway/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-10 · listed since 2026-10-09
+🔌 LLM APIs with free tier · no card · last probe 2026-12-14 · listed since 2026-10-09
 
 OpenAI-compatible gateway whose GPU-served vision and language models accept anonymous callers — no signup or key — in beta
 

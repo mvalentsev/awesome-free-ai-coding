@@ -1,5 +1,5 @@
 {
-  "read_on": "2026-12-10",
+  "read_on": "2026-12-14",
   "source": "https://artificialanalysis.ai/leaderboards/models",
   "version": "5.0.2",
   "top": {
@@ -7,7 +7,7 @@
     "name": "Claude Fable 5.2 (Max, Default Fallback)",
     "index": 64.8
   },
-  "median": 30.2,
+  "median": 30.1,
   "families": {
     "command-a-plus": {
       "slug": "command-a-plus",
@@ -64,6 +64,11 @@
       "index": 3.8,
       "estimated": false
     },
+    "inkling-2-mini": {
+      "slug": "inkling-2-mini",
+      "index": 20.1,
+      "estimated": false
+    },
     "mimo-v2.6-flash": {
       "slug": "mimo-v2-6-flash",
       "index": 26.8,
@@ -82,11 +87,6 @@
     "mistral-small-4": {
       "slug": "mistral-small-4",
       "index": 4.3,
-      "estimated": false
-    },
-    "muse-glimmer-30b": {
-      "slug": "muse-glimmer",
-      "index": 6.3,
       "estimated": false
     },
     "nemotron-3-ultra": {
@@ -211,10 +211,6 @@
     "kimi-k3": {
       "slug": "kimi-k3",
       "reason": "deprecated"
-    },
-    "ling-3.1-flash": {
-      "slug": "ling-3-1-flash-1019",
-      "reason": "missing"
     },
     "longcat-2.0": {
       "slug": "longcat-2-0",

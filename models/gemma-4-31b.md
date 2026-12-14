@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'gemma-4-31b free: 6 providers, limits and ids, provider probes 2026-12-10'
+title: 'gemma-4-31b free: 6 providers, limits and ids, provider probes 2026-12-14'
 description: gemma-4-31b is served free by OpenRouter (free models), Requesty, AIHubMix (free models), Regolo AI, AMD Radeon Cloud Token Factory and Opper. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemma-4-31b/
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-14
 crumb: gemma-4-31b
 ---
 
@@ -11,7 +11,7 @@ crumb: gemma-4-31b
 
 # Where gemma-4-31b is free
 
-**6 rows on the list serve `gemma-4-31b` free:** OpenRouter (free models), Requesty, AIHubMix (free models), Regolo AI, AMD Radeon Cloud Token Factory and Opper. None asks for a card. The providers' last scheduled probes were on 2026-12-10; their offers are rechecked twice a week.
+**6 rows on the list serve `gemma-4-31b` free:** OpenRouter (free models), Requesty, AIHubMix (free models), Regolo AI, AMD Radeon Cloud Token Factory and Opper. None asks for a card. The providers' last scheduled probes were on 2026-12-14; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: gemma-4-31b
 
 ### [OpenRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-09-25
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-14 · listed since 2026-09-25
 
 One API key for a rotating set of :free model variants, open-weight and stealth models among them
 
@@ -43,7 +43,7 @@ OpenRouter's FAQ says its free models "have low rate limits" and "are usually no
 
 ### [Requesty](https://mvalentsev.github.io/awesome-free-ai-coding/providers/requesty/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-09-25
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-14 · listed since 2026-09-25
 
 OpenAI-compatible router with free models beside a metered catalog, routing, caching and fallbacks
 
@@ -58,7 +58,7 @@ No credit card for the Free plan, which serves free models only. Routing, cachin
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-11-06
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-14 · listed since 2026-11-06
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
@@ -79,7 +79,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 ### [Regolo AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/regolo/)
 
-🎁 Trials (no card when possible) · no card · last probe 2026-12-10 · listed since 2026-09-27
+🎁 Trials (no card when possible) · no card · last probe 2026-12-14 · listed since 2026-09-27
 
 EU (Italian) zero-retention inference; a month of full model access on a daily token allowance, no card
 
@@ -99,7 +99,7 @@ EU (Italian) zero-retention inference; a month of full model access on a daily t
 
 ### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-10 · listed since 2026-12-02
+🔌 LLM APIs with free tier · no card · last probe 2026-12-14 · listed since 2026-12-02
 
 Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance
 
@@ -124,7 +124,7 @@ China-site AMD AI Developer Program account and API key required. Registration a
 
 ### [Opper](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opper/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-09-17
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-14 · listed since 2026-09-17
 
 EU-hosted model gateway advertising a free route before adding a card; current documentation conflicts on its availability
 

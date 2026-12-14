@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'bienenelfe-1.1 free: 1 provider, limits and ids, provider probes 2026-12-10'
+title: 'bienenelfe-1.1 free: 1 provider, limits and ids, provider probes 2026-12-14'
 description: bienenelfe-1.1 is served free by LLMTR. It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/bienenelfe-1.1/
 last_modified_at: 2026-12-14
@@ -11,7 +11,7 @@ crumb: bienenelfe-1.1
 
 # Where bienenelfe-1.1 is free
 
-**One row on the list serves `bienenelfe-1.1` free:** LLMTR. It asks for no card. The provider's last scheduled probe was on 2026-12-10; its offer is rechecked twice a week.
+**One row on the list serves `bienenelfe-1.1` free:** LLMTR. It asks for no card. The provider's last scheduled probe was on 2026-12-14; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: bienenelfe-1.1
 
 ### [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-12-14
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-14 · listed since 2026-12-14
 
 Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up
 

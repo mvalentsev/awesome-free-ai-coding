@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'muse-ember-1.1 free: 2 providers, limits and ids, provider probes 2026-12-10'
+title: 'muse-ember-1.1 free: 2 providers, limits and ids, provider probes 2026-12-14'
 description: muse-ember-1.1 is served free by LLMTR and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/muse-ember-1.1/
 last_modified_at: 2026-12-14
@@ -11,7 +11,7 @@ crumb: muse-ember-1.1
 
 # Where muse-ember-1.1 is free
 
-**2 rows on the list serve `muse-ember-1.1` free:** LLMTR and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none. The providers' last scheduled probes were on 2026-12-10; their offers are rechecked twice a week.
+**2 rows on the list serve `muse-ember-1.1` free:** LLMTR and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none. The providers' last scheduled probes were on 2026-12-14; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: muse-ember-1.1
 
 ### [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-12-14
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-14 · listed since 2026-12-14
 
 Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up
 
@@ -38,7 +38,7 @@ Turkish OpenAI-compatible gateway with free models on a zero balance and dated p
 
 ### [Vercel AI Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/)
 
-🧭 Aggregators (one key, many providers) · card required · last probe 2026-12-10 · listed since 2026-12-12
+🧭 Aggregators (one key, many providers) · card required · last probe 2026-12-14 · listed since 2026-12-12
 
 OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes
 
