@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'KRAFTON Raon free tier: limits, free models, verified 2026-12-10'
+title: 'KRAFTON Raon free tier: limits, free models, verified 2026-12-14'
 description: 'KRAFTON''s free text generation API preview. Free models: raon-1-mini. Create a key in the Raon console after signing in with a supported account. The preview end date is unpublished. The console''s Capacity page also shows input and output token limits.'
 permalink: /providers/krafton-raon/
 last_modified_at: 2026-12-14
@@ -11,7 +11,7 @@ crumb: KRAFTON Raon
 
 # KRAFTON Raon free tier
 
-🔌 LLM APIs with free tier · no card · provisional — added on 2026-11-30, a regular row from the first probe it passes on or after 2026-12-14 · **live** — last verified by a probe on 2026-12-10 · [raon.krafton.ai](https://raon.krafton.ai/en/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-14 · [raon.krafton.ai](https://raon.krafton.ai/en/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

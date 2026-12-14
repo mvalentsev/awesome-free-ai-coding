@@ -12862,9 +12862,9 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-30'
-  last_verified: '2026-12-11'
+  last_verified: '2026-12-14'
   probe_failures: 0
-  provisional: true
+  provisional: false
   rank: 81
 - id: ccode
   name: CCode
@@ -12990,9 +12990,9 @@ entries:
     machinery_keywords: []
     model_name_source: https://raon.krafton.ai/en/docs/models
   first_seen: '2026-11-30'
-  last_verified: '2026-12-10'
+  last_verified: '2026-12-14'
   probe_failures: 0
-  provisional: true
+  provisional: false
   rank: 69
 - id: lg-exaone
   name: LG AI Research EXAONE

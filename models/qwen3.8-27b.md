@@ -147,7 +147,7 @@ China-site AMD AI Developer Program account and API key required. Registration a
 
 ### [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/)
 
-🤖 Coding agents & CLIs · no card · provisional since 2026-11-30 · last probe 2026-12-11 · listed since 2026-12-14
+🤖 Coding agents & CLIs · no card · last probe 2026-12-14 · listed since 2026-12-14
 
 Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.
 
