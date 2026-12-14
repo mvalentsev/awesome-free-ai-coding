@@ -86,11 +86,14 @@ async def test_explicit_training_and_codex_sources_cannot_be_vouched_for_by_othe
     entry = quoted_entry('No other quotes')
     entry.data_use = DataUse(trains='no', quote='We never train on what you send',
                              url='https://vendor.example/privacy')
+    example = 'model = "vendor/model"\nmodel_context_window = 65536'
     entry.api = ApiInfo(base_url='https://vendor.example/v1', model_ids=['vendor/model'],
                         codex=CodexRoute(base_url='https://vendor.example/codex/v1',
                                          source='https://vendor.example/setup',
-                                         quote='Point Codex at this endpoint'))
-    respx.get(entry.probe.endpoint).respond(200, text=entry.data_use.quote + '. ' + entry.api.codex.quote)
+                                         quote='Point Codex at this endpoint',
+                                         context_window_quote=example))
+    respx.get(entry.probe.endpoint).respond(200, text=' '.join((
+        entry.data_use.quote, entry.api.codex.quote, example)))
     respx.get(entry.source_urls[0]).respond(200, text='Free plan')
     for source in (entry.data_use.url, entry.api.codex.source):
         respx.get(source).respond(status, text=body)
@@ -98,6 +101,7 @@ async def test_explicit_training_and_codex_sources_cannot_be_vouched_for_by_othe
         missing, _ = await check_entries([entry], client)
     assert [(m.field, m.unverified) for m in missing] == [
         ('data_use.quote', unverified), ('api.codex.quote', unverified),
+        ('api.codex.context_window_quote', unverified),
     ]
 
 

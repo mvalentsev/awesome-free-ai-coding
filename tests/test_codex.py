@@ -539,6 +539,19 @@ def test_registry_uses_one_base_url_for_chat_and_codex_on_the_same_lane(tmp_path
         assert tomllib.loads(profile.read_text(encoding="utf-8"))["model_providers"][row_id]["base_url"] == expected
 
 
+def test_direct_profile_uses_the_context_window_only_for_the_documented_model():
+    quoted = 'model = "gpt-oss-20b"\nmodel_context_window = 65536'
+    codex = {
+        "source": "https://gate.example/docs/codex",
+        "quote": "Use Codex CLI with Gate",
+        "context_window_quote": quoted,
+    }
+    documented = _direct(api={"model_ids": ["gpt-oss-20b"], "codex": codex})
+    different = _direct(api={"model_ids": ["kilo-auto/free", "gpt-oss-20b"], "codex": codex})
+    assert tomllib.loads(render.build_codex_profile(documented))["model_context_window"] == 65536
+    assert "model_context_window" not in tomllib.loads(render.build_codex_profile(different))
+
+
 def test_the_pages_that_say_how_to_connect_name_the_rows_codex_profile(tmp_path):
     reg = tmp_path / "registry.yaml"
     save_registry(reg, [_direct(), make(id="other", name="Other", rank=2,

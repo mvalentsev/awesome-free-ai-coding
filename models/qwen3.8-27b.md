@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'qwen3.8-27b free: 8 providers, limits and ids, provider probes 2026-12-10'
-description: qwen3.8-27b is served free by Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, VLM Run Gateway, AMD Radeon Cloud Token Factory, OVHcloud AI Endpoints and AnyAPI. None asks for a card; VLM Run Gateway and OVHcloud AI Endpoints answer with no account at all. Each one's…
+title: 'qwen3.8-27b free: 9 providers, limits and ids, provider probes 2026-12-10 or later'
+description: qwen3.8-27b is served free by Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, VLM Run Gateway, AMD Radeon Cloud Token Factory, Destiny, OVHcloud AI Endpoints and AnyAPI. None asks for a card; VLM Run Gateway and OVHcloud AI Endpoints answer with no account at all…
 permalink: /models/qwen3.8-27b/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-14
 crumb: qwen3.8-27b
 ---
 
@@ -11,7 +11,7 @@ crumb: qwen3.8-27b
 
 # Where qwen3.8-27b is free
 
-**8 rows on the list serve `qwen3.8-27b` free:** Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, VLM Run Gateway, AMD Radeon Cloud Token Factory, OVHcloud AI Endpoints and AnyAPI. None asks for a card; VLM Run Gateway and OVHcloud AI Endpoints answer with no account at all. The providers' last scheduled probes were on 2026-12-10; their offers are rechecked twice a week.
+**9 rows on the list serve `qwen3.8-27b` free:** Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, VLM Run Gateway, AMD Radeon Cloud Token Factory, Destiny, OVHcloud AI Endpoints and AnyAPI. None asks for a card; VLM Run Gateway and OVHcloud AI Endpoints answer with no account at all. The providers' last scheduled probes were on 2026-12-10 or later; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -144,6 +144,23 @@ China-site AMD AI Developer Program account and API key required. Registration a
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://developer.amd.com.cn/radeon/api`
 - Callable ids: `Qwen3.8-27B`
 - What you send is not used to train models ([the vendor's words](https://amd-aim.github.io/radeon-cloud-docs/api/terms/)).
+
+### [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/)
+
+🤖 Coding agents & CLIs · no card · provisional since 2026-11-30 · last probe 2026-12-11 · listed since 2026-12-14
+
+Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: Free plan: 1 task at once per service plan
+
+Requires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The Mac app also offers a separate "no-card 14-day trial". The starter model's license permits "royalty-free commercial use strictly below $10,000,000 USD combined annual revenue".
+
+</details>
+
+- No API endpoint to paste: this row is a tool you install or sign in to.
 
 ### [OVHcloud AI Endpoints](https://mvalentsev.github.io/awesome-free-ai-coding/providers/ovh-ai-endpoints/)
 

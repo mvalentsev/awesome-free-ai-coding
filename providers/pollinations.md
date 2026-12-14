@@ -3,7 +3,7 @@ layout: default
 title: 'Pollinations.AI free tier: limits, free models, verified 2026-12-10'
 description: Classic OpenAI-compatible text API with an anonymous, rate-limited route. The Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. Classic caps the prompt at 16,000 characters, counting messages and tool definitions. The separate…
 permalink: /providers/pollinations/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-14
 crumb: Pollinations.AI
 ---
 
@@ -25,7 +25,7 @@ No free model family is currently listed here; callable ids, where the row has t
 
 Classic anonymous text: Usage allowance: amount not published (period not published); scope not published
 
-The Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. Classic caps the prompt at 16,000 characters, counting messages and tool definitions. The separate current API requires a personal key for generation and uses purchased credit or eligible Quest credit.
+The Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. Classic caps the prompt at 16,000 characters, counting messages and tool definitions. The separate current API requires a personal key for generation. Its FAQ says "the blue Free badge and ∞ / $1 mean requests cost nothing" and describes which badges require a positive balance.
 
 ## Where it is offered
 

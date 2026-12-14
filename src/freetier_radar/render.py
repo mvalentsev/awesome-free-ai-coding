@@ -2206,6 +2206,8 @@ def build_codex_profile(e: Entry) -> str:
     beside asking the route — a turn there needs a key the run does not have."""
     api = e.api
     var = env_var(e.id)
+    model_id = preferred_ids(e)[0]
+    context = api.codex.documented_context
     if api.key_kind == "own":
         rests = (f"{e.name}'s own page sets Codex CLI up on this lane, {api.codex.source}, and "
                  "every run of the list reads it back and asks the lane's Responses route "
@@ -2234,8 +2236,9 @@ def build_codex_profile(e: Entry) -> str:
         *_comment(f"{key} {model}on the row's page, {provider_page_url(e.id)} — codex -p "
                   f"{e.id} -m <id> takes another."),
         *_access_comments(e),
-        f"model = {json.dumps(preferred_ids(e)[0])}",
+        f"model = {json.dumps(model_id)}",
         f"model_provider = {json.dumps(e.id)}",
+        *([f"model_context_window = {context[1]}"] if context and context[0] == model_id else []),
         *_codex_settings(),
         f"[model_providers.{e.id}]",
         f"name = {json.dumps(e.name)}",

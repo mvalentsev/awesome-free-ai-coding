@@ -169,8 +169,11 @@ def row_quotes(entry: Entry) -> list[tuple[str, str]]:
             if access.deadline_quote:
                 found.append((f'model_access.{family}.deadline_quote', access.deadline_quote))
     # The words a keyed lane's Codex profile rests on (see models.CodexRoute).
-    if entry.api and entry.api.codex and entry.api.codex.quote:
-        found.append(("api.codex.quote", entry.api.codex.quote))
+    if entry.api and (route := entry.api.codex):
+        if route.quote:
+            found.append(("api.codex.quote", route.quote))
+        if route.context_window_quote:
+            found.append(("api.codex.context_window_quote", route.context_window_quote))
     if lane := entry.api or entry.client_lane:
         field = "api" if entry.api else "client_lane"
         found.extend((f"{field}.model_bindings.{mid}.quote", b.quote)
@@ -198,7 +201,7 @@ def row_quotes(entry: Entry) -> list[tuple[str, str]]:
 def row_quote_source(entry: Entry, field: str) -> str | None:
     if field == 'data_use.quote' and entry.data_use:
         return entry.data_use.url
-    if field == 'api.codex.quote' and entry.api and entry.api.codex:
+    if field in ('api.codex.quote', 'api.codex.context_window_quote') and entry.api and entry.api.codex:
         return entry.api.codex.source
     scope, _, attribute = field.rpartition('.')
     if attribute in ACCESS_QUOTE_LABELS:

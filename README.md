@@ -3,7 +3,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/hero-narrow.svg">
-  <img alt="awesome-free-ai-coding — 127 live offers, 122 need no card, 143 free models, 85 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
+  <img alt="awesome-free-ai-coding — 127 live offers, 122 need no card, 146 free models, 85 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
 </picture>
 
 [![pipeline](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml/badge.svg)](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml)
@@ -16,7 +16,7 @@
 
 > Live probes check every row against the vendor's API or pricing page twice a week. Ended offers move to the [Archive](#-archive); verified dates link to the evidence.
 
-🆕 **New this week:** [Abliterator.ai](https://mvalentsev.github.io/awesome-free-ai-coding/providers/abliterator-ai/) · [MySpec](https://mvalentsev.github.io/awesome-free-ai-coding/providers/myspec/) · [AetherComputee](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aethercomputee/) · [HeyDeer](https://mvalentsev.github.io/awesome-free-ai-coding/providers/heydeer/) · [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/)
+🆕 **New this week:** [Abliterator.ai](https://mvalentsev.github.io/awesome-free-ai-coding/providers/abliterator-ai/) · [MySpec](https://mvalentsev.github.io/awesome-free-ai-coding/providers/myspec/)
 
 ## 🚀 Start here
 
@@ -62,7 +62,7 @@
 
 </details>
 
-[All 143 free model families](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index), including those without current scores, remain in the model index.
+[All 146 free model families](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index), including those without current scores, remain in the model index.
 
 **Or pick by what you need:**
 
@@ -115,7 +115,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Baidu Comate (文心快码)](https://comate.baidu.com)** — Baidu's coding assistant for VS Code, JetBrains, Visual Studio and Xcode, with its own IDE and CLI; the free Personal Standard plan includes code completion and a one-time 5,000-point grant valid for seven days<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/baidu-comate/)</sub>
 - **[Mistral Vibe and Studio](https://mistral.ai)** 👁 — Free monthly usage for Vibe for Code in your terminal.<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/mistral-free/)</sub>
 - **[TRAE (TraeCode)](https://www.trae.ai)** 👁 — Free plan of TRAE's AI IDE, TraeCode: Auto mode only, a one-time Basic usage allowance and limited autocompletion<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/trae/)</sub>
-- **[Destiny](https://nandai.org/ai)** 🧪 — Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.<br><sub>[verified 2026-12-11](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/)</sub>
+- **[Destiny](https://nandai.org/ai)** 🧪 — Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.<br><sub>[verified 2026-12-11](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/) · `inkling-2-mini` · `lfm2-8b-a1b` · [`qwen3.8-27b`][]</sub>
 - **[CodeBuddy (Tencent)](https://www.codebuddy.ai)** — Tencent's VS Code / JetBrains / CLI coding agent whose Free plan carries 100 credits a month, a daily activity bonus of 30 and 250 welcome credits, with every model open while the promotion runs — its site and the agent's own endpoint unreachable from the US, India and Russia<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/)</sub>
 - **[Qoder CN (formerly Lingma)](https://qoder.cn)** — Alibaba Cloud's coding apps for China, formerly Tongyi Lingma, with limited free usage and an introductory Pro trial<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/qoder-cn/)</sub>
 - **[CodeRabbit](https://www.coderabbit.ai)** 👁 — Code reviews for local Git changes through an installed CLI or VS Code extension, with an ongoing Free plan alongside a separate introductory trial<br><sub>[verified 2026-12-11](https://mvalentsev.github.io/awesome-free-ai-coding/providers/coderabbit/)</sub>
@@ -139,7 +139,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Cloudflare Workers AI](https://www.cloudflare.com/products/workers-ai/)** — Serverless model inference on Cloudflare, with an OpenAI-compatible API and a daily free allowance<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cloudflare-workers-ai/) · [🔑 key](https://dash.cloudflare.com/profile/api-tokens)</sub>
 - **[Alibaba Cloud Model Studio (DashScope, international)](https://www.alibabacloud.com/en/product/modelstudio)** — Model-specific free token grants in Singapore, typically one million tokens valid for 90 days; some models retain only previously issued allowances; OpenAI-compatible<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/) · [🔑 key](https://modelstudio.console.alibabacloud.com) · [`qwen3.8-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-flash/) · [`deepseek-v4-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/) · [`deepseek-v4-flash`][] · [`deepseek-v4.1-flash`][] · [`glm-5.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.1/) · [`glm-5.2`][] · [+22 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)</sub>
 - **[LG AI Research EXAONE](https://docs.exaone.ai/en/docs/overview)** 🧪 — Free non-commercial API from LG AI Research<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/lg-exaone/) · [🔑 key](https://docs.exaone.ai/en/docs/overview) · `k-exaone-2.5`</sub>
-- **[KRAFTON Raon](https://raon.krafton.ai/en/)** 👁 🧪 — KRAFTON's free text generation API preview<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/krafton-raon/) · [🔑 key](https://raon-console.krafton.ai/)</sub>
+- **[KRAFTON Raon](https://raon.krafton.ai/en/)** 👁 🧪 — KRAFTON's free text generation API preview<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/krafton-raon/) · [🔑 key](https://raon-console.krafton.ai/) · `raon-1-mini`</sub>
 - **[IteraCompute](https://iteracompute.com/free/)** (requires a qualifying prior top-up) — An OpenAI-compatible Auto router with a retained monthly token allowance for eligible existing accounts.<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/iteracompute/) · [🔑 key](https://platform.iteracompute.com/api-keys)</sub>
 - **[VLM Run Gateway](https://vlm.run)** — OpenAI-compatible gateway whose GPU-served vision and language models accept anonymous callers — no signup or key — in beta<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vlm-run-gateway/) · [`diffusiongemma`](https://mvalentsev.github.io/awesome-free-ai-coding/models/diffusiongemma/) · `qwen3.5-0.8b` · [`qwen3.8-27b`][]</sub>
 - **[AMD Radeon Cloud Token Factory](https://developer.amd.com.cn/login?source=bjOVsdlfc)** — Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/) · [🔑 key](https://developer.amd.com.cn/login?source=bjOVsdlfc) · `deepseek-v4-flash-0731` · [`deepseek-v4.1-flash-1017`][] · [`gemma-4-31b`][] · [`glm-5.3-flash`][] · [`mimo-v2.6-flash`][] · `minicpm5-2b` · [+3 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)</sub>
@@ -234,7 +234,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[JZS Token](https://jzstoken.com)** (requires $1.5 top-up) — A temporary free model API with a dedicated key and prepaid account<br><sub>[verified 2026-12-10](https://mvalentsev.github.io/awesome-free-ai-coding/providers/jzstoken/) · [🔑 key](https://jzstoken.com/dashboard/keys)</sub>
 - **[CrowLLM (free models)](https://crowllm.com)** — Free OpenAI-compatible Chat Completions with an account API key<br><sub>[verified 2026-12-11](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/) · [🔑 key](https://crowllm.com/keys)</sub>
 
-**🧠 Looking for one model in particular?** [The website's model index](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index) names all 143 model families on the list and everyone who serves each one free; the comparison is [under Start here](#-start-here). A model gets [a page of its own](https://mvalentsev.github.io/awesome-free-ai-coding/models/) once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion.
+**🧠 Looking for one model in particular?** [The website's model index](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index) names all 146 model families on the list and everyone who serves each one free; the comparison is [under Start here](#-start-here). A model gets [a page of its own](https://mvalentsev.github.io/awesome-free-ai-coding/models/) once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion.
 
 <details>
 <summary><b>🕰 What changed</b> — the last 5 registry events, and an <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a> of each new one</summary>
@@ -242,11 +242,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2026-12-14` | 🔄 Free models changed **[Destiny](https://nandai.org/ai)** | <sub>added inkling-2-mini, lfm2-8b-a1b, qwen3.8-27b</sub> |
+| `2026-12-14` | 🔄 Free models changed **[KRAFTON Raon](https://raon.krafton.ai/en/)** | <sub>added raon-1-mini</sub> |
 | `2026-12-13` | 🔄 Free models changed **[NVIDIA NIM (build.nvidia.com)](https://build.nvidia.com)** | <sub>dropped deepseek-v4.1-flash, diffusiongemma, gemma-4-31b, gpt-oss-20b, llama-3.2-11b-vision, muse-glimmer-30b</sub> |
 | `2026-12-12` | 🔄 Free models changed **[NVIDIA NIM (build.nvidia.com)](https://build.nvidia.com)** | <sub>dropped llama-3.2-90b-vision</sub> |
 | `2026-12-12` | ➕ Added **[Abliterator.ai](https://abliterator.ai)** | <sub>One-time inference credit for eligible new Google sign-ups, with Chat Completions and Messages endpoints.</sub> |
-| `2026-12-12` | 🔄 Free models changed **[Kilo Code](https://kilo.ai)** | <sub>dropped ernie-5.5-flash-preview, particle-1</sub> |
-| `2026-12-12` | 🔄 Free models changed **[OpenRouter (free models)](https://openrouter.ai)** | <sub>dropped particle-1</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 

@@ -1756,14 +1756,15 @@ entries:
   limits: The Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b
     alias currently answers as gpt-6-luna-classic. Classic caps the prompt at 16,000
     characters, counting messages and tool definitions. The separate current API requires
-    a personal key for generation and uses purchased credit or eligible Quest credit.
+    a personal key for generation. Its FAQ says "the blue Free badge and ∞ / $1 mean
+    requests cost nothing" and describes which badges require a positive balance.
   quotas:
   - unit: usage
     scope: unspecified
     label: Classic anonymous text
     source: https://raw.githubusercontent.com/pollinations/pollinations/HEAD/enter.pollinations.ai/POLLEN_FAQ.md
     quote: free, rate-limited text and image generation without an account
-    reviewed_on: '2026-12-07'
+    reviewed_on: '2026-12-14'
   free_part: models
   models: []
   api:
@@ -12828,23 +12829,22 @@ entries:
     period: concurrent
     scope: plan
     label: Free plan
-    quote: 1 task at a time with unlimited local chat
-    value_phrase: 1 task at a time
+    source: https://nandai.org/terms
+    quote: 1 concurrent task
   - unit: messages
     scope: plan
     state: unmetered
     label: Local chat
-    quote: with unlimited local chat
-    reviewed_on: '2026-12-07'
+    quote: Unlimited local Destiny Swift chat without login
+    families:
+    - lfm2-8b-a1b
+    reviewed_on: '2026-12-14'
   free_part: models
-  models: []
-  newcomers:
-  - 'on': '2026-11-30'
-    source: https://nandai.org/ai
-    models:
-    - family: lfm2-8b-a1b
-    - family: inkling-2-mini
-    - family: qwen3.8-27b
+  models:
+  - family: lfm2-8b-a1b
+  - family: inkling-2-mini
+  - family: qwen3.8-27b
+    aa_auto: false
   border:
     left_out: []
     'on': '2026-11-30'
@@ -12934,16 +12934,12 @@ entries:
   category: api-free-tier
   url: https://raon.krafton.ai/en/
   source_urls:
-  - https://raon.krafton.ai/en/docs
-  - https://raon.krafton.ai/en/docs/models
-  - https://raon.krafton.ai/en/docs/rate-limits
-  - https://raon.krafton.ai/en/docs/codex
-  - https://raon.krafton.ai/en/terms
+  - https://raon.krafton.ai/en/docs/usage
   card_required: false
   offering: KRAFTON's free text generation API preview
   limits: Create a key in the Raon console after signing in with a supported account.
-    The preview end date is unpublished. The console's Capacity page shows your organization's
-    request and input/output token limits.
+    The preview end date is unpublished. The console's Capacity page also shows input
+    and output token limits.
   quotas:
   - unit: requests
     period: minute
@@ -12951,9 +12947,10 @@ entries:
     state: account-specific
     source: https://raon.krafton.ai/en/docs/rate-limits
     quote: Your current limits are on the console's Capacity page.
-    reviewed_on: '2026-11-30'
+    reviewed_on: '2026-12-14'
   free_part: models
-  models: []
+  models:
+  - family: raon-1-mini
   api:
     base_url: https://raon-api.krafton.ai/v1
     key_url: https://raon-console.krafton.ai/
@@ -12962,6 +12959,15 @@ entries:
     model_ids:
     - raon-1-mini
     anthropic_base_url: https://raon-api.krafton.ai
+    codex:
+      source: https://raon.krafton.ai/en/docs/codex
+      quote: Run Codex on Raon with a separate profile and command, keeping your own
+        Codex setup.
+      context_window_quote: 'model = "raon-1-mini"
+
+        model_provider = "raon"
+
+        model_context_window = 262144'
     note: The API supports Chat Completions, Responses and Messages.
   data_use:
     trains: 'yes'
@@ -12982,6 +12988,7 @@ entries:
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
+    model_name_source: https://raon.krafton.ai/en/docs/models
   first_seen: '2026-11-30'
   last_verified: '2026-12-10'
   probe_failures: 0

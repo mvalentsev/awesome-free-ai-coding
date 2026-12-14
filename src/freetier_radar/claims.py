@@ -31,7 +31,7 @@ from .history import EventType
 from .layout import BROWSE_PAGE, CI_WORKFLOW, INDEXNOW_WORKFLOW, MAP, PROJECT_FILE, Kind
 from .models import ApiInfo, ArchiveReview, CatalogCondition, Category, ClientLane, FreeAccess, RemainingFree, ModelBinding, ModelFamily, ModelLimits, ModelPlanTable, ModelTableExclusion, Newcomer, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD, PageModel, Probe, ProseModelAccess, SessionEligibility, utc_today
 from .page_dates import MODIFIED
-from .models import (ANCHOR_PHRASE_WORDS, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAILURES, AvailableThrough, CatalogRead,
+from .models import (ANCHOR_PHRASE_WORDS, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAILURES, AvailableThrough, CatalogRead, CodexRoute,
                      CODEX_LITELLM_PROFILE, Entry, NOTICE_HOLD_DAYS,
                      SOURCE_RECHECK_DAYS, TIMES_A_WEEK, WATCH_RECHECK_DAYS,
                      load_registry, probe_cron, probe_frequency)
@@ -985,6 +985,9 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           lambda root: tuple(str(c) for c in ROUTE_GONE), "prober.ROUTE_GONE", generated=True),
     Claim("CONTRIBUTING.md", r"cannot take is `(\w+)`, the LiteLLM profile's name",
           lambda root: (CODEX_LITELLM_PROFILE,), "models.CODEX_LITELLM_PROFILE"),
+    Claim("CONTRIBUTING.md", r"`(context_window_quote)` records\s+the original TOML excerpt",
+          lambda root: tuple(k for k in CodexRoute.model_fields if k == 'context_window_quote'),
+          "models.CodexRoute; matching model and source-specific quote checks in tests/test_codex.py and tests/test_quotes.py"),
     Claim("CONTRIBUTING.md", r"the header asks for\s+LiteLLM (\d+\.\d+) or later",
           lambda root: (LITELLM_BRIDGE_SINCE,), "render.LITELLM_BRIDGE_SINCE", generated=True),
     Claim("CONTRIBUTING.md", r"since\s+Codex CLI (\d+\.\d+)",

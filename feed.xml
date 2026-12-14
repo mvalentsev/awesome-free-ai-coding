@@ -5,8 +5,22 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-13T14:05:51Z</updated>
+  <updated>2026-12-14T08:44:15Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/destiny/20261214T084415Z</id>
+    <title>Free models changed: Destiny</title>
+    <link rel="alternate" href="https://nandai.org/ai"/>
+    <updated>2026-12-14T08:44:15Z</updated>
+    <summary type="text">added inkling-2-mini, lfm2-8b-a1b, qwen3.8-27b · free models: lfm2-8b-a1b, inkling-2-mini, qwen3.8-27b</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/krafton-raon/20261214T084415Z</id>
+    <title>Free models changed: KRAFTON Raon</title>
+    <link rel="alternate" href="https://raon.krafton.ai/en/"/>
+    <updated>2026-12-14T08:44:15Z</updated>
+    <summary type="text">added raon-1-mini · free models: raon-1-mini</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/nvidia-nim/20261213T140551Z</id>
     <title>Free models changed: NVIDIA NIM (build.nvidia.com)</title>
@@ -342,19 +356,5 @@
     <link rel="alternate" href="https://developer.amd.com.cn/login?source=bjOVsdlfc"/>
     <updated>2026-12-02T16:39:52Z</updated>
     <summary type="text">added deepseek-v4-flash-0731, deepseek-v4.1-flash-1017, gemma-4-31b, glm-5.3-flash, mimo-v2.6-flash, minicpm-v-4.7-1b, minicpm-v-4.7-35b-a3b, minicpm5-2b, qwen3.8-27b · free models: mimo-v2.6-flash, deepseek-v4.1-flash-1017, deepseek-v4-flash-0731, glm-5.3-flash, qwen3.8-27b, gemma-4-31b, minicpm-v-4.7-35b-a3b, minicpm-v-4.7-1b, minicpm5-2b</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/opencode/20261201T080914Z</id>
-    <title>Free models changed: opencode</title>
-    <link rel="alternate" href="https://opencode.ai"/>
-    <updated>2026-12-01T08:09:14Z</updated>
-    <summary type="text">added hy4-flash · free models: big-pickle, nemotron-3.5-lightning, mimo-v2.6-flash, deepseek-v4.1-flash, nemotron-3.5-super-vl-120b-a12b, flint-v1.0, beam-1.0, hy4-flash</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/vercel-ai-gateway/20261201T080914Z</id>
-    <title>Free models changed: Vercel AI Gateway</title>
-    <link rel="alternate" href="https://vercel.com/ai-gateway"/>
-    <updated>2026-12-01T08:09:14Z</updated>
-    <summary type="text">added flint-v1.0 · free models: laguna-s-2.1, nemotron-3.5-lightning, beam-1.0, flint-v1.0</summary>
   </entry>
 </feed>

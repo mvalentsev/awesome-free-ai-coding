@@ -773,6 +773,10 @@ A general Responses reference, a paid plan's guide or a 401 is insufficient.
 A keyed lane carries `source` and a rechecked `quote` naming Codex. The field
 generates `configs/codex/<id>.config.toml` with the first model id, its env key
 and the same settings as the LiteLLM profile; connection views link to it.
+If the setup guide specifies a context window, `context_window_quote` records
+the original TOML excerpt with `model` and `model_context_window`. The profile
+uses that value when its default is the quoted model, and the quote is rechecked
+on the same source.
 
 Every run checks keyless lanes after a chat completion, including bearer
 behavior and completed streaming responses. A broken stream is retried; a

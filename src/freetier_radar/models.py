@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import tomllib
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta, timezone
@@ -711,6 +712,18 @@ class CodexRoute(BaseModel):
     base_url: str
     source: str | None = None
     quote: str | None = None  # verbatim; the pages print it inside quotation marks
+    context_window_quote: str | None = Field(default=None, exclude_if=lambda value: value is None)
+
+    @property
+    def documented_context(self) -> tuple[str, int] | None:
+        if self.context_window_quote is None:
+            return None
+        sample = tomllib.loads(self.context_window_quote)
+        model = sample.get("model")
+        window = sample.get("model_context_window")
+        if not isinstance(model, str) or not model.strip() or type(window) is not int or window <= 0:
+            raise ValueError("api.codex.context_window_quote needs a model and a positive model_context_window")
+        return model, window
 
     @field_validator("base_url")
     @classmethod
@@ -750,6 +763,8 @@ class CodexRoute(BaseModel):
         if (self.source is None) != (self.quote is None):
             raise ValueError("api.codex.source and api.codex.quote go together — the vendor's "
                              "page and its words that set Codex up on the lane")
+        if self.documented_context is not None and self.source is None:
+            raise ValueError("api.codex.context_window_quote needs the vendor's setup source")
         return self
 
 # What a lane can ask every request to carry besides its key — `ApiInfo.asks`.

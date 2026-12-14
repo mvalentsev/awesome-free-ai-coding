@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13",
+  "generated": "2026-12-14",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -3723,7 +3723,7 @@
       ],
       "card_required": false,
       "offering": "Classic OpenAI-compatible text API with an anonymous, rate-limited route.",
-      "limits": "Classic anonymous text: Usage allowance: amount not published (period not published); scope not published\n\nThe Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. Classic caps the prompt at 16,000 characters, counting messages and tool definitions. The separate current API requires a personal key for generation and uses purchased credit or eligible Quest credit.",
+      "limits": "Classic anonymous text: Usage allowance: amount not published (period not published); scope not published\n\nThe Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. Classic caps the prompt at 16,000 characters, counting messages and tool definitions. The separate current API requires a personal key for generation. Its FAQ says \"the blue Free badge and ∞ / $1 mean requests cost nothing\" and describes which badges require a positive balance.",
       "quotas": [
         {
           "unit": "usage",
@@ -3731,7 +3731,7 @@
           "label": "Classic anonymous text",
           "source": "https://raw.githubusercontent.com/pollinations/pollinations/HEAD/enter.pollinations.ai/POLLEN_FAQ.md",
           "quote": "free, rate-limited text and image generation without an account",
-          "reviewed_on": "2026-12-07",
+          "reviewed_on": "2026-12-14",
           "amount": null,
           "period": null
         }
@@ -3798,7 +3798,7 @@
           "openai-fast"
         ],
         "what": "Classic OpenAI-compatible text API with an anonymous, rate-limited route.",
-        "limits": "Classic anonymous text: Usage allowance: amount not published (period not published); scope not published\n\nThe Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. Classic caps the prompt at 16,000 characters, counting messages and tool definitions. The separate current API requires a personal key for generation and uses purchased credit or eligible Quest credit.",
+        "limits": "Classic anonymous text: Usage allowance: amount not published (period not published); scope not published\n\nThe Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. Classic caps the prompt at 16,000 characters, counting messages and tool definitions. The separate current API requires a personal key for generation. Its FAQ says \"the blue Free badge and ∞ / $1 mean requests cost nothing\" and describes which badges require a positive balance.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -20749,7 +20749,7 @@
       ],
       "card_required": false,
       "offering": "Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.",
-      "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The Mac app also offers a separate \"no-card 14-day trial\". The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
+      "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan; for `lfm2-8b-a1b`\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The Mac app also offers a separate \"no-card 14-day trial\". The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
       "quotas": [
         {
           "amount": 1.0,
@@ -20757,9 +20757,8 @@
           "period": "concurrent",
           "scope": "plan",
           "label": "Free plan",
-          "source": "https://nandai.org/ai",
-          "quote": "1 task at a time with unlimited local chat",
-          "value_phrase": "1 task at a time"
+          "source": "https://nandai.org/terms",
+          "quote": "1 concurrent task"
         },
         {
           "unit": "messages",
@@ -20767,29 +20766,26 @@
           "state": "unmetered",
           "label": "Local chat",
           "source": "https://nandai.org/ai",
-          "quote": "with unlimited local chat",
-          "reviewed_on": "2026-12-07",
+          "quote": "Unlimited local Destiny Swift chat without login",
+          "families": [
+            "lfm2-8b-a1b"
+          ],
+          "reviewed_on": "2026-12-14",
           "amount": null,
           "period": null
         }
       ],
       "free_part": "models",
-      "models": [],
-      "newcomers": [
+      "models": [
         {
-          "family": "lfm2-8b-a1b",
-          "on": "2026-11-30",
-          "source": "https://nandai.org/ai"
+          "family": "inkling-2-mini"
         },
         {
-          "family": "inkling-2-mini",
-          "on": "2026-11-30",
-          "source": "https://nandai.org/ai"
+          "family": "lfm2-8b-a1b"
         },
         {
           "family": "qwen3.8-27b",
-          "on": "2026-11-30",
-          "source": "https://nandai.org/ai"
+          "aa_auto": false
         }
       ],
       "border": {
@@ -20820,13 +20816,21 @@
       "archived": false,
       "search": {
         "name": "Destiny",
-        "models": [],
+        "models": [
+          "lfm2-8b-a1b",
+          "inkling-2-mini",
+          "qwen3.8-27b"
+        ],
         "ids": [],
         "what": "Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.",
-        "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The Mac app also offers a separate \"no-card 14-day trial\". The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
+        "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan; for `lfm2-8b-a1b`\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The Mac app also offers a separate \"no-card 14-day trial\". The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
         "why": "",
         "access": "",
-        "modelAccess": {},
+        "modelAccess": {
+          "lfm2-8b-a1b": "",
+          "inkling-2-mini": "",
+          "qwen3.8-27b": ""
+        },
         "section": {
           "id": "agent-cli"
         },
@@ -20943,15 +20947,11 @@
       "category": "api-free-tier",
       "url": "https://raon.krafton.ai/en/",
       "source_urls": [
-        "https://raon.krafton.ai/en/docs",
-        "https://raon.krafton.ai/en/docs/models",
-        "https://raon.krafton.ai/en/docs/rate-limits",
-        "https://raon.krafton.ai/en/docs/codex",
-        "https://raon.krafton.ai/en/terms"
+        "https://raon.krafton.ai/en/docs/usage"
       ],
       "card_required": false,
       "offering": "KRAFTON's free text generation API preview",
-      "limits": "Per-minute requests allowance: see your account for values per organization\n\nCreate a key in the Raon console after signing in with a supported account. The preview end date is unpublished. The console's Capacity page shows your organization's request and input/output token limits.",
+      "limits": "Per-minute requests allowance: see your account for values per organization\n\nCreate a key in the Raon console after signing in with a supported account. The preview end date is unpublished. The console's Capacity page also shows input and output token limits.",
       "quotas": [
         {
           "unit": "requests",
@@ -20960,12 +20960,16 @@
           "state": "account-specific",
           "source": "https://raon.krafton.ai/en/docs/rate-limits",
           "quote": "Your current limits are on the console's Capacity page.",
-          "reviewed_on": "2026-11-30",
+          "reviewed_on": "2026-12-14",
           "amount": null
         }
       ],
       "free_part": "models",
-      "models": [],
+      "models": [
+        {
+          "family": "raon-1-mini"
+        }
+      ],
       "api": {
         "base_url": "https://raon-api.krafton.ai/v1",
         "key_url": "https://raon-console.krafton.ai/",
@@ -20975,6 +20979,12 @@
           "raon-1-mini"
         ],
         "anthropic_base_url": "https://raon-api.krafton.ai",
+        "codex": {
+          "base_url": "https://raon-api.krafton.ai/v1",
+          "source": "https://raon.krafton.ai/en/docs/codex",
+          "quote": "Run Codex on Raon with a separate profile and command, keeping your own Codex setup.",
+          "context_window_quote": "model = \"raon-1-mini\"\nmodel_provider = \"raon\"\nmodel_context_window = 262144"
+        },
         "note": "The API supports Chat Completions, Responses and Messages."
       },
       "data_use": {
@@ -20999,7 +21009,8 @@
         ],
         "free_marker": "",
         "require_zero_price": false,
-        "machinery_keywords": []
+        "machinery_keywords": [],
+        "model_name_source": "https://raon.krafton.ai/en/docs/models"
       },
       "first_seen": "2026-11-30",
       "last_verified": "2026-12-10",
@@ -21010,15 +21021,19 @@
       "archived": false,
       "search": {
         "name": "KRAFTON Raon",
-        "models": [],
+        "models": [
+          "raon-1-mini"
+        ],
         "ids": [
           "raon-1-mini"
         ],
         "what": "KRAFTON's free text generation API preview",
-        "limits": "Per-minute requests allowance: see your account for values per organization\n\nCreate a key in the Raon console after signing in with a supported account. The preview end date is unpublished. The console's Capacity page shows your organization's request and input/output token limits.",
+        "limits": "Per-minute requests allowance: see your account for values per organization\n\nCreate a key in the Raon console after signing in with a supported account. The preview end date is unpublished. The console's Capacity page also shows input and output token limits.",
         "why": "",
         "access": "",
-        "modelAccess": {},
+        "modelAccess": {
+          "raon-1-mini": ""
+        },
         "section": {
           "id": "api-free-tier"
         },
@@ -23867,6 +23882,12 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/"
     },
     {
+      "family": "inkling-2-mini",
+      "rows": [
+        "destiny"
+      ]
+    },
+    {
       "family": "intern-s2-preview-35b",
       "rows": [
         "aihubmix"
@@ -23911,6 +23932,12 @@
         "nvidia-nim"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/laguna-xs-2.1/"
+    },
+    {
+      "family": "lfm2-8b-a1b",
+      "rows": [
+        "destiny"
+      ]
     },
     {
       "family": "ling-3.0-flash-fin",
@@ -24241,6 +24268,7 @@
         "regolo",
         "vlm-run-gateway",
         "amd-token-factory",
+        "destiny",
         "ovh-ai-endpoints",
         "anyapi"
       ],
@@ -24269,6 +24297,12 @@
       "family": "qwen-plus",
       "rows": [
         "alibaba-model-studio"
+      ]
+    },
+    {
+      "family": "raon-1-mini",
+      "rows": [
+        "krafton-raon"
       ]
     },
     {
@@ -25157,7 +25191,7 @@
       "checked_on": "2026-09-14",
       "reason": "The free plan was documented in the public plans endpoint. The keyless router.bynara.id/api/plans reads \"Free tier with a daily token quota. No card required\", token_cap_daily 7,000,000 at 15 requests a minute, over four models: agnes-2.5-flash, laguna-s-2.1, stepfun-3.7-flash and tencent-hy3-free. Some of the same models were free at other gateways: Agnes prices its Flash at zero itself, Laguna S 2.1 is free on OpenRouter and Kilo, and Step 3.7 Flash on Kilo. The paid day passes beside it (Freemium at Rp 5,000 a day, FreeMium Max, FreeMium Ultra) sell glm-5.3-free, mimo-v2.5-free, qwen3.8-flash-free, deepseek-v4.1-flash-free and muse-spark-1.3-contributor-free — ids named for free lanes, sold by the day. OmniRoute also reports that a key requires linking Telegram. The 2026-08-30 reading here found no pricing and a 401 catalog; this one was prompted by OmniRoute citing the plans endpoint.",
       "reopen_if": "Recheck the official Free plan, exact callable IDs, price and signup conditions. Keep the paid day passes separate and trace any specific evidence that the Free plan reuses another service's accounts.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25632,7 +25666,7 @@
       "checked_on": "2026-09-14",
       "reason": "Moved here from the blocklist, where it sat as \"BYOK-only, no bundled free model usage\". That is true of aider and it is still a verdict on an offer, not on the tool — Cline sat on the blocklist under the same words for two months while its own provider handed out free models, because nothing on that list ever comes up for a re-check. aider ships no provider of its own: its model docs send readers to other vendors' free tiers — \"Aider works with a number of free API providers: OpenRouter offers free access to many models, with limitations on daily usage\", Gemini beside it — which this list carries directly. The repository was last pushed on 2026-05-22.",
       "reopen_if": "aider ships a hosted provider or a sign-in of its own that includes model usage.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25642,7 +25676,7 @@
       "checked_on": "2026-09-14",
       "reason": "Moved here from the blocklist for the reason aider was: BYOK-only describes what is offered today, not the company. Roomote is the cloud coding agent the Roo Code team shut Roo Code down to build, and it bundles no inference — \"Every plan includes app hosting and a sandbox provider — you just bring an inference key from any provider we support\". What is free is the hosting: \"a free 7-day trial, no credit card\" on Roomote Cloud, then from $49/mo, and self-hosting that \"is free for up to 10 users\". Neither buys a token.",
       "reopen_if": "A Roomote plan, trial or self-hosted tier includes model usage instead of asking for an inference key.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25662,7 +25696,7 @@
       "checked_on": "2026-09-14",
       "reason": "The community fork that carried on when Roo Code shut down, and the one Roo Code's own shutdown notice recommends. Its release notes invite users to take the Zoo Gateway key \"to any OpenAI-compatible client or workflow\", but the gateway is prepaid — the terms read \"Zoo Code credits are prepaid units\" and \"Minimum purchase amount is $5 USD\", non-refundable, and name no company. The public catalog behind zoocode.dev/models serves 251 models at Vercel AI Gateway's own rates plus a ninth (minimax/minimax-m3 at $0.3333/$1.3333 against Vercel's $0.30/$1.20), and the seven it prices at zero are exactly Vercel's seven — the Ling 3.0 Flash Fin, Sante and VL ids and laguna-s-2.1-free — already on this list under Vercel AI Gateway. The v3.82.0 release notes promise \"free access to MiniMax-M3 through Zoo Gateway\" for a limited time while the same catalog prices it, and no page says an account without credits can call anything. Read 2026-09-14.",
       "reopen_if": "Zoo's docs or terms state that an account without purchased credits can call Zoo Gateway models, or MiniMax-M3 appears at zero in its public catalog.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25672,7 +25706,7 @@
       "checked_on": "2026-09-14",
       "reason": "Operated by AI.tech Ltd under New York law, with a real :free lane in a keyless catalog — openai/gpt-oss-120b:free, openai/gpt-oss-20b:free, google/gemma4-26b:free, nvidia/nemotron-3-nano-30b:free, nvidia/nemotron-3-super:free and sarvam/sarvam-105b:free, all priced 0 — that a new account cannot use. Its own docs set the gate: \"up to 10 requests per org per day, with no payment required for organizations having paid credit balance >$1\", and \"Free models cannot be used when your organization's paid credit balance is <= $1\". The signup grant the site advertises — \"Get Millions Of Tokens To Start. Free Credits On Us\" — carries no figure, and the $0 Starter plan is a gateway plan for your own keys (\"1 BYOK key · 1M requests / month\").",
       "reopen_if": "The :free models answer an account that has never paid, or the signup credit is published as a figure.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25702,7 +25736,7 @@
       "checked_on": "2026-09-14",
       "reason": "CAST AI's open-source coding agent. The $0 Community tier is the harness alone — \"Bring your own inference - Kimchi's managed API, an OpenAI-compatible endpoint, or any LLM provider. No hosted inference\" — and model usage starts on Coder at $20/mo, which \"Includes $25 monthly credits\". The \"no credit card\" on the home page is about installing the CLI.",
       "reopen_if": "The Community tier includes hosted inference or credits.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25712,7 +25746,7 @@
       "checked_on": "2026-09-14",
       "reason": "An EU-compliance routing gateway whose Free plan prices the routing, not the tokens: \"Free €0 /mo Pay for what you use Monthly limit: 10K requests/month Rate limit: 60 RPM 15% markup\", and its keyless catalog prices every one of its 147 rows.",
       "reopen_if": "A model in the eurouter.ai catalog is priced at zero, or the Free plan includes token usage.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25722,7 +25756,7 @@
       "checked_on": "2026-09-14",
       "reason": "Subscriptions only: \"Chat For roleplay, stories and long conversations ... $25 /month\" and \"Developer For coding agents and API traffic ... $50 /credits per month\", over a catalog of 40,000+ open models every row of which is priced. OmniRoute lists it with a free tier and then corrects itself — the only free access is an application-gated builder programme.",
       "reopen_if": "Featherless publishes a free plan or a free model lane.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25733,7 +25767,7 @@
       "checked_on": "2026-09-14",
       "reason": "Every model on platform.stepfun.com/docs/zh/guides/pricing/details is priced, and the page records its free lanes ending rather than starting: \"Step Audio R1.1 已升级为 Step Audio R1.5。该模型已结束限时免费\" (the limited-time free period is over) and \"step-2x-large 已于 2026 年 06 月 12 日 结束限时免费\" (ended on 2026-06-12). The home page sells the Step Plan coding subscription. Step 3.7 Flash is free through Kilo, which this list carries.",
       "reopen_if": "StepFun's pricing page shows a zero-priced model or a signup grant.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25743,7 +25777,7 @@
       "checked_on": "2026-09-14",
       "reason": "The Basic plan is real — \"$0 /mo 7.2k req/day · 10/min 200k Daily Tokens Basic models only ... No credits\", no card — and it can only reach the rows priced at zero, since Basic carries no credits. Those rows, in the keyless catalog's BASIC tier, are nemotron-3-ultra, mistral-large-3 (675B), qwen-3.5 (397B), qwen-3.5-flash, mistral-small-4, gpt-oss-20b, step-3.7, diffusiongemma and llama-3.2-3b, plus Zylo's own routers. Terms on zyloai.net/terms cover only linked-account enforcement.",
       "reopen_if": "Recheck the current Basic plan, OpenAI-compatible endpoint and exact zero-priced Basic IDs available to new accounts.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25753,7 +25787,7 @@
       "checked_on": "2026-09-14",
       "reason": "A $1 monthly allowance with no card — \"Free $0.00 /mo ... $1 of model usage / month 10 requests / minute 1 API key Access to all open models\" — on a gateway that markets \"27 frontier models\" and serves seven from its keyless catalog: nemotron-3-ultra, nemotron-3-super, gpt-oss-20b, laguna-xs-2.1, llama-3.2-11b-vision, flux.1-dev and an embedder. The terms (June 2026) do not name a company.",
       "reopen_if": "Verify the current service terms and which coding API and model IDs the advertised monthly allowance can reach.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25764,7 +25798,7 @@
       "checked_on": "2026-09-14",
       "reason": "OpenAdapter, Inc. sells a coding subscription — \"4x Cheaper than Claude Code\", Lite at $9/mo for \"~400 requests over 5h\" — across 72+ open models, and does have a free plan: \"Try OpenAdapter Strict daily quota across the full catalog. No credit card.\" The page gives no numeric allowance. The site says \"Same models. Fraction of the price. One subscription replaces 3+ separate provider plans\", beside an \"0G Network\" section of privately hosted models.",
       "reopen_if": "Verify current Free activation and which developer endpoint and models the daily allowance reaches.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25774,7 +25808,7 @@
       "checked_on": "2026-09-14",
       "reason": "A consumer suite of 477+ tools whose free allowance is real and small in the way that matters here: \"Anonymous users get 6,000 tokens/day. Sign up free for 30,000 tokens/day\", spent on \"Qwen 2.5 for chat\" — 2024-era 7B to 72B models on its own GPUs — while \"GPT-6, Claude, Veo + 584 premium models\" start at $5. The API sits at api.free.ai/v1/chat/ with ids like qwen7b rather than a model a coding agent would be pointed at.",
       "reopen_if": "The free daily allowance covers a current coding model on the API.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25785,7 +25819,7 @@
       "checked_on": "2026-09-14",
       "reason": "EU-hosted chat on renewable energy, where the free part is a trial and the API is paid: \"All API usage requires an active Pro, Teams, or API-only subscription\", every plan comes \"with a 14-day free trial included\", and the entry plan is €4,50/month for 15 prompts a day.",
       "reopen_if": "GreenPT's API gets a free allowance outside the subscription trial.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25795,7 +25829,7 @@
       "checked_on": "2026-09-14",
       "reason": "A flat subscription for open models — \"Subscription Packs ... $1 /day $30 /mo Rate Limit 500 requests/5hr\" — with the alternative \"All models are pay-per-token\". No free plan or grant on the pricing page.",
       "reopen_if": "Synthetic offers a free plan or signup allowance.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25806,7 +25840,7 @@
       "checked_on": "2026-09-14",
       "reason": "OmniRoute's changelog says the free tier \"is a recurring monthly free plan (10,000 requests/month)\", and nothing on the vendor's side can be read to confirm it: nlpcloud.com/pricing answers a Cloudflare \"Just a moment... Enable JavaScript and cookies to continue\" challenge from this network and from a GitHub runner alike (2026-09-14), and api.nlpcloud.io/v1/models is a 404. The same OmniRoute file marks its terms \"avoid\" for proxy use.",
       "reopen_if": "A pricing or docs page an ordinary HTTP client can read states the free plan.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25816,7 +25850,7 @@
       "checked_on": "2026-09-14",
       "reason": "A mainland console with nothing readable: platform.baichuan-ai.com renders 108 characters, and api.baichuan-ai.com/v1/models answers api_key_empty. OmniRoute's own correction is that \"current reality is only a one-time 80 CNY trial credit for new users (valid 3 months)\" — a trial, and on the same mainland-registration terms that keep the other Chinese consoles off this list.",
       "reopen_if": "A readable page states the grant and a registration open outside the mainland.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25826,7 +25860,7 @@
       "checked_on": "2026-09-14",
       "reason": "A crypto-native agent platform — \"Sponsored tips funded with USDC\", spending permissions \"on a Base wallet\" — whose opengateway catalog prices 13 of its 14 ids and zeroes one, nvidia/nemotron-3-ultra-550b-a55b:free, a model this list already carries free on five rows. OmniRoute's note is that its free MiMo access \"was removed in May 2026\" and the Nemotron row is \"a temporary promotional model\".",
       "reopen_if": "gitlawb publishes a free lane of its own beyond one promotional id.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25836,7 +25870,7 @@
       "checked_on": "2026-09-14",
       "reason": "Unreachable: monsterapi.ai and api.monsterapi.ai both answer SERVFAIL on Google's public resolver (2026-09-14), so no page or catalog can be read. The free tier OmniRoute last described was one-time trial credits with \"0 credits/month\" recurring.",
       "reopen_if": "The domain resolves again and a readable page states a free allowance.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25846,7 +25880,7 @@
       "checked_on": "2026-09-14",
       "reason": "Free today only with inference you bring. The Hobby tier announced on 2026-09-13 is \"Free\" with \"Use your ChatGPT sub & other subs\", \"Bring your own keys (BYOK)\" and \"Pay-as-you-go for orbs\", and the announcement says it outright: \"Amp is now free to use when you bring your own compute and model subscriptions/keys ... You can still pay for model inference through Amp if you want, with no markup.\" The bundled lane Amp was known for is gone: its 2025-10-15 Amp Free post now opens \"Update 4: Amp Free is paused. We don't intend to bring it back\", after the ad-funded $10 a day of 2026-01-08 and \"Amp Free Is Full (For Now)\" on 2026-02-10.",
       "reopen_if": "Amp brings back a free credit grant or a free mode that needs no subscription or key of your own.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25856,7 +25890,7 @@
       "checked_on": "2026-09-14",
       "reason": "No free plan. Individual plans start at \"Pro $20 / mo\", then Plus at $100 and Max at $200, and the free-sounding parts are inside them: \"Droid Core: free open-weight model pool with separate Rate Limits after Standard Usage runs out\" and \"BYOK is free up to an allowance on all Individual plans\" both describe what a subscription includes (docs.factory.ai/pricing/individuals).",
       "reopen_if": "Factory offers a $0 plan whose Droid Core or other model usage needs no subscription.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25867,7 +25901,7 @@
       "checked_on": "2026-09-14",
       "reason": "The free hosted tier bundles no model usage: \"Individual Free — Bring your own key or use our providers at-cost\", ten conversations a day, and the FAQ spells out the second half — \"the OpenHands LLM provider (available within the Individual Tier), which provides multiple model options at cost, with no markup on a pay-as-you-go basis\". The agent is hosted free; the inference is yours to pay for or bring, the aider case.",
       "reopen_if": "OpenHands Cloud includes model credits or a free model on its Individual tier.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25891,7 +25925,7 @@
       "checked_on": "2026-09-14",
       "reason": "The sign-in that made Qwen Code a free agent is gone, in its own docs: \"The Qwen OAuth free tier was discontinued on 2026-04-15. Existing cached tokens may continue working briefly, but new requests will be rejected.\" The /auth menu now offers Alibaba Cloud's Coding Plan (\"weekly quota included\", for a fixed monthly fee), a Token Plan, a Model Studio API key or a third-party key, which leaves a BYOK agent. Alibaba's free Model Studio quota is carried here as a row of its own.",
       "reopen_if": "Qwen Code's auth menu offers a sign-in with a free quota again.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25901,7 +25935,7 @@
       "checked_on": "2026-09-14",
       "reason": "A one-off trial on Sweep's own models with nothing readable about its terms. sweep.dev/pricing offers \"Free Trial Free Try Sweep risk-free 1,000 Autocompletes $5 API credits included\", then Basic at $10 a month for unlimited autocomplete, Pro at $20 and Ultra at $60. The documentation it links answers HTTP 402 (docs.sweep.dev, 2026-09-14) and its terms and blog URLs serve the home page, so neither the trial's conditions nor whether it takes a card can be read.",
       "reopen_if": "Sweep publishes the trial's terms on a page that answers, card or no card, or adds a recurring free allowance.",
-      "current": true
+      "current": false
     },
     {
       "domains": [

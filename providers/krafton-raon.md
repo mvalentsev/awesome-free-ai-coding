@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'KRAFTON Raon free tier: limits, free models, verified 2026-12-10'
-description: KRAFTON's free text generation API preview. Create a key in the Raon console after signing in with a supported account. The preview end date is unpublished. The console's Capacity page shows your organization's request and input/output token limits.
+description: 'KRAFTON''s free text generation API preview. Free models: raon-1-mini. Create a key in the Raon console after signing in with a supported account. The preview end date is unpublished. The console''s Capacity page also shows input and output token limits.'
 permalink: /providers/krafton-raon/
-last_modified_at: 2026-12-10
+last_modified_at: 2026-12-14
 crumb: KRAFTON Raon
 ---
 
@@ -19,13 +19,13 @@ KRAFTON's free text generation API preview
 
 ## Free models
 
-No free model family is currently listed here; callable ids, where the row has them, are under Connect.
+`raon-1-mini`
 
 ## Limits, in the vendor's words
 
 Per-minute requests allowance: see your account for values per organization
 
-Create a key in the Raon console after signing in with a supported account. The preview end date is unpublished. The console's Capacity page shows your organization's request and input/output token limits.
+Create a key in the Raon console after signing in with a supported account. The preview end date is unpublished. The console's Capacity page also shows input and output token limits.
 
 ## Where it is offered
 
@@ -40,6 +40,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 - Base URL: `https://raon-api.krafton.ai/v1`
 - Key: `KRAFTON_RAON_API_KEY` — get one at <https://raon-console.krafton.ai/>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://raon-api.krafton.ai`
+- Codex CLI: [`configs/codex/krafton-raon.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/krafton-raon.config.toml) — copy it to `~/.codex/`, then `codex -p krafton-raon`; set up on the lane by the vendor's own page, <https://raon.krafton.ai/en/docs/codex>: "Run Codex on Raon with a separate profile and command, keeping your own Codex setup."
 - Callable ids: `raon-1-mini`
 - Note: The API supports Chat Completions, Responses and Messages.
 
@@ -54,17 +55,14 @@ curl -s https://raon-api.krafton.ai/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://raon.krafton.ai/en/docs>, anchored on `The model is free for a limited time`, `raon-1-mini`
-- Source: <https://raon.krafton.ai/en/docs>
-- Source: <https://raon.krafton.ai/en/docs/models>
-- Source: <https://raon.krafton.ai/en/docs/rate-limits>
-- Source: <https://raon.krafton.ai/en/docs/codex>
-- Source: <https://raon.krafton.ai/en/terms>
+- Probe: the page at <https://raon.krafton.ai/en/docs>, anchored on `The model is free for a limited time`, `raon-1-mini`; model names checked in <https://raon.krafton.ai/en/docs/models>
+- Source: <https://raon.krafton.ai/en/docs/usage>
 
 ## History
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-14` — Free models changed: added raon-1-mini
 - `2026-11-30` — Added: KRAFTON's free text generation API preview
 
 ---
