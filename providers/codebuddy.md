@@ -45,7 +45,7 @@ Not offered in the United States, India and Russia ([the host's DNS answer](http
 
 ## Evidence
 
-- Probe: the page at <https://www.workbuddy.ai/docs/ide/Account/pricing>, anchored on `100 credits`, `Base and bonus credits are issued monthly and are valid for that month`, `Individual Plans`
+- Probe: the page at <https://www.workbuddy.ai/docs/ide/Account/pricing>, anchored on `100 credits`, `Individual Plans`, `Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over`
 - Source: <https://www.workbuddy.ai/docs/ide/Account/pricing>
 - Source: <https://www.workbuddy.ai/docs/ide/Account/Subscription>
 - Source: <https://www.workbuddy.ai/document/term>

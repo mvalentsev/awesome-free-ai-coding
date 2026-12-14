@@ -39,7 +39,7 @@ Offered in the 208 countries and territories its list names, not in mainland Chi
 
 ## Evidence
 
-- Probe: the page at <https://learn.chatgpt.com/docs/pricing>, anchored on `codex are included in your chatgpt free`, `Free Explore Codex capabilities on quick coding tasks. $0 /month Get Free GPT-6 Luna at Standard speed in the desktop app, subject to rollout`
+- Probe: the page at <https://learn.chatgpt.com/docs/pricing>, anchored on `Free Explore Codex capabilities on quick coding tasks. $0 /month Get Free GPT-6 Luna at Standard speed in the desktop app, subject to rollout`
 - Source: <https://learn.chatgpt.com/docs/pricing>
 - Source: <https://github.com/openai/codex>
 - Source: <https://learn.chatgpt.com/docs/models>

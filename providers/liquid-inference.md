@@ -49,7 +49,7 @@ curl -s https://router.inference.ai.exchange/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://inference.ai.exchange/docs/quickstart.md>, anchored on `A new workspace gets a starting credit`, `without a card`, `/v1/chat/completions`
+- Probe: the page at <https://inference.ai.exchange/docs/quickstart.md>, anchored on `A request to a free model needs no balance, so you can send your first requests without a card`, `Your first top-up of $10 or more adds $2 of free credit`, `without a card`, `/v1/chat/completions`
 - Source: <https://inference.ai.exchange/docs/quickstart.md>
 - Source: <https://inference.ai.exchange/docs/fees.md>
 - Source: <https://inference.ai.exchange/docs/data-handling.md>

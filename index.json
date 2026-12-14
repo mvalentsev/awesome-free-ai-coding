@@ -3191,7 +3191,6 @@
         "type": "page-keywords",
         "endpoint": "https://learn.chatgpt.com/docs/pricing",
         "keywords": [
-          "codex are included in your chatgpt free",
           "Free Explore Codex capabilities on quick coding tasks. $0 /month Get Free GPT-6 Luna at Standard speed in the desktop app, subject to rollout"
         ],
         "free_marker": "",
@@ -9913,8 +9912,8 @@
         "endpoint": "https://www.workbuddy.ai/docs/ide/Account/pricing",
         "keywords": [
           "100 credits",
-          "Base and bonus credits are issued monthly and are valid for that month",
-          "Individual Plans"
+          "Individual Plans",
+          "Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -18148,7 +18147,8 @@
         "type": "page-keywords",
         "endpoint": "https://inference.ai.exchange/docs/quickstart.md",
         "keywords": [
-          "A new workspace gets a starting credit",
+          "A request to a free model needs no balance, so you can send your first requests without a card",
+          "Your first top-up of $10 or more adds $2 of free credit",
           "without a card",
           "/v1/chat/completions"
         ],
