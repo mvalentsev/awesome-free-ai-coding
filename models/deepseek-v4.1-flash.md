@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'deepseek-v4.1-flash free: 8 providers, limits and ids, provider probes 2026-12-10 or later'
-description: deepseek-v4.1-flash is served free by opencode, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), Logfare (Standard models), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call…
+title: 'deepseek-v4.1-flash free: 7 providers, limits and ids, provider probes 2026-12-10 or later'
+description: deepseek-v4.1-flash is served free by opencode, Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), Logfare (Standard models), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the…
 permalink: /models/deepseek-v4.1-flash/
 last_modified_at: 2026-12-14
 crumb: deepseek-v4.1-flash
@@ -11,7 +11,7 @@ crumb: deepseek-v4.1-flash
 
 # Where deepseek-v4.1-flash is free
 
-**8 rows on the list serve `deepseek-v4.1-flash` free:** opencode, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), Logfare (Standard models), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-10 or later; their offers are rechecked twice a week.
+**7 rows on the list serve `deepseek-v4.1-flash` free:** opencode, Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), Logfare (Standard models), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-10 or later; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -35,25 +35,6 @@ Free models work only inside OpenCode; other clients receive `403 FreeTierError:
 - No API endpoint to paste: this row is a tool you install or sign in to.
 - In opencode's own model list: `DeepSeek V4.1 Flash Free`
 - What you send may be used to train or improve models ([the vendor's words](https://opencode.ai/v2/docs/console/models/)).
-
-### [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/)
-
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-12-14
-
-Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Some free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database. For free Nemotron3.5 Super VL, inputs "may be retained by the provider and used to improve the model".
-
-</details>
-
-- Base URL: `https://llmtr.com/v1`
-- Key: `LLMTR_API_KEY` — get one at <https://llmtr.com/dashboard/api-keys>
-- Callable ids: `sandbase/deepseek-v4.1-flash-sandbase-free`
-- `sandbase/deepseek-v4.1-flash-sandbase-free`: free until 2026-12-14 23:59+03:00 ([conditions](https://llmtr.com/en/models/sandbase/deepseek-v4.1-flash-sandbase-free))
-- What you send may be used to train or improve models ([the vendor's words](https://llmtr.com/en/blog/veri-egitim-riski-olmadan-coklu-llm-gateway)).
 
 ### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
 
@@ -186,6 +167,7 @@ Free calls are counted separately from paid rate limits, but can also be refused
 
 ## Rows that listed it before
 
+- [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) — listed 2026-10-12 to 2026-10-16, 2026-12-14 to 2026-12-14
 - [NVIDIA NIM (build.nvidia.com)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/) — listed 2026-10-02 to 2026-12-13
 - [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/) — listed 2026-09-16 to 2026-10-06, 2026-10-06 to 2026-11-08
 - [Haimaker](https://mvalentsev.github.io/awesome-free-ai-coding/providers/haimaker/) — listed 2026-10-30 to 2026-11-01; the row itself is archived

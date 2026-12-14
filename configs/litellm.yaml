@@ -541,16 +541,6 @@ model_list:
   model_info:
     access: free until 2027-01-04 23:59+03:00
     source: https://llmtr.com/models/parallel/parallel-free
-- model_name: llmtr/moonshot/kimi-k3.1-pro-free
-  litellm_params:
-    model: openai/moonshot/kimi-k3.1-pro-free
-    api_base: https://llmtr.com/v1
-    api_key: os.environ/LLMTR_API_KEY
-    use_chat_completions_api: true
-    max_tokens: 1048576
-  model_info:
-    access: free until 2026-12-14 23:59+03:00
-    source: https://llmtr.com/en/models/moonshot/kimi-k3.1-pro-free
 - model_name: llmtr/internlm/sage-s2.1-flash-free
   litellm_params:
     model: openai/internlm/sage-s2.1-flash-free
@@ -570,15 +560,6 @@ model_list:
   model_info:
     access: free until 2026-12-16 10:00+03:00
     source: https://llmtr.com/en/models/meta/muse-ember-1.1-free
-- model_name: llmtr/sandbase/deepseek-v4.1-flash-sandbase-free
-  litellm_params:
-    model: openai/sandbase/deepseek-v4.1-flash-sandbase-free
-    api_base: https://llmtr.com/v1
-    api_key: os.environ/LLMTR_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    access: free until 2026-12-14 23:59+03:00
-    source: https://llmtr.com/en/models/sandbase/deepseek-v4.1-flash-sandbase-free
 - model_name: llmtr/aleph-alpha/bienenelfe-1.1
   litellm_params:
     model: openai/aleph-alpha/bienenelfe-1.1

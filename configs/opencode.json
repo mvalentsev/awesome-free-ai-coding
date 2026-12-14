@@ -402,13 +402,6 @@
             "output": 20000
           }
         },
-        "moonshot/kimi-k3.1-pro-free": {
-          "name": "moonshot/kimi-k3.1-pro-free (until 2026-12-14)",
-          "limit": {
-            "context": 1048576,
-            "output": 1048576
-          }
-        },
         "internlm/sage-s2.1-flash-free": {
           "name": "internlm/sage-s2.1-flash-free (until 2027-01-01)",
           "limit": {
@@ -418,9 +411,6 @@
         },
         "meta/muse-ember-1.1-free": {
           "name": "meta/muse-ember-1.1-free (until 2026-12-16)"
-        },
-        "sandbase/deepseek-v4.1-flash-sandbase-free": {
-          "name": "sandbase/deepseek-v4.1-flash-sandbase-free (until 2026-12-14)"
         },
         "aleph-alpha/bienenelfe-1.1": {
           "name": "aleph-alpha/bienenelfe-1.1 (until 2026-12-15)"

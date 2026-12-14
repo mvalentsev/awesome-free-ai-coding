@@ -9223,14 +9223,6 @@
           "aa_auto": false
         },
         {
-          "family": "deepseek-v4.1-flash",
-          "aa_auto": false
-        },
-        {
-          "family": "kimi-k3.1-pro",
-          "aa_auto": false
-        },
-        {
           "family": "muse-ember-1.1",
           "aa_auto": false
         },
@@ -9254,10 +9246,8 @@
           "nvidia/nemotron-3.5-super-vl-free",
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
-          "moonshot/kimi-k3.1-pro-free",
           "internlm/sage-s2.1-flash-free",
           "meta/muse-ember-1.1-free",
-          "sandbase/deepseek-v4.1-flash-sandbase-free",
           "aleph-alpha/bienenelfe-1.1",
           "thinkingmachines/inkling-2-mini-free"
         ],
@@ -9622,7 +9612,9 @@
           "creekside/qwen3.6-35b-a3b-creekside-free",
           "creekside/qwen3.8-27b-creekside-free",
           "saanora/mark-1x-27b-free",
-          "lgai/k-exaone-2.5"
+          "lgai/k-exaone-2.5",
+          "moonshot/kimi-k3.1-pro-free",
+          "sandbase/deepseek-v4.1-flash-sandbase-free"
         ],
         "no_family_ids": [
           "liquid/lfm3-1.7b-free",
@@ -9671,10 +9663,8 @@
           "nemotron-3-ultra",
           "qwen3.8-27b",
           "nemotron-3.5-super-vl-120b-a12b",
-          "kimi-k3.1-pro",
           "sage-s2.1-flash",
           "muse-ember-1.1",
-          "deepseek-v4.1-flash",
           "bienenelfe-1.1"
         ],
         "ids": [
@@ -9683,10 +9673,8 @@
           "nvidia/nemotron-3.5-super-vl-free",
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
-          "moonshot/kimi-k3.1-pro-free",
           "internlm/sage-s2.1-flash-free",
           "meta/muse-ember-1.1-free",
-          "sandbase/deepseek-v4.1-flash-sandbase-free",
           "aleph-alpha/bienenelfe-1.1",
           "thinkingmachines/inkling-2-mini-free"
         ],
@@ -9698,10 +9686,8 @@
           "nemotron-3-ultra": "",
           "qwen3.8-27b": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "kimi-k3.1-pro": "until 2026-12-14",
           "sage-s2.1-flash": "until 2027-01-01",
           "muse-ember-1.1": "until 2026-12-16",
-          "deepseek-v4.1-flash": "until 2026-12-14",
           "bienenelfe-1.1": "until 2026-12-15"
         },
         "section": {
@@ -9717,10 +9703,8 @@
           "nemotron-3-ultra": "",
           "qwen3.8-27b": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "kimi-k3.1-pro": "until 2026-12-14",
           "sage-s2.1-flash": "until 2027-01-01",
           "muse-ember-1.1": "until 2026-12-16",
-          "deepseek-v4.1-flash": "until 2026-12-14",
           "bienenelfe-1.1": "until 2026-12-15"
         },
         "ids": {
@@ -9729,10 +9713,8 @@
           "nvidia/nemotron-3.5-super-vl-free": "",
           "liquid/lfm3-1.7b-free": "free until 2026-12-30 23:59+03:00",
           "parallel/parallel-free": "free until 2027-01-04 23:59+03:00",
-          "moonshot/kimi-k3.1-pro-free": "free until 2026-12-14 23:59+03:00",
           "internlm/sage-s2.1-flash-free": "free until 2027-01-01 00:00+03:00",
           "meta/muse-ember-1.1-free": "free until 2026-12-16 10:00+03:00",
-          "sandbase/deepseek-v4.1-flash-sandbase-free": "free until 2026-12-14 23:59+03:00",
           "aleph-alpha/bienenelfe-1.1": "free until 2026-12-15 00:00+00:00",
           "thinkingmachines/inkling-2-mini-free": ""
         }
@@ -23813,7 +23795,6 @@
       "family": "deepseek-v4.1-flash",
       "rows": [
         "opencode",
-        "llmtr",
         "alibaba-model-studio",
         "token-harbor",
         "zro",
@@ -24104,13 +24085,6 @@
         "aihubmix"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3/"
-    },
-    {
-      "family": "kimi-k3.1-pro",
-      "rows": [
-        "llmtr"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/"
     },
     {
       "family": "laguna-s-2.1",
@@ -24631,6 +24605,11 @@
       "family": "k2-horizon-375b-a23b",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/k2-horizon-375b-a23b/"
+    },
+    {
+      "family": "kimi-k3.1-pro",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/"
     },
     {
       "family": "kolibri-1",

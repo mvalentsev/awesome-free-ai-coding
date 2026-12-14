@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'LLMTR free tier: limits, free models, verified 2026-12-10'
-description: 'Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up. Free models: nemotron-3.5-super-vl-120b-a12b, nemotron-3-ultra, bienenelfe-1.1, deepseek-v4.1-flash, kimi-k3.1-pro, muse-ember-1.1 and 2 more. Some free chat routes are…'
+description: 'Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up. Free models: nemotron-3.5-super-vl-120b-a12b, nemotron-3-ultra, bienenelfe-1.1, muse-ember-1.1, qwen3.8-27b, sage-s2.1-flash. Some free chat routes are available with…'
 permalink: /providers/llmtr/
 last_modified_at: 2026-12-14
 crumb: LLMTR
@@ -20,7 +20,7 @@ Turkish OpenAI-compatible gateway with free models on a zero balance and dated p
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="nemotron-3-ultra">[`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/)</span>, <span data-model-family="bienenelfe-1.1">[`bienenelfe-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/bienenelfe-1.1/) (until 2026-12-15)</span>, <span data-model-family="deepseek-v4.1-flash">[`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) (until 2026-12-14)</span>, <span data-model-family="kimi-k3.1-pro">[`kimi-k3.1-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/) (until 2026-12-14)</span>, <span data-model-family="muse-ember-1.1">[`muse-ember-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/) (until 2026-12-16)</span>, <span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span>, <span data-model-family="sage-s2.1-flash">[`sage-s2.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/sage-s2.1-flash/) (until 2027-01-01)</span></span>
+<span data-model-sort-inline><span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="nemotron-3-ultra">[`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/)</span>, <span data-model-family="bienenelfe-1.1">[`bienenelfe-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/bienenelfe-1.1/) (until 2026-12-15)</span>, <span data-model-family="muse-ember-1.1">[`muse-ember-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/) (until 2026-12-16)</span>, <span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span>, <span data-model-family="sage-s2.1-flash">[`sage-s2.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/sage-s2.1-flash/) (until 2027-01-01)</span></span>
 
 ## Limits, in the vendor's words
 
@@ -46,10 +46,8 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 - Base URL: `https://llmtr.com/v1`
 - Key: `LLMTR_API_KEY` — get one at <https://llmtr.com/dashboard/api-keys>
-- Callable ids: `nvidia/nemotron-3.5-super-vl-free`, `nvidia/nemotron-3-ultra-550b-a55b`, `aleph-alpha/bienenelfe-1.1`, `sandbase/deepseek-v4.1-flash-sandbase-free`, `moonshot/kimi-k3.1-pro-free`, `meta/muse-ember-1.1-free`, `qwen/qwen3.8-27b-free`, `internlm/sage-s2.1-flash-free`, `liquid/lfm3-1.7b-free`, `parallel/parallel-free`, `thinkingmachines/inkling-2-mini-free`
+- Callable ids: `nvidia/nemotron-3.5-super-vl-free`, `nvidia/nemotron-3-ultra-550b-a55b`, `aleph-alpha/bienenelfe-1.1`, `meta/muse-ember-1.1-free`, `qwen/qwen3.8-27b-free`, `internlm/sage-s2.1-flash-free`, `liquid/lfm3-1.7b-free`, `parallel/parallel-free`, `thinkingmachines/inkling-2-mini-free`
 - `aleph-alpha/bienenelfe-1.1`: free until 2026-12-15 00:00+00:00 ([conditions](https://llmtr.com/en/models/aleph-alpha/bienenelfe-1.1))
-- `sandbase/deepseek-v4.1-flash-sandbase-free`: free until 2026-12-14 23:59+03:00 ([conditions](https://llmtr.com/en/models/sandbase/deepseek-v4.1-flash-sandbase-free))
-- `moonshot/kimi-k3.1-pro-free`: free until 2026-12-14 23:59+03:00 ([conditions](https://llmtr.com/en/models/moonshot/kimi-k3.1-pro-free))
 - `meta/muse-ember-1.1-free`: free until 2026-12-16 10:00+03:00 ([conditions](https://llmtr.com/en/models/meta/muse-ember-1.1-free))
 - `internlm/sage-s2.1-flash-free`: free until 2027-01-01 00:00+03:00 ([conditions](https://llmtr.com/en/models/internlm/sage-s2.1-flash-free))
 - `liquid/lfm3-1.7b-free`: free until 2026-12-30 23:59+03:00 ([conditions](https://llmtr.com/models/liquid/lfm3-1.7b-free))
@@ -128,6 +126,7 @@ curl -s https://llmtr.com/v1/chat/completions \
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-14` — Free models changed: dropped deepseek-v4.1-flash, kimi-k3.1-pro
 - `2026-12-14` — Free models changed: added bienenelfe-1.1, deepseek-v4.1-flash, muse-ember-1.1
 - `2026-12-07` — Free models changed: dropped mark-1x-27b
 - `2026-12-03` — Free models changed: added kimi-k3.1-pro, mark-1x-27b, sage-s2.1-flash

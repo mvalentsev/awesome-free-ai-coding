@@ -5226,13 +5226,9 @@ entries:
     aa_model: qwen3-8-27b
   - family: nemotron-3.5-super-vl-120b-a12b
     aa_model: nemotron-3-5-super-vl
-  - family: kimi-k3.1-pro
-    aa_auto: false
   - family: sage-s2.1-flash
     aa_auto: false
   - family: muse-ember-1.1
-    aa_auto: false
-  - family: deepseek-v4.1-flash
     aa_auto: false
   - family: bienenelfe-1.1
     aa_auto: false
@@ -5247,10 +5243,8 @@ entries:
     - nvidia/nemotron-3.5-super-vl-free
     - liquid/lfm3-1.7b-free
     - parallel/parallel-free
-    - moonshot/kimi-k3.1-pro-free
     - internlm/sage-s2.1-flash-free
     - meta/muse-ember-1.1-free
-    - sandbase/deepseek-v4.1-flash-sandbase-free
     - aleph-alpha/bienenelfe-1.1
     - thinkingmachines/inkling-2-mini-free
     model_bindings:
@@ -5520,6 +5514,8 @@ entries:
     - creekside/qwen3.8-27b-creekside-free
     - saanora/mark-1x-27b-free
     - lgai/k-exaone-2.5
+    - moonshot/kimi-k3.1-pro-free
+    - sandbase/deepseek-v4.1-flash-sandbase-free
     no_family_ids:
     - liquid/lfm3-1.7b-free
     - parallel/parallel-free
