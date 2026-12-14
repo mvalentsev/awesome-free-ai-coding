@@ -5,8 +5,22 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-14T08:44:15Z</updated>
+  <updated>2026-12-14T16:00:20Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/freepi/20261214T160020Z</id>
+    <title>Added: Freepi</title>
+    <link rel="alternate" href="https://freepi.ai"/>
+    <updated>2026-12-14T16:00:20Z</updated>
+    <summary type="text">Terminal coding agent with an ad-funded daily allowance and a personal inference API.</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/llmtr/20261214T160020Z</id>
+    <title>Free models changed: LLMTR</title>
+    <link rel="alternate" href="https://llmtr.com"/>
+    <updated>2026-12-14T16:00:20Z</updated>
+    <summary type="text">added bienenelfe-1.1, deepseek-v4.1-flash, muse-ember-1.1 · free models: nemotron-3-ultra, qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b, kimi-k3.1-pro, sage-s2.1-flash, muse-ember-1.1, deepseek-v4.1-flash, bienenelfe-1.1</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/destiny/20261214T084415Z</id>
     <title>Free models changed: Destiny</title>
@@ -342,19 +356,5 @@
     <link rel="alternate" href="https://opencode.ai"/>
     <updated>2026-12-03T08:05:56Z</updated>
     <summary type="text">dropped beam-1.0 · free models: big-pickle, nemotron-3.5-lightning, mimo-v2.6-flash, deepseek-v4.1-flash, nemotron-3.5-super-vl-120b-a12b, flint-v1.0, hy4-flash</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/beatapi/20261203T075644Z</id>
-    <title>Free models changed: BeatAPI (free models)</title>
-    <link rel="alternate" href="https://beatapi.io"/>
-    <updated>2026-12-03T07:56:44Z</updated>
-    <summary type="text">added hy4-flash · free models: glm-5.3-flash, deepseek-v4.1-flash, hy4-flash</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/amd-token-factory/20261202T163952Z</id>
-    <title>Free models changed: AMD Radeon Cloud Token Factory</title>
-    <link rel="alternate" href="https://developer.amd.com.cn/login?source=bjOVsdlfc"/>
-    <updated>2026-12-02T16:39:52Z</updated>
-    <summary type="text">added deepseek-v4-flash-0731, deepseek-v4.1-flash-1017, gemma-4-31b, glm-5.3-flash, mimo-v2.6-flash, minicpm-v-4.7-1b, minicpm-v-4.7-35b-a3b, minicpm5-2b, qwen3.8-27b · free models: mimo-v2.6-flash, deepseek-v4.1-flash-1017, deepseek-v4-flash-0731, glm-5.3-flash, qwen3.8-27b, gemma-4-31b, minicpm-v-4.7-35b-a3b, minicpm-v-4.7-1b, minicpm5-2b</summary>
   </entry>
 </feed>

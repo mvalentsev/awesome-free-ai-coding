@@ -317,7 +317,10 @@ evidence on the same source. Set `amount_from_quote: true` on a page or catalog
 quota whose quote supplies one positive amount. Use `value_phrase` to identify
 the amount when the quote contains other numbers. The registry writer saves the
 quote as the source of the amount, and the published quota still includes the
-numeric amount. The scheduled probe flags changed or unreadable quotas beside a
+numeric amount. Set `window_from_quote: true` when `period_quote` selects one
+whole interval in the quota quote, such as “2 seconds” or “every 5 hours.” The
+writer derives `window` from that phrase in the recorded unit. The scheduled
+probe flags changed or unreadable quotas beside a
 still-live offer. Catalog checks bind the quote to each named model ID; constant
 checks compare the numeric JavaScript value. Read modes are `page`, `catalog`, `constant`, `table`, `catalog-field`, and `script-field`. Table bindings identify
 the plan, model row and value column; catalog fields identify the model and tier.

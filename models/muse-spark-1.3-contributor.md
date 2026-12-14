@@ -3,7 +3,7 @@ layout: default
 title: 'muse-spark-1.3-contributor free: no current listing, last listed 2026-10-21'
 description: No row currently lists muse-spark-1.3-contributor under Free models. The list carried it at Cline and opencode until 2026-10-21. Each row's page gives its current offer.
 permalink: /models/muse-spark-1.3-contributor/
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-14
 crumb: muse-spark-1.3-contributor
 ---
 
@@ -22,7 +22,7 @@ crumb: muse-spark-1.3-contributor
 
 ## Related models
 
-- [`muse-ember-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/) — free at Vercel AI Gateway (until 2026-12-15)
+- [`muse-ember-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/) — free at LLMTR (until 2026-12-16) and Vercel AI Gateway (until 2026-12-15)
 
 ---
 

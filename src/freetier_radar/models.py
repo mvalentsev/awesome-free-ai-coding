@@ -3114,6 +3114,8 @@ def _row_payload(e: Entry) -> dict:
         quota_payload = row["quotas"][i]
         if quota.amount_from_quote:
             del quota_payload["amount"]
+        if quota.window_from_quote:
+            quota_payload.pop("window", None)
         if quota.follow is None and quota.source == e.probe.quota_source(quota.read):
             del quota_payload["source"]
     if (plan := e.probe.model_plan) and plan.source == e.probe.endpoint and e.probe.follow is None:

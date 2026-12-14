@@ -4981,6 +4981,7 @@ entries:
   - https://llmtr.com/models/nvidia/nemotron-3-super-120b-a12b
   - https://llmtr.com/models/liquid/lfm3-1.7b-free
   - https://llmtr.com/models/parallel/parallel-free
+  - https://llmtr.com/en/models/lgai/k-exaone-2.5
   - https://llmtr.com/models/agnes/agnes-3.0-flash
   - https://llmtr.com/models/agnes/agnes-2.5-flash
   - https://llmtr.com/models/baidu/ernie-5.5-flash-preview-free
@@ -5007,7 +5008,7 @@ entries:
     model_ids:
     - nvidia/nemotron-3-ultra-550b-a55b
     - qwen/qwen3.8-27b-free
-    reviewed_on: '2026-12-06'
+    reviewed_on: '2026-12-14'
   - unit: usage
     period: day
     scope: account-model
@@ -5052,7 +5053,7 @@ entries:
     quote: free of charge with a daily quota
     model_ids:
     - nvidia/nemotron-3.5-super-vl-free
-    reviewed_on: '2026-12-06'
+    reviewed_on: '2026-12-14'
   - unit: usage
     period: day
     scope: unspecified
@@ -5152,7 +5153,7 @@ entries:
       ve dönem içinde yenilenmez.
     model_ids:
     - liquid/lfm3-1.7b-free
-    reviewed_on: '2026-12-06'
+    reviewed_on: '2026-12-14'
   - unit: usage
     scope: account-model
     label: Parallel
@@ -5165,7 +5166,7 @@ entries:
       çağrısı yoktur.
     model_ids:
     - parallel/parallel-free
-    reviewed_on: '2026-12-06'
+    reviewed_on: '2026-12-14'
   - amount: 3000000.0
     unit: tokens
     scope: account-model
@@ -5229,6 +5230,12 @@ entries:
     aa_auto: false
   - family: sage-s2.1-flash
     aa_auto: false
+  - family: muse-ember-1.1
+    aa_auto: false
+  - family: deepseek-v4.1-flash
+    aa_auto: false
+  - family: bienenelfe-1.1
+    aa_auto: false
   api:
     base_url: https://llmtr.com/v1
     key_url: https://llmtr.com/dashboard/api-keys
@@ -5240,9 +5247,12 @@ entries:
     - nvidia/nemotron-3.5-super-vl-free
     - liquid/lfm3-1.7b-free
     - parallel/parallel-free
-    - lgai/k-exaone-2.5
     - moonshot/kimi-k3.1-pro-free
     - internlm/sage-s2.1-flash-free
+    - meta/muse-ember-1.1-free
+    - sandbase/deepseek-v4.1-flash-sandbase-free
+    - aleph-alpha/bienenelfe-1.1
+    - thinkingmachines/inkling-2-mini-free
     model_bindings:
       internlm/intern-s2-free:
         family: intern-s2-397b
@@ -5265,6 +5275,22 @@ entries:
         family: sage-s2.1-flash
         source: https://llmtr.com/en/models/internlm/sage-s2.1-flash-free
         quote: Canonical ID internlm/sage-s2.1-flash-free
+      meta/muse-ember-1.1-free:
+        family: muse-ember-1.1
+        source: https://llmtr.com/en/models/meta/muse-ember-1.1-free
+        quote: Canonical ID meta/muse-ember-1.1-free
+      sandbase/deepseek-v4.1-flash-sandbase-free:
+        family: deepseek-v4.1-flash
+        source: https://llmtr.com/en/models/sandbase/deepseek-v4.1-flash-sandbase-free
+        quote: Canonical ID sandbase/deepseek-v4.1-flash-sandbase-free
+      aleph-alpha/bienenelfe-1.1:
+        family: bienenelfe-1.1
+        source: https://llmtr.com/en/models/aleph-alpha/bienenelfe-1.1
+        quote: Canonical ID aleph-alpha/bienenelfe-1.1
+      thinkingmachines/inkling-2-mini-free:
+        family: inkling-2-mini
+        source: https://llmtr.com/en/models/thinkingmachines/inkling-2-mini-free
+        quote: Canonical ID thinkingmachines/inkling-2-mini-free
     model_access:
       minimax/minimax-m3.1-flash-preview:
         source: https://llmtr.com/models/minimax/minimax-m3.1-flash-preview
@@ -5350,6 +5376,13 @@ entries:
           December 2026, 23:59 (TRT)
       internlm/sage-s2.1-flash-free:
         until_time_quote: It is free until 31 December 2026, 24:00 (TRT)
+      meta/muse-ember-1.1-free:
+        until_time_quote: It is free until 16 December 2026 at 10:00 (TRT)
+      sandbase/deepseek-v4.1-flash-sandbase-free:
+        until_time_quote: DeepSeek V4.1 Flash at no charge until 14 December 2026,
+          23:59 (TRT)
+      aleph-alpha/bienenelfe-1.1:
+        until_time_quote: It is free until 15 December 2026 00:00 UTC
     model_limits:
       qwen/qwen3.8-27b-free:
         context_tokens: 131042
@@ -5486,9 +5519,14 @@ entries:
     - creekside/qwen3.6-35b-a3b-creekside-free
     - creekside/qwen3.8-27b-creekside-free
     - saanora/mark-1x-27b-free
+    - lgai/k-exaone-2.5
     no_family_ids:
     - liquid/lfm3-1.7b-free
     - parallel/parallel-free
+    free_since:
+    - id: thinkingmachines/inkling-2-mini-free
+      'on': '2026-12-03'
+      source: https://llmtr.com/en/models/thinkingmachines/inkling-2-mini-free
     note: 'New accounts have a lower free allowance for 24 hours. Nemotron3.5 VL:
       omit reasoning_effort; reasoning: false disables thinking.'
   data_use:
@@ -6483,7 +6521,7 @@ entries:
   - amount_from_quote: true
     unit: credits
     period: day
-    window: 30
+    window_from_quote: true
     scope: account
     label: AI Free
     condition: The window starts at first use of the AI licence.
@@ -6498,7 +6536,7 @@ entries:
     state: unmetered
     source: https://www.jetbrains.com/help/ai/ai-service-license.html
     quote: Unlimited local and cloud code completion
-    reviewed_on: '2026-12-07'
+    reviewed_on: '2026-12-14'
   free_part: models
   models:
   - family: mellum
@@ -10539,27 +10577,26 @@ entries:
   card_required: false
   access:
     source: https://infronai.gitbook.io/docs/overview/free-models
-    balance_quote: Your account balance must be $5 or more.
+    balance_quote: Your Personal or shared team balance must be $5 or more.
   offering: OpenAI-compatible model gateway with a shared recurring Free request allowance,
     unlocked by a retained prepaid balance
-  limits: Free requests share the daily allowance and do not consume the required
-    balance. New accounts start with no credit. For pay-as-you-go top-ups, the pricing
-    guide lists "Platform Fees (5%+$0.35)". Cards and Alipay are accepted. Free routes
-    may use different providers from paid variants and have no SLA. The pricing guide
-    describes credits as non-expiring. The terms reserve the right to expire unused
-    credits 365 days after purchase. Infron stores request metadata. Prompt and response
-    logging is off by default. Upstream retention depends on the provider.
+  limits: Free requests do not consume the required balance on your Personal or shared
+    team. The team's daily allowance covers all of its Free model requests. New accounts
+    start with no credit. For pay-as-you-go top-ups, the pricing guide lists "Platform
+    Fees (5%+$0.35)". Cards and Alipay are accepted. Free routes may use different
+    providers from paid variants and have no SLA. The pricing guide describes credits
+    as non-expiring. The terms reserve the right to expire unused credits 365 days
+    after purchase. Infron stores request metadata. Prompt and response logging is
+    off by default. Upstream retention depends on the provider.
   quotas:
   - amount_from_quote: true
     unit: requests
     period: day
-    scope: account
-    label: Standard free models
+    scope: team
+    label: Free models
     reset: 00:00 UTC
     source: https://infronai.gitbook.io/docs/overview/free-models
-    quote: 1000 requests per day per account
-    period_quote: per day
-    reviewed_on: '2026-11-15'
+    quote: 1000 requests per day per team
   free_part: models
   models: []
   api:
@@ -10580,9 +10617,8 @@ entries:
       'on': '2026-12-04'
     - id: qwen/qwen4-35b-a3b-uncensored:free
       'on': '2026-12-05'
-    note: Use an Infron account key and select the exact :free ID. The Qwen3.8 27B
-      model card calls its route Uncensored. The provider catalog uses the standard
-      name for the same ID.
+    note: Use a key belonging to the team whose balance and allowance you intend to
+      use. Select the exact `:free` ID.
   data_use:
     trains: opt-out
     quote: If you opt out of training in your account settings, Infron AI will not
@@ -11357,7 +11393,7 @@ entries:
   - amount_from_quote: true
     unit: requests
     period: second
-    window: 2
+    window_from_quote: true
     rolling: true
     scope: key
     source: https://www.merkium.nl/docs/rate-limits
@@ -12881,22 +12917,22 @@ entries:
     models at their token prices. The Free allowance works in CCode. The API reference
     says "Other tools need a paid plan."
   quotas:
-  - amount: 2.0
+  - amount_from_quote: true
     unit: USD
     period: hour
-    window: 5
+    window_from_quote: true
     scope: account
     quote: Every 5 hours $2
     value_phrase: $2
     period_quote: Every 5 hours
     reviewed_on: '2026-11-30'
-  - amount: 5.0
+  - amount_from_quote: true
     unit: USD
     period: week
     scope: account
     quote: Every week $5
     reviewed_on: '2026-11-30'
-  - amount: 10.0
+  - amount_from_quote: true
     unit: USD
     period: month
     scope: account
@@ -13589,3 +13625,82 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 92
+- id: freepi
+  name: Freepi
+  category: agent-cli
+  url: https://freepi.ai
+  source_urls:
+  - https://freepi.ai/docs/getting-started
+  - https://freepi.ai/docs/api
+  - https://freepi.ai/privacy
+  card_required: false
+  offering: Terminal coding agent with an ad-funded daily allowance and a personal
+    inference API.
+  limits: Run `npx -y free-pi-cli@latest` in a terminal and sign in with GitHub, Google
+    or email. Use `/usage` to see the account's credits and refill time. Past the
+    CLI allowance, slower spare capacity is available when the service has room. Free
+    prompts and source code can be retained, licensed or sold. Purchased credits have
+    a separate data-use policy.
+  quotas:
+  - unit: credits
+    period: day
+    scope: account
+    state: variable
+    label: CLI
+    condition: Refill time shown in Eastern Time
+    condition_quote: when your daily allowance refills (in Eastern Time)
+    source: https://freepi.ai/docs/models-and-limits
+    quote: Each account gets a free allowance every day.
+    reviewed_on: '2026-12-14'
+  - amount_from_quote: true
+    unit: sessions
+    period: concurrent
+    scope: account
+    label: CLI and Handoff
+    source: https://freepi.ai/docs/models-and-limits
+    quote: Inside the free daily allowance, signed-in accounts can run up to 4 concurrent
+      sessions across the CLI and Handoff combined.
+  free_part: sum
+  models: []
+  api:
+    base_url: https://inference.freepi.ai/v1
+    key_url: https://freepi.ai/dashboard/api
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - deepseek-v4.1-flash
+    anthropic_base_url: https://inference.freepi.ai
+    codex:
+      source: https://freepi.ai/docs/api
+      quote: Current Codex CLI releases use the OpenAI Responses API
+    note: The vendor documents a "free, ad-supported inference API" for personal use.
+      A new session requires "explicit consent to the Terms of Service and Privacy
+      Policy" before the API answers or calls tools. Read the terms and reply `I agree`
+      in the session to continue. API replies may include labeled sponsored suggestions.
+  data_use:
+    trains: 'yes'
+    quote: Training and sharing are on by default and are part of the free, ad-supported
+      bargain.
+    url: https://freepi.ai/terms
+  border:
+    left_out: []
+    'on': '2026-12-14'
+    source: https://freepi.ai/terms
+    quote: You may not use the Service from, or for anyone in, a country or region
+      subject to a United States embargo or comprehensive sanctions
+    read: quote
+  probe:
+    type: page-keywords
+    endpoint: https://freepi.ai/cli
+    keywords:
+    - Get a daily allowance of free coding help.
+    - No payment details needed.
+    free_marker: ''
+    require_zero_price: false
+    catalog: https://inference.freepi.ai/v1/models
+    machinery_keywords: []
+  first_seen: '2026-12-14'
+  last_verified: '2026-12-14'
+  probe_failures: 0
+  provisional: true
+  rank: 98

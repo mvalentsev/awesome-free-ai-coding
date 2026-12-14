@@ -541,13 +541,6 @@ model_list:
   model_info:
     access: free until 2027-01-04 23:59+03:00
     source: https://llmtr.com/models/parallel/parallel-free
-- model_name: llmtr/lgai/k-exaone-2.5
-  litellm_params:
-    model: openai/lgai/k-exaone-2.5
-    api_base: https://llmtr.com/v1
-    api_key: os.environ/LLMTR_API_KEY
-    use_chat_completions_api: true
-    max_tokens: 524288
 - model_name: llmtr/moonshot/kimi-k3.1-pro-free
   litellm_params:
     model: openai/moonshot/kimi-k3.1-pro-free
@@ -568,6 +561,39 @@ model_list:
   model_info:
     access: free until 2027-01-01 00:00+03:00
     source: https://llmtr.com/en/models/internlm/sage-s2.1-flash-free
+- model_name: llmtr/meta/muse-ember-1.1-free
+  litellm_params:
+    model: openai/meta/muse-ember-1.1-free
+    api_base: https://llmtr.com/v1
+    api_key: os.environ/LLMTR_API_KEY
+    use_chat_completions_api: true
+  model_info:
+    access: free until 2026-12-16 10:00+03:00
+    source: https://llmtr.com/en/models/meta/muse-ember-1.1-free
+- model_name: llmtr/sandbase/deepseek-v4.1-flash-sandbase-free
+  litellm_params:
+    model: openai/sandbase/deepseek-v4.1-flash-sandbase-free
+    api_base: https://llmtr.com/v1
+    api_key: os.environ/LLMTR_API_KEY
+    use_chat_completions_api: true
+  model_info:
+    access: free until 2026-12-14 23:59+03:00
+    source: https://llmtr.com/en/models/sandbase/deepseek-v4.1-flash-sandbase-free
+- model_name: llmtr/aleph-alpha/bienenelfe-1.1
+  litellm_params:
+    model: openai/aleph-alpha/bienenelfe-1.1
+    api_base: https://llmtr.com/v1
+    api_key: os.environ/LLMTR_API_KEY
+    use_chat_completions_api: true
+  model_info:
+    access: free until 2026-12-15 00:00+00:00
+    source: https://llmtr.com/en/models/aleph-alpha/bienenelfe-1.1
+- model_name: llmtr/thinkingmachines/inkling-2-mini-free
+  litellm_params:
+    model: openai/thinkingmachines/inkling-2-mini-free
+    api_base: https://llmtr.com/v1
+    api_key: os.environ/LLMTR_API_KEY
+    use_chat_completions_api: true
 - model_name: vercel-ai-gateway/nvidia/nemotron-3.5-lightning-free
   litellm_params:
     model: openai/nvidia/nemotron-3.5-lightning-free
@@ -1661,6 +1687,12 @@ model_list:
     model: openai/plamo-3.0-prime
     api_base: https://api.platform.preferredai.jp/v1
     api_key: os.environ/PLAMO_API_KEY
+    use_chat_completions_api: true
+- model_name: freepi/deepseek-v4.1-flash
+  litellm_params:
+    model: openai/deepseek-v4.1-flash
+    api_base: https://inference.freepi.ai/v1
+    api_key: os.environ/FREEPI_API_KEY
     use_chat_completions_api: true
 - model_name: pollinations/openai-fast
   litellm_params:

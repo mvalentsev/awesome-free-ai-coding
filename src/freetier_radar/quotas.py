@@ -293,6 +293,7 @@ class UsageQuota(BaseModel):
                   'Hypercredits','AnyTokens','weighted units','interactions','INR','reviews','sessions','lines']
     period: Literal['second','minute','hour','day','week','month','one-time','concurrent'] | None = None
     window: int = Field(default=1, gt=0, exclude_if=lambda v: v == 1)
+    window_from_quote: bool = Field(default=False, strict=True, exclude_if=lambda v: not v)
     rolling: bool = Field(default=False, exclude_if=lambda v: not v)
     scope: Literal['account','person','ip','account-model','project','key','unspecified','ip-model',
                    'organization','organization-model','project-model','key-model','plan','team','workspace','repository',
@@ -359,6 +360,20 @@ class UsageQuota(BaseModel):
     def _evidence(self):
         if '…' in self.quote or '...' in self.quote:
             raise ValueError('quota.quote needs one complete source fragment')
+        if self.window_from_quote:
+            phrase = ' '.join(self.period_quote.casefold().split())
+            interval = re.fullmatch(r'(?:(?:per|every) )?([1-9][0-9]*)[ -]?(s|seconds?|minutes?|hours?|days?|weeks?|months?)',
+                                    phrase)
+            unit = ('second' if interval[2] == 's' else interval[2].removesuffix('s')) if interval else None
+            if interval is None or unit != self.period:
+                raise ValueError('quota.period_quote needs one positive whole interval in quota.period units')
+            quoted = ' '.join(self.quote.casefold().split())
+            if not re.search(r'(?<![\w.,])' + re.escape(phrase) + r'(?!\w)', quoted):
+                raise ValueError('quota.period_quote must occur in the quota quote')
+            window = int(interval[1])
+            if 'window' in self.model_fields_set and self.window != window:
+                raise ValueError('quota.window does not match the interval in its source phrase')
+            self.window = window
         if self.amount_from_quote:
             if self.read not in ('page', 'catalog'):
                 raise ValueError('quota.amount_from_quote needs a page or catalog quote')
@@ -622,7 +637,7 @@ def quota_value(q: UsageQuota) -> str:
 
 
 def structured_quotas(entry: Entry) -> list[dict]:
-    rows = [{**q.model_dump(mode='json', exclude_none=True, exclude={'amount_from_quote'}),
+    rows = [{**q.model_dump(mode='json', exclude_none=True, exclude={'amount_from_quote', 'window_from_quote'}),
              'amount': q.amount, 'period': q.period}
             for _, q in active_quotas(entry)]
     if entry.page_catalog and entry.page_catalog.limited_allowance:

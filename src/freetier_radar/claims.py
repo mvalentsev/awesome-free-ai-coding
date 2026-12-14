@@ -706,6 +706,10 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r'Set `(amount_from_quote): true` on a page or catalog',
           lambda root: tuple(k for k in UsageQuota.model_fields if k == 'amount_from_quote'),
           "quotas.UsageQuota; registry round trip and HTTP drift controls in tests/test_quotas.py"),
+    Claim("CONTRIBUTING.md", r'Set `(window_from_quote): true` when `(period_quote)` selects one\s+'
+          r'whole interval in the quota quote,.*?The\s+writer derives `(window)`',
+          lambda root: tuple(k for k in ('window_from_quote', 'period_quote', 'window') if k in UsageQuota.model_fields),
+          "quotas.UsageQuota; registry round trip and HTTP interval drift controls in tests/test_quotas.py"),
     Claim("CONTRIBUTING.md", r'`archive_review` pairs\s+`(checked_on)` with `(sources)`',
           lambda root: tuple(ArchiveReview.model_fields),
           "models.ArchiveReview; canonical current-source and date controls in tests/test_archive_review.py"),

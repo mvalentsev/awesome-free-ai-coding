@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Infron free tier: limits, free models, verified 2026-12-10'
-description: OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance. Free requests share the daily allowance and do not consume the required balance. New accounts start with no credit. For pay-as-you-go top-ups, the pricing guide lists "Platform…
+description: OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance. Free requests do not consume the required balance on your Personal or shared team. The team's daily allowance covers all of its Free model requests. New accounts start with no…
 permalink: /providers/infron/
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-14
 crumb: Infron
 ---
 
@@ -23,9 +23,9 @@ No free model family is currently listed here; callable ids, where the row has t
 
 ## Limits, in the vendor's words
 
-Standard free models: 1,000 requests/day per account. 00:00 UTC
+Free models: 1,000 requests/day per team. 00:00 UTC
 
-Free requests share the daily allowance and do not consume the required balance. New accounts start with no credit. For pay-as-you-go top-ups, the pricing guide lists "Platform Fees (5%+$0.35)". Cards and Alipay are accepted. Free routes may use different providers from paid variants and have no SLA. The pricing guide describes credits as non-expiring. The terms reserve the right to expire unused credits 365 days after purchase. Infron stores request metadata. Prompt and response logging is off by default. Upstream retention depends on the provider.
+Free requests do not consume the required balance on your Personal or shared team. The team's daily allowance covers all of its Free model requests. New accounts start with no credit. For pay-as-you-go top-ups, the pricing guide lists "Platform Fees (5%+$0.35)". Cards and Alipay are accepted. Free routes may use different providers from paid variants and have no SLA. The pricing guide describes credits as non-expiring. The terms reserve the right to expire unused credits 365 days after purchase. Infron stores request metadata. Prompt and response logging is off by default. Upstream retention depends on the provider.
 
 ## Where it is offered
 
@@ -40,7 +40,7 @@ What you send may be used to train or improve models unless you turn that off. I
 - Base URL: `https://llm.onerouter.pro/v1`
 - Key: `INFRON_API_KEY` — get one at <https://infron.ai/dashboard/apiKeys>
 - Callable ids: `deepseek/deepseek-v4.1-flash-1017:free`, `moonshotai/kimi-k3.1-pro:free`, `qwen/qwen3.8-27b:free`, `qwen/qwen4-35b-a3b-uncensored:free`, `z-ai/glm-5.3:free`
-- Note: Use an Infron account key and select the exact :free ID. The Qwen3.8 27B model card calls its route Uncensored. The provider catalog uses the standard name for the same ID.
+- Note: Use a key belonging to the team whose balance and allowance you intend to use. Select the exact `:free` ID.
 
 Try it from your terminal with your key in `INFRON_API_KEY` — it goes from your machine to the vendor and nowhere else:
 

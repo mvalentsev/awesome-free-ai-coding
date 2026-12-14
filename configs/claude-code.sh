@@ -311,6 +311,21 @@ claude-standardcompute() {
   claude "$@"
 }
 
+# ── Freepi · get a key: https://freepi.ai/dashboard/api
+#    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/freepi/
+#    callable ids: deepseek-v4.1-flash
+claude-freepi() {
+  if [ -z "${FREEPI_API_KEY:-}" ]; then
+    echo "claude-freepi: set FREEPI_API_KEY first (configs/free-llm.env.example)" >&2
+    return 1
+  fi
+  ANTHROPIC_BASE_URL="https://inference.freepi.ai" \
+  ANTHROPIC_AUTH_TOKEN="$FREEPI_API_KEY" \
+  ANTHROPIC_API_KEY="" \
+  ANTHROPIC_MODEL="deepseek-v4.1-flash" \
+  claude "$@"
+}
+
 # ── ModelScope API-Inference (Alibaba) · get a key: https://modelscope.cn/my/myaccesstoken
 #    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/modelscope/
 #    callable ids: deepseek-ai/DeepSeek-V4.1-Flash, deepseek-ai/DeepSeek-V4-Pro, ZhipuAI/GLM-5.2, MiniMax/MiniMax-M3, Qwen/Qwen3.8-27B, Qwen/Qwen3.8-Flash-Next, stepfun-ai/Step-3.7-Flash, Qwen/Qwen3.5-397B-A17B, nex-agi/Nex-N2.5-Pro, deepseek-ai/DeepSeek-V4-Flash-0731, ZhipuAI/GLM-4.7-Flash

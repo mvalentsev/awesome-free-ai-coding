@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'muse-ember-1.1 free: 1 provider, limits and ids, provider probes 2026-12-10'
-description: muse-ember-1.1 is served free by Vercel AI Gateway. It asks for a card on file. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'muse-ember-1.1 free: 2 providers, limits and ids, provider probes 2026-12-10'
+description: muse-ember-1.1 is served free by LLMTR and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/muse-ember-1.1/
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-14
 crumb: muse-ember-1.1
 ---
 
@@ -11,11 +11,30 @@ crumb: muse-ember-1.1
 
 # Where muse-ember-1.1 is free
 
-**One row on the list serves `muse-ember-1.1` free:** Vercel AI Gateway. It asks for a card on file. The provider's last scheduled probe was on 2026-12-10; its offer is rechecked twice a week.
+**2 rows on the list serve `muse-ember-1.1` free:** LLMTR and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none. The providers' last scheduled probes were on 2026-12-10; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## Who serves it free
+
+### [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/)
+
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-10 · listed since 2026-12-14
+
+Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: Some free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database. For free Nemotron3.5 Super VL, inputs "may be retained by the provider and used to improve the model".
+
+</details>
+
+- Base URL: `https://llmtr.com/v1`
+- Key: `LLMTR_API_KEY` — get one at <https://llmtr.com/dashboard/api-keys>
+- Callable ids: `meta/muse-ember-1.1-free`
+- `meta/muse-ember-1.1-free`: free until 2026-12-16 10:00+03:00 ([conditions](https://llmtr.com/en/models/meta/muse-ember-1.1-free))
+- What you send may be used to train or improve models ([the vendor's words](https://llmtr.com/en/blog/veri-egitim-riski-olmadan-coklu-llm-gateway)).
 
 ### [Vercel AI Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/)
 

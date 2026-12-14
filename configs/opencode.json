@@ -402,17 +402,6 @@
             "output": 20000
           }
         },
-        "lgai/k-exaone-2.5": {
-          "name": "lgai/k-exaone-2.5",
-          "limit": {
-            "context": 524288,
-            "output": 524288
-          },
-          "options": {
-            "max_completion_tokens": 8192,
-            "max_tokens": 8192
-          }
-        },
         "moonshot/kimi-k3.1-pro-free": {
           "name": "moonshot/kimi-k3.1-pro-free (until 2026-12-14)",
           "limit": {
@@ -426,6 +415,18 @@
             "context": 524288,
             "output": 524288
           }
+        },
+        "meta/muse-ember-1.1-free": {
+          "name": "meta/muse-ember-1.1-free (until 2026-12-16)"
+        },
+        "sandbase/deepseek-v4.1-flash-sandbase-free": {
+          "name": "sandbase/deepseek-v4.1-flash-sandbase-free (until 2026-12-14)"
+        },
+        "aleph-alpha/bienenelfe-1.1": {
+          "name": "aleph-alpha/bienenelfe-1.1 (until 2026-12-15)"
+        },
+        "thinkingmachines/inkling-2-mini-free": {
+          "name": "thinkingmachines/inkling-2-mini-free"
         }
       }
     },
@@ -1559,6 +1560,19 @@
         },
         "plamo-3.0-prime": {
           "name": "plamo-3.0-prime"
+        }
+      }
+    },
+    "freepi": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Freepi",
+      "options": {
+        "baseURL": "https://inference.freepi.ai/v1",
+        "apiKey": "{env:FREEPI_API_KEY}"
+      },
+      "models": {
+        "deepseek-v4.1-flash": {
+          "name": "deepseek-v4.1-flash"
         }
       }
     },
