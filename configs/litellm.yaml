@@ -960,9 +960,9 @@ model_list:
     api_base: https://developer.amd.com.cn/radeon/api/v1
     api_key: os.environ/AMD_TOKEN_FACTORY_API_KEY
     use_chat_completions_api: true
-- model_name: amd-token-factory/Inkling-2-Mini
+- model_name: amd-token-factory/Qwen4-35B-A3B
   litellm_params:
-    model: openai/Inkling-2-Mini
+    model: openai/Qwen4-35B-A3B
     api_base: https://developer.amd.com.cn/radeon/api/v1
     api_key: os.environ/AMD_TOKEN_FACTORY_API_KEY
     use_chat_completions_api: true

@@ -89,6 +89,30 @@ def test_derived_quota_rejects_unreliable_number_evidence(overrides, expected):
         UsageQuota.model_validate({**quota, 'amount_from_quote': True, **overrides})
 
 
+@pytest.mark.parametrize("window", [60, 90])
+@respx.mock
+async def test_table_rate_checks_the_entire_window(window):
+    from freetier_radar.models import _row_payload
+
+    quota = {'amount_from_quote': True, 'unit': 'requests', 'period': 'minute', 'scope': 'account',
+             'source': QUOTA['source'], 'quote': 'Requests per minute', 'read': 'table',
+             'table': {'headers': ['Rate', 'Value'], 'column': 'Value', 'rows': ['Requests per minute'],
+                       'cell_part': '20, on a 60-second sliding window'}}
+    entry = Entry.model_validate({**BASE, 'quotas': [quota]})
+    assert entry.quotas[0].amount == 20
+    assert 'amount' not in _row_payload(entry)['quotas'][0]
+    respx.get(entry.probe.endpoint).respond(200, text=entry.probe.keywords[0])
+    respx.get(QUOTA['source']).respond(200, text=f'''<table>
+      <tr><th>Rate</th><th>Value</th></tr>
+      <tr><td>Requests per minute</td><td>20, on a {window}-second sliding window</td></tr>
+    </table>''')
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, entry, attempts=1, backoff=0)
+    assert result.status is (ProbeStatus.PASS if window == 60 else ProbeStatus.STALE_IDS)
+    with pytest.raises(ValueError):
+        Entry.model_validate({**BASE, 'quotas': [{**quota, 'period': 'hour'}]})
+
+
 @pytest.mark.parametrize('published_window', [2, 3])
 @respx.mock
 async def test_quota_window_comes_from_the_checked_interval(published_window):

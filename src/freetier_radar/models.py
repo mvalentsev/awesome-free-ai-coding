@@ -8,7 +8,7 @@ from datetime import date, datetime, time, timedelta, timezone
 from enum import Enum
 from itertools import groupby
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 import yaml
 from typing import Annotated, Literal
@@ -435,6 +435,28 @@ class ModelTableExclusion(BaseModel):
         return value
 
 
+class ModelCards(BaseModel):
+    """Public JSON evidence for each callable ID on a shared API."""
+    model_config = ConfigDict(extra="forbid", strict=True, str_min_length=1)
+    url_prefix: str
+    id_path: str
+    requires: dict[str, str | bool] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _check_source(self):
+        parsed = urlparse(self.url_prefix)
+        if (not valid_source_url(self.url_prefix) or "#" in self.url_prefix
+                or not (parsed.path.endswith("/") if not parsed.query else "=" in parsed.query.rsplit("&", 1)[-1])):
+            raise ValueError("model cards need a public HTTPS path or query prefix")
+        if self.id_path in self.requires or any(
+                not all(path.split(".")) for path in (self.id_path, *self.requires)):
+            raise ValueError("model cards need distinct nonempty identity and condition paths")
+        return self
+
+    def source(self, model_id: str) -> str:
+        return self.url_prefix + quote(model_id, safe="")
+
+
 class Probe(BaseModel):
     type: ProbeType
     endpoint: str
@@ -464,6 +486,7 @@ class Probe(BaseModel):
     model_plan: ModelPlanTable | None = Field(default=None, exclude_if=lambda v: v is None)
     model_name_source: str | None = None
     model_exclusions: list[ModelTableExclusion] = Field(default_factory=list, exclude_if=lambda v: not v)
+    model_cards: ModelCards | None = Field(default=None, exclude_if=lambda v: v is None)
     # api-models: the key a vendor lists its free lane under, for a document
     # that publishes lanes side by side instead of flagging rows. Cline's
     # recommended-models answers `recommended`, `free`, `clinePass` and
@@ -2070,7 +2093,20 @@ class Entry(BaseModel):
 
     @property
     def primary_sources(self) -> list[str]:
-        return list(dict.fromkeys([*self.source_urls, *(notice.source for notice in self.availability_notices.values())]))
+        return list(dict.fromkeys([*self.source_urls, *self.card_sources.values(),
+                                   *(notice.source for notice in self.availability_notices.values())]))
+
+    @property
+    def card_sources(self) -> dict[str, str]:
+        if self.api and (cards := self.probe.model_cards):
+            return {mid: cards.source(mid) for mid in self.api.model_ids}
+        return {}
+
+    @model_validator(mode="after")
+    def _check_card_sources(self):
+        if self.probe.model_cards and (not self.api or not self.api.model_ids):
+            raise ValueError("model_cards needs callable API IDs")
+        return self
 
     @property
     def availability_notices(self) -> dict[str, AvailabilityNotice]:

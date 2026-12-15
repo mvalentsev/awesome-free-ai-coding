@@ -12338,21 +12338,6 @@ entries:
   - https://amd-aim.github.io/radeon-cloud-docs/guides/login/
   - https://amd-aim.github.io/radeon-cloud-docs/api/messages/
   - https://amd-aim.github.io/radeon-cloud-docs/models/overview/
-  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiMo-V2.6-Flash
-  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3ADeepSeek-V4.1-Flash
-  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3ADeepSeek-V4-Flash
-  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AGLM-5.3-Flash
-  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AQwen3.8-27B
-  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AGemma-4-31B-IT
-  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3Ad3
-  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3Ad3-flash
-  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AClef
-  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM-V-4.7-35B-A3B
-  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM-V-4.7-1B
-  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM5-2B
-  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AHy4-flash
-  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AInkling-2-Mini
-  - https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AQwen3.8-Flash-Next
   card_required: false
   offering: Free shared model API on AMD Radeon GPUs, with a recurring account-specific
     daily usage allowance
@@ -12374,8 +12359,8 @@ entries:
     reset: 00:00 Beijing time
     source: https://amd-aim.github.io/radeon-cloud-docs/api/usage/
     quote: Limits differ between accounts
-    reviewed_on: '2026-12-02'
-  - amount: 20.0
+    reviewed_on: '2026-12-15'
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: account
@@ -12383,7 +12368,7 @@ entries:
     condition: typical; current limits are returned in response headers
     condition_quote: Typical value
     source: https://amd-aim.github.io/radeon-cloud-docs/api/rate-limits/
-    quote: Requests per minute Per account 20, on a 60-second sliding window
+    quote: Requests per minute
     read: table
     table:
       headers:
@@ -12396,11 +12381,11 @@ entries:
       row_column: 0
       where:
         Scope: Per account
-      cell_part: 20, on a
+      cell_part: 20, on a 60-second sliding window
       active_tab: ''
       active_class: ''
-    reviewed_on: '2026-11-24'
-  - amount: 30.0
+    reviewed_on: '2026-12-15'
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: key
@@ -12408,7 +12393,7 @@ entries:
     condition: typical; current limits are returned in response headers
     condition_quote: Typical value
     source: https://amd-aim.github.io/radeon-cloud-docs/api/rate-limits/
-    quote: Requests per minute Per API key 30
+    quote: Requests per minute
     read: table
     table:
       headers:
@@ -12421,11 +12406,11 @@ entries:
       row_column: 0
       where:
         Scope: Per API key
-      cell_part: ''
+      cell_part: '30'
       active_tab: ''
       active_class: ''
-    reviewed_on: '2026-11-24'
-  - amount: 8.0
+    reviewed_on: '2026-12-15'
+  - amount_from_quote: true
     unit: requests
     period: concurrent
     scope: key
@@ -12433,7 +12418,7 @@ entries:
     condition: typical; current limits are returned in response headers
     condition_quote: Typical value
     source: https://amd-aim.github.io/radeon-cloud-docs/api/rate-limits/
-    quote: Concurrent requests Per API key 8
+    quote: Concurrent requests
     read: table
     table:
       headers:
@@ -12446,10 +12431,10 @@ entries:
       row_column: 0
       where:
         Scope: Per API key
-      cell_part: ''
+      cell_part: '8'
       active_tab: ''
       active_class: ''
-    reviewed_on: '2026-11-24'
+    reviewed_on: '2026-12-15'
   free_part: models
   models:
   - family: mimo-v2.6-flash
@@ -12486,7 +12471,7 @@ entries:
     - MiniCPM-V-4.7-1B
     - MiniCPM5-2B
     - Hy4-flash
-    - Inkling-2-Mini
+    - Qwen4-35B-A3B
     - Qwen3.8-Flash-Next
     model_bindings:
       DeepSeek-V4.1-Flash:
@@ -12519,6 +12504,18 @@ entries:
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
+    model_cards:
+      url_prefix: https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3A
+      id_path: model.token_factory.access.model.value
+      requires:
+        model.enabled: true
+        model.status: online
+        model.token_factory.section: public_free
+        model.token_factory.status.key: free_endpoint
+        model.token_factory.access.kind: shared_api
+        model.token_factory.interface.endpoint: /chat/completions
+        model.token_factory.pricing.note: Free to use. Points show relative usage—not
+          a charge.
   first_seen: '2026-11-18'
   last_verified: '2026-12-14'
   probe_failures: 0

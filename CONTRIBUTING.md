@@ -307,6 +307,15 @@ delisted row with its reason if an earlier change deleted it.
 
 ## Probes must anchor on the offer
 
+When a shared API publishes one JSON card per callable model, set
+`probe.model_cards.url_prefix` to the public HTTPS path or query prefix.
+The probe and source list append each URL-encoded `api.model_ids` value.
+Use `id_path` for the dotted JSON path of the callable ID and `requires`
+for exact string or boolean conditions at other dotted paths. Verify the
+access mode, operation and eligibility on the same card. Missing cards and
+changed fields trigger review even when the main offer page still passes.
+Keep independent documentation in `source_urls` and omit generated card links.
+
 ### Usage quotas
 
 `quotas` stores `amount`, `unit`, `period` and `scope`. Each allowance cites
@@ -319,7 +328,10 @@ the amount when the quote contains other numbers. The registry writer saves the
 quote as the source of the amount, and the published quota still includes the
 numeric amount. For a table, set `amount_from_quote: true` with the full value
 in `table.cell_part`. The probe compares the entire selected cell, including
-the unit and interval printed there. Set `window_from_quote: true` when `period_quote` selects one
+the unit and interval printed there. For a cell in the form
+“N, on a S-second sliding window” the amount comes from N and the configured
+period and window must span S seconds.
+Set `window_from_quote: true` when `period_quote` selects one
 whole interval in the quota quote, such as “2 seconds” or “every 5 hours.” The
 writer derives `window` from that phrase in the recorded unit. The scheduled
 probe flags changed or unreadable quotas beside a

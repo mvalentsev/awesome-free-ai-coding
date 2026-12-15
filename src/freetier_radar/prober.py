@@ -257,10 +257,12 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
         from .quotes import access_quotes, access_quote_changes, model_binding_changes, model_exclusion_changes
         client_sources = limit_sources(entry)
         access_checks = list(access_quotes(entry))
-        if (lane and lane.model_bindings) or (entry.api and entry.api.free_routers) or entry.probe.model_exclusions or client_sources or access_checks:
+        if (entry.probe.model_cards or (lane and lane.model_bindings) or (entry.api and entry.api.free_routers)
+                or entry.probe.model_exclusions or client_sources or access_checks):
             bodies = {}
             sources = ([b.source for mid,b in lane.model_bindings.items() if mid in lane.model_ids]
                        if lane else [])
+            sources.extend(entry.card_sources.values())
             sources.extend(e.source for e in entry.probe.model_exclusions)
             sources.extend(client_sources)
             sources.extend(source for _, _, source, _ in access_checks)

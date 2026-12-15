@@ -382,6 +382,12 @@ class UsageQuota(BaseModel):
         if self.amount_from_quote:
             if self.read == 'table' and self.table and self.table.cell_part:
                 phrase = self.table.cell_part
+                rate = re.fullmatch(r'([1-9]\d*), on a ([1-9]\d*)-second sliding window', phrase)
+                if rate:
+                    seconds = {'second': 1, 'minute': 60, 'hour': 3600}.get(self.period)
+                    if not seconds or seconds * self.window != int(rate[2]):
+                        raise ValueError('quota period must match the sliding window in its cell')
+                    phrase = rate[1]
             elif self.read in ('page', 'catalog'):
                 phrase = self.value_phrase or self.quote
             else:

@@ -3,7 +3,7 @@ layout: default
 title: 'AMD Radeon Cloud Token Factory free tier: limits, free models, verified 2026-12-14'
 description: 'Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance. Free models: deepseek-v4-flash-0731, deepseek-v4.1-flash-1017, gemma-4-31b, glm-5.3-flash, mimo-v2.6-flash, minicpm5-2b and 3 more. China-site AMD AI Developer Program account and API key required…'
 permalink: /providers/amd-token-factory/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-15
 crumb: AMD Radeon Cloud Token Factory
 model_sort: true
 ---
@@ -45,7 +45,7 @@ What you send is not used to train models. In the vendor's words: “We do not t
 - Base URL: `https://developer.amd.com.cn/radeon/api/v1`
 - Key: `AMD_TOKEN_FACTORY_API_KEY` — get one at <https://developer.amd.com.cn/login?source=bjOVsdlfc>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://developer.amd.com.cn/radeon/api`
-- Callable ids: `DeepSeek-V4-Flash`, `DeepSeek-V4.1-Flash`, `Gemma-4-31B-IT`, `GLM-5.3-Flash`, `MiMo-V2.6-Flash`, `MiniCPM5-2B`, `MiniCPM-V-4.7-1B`, `MiniCPM-V-4.7-35B-A3B`, `Qwen3.8-27B`, `Hy4-flash`, `Inkling-2-Mini`, `Qwen3.8-Flash-Next`
+- Callable ids: `DeepSeek-V4-Flash`, `DeepSeek-V4.1-Flash`, `Gemma-4-31B-IT`, `GLM-5.3-Flash`, `MiMo-V2.6-Flash`, `MiniCPM5-2B`, `MiniCPM-V-4.7-1B`, `MiniCPM-V-4.7-35B-A3B`, `Qwen3.8-27B`, `Hy4-flash`, `Qwen3.8-Flash-Next`, `Qwen4-35B-A3B`
 - Note: Use the exact listed model IDs; dated card titles can differ. Chat Completions and Anthropic Messages share the account allowance.
 
 Try it from your terminal with your key in `AMD_TOKEN_FACTORY_API_KEY` — it goes from your machine to the vendor and nowhere else:
@@ -72,14 +72,11 @@ curl -s https://developer.amd.com.cn/radeon/api/v1/chat/completions \
 - Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AGLM-5.3-Flash>
 - Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AQwen3.8-27B>
 - Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AGemma-4-31B-IT>
-- Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3Ad3>
-- Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3Ad3-flash>
-- Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AClef>
 - Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM-V-4.7-35B-A3B>
 - Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM-V-4.7-1B>
 - Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM5-2B>
 - Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AHy4-flash>
-- Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AInkling-2-Mini>
+- Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AQwen4-35B-A3B>
 - Source: <https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AQwen3.8-Flash-Next>
 
 ## History

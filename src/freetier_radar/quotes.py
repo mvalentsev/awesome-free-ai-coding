@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import html
+import json
 import re
 import sys
 from html.parser import HTMLParser
@@ -236,6 +237,27 @@ def prose_model_access_changes(entry: Entry, bodies: dict[str, str]) -> list[str
             and not quote_found(quote, page_texts(bodies.get(row_quote_source(entry, field), '')))]
 
 
+def _model_card_changes(entry: Entry, bodies: dict[str, str]) -> list[str]:
+    cards = entry.probe.model_cards
+    if not cards:
+        return []
+    notes = []
+    for mid, url in entry.card_sources.items():
+        try:
+            card = json.loads(bodies.get(url, ""))
+        except ValueError:
+            notes.append(f"model card {mid}: source could not be checked")
+            continue
+        for path, expected in {cards.id_path: mid, **cards.requires}.items():
+            value = card
+            for key in path.split("."):
+                value = value.get(key) if isinstance(value, dict) else None
+            if type(value) is not type(expected) or value != expected:
+                notes.append(f"model card {mid}: changed or missing {path}")
+                break
+    return notes
+
+
 def model_binding_changes(entry: Entry, bodies: dict[str, str]) -> list[str]:
     """Check a bound route's identity text and optional model-card link."""
     class Links(HTMLParser):
@@ -247,7 +269,7 @@ def model_binding_changes(entry: Entry, bodies: dict[str, str]) -> list[str]:
             if tag == 'a' and (href := dict(attrs).get('href')):
                 self.hrefs.append(href)
 
-    notes = []
+    notes = _model_card_changes(entry, bodies)
     lane = entry.api or entry.client_lane
     for mid, binding in lane.model_bindings.items() if lane else []:
         if mid not in lane.model_ids:
