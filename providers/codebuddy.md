@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'WorkBuddy Code (Tencent) free tier: limits, free models, verified 2026-12-10'
+title: 'WorkBuddy Code (Tencent) free tier: limits, free models, verified 2026-12-15'
 description: Tencent's coding agent, previously CodeBuddy, with recurring Free plan credits and optional desktop check-in rewards. Free includes a subset of models and automatic model selection. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn additional rewards on monthly milestones. Rewards…
 permalink: /providers/codebuddy/
 last_modified_at: 2026-12-15
@@ -11,7 +11,7 @@ crumb: WorkBuddy Code (Tencent)
 
 # WorkBuddy Code (Tencent) free tier
 
-🤖 Coding agents & CLIs · no card · not offered in the United States, India and Russia · **live** — last verified by a probe on 2026-12-10; the probe since has not found that evidence, and 3 misses in a row archive the row · [codebuddy.ai](https://www.codebuddy.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · not offered in the United States, India and Russia · **live** — last verified by a probe on 2026-12-15 · [codebuddy.ai](https://www.codebuddy.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

@@ -791,7 +791,7 @@ entries:
         limited time.
       reviewed_on: '2026-12-15'
   first_seen: '2026-07-19'
-  last_verified: '2026-12-14'
+  last_verified: '2026-12-15'
   probe_failures: 0
   provisional: false
   rank: 10
@@ -1472,8 +1472,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-10'
-  probe_failures: 1
+  last_verified: '2026-12-15'
+  probe_failures: 0
   provisional: false
   rank: 55
 - id: nvidia-nim
@@ -5690,8 +5690,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-02'
-  last_verified: '2026-12-10'
-  probe_failures: 1
+  last_verified: '2026-12-15'
+  probe_failures: 0
   provisional: false
   rank: 82
 - id: freeinference
@@ -11094,8 +11094,8 @@ entries:
     catalog: https://router.inference.ai.exchange/v1/models
     machinery_keywords: []
   first_seen: '2026-11-03'
-  last_verified: '2026-12-10'
-  probe_failures: 1
+  last_verified: '2026-12-15'
+  probe_failures: 0
   provisional: false
   rank: 109
 - id: llm-kiwi

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'deepseek-v4.1-flash free: 7 providers, limits and ids, provider probes 2026-12-14'
+title: 'deepseek-v4.1-flash free: 7 providers, limits and ids, provider probes 2026-12-14 or later'
 description: deepseek-v4.1-flash is served free by opencode, Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), Logfare (Standard models), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the…
 permalink: /models/deepseek-v4.1-flash/
 last_modified_at: 2026-12-15
@@ -11,7 +11,7 @@ crumb: deepseek-v4.1-flash
 
 # Where deepseek-v4.1-flash is free
 
-**7 rows on the list serve `deepseek-v4.1-flash` free:** opencode, Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), Logfare (Standard models), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-14; their offers are rechecked twice a week.
+**7 rows on the list serve `deepseek-v4.1-flash` free:** opencode, Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), Logfare (Standard models), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-14 or later; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: deepseek-v4.1-flash
 
 ### [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-14 · listed since 2026-10-29
+🤖 Coding agents & CLIs · no card · last probe 2026-12-15 · listed since 2026-10-29
 
 Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK
 

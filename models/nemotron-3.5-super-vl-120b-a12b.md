@@ -19,7 +19,7 @@ crumb: nemotron-3.5-super-vl-120b-a12b
 
 ### [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-14 · listed since 2026-11-02
+🤖 Coding agents & CLIs · no card · last probe 2026-12-15 · listed since 2026-11-02
 
 Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK
 
