@@ -3,7 +3,7 @@ layout: default
 title: 'NVIDIA NIM (build.nvidia.com) free tier: limits, free models, verified 2026-12-10'
 description: 'Free endpoints for the models build.nvidia.com marks "Free Endpoint", open-weight models from several labs among them, called with a free NVIDIA Developer Program key at integrate.api.nvidia.com/v1 (OpenAI-compatible). Free models: minimax-m3.1-flash, glm-5.3-flash…'
 permalink: /providers/nvidia-nim/
-last_modified_at: 2026-12-13
+last_modified_at: 2026-12-15
 crumb: NVIDIA NIM (build.nvidia.com)
 model_sort: true
 ---
@@ -40,8 +40,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 - Base URL: `https://integrate.api.nvidia.com/v1`
 - Key: `NVIDIA_NIM_API_KEY` — get one at <https://build.nvidia.com>
-- Callable ids: `minimaxai/minimax-m3.1-flash`, `z-ai/glm-5.3-flash`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-lightning-30b-a3b`, `poolside/laguna-xs-2.1`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, `nvidia/nemotron-3.5-bolt-e4b`, `stepfun-ai/step-5-preview`, `mistralai/mistral-large-4-1t-a52b`
-- `mistralai/mistral-large-4-1t-a52b`: free until 2026-12-15 09:00+00:00 ([conditions](https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b))
+- Callable ids: `minimaxai/minimax-m3.1-flash`, `z-ai/glm-5.3-flash`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-lightning-30b-a3b`, `poolside/laguna-xs-2.1`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, `nvidia/nemotron-3.5-bolt-e4b`, `stepfun-ai/step-5-preview`
 - Note: Use available chat endpoints marked Free Endpoint. /v1/models also lists older IDs without a free mark, so catalog membership alone does not establish free access.
 
 Try it from your terminal with your key in `NVIDIA_NIM_API_KEY` — it goes from your machine to the vendor and nowhere else:

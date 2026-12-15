@@ -236,15 +236,6 @@ model_list:
     api_base: https://integrate.api.nvidia.com/v1
     api_key: os.environ/NVIDIA_NIM_API_KEY
     use_chat_completions_api: true
-- model_name: nvidia-nim/mistralai/mistral-large-4-1t-a52b
-  litellm_params:
-    model: openai/mistralai/mistral-large-4-1t-a52b
-    api_base: https://integrate.api.nvidia.com/v1
-    api_key: os.environ/NVIDIA_NIM_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    access: free until 2026-12-15 09:00+00:00
-    source: https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b
 - model_name: aihubmix/coding-glm-5.2-free
   litellm_params:
     model: openai/coding-glm-5.2-free
@@ -560,15 +551,6 @@ model_list:
   model_info:
     access: free until 2026-12-16 10:00+03:00
     source: https://llmtr.com/en/models/meta/muse-ember-1.1-free
-- model_name: llmtr/aleph-alpha/bienenelfe-1.1
-  litellm_params:
-    model: openai/aleph-alpha/bienenelfe-1.1
-    api_base: https://llmtr.com/v1
-    api_key: os.environ/LLMTR_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    access: free until 2026-12-15 00:00+00:00
-    source: https://llmtr.com/en/models/aleph-alpha/bienenelfe-1.1
 - model_name: llmtr/thinkingmachines/inkling-2-mini-free
   litellm_params:
     model: openai/thinkingmachines/inkling-2-mini-free

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14",
+  "generated": "2026-12-15",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -3321,8 +3321,7 @@
           "nvidia/nemotron-3.5-super-vl-120b-a12b",
           "stepfun-ai/step-5-preview",
           "minimaxai/minimax-m3.1-flash",
-          "nvidia/nemotron-3.5-bolt-e4b",
-          "mistralai/mistral-large-4-1t-a52b"
+          "nvidia/nemotron-3.5-bolt-e4b"
         ],
         "model_bindings": {
           "stepfun-ai/step-5-preview": {
@@ -3355,7 +3354,8 @@
           "openai/gpt-oss-20b",
           "google/diffusiongemma-26b-a4b-it",
           "meta/llama-3.2-11b-vision-instruct",
-          "fastino/gliner2-pii"
+          "fastino/gliner2-pii",
+          "mistralai/mistral-large-4-1t-a52b"
         ],
         "note": "Use available chat endpoints marked Free Endpoint. /v1/models also lists older IDs without a free mark, so catalog membership alone does not establish free access."
       },
@@ -3425,8 +3425,7 @@
           "nvidia/nemotron-3.5-super-vl-120b-a12b",
           "stepfun-ai/step-5-preview",
           "minimaxai/minimax-m3.1-flash",
-          "nvidia/nemotron-3.5-bolt-e4b",
-          "mistralai/mistral-large-4-1t-a52b"
+          "nvidia/nemotron-3.5-bolt-e4b"
         ],
         "what": "Free endpoints for the models build.nvidia.com marks \"Free Endpoint\", open-weight models from several labs among them, called with a free NVIDIA Developer Program key at integrate.api.nvidia.com/v1 (OpenAI-compatible)",
         "limits": "Published ceiling: 40 requests/minute; 10,000 requests/day per account\n\nNo card, but an API key requires an NVIDIA Developer Program account and phone verification in a supported country. Published ceilings can vary by model and traffic can cause throttling. Vendor forum reports describe new personal keys that can list models but receive 404 on chat calls; an issued key alone does not establish working inference. Model pages identify available and deprecated endpoints; copy current IDs from the catalog.",
@@ -3472,8 +3471,7 @@
           "nvidia/nemotron-3.5-super-vl-120b-a12b": "",
           "stepfun-ai/step-5-preview": "",
           "minimaxai/minimax-m3.1-flash": "",
-          "nvidia/nemotron-3.5-bolt-e4b": "",
-          "mistralai/mistral-large-4-1t-a52b": "free until 2026-12-15 09:00+00:00"
+          "nvidia/nemotron-3.5-bolt-e4b": ""
         }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/"
@@ -9219,10 +9217,6 @@
           "aa_model": "nvidia-nemotron-3-ultra-550b-a55b"
         },
         {
-          "family": "bienenelfe-1.1",
-          "aa_auto": false
-        },
-        {
           "family": "muse-ember-1.1",
           "aa_auto": false
         },
@@ -9248,7 +9242,6 @@
           "parallel/parallel-free",
           "internlm/sage-s2.1-flash-free",
           "meta/muse-ember-1.1-free",
-          "aleph-alpha/bienenelfe-1.1",
           "thinkingmachines/inkling-2-mini-free"
         ],
         "model_bindings": {
@@ -9614,7 +9607,8 @@
           "saanora/mark-1x-27b-free",
           "lgai/k-exaone-2.5",
           "moonshot/kimi-k3.1-pro-free",
-          "sandbase/deepseek-v4.1-flash-sandbase-free"
+          "sandbase/deepseek-v4.1-flash-sandbase-free",
+          "aleph-alpha/bienenelfe-1.1"
         ],
         "no_family_ids": [
           "liquid/lfm3-1.7b-free",
@@ -9664,8 +9658,7 @@
           "qwen3.8-27b",
           "nemotron-3.5-super-vl-120b-a12b",
           "sage-s2.1-flash",
-          "muse-ember-1.1",
-          "bienenelfe-1.1"
+          "muse-ember-1.1"
         ],
         "ids": [
           "nvidia/nemotron-3-ultra-550b-a55b",
@@ -9675,7 +9668,6 @@
           "parallel/parallel-free",
           "internlm/sage-s2.1-flash-free",
           "meta/muse-ember-1.1-free",
-          "aleph-alpha/bienenelfe-1.1",
           "thinkingmachines/inkling-2-mini-free"
         ],
         "what": "Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up",
@@ -9687,8 +9679,7 @@
           "qwen3.8-27b": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
           "sage-s2.1-flash": "until 2027-01-01",
-          "muse-ember-1.1": "until 2026-12-16",
-          "bienenelfe-1.1": "until 2026-12-15"
+          "muse-ember-1.1": "until 2026-12-16"
         },
         "section": {
           "id": "aggregator"
@@ -9704,8 +9695,7 @@
           "qwen3.8-27b": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
           "sage-s2.1-flash": "until 2027-01-01",
-          "muse-ember-1.1": "until 2026-12-16",
-          "bienenelfe-1.1": "until 2026-12-15"
+          "muse-ember-1.1": "until 2026-12-16"
         },
         "ids": {
           "nvidia/nemotron-3-ultra-550b-a55b": "",
@@ -9715,7 +9705,6 @@
           "parallel/parallel-free": "free until 2027-01-04 23:59+03:00",
           "internlm/sage-s2.1-flash-free": "free until 2027-01-01 00:00+03:00",
           "meta/muse-ember-1.1-free": "free until 2026-12-16 10:00+03:00",
-          "aleph-alpha/bienenelfe-1.1": "free until 2026-12-15 00:00+00:00",
           "thinkingmachines/inkling-2-mini-free": ""
         }
       },
@@ -23688,13 +23677,6 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/beam-1.0/"
     },
     {
-      "family": "bienenelfe-1.1",
-      "rows": [
-        "llmtr"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/bienenelfe-1.1/"
-    },
-    {
       "family": "big-pickle",
       "rows": [
         "opencode"
@@ -24541,6 +24523,11 @@
       "family": "atria-dawn-preview",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/atria-dawn-preview/"
+    },
+    {
+      "family": "bienenelfe-1.1",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/bienenelfe-1.1/"
     },
     {
       "family": "claude-haiku-5.5",

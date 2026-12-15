@@ -1548,7 +1548,6 @@ entries:
     - stepfun-ai/step-5-preview
     - minimaxai/minimax-m3.1-flash
     - nvidia/nemotron-3.5-bolt-e4b
-    - mistralai/mistral-large-4-1t-a52b
     model_bindings:
       stepfun-ai/step-5-preview:
         family: step-5-preview-600b-a27b
@@ -1579,6 +1578,7 @@ entries:
     - google/diffusiongemma-26b-a4b-it
     - meta/llama-3.2-11b-vision-instruct
     - fastino/gliner2-pii
+    - mistralai/mistral-large-4-1t-a52b
     note: Use available chat endpoints marked Free Endpoint. /v1/models also lists
       older IDs without a free mark, so catalog membership alone does not establish
       free access.
@@ -5230,8 +5230,6 @@ entries:
     aa_auto: false
   - family: muse-ember-1.1
     aa_auto: false
-  - family: bienenelfe-1.1
-    aa_auto: false
   api:
     base_url: https://llmtr.com/v1
     key_url: https://llmtr.com/dashboard/api-keys
@@ -5245,7 +5243,6 @@ entries:
     - parallel/parallel-free
     - internlm/sage-s2.1-flash-free
     - meta/muse-ember-1.1-free
-    - aleph-alpha/bienenelfe-1.1
     - thinkingmachines/inkling-2-mini-free
     model_bindings:
       internlm/intern-s2-free:
@@ -5516,6 +5513,7 @@ entries:
     - lgai/k-exaone-2.5
     - moonshot/kimi-k3.1-pro-free
     - sandbase/deepseek-v4.1-flash-sandbase-free
+    - aleph-alpha/bienenelfe-1.1
     no_family_ids:
     - liquid/lfm3-1.7b-free
     - parallel/parallel-free
