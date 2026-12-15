@@ -704,19 +704,18 @@ entries:
   card_required: false
   offering: Open-source coding agent whose opencode Zen gateway prices a rotating
     set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK
-  limits: 'Free models work only inside OpenCode; other clients receive `403 FreeTierError:
-    OpenCode''s free tier can only be used from within OpenCode`. Use `opencode/<model-id>`
-    and select the Free variant. Offers rotate; each named free offer is "available
-    on OpenCode for a limited time". Collected free-model data may improve models;
-    NVIDIA offers are trial-only and exclude personal or confidential data. Flint
-    40B Free allows training and retains data for 30 days. Hy4 flash Free''s provider
-    states zero retention and no training on your data.'
+  limits: Use `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA
+    offers are trial-only and exclude personal or confidential data. Flint 1.1 Free
+    allows data use for model improvement. Muse Ember 1.1 Free excludes training and
+    is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free
+    excludes training and allows abuse review. Hy4 flash Free states zero retention
+    and no training.
   quotas:
   - unit: usage
     scope: unspecified
     label: Free model usage
     quote: Big Pickle
-    reviewed_on: '2026-12-01'
+    reviewed_on: '2026-12-15'
   free_part: models
   models:
   - family: big-pickle
@@ -732,12 +731,22 @@ entries:
   - family: nemotron-3.5-super-vl-120b-a12b
     table_name: Nemotron 3.5 Super VL Free
     aa_model: nemotron-3-5-super-vl
-  - family: flint-v1.0
-    table_name: Flint 40B Free
-    aa_auto: false
   - family: hy4-flash
     table_name: Hy4 flash Free
     aa_auto: false
+  newcomers:
+  - family: flint-v1.1
+    'on': '2026-12-02'
+    source: https://opencode.ai/inference/v1/models
+    table_name: Flint 1.1 Free
+  - family: subq-savant-1.4
+    'on': '2026-12-04'
+    source: https://opencode.ai/inference/v1/models
+    table_name: SubQ Savant 1.4 Free
+  - family: muse-ember-1.1
+    'on': '2026-12-08'
+    source: https://opencode.ai/inference/v1/models
+    table_name: Muse Ember 1.1 Free
   data_use:
     trains: 'yes'
     quote: During its free period, collected data may be used to improve the model.
@@ -752,6 +761,7 @@ entries:
     keywords:
     - big pickle
     - mimo-v2.6-flash-free
+    - Free-tier chat models require OpenCode
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -769,22 +779,17 @@ entries:
     - name: Jev 1.13 Free
       source: https://docs.typesafe.ai/introduction/coding-agents
       quote: It does not generate text, write code, or hold a conversation.
-      reviewed_on: '2026-12-03'
+      reviewed_on: '2026-12-15'
     - name: Iceman Free
       source: https://opencode.ai/v2/docs/console/models/
       quote: Iceman Free is a stealth model that's free on OpenCode for a limited
         time.
-      reviewed_on: '2026-12-01'
+      reviewed_on: '2026-12-15'
     - name: Tidepool Alpha Free
       source: https://opencode.ai/v2/docs/console/models/
       quote: Tidepool Alpha Free is a stealth model that's free on OpenCode for a
         limited time.
-      reviewed_on: '2026-12-01'
-    - name: Seaglass Alpha Free
-      source: https://opencode.ai/v2/docs/console/models/
-      quote: Seaglass Alpha Free is a stealth model that's free on OpenCode for a
-        limited time.
-      reviewed_on: '2026-12-03'
+      reviewed_on: '2026-12-15'
   first_seen: '2026-07-19'
   last_verified: '2026-12-14'
   probe_failures: 0
@@ -1422,7 +1427,7 @@ entries:
     scope: account
     label: Free plan
     quote: Explore Codex capabilities on quick coding tasks
-    reviewed_on: '2026-11-30'
+    reviewed_on: '2026-12-15'
   - amount: 100.0
     unit: USD
     scope: person
@@ -1436,7 +1441,7 @@ entries:
     source: https://chatgpt.com/codex/students/
     quote: $100 in Codex credits for verified university students in the United States
       and Canada.
-    reviewed_on: '2026-11-30'
+    reviewed_on: '2026-12-15'
   free_part: models
   models:
   - family: gpt-6-luna
@@ -1461,7 +1466,6 @@ entries:
     type: page-keywords
     endpoint: https://learn.chatgpt.com/docs/pricing
     keywords:
-    - codex are included in your chatgpt free
     - Free Explore Codex capabilities on quick coding tasks. $0 /month Get Free GPT-6
       Luna at Standard speed in the desktop app, subject to rollout
     free_marker: ''
@@ -5598,82 +5602,78 @@ entries:
   provisional: false
   rank: 85
 - id: codebuddy
-  name: CodeBuddy (Tencent)
+  name: WorkBuddy Code (Tencent)
   category: agent-cli
   url: https://www.codebuddy.ai
   source_urls:
-  - https://www.workbuddy.ai/docs/ide/Account/pricing
   - https://www.workbuddy.ai/docs/ide/Account/Subscription
+  - https://www.workbuddy.ai/docs/workbuddy/check-in-credits
   - https://www.workbuddy.ai/document/term
   card_required: false
-  offering: Tencent's VS Code / JetBrains / CLI coding agent whose Free plan carries
-    100 credits a month, a daily activity bonus of 30 and 250 welcome credits, with
-    every model open while the promotion runs — its site and the agent's own endpoint
-    unreachable from the US, India and Russia
-  limits: The current promotion makes completions unmetered and enables auto routing
-    across all available models. "Standard quotas resume when the promotion ends"
-    and "The end date of this promotion will be announced separately". Monthly base
-    and bonus credits expire in their month without rollover. Free needs no card;
-    the Pro trial does. Models are unnamed. Users must be at least 18. A 2026-09-25
-    DNS measurement found the international website, login and extension endpoint
-    unavailable from US, Indian and Russian networks; the docs are also served on
-    workbuddy.ai.
+  offering: Tencent's coding agent, previously CodeBuddy, with recurring Free plan
+    credits and optional desktop check-in rewards
+  limits: Free includes a subset of models and automatic model selection. GPT, Gemini
+    and Grok require a paid plan. Desktop check-ins earn additional rewards on monthly
+    milestones. Rewards are tied to the calendar month. Users must be at least 18.
+    A 2026-09-25 DNS measurement found the international site, login and extension
+    endpoint unavailable from US, Indian and Russian networks.
   quotas:
-  - amount: 100.0
+  - amount_from_quote: true
     unit: credits
     period: month
     scope: account
     label: Base Free plan
-    quote: Base Credits / Month
+    reset: Plan Credits (Base and Bonus) reset at the start of each plan cycle and
+      do not roll over.
+    quote: Base Credits per month
     read: table
     table:
       headers:
       - Plan
       - Free
       - Pro
+      - Pro+
+      - Ultra
       column: Free
       rows:
-      - Base Credits / Month
+      - Base Credits per month
       row_column: 0
       where: {}
-      cell_part: ''
+      cell_part: '100'
       active_tab: ''
       active_class: ''
-    reviewed_on: '2026-10-06'
-  - amount: 30.0
+  - amount_from_quote: true
     unit: credits
     period: day
     scope: account
-    label: Promotional daily bonus
-    quote: 30 credits / day
-    value_phrase: 30 credits / day
-    reviewed_on: '2026-10-06'
-  - amount: 5000.0
-    unit: completions
-    period: month
-    scope: account
-    label: Standard completion allowance
-    quote: 5,000 completions / month
-    value_phrase: 5,000 completions / month
-    reviewed_on: '2026-10-06'
-  - unit: completions
-    scope: account
-    state: unmetered
-    label: Current promotion
-    quote: code completion is unlimited
-    reviewed_on: '2026-12-07'
-  - amount: 250.0
+    label: Desktop check-in
+    quote: Daily check-in
+    read: table
+    table:
+      headers:
+      - Plan
+      - Free
+      - Pro
+      - Pro+
+      - Ultra
+      column: Free
+      rows:
+      - Daily check-in
+      row_column: 0
+      where: {}
+      cell_part: 25 Credits / day
+      active_tab: ''
+      active_class: ''
+  - amount_from_quote: true
     unit: credits
     period: one-time
     scope: account
     label: Signup credit
-    condition: Valid for 14 days
-    condition_quote: The credits are valid for 14 days.
+    reset: The Credits are added immediately on first sign-in and are valid for 14
+      days.
     source: https://www.workbuddy.ai/docs/ide/Account/Subscription
-    quote: New users receive 250 credits immediately upon their first sign-in.
-    value_phrase: New users receive 250 credits immediately upon their first sign-in.
-    reviewed_on: '2026-10-06'
-  free_part: unnamed
+    quote: New users receive 250 Credits on sign-up.
+  free_part: sum
   models: []
   border:
     left_out: [IN, RU, US]
@@ -5684,9 +5684,8 @@ entries:
     type: page-keywords
     endpoint: https://www.workbuddy.ai/docs/ide/Account/pricing
     keywords:
-    - 100 credits
-    - Base and bonus credits are issued monthly and are valid for that month
     - Individual Plans
+    - Some models (GPT, Gemini and Grok series not available)
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -11038,8 +11037,8 @@ entries:
   provisional: false
   rank: 101
 - id: liquid-inference
-  name: Liquid Inference
-  category: trial
+  name: Liquid Inference (Architect)
+  category: aggregator
   url: https://inference.ai.exchange
   source_urls:
   - https://inference.ai.exchange/docs/quickstart.md
@@ -11048,37 +11047,37 @@ entries:
   - https://inference.ai.exchange/docs/availability.md
   - https://inference.ai.exchange/docs/provider.md
   - https://inference.ai.exchange/docs/keys.md
+  - https://inference.ai.exchange/docs/market.md
   card_required: false
-  offering: Inference exchange where providers compete to serve API requests, with
-    a no-card starting credit for new workspaces
-  limits: The initial credit amount and expiry are not published. A separate first
-    top-up of at least $10 earns $2; that purchase is not required for the starting
-    credit. Each request reserves a price cap, then settles actual usage and the exchange
-    fee. The winning provider sees the request under its own published terms and data
-    policy. The exchange stores usage receipts and saved workloads; optional caches
+  offering: Inference exchange with a daily allowance for models offered at zero price.
+    Create a workspace API key to use it without a balance or card.
+  limits: The daily allowance covers requests to Free models. Provider offers and
+    prices change. Paid requests reserve a price cap and settle the actual usage and
+    fee. The vendor documents a separate bonus, "Your first top-up of $10 or more
+    adds $2 of free credit." The winning provider handles the request under its own
+    terms. The exchange stores usage receipts and saved workloads. Optional caches
     and the Auto classifier have separate handling. Four named regions of Ukraine
-    are excluded in addition to the listed countries. Grant activation and authenticated
-    generation have not been checked here.
+    are excluded in addition to the listed countries.
   quotas:
-  - unit: USD
-    period: one-time
-    scope: unspecified
-    label: New workspace credit
-    quote: A new workspace gets a starting credit
-    reviewed_on: '2026-11-17'
-  free_part: sum
+  - amount_from_quote: true
+    unit: requests
+    period: day
+    scope: account
+    label: Free plan
+    reset: The limit resets at 00:00 UTC.
+    quote: 'Free models: 50 requests a day.'
+  free_part: models
   models: []
   api:
     base_url: https://router.inference.ai.exchange/v1
     key_url: https://inference.ai.exchange
     auth: api-key
     openai_compatible: true
-    model_ids:
-    - gpt-oss-120b
-    note: Use a workspace API key. gpt-oss-120b is a documented example and currently
-      advertises tools; inspect /models for current supported parameters. Provider
-      availability and capabilities vary. An explicit retention_policy of none also
-      prevents the Auto classifier from receiving prompts.
+    model_ids: []
+    no_ids: Open the exchange's live model list to find a current zero-price offer.
+    note: Use a workspace API key and check the current prices before sending from
+      a funded workspace. The public /models lists supported parameters. An explicit
+      retention_policy of none also prevents the Auto classifier from receiving prompts.
   border:
     left_out: [CN, CU, IR, KP, RU, SY]
     'on': '2026-11-03'
@@ -11086,13 +11085,13 @@ entries:
     also_named: [HK, MO, UA, US, VE]
   probe:
     type: page-keywords
-    endpoint: https://inference.ai.exchange/docs/quickstart.md
+    endpoint: https://architect.co/inference/pricing/
     keywords:
-    - A new workspace gets a starting credit
-    - without a card
-    - /v1/chat/completions
+    - Every account starts on Free
+    - A request to such a model costs nothing, and it needs no balance
     free_marker: ''
     require_zero_price: false
+    catalog: https://router.inference.ai.exchange/v1/models
     machinery_keywords: []
   first_seen: '2026-11-03'
   last_verified: '2026-12-10'

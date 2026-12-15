@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'opencode free tier: limits, free models, verified 2026-12-14'
-description: 'Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK. Free models: mimo-v2.6-flash, nemotron-3.5-super-vl-120b-a12b, nemotron-3.5-lightning, big-pickle, deepseek-v4.1-flash, flint-v1.0 and 1 more. Free…'
+description: 'Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK. Free models: mimo-v2.6-flash, nemotron-3.5-super-vl-120b-a12b, nemotron-3.5-lightning, big-pickle, deepseek-v4.1-flash, hy4-flash. Use…'
 permalink: /providers/opencode/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-15
 crumb: opencode
 model_sort: true
 ---
@@ -20,13 +20,13 @@ Open-source coding agent whose opencode Zen gateway prices a rotating set of mod
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="mimo-v2.6-flash">[`mimo-v2.6-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-flash/)</span>, <span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="nemotron-3.5-lightning">[`nemotron-3.5-lightning`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-lightning/)</span>, <span data-model-family="big-pickle">`big-pickle`</span>, <span data-model-family="deepseek-v4.1-flash">[`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/)</span>, <span data-model-family="flint-v1.0">[`flint-v1.0`](https://mvalentsev.github.io/awesome-free-ai-coding/models/flint-v1.0/)</span>, <span data-model-family="hy4-flash">[`hy4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/)</span></span>
+<span data-model-sort-inline><span data-model-family="mimo-v2.6-flash">[`mimo-v2.6-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-flash/)</span>, <span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="nemotron-3.5-lightning">[`nemotron-3.5-lightning`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-lightning/)</span>, <span data-model-family="big-pickle">`big-pickle`</span>, <span data-model-family="deepseek-v4.1-flash">[`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/)</span>, <span data-model-family="hy4-flash">[`hy4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/)</span></span>
 
 ## Limits, in the vendor's words
 
 Free model usage: Usage allowance: amount not published (period not published); scope not published
 
-Free models work only inside OpenCode; other clients receive `403 FreeTierError: OpenCode's free tier can only be used from within OpenCode`. Use `opencode/<model-id>` and select the Free variant. Offers rotate; each named free offer is "available on OpenCode for a limited time". Collected free-model data may improve models; NVIDIA offers are trial-only and exclude personal or confidential data. Flint 40B Free allows training and retains data for 30 days. Hy4 flash Free's provider states zero retention and no training on your data.
+Use `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA offers are trial-only and exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free excludes training and allows abuse review. Hy4 flash Free states zero retention and no training.
 
 ## Where it is offered
 
@@ -39,11 +39,11 @@ What you send may be used to train or improve models. In the vendor's words: “
 ## Connect
 
 - No API endpoint to paste: this row is a tool you install or sign in to.
-- In opencode's own model list: `Nemotron 3.5 Super VL Free`, `Nemotron 3.5 Lightning Free`, `Big Pickle`, `DeepSeek V4.1 Flash Free`, `Flint 40B Free`, `Hy4 flash Free`
+- In opencode's own model list: `Nemotron 3.5 Super VL Free`, `Nemotron 3.5 Lightning Free`, `Big Pickle`, `DeepSeek V4.1 Flash Free`, `Hy4 flash Free`, `Flint 1.1 Free`, `SubQ Savant 1.4 Free`, `Muse Ember 1.1 Free`
 
 ## Evidence
 
-- Probe: the page at <https://opencode.ai/v2/docs/console/models/>, anchored on `big pickle`, `mimo-v2.6-flash-free`
+- Probe: the page at <https://opencode.ai/v2/docs/console/models/>, anchored on `big pickle`, `mimo-v2.6-flash-free`, `Free-tier chat models require OpenCode`
 - Source: <https://opencode.ai/v2/docs/console/models/>
 - Source: <https://opencode.ai/docs/>
 - Source: <https://github.com/anomalyco/opencode/issues/49590#issuecomment-5723721001>
@@ -55,6 +55,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-15` — Free models changed: dropped flint-v1.0
 - `2026-12-03` — Free models changed: dropped beam-1.0
 - `2026-12-01` — Free models changed: added hy4-flash
 - `2026-11-22` — Free models changed: dropped nemotron-3-ultra

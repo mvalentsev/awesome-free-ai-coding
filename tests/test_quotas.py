@@ -43,12 +43,43 @@ async def test_quota_amount_from_quote_round_trips_and_rechecks(published):
     assert result.status is (ProbeStatus.PASS if published == 200 else ProbeStatus.STALE_IDS)
 
 
+@pytest.mark.parametrize(('free_cell', 'expected'), [
+    ('25 Credits / day', ProbeStatus.PASS),
+    ('125 Credits / day', ProbeStatus.STALE_IDS),
+    ('25 Credits / month', ProbeStatus.STALE_IDS),
+])
+@respx.mock
+async def test_quota_amount_from_exact_plan_cell(free_cell, expected):
+    from freetier_radar.models import _row_payload
+    from freetier_radar.quotas import quota_summary
+
+    entry = Entry.model_validate({**BASE, 'quotas': [{
+        'amount_from_quote': True, 'unit': 'credits', 'period': 'day', 'scope': 'account',
+        'source': QUOTA['source'], 'quote': 'Daily check-in', 'read': 'table',
+        'table': {'headers': ['Plan', 'Free', 'Pro'], 'column': 'Free',
+                  'rows': ['Daily check-in'], 'cell_part': '25 Credits / day'},
+    }]})
+    row = _row_payload(entry)
+    assert 'amount' not in row['quotas'][0]
+    assert '25 credits/day' in quota_summary(Entry.model_validate(row))
+
+    respx.get(entry.probe.endpoint).respond(200, text=entry.probe.keywords[0])
+    respx.get(QUOTA['source']).respond(200, text=f'''<table>
+      <tr><th>Plan</th><th>Free</th><th>Pro</th></tr>
+      <tr><td>Daily check-in</td><td>{free_cell}</td><td>25 Credits / day</td></tr>
+    </table>''')
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, entry, attempts=1, backoff=0)
+    assert result.status is expected
+
+
 @pytest.mark.parametrize(('overrides', 'expected'), [
     ({'amount': 150}, 'does not match'),
     ({'quote': '200 requests per hour with 50 queued'}, 'one positive amount'),
     ({'quote': 'requests per hour'}, 'one positive amount'),
     ({'quote': '0 requests per hour'}, 'one positive amount'),
     ({'read': 'constant'}, 'page or catalog'),
+    ({'read': 'table'}, 'exact table cell'),
 ])
 def test_derived_quota_rejects_unreliable_number_evidence(overrides, expected):
     from freetier_radar.quotas import UsageQuota

@@ -1818,16 +1818,12 @@
     },
     "liquid-inference": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "Liquid Inference",
+      "name": "Liquid Inference (Architect)",
       "options": {
         "baseURL": "https://router.inference.ai.exchange/v1",
         "apiKey": "{env:LIQUID_INFERENCE_API_KEY}"
       },
-      "models": {
-        "gpt-oss-120b": {
-          "name": "gpt-oss-120b"
-        }
-      }
+      "models": {}
     },
     "abliterator-ai": {
       "npm": "@ai-sdk/openai-compatible",

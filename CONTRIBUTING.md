@@ -317,7 +317,9 @@ evidence on the same source. Set `amount_from_quote: true` on a page or catalog
 quota whose quote supplies one positive amount. Use `value_phrase` to identify
 the amount when the quote contains other numbers. The registry writer saves the
 quote as the source of the amount, and the published quota still includes the
-numeric amount. Set `window_from_quote: true` when `period_quote` selects one
+numeric amount. For a table, set `amount_from_quote: true` with the full value
+in `table.cell_part`. The probe compares the entire selected cell, including
+the unit and interval printed there. Set `window_from_quote: true` when `period_quote` selects one
 whole interval in the quota quote, such as “2 seconds” or “every 5 hours.” The
 writer derives `window` from that phrase in the recorded unit. The scheduled
 probe flags changed or unreadable quotas beside a

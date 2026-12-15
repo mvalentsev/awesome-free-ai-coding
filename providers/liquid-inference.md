@@ -1,31 +1,31 @@
 ---
 layout: default
-title: 'Liquid Inference free tier: limits, free models, verified 2026-12-10'
-description: Inference exchange where providers compete to serve API requests, with a no-card starting credit for new workspaces. The initial credit amount and expiry are not published. A separate first top-up of at least $10 earns $2; that purchase is not required for the starting credit. Each request…
+title: 'Liquid Inference (Architect) free tier: limits, free models, verified 2026-12-10'
+description: Inference exchange with a daily allowance for models offered at zero price. Create a workspace API key to use it without a balance or card. The daily allowance covers requests to Free models. Provider offers and prices change. Paid requests reserve a price cap and settle the actual usage and fee…
 permalink: /providers/liquid-inference/
-last_modified_at: 2026-12-14
-crumb: Liquid Inference
+last_modified_at: 2026-12-15
+crumb: Liquid Inference (Architect)
 ---
 
 {% raw %}
 
-# Liquid Inference free tier
+# Liquid Inference (Architect) free tier
 
-🎁 Trials (no card when possible) · no card · not offered in mainland China, Russia, Iran and 3 more places · **live** — last verified by a probe on 2026-12-10; the probe since has not found that evidence, and 3 misses in a row archive the row · [inference.ai.exchange](https://inference.ai.exchange) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · not offered in mainland China, Russia, Iran and 3 more places · **live** — last verified by a probe on 2026-12-10; the probe since has not found that evidence, and 3 misses in a row archive the row · [inference.ai.exchange](https://inference.ai.exchange) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 
-Inference exchange where providers compete to serve API requests, with a no-card starting credit for new workspaces
+Inference exchange with a daily allowance for models offered at zero price. Create a workspace API key to use it without a balance or card.
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+No free model family is currently listed here; callable ids, where the row has them, are under Connect.
 
 ## Limits, in the vendor's words
 
-New workspace credit: One-time USD allowance: amount not published; scope not published
+Free plan: 50 requests/day per account. The limit resets at 00:00 UTC.
 
-The initial credit amount and expiry are not published. A separate first top-up of at least $10 earns $2; that purchase is not required for the starting credit. Each request reserves a price cap, then settles actual usage and the exchange fee. The winning provider sees the request under its own published terms and data policy. The exchange stores usage receipts and saved workloads; optional caches and the Auto classifier have separate handling. Four named regions of Ukraine are excluded in addition to the listed countries. Grant activation and authenticated generation have not been checked here.
+The daily allowance covers requests to Free models. Provider offers and prices change. Paid requests reserve a price cap and settle the actual usage and fee. The vendor documents a separate bonus, "Your first top-up of $10 or more adds $2 of free credit." The winning provider handles the request under its own terms. The exchange stores usage receipts and saved workloads. Optional caches and the Auto classifier have separate handling. Four named regions of Ukraine are excluded in addition to the listed countries.
 
 ## Where it is offered
 
@@ -35,27 +35,26 @@ Not offered in mainland China, Russia, Iran, Syria, Cuba and North Korea ([sourc
 
 - Base URL: `https://router.inference.ai.exchange/v1`
 - Key: `LIQUID_INFERENCE_API_KEY` — get one at <https://inference.ai.exchange>
-- Callable ids: `gpt-oss-120b`
-- Note: Use a workspace API key. gpt-oss-120b is a documented example and currently advertises tools; inspect /models for current supported parameters. Provider availability and capabilities vary. An explicit retention_policy of none also prevents the Auto classifier from receiving prompts.
+- Callable ids: none listed — Open the exchange's live model list to find a current zero-price offer.
+- Note: Use a workspace API key and check the current prices before sending from a funded workspace. The public /models lists supported parameters. An explicit retention_policy of none also prevents the Auto classifier from receiving prompts.
 
-Try it from your terminal with your key in `LIQUID_INFERENCE_API_KEY` — it goes from your machine to the vendor and nowhere else:
+Check your key from your terminal — with it in `LIQUID_INFERENCE_API_KEY`, the vendor's catalog lists the models it can call:
 
 ```sh
-curl -s https://router.inference.ai.exchange/v1/chat/completions \
-  -H "Authorization: Bearer $LIQUID_INFERENCE_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{"model":"gpt-oss-120b","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+curl -s https://router.inference.ai.exchange/v1/models \
+  -H "Authorization: Bearer $LIQUID_INFERENCE_API_KEY"
 ```
 
 ## Evidence
 
-- Probe: the page at <https://inference.ai.exchange/docs/quickstart.md>, anchored on `A new workspace gets a starting credit`, `without a card`, `/v1/chat/completions`
+- Probe: the page at <https://architect.co/inference/pricing/>, anchored on `Every account starts on Free`, `A request to such a model costs nothing, and it needs no balance`; ids checked in <https://router.inference.ai.exchange/v1/models>
 - Source: <https://inference.ai.exchange/docs/quickstart.md>
 - Source: <https://inference.ai.exchange/docs/fees.md>
 - Source: <https://inference.ai.exchange/docs/data-handling.md>
 - Source: <https://inference.ai.exchange/docs/availability.md>
 - Source: <https://inference.ai.exchange/docs/provider.md>
 - Source: <https://inference.ai.exchange/docs/keys.md>
+- Source: <https://inference.ai.exchange/docs/market.md>
 
 ## History
 

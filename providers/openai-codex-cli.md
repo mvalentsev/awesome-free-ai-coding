@@ -3,7 +3,7 @@ layout: default
 title: 'Codex (ChatGPT Free) free tier: limits, free models, verified 2026-12-10'
 description: 'Codex desktop access on a $0 ChatGPT Free plan, subject to rollout. Free models: gpt-6-luna. The Free card names GPT-6 Luna. The Plus card explicitly includes web, CLI, IDE extension and iOS access; those surfaces are not specified on the Free card. The plan cards publish no numerical Free…'
 permalink: /providers/openai-codex-cli/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-15
 crumb: Codex (ChatGPT Free)
 ---
 
@@ -39,7 +39,7 @@ Offered in the 208 countries and territories its list names, not in mainland Chi
 
 ## Evidence
 
-- Probe: the page at <https://learn.chatgpt.com/docs/pricing>, anchored on `codex are included in your chatgpt free`, `Free Explore Codex capabilities on quick coding tasks. $0 /month Get Free GPT-6 Luna at Standard speed in the desktop app, subject to rollout`
+- Probe: the page at <https://learn.chatgpt.com/docs/pricing>, anchored on `Free Explore Codex capabilities on quick coding tasks. $0 /month Get Free GPT-6 Luna at Standard speed in the desktop app, subject to rollout`
 - Source: <https://learn.chatgpt.com/docs/pricing>
 - Source: <https://github.com/openai/codex>
 - Source: <https://learn.chatgpt.com/docs/models>

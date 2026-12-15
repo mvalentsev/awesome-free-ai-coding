@@ -258,8 +258,13 @@ def _table_changes(body: str, quota: UsageQuota) -> list[str]:
     notes = []
     for row in binding.rows:
         values = [value for name, value in matches if name == row]
-        cell = binding.cell_part or (values[0] if len(values) == 1 else '')
-        if len(values) != 1 or (binding.cell_part and binding.cell_part not in values[0]) or _numbers(cell) != {quota.amount}:
+        if quota.amount_from_quote:
+            valid = values == [binding.cell_part]
+        else:
+            cell = binding.cell_part or (values[0] if len(values) == 1 else '')
+            valid = (len(values) == 1 and (not binding.cell_part or binding.cell_part in values[0])
+                     and _numbers(cell) == {quota.amount})
+        if not valid:
             notes.append(f'quota table {row} / {binding.column}: changed, ambiguous or unreadable cell')
     return notes
 
@@ -375,9 +380,13 @@ class UsageQuota(BaseModel):
                 raise ValueError('quota.window does not match the interval in its source phrase')
             self.window = window
         if self.amount_from_quote:
-            if self.read not in ('page', 'catalog'):
-                raise ValueError('quota.amount_from_quote needs a page or catalog quote')
-            values = _numbers(self.value_phrase or self.quote)
+            if self.read == 'table' and self.table and self.table.cell_part:
+                phrase = self.table.cell_part
+            elif self.read in ('page', 'catalog'):
+                phrase = self.value_phrase or self.quote
+            else:
+                raise ValueError('quota.amount_from_quote needs a page or catalog quote or an exact table cell')
+            values = _numbers(phrase)
             if len(values) != 1 or not 0 < (amount := next(iter(values))) < float('inf'):
                 raise ValueError('quota.amount_from_quote needs one positive amount in its source phrase')
             if self.amount is not None and self.amount != amount:
@@ -459,7 +468,8 @@ class UsageQuota(BaseModel):
                 period = {'day':r'daily|days?|24 hours','concurrent':r'concurrent',
                           'minute':r'minutes?|min|rpm','second':r'seconds?|\d+s\b',
                           'month':r'months?|monthly','hour':r'hours?|hr'}.get(self.period,self.period or '')
-                heading = self.quote + ' ' + ' '.join(self.table.rows) + ' ' + self.table.column + ' ' + self.period_quote
+                heading = ' '.join((self.quote, *self.table.rows, self.table.column,
+                                    self.period_quote, self.table.cell_part))
                 if not re.search(unit,heading,re.I) or not re.search(period,self.period_quote or heading,re.I):
                     raise ValueError('quota table unit and period need a source heading')
         elif self.table is not None:

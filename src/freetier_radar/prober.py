@@ -1433,6 +1433,25 @@ def _tiered_price_of(tiers: list) -> list[float] | None:
     return prices or None
 
 
+def _billable_text_prices(rows: list) -> list[float] | None:
+    # Liquid Inference lists separate ordinary text and optional cache/media
+    # charges at https://router.inference.ai.exchange/v1/models (2026-12-15).
+    required = {'input.text', 'output.text'}
+    found = set()
+    prices = []
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get('billable'), str):
+            return None
+        item = row['billable']
+        if item in required:
+            price = _number(row.get('usd'))
+            if price is None or row.get('unit') != 'mtok':
+                return None
+            found.add(item)
+            prices.append(price)
+    return prices if found == required else None
+
+
 def _price_of(model: dict) -> list[float] | None:
     """What one plain completion costs, as the vendor publishes it, or None when
     it publishes nothing we understand. OpenRouter and BazaarLink name the rows
@@ -1458,6 +1477,8 @@ def _price_of(model: dict) -> list[float] | None:
         return prices if all(p is not None for p in prices) else None
     pricing = model.get("pricing")
     if isinstance(pricing, list):
+        if any(isinstance(row, dict) and 'billable' in row for row in pricing):
+            return _billable_text_prices(pricing)
         return _tiered_price_of(pricing)
     if not isinstance(pricing, dict):
         return _multiplier_price_of(model)

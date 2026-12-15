@@ -11,8 +11,8 @@
 <path class="ring" d="M50.0 165.0H306.0M178.0 37.0V293.0" stroke-width="2" stroke-opacity=".15"/>
 <path class="rim agents" d="M180.9 27.5A137.5 137.5 0 0 1 314.4 182.3" stroke-width="5" stroke-linecap="round"/>
 <path class="rim apis" d="M313.6 188.0A137.5 137.5 0 0 1 109.8 284.4" stroke-width="5" stroke-linecap="round"/>
-<path class="rim trials" d="M104.9 281.4A137.5 137.5 0 0 1 49.9 115.1" stroke-width="5" stroke-linecap="round"/>
-<path class="rim aggregators" d="M52.1 109.7A137.5 137.5 0 0 1 175.1 27.5" stroke-width="5" stroke-linecap="round"/>
+<path class="rim trials" d="M104.9 281.4A137.5 137.5 0 0 1 47.6 121.4" stroke-width="5" stroke-linecap="round"/>
+<path class="rim aggregators" d="M49.5 116.0A137.5 137.5 0 0 1 175.1 27.5" stroke-width="5" stroke-linecap="round"/>
 <defs><linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="178.0" y1="75.4" x2="120.4" y2="96.4"><stop class="s0" offset="0"/><stop class="s1" offset="1"/></linearGradient></defs>
 <g class="turning" style="transform-origin:178.0px 165.0px"><path fill="url(#sweep)" d="M178.0 165.0L95.7 66.9A128.0 128.0 0 0 1 178.0 37.0Z"/><line class="beam" x1="178.0" y1="165.0" x2="178.0" y2="37.0" stroke-width="3" stroke-linecap="round"/></g>
 <circle class="dot agents" cx="215.5" cy="143.2" r="4.5" style="animation-delay:1.00s"/>
@@ -90,59 +90,59 @@
 <circle class="dot apis" cx="230.0" cy="267.7" r="4.5" style="animation-delay:2.55s"/>
 <circle class="dot apis" cx="284.7" cy="210.8" r="4.5" style="animation-delay:1.89s"/>
 <circle class="dot apis" cx="182.5" cy="282.1" r="4.5" style="animation-delay:2.96s"/>
-<circle class="dot trials" cx="134.2" cy="172.4" r="4.5" style="animation-delay:4.34s"/>
-<circle class="dot trials" cx="136.5" cy="197.1" r="4.5" style="animation-delay:3.87s"/>
-<circle class="dot trials" cx="120.4" cy="157.1" r="4.5" style="animation-delay:4.63s"/>
-<circle class="dot trials" cx="119.3" cy="186.8" r="4.5" style="animation-delay:4.16s"/>
-<circle class="dot trials" cx="133.8" cy="214.8" r="4.5" style="animation-delay:3.69s"/>
-<circle class="dot trials" cx="108.0" cy="168.6" r="4.5" style="animation-delay:4.45s"/>
-<circle class="dot trials" cx="115.2" cy="202.8" r="4.5" style="animation-delay:3.98s"/>
-<circle class="dot trials" cx="104.2" cy="146.0" r="4.5" style="animation-delay:4.74s"/>
-<circle class="dot trials" cx="101.2" cy="183.7" r="4.5" style="animation-delay:4.27s"/>
-<circle class="dot trials" cx="117.1" cy="219.4" r="4.5" style="animation-delay:3.80s"/>
-<circle class="dot trials" cx="94.1" cy="159.6" r="4.5" style="animation-delay:4.56s"/>
-<circle class="dot trials" cx="99.3" cy="200.8" r="4.5" style="animation-delay:4.09s"/>
-<circle class="dot trials" cx="124.0" cy="235.4" r="4.5" style="animation-delay:3.62s"/>
-<circle class="dot trials" cx="87.8" cy="176.2" r="4.5" style="animation-delay:4.38s"/>
-<circle class="dot trials" cx="102.0" cy="218.6" r="4.5" style="animation-delay:3.91s"/>
-<circle class="dot trials" cx="84.5" cy="148.0" r="4.5" style="animation-delay:4.67s"/>
-<circle class="dot trials" cx="85.6" cy="194.6" r="4.5" style="animation-delay:4.20s"/>
-<circle class="dot trials" cx="109.2" cy="236.0" r="4.5" style="animation-delay:3.74s"/>
-<circle class="dot trials" cx="77.2" cy="165.8" r="4.5" style="animation-delay:4.49s"/>
-<circle class="dot trials" cx="87.9" cy="214.0" r="4.5" style="animation-delay:4.02s"/>
-<circle class="dot trials" cx="78.2" cy="134.6" r="4.5" style="animation-delay:4.78s"/>
-<circle class="dot trials" cx="74.0" cy="185.5" r="4.5" style="animation-delay:4.31s"/>
-<circle class="dot trials" cx="94.6" cy="233.2" r="4.5" style="animation-delay:3.85s"/>
-<circle class="dot trials" cx="69.3" cy="153.2" r="4.5" style="animation-delay:4.60s"/>
-<circle class="dot trials" cx="75.1" cy="206.4" r="4.5" style="animation-delay:4.14s"/>
-<circle class="dot trials" cx="105.7" cy="251.2" r="4.5" style="animation-delay:3.67s"/>
-<circle class="dot trials" cx="64.3" cy="174.0" r="4.5" style="animation-delay:4.42s"/>
-<circle class="dot trials" cx="80.7" cy="227.3" r="4.5" style="animation-delay:3.96s"/>
-<circle class="dot trials" cx="63.9" cy="139.0" r="4.5" style="animation-delay:4.71s"/>
-<circle class="dot aggregators" cx="157.5" cy="124.4" r="4.5" style="animation-delay:5.55s"/>
-<circle class="dot aggregators" cx="136.7" cy="129.6" r="4.5" style="animation-delay:5.18s"/>
-<circle class="dot aggregators" cx="164.7" cy="105.9" r="4.5" style="animation-delay:5.79s"/>
-<circle class="dot aggregators" cx="140.0" cy="111.6" r="4.5" style="animation-delay:5.41s"/>
-<circle class="dot aggregators" cx="118.7" cy="128.1" r="4.5" style="animation-delay:5.03s"/>
-<circle class="dot aggregators" cx="151.1" cy="96.3" r="4.5" style="animation-delay:5.64s"/>
-<circle class="dot aggregators" cx="124.3" cy="109.5" r="4.5" style="animation-delay:5.27s"/>
-<circle class="dot aggregators" cx="167.7" cy="85.1" r="4.5" style="animation-delay:5.88s"/>
-<circle class="dot aggregators" cx="136.2" cy="92.7" r="4.5" style="animation-delay:5.50s"/>
-<circle class="dot aggregators" cx="109.2" cy="112.7" r="4.5" style="animation-delay:5.12s"/>
-<circle class="dot aggregators" cx="153.4" cy="79.3" r="4.5" style="animation-delay:5.73s"/>
-<circle class="dot aggregators" cx="120.6" cy="93.4" r="4.5" style="animation-delay:5.35s"/>
-<circle class="dot aggregators" cx="95.2" cy="120.0" r="4.5" style="animation-delay:4.98s"/>
-<circle class="dot aggregators" cx="137.7" cy="77.2" r="4.5" style="animation-delay:5.59s"/>
-<circle class="dot aggregators" cx="105.2" cy="98.0" r="4.5" style="animation-delay:5.21s"/>
-<circle class="dot aggregators" cx="159.3" cy="65.6" r="4.5" style="animation-delay:5.82s"/>
-<circle class="dot aggregators" cx="121.2" cy="78.7" r="4.5" style="animation-delay:5.44s"/>
-<circle class="dot aggregators" cx="90.5" cy="106.2" r="4.5" style="animation-delay:5.07s"/>
-<circle class="dot aggregators" cx="142.5" cy="63.6" r="4.5" style="animation-delay:5.68s"/>
-<circle class="dot aggregators" cx="104.7" cy="83.7" r="4.5" style="animation-delay:5.30s"/>
-<circle class="dot aggregators" cx="167.8" cy="54.1" r="4.5" style="animation-delay:5.91s"/>
-<circle class="dot aggregators" cx="124.8" cy="65.0" r="4.5" style="animation-delay:5.53s"/>
-<circle class="dot aggregators" cx="88.9" cy="92.1" r="4.5" style="animation-delay:5.15s"/>
-<circle class="dot aggregators" cx="149.8" cy="51.6" r="4.5" style="animation-delay:5.77s"/>
+<circle class="dot trials" cx="134.3" cy="173.8" r="4.5" style="animation-delay:4.31s"/>
+<circle class="dot trials" cx="136.6" cy="197.8" r="4.5" style="animation-delay:3.86s"/>
+<circle class="dot trials" cx="119.7" cy="159.5" r="4.5" style="animation-delay:4.59s"/>
+<circle class="dot trials" cx="119.3" cy="188.3" r="4.5" style="animation-delay:4.14s"/>
+<circle class="dot trials" cx="133.7" cy="215.4" r="4.5" style="animation-delay:3.69s"/>
+<circle class="dot trials" cx="107.5" cy="171.1" r="4.5" style="animation-delay:4.42s"/>
+<circle class="dot trials" cx="115.2" cy="204.2" r="4.5" style="animation-delay:3.97s"/>
+<circle class="dot trials" cx="102.6" cy="149.3" r="4.5" style="animation-delay:4.70s"/>
+<circle class="dot trials" cx="101.0" cy="186.0" r="4.5" style="animation-delay:4.25s"/>
+<circle class="dot trials" cx="117.0" cy="220.5" r="4.5" style="animation-delay:3.79s"/>
+<circle class="dot trials" cx="93.0" cy="162.9" r="4.5" style="animation-delay:4.52s"/>
+<circle class="dot trials" cx="99.2" cy="202.8" r="4.5" style="animation-delay:4.07s"/>
+<circle class="dot trials" cx="123.5" cy="236.3" r="4.5" style="animation-delay:3.62s"/>
+<circle class="dot trials" cx="87.2" cy="179.2" r="4.5" style="animation-delay:4.35s"/>
+<circle class="dot trials" cx="101.8" cy="220.2" r="4.5" style="animation-delay:3.90s"/>
+<circle class="dot trials" cx="82.8" cy="151.9" r="4.5" style="animation-delay:4.63s"/>
+<circle class="dot trials" cx="85.3" cy="197.3" r="4.5" style="animation-delay:4.18s"/>
+<circle class="dot trials" cx="108.8" cy="237.3" r="4.5" style="animation-delay:3.73s"/>
+<circle class="dot trials" cx="76.1" cy="169.5" r="4.5" style="animation-delay:4.46s"/>
+<circle class="dot trials" cx="87.7" cy="216.2" r="4.5" style="animation-delay:4.01s"/>
+<circle class="dot trials" cx="75.7" cy="139.1" r="4.5" style="animation-delay:4.74s"/>
+<circle class="dot trials" cx="73.4" cy="188.9" r="4.5" style="animation-delay:4.29s"/>
+<circle class="dot trials" cx="94.3" cy="234.9" r="4.5" style="animation-delay:3.84s"/>
+<circle class="dot trials" cx="67.6" cy="157.6" r="4.5" style="animation-delay:4.56s"/>
+<circle class="dot trials" cx="74.8" cy="209.2" r="4.5" style="animation-delay:4.11s"/>
+<circle class="dot trials" cx="105.1" cy="252.5" r="4.5" style="animation-delay:3.66s"/>
+<circle class="dot trials" cx="63.3" cy="178.0" r="4.5" style="animation-delay:4.39s"/>
+<circle class="dot trials" cx="80.4" cy="229.6" r="4.5" style="animation-delay:3.94s"/>
+<circle class="dot aggregators" cx="156.9" cy="125.0" r="4.5" style="animation-delay:5.54s"/>
+<circle class="dot aggregators" cx="135.7" cy="131.5" r="4.5" style="animation-delay:5.14s"/>
+<circle class="dot aggregators" cx="164.4" cy="106.6" r="4.5" style="animation-delay:5.78s"/>
+<circle class="dot aggregators" cx="139.0" cy="113.1" r="4.5" style="animation-delay:5.39s"/>
+<circle class="dot aggregators" cx="117.7" cy="131.2" r="4.5" style="animation-delay:4.99s"/>
+<circle class="dot aggregators" cx="150.5" cy="97.5" r="4.5" style="animation-delay:5.63s"/>
+<circle class="dot aggregators" cx="123.1" cy="111.9" r="4.5" style="animation-delay:5.23s"/>
+<circle class="dot aggregators" cx="167.7" cy="86.1" r="4.5" style="animation-delay:5.88s"/>
+<circle class="dot aggregators" cx="135.2" cy="94.5" r="4.5" style="animation-delay:5.48s"/>
+<circle class="dot aggregators" cx="108.0" cy="116.1" r="4.5" style="animation-delay:5.08s"/>
+<circle class="dot aggregators" cx="152.9" cy="80.6" r="4.5" style="animation-delay:5.72s"/>
+<circle class="dot aggregators" cx="119.3" cy="96.0" r="4.5" style="animation-delay:5.33s"/>
+<circle class="dot aggregators" cx="94.3" cy="124.5" r="4.5" style="animation-delay:4.93s"/>
+<circle class="dot aggregators" cx="136.7" cy="79.0" r="4.5" style="animation-delay:5.57s"/>
+<circle class="dot aggregators" cx="103.8" cy="101.5" r="4.5" style="animation-delay:5.18s"/>
+<circle class="dot aggregators" cx="159.1" cy="67.0" r="4.5" style="animation-delay:5.82s"/>
+<circle class="dot aggregators" cx="119.9" cy="81.3" r="4.5" style="animation-delay:5.42s"/>
+<circle class="dot aggregators" cx="89.3" cy="110.8" r="4.5" style="animation-delay:5.02s"/>
+<circle class="dot aggregators" cx="141.7" cy="65.5" r="4.5" style="animation-delay:5.67s"/>
+<circle class="dot aggregators" cx="103.3" cy="87.2" r="4.5" style="animation-delay:5.27s"/>
+<circle class="dot aggregators" cx="167.8" cy="55.7" r="4.5" style="animation-delay:5.91s"/>
+<circle class="dot aggregators" cx="123.7" cy="67.5" r="4.5" style="animation-delay:5.51s"/>
+<circle class="dot aggregators" cx="87.5" cy="96.6" r="4.5" style="animation-delay:5.12s"/>
+<circle class="dot aggregators" cx="149.3" cy="53.4" r="4.5" style="animation-delay:5.76s"/>
+<circle class="dot aggregators" cx="105.7" cy="73.1" r="4.5" style="animation-delay:5.36s"/>
 <circle class="hub" cx="178.0" cy="165.0" r="5.5"/>
 <text class="t" x="352" y="86" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="46" font-weight="700">awesome-free-ai-coding</text>
 <rect x="354" y="102" width="600" height="5" rx="2.5" fill="url(#accent)"/>

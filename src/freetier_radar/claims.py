@@ -48,7 +48,7 @@ from .validate import PROSE_LIMITS
 from .words import number as _word, ordinal as _ordinal, series as _series, weeks as _weeks
 from .borders import INNOVATION_GRAPH_URL, SHARED
 from .countries import country_name
-from .quotas import UNKNOWN_RECHECK_DAYS, UsageQuota
+from .quotas import UNKNOWN_RECHECK_DAYS, QuotaTable, UsageQuota
 from .quality import (CRITERIA, ELIGIBILITY_FIELDS, ELIGIBILITY_MAX_AGE_DAYS,
                       CONFLICT_STATES, WITHDRAWAL_VERDICTS)
 from .review_leads import LEAD_VERDICTS
@@ -706,6 +706,10 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r'Set `(amount_from_quote): true` on a page or catalog',
           lambda root: tuple(k for k in UsageQuota.model_fields if k == 'amount_from_quote'),
           "quotas.UsageQuota; registry round trip and HTTP drift controls in tests/test_quotas.py"),
+    Claim("CONTRIBUTING.md", r'For a table, set `(amount_from_quote): true` with the full value\s+in `table\.(cell_part)`',
+          lambda root: ('amount_from_quote', 'cell_part') if ('amount_from_quote' in UsageQuota.model_fields
+                            and 'cell_part' in QuotaTable.model_fields) else (),
+          "quotas.UsageQuota and quotas._table_changes; exact Free-plan cell controls in tests/test_quotas.py"),
     Claim("CONTRIBUTING.md", r'Set `(window_from_quote): true` when `(period_quote)` selects one\s+'
           r'whole interval in the quota quote,.*?The\s+writer derives `(window)`',
           lambda root: tuple(k for k in ('window_from_quote', 'period_quote', 'window') if k in UsageQuota.model_fields),

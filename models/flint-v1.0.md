@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'flint-v1.0 free: 2 providers, limits and ids, provider probes 2026-12-14'
-description: flint-v1.0 is served free by opencode and AIHubMix (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'flint-v1.0 free: 1 provider, limits and ids, provider probes 2026-12-14'
+description: flint-v1.0 is served free by AIHubMix (free models). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/flint-v1.0/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-15
 crumb: flint-v1.0
 ---
 
@@ -11,30 +11,11 @@ crumb: flint-v1.0
 
 # Where flint-v1.0 is free
 
-**2 rows on the list serve `flint-v1.0` free:** opencode and AIHubMix (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-14; their offers are rechecked twice a week.
+**One row on the list serves `flint-v1.0` free:** AIHubMix (free models). It asks for no card. The provider's last scheduled probe was on 2026-12-14; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## Who serves it free
-
-### [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)
-
-🤖 Coding agents & CLIs · no card · last probe 2026-12-14 · listed since 2026-11-10
-
-Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Free model usage: Usage allowance: amount not published (period not published); scope not published
-
-Free models work only inside OpenCode; other clients receive `403 FreeTierError: OpenCode's free tier can only be used from within OpenCode`. Use `opencode/<model-id>` and select the Free variant. Offers rotate; each named free offer is "available on OpenCode for a limited time". Collected free-model data may improve models; NVIDIA offers are trial-only and exclude personal or confidential data. Flint 40B Free allows training and retains data for 30 days. Hy4 flash Free's provider states zero retention and no training on your data.
-
-</details>
-
-- No API endpoint to paste: this row is a tool you install or sign in to.
-- In opencode's own model list: `Flint 40B Free`
-- What you send may be used to train or improve models ([the vendor's words](https://opencode.ai/v2/docs/console/models/)).
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
@@ -57,6 +38,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 ## Rows that listed it before
 
+- [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) — listed 2026-11-10 to 2026-12-15
 - [Kilo Code](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/) — listed 2026-11-10 to 2026-12-03
 - [OpenRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/) — listed 2026-11-10 to 2026-12-03
 - [Vercel AI Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/) — listed 2026-12-01 to 2026-12-03

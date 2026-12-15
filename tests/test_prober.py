@@ -712,6 +712,29 @@ async def test_an_empty_tier_list_is_not_a_zero():
     assert result.status is ProbeStatus.FAIL and "publishes no price" in result.detail
 
 
+@pytest.mark.parametrize(('output', 'status', 'detail'), [
+    (0, ProbeStatus.PASS, ''),
+    (0.25, ProbeStatus.FAIL, '0/0.25'),
+    (None, ProbeStatus.FAIL, 'publishes no price'),
+    (False, ProbeStatus.FAIL, 'publishes no price'),
+])
+@respx.mock
+async def test_catalog_reads_text_prices_by_billable_item(output, status, detail):
+    prices = [
+        {'billable': 'input.text', 'unit': 'mtok', 'usd': 0},
+        {'billable': 'cache.read', 'unit': 'mtok', 'usd': 0.1},
+    ]
+    if output is not None:
+        prices.append({'billable': 'output.text', 'unit': 'mtok', 'usd': output})
+    respx.get('https://api.x.ai/v1/models').mock(return_value=httpx.Response(
+        200, json={'data': [{'id': 'vendor/qwen3-coder:free', 'pricing': prices}]},
+    ))
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, zero_price_entry(), backoff=0)
+    assert result.status is status
+    assert detail in result.detail
+
+
 @respx.mock
 async def test_zero_price_ignores_cache_and_image_rows():
     """A free lane is priced by ordinary tokens; vendors publish cache and image

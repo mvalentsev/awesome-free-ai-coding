@@ -1982,12 +1982,6 @@ model_list:
     api_base: https://api.siliconflow.cn/v1
     api_key: os.environ/SILICONFLOW_CN_API_KEY
     use_chat_completions_api: true
-- model_name: liquid-inference/gpt-oss-120b
-  litellm_params:
-    model: openai/gpt-oss-120b
-    api_base: https://router.inference.ai.exchange/v1
-    api_key: os.environ/LIQUID_INFERENCE_API_KEY
-    use_chat_completions_api: true
 - model_name: abliterator-ai/deepseek-v4.1-flash-abliterated
   litellm_params:
     model: openai/deepseek-v4.1-flash-abliterated
