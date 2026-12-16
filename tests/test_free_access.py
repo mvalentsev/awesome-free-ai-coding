@@ -78,6 +78,9 @@ def test_detailed_access_labels_preserve_the_exact_deadline_precision():
     {"source": PAID["source"], "until_year": 2026, "until_date_quote": "Free through Monday, October 6."},
     {"source": PAID["source"], "until_year": 2026, "until_date_quote": "Free through Tuesday, October 6 at noon."},
     {"source": PAID["source"], "until_year": 2026, "until_date_quote": "Free through Tuesday, October 6, 2026."},
+    {"source": PAID["source"], "until_date_quote": "Free through Monday, October 6, 2026."},
+    {"source": PAID["source"], "until_date_quote": "Free through October 6, 2026 at noon."},
+    {"source": PAID["source"], "until_date_quote": "Free through October 6, 2026 or October 7, 2026."},
     {"source": PAID["source"], "until": "2026-10-07", "until_date_quote": "Free until Oct 6, 2026 (UTC)"},
     {"source": PAID["source"], "balance_quote": "Free above both $10 and $20"},
 ])
@@ -193,19 +196,25 @@ def test_published_utc_deadline_drives_the_probe_and_expiry(tmp_path):
 
 
 @pytest.mark.asyncio
-async def test_year_from_announcement_binds_the_catalog_deadline(tmp_path):
+@pytest.mark.parametrize(('quote', 'year'), [
+    ('Requests to preview are free through Tuesday, October 6, after which standard billing begins automatically.', 2026),
+    ('The preview is free through Tuesday, October 6, 2026.', None),
+])
+async def test_inclusive_announcement_binds_the_catalog_deadline(tmp_path, quote, year):
     from freetier_radar.models import expire_entries
     from freetier_radar.prober import ProbeStatus, probe_entry
 
     source = 'https://vendor.example/promo'
-    quote = 'Requests to preview are free through Tuesday, October 6, after which standard billing begins automatically.'
+    condition = {'source': source, 'until_date_quote': quote}
+    if year is not None:
+        condition['until_year'] = year
     row = entry(api={'base_url': 'https://vendor.example/v1', 'model_ids': ['steady', 'preview'],
-                     'model_access': {'preview': {'source': source, 'until_date_quote': quote,
-                                                  'until_year': 2026}}})
+                     'model_access': {'preview': condition}})
     path = tmp_path / 'registry.yaml'
     save_registry(path, [row])
     stored = path.read_text()
     assert 'until:' not in stored and stored.count(source) == 1
+    assert ('until_year:' in stored) == (year is not None)
     [row] = load_registry(path)
     assert row.api.model_access['preview'].until == date(2026, 10, 6)
     assert 'free until 2026-10-06 UTC' in build_provider_page(row, [], DAY)

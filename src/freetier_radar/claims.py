@@ -734,7 +734,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r'Set `(prior_topup_required)` when a retained allowance depends on funding',
           lambda root: tuple(key for key in FreeAccess.model_fields if key == 'prior_topup_required'),
           "models.FreeAccess; tests/test_free_access.py checks named deployments and fallback eligibility"),
-    Claim("CONTRIBUTING.md", r'`(until_date_quote)` supplies `(until)` and is rechecked on its source',
+    Claim("CONTRIBUTING.md", r'`(until_date_quote)` supplies `(until)`\s+and is rechecked on its source',
           lambda root: ('until_date_quote', 'until')
           if {'until_date_quote', 'until'} <= FreeAccess.model_fields.keys() else (),
           "models.FreeAccess and Entry.page_probe_keywords; HTTP and expiry regression in tests/test_free_access.py"),

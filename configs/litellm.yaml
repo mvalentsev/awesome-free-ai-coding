@@ -532,16 +532,6 @@ model_list:
   model_info:
     access: free until 2027-01-04 23:59+03:00
     source: https://llmtr.com/models/parallel/parallel-free
-- model_name: llmtr/internlm/sage-s2.1-flash-free
-  litellm_params:
-    model: openai/internlm/sage-s2.1-flash-free
-    api_base: https://llmtr.com/v1
-    api_key: os.environ/LLMTR_API_KEY
-    use_chat_completions_api: true
-    max_tokens: 524288
-  model_info:
-    access: free until 2027-01-01 00:00+03:00
-    source: https://llmtr.com/en/models/internlm/sage-s2.1-flash-free
 - model_name: llmtr/thinkingmachines/inkling-2-mini-free
   litellm_params:
     model: openai/thinkingmachines/inkling-2-mini-free
@@ -578,6 +568,15 @@ model_list:
     api_base: https://ai-gateway.vercel.sh/v1
     api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
     use_chat_completions_api: true
+- model_name: vercel-ai-gateway/quiverai/arrow-2.5
+  litellm_params:
+    model: openai/quiverai/arrow-2.5
+    api_base: https://ai-gateway.vercel.sh/v1
+    api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
+    use_chat_completions_api: true
+  model_info:
+    access: free until 2026-12-18 UTC
+    source: https://vercel.com/changelog/quiverai-arrow-2-5-and-arrow-2-5-telos-now-available-on-ai-gateway-for-free
 - model_name: alibaba-model-studio/qwen3.8-max
   litellm_params:
     model: openai/qwen3.8-max

@@ -35,7 +35,7 @@
 <text class="t label" x="396.5" y="316" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19">qwen3.8-flash</text>
 <rect class="bar" x="416.5" y="301" width="229.7" height="18" rx="4"/>
 <text class="t score" x="1000" y="316" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700">28.5</text>
-<text class="m offers" x="1120" y="316" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="400">1</text>
+<text class="m offers" x="1120" y="316" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="400">2</text>
 <text class="t label" x="396.5" y="348" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="19">gpt-6-luna</text>
 <rect class="bar" x="416.5" y="333" width="224.8" height="18" rx="4"/>
 <text class="t score" x="1000" y="348" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700">27.9</text>

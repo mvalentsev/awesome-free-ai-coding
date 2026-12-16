@@ -399,13 +399,6 @@
             "output": 20000
           }
         },
-        "internlm/sage-s2.1-flash-free": {
-          "name": "internlm/sage-s2.1-flash-free (until 2027-01-01)",
-          "limit": {
-            "context": 524288,
-            "output": 524288
-          }
-        },
         "thinkingmachines/inkling-2-mini-free": {
           "name": "thinkingmachines/inkling-2-mini-free"
         }
@@ -433,6 +426,9 @@
         },
         "subquadratic/subq-savant-1.4": {
           "name": "subquadratic/subq-savant-1.4"
+        },
+        "quiverai/arrow-2.5": {
+          "name": "quiverai/arrow-2.5 (until 2026-12-18)"
         }
       }
     },

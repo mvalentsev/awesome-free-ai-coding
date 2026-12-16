@@ -2535,6 +2535,8 @@ entries:
   - https://vercel.com/ai-gateway/models/ampersand-v0.1
   - https://vercel.com/ai-gateway/models/flint-v1.1
   - https://vercel.com/ai-gateway/models/subquadratic/subq-savant-1.4
+  - https://vercel.com/ai-gateway/models/quiverai/arrow-2.5
+  - https://vercel.com/ai-gateway/models/subquadratic/subq-snap-1.3
   card_required: true
   offering: OpenAI-compatible model gateway with recurring free credit after adding
     a payment method, plus separate zero-priced model routes
@@ -2561,13 +2563,15 @@ entries:
     condition_quote: a lower limit per model
     source: https://vercel.com/docs/ai-gateway/rate-limits
     quote: this page describes behavior rather than fixed numbers
-    reviewed_on: '2026-12-06'
+    reviewed_on: '2026-12-16'
   free_part: models
   models:
   - family: laguna-s-2.1
   - family: nemotron-3.5-lightning
     aa_model: nemotron-3-5-lightning
   - family: beam-1.0
+  - family: arrow-2.5
+    aa_auto: false
   api:
     base_url: https://ai-gateway.vercel.sh/v1
     key_url: https://vercel.com/dashboard/ai-gateway/api-keys
@@ -2579,6 +2583,7 @@ entries:
     - stealth/glyph-cluster
     - recursive/flint-v1.1
     - subquadratic/subq-savant-1.4
+    - quiverai/arrow-2.5
     model_bindings:
       reflection/beam-contributor:
         family: beam-1.0
@@ -2590,6 +2595,9 @@ entries:
         until_date_quote: Requests to meta/muse-ember-1.1 are free through Tuesday,
           December 15, after which standard billing begins automatically.
         until_year: 2026
+      quiverai/arrow-2.5:
+        source: https://vercel.com/changelog/quiverai-arrow-2-5-and-arrow-2-5-telos-now-available-on-ai-gateway-for-free
+        until_date_quote: Arrow 2.5 is free through Friday, December 18, 2026.
     ignored_ids:
     - liquid/d1
     - convaiinnovations/laya
@@ -2606,6 +2614,7 @@ entries:
     - inclusionai/ling-3.1-flash-1019
     - parallel/parallel-decisions-fast
     - meta/muse-ember-1.1
+    - subquadratic/subq-snap-1.3
     no_family_ids:
     - stealth/glyph-cluster
     free_since:
@@ -2619,9 +2628,7 @@ entries:
     note: Use the IDs listed here. Catalog pricing can depend on the provider and
       change after a promotion. For Claude Code, leave ANTHROPIC_API_KEY empty when
       using the Anthropic-format base above. Laguna Free is absent from the API catalog
-      despite its zero-price model page, so availability is unconfirmed. Standard
-      billing starts after the Muse Ember promotion. Its catalog prices web search
-      separately.
+      despite its zero-price model page, so availability is unconfirmed.
   data_use:
     trains: opt-out
     quote: By default, AI Gateway does not route based on the training data policy
@@ -5228,8 +5235,6 @@ entries:
     aa_model: qwen3-8-27b
   - family: nemotron-3.5-super-vl-120b-a12b
     aa_model: nemotron-3-5-super-vl
-  - family: sage-s2.1-flash
-    aa_auto: false
   api:
     base_url: https://llmtr.com/v1
     key_url: https://llmtr.com/dashboard/api-keys
@@ -5241,7 +5246,6 @@ entries:
     - nvidia/nemotron-3.5-super-vl-free
     - liquid/lfm3-1.7b-free
     - parallel/parallel-free
-    - internlm/sage-s2.1-flash-free
     - thinkingmachines/inkling-2-mini-free
     model_bindings:
       internlm/intern-s2-free:
@@ -5514,6 +5518,7 @@ entries:
     - sandbase/deepseek-v4.1-flash-sandbase-free
     - aleph-alpha/bienenelfe-1.1
     - meta/muse-ember-1.1-free
+    - internlm/sage-s2.1-flash-free
     no_family_ids:
     - liquid/lfm3-1.7b-free
     - parallel/parallel-free
@@ -12450,6 +12455,10 @@ entries:
   - family: minicpm-v-4.7-1b
     aa_auto: false
   - family: minicpm5-2b
+    aa_auto: false
+  - family: hy4-flash
+    aa_auto: false
+  - family: qwen3.8-flash
     aa_auto: false
   api:
     base_url: https://developer.amd.com.cn/radeon/api/v1

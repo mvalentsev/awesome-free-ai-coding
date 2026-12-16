@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Vercel AI Gateway free tier: limits, free models, verified 2026-12-14'
-description: 'OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes. Free models: nemotron-3.5-lightning, beam-1.0, laguna-s-2.1. A team must add a valid payment method before using free credit; otherwise requests return `403…'
+description: 'OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes. Free models: nemotron-3.5-lightning, arrow-2.5, beam-1.0, laguna-s-2.1. A team must add a valid payment method before using free credit; otherwise requests return `403…'
 permalink: /providers/vercel-ai-gateway/
 last_modified_at: 2026-12-16
 crumb: Vercel AI Gateway
@@ -20,7 +20,7 @@ OpenAI-compatible model gateway with recurring free credit after adding a paymen
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="nemotron-3.5-lightning">[`nemotron-3.5-lightning`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-lightning/)</span>, <span data-model-family="beam-1.0">[`beam-1.0`](https://mvalentsev.github.io/awesome-free-ai-coding/models/beam-1.0/)</span>, <span data-model-family="laguna-s-2.1">[`laguna-s-2.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/laguna-s-2.1/)</span></span>
+<span data-model-sort-inline><span data-model-family="nemotron-3.5-lightning">[`nemotron-3.5-lightning`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-lightning/)</span>, <span data-model-family="arrow-2.5">[`arrow-2.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/arrow-2.5/) (until 2026-12-18)</span>, <span data-model-family="beam-1.0">[`beam-1.0`](https://mvalentsev.github.io/awesome-free-ai-coding/models/beam-1.0/)</span>, <span data-model-family="laguna-s-2.1">[`laguna-s-2.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/laguna-s-2.1/)</span></span>
 
 ## Limits, in the vendor's words
 
@@ -44,8 +44,9 @@ What you send may be used to train or improve models unless you turn that off. I
 - Key: `VERCEL_AI_GATEWAY_API_KEY` — get one at <https://vercel.com/dashboard/ai-gateway/api-keys>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://ai-gateway.vercel.sh`
 - Codex CLI: [`configs/codex/vercel-ai-gateway.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/vercel-ai-gateway.config.toml) — copy it to `~/.codex/`, then `codex -p vercel-ai-gateway`; Codex's base is `https://ai-gateway.vercel.sh/codex/v1`; set up on the lane by the vendor's own page, <https://vercel.com/docs/ai-gateway/coding-agents/openai-codex>: "Point Codex at its own compatibility endpoint"
-- Callable ids: `nvidia/nemotron-3.5-lightning-free`, `poolside/laguna-s-2.1-free`, `recursive/flint-v1.1`, `stealth/glyph-cluster`, `subquadratic/subq-savant-1.4`
-- Note: Use the IDs listed here. Catalog pricing can depend on the provider and change after a promotion. For Claude Code, leave ANTHROPIC_API_KEY empty when using the Anthropic-format base above. Laguna Free is absent from the API catalog despite its zero-price model page, so availability is unconfirmed. Standard billing starts after the Muse Ember promotion. Its catalog prices web search separately.
+- Callable ids: `nvidia/nemotron-3.5-lightning-free`, `quiverai/arrow-2.5`, `poolside/laguna-s-2.1-free`, `recursive/flint-v1.1`, `stealth/glyph-cluster`, `subquadratic/subq-savant-1.4`
+- `quiverai/arrow-2.5`: free until 2026-12-18 UTC ([conditions](https://vercel.com/changelog/quiverai-arrow-2-5-and-arrow-2-5-telos-now-available-on-ai-gateway-for-free))
+- Note: Use the IDs listed here. Catalog pricing can depend on the provider and change after a promotion. For Claude Code, leave ANTHROPIC_API_KEY empty when using the Anthropic-format base above. Laguna Free is absent from the API catalog despite its zero-price model page, so availability is unconfirmed.
 
 Try it from your terminal with your key in `VERCEL_AI_GATEWAY_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
@@ -74,11 +75,14 @@ curl -s https://ai-gateway.vercel.sh/v1/chat/completions \
 - Source: <https://vercel.com/ai-gateway/models/ampersand-v0.1>
 - Source: <https://vercel.com/ai-gateway/models/flint-v1.1>
 - Source: <https://vercel.com/ai-gateway/models/subquadratic/subq-savant-1.4>
+- Source: <https://vercel.com/ai-gateway/models/quiverai/arrow-2.5>
+- Source: <https://vercel.com/ai-gateway/models/subquadratic/subq-snap-1.3>
 
 ## History
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-16` — Free models changed: added arrow-2.5
 - `2026-12-16` — Free models changed: dropped muse-ember-1.1
 - `2026-12-12` — Free models changed: added muse-ember-1.1
 - `2026-12-03` — Free models changed: dropped flint-v1.0

@@ -4972,7 +4972,9 @@
         "https://vercel.com/changelog/minimax-m3-1-flash-now-available-on-ai-gateway-for-free",
         "https://vercel.com/ai-gateway/models/ampersand-v0.1",
         "https://vercel.com/ai-gateway/models/flint-v1.1",
-        "https://vercel.com/ai-gateway/models/subquadratic/subq-savant-1.4"
+        "https://vercel.com/ai-gateway/models/subquadratic/subq-savant-1.4",
+        "https://vercel.com/ai-gateway/models/quiverai/arrow-2.5",
+        "https://vercel.com/ai-gateway/models/subquadratic/subq-snap-1.3"
       ],
       "card_required": true,
       "offering": "OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes",
@@ -4996,7 +4998,7 @@
           "condition_quote": "a lower limit per model",
           "source": "https://vercel.com/docs/ai-gateway/rate-limits",
           "quote": "this page describes behavior rather than fixed numbers",
-          "reviewed_on": "2026-12-06",
+          "reviewed_on": "2026-12-16",
           "amount": null,
           "period": null
         }
@@ -5006,6 +5008,10 @@
         {
           "family": "nemotron-3.5-lightning",
           "aa_model": "nemotron-3-5-lightning"
+        },
+        {
+          "family": "arrow-2.5",
+          "aa_auto": false
         },
         {
           "family": "beam-1.0"
@@ -5024,7 +5030,8 @@
           "poolside/laguna-s-2.1-free",
           "stealth/glyph-cluster",
           "recursive/flint-v1.1",
-          "subquadratic/subq-savant-1.4"
+          "subquadratic/subq-savant-1.4",
+          "quiverai/arrow-2.5"
         ],
         "model_bindings": {
           "reflection/beam-contributor": {
@@ -5040,6 +5047,11 @@
             "until": "2026-12-15",
             "until_date_quote": "Requests to meta/muse-ember-1.1 are free through Tuesday, December 15, after which standard billing begins automatically.",
             "until_year": 2026
+          },
+          "quiverai/arrow-2.5": {
+            "source": "https://vercel.com/changelog/quiverai-arrow-2-5-and-arrow-2-5-telos-now-available-on-ai-gateway-for-free",
+            "until": "2026-12-18",
+            "until_date_quote": "Arrow 2.5 is free through Friday, December 18, 2026."
           }
         },
         "ignored_ids": [
@@ -5057,7 +5069,8 @@
           "baseten/mammoth-1",
           "inclusionai/ling-3.1-flash-1019",
           "parallel/parallel-decisions-fast",
-          "meta/muse-ember-1.1"
+          "meta/muse-ember-1.1",
+          "subquadratic/subq-snap-1.3"
         ],
         "no_family_ids": [
           "stealth/glyph-cluster"
@@ -5075,7 +5088,7 @@
           "source": "https://vercel.com/docs/ai-gateway/coding-agents/openai-codex",
           "quote": "Point Codex at its own compatibility endpoint"
         },
-        "note": "Use the IDs listed here. Catalog pricing can depend on the provider and change after a promotion. For Claude Code, leave ANTHROPIC_API_KEY empty when using the Anthropic-format base above. Laguna Free is absent from the API catalog despite its zero-price model page, so availability is unconfirmed. Standard billing starts after the Muse Ember promotion. Its catalog prices web search separately."
+        "note": "Use the IDs listed here. Catalog pricing can depend on the provider and change after a promotion. For Claude Code, leave ANTHROPIC_API_KEY empty when using the Anthropic-format base above. Laguna Free is absent from the API catalog despite its zero-price model page, so availability is unconfirmed."
       },
       "data_use": {
         "trains": "opt-out",
@@ -5110,14 +5123,16 @@
         "models": [
           "laguna-s-2.1",
           "nemotron-3.5-lightning",
-          "beam-1.0"
+          "beam-1.0",
+          "arrow-2.5"
         ],
         "ids": [
           "nvidia/nemotron-3.5-lightning-free",
           "poolside/laguna-s-2.1-free",
           "stealth/glyph-cluster",
           "recursive/flint-v1.1",
-          "subquadratic/subq-savant-1.4"
+          "subquadratic/subq-savant-1.4",
+          "quiverai/arrow-2.5"
         ],
         "what": "OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes",
         "limits": "Gateway credit: $5/month per team\n\nFree credit rate limits: Requests allowance: amount not published (period not published); scope not published (Limits apply per model.)\n\nA team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Credit spends at provider list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, \"Every request needs one, including BYOK requests.\" The Beam launch offer has ended. Vercel lists a separate zero-priced Beam Contributor route under terms that say “Reflection may use prompts and outputs to improve its models.”",
@@ -5126,7 +5141,8 @@
         "modelAccess": {
           "laguna-s-2.1": "",
           "nemotron-3.5-lightning": "",
-          "beam-1.0": ""
+          "beam-1.0": "",
+          "arrow-2.5": "until 2026-12-18"
         },
         "section": {
           "id": "aggregator"
@@ -5140,14 +5156,16 @@
         "models": {
           "laguna-s-2.1": "",
           "nemotron-3.5-lightning": "",
-          "beam-1.0": ""
+          "beam-1.0": "",
+          "arrow-2.5": "until 2026-12-18"
         },
         "ids": {
           "nvidia/nemotron-3.5-lightning-free": "",
           "poolside/laguna-s-2.1-free": "",
           "stealth/glyph-cluster": "",
           "recursive/flint-v1.1": "",
-          "subquadratic/subq-savant-1.4": ""
+          "subquadratic/subq-savant-1.4": "",
+          "quiverai/arrow-2.5": "free until 2026-12-18 UTC"
         }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/"
@@ -9217,10 +9235,6 @@
         {
           "family": "qwen3.8-27b",
           "aa_model": "qwen3-8-27b"
-        },
-        {
-          "family": "sage-s2.1-flash",
-          "aa_auto": false
         }
       ],
       "api": {
@@ -9234,7 +9248,6 @@
           "nvidia/nemotron-3.5-super-vl-free",
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
-          "internlm/sage-s2.1-flash-free",
           "thinkingmachines/inkling-2-mini-free"
         ],
         "model_bindings": {
@@ -9602,7 +9615,8 @@
           "moonshot/kimi-k3.1-pro-free",
           "sandbase/deepseek-v4.1-flash-sandbase-free",
           "aleph-alpha/bienenelfe-1.1",
-          "meta/muse-ember-1.1-free"
+          "meta/muse-ember-1.1-free",
+          "internlm/sage-s2.1-flash-free"
         ],
         "no_family_ids": [
           "liquid/lfm3-1.7b-free",
@@ -9650,8 +9664,7 @@
         "models": [
           "nemotron-3-ultra",
           "qwen3.8-27b",
-          "nemotron-3.5-super-vl-120b-a12b",
-          "sage-s2.1-flash"
+          "nemotron-3.5-super-vl-120b-a12b"
         ],
         "ids": [
           "nvidia/nemotron-3-ultra-550b-a55b",
@@ -9659,7 +9672,6 @@
           "nvidia/nemotron-3.5-super-vl-free",
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
-          "internlm/sage-s2.1-flash-free",
           "thinkingmachines/inkling-2-mini-free"
         ],
         "what": "Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up",
@@ -9669,8 +9681,7 @@
         "modelAccess": {
           "nemotron-3-ultra": "",
           "qwen3.8-27b": "",
-          "nemotron-3.5-super-vl-120b-a12b": "",
-          "sage-s2.1-flash": "until 2027-01-01"
+          "nemotron-3.5-super-vl-120b-a12b": ""
         },
         "section": {
           "id": "aggregator"
@@ -9684,8 +9695,7 @@
         "models": {
           "nemotron-3-ultra": "",
           "qwen3.8-27b": "",
-          "nemotron-3.5-super-vl-120b-a12b": "",
-          "sage-s2.1-flash": "until 2027-01-01"
+          "nemotron-3.5-super-vl-120b-a12b": ""
         },
         "ids": {
           "nvidia/nemotron-3-ultra-550b-a55b": "",
@@ -9693,7 +9703,6 @@
           "nvidia/nemotron-3.5-super-vl-free": "",
           "liquid/lfm3-1.7b-free": "free until 2026-12-30 23:59+03:00",
           "parallel/parallel-free": "free until 2027-01-04 23:59+03:00",
-          "internlm/sage-s2.1-flash-free": "free until 2027-01-01 00:00+03:00",
           "thinkingmachines/inkling-2-mini-free": ""
         }
       },
@@ -20113,6 +20122,10 @@
           "aa_auto": false
         },
         {
+          "family": "hy4-flash",
+          "aa_auto": false
+        },
+        {
           "family": "mimo-v2.6-flash",
           "aa_auto": false
         },
@@ -20130,6 +20143,10 @@
         },
         {
           "family": "qwen3.8-27b",
+          "aa_auto": false
+        },
+        {
+          "family": "qwen3.8-flash",
           "aa_auto": false
         }
       ],
@@ -20224,7 +20241,9 @@
           "gemma-4-31b",
           "minicpm-v-4.7-35b-a3b",
           "minicpm-v-4.7-1b",
-          "minicpm5-2b"
+          "minicpm5-2b",
+          "hy4-flash",
+          "qwen3.8-flash"
         ],
         "ids": [
           "MiMo-V2.6-Flash",
@@ -20253,7 +20272,9 @@
           "gemma-4-31b": "",
           "minicpm-v-4.7-35b-a3b": "",
           "minicpm-v-4.7-1b": "",
-          "minicpm5-2b": ""
+          "minicpm5-2b": "",
+          "hy4-flash": "",
+          "qwen3.8-flash": ""
         },
         "section": {
           "id": "api-free-tier"
@@ -23480,7 +23501,8 @@
     {
       "family": "qwen3.8-flash",
       "rows": [
-        "alibaba-model-studio"
+        "alibaba-model-studio",
+        "amd-token-factory"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-flash/"
     },
@@ -23653,6 +23675,13 @@
       "rows": [
         "regolo"
       ]
+    },
+    {
+      "family": "arrow-2.5",
+      "rows": [
+        "vercel-ai-gateway"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/arrow-2.5/"
     },
     {
       "family": "beam-1.0",
@@ -24026,6 +24055,7 @@
       "family": "hy4-flash",
       "rows": [
         "opencode",
+        "amd-token-factory",
         "beatapi"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/"
@@ -24435,13 +24465,6 @@
       ]
     },
     {
-      "family": "sage-s2.1-flash",
-      "rows": [
-        "llmtr"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/sage-s2.1-flash/"
-    },
-    {
       "family": "sea-lion-27b",
       "rows": [
         "kiosapi-id"
@@ -24691,6 +24714,11 @@
       "family": "sage-a1.5",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/sage-a1.5/"
+    },
+    {
+      "family": "sage-s2.1-flash",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/sage-s2.1-flash/"
     },
     {
       "family": "solar-mini-4",

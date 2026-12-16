@@ -66,13 +66,13 @@ model_access:
 ```
 
 Model deadlines inherit a whole-offer initial payment recorded in `access`.
-For a callable promotion whose source quotes a UTC date without an hour,
-`until_date_quote` supplies `until` and is rechecked on its source. For an
-inclusive “free through” quote without a year, record the announcement year
-in `until_year` and quote the full deadline wording in `until_date_quote`.
-Check that the announcement dates the offer to that year. The parser checks
-any named weekday and uses the existing inclusive UTC calendar cutoff. When the
-quote is on the directly probed page, omit the access source and leave the
+For a callable promotion whose source gives a UTC date without an hour or an
+inclusive “free through” date with a year, `until_date_quote` supplies `until`
+and is rechecked on its source. For a “free through” quote without a year,
+record the announcement year in `until_year` and quote the full deadline wording in `until_date_quote`.
+Check that the announcement dates the offer to that year. The “free through”
+parser checks any named weekday. Date-only offers use the inclusive UTC calendar
+cutoff. When the quote is on the directly probed page, omit the access source and leave the
 deadline out of `probe.keywords`. The registry retains the quote as the date
 source. `until_time_quote` supplies `until` for a source with an explicit date,
 time and zone. It accepts a 24-hour time with a supported zone or a shutdown

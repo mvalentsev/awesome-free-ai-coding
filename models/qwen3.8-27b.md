@@ -3,7 +3,7 @@ layout: default
 title: 'qwen3.8-27b free: 9 providers, limits and ids, provider probes 2026-12-14'
 description: qwen3.8-27b is served free by Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, VLM Run Gateway, AMD Radeon Cloud Token Factory, Destiny, OVHcloud AI Endpoints and AnyAPI. None asks for a card; VLM Run Gateway and OVHcloud AI Endpoints answer with no account at all…
 permalink: /models/qwen3.8-27b/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-16
 crumb: qwen3.8-27b
 ---
 
@@ -211,7 +211,7 @@ AnyTokens are internal billing units, not model tokens. The daily wallet does no
 
 ## Related models
 
-- [`qwen3.8-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-flash/) — free at Alibaba Cloud Model Studio (DashScope, international)
+- [`qwen3.8-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-flash/) — free at Alibaba Cloud Model Studio (DashScope, international) and AMD Radeon Cloud Token Factory
 - [`qwen3.8-2.4t-a95b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-2.4t-a95b/) — free at Alibaba Cloud Model Studio (DashScope, international)
 - [`qwen3.8-max`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-max/) — free at Alibaba Cloud Model Studio (DashScope, international)
 

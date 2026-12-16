@@ -883,13 +883,14 @@ class FreeAccess(BaseModel):
                 raise ValueError("until_time_quote needs a quoted date, time and supported zone")
             return "until_time_quote", value
         if self.until_date_quote:
-            value = (quoted_utc_deadline(self.until_date_quote) if self.until_year is None
-                     else quoted_through_day(self.until_date_quote, self.until_year))
+            value = quoted_through_day(self.until_date_quote, self.until_year)
+            if self.until_year is None and value is None:
+                value = quoted_utc_deadline(self.until_date_quote)
             if value is None:
                 if self.until_year is not None:
                     raise ValueError("until_year needs an inclusive 'free through' quote with a month and day")
-                raise ValueError("until_date_quote needs a complete source fragment ending "
-                                 "in one UTC date without a time")
+                raise ValueError("until_date_quote needs one inclusive 'free through' date "
+                                 "or an explicit UTC date without a time")
             return "until_date_quote", value
         return None
 
@@ -1885,14 +1886,20 @@ def quoted_utc_deadline(quote: str, *, require_through: bool = False) -> date | 
     return None
 
 
-def quoted_through_day(quote: str, year: int) -> date | None:
-    """Use a reviewed announcement year for an inclusive day without a clock."""
+def quoted_through_day(quote: str, year: int | None) -> date | None:
+    """Read an inclusive day with the quoted or separately reviewed year."""
     text = ' '.join(quote.split())
     if '…' in text or '...' in text or text.lower().count('free through ') != 1:
         return None
     match = re.search(r"\bfree through (?:(?P<weekday>[a-z]+), )?(?P<day>[a-z]+ \d{1,2})"
-                      r"(?:, after which [a-z ,'-]+)?[.!]?$", text, re.I)
+                      r"(?:, (?P<year>\d{4}))?(?:, after which [a-z ,'-]+)?[.!]?$", text, re.I)
     if match is None:
+        return None
+    quoted_year = match['year']
+    if quoted_year is not None and year is not None:
+        return None
+    year = int(quoted_year) if quoted_year else year
+    if year is None:
         return None
     value = announcement_date(f'{match["day"]} {year:04d}')
     if value is None or value == date.max:

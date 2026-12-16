@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'qwen3.8-flash free: 1 provider, limits and ids, provider probes 2026-12-14'
-description: qwen3.8-flash is served free by Alibaba Cloud Model Studio (DashScope, international). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'qwen3.8-flash free: 2 providers, limits and ids, provider probes 2026-12-14'
+description: qwen3.8-flash is served free by Alibaba Cloud Model Studio (DashScope, international) and AMD Radeon Cloud Token Factory. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/qwen3.8-flash/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-16
 crumb: qwen3.8-flash
 ---
 
@@ -11,7 +11,7 @@ crumb: qwen3.8-flash
 
 # Where qwen3.8-flash is free
 
-**One row on the list serves `qwen3.8-flash` free:** Alibaba Cloud Model Studio (DashScope, international). It asks for no card. The provider's last scheduled probe was on 2026-12-14; its offer is rechecked twice a week.
+**2 rows on the list serve `qwen3.8-flash` free:** Alibaba Cloud Model Studio (DashScope, international) and AMD Radeon Cloud Token Factory. None asks for a card. The providers' last scheduled probes were on 2026-12-14; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -38,6 +38,31 @@ Free token grants apply in Singapore (international), independently per model an
 - Key: `ALIBABA_MODEL_STUDIO_API_KEY` — get one at <https://modelstudio.console.alibabacloud.com>
 - Callable ids: `qwen3.8-flash`
 - What you send is not used to train models ([the vendor's words](https://www.alibabacloud.com/help/en/model-studio/privacy-notice)).
+
+### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
+
+🔌 LLM APIs with free tier · no card · last probe 2026-12-14 · listed since 2026-12-16
+
+Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: Shared API usage: Daily points allowance: see your account for values per account. 00:00 Beijing time
+
+Typical gateway limit: 20 requests/minute per account (typical; current limits are returned in response headers)
+
+Typical platform limit: 30 requests/minute; 8 requests at once per key (typical; current limits are returned in response headers)
+
+China-site AMD AI Developer Program account and API key required. Registration asks for name, email and phone, with email or phone verification; some accounts need approval before receiving a key. Points meter shared API usage, carry no monetary value and are separate from GPU-instance credits. All models share the daily cap and rate limits; response headers and the usage endpoint report current allowances. For evaluation, prototyping and development; production workloads and reselling access are prohibited. Prompts and outputs are logged for two days, with longer retention for abuse or legal investigations; metadata is retained longer.
+
+</details>
+
+- Base URL: `https://developer.amd.com.cn/radeon/api/v1`
+- Key: `AMD_TOKEN_FACTORY_API_KEY` — get one at <https://developer.amd.com.cn/login?source=bjOVsdlfc>
+- Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://developer.amd.com.cn/radeon/api`
+- Callable ids: `Qwen3.8-Flash-Next`
+- What you send is not used to train models ([the vendor's words](https://amd-aim.github.io/radeon-cloud-docs/api/terms/)).
 
 ## Rows that listed it before
 
