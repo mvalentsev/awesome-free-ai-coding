@@ -542,15 +542,6 @@ model_list:
   model_info:
     access: free until 2027-01-01 00:00+03:00
     source: https://llmtr.com/en/models/internlm/sage-s2.1-flash-free
-- model_name: llmtr/meta/muse-ember-1.1-free
-  litellm_params:
-    model: openai/meta/muse-ember-1.1-free
-    api_base: https://llmtr.com/v1
-    api_key: os.environ/LLMTR_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    access: free until 2026-12-16 10:00+03:00
-    source: https://llmtr.com/en/models/meta/muse-ember-1.1-free
 - model_name: llmtr/thinkingmachines/inkling-2-mini-free
   litellm_params:
     model: openai/thinkingmachines/inkling-2-mini-free
@@ -581,15 +572,6 @@ model_list:
     api_base: https://ai-gateway.vercel.sh/v1
     api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
     use_chat_completions_api: true
-- model_name: vercel-ai-gateway/meta/muse-ember-1.1
-  litellm_params:
-    model: openai/meta/muse-ember-1.1
-    api_base: https://ai-gateway.vercel.sh/v1
-    api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    access: free until 2026-12-15 UTC
-    source: https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free
 - model_name: vercel-ai-gateway/subquadratic/subq-savant-1.4
   litellm_params:
     model: openai/subquadratic/subq-savant-1.4

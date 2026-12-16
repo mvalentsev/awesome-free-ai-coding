@@ -2568,8 +2568,6 @@ entries:
   - family: nemotron-3.5-lightning
     aa_model: nemotron-3-5-lightning
   - family: beam-1.0
-  - family: muse-ember-1.1
-    aa_auto: false
   api:
     base_url: https://ai-gateway.vercel.sh/v1
     key_url: https://vercel.com/dashboard/ai-gateway/api-keys
@@ -2580,7 +2578,6 @@ entries:
     - poolside/laguna-s-2.1-free
     - stealth/glyph-cluster
     - recursive/flint-v1.1
-    - meta/muse-ember-1.1
     - subquadratic/subq-savant-1.4
     model_bindings:
       reflection/beam-contributor:
@@ -2608,6 +2605,7 @@ entries:
     - baseten/mammoth-1
     - inclusionai/ling-3.1-flash-1019
     - parallel/parallel-decisions-fast
+    - meta/muse-ember-1.1
     no_family_ids:
     - stealth/glyph-cluster
     free_since:
@@ -5232,8 +5230,6 @@ entries:
     aa_model: nemotron-3-5-super-vl
   - family: sage-s2.1-flash
     aa_auto: false
-  - family: muse-ember-1.1
-    aa_auto: false
   api:
     base_url: https://llmtr.com/v1
     key_url: https://llmtr.com/dashboard/api-keys
@@ -5246,7 +5242,6 @@ entries:
     - liquid/lfm3-1.7b-free
     - parallel/parallel-free
     - internlm/sage-s2.1-flash-free
-    - meta/muse-ember-1.1-free
     - thinkingmachines/inkling-2-mini-free
     model_bindings:
       internlm/intern-s2-free:
@@ -5518,6 +5513,7 @@ entries:
     - moonshot/kimi-k3.1-pro-free
     - sandbase/deepseek-v4.1-flash-sandbase-free
     - aleph-alpha/bienenelfe-1.1
+    - meta/muse-ember-1.1-free
     no_family_ids:
     - liquid/lfm3-1.7b-free
     - parallel/parallel-free

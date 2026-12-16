@@ -3,7 +3,7 @@ layout: default
 title: 'muse-spark-1.2 free: no current listing, last listed 2026-09-29'
 description: No row currently lists muse-spark-1.2 under Free models. The list carried it at Freebuff and opencode until 2026-09-29. Each row's page gives its current offer.
 permalink: /models/muse-spark-1.2/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-16
 crumb: muse-spark-1.2
 ---
 
@@ -19,10 +19,6 @@ crumb: muse-spark-1.2
 
 - [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/) — listed 2026-09-25 to 2026-09-29
 - [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) — listed 2026-08-20 to 2026-09-14
-
-## Related models
-
-- [`muse-ember-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/) — free at LLMTR (until 2026-12-16) and Vercel AI Gateway (until 2026-12-15)
 
 ---
 

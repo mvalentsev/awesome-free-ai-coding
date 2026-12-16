@@ -406,9 +406,6 @@
             "output": 524288
           }
         },
-        "meta/muse-ember-1.1-free": {
-          "name": "meta/muse-ember-1.1-free (until 2026-12-16)"
-        },
         "thinkingmachines/inkling-2-mini-free": {
           "name": "thinkingmachines/inkling-2-mini-free"
         }
@@ -433,9 +430,6 @@
         },
         "recursive/flint-v1.1": {
           "name": "recursive/flint-v1.1"
-        },
-        "meta/muse-ember-1.1": {
-          "name": "meta/muse-ember-1.1 (until 2026-12-15)"
         },
         "subquadratic/subq-savant-1.4": {
           "name": "subquadratic/subq-savant-1.4"

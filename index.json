@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15",
+  "generated": "2026-12-16",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -5012,10 +5012,6 @@
         },
         {
           "family": "laguna-s-2.1"
-        },
-        {
-          "family": "muse-ember-1.1",
-          "aa_auto": false
         }
       ],
       "api": {
@@ -5028,7 +5024,6 @@
           "poolside/laguna-s-2.1-free",
           "stealth/glyph-cluster",
           "recursive/flint-v1.1",
-          "meta/muse-ember-1.1",
           "subquadratic/subq-savant-1.4"
         ],
         "model_bindings": {
@@ -5061,7 +5056,8 @@
           "baseten/elephant-1",
           "baseten/mammoth-1",
           "inclusionai/ling-3.1-flash-1019",
-          "parallel/parallel-decisions-fast"
+          "parallel/parallel-decisions-fast",
+          "meta/muse-ember-1.1"
         ],
         "no_family_ids": [
           "stealth/glyph-cluster"
@@ -5114,15 +5110,13 @@
         "models": [
           "laguna-s-2.1",
           "nemotron-3.5-lightning",
-          "beam-1.0",
-          "muse-ember-1.1"
+          "beam-1.0"
         ],
         "ids": [
           "nvidia/nemotron-3.5-lightning-free",
           "poolside/laguna-s-2.1-free",
           "stealth/glyph-cluster",
           "recursive/flint-v1.1",
-          "meta/muse-ember-1.1",
           "subquadratic/subq-savant-1.4"
         ],
         "what": "OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes",
@@ -5132,8 +5126,7 @@
         "modelAccess": {
           "laguna-s-2.1": "",
           "nemotron-3.5-lightning": "",
-          "beam-1.0": "",
-          "muse-ember-1.1": "until 2026-12-15"
+          "beam-1.0": ""
         },
         "section": {
           "id": "aggregator"
@@ -5147,15 +5140,13 @@
         "models": {
           "laguna-s-2.1": "",
           "nemotron-3.5-lightning": "",
-          "beam-1.0": "",
-          "muse-ember-1.1": "until 2026-12-15"
+          "beam-1.0": ""
         },
         "ids": {
           "nvidia/nemotron-3.5-lightning-free": "",
           "poolside/laguna-s-2.1-free": "",
           "stealth/glyph-cluster": "",
           "recursive/flint-v1.1": "",
-          "meta/muse-ember-1.1": "free until 2026-12-15 UTC",
           "subquadratic/subq-savant-1.4": ""
         }
       },
@@ -9224,10 +9215,6 @@
           "aa_model": "nvidia-nemotron-3-ultra-550b-a55b"
         },
         {
-          "family": "muse-ember-1.1",
-          "aa_auto": false
-        },
-        {
           "family": "qwen3.8-27b",
           "aa_model": "qwen3-8-27b"
         },
@@ -9248,7 +9235,6 @@
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
           "internlm/sage-s2.1-flash-free",
-          "meta/muse-ember-1.1-free",
           "thinkingmachines/inkling-2-mini-free"
         ],
         "model_bindings": {
@@ -9615,7 +9601,8 @@
           "lgai/k-exaone-2.5",
           "moonshot/kimi-k3.1-pro-free",
           "sandbase/deepseek-v4.1-flash-sandbase-free",
-          "aleph-alpha/bienenelfe-1.1"
+          "aleph-alpha/bienenelfe-1.1",
+          "meta/muse-ember-1.1-free"
         ],
         "no_family_ids": [
           "liquid/lfm3-1.7b-free",
@@ -9664,8 +9651,7 @@
           "nemotron-3-ultra",
           "qwen3.8-27b",
           "nemotron-3.5-super-vl-120b-a12b",
-          "sage-s2.1-flash",
-          "muse-ember-1.1"
+          "sage-s2.1-flash"
         ],
         "ids": [
           "nvidia/nemotron-3-ultra-550b-a55b",
@@ -9674,7 +9660,6 @@
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
           "internlm/sage-s2.1-flash-free",
-          "meta/muse-ember-1.1-free",
           "thinkingmachines/inkling-2-mini-free"
         ],
         "what": "Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up",
@@ -9685,8 +9670,7 @@
           "nemotron-3-ultra": "",
           "qwen3.8-27b": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "sage-s2.1-flash": "until 2027-01-01",
-          "muse-ember-1.1": "until 2026-12-16"
+          "sage-s2.1-flash": "until 2027-01-01"
         },
         "section": {
           "id": "aggregator"
@@ -9701,8 +9685,7 @@
           "nemotron-3-ultra": "",
           "qwen3.8-27b": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "sage-s2.1-flash": "until 2027-01-01",
-          "muse-ember-1.1": "until 2026-12-16"
+          "sage-s2.1-flash": "until 2027-01-01"
         },
         "ids": {
           "nvidia/nemotron-3-ultra-550b-a55b": "",
@@ -9711,7 +9694,6 @@
           "liquid/lfm3-1.7b-free": "free until 2026-12-30 23:59+03:00",
           "parallel/parallel-free": "free until 2027-01-04 23:59+03:00",
           "internlm/sage-s2.1-flash-free": "free until 2027-01-01 00:00+03:00",
-          "meta/muse-ember-1.1-free": "free until 2026-12-16 10:00+03:00",
           "thinkingmachines/inkling-2-mini-free": ""
         }
       },
@@ -24182,14 +24164,6 @@
       ]
     },
     {
-      "family": "muse-ember-1.1",
-      "rows": [
-        "llmtr",
-        "vercel-ai-gateway"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/"
-    },
-    {
       "family": "nemotron-3-nano-omni",
       "rows": [
         "openrouter-free",
@@ -24674,6 +24648,11 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/motif-3/"
     },
     {
+      "family": "muse-ember-1.1",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/"
+    },
+    {
       "family": "muse-glimmer-30b",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-glimmer-30b/"
@@ -24875,7 +24854,7 @@
       "checked_on": "2026-09-16",
       "reason": "Paid from the first call: docs.nscale.com, readable again on 2026-09-16, opens with \"Add credit to your account From the dashboard, add a minimum of $5 of credit to start using our service\", and no page names a free grant.",
       "reopen_if": "Nscale publishes free credits or a free serverless allowance.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -24915,7 +24894,7 @@
       "checked_on": "2026-09-16",
       "reason": "iFlow stopped its developer service on 2026-04-17. Its own forum announcement that day reads \"今日11点 iFlow CLI 将停止各项服务，除仅支持使用自定义模型外相关的模型调用、搜索服务都不可用\" (from 11:00 today iFlow CLI stops its services; model calls and search are unavailable, only custom models remain). This record used to call a rival list's report of that shutdown wrong; the report was right.",
       "reopen_if": "iFlow reopens model calls with a free quota.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -24925,7 +24904,7 @@
       "checked_on": "2026-09-16",
       "reason": "Being wound down. \"Sunsetting Supermaven\" (supermaven.com/blog, Nov 21, 2025): \"We will provide free autocomplete inference for existing customers for the foreseeable future.\" The pricing page still shows \"Free Tier $0 /month\", but the free promise covers existing customers, and it was completions only — no chat, agent use or API.",
       "reopen_if": "Supermaven takes new users again with a free plan that includes chat, agent use or an API.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -24945,7 +24924,7 @@
       "checked_on": "2026-09-16",
       "reason": "A free tier of roughly 200 requests a month on the fast-apply model is reported by third parties, and nothing readable confirms it: morphllm.com/pricing answers HTTP 429 with a Vercel Security Checkpoint, and docs.morphllm.com/llms.txt carries no prices and no free tier (2026-09-16).",
       "reopen_if": "Morph states its free quota on a page an ordinary client can read.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25010,7 +24989,7 @@
       "checked_on": "2026-09-16",
       "reason": "Its own FAQ answers the question: \"There is no free tier for Rovo Dev\", and \"Rovo Dev Standard is available with a free 30-day trial\" (atlassian.com/software/rovo-dev/pricing, 2026-09-16). The limited monthly credits Atlassian extends to Jira Cloud customers ride on a paid subscription, and neither page says whether the trial takes a card.",
       "reopen_if": "Rovo Dev gains an allowance reachable without a paid plan, or a trial page states it needs no card.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25081,7 +25060,7 @@
       "checked_on": "2026-09-16",
       "reason": "No free plan to read any more: \"Tabnine has been acquired by Tricentis\" (tabnine.com/pricing), and the subscription docs list only \"Enterprise (SaaS)\" and \"Enterprise (private installation)\" (2026-09-16).",
       "reopen_if": "A free or individual plan returns.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25376,7 +25355,7 @@
       "checked_on": "2026-09-16",
       "reason": "api.xkiro.com/v1/models now marks 42 rows access_tier free at 0/0, no longer only Qwen: openai/gpt-5.3-codex-spark, mistralai/mistral-large-2512 and mistralai/codestral-2508 are among them, and the site's own JSON-LD featureList includes \"Claude and GPT proxy\". The feature label leaves the account and access mechanism unspecified.",
       "reopen_if": "Recheck the current zero-priced developer offer, its exact callable IDs and activation terms. Resolve any concrete evidence of unofficial access for those IDs.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25418,7 +25397,7 @@
       "checked_on": "2026-09-16",
       "reason": "cto.new has a coding surface now: its changelog reads \"Launched the first version of the CTO CLI\" (June 5th 2026), and the free tier stands in the fair-use doc: \"Use cto completely free. Access to the best value models with generous usage limits that reset every day\". No page read says whether the CLI runs on that free tier, and cto.new itself answers ordinary clients with a Vercel Security Checkpoint, so docs.cto.new is the readable surface. It is Engine Labs' product (every docs asset is served from mintcdn.com/enginelabs/).",
       "reopen_if": "A cto.new page says the CLI works on the free tier.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25800,7 +25779,7 @@
       "checked_on": "2026-09-16",
       "reason": "\"The Free Tier is currently paused\" (docs.aimlapi.com/faq/free-tier, 2026-09-16), though the marketing pages still offer \"Free credits on signup\".",
       "reopen_if": "The free tier resumes, with its quota stated.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -25811,7 +25790,7 @@
       "checked_on": "2026-09-16",
       "reason": "A one-off trial, readable now in the docs' page data: ModelArk has a mode in which \"calls to the inference API consume only the 500k free tokens granted by the platform\", and the campaign terms grant \"500,000 (Five Hundred Thousand) tokens per Model\", \"redeemable only once per BytePlus account\", after \"BytePlus account registration and enterprise information submission\". Sign-up has you \"select one of the options as your payment method\", and no page read says the tokens can be spent before one is added (2026-09-16).",
       "reopen_if": "A page says the free tokens need no payment method, or the grant recurs.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -26110,7 +26089,7 @@
       "checked_on": "2026-09-16",
       "reason": "01.AI closed its model API: api.lingyiwanwu.com answers GET /v1/models with HTTP 410 {\"error\":{\"code\":\"model_service_closed\",\"message\":\"Model service has been discontinued\"}}. The company is alive on the same domain — www.lingyiwanwu.com announces \"2026.07 万策平台发布\", an enterprise decision platform — so the offer ended, not the service. It sat on the blocklist from 2026-09-14 as a product that was gone, which would have buried a vendor that can reopen an API. OmniRoute's feed still names its \"Yi-Light\" free models.",
       "reopen_if": "api.lingyiwanwu.com/v1/models serves models again, or 01.AI publishes API pricing with a free allowance.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -26120,7 +26099,7 @@
       "checked_on": "2026-09-16",
       "reason": "Listed from 2026-07-19 to 2026-09-16 as a trial marked with a card, and taken off because CONTRIBUTING excludes one-off credits that require one. inference-docs.cerebras.ai/support/rate-limits: \"New accounts receive $5 in free credits after adding a verified payment method. These credits expire 30 days after they’re granted\", \"If you skip adding a payment method at sign-up, Playground and API access remain inactive until you do\", and \"Is there a permanently free tier? No.\"",
       "reopen_if": "Cerebras grants credits without a payment method, or a free allowance that recurs.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -26130,7 +26109,7 @@
       "checked_on": "2026-09-16",
       "reason": "Listed from 2026-09-02 to 2026-09-16 as a trial marked with a card, and taken off because CONTRIBUTING excludes one-off credits that require one: \"One million free credits allow you to test the service without commitment for one month\" and \"A credit card is required to start using the API\" (support guide 2845).",
       "reopen_if": "The trial credits stop requiring a card, or a free allowance recurs.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -26140,7 +26119,7 @@
       "checked_on": "2026-09-16",
       "reason": "Listed from 2026-07-20 to 2026-09-16 as a free tier marked with a card, and taken off because CONTRIBUTING excludes one-off credits that require one. \"Every new customer gets 1,000,000 free tokens—start paying only from the 1,000,001st token\" is a once-per-customer grant, and Scaleway's account docs say \"Ordering Scaleway resources requires a valid credit card\".",
       "reopen_if": "The free tokens stop requiring a card, or become a recurring allowance.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -26151,7 +26130,7 @@
       "checked_on": "2026-09-16",
       "reason": "A paid relay with nothing free found and no cause shown. It sat on the blocklist from 2026-09-14 on its own discount claim (\"85–90% off Claude, 90% off GPT\"), and a price is not provenance. Its FAQ separates \"claude-\" models, discounted and \"best suited for coding scenarios\", from \"anthropic/\" models \"Routed through AWS\", without saying where the first kind come from. aiberm.org is its mainland mirror.",
       "reopen_if": "Aiberm offers a free allowance, or states where its discounted Claude capacity comes from.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
