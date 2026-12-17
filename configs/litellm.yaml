@@ -1658,12 +1658,6 @@ model_list:
     api_base: https://crowllm.com/v1
     api_key: os.environ/CROWLLM_API_KEY
     use_chat_completions_api: true
-- model_name: crowllm/gemma-4-31b-uncensored:free
-  litellm_params:
-    model: openai/gemma-4-31b-uncensored:free
-    api_base: https://crowllm.com/v1
-    api_key: os.environ/CROWLLM_API_KEY
-    use_chat_completions_api: true
 - model_name: crowllm/glm-4.6v-flash:free
   litellm_params:
     model: openai/glm-4.6v-flash:free
@@ -1691,6 +1685,12 @@ model_list:
 - model_name: crowllm/laguna-xs-2.1:free
   litellm_params:
     model: openai/laguna-xs-2.1:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/muse-ember-1-1:free
+  litellm_params:
+    model: openai/muse-ember-1-1:free
     api_base: https://crowllm.com/v1
     api_key: os.environ/CROWLLM_API_KEY
     use_chat_completions_api: true
@@ -1916,9 +1916,9 @@ model_list:
     api_base: https://abliterator.ai/v1
     api_key: os.environ/ABLITERATOR_AI_API_KEY
     use_chat_completions_api: true
-- model_name: uncensoredlabs/deepseek-v4.1-flash-fast
+- model_name: uncensoredlabs/deepseek-v4.1-flash-1214
   litellm_params:
-    model: openai/deepseek-v4.1-flash-fast
+    model: openai/deepseek-v4.1-flash-1214
     api_base: https://uncensoredlabs.dev/v1
     api_key: os.environ/UNCENSOREDLABS_API_KEY
     use_chat_completions_api: true

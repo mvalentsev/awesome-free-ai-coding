@@ -1570,7 +1570,7 @@
       "models": [
         {
           "family": "deepseek-v4.1-flash",
-          "table_name": "DeepSeek V4.1 Flash Free",
+          "table_name": "DeepSeek V4.1 Flash 1214 Free",
           "tier": "strong",
           "aa_model": "deepseek-v4-1-flash"
         },
@@ -20562,12 +20562,12 @@
         "openai_compatible": true,
         "model_ids": [
           "minimax-m3.1-flash:free",
-          "gemma-4-31b-uncensored:free",
           "glm-4.6v-flash:free",
           "jais-3-mova-36b-a4b:free",
           "k2-horizon-375b-a23b-uncensored:free",
           "k2-horizon-375b-a23b:free",
           "laguna-xs-2.1:free",
+          "muse-ember-1-1:free",
           "nemotron-3-ultra-550b-a55b-uncensored:free",
           "nemotron-3-ultra-550b-a55b:free",
           "nemotron-3.5-bolt-e4b:free",
@@ -20615,12 +20615,12 @@
         "models": [],
         "ids": [
           "minimax-m3.1-flash:free",
-          "gemma-4-31b-uncensored:free",
           "glm-4.6v-flash:free",
           "jais-3-mova-36b-a4b:free",
           "k2-horizon-375b-a23b-uncensored:free",
           "k2-horizon-375b-a23b:free",
           "laguna-xs-2.1:free",
+          "muse-ember-1-1:free",
           "nemotron-3-ultra-550b-a55b-uncensored:free",
           "nemotron-3-ultra-550b-a55b:free",
           "nemotron-3.5-bolt-e4b:free",
@@ -21458,7 +21458,7 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "deepseek-v4.1-flash-fast"
+          "deepseek-v4.1-flash-1214"
         ],
         "note": "Create an application API key in the dashboard. Chat Completions supports tool calls and streaming. The gateway reserves credit before each request."
       },
@@ -21474,7 +21474,7 @@
         "type": "page-keywords",
         "endpoint": "https://uncensoredlabs.dev/terms",
         "keywords": [
-          "New accounts receive a one-time $0.10 usage credit grant."
+          "New accounts receive a one-time"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -21492,7 +21492,7 @@
         "name": "UncensoredLabs",
         "models": [],
         "ids": [
-          "deepseek-v4.1-flash-fast"
+          "deepseek-v4.1-flash-1214"
         ],
         "what": "One-time signup credit for an OpenAI-compatible coding API",
         "limits": "Signup trial: $0.1 once per account\n\nEligible new accounts can sign up with an anonymous account key. Repeat trial claims may require email verification. Requests spend the credit at published model prices. The configured inference provider receives prompts and generates replies.",
@@ -21652,12 +21652,6 @@
           "table_name": "Claude Haiku 5.5"
         },
         {
-          "family": "deepseek-v4.1-flash-1017",
-          "on": "2026-12-07",
-          "source": "https://thegit.ai/models",
-          "table_name": "DeepSeek V4.1 Flash 1017"
-        },
-        {
           "family": "kimi-k3.1-pro",
           "on": "2026-12-07",
           "source": "https://thegit.ai/models",
@@ -21692,6 +21686,12 @@
           "on": "2026-12-07",
           "source": "https://thegit.ai/models",
           "table_name": "Grok 4.7"
+        },
+        {
+          "family": "deepseek-v4.1-flash-1214",
+          "on": "2026-12-17",
+          "source": "https://thegit.ai/models",
+          "table_name": "DeepSeek V4.1 Flash 1214"
         }
       ],
       "data_use": {
@@ -21950,7 +21950,7 @@
       ],
       "card_required": false,
       "offering": "Terminal coding agent with an ad-funded daily allowance and a personal inference API.",
-      "limits": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff: 4 sessions at once per account\n\nRun `npx -y free-pi-cli@latest` in a terminal and sign in with GitHub, Google or email. Use `/usage` to see the account's credits and refill time. Past the CLI allowance, slower spare capacity is available when the service has room. Free prompts and source code can be retained, licensed or sold. Purchased credits have a separate data-use policy.",
+      "limits": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff: 4 sessions at once per account\n\nSign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance. Look for Free Unlimited in the picker. Separate stream limits apply. Guests, Web, Bots and the inference API are excluded from the promotion. Free prompts and source code can be retained, licensed or sold. Purchased credits have a separate data-use policy.",
       "quotas": [
         {
           "unit": "credits",
@@ -22010,7 +22010,8 @@
         "type": "page-keywords",
         "endpoint": "https://freepi.ai/cli",
         "keywords": [
-          "Get a daily allowance of free coding help.",
+          "Unlimited free DeepSeek V4.1 Flash, no card.",
+          "Other models draw on a daily allowance.",
           "No payment details needed."
         ],
         "free_marker": "",
@@ -22032,7 +22033,7 @@
           "deepseek-v4.1-flash"
         ],
         "what": "Terminal coding agent with an ad-funded daily allowance and a personal inference API.",
-        "limits": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff: 4 sessions at once per account\n\nRun `npx -y free-pi-cli@latest` in a terminal and sign in with GitHub, Google or email. Use `/usage` to see the account's credits and refill time. Past the CLI allowance, slower spare capacity is available when the service has room. Free prompts and source code can be retained, licensed or sold. Purchased credits have a separate data-use policy.",
+        "limits": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff: 4 sessions at once per account\n\nSign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance. Look for Free Unlimited in the picker. Separate stream limits apply. Guests, Web, Bots and the inference API are excluded from the promotion. Free prompts and source code can be retained, licensed or sold. Purchased credits have a separate data-use policy.",
         "why": "",
         "access": "",
         "modelAccess": {},

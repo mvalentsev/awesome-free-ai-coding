@@ -35,7 +35,7 @@ The vendor names no country it keeps the offer from ([source](https://uncensored
 
 - Base URL: `https://uncensoredlabs.dev/v1`
 - Key: `UNCENSOREDLABS_API_KEY` — get one at <https://uncensoredlabs.dev/dashboard/keys>
-- Callable ids: `deepseek-v4.1-flash-fast`
+- Callable ids: `deepseek-v4.1-flash-1214`
 - Note: Create an application API key in the dashboard. Chat Completions supports tool calls and streaming. The gateway reserves credit before each request.
 
 Try it from your terminal with your key in `UNCENSOREDLABS_API_KEY` — it goes from your machine to the vendor and nowhere else:
@@ -44,12 +44,12 @@ Try it from your terminal with your key in `UNCENSOREDLABS_API_KEY` — it goes 
 curl -s https://uncensoredlabs.dev/v1/chat/completions \
   -H "Authorization: Bearer $UNCENSOREDLABS_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model":"deepseek-v4.1-flash-fast","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+  -d '{"model":"deepseek-v4.1-flash-1214","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
 ```
 
 ## Evidence
 
-- Probe: the page at <https://uncensoredlabs.dev/terms>, anchored on `New accounts receive a one-time $0.10 usage credit grant.`; ids checked in <https://uncensoredlabs.dev/v1/models>
+- Probe: the page at <https://uncensoredlabs.dev/terms>, anchored on `New accounts receive a one-time`; ids checked in <https://uncensoredlabs.dev/v1/models>
 - Source: <https://uncensoredlabs.dev/docs>
 - Source: <https://uncensoredlabs.dev/changelog>
 - Source: <https://uncensoredlabs.dev/privacy>

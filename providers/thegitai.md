@@ -36,7 +36,7 @@ What you send is not used to train models. In the vendor's words: “Very few pr
 ## Connect
 
 - No API endpoint to paste: this row is a tool you install or sign in to.
-- In TheGitAI's own model list: `GPT-6 Luna`, `GPT-6.1 Terra`, `GPT-6.2 Sol`, `Claude Haiku 5.5`, `DeepSeek V4.1 Flash 1017`, `Kimi K3.1 Pro`, `GLM 5.4`, `GLM 5.3 Flash`, `MiniMax M3.1 Flash`, `Inkling 2 Small`, `Grok 4.7`
+- In TheGitAI's own model list: `GPT-6 Luna`, `GPT-6.1 Terra`, `GPT-6.2 Sol`, `Claude Haiku 5.5`, `Kimi K3.1 Pro`, `GLM 5.4`, `GLM 5.3 Flash`, `MiniMax M3.1 Flash`, `Inkling 2 Small`, `Grok 4.7`, `DeepSeek V4.1 Flash 1214`
 
 ## Evidence
 

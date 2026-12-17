@@ -39,7 +39,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 ## Connect
 
 - No API endpoint to paste: this row is a tool you install or sign in to.
-- In opencode's own model list: `DeepSeek V4.1 Flash Free`, `Nemotron 3.5 Super VL Free`, `Nemotron 3.5 Lightning Free`, `Big Pickle`, `Hy4 flash Free`, `Flint 1.1 Free`, `SubQ Savant 1.4 Free`, `Muse Ember 1.1 Free`
+- In opencode's own model list: `DeepSeek V4.1 Flash 1214 Free`, `Nemotron 3.5 Super VL Free`, `Nemotron 3.5 Lightning Free`, `Big Pickle`, `Hy4 flash Free`, `Flint 1.1 Free`, `SubQ Savant 1.4 Free`, `Muse Ember 1.1 Free`
 
 ## Evidence
 

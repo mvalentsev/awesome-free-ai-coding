@@ -33,7 +33,7 @@ Use `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA off
 </details>
 
 - No API endpoint to paste: this row is a tool you install or sign in to.
-- In opencode's own model list: `DeepSeek V4.1 Flash Free`
+- In opencode's own model list: `DeepSeek V4.1 Flash 1214 Free`
 - What you send may be used to train or improve models ([the vendor's words](https://opencode.ai/v2/docs/console/models/)).
 
 ### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)

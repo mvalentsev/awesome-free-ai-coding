@@ -1607,9 +1607,6 @@
         "minimax-m3.1-flash:free": {
           "name": "minimax-m3.1-flash:free"
         },
-        "gemma-4-31b-uncensored:free": {
-          "name": "gemma-4-31b-uncensored:free"
-        },
         "glm-4.6v-flash:free": {
           "name": "glm-4.6v-flash:free"
         },
@@ -1624,6 +1621,9 @@
         },
         "laguna-xs-2.1:free": {
           "name": "laguna-xs-2.1:free"
+        },
+        "muse-ember-1-1:free": {
+          "name": "muse-ember-1-1:free"
         },
         "nemotron-3-ultra-550b-a55b-uncensored:free": {
           "name": "nemotron-3-ultra-550b-a55b-uncensored:free"
@@ -1805,8 +1805,8 @@
         "apiKey": "{env:UNCENSOREDLABS_API_KEY}"
       },
       "models": {
-        "deepseek-v4.1-flash-fast": {
-          "name": "deepseek-v4.1-flash-fast"
+        "deepseek-v4.1-flash-1214": {
+          "name": "deepseek-v4.1-flash-1214"
         }
       }
     },

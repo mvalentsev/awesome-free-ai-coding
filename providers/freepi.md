@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Freepi free tier: limits, free models, verified 2026-12-14'
-description: Terminal coding agent with an ad-funded daily allowance and a personal inference API. Run `npx -y free-pi-cli@latest` in a terminal and sign in with GitHub, Google or email. Use `/usage` to see the account's credits and refill time. Past the CLI allowance, slower spare capacity is available when…
+description: Terminal coding agent with an ad-funded daily allowance and a personal inference API. Sign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance…
 permalink: /providers/freepi/
 last_modified_at: 2026-12-17
 crumb: Freepi
@@ -27,7 +27,7 @@ CLI: Daily credits allowance: amount varies per account (Refill time shown in Ea
 
 CLI and Handoff: 4 sessions at once per account
 
-Run `npx -y free-pi-cli@latest` in a terminal and sign in with GitHub, Google or email. Use `/usage` to see the account's credits and refill time. Past the CLI allowance, slower spare capacity is available when the service has room. Free prompts and source code can be retained, licensed or sold. Purchased credits have a separate data-use policy.
+Sign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance. Look for Free Unlimited in the picker. Separate stream limits apply. Guests, Web, Bots and the inference API are excluded from the promotion. Free prompts and source code can be retained, licensed or sold. Purchased credits have a separate data-use policy.
 
 ## Where it is offered
 
@@ -57,7 +57,7 @@ curl -s https://inference.freepi.ai/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://freepi.ai/cli>, anchored on `Get a daily allowance of free coding help.`, `No payment details needed.`; ids checked in <https://inference.freepi.ai/v1/models>
+- Probe: the page at <https://freepi.ai/cli>, anchored on `Unlimited free DeepSeek V4.1 Flash, no card.`, `Other models draw on a daily allowance.`, `No payment details needed.`; ids checked in <https://inference.freepi.ai/v1/models>
 - Source: <https://freepi.ai/docs/getting-started>
 - Source: <https://freepi.ai/docs/api>
 - Source: <https://freepi.ai/privacy>
