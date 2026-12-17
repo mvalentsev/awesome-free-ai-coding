@@ -3,7 +3,7 @@ layout: default
 title: 'inkling-small free: no current listing, last listed 2026-11-10'
 description: No row currently lists inkling-small under Free models. The list carried it at OpenRouter (free models) and Kilo Code until 2026-11-10. Each row's page gives its current offer.
 permalink: /models/inkling-small/
-last_modified_at: 2026-11-10
+last_modified_at: 2026-12-17
 crumb: inkling-small
 ---
 
@@ -19,6 +19,10 @@ crumb: inkling-small
 
 - [OpenRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/) — listed 2026-09-24 to 2026-11-10
 - [Kilo Code](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/) — listed 2026-09-24 to 2026-10-22
+
+## Related models
+
+- [`inkling-2-mini`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-mini/) — free at LLMTR and Destiny
 
 ---
 

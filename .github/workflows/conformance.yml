@@ -78,9 +78,11 @@ jobs:
           OLDEST: ${{ steps.releases.outputs.oldest_litellm }}
           NEWEST: ${{ steps.releases.outputs.newest_litellm }}
         run: |
+          requirements="$RUNNER_TEMP/proxy-requirements.txt"
+          uv run freetier-conformance requirements > "$requirements"
           for v in $(printf '%s\n' "$OLDEST" "$NEWEST" | sort -u); do
             uv venv --quiet --python "$UV_PYTHON" "$RUNNER_TEMP/litellm-$v"
-            uv pip install --quiet --python "$RUNNER_TEMP/litellm-$v/bin/python" "litellm[proxy]==$v"
+            uv pip install --quiet --python "$RUNNER_TEMP/litellm-$v/bin/python" -r "$requirements" "litellm==$v"
           done
 
       - name: Download Codex CLI

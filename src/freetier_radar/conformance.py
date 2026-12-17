@@ -49,7 +49,8 @@ from .prober import CODEX_DONE, codex_probe_body, retry_after_seconds
 from . import git
 from .layout import workflow_paths_match
 from .models import Entry, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD, load_registry
-from .render import CODEX_SINCE, FREE_GROUPS, MEASURED_POOLS, LITELLM_BRIDGE_SINCE, REPO_URL, litellm_command
+from .render import (CODEX_SINCE, FREE_GROUPS, MEASURED_POOLS, LITELLM_BRIDGE_SINCE,
+                     LITELLM_REQUIREMENTS, REPO_URL, litellm_command)
 
 __all__ = ["Sentence", "SENTENCES", "Finding", "Lane", "floors", "comment_text",
            "keyed_profile", "missing_sentences", "printed_run", "printed_profile", "as_run",
@@ -1408,6 +1409,7 @@ def main(argv: list[str] | None = None) -> int:
                                      description=__doc__.split("\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("floors", help="print the oldest releases the files ask for, as KEY=VALUE lines")
+    sub.add_parser("requirements", help="print the proxy install requirements, one per line")
     publish = sub.add_parser('dispatch', help='request conformance for affected files in a bot push')
     publish.add_argument('--root', type=Path, default=Path('.'))
     publish.add_argument('--before', required=True)
@@ -1421,6 +1423,9 @@ def main(argv: list[str] | None = None) -> int:
     go.add_argument("--summary", type=Path, help="append the Markdown summary here too")
     go.add_argument("--work", type=Path, help="keep the logs and homes here")
     args = parser.parse_args(argv)
+    if args.command == "requirements":
+        print(*LITELLM_REQUIREMENTS, sep="\n")
+        return 0
     if args.command == "floors":
         litellm, codex = floors()
         print(f"litellm={litellm}\ncodex={codex}")

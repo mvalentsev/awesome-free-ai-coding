@@ -3,7 +3,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/hero-narrow.svg">
-  <img alt="awesome-free-ai-coding — 127 live offers, 122 need no card, 144 free models, 85 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
+  <img alt="awesome-free-ai-coding — 127 live offers, 122 need no card, 145 free models, 85 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
 </picture>
 
 [![pipeline](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml/badge.svg)](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml)
@@ -23,7 +23,7 @@
 **Free is not the same as weak.** Coding agents on a $0 plan, no card required:
 
 - **[opencode](https://opencode.ai)** — `mimo-v2.6-flash` · `nemotron-3.5-super-vl-120b-a12b` · `nemotron-3.5-lightning` · `big-pickle` · [+2&nbsp;more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)
-- **[Kilo Code](https://kilo.ai)** — `nemotron-3.5-super-vl-120b-a12b` · `nemotron-3-ultra` · `nemotron-3.5-lightning` · `beam-1.0` · [+1&nbsp;more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/)
+- **[Kilo Code](https://kilo.ai)** — `nemotron-3.5-super-vl-120b-a12b` · `nemotron-3-ultra` · `nemotron-3.5-lightning` · `beam-1.0` · [+2&nbsp;more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/)
 - **[Kiro](https://kiro.dev/)** — `claude-sonnet-4` · `claude-sonnet-4.5` · `deepseek-v3.2` · `glm-5` · [+3&nbsp;more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kiro/)
 - **[Google Antigravity](https://antigravity.google)** — `gemini-4-hydrogen`
 
@@ -49,7 +49,7 @@
 - [`glm-5.3-flash`][] — [NVIDIA NIM (build.nvidia.com)](https://build.nvidia.com) · [AIHubMix (free models)](https://aihubmix.com) · [AMD Radeon Cloud Token Factory](https://developer.amd.com.cn/login?source=bjOVsdlfc) · [ZCode (Z.ai)](https://zcode.z.ai/en) · [FreeInference (Harvard SEAS)](https://freeinference.org) · [OrcaRouter (free models)](https://www.orcarouter.ai) · [BeatAPI (free models)](https://beatapi.io)
 - [`mimo-v2.6-flash`][] — [opencode](https://opencode.ai) · [Freebuff](https://freebuff.com) (MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it.) · [AIHubMix (free models)](https://aihubmix.com) · [Token Harbor](https://tokenharbor.ai) · [AMD Radeon Cloud Token Factory](https://developer.amd.com.cn/login?source=bjOVsdlfc)
 - [`deepseek-v4-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/) — [Alibaba Cloud Model Studio (DashScope, international)](https://www.alibabacloud.com/en/product/modelstudio)
-- `inkling-2-mini` — [Destiny](https://nandai.org/ai)
+- [`inkling-2-mini`][] — [LLMTR](https://llmtr.com) · [Destiny](https://nandai.org/ai)
 - [`nemotron-3.5-super-vl-120b-a12b`][] — [opencode](https://opencode.ai) · [OpenRouter (free models)](https://openrouter.ai) · [Kilo Code](https://kilo.ai) · [NVIDIA NIM (build.nvidia.com)](https://build.nvidia.com) · [Cline](https://cline.bot) · [AIHubMix (free models)](https://aihubmix.com) · [LLMTR](https://llmtr.com)
 - [`nemotron-3-ultra`][] — [OpenRouter (free models)](https://openrouter.ai) · [Kilo Code](https://kilo.ai) · [Requesty](https://www.requesty.ai) · [NVIDIA NIM (build.nvidia.com)](https://build.nvidia.com) · [AIHubMix (free models)](https://aihubmix.com) · [LLMTR](https://llmtr.com)
 - [`gemini-3.5-flash-lite`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.5-flash-lite/) — [Google AI Studio (Gemini API)](https://aistudio.google.com)
@@ -63,7 +63,7 @@
 
 </details>
 
-[All 144 free model families](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index), including those without current scores, remain in the model index.
+[All 145 free model families](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index), including those without current scores, remain in the model index.
 
 **Or pick by what you need:**
 
@@ -97,7 +97,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 - **[GitHub Copilot Free](https://github.com/features/copilot)** 👁 — Free Copilot plan for individual developers in VS Code, JetBrains, Visual Studio and CLI; completions, limited chat and agent usage<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/github-copilot-free/)</sub>
 - **[opencode](https://opencode.ai)** 👁 — Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK<br><sub>[verified 2026-12-15](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) · [`mimo-v2.6-flash`][] · [`nemotron-3.5-super-vl-120b-a12b`][] · [`nemotron-3.5-lightning`][] · `big-pickle` · [`deepseek-v4.1-flash`][] · [`hy4-flash`][]</sub>
-- **[Kilo Code](https://kilo.ai)** 👁 — Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/) · [`nemotron-3.5-super-vl-120b-a12b`][] · [`nemotron-3-ultra`][] · [`nemotron-3.5-lightning`][] · [`beam-1.0`][] · [`nemotron-3-nano-omni`][]</sub>
+- **[Kilo Code](https://kilo.ai)** 👁 — Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/) · [`nemotron-3.5-super-vl-120b-a12b`][] · [`nemotron-3-ultra`][] · [`nemotron-3.5-lightning`][] · [`beam-1.0`][] · [`flint-v1.1`][] · [`nemotron-3-nano-omni`][]</sub>
 - **[Kiro](https://kiro.dev/)** 👁 — Perpetual free tier of AWS's spec-driven agentic IDE (successor to Amazon Q Developer) with Claude and open-weight models<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kiro/) · [`claude-sonnet-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-sonnet-4/) · [`claude-sonnet-4.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-sonnet-4.5/) · [`deepseek-v3.2`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v3.2/) · [`glm-5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5/) · [`minimax-m2.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m2.1/) · [`minimax-m2.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m2.5/) · [+1 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kiro/)</sub>
 - **[Google Antigravity](https://antigravity.google)** 👁 — Google's agent-first app, IDE and CLI with a $0 Individual plan<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/antigravity/) · [`gemini-4-hydrogen`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-4-hydrogen/)</sub>
 - **[Freebuff](https://freebuff.com)** 👁 — Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/) · [`deepseek-v4.1-flash-1017`][] · [`mimo-v2.6-flash`][] (MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it.) · [`beam-1.0`][] (Unmetered offer) · [`nemotron-3.5-lightning`][] (Unmetered offer) · [`solar-pro-4`][] (Unmetered offer)</sub>
@@ -116,7 +116,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Baidu Comate (文心快码)](https://comate.baidu.com)** — Baidu's coding assistant for VS Code, JetBrains, Visual Studio and Xcode, with its own IDE and CLI; the free Personal Standard plan includes code completion and a one-time 5,000-point grant valid for seven days<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/baidu-comate/)</sub>
 - **[Mistral Vibe and Studio](https://mistral.ai)** 👁 — Free monthly usage for Vibe for Code in your terminal.<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/mistral-free/)</sub>
 - **[TRAE (TraeCode)](https://www.trae.ai)** 👁 — Free plan of TRAE's AI IDE, TraeCode: Auto mode only, a one-time Basic usage allowance and limited autocompletion<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/trae/)</sub>
-- **[Destiny](https://nandai.org/ai)** — Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/) · `inkling-2-mini` · `lfm2-8b-a1b` · [`qwen3.8-27b`][]</sub>
+- **[Destiny](https://nandai.org/ai)** — Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/) · [`inkling-2-mini`][] · `lfm2-8b-a1b` · [`qwen3.8-27b`][]</sub>
 - **[WorkBuddy Code (Tencent)](https://www.codebuddy.ai)** — Tencent's coding agent, previously CodeBuddy, with recurring Free plan credits and optional desktop check-in rewards<br><sub>[verified 2026-12-15](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/)</sub>
 - **[Qoder CN (formerly Lingma)](https://qoder.cn)** — Alibaba Cloud's coding apps for China, formerly Tongyi Lingma, with limited free usage and an introductory Pro trial<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/qoder-cn/)</sub>
 - **[CodeRabbit](https://www.coderabbit.ai)** 👁 — Code reviews for local Git changes through an installed CLI or VS Code extension, with an ongoing Free plan alongside a separate introductory trial<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/coderabbit/)</sub>
@@ -210,12 +210,12 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 ### 🧭 Aggregators (one key, many providers)
 <sub>**24** live · **22** of them ask for no card · sorted by how much work you can get done for free</sub>
 
-- **[OpenRouter (free models)](https://openrouter.ai)** 👁 — One API key for a rotating set of :free model variants, open-weight and stealth models among them<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/) · [🔑 key](https://openrouter.ai/settings/keys) · [`nemotron-3.5-super-vl-120b-a12b`][] · [`nemotron-3-ultra`][] · [`nemotron-3.5-lightning`][] · [`gemma-4-31b`][] · [`gemma-4-26b-a4b`][] · [`nemotron-3-nano-omni`][]</sub>
+- **[OpenRouter (free models)](https://openrouter.ai)** 👁 — One API key for a rotating set of :free model variants, open-weight and stealth models among them<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/) · [🔑 key](https://openrouter.ai/settings/keys) · [`nemotron-3.5-super-vl-120b-a12b`][] · [`nemotron-3-ultra`][] · [`nemotron-3.5-lightning`][] · [`gemma-4-31b`][] · [`gemma-4-26b-a4b`][] · [`flint-v1.1`][] · [+1 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/)</sub>
 - **[Requesty](https://www.requesty.ai)** 👁 — OpenAI-compatible router with free models beside a metered catalog, routing, caching and fallbacks<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/requesty/) · [🔑 key](https://app.requesty.ai/api-keys) · [`nemotron-3-ultra`][] · [`nemotron-3.5-lightning`][] · [`gemma-4-31b`][] · [`nemotron-3-nano-omni`][]</sub>
-- **[AIHubMix (free models)](https://aihubmix.com)** — OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/) · [🔑 key](https://console.aihubmix.com/workspaces/default/keys) · [`glm-5.4`][] · [`mimo-v2.6-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-pro/) · [`glm-5.3-flash`][] · [`mimo-v2.6-flash`][] · [`nemotron-3-ultra`][] · [`nemotron-3.5-lightning`][] · [+27 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)</sub>
+- **[AIHubMix (free models)](https://aihubmix.com)** — OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/) · [🔑 key](https://console.aihubmix.com/workspaces/default/keys) · [`glm-5.4`][] · [`mimo-v2.6-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-pro/) · [`glm-5.3-flash`][] · [`mimo-v2.6-flash`][] · [`nemotron-3-ultra`][] · [`nemotron-3.5-lightning`][] · [+28 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)</sub>
 - **[Routeway](https://routeway.ai)** — OpenAI-compatible gateway with a rotating :free chat-model lane beside metered models<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/routeway/) · [🔑 key](https://routeway.ai/dashboard/keys)</sub>
-- **[LLMTR](https://llmtr.com)** 👁 — Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) · [🔑 key](https://llmtr.com/dashboard/api-keys) · [`nemotron-3.5-super-vl-120b-a12b`][] · [`nemotron-3-ultra`][] · [`qwen3.8-27b`][]</sub>
-- **[Vercel AI Gateway](https://vercel.com/ai-gateway)** 💳 👁 — OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/) · [🔑 key](https://vercel.com/dashboard/ai-gateway/api-keys) · [`nemotron-3.5-lightning`][] · [`arrow-2.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/arrow-2.5/) (until 2026-12-18) · [`beam-1.0`][] · [`laguna-s-2.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/laguna-s-2.1/)</sub>
+- **[LLMTR](https://llmtr.com)** 👁 — Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) · [🔑 key](https://llmtr.com/dashboard/api-keys) · [`inkling-2-mini`][] · [`nemotron-3.5-super-vl-120b-a12b`][] · [`nemotron-3-ultra`][] · [`qwen3.8-27b`][]</sub>
+- **[Vercel AI Gateway](https://vercel.com/ai-gateway)** 💳 👁 — OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/) · [🔑 key](https://vercel.com/dashboard/ai-gateway/api-keys) · [`nemotron-3.5-lightning`][] · [`arrow-2.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/arrow-2.5/) (until 2026-12-18) · [`beam-1.0`][] · [`flint-v1.1`][] · [`laguna-s-2.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/laguna-s-2.1/)</sub>
 - **[BazaarLink](https://bazaarlink.ai)** — OpenAI-compatible gateway with a shared free allowance on selected models and an auto:free router<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/bazaarlink/) · [🔑 key](https://bazaarlink.ai/keys) · [`nemotron-3.5-lightning`][] · [`deepseek-v4-flash`][] · [`qwen3.7-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.7-flash/)</sub>
 - **[Nous Portal (Hermes Agent)](https://portal.nousresearch.com)** 👁 — Nous Research's inference portal with a $0 Free plan for :free models, accessible through an OpenAI-compatible API and Hermes Agent<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nous-portal/) · [🔑 key](https://portal.nousresearch.com)</sub>
 - **[Token Harbor](https://tokenharbor.ai)** 👁 — OpenAI- and Anthropic-compatible gateway with a standing $0 plan: a rotating lineup of :free ids on a value-based allowance per rolling 7-day period, no card<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/token-harbor/) · [🔑 key](https://tokenharbor.ai/dashboard/api-keys) · [`mimo-v2.6-flash`][] · [`deepseek-v4.1-flash`][]</sub>
@@ -235,7 +235,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[CrowLLM (free models)](https://crowllm.com)** — Free OpenAI-compatible Chat Completions with an account API key<br><sub>[verified 2026-12-14](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/) · [🔑 key](https://crowllm.com/keys)</sub>
 - **[Liquid Inference (Architect)](https://inference.ai.exchange)** — Inference exchange with a daily allowance for models offered at zero price. Create a workspace API key to use it without a balance or card.<br><sub>[verified 2026-12-15](https://mvalentsev.github.io/awesome-free-ai-coding/providers/liquid-inference/) · [🔑 key](https://inference.ai.exchange)</sub>
 
-**🧠 Looking for one model in particular?** [The website's model index](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index) names all 144 model families on the list and everyone who serves each one free; the comparison is [under Start here](#-start-here). A model gets [a page of its own](https://mvalentsev.github.io/awesome-free-ai-coding/models/) once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion.
+**🧠 Looking for one model in particular?** [The website's model index](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index) names all 145 model families on the list and everyone who serves each one free; the comparison is [under Start here](#-start-here). A model gets [a page of its own](https://mvalentsev.github.io/awesome-free-ai-coding/models/) once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion.
 
 <details>
 <summary><b>🕰 What changed</b> — the last 5 registry events, and an <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a> of each new one</summary>
@@ -243,11 +243,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
-| `2026-12-17` | 📦 Archived **[Logfare (Standard models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/logfare/)** | <sub>vendor-announced shutdown on 2026-12-17</sub> |
-| `2026-12-16` | 🔄 Free models changed **[AMD Radeon Cloud Token Factory](https://developer.amd.com.cn/login?source=bjOVsdlfc)** | <sub>added hy4-flash, qwen3.8-flash</sub> |
-| `2026-12-16` | 🔄 Free models changed **[LLMTR](https://llmtr.com)** | <sub>dropped sage-s2.1-flash</sub> |
-| `2026-12-16` | 🔄 Free models changed **[Vercel AI Gateway](https://vercel.com/ai-gateway)** | <sub>added arrow-2.5</sub> |
-| `2026-12-16` | 🔄 Free models changed **[LLMTR](https://llmtr.com)** | <sub>dropped muse-ember-1.1</sub> |
+| `2026-12-17` | 🔄 Free models changed **[AIHubMix (free models)](https://aihubmix.com)** | <sub>added flint-v1.1</sub> |
+| `2026-12-17` | 🔄 Free models changed **[Kilo Code](https://kilo.ai)** | <sub>added flint-v1.1</sub> |
+| `2026-12-17` | 🔄 Free models changed **[LLMTR](https://llmtr.com)** | <sub>added inkling-2-mini</sub> |
+| `2026-12-17` | 🔄 Free models changed **[OpenRouter (free models)](https://openrouter.ai)** | <sub>added flint-v1.1</sub> |
+| `2026-12-17` | 🔄 Free models changed **[Vercel AI Gateway](https://vercel.com/ai-gateway)** | <sub>added flint-v1.1</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 
@@ -302,7 +302,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 **[Connection table](configs/README.md)** — base URLs, keys and client notes for 85 live OpenAI-compatible APIs, plus available Claude Code routes and direct Codex profiles. [Copy buttons on the website](https://mvalentsev.github.io/awesome-free-ai-coding/#connections). These configs are regenerated on every update:
 
 - [`configs/opencode.json`](configs/opencode.json) — [opencode](https://opencode.ai) providers: keys via `{env:...}`, keyless endpoints ready to use
-- [`configs/litellm.yaml`](configs/litellm.yaml) — [LiteLLM](https://docs.litellm.ai): `env -u OPENAI_API_KEY LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY=true litellm --config configs/litellm.yaml --host 127.0.0.1` serves the listed models locally; `free/strong` or `free/nokey` falls back between free lanes. Set each lane's own key: otherwise LiteLLM forwards `OPENAI_API_KEY`
+- [`configs/litellm.yaml`](configs/litellm.yaml) — [LiteLLM](https://docs.litellm.ai): install with `python -m pip install 'litellm[proxy]>=1.98' 'a2a-sdk>=1.1.0,<2'` in a virtual environment. `env -u OPENAI_API_KEY LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY=true litellm --config configs/litellm.yaml --host 127.0.0.1` serves the listed models locally; `free/strong` or `free/nokey` falls back between free lanes. Set each lane's own key: otherwise LiteLLM forwards `OPENAI_API_KEY`
 - [`configs/claude-code.sh`](configs/claude-code.sh) — `source` it for [Claude Code](https://code.claude.com/docs) functions with the listed keys and models
 - [`configs/codex/litellm.config.toml`](configs/codex/litellm.config.toml) — Copy to `~/.codex/`; run `codex -p litellm`. [Codex CLI](https://developers.openai.com/codex) uses Responses; LiteLLM translates to chat completions (Codex CLI 0.134, LiteLLM 1.98 or later)
 - [`configs/free-llm.env.example`](configs/free-llm.env.example) — Commented env exports for any OpenAI-compatible tool
@@ -355,6 +355,7 @@ Know a legal free offer that's missing? **[Suggest a service](../../issues/new?t
 [`deepseek-v4-flash`]: https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/
 [`deepseek-v4.1-flash`]: https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/
 [`deepseek-v4.1-flash-1017`]: https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1017/
+[`flint-v1.1`]: https://mvalentsev.github.io/awesome-free-ai-coding/models/flint-v1.1/
 [`gemini-3-flash`]: https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3-flash/
 [`gemma-4-26b-a4b`]: https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-26b-a4b/
 [`gemma-4-31b`]: https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-31b/
@@ -366,6 +367,7 @@ Know a legal free offer that's missing? **[Suggest a service](../../issues/new?t
 [`gpt-oss-120b`]: https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-120b/
 [`gpt-oss-20b`]: https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-20b/
 [`hy4-flash`]: https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/
+[`inkling-2-mini`]: https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-mini/
 [`mimo-v2.6-flash`]: https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-flash/
 [`nemotron-3-nano-omni`]: https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-nano-omni/
 [`nemotron-3-ultra`]: https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/

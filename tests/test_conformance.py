@@ -460,6 +460,20 @@ def test_the_summary_names_a_keyed_profiles_variable_as_var():
     assert "(w+)" not in text
 
 
+def test_proxy_install_matches_the_requirements_used_in_ci(capsys):
+    import shlex
+
+    from freetier_radar.conformance import main
+
+    header = (ROOT / "configs/litellm.yaml").read_text().splitlines()
+    commands = [line.removeprefix("# Install: ") for line in header if line.startswith("# Install: ")]
+    assert len(commands) == 1
+    assert main(["requirements"]) == 0
+    requirements = capsys.readouterr().out.splitlines()
+    assert shlex.split(commands[0]) == ["python", "-m", "pip", "install", *requirements]
+    assert {req.split(">")[0] for req in requirements} >= {"litellm[proxy]", "a2a-sdk"}
+
+
 def test_the_workflow_runs_the_oldest_and_the_newest_of_both_programs():
     """The oldest from the constants the files print, the newest looked up on
     the day; every Wednesday, and on a push that changes what is checked."""

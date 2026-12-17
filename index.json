@@ -392,6 +392,9 @@
           "aa_model": "gemma-4-26b-a4b"
         },
         {
+          "family": "flint-v1.1"
+        },
+        {
           "family": "nemotron-3-nano-omni",
           "aa_model": "nemotron-3-nano-omni-30b-a3b"
         }
@@ -489,7 +492,8 @@
           "gemma-4-26b-a4b",
           "nemotron-3.5-lightning",
           "nemotron-3-nano-omni",
-          "nemotron-3.5-super-vl-120b-a12b"
+          "nemotron-3.5-super-vl-120b-a12b",
+          "flint-v1.1"
         ],
         "ids": [
           "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -513,7 +517,8 @@
           "gemma-4-26b-a4b": "",
           "nemotron-3.5-lightning": "",
           "nemotron-3-nano-omni": "",
-          "nemotron-3.5-super-vl-120b-a12b": ""
+          "nemotron-3.5-super-vl-120b-a12b": "",
+          "flint-v1.1": ""
         },
         "section": {
           "id": "aggregator"
@@ -1757,6 +1762,9 @@
           "aa_auto": false
         },
         {
+          "family": "flint-v1.1"
+        },
+        {
           "family": "nemotron-3-nano-omni",
           "aa_model": "nemotron-3-nano-omni-30b-a3b"
         }
@@ -1882,7 +1890,8 @@
           "nemotron-3.5-lightning",
           "nemotron-3-nano-omni",
           "nemotron-3.5-super-vl-120b-a12b",
-          "beam-1.0"
+          "beam-1.0",
+          "flint-v1.1"
         ],
         "ids": [
           "openrouter/free",
@@ -1904,7 +1913,8 @@
           "nemotron-3.5-lightning": "",
           "nemotron-3-nano-omni": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "beam-1.0": ""
+          "beam-1.0": "",
+          "flint-v1.1": ""
         },
         "section": {
           "id": "agent-cli"
@@ -5017,6 +5027,9 @@
           "family": "beam-1.0"
         },
         {
+          "family": "flint-v1.1"
+        },
+        {
           "family": "laguna-s-2.1"
         }
       ],
@@ -5124,7 +5137,8 @@
           "laguna-s-2.1",
           "nemotron-3.5-lightning",
           "beam-1.0",
-          "arrow-2.5"
+          "arrow-2.5",
+          "flint-v1.1"
         ],
         "ids": [
           "nvidia/nemotron-3.5-lightning-free",
@@ -5142,7 +5156,8 @@
           "laguna-s-2.1": "",
           "nemotron-3.5-lightning": "",
           "beam-1.0": "",
-          "arrow-2.5": "until 2026-12-18"
+          "arrow-2.5": "until 2026-12-18",
+          "flint-v1.1": ""
         },
         "section": {
           "id": "aggregator"
@@ -5157,7 +5172,8 @@
           "laguna-s-2.1": "",
           "nemotron-3.5-lightning": "",
           "beam-1.0": "",
-          "arrow-2.5": "until 2026-12-18"
+          "arrow-2.5": "until 2026-12-18",
+          "flint-v1.1": ""
         },
         "ids": {
           "nvidia/nemotron-3.5-lightning-free": "",
@@ -6460,6 +6476,7 @@
         "https://aihubmix.com/models/gemma-4-31b-it-free",
         "https://aihubmix.com/models/intern-s2-free",
         "https://aihubmix.com/models/flint-v1.0-free",
+        "https://aihubmix.com/models/flint-v1.1-free",
         "https://aihubmix.com/models/nemotron-3.5-super-vl-free",
         "https://aihubmix.com/models/xing4.0-29b-a4b-free",
         "https://aihubmix.com/models/laguna-s-2.1-free",
@@ -6726,7 +6743,7 @@
           "model_ids": [
             "agents-a1-free"
           ],
-          "reviewed_on": "2026-12-10",
+          "reviewed_on": "2026-12-17",
           "amount": null,
           "period": null
         },
@@ -6739,7 +6756,7 @@
           "model_ids": [
             "intern-s2-free"
           ],
-          "reviewed_on": "2026-12-10",
+          "reviewed_on": "2026-12-17",
           "amount": null,
           "period": null
         },
@@ -6752,7 +6769,7 @@
           "model_ids": [
             "dots-3-note-preview-free"
           ],
-          "reviewed_on": "2026-12-10",
+          "reviewed_on": "2026-12-17",
           "amount": null,
           "period": null
         },
@@ -6765,7 +6782,7 @@
           "model_ids": [
             "lfm-2.5-2.6b-free"
           ],
-          "reviewed_on": "2026-12-10",
+          "reviewed_on": "2026-12-17",
           "amount": null,
           "period": null
         },
@@ -6778,7 +6795,7 @@
           "model_ids": [
             "nemotron-3.5-lightning-free"
           ],
-          "reviewed_on": "2026-12-10",
+          "reviewed_on": "2026-12-17",
           "amount": null,
           "period": null
         },
@@ -6791,7 +6808,7 @@
           "model_ids": [
             "nemotron-3-nano-omni-30b-a3b-reasoning-free"
           ],
-          "reviewed_on": "2026-12-10",
+          "reviewed_on": "2026-12-17",
           "amount": null,
           "period": null
         },
@@ -6804,7 +6821,7 @@
           "model_ids": [
             "nemotron-3-ultra-550b-a55b-free"
           ],
-          "reviewed_on": "2026-12-10",
+          "reviewed_on": "2026-12-17",
           "amount": null,
           "period": null
         },
@@ -6817,7 +6834,7 @@
           "model_ids": [
             "north-mini-code-free"
           ],
-          "reviewed_on": "2026-12-10",
+          "reviewed_on": "2026-12-17",
           "amount": null,
           "period": null
         },
@@ -6830,7 +6847,7 @@
           "model_ids": [
             "mimo-v2-flash-free"
           ],
-          "reviewed_on": "2026-12-10",
+          "reviewed_on": "2026-12-17",
           "amount": null,
           "period": null
         },
@@ -6844,7 +6861,7 @@
           "model_ids": [
             "gemma-4-26b-a4b-it-free"
           ],
-          "reviewed_on": "2026-12-10",
+          "reviewed_on": "2026-12-17",
           "amount": null,
           "period": null
         },
@@ -6858,7 +6875,7 @@
           "model_ids": [
             "gemma-4-31b-it-free"
           ],
-          "reviewed_on": "2026-12-10",
+          "reviewed_on": "2026-12-17",
           "amount": null,
           "period": null
         },
@@ -6872,7 +6889,7 @@
           "model_ids": [
             "particle-1-free"
           ],
-          "reviewed_on": "2026-12-10",
+          "reviewed_on": "2026-12-17",
           "amount": null,
           "period": null
         },
@@ -6887,7 +6904,7 @@
           "model_ids": [
             "lfm-3-1.7b-free"
           ],
-          "reviewed_on": "2026-12-10",
+          "reviewed_on": "2026-12-17",
           "amount": null,
           "period": null
         }
@@ -6943,6 +6960,9 @@
         },
         {
           "family": "flint-v1.0"
+        },
+        {
+          "family": "flint-v1.1"
         },
         {
           "family": "glm-4.6",
@@ -7116,11 +7136,6 @@
         ],
         "free_since": [
           {
-            "id": "flint-v1.1-free",
-            "on": "2026-12-03",
-            "source": "https://aihubmix.com/models/flint-v1.0-free"
-          },
-          {
             "id": "muse-ember-1.1-free",
             "on": "2026-12-09",
             "source": "https://aihubmix.com/models/muse-ember-1.1-free"
@@ -7190,6 +7205,7 @@
           "gemma-4-26b-a4b",
           "gemma-4-31b",
           "flint-v1.0",
+          "flint-v1.1",
           "nemotron-3.5-super-vl-120b-a12b",
           "ernie-5.5-flash-preview",
           "particle-1"
@@ -7269,6 +7285,7 @@
           "gemma-4-26b-a4b": "",
           "gemma-4-31b": "",
           "flint-v1.0": "",
+          "flint-v1.1": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
           "ernie-5.5-flash-preview": "",
           "particle-1": ""
@@ -9225,6 +9242,10 @@
       "free_part": "models",
       "models": [
         {
+          "family": "inkling-2-mini",
+          "aa_model": "inkling-2-mini"
+        },
+        {
           "family": "nemotron-3.5-super-vl-120b-a12b",
           "aa_model": "nemotron-3-5-super-vl"
         },
@@ -9622,13 +9643,6 @@
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free"
         ],
-        "free_since": [
-          {
-            "id": "thinkingmachines/inkling-2-mini-free",
-            "on": "2026-12-03",
-            "source": "https://llmtr.com/en/models/thinkingmachines/inkling-2-mini-free"
-          }
-        ],
         "note": "New accounts have a lower free allowance for 24 hours. Nemotron3.5 VL: omit reasoning_effort; reasoning: false disables thinking."
       },
       "data_use": {
@@ -9664,7 +9678,8 @@
         "models": [
           "nemotron-3-ultra",
           "qwen3.8-27b",
-          "nemotron-3.5-super-vl-120b-a12b"
+          "nemotron-3.5-super-vl-120b-a12b",
+          "inkling-2-mini"
         ],
         "ids": [
           "nvidia/nemotron-3-ultra-550b-a55b",
@@ -9681,7 +9696,8 @@
         "modelAccess": {
           "nemotron-3-ultra": "",
           "qwen3.8-27b": "",
-          "nemotron-3.5-super-vl-120b-a12b": ""
+          "nemotron-3.5-super-vl-120b-a12b": "",
+          "inkling-2-mini": ""
         },
         "section": {
           "id": "aggregator"
@@ -9695,7 +9711,8 @@
         "models": {
           "nemotron-3-ultra": "",
           "qwen3.8-27b": "",
-          "nemotron-3.5-super-vl-120b-a12b": ""
+          "nemotron-3.5-super-vl-120b-a12b": "",
+          "inkling-2-mini": ""
         },
         "ids": {
           "nvidia/nemotron-3-ultra-550b-a55b": "",
@@ -22028,7 +22045,7 @@
           "label": "Open beta",
           "source": "https://myspec.dev/",
           "quote": "OPEN BETA - UNLIMITED AI",
-          "reviewed_on": "2026-12-10",
+          "reviewed_on": "2026-12-17",
           "amount": null,
           "period": null
         }
@@ -23544,8 +23561,10 @@
     {
       "family": "inkling-2-mini",
       "rows": [
+        "llmtr",
         "destiny"
-      ]
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-mini/"
     },
     {
       "family": "nemotron-3.5-super-vl-120b-a12b",
@@ -23838,6 +23857,16 @@
         "aihubmix"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/flint-v1.0/"
+    },
+    {
+      "family": "flint-v1.1",
+      "rows": [
+        "openrouter-free",
+        "kilo-code",
+        "aihubmix",
+        "vercel-ai-gateway"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/flint-v1.1/"
     },
     {
       "family": "ganymede-1.1",

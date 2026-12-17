@@ -3,7 +3,7 @@ layout: default
 title: 'Destiny free tier: limits, free models, verified 2026-12-14'
 description: 'Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories. Free models: inkling-2-mini, lfm2-8b-a1b, qwen3.8-27b. Requires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist…'
 permalink: /providers/destiny/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-17
 crumb: Destiny
 model_sort: true
 ---
@@ -20,7 +20,7 @@ Native Apple Silicon coding workspace with bundled local models for chat and ref
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="inkling-2-mini">`inkling-2-mini`</span>, <span data-model-family="lfm2-8b-a1b">`lfm2-8b-a1b`</span>, <span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span></span>
+<span data-model-sort-inline><span data-model-family="inkling-2-mini">[`inkling-2-mini`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-mini/)</span>, <span data-model-family="lfm2-8b-a1b">`lfm2-8b-a1b`</span>, <span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span></span>
 
 ## Limits, in the vendor's words
 

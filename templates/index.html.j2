@@ -724,7 +724,7 @@ tr.flash { animation: flash 1.6s ease-out; }
         <tr><th scope="row"><a href="{{ repo_url }}/blob/main/configs/claude-code.sh">configs/claude-code.sh</a></th>
           <td>One shell function per gateway that serves the Anthropic Messages format — <code>source</code> it and {% if claude_example %}<code>{{ claude_example }}</code> runs <a href="{{ client_docs.claude_code }}">Claude Code</a> on that lane{% else %}run the function named after a row to start <a href="{{ client_docs.claude_code }}">Claude Code</a> on its lane{% endif %}.</td></tr>
         <tr><th scope="row"><a href="{{ repo_url }}/blob/main/configs/litellm.yaml">configs/litellm.yaml</a></th>
-          <td><a href="{{ client_docs.litellm }}">LiteLLM</a> proxy for compatible free models{% if litellm_groups %}; {% for g in litellm_groups %}<code>{{ g }}</code>{{ ', ' if loop.revindex > 2 else (' or ' if loop.revindex == 2 else '') }}{% endfor %} switch lanes when one runs out{% endif %}. Start with <code>{{ litellm_command }}</code> to bind to loopback and prevent fallback to your <code>OPENAI_API_KEY</code>. No proxy master key is configured.</td></tr>
+          <td><a href="{{ client_docs.litellm }}">LiteLLM</a> proxy for compatible free models{% if litellm_groups %}; {% for g in litellm_groups %}<code>{{ g }}</code>{{ ', ' if loop.revindex > 2 else (' or ' if loop.revindex == 2 else '') }}{% endfor %} switch lanes when one runs out{% endif %}. In a virtual environment, run <code>{{ litellm_install | e }}</code>. Start with <code>{{ litellm_command }}</code> to bind to loopback and prevent fallback to your <code>OPENAI_API_KEY</code>. No proxy master key is configured.</td></tr>
         <tr><th scope="row"><a href="{{ repo_url }}/blob/main/{{ codex.path }}">{{ codex.path }}</a></th>
           <td><a href="{{ client_docs.codex }}">Codex CLI</a> profile: LiteLLM converts chat completions to the Responses API required by Codex. Run the proxy, copy the file to <code>~/.codex/</code>, then <code>codex -p {{ codex.name }}</code> (Codex CLI {{ codex.since }} and LiteLLM {{ codex.litellm_since }} or later).</td></tr>
         <tr><th scope="row"><a href="llms.txt">llms.txt</a></th>
@@ -929,6 +929,9 @@ if (typeof FreeTierModelSort !== "undefined") FreeTierModelSort.mount(JSON.parse
     });
     configResult.appendChild(files);
     configLine("", row.setup);
+    if (client.value === "litellm" || row.proxy_command) {
+      configLine("Install in a virtual environment: ", {{ litellm_install | tojson }}, true, "Copy install command");
+    }
     if (row.proxy_command) { configLine("Start proxy: ", row.proxy_command, true, "Copy proxy command"); }
     configLine("Launch: ", row.command, true, "Copy launch command");
     configLine("Model: ", row.model, true);

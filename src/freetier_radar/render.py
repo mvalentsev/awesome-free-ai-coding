@@ -1202,6 +1202,7 @@ def _shared_facts(entries: list[Entry], today: date,
         # reader is shown as the example: both are read off the files they name.
         "litellm_groups": litellm_groups(entries, today),
         "litellm_command": litellm_command(),
+        "litellm_install": LITELLM_INSTALL,
         "claude_example": f"claude-{anthropic[0].id}" if anthropic else "",
         # Codex's profile over litellm.yaml: its path from the repository's root
         # and from configs/, the name `codex -p` takes, and the versions it needs.
@@ -1932,6 +1933,11 @@ GROUP_WORDS = {**{name: f"every {tier.value} lane" for tier, name in MEASURED_PO
 # read a deployment's own allowed_fails_policy, which the groups carry; Codex
 # 0.134.0 is the first whose `--profile NAME` reads $CODEX_HOME/NAME.config.toml.
 LITELLM_BRIDGE_SINCE = "1.98"
+# LiteLLM 1.114.0 imports the A2A resolver during proxy startup even with an
+# empty model list. Its extra-proxy metadata supplies the SDK range (2026-12-17).
+# https://pypi.org/pypi/litellm/1.114.0/json
+LITELLM_REQUIREMENTS = (f"litellm[proxy]>={LITELLM_BRIDGE_SINCE}", "a2a-sdk>=1.1.0,<2")
+LITELLM_INSTALL = shlex.join(["python", "-m", "pip", "install", *LITELLM_REQUIREMENTS])
 CODEX_SINCE = "0.134"
 CODEX_DIR = "configs/codex"
 CODEX_LITELLM_PATH = f"{CODEX_DIR}/{CODEX_LITELLM_PROFILE}.config.toml"
@@ -2120,6 +2126,7 @@ def build_codex_litellm_profile(entries: list[Entry], today: date) -> str:
                   f"LiteLLM {LITELLM_BRIDGE_SINCE} or later; the file goes where Codex keeps "
                   "its config, ~/.codex unless CODEX_HOME says otherwise:"),
         "#",
+        f"#   {LITELLM_INSTALL}",
         f"#   {litellm_command()}",
         f"#   cp {CODEX_LITELLM_PATH} ~/.codex/",
         f"#   codex -p {CODEX_LITELLM_PROFILE}",
@@ -3375,6 +3382,7 @@ def _write_artifacts(registry_path: Path, root: Path, inputs: _RenderInputs) -> 
     (configs / "litellm.yaml").write_text(
         "# Free LLM providers as a LiteLLM proxy config — generated from\n"
         "# registry.yaml, do not edit by hand.\n"
+        f"# Install: {LITELLM_INSTALL}\n"
         f"# Run: {litellm_command('litellm.yaml')}\n"
         "# This command opts in to a keyless local-development proxy on loopback.\n"
         "# LiteLLM gives an entry whose key variable is not set the OPENAI_API_KEY it\n"

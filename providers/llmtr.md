@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'LLMTR free tier: limits, free models, verified 2026-12-14'
-description: 'Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up. Free models: nemotron-3.5-super-vl-120b-a12b, nemotron-3-ultra, qwen3.8-27b. Some free chat routes are available with zero balance before a top-up. Paid use is prepaid…'
+description: 'Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up. Free models: inkling-2-mini, nemotron-3.5-super-vl-120b-a12b, nemotron-3-ultra, qwen3.8-27b. Some free chat routes are available with zero balance before a top-up. Paid…'
 permalink: /providers/llmtr/
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-17
 crumb: LLMTR
 model_sort: true
 ---
@@ -20,7 +20,7 @@ Turkish OpenAI-compatible gateway with free models on a zero balance and dated p
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="nemotron-3-ultra">[`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/)</span>, <span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span></span>
+<span data-model-sort-inline><span data-model-family="inkling-2-mini">[`inkling-2-mini`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-mini/)</span>, <span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="nemotron-3-ultra">[`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/)</span>, <span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span></span>
 
 ## Limits, in the vendor's words
 
@@ -46,7 +46,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 - Base URL: `https://llmtr.com/v1`
 - Key: `LLMTR_API_KEY` — get one at <https://llmtr.com/dashboard/api-keys>
-- Callable ids: `nvidia/nemotron-3.5-super-vl-free`, `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`, `liquid/lfm3-1.7b-free`, `parallel/parallel-free`, `thinkingmachines/inkling-2-mini-free`
+- Callable ids: `thinkingmachines/inkling-2-mini-free`, `nvidia/nemotron-3.5-super-vl-free`, `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`, `liquid/lfm3-1.7b-free`, `parallel/parallel-free`
 - `liquid/lfm3-1.7b-free`: free until 2026-12-30 23:59+03:00 ([conditions](https://llmtr.com/models/liquid/lfm3-1.7b-free))
 - `parallel/parallel-free`: free until 2027-01-04 23:59+03:00 ([conditions](https://llmtr.com/models/parallel/parallel-free))
 - Note: New accounts have a lower free allowance for 24 hours. Nemotron3.5 VL: omit reasoning_effort; reasoning: false disables thinking.
@@ -123,6 +123,7 @@ curl -s https://llmtr.com/v1/chat/completions \
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-17` — Free models changed: added inkling-2-mini
 - `2026-12-16` — Free models changed: dropped sage-s2.1-flash
 - `2026-12-16` — Free models changed: dropped muse-ember-1.1
 - `2026-12-15` — Free models changed: dropped bienenelfe-1.1

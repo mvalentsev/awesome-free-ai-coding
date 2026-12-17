@@ -1,5 +1,6 @@
 # Free LLM providers as a LiteLLM proxy config — generated from
 # registry.yaml, do not edit by hand.
+# Install: python -m pip install 'litellm[proxy]>=1.98' 'a2a-sdk>=1.1.0,<2'
 # Run: env -u OPENAI_API_KEY LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY=true litellm --config litellm.yaml --host 127.0.0.1
 # This command opts in to a keyless local-development proxy on loopback.
 # LiteLLM gives an entry whose key variable is not set the OPENAI_API_KEY it

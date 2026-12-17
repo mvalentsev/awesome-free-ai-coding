@@ -3,7 +3,7 @@ layout: default
 title: 'flint-v1.0 free: 1 provider, limits and ids, provider probes 2026-12-14'
 description: flint-v1.0 is served free by AIHubMix (free models). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/flint-v1.0/
-last_modified_at: 2026-12-15
+last_modified_at: 2026-12-17
 crumb: flint-v1.0
 ---
 
@@ -42,6 +42,10 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 - [Kilo Code](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/) — listed 2026-11-10 to 2026-12-03
 - [OpenRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/) — listed 2026-11-10 to 2026-12-03
 - [Vercel AI Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/) — listed 2026-12-01 to 2026-12-03
+
+## Related models
+
+- [`flint-v1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/flint-v1.1/) — free at OpenRouter (free models), Kilo Code, AIHubMix (free models) and Vercel AI Gateway
 
 ---
 
