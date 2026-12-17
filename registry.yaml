@@ -12615,8 +12615,7 @@ entries:
   card_required: false
   access:
     source: https://docs.together.ai/docs/billing-credits
-    initial_payment_quote: To use the platform, you must purchase at least $15 of
-      credits.
+    initial_payment_quote: Your organization’s first purchase must be at least $15.
   offering: Zero-priced serverless chat after activation
   limits: Together documents prepaid activation for new organizations and suspends
     API access at zero balance. Funding can use a card or US bank account. The catalog
