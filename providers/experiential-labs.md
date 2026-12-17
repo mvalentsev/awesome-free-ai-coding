@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Experiential Labs free tier: limits, free models, verified 2026-12-14'
+title: 'Experiential Labs free tier: limits, free models, verified 2026-12-17'
 description: Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits. Pricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free core pool. Clef uses a decision API. The card hold is released. The Free models…
 permalink: /providers/experiential-labs/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-17
 crumb: Experiential Labs
 ---
 
@@ -11,7 +11,7 @@ crumb: Experiential Labs
 
 # Experiential Labs free tier
 
-🧭 Aggregators (one key, many providers) · card required · requires $1 one-time card verification · **live** — last verified by a probe on 2026-12-14 · [experientiallabs.ai](https://www.experientiallabs.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · card required · requires $1 one-time card verification · **live** — last verified by a probe on 2026-12-17 · [experientiallabs.ai](https://www.experientiallabs.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

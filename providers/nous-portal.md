@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Nous Portal (Hermes Agent) free tier: limits, free models, verified 2026-12-14'
+title: 'Nous Portal (Hermes Agent) free tier: limits, free models, verified 2026-12-17'
 description: Nous Research's inference portal with a $0 Free plan for :free models, accessible through an OpenAI-compatible API and Hermes Agent. The Free plan covers the models on the portal’s Free Models list and includes no monthly credits. Choose the exact :free variant in Hermes or use a portal key with…
 permalink: /providers/nous-portal/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-17
 crumb: Nous Portal (Hermes Agent)
 ---
 
@@ -11,7 +11,7 @@ crumb: Nous Portal (Hermes Agent)
 
 # Nous Portal (Hermes Agent) free tier
 
-🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-14 · [portal.nousresearch.com](https://portal.nousresearch.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-17 · [portal.nousresearch.com](https://portal.nousresearch.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'hy4-flash free: 3 providers, limits and ids, provider probes 2026-12-14 or later'
+title: 'hy4-flash free: 3 providers, limits and ids, provider probes 2026-12-17'
 description: hy4-flash is served free by opencode, AMD Radeon Cloud Token Factory and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/hy4-flash/
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-17
 crumb: hy4-flash
 ---
 
@@ -11,7 +11,7 @@ crumb: hy4-flash
 
 # Where hy4-flash is free
 
-**3 rows on the list serve `hy4-flash` free:** opencode, AMD Radeon Cloud Token Factory and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-14 or later; their offers are rechecked twice a week.
+**3 rows on the list serve `hy4-flash` free:** opencode, AMD Radeon Cloud Token Factory and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: hy4-flash
 
 ### [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-15 · listed since 2026-12-01
+🤖 Coding agents & CLIs · no card · last probe 2026-12-17 · listed since 2026-12-01
 
 Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK
 
@@ -38,7 +38,7 @@ Use `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA off
 
 ### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-14 · listed since 2026-12-16
+🔌 LLM APIs with free tier · no card · last probe 2026-12-17 · listed since 2026-12-16
 
 Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance
 
@@ -63,7 +63,7 @@ China-site AMD AI Developer Program account and API key required. Registration a
 
 ### [BeatAPI (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-14 · listed since 2026-12-03
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-17 · listed since 2026-12-03
 
 A no-top-up API for free text-model variants
 

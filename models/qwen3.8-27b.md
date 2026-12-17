@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'qwen3.8-27b free: 9 providers, limits and ids, provider probes 2026-12-14'
+title: 'qwen3.8-27b free: 9 providers, limits and ids, provider probes 2026-12-17'
 description: qwen3.8-27b is served free by Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, VLM Run Gateway, AMD Radeon Cloud Token Factory, Destiny, OVHcloud AI Endpoints and AnyAPI. None asks for a card; VLM Run Gateway and OVHcloud AI Endpoints answer with no account at all…
 permalink: /models/qwen3.8-27b/
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-17
 crumb: qwen3.8-27b
 ---
 
@@ -11,7 +11,7 @@ crumb: qwen3.8-27b
 
 # Where qwen3.8-27b is free
 
-**9 rows on the list serve `qwen3.8-27b` free:** Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, VLM Run Gateway, AMD Radeon Cloud Token Factory, Destiny, OVHcloud AI Endpoints and AnyAPI. None asks for a card; VLM Run Gateway and OVHcloud AI Endpoints answer with no account at all. The providers' last scheduled probes were on 2026-12-14; their offers are rechecked twice a week.
+**9 rows on the list serve `qwen3.8-27b` free:** Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, VLM Run Gateway, AMD Radeon Cloud Token Factory, Destiny, OVHcloud AI Endpoints and AnyAPI. None asks for a card; VLM Run Gateway and OVHcloud AI Endpoints answer with no account at all. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: qwen3.8-27b
 
 ### [Groq](https://mvalentsev.github.io/awesome-free-ai-coding/providers/groq-free/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-14 · listed since 2026-09-17
+🔌 LLM APIs with free tier · no card · last probe 2026-12-17 · listed since 2026-09-17
 
 Fast inference against a free plan Groq publishes as a per-model rate table
 
@@ -39,7 +39,7 @@ Fast inference against a free plan Groq publishes as a per-model rate table
 
 ### [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-14 · listed since 2026-10-05
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-17 · listed since 2026-10-05
 
 Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up
 
@@ -59,7 +59,7 @@ Turkish OpenAI-compatible gateway with free models on a zero balance and dated p
 
 ### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
 
-🔌 LLM APIs with free tier · no card · not offered in mainland China · last probe 2026-12-14 · listed since 2026-09-25
+🔌 LLM APIs with free tier · no card · not offered in mainland China · last probe 2026-12-17 · listed since 2026-09-25
 
 Model-specific free token grants in Singapore, typically one million tokens valid for 90 days; some models retain only previously issued allowances; OpenAI-compatible
 
@@ -81,7 +81,7 @@ Free token grants apply in Singapore (international), independently per model an
 
 ### [Regolo AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/regolo/)
 
-🎁 Trials (no card when possible) · no card · last probe 2026-12-14 · listed since 2026-09-17
+🎁 Trials (no card when possible) · no card · last probe 2026-12-17 · listed since 2026-09-17
 
 EU (Italian) zero-retention inference; a month of full model access on a daily token allowance, no card
 
@@ -101,7 +101,7 @@ EU (Italian) zero-retention inference; a month of full model access on a daily t
 
 ### [VLM Run Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vlm-run-gateway/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-14 · listed since 2026-09-17
+🔌 LLM APIs with free tier · no card · last probe 2026-12-17 · listed since 2026-09-17
 
 OpenAI-compatible gateway whose GPU-served vision and language models accept anonymous callers — no signup or key — in beta
 
@@ -122,7 +122,7 @@ GPU-served models are public and anonymous; frontier models require paid access.
 
 ### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-14 · listed since 2026-12-02
+🔌 LLM APIs with free tier · no card · last probe 2026-12-17 · listed since 2026-12-02
 
 Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance
 
@@ -147,7 +147,7 @@ China-site AMD AI Developer Program account and API key required. Registration a
 
 ### [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-14 · listed since 2026-12-14
+🤖 Coding agents & CLIs · no card · last probe 2026-12-17 · listed since 2026-12-14
 
 Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.
 
@@ -164,7 +164,7 @@ Requires Apple Silicon and macOS 15.0 or later. The starter model works without 
 
 ### [OVHcloud AI Endpoints](https://mvalentsev.github.io/awesome-free-ai-coding/providers/ovh-ai-endpoints/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-14 · listed since 2026-09-17
+🔌 LLM APIs with free tier · no card · last probe 2026-12-17 · listed since 2026-09-17
 
 EU-hosted serverless API for open models, with anonymous OpenAI-compatible access and no signup, key or card
 
@@ -184,7 +184,7 @@ The documentation attributes the anonymous cap to IP and model. Tests on 2026-09
 
 ### [AnyAPI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/anyapi/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-14 · listed since 2026-11-22
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-17 · listed since 2026-11-22
 
 A free model API with a separate daily AnyToken allowance
 

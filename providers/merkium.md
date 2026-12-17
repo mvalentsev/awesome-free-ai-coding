@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'Merkium free tier: limits, free models, verified 2026-12-14'
+title: 'Merkium free tier: limits, free models, verified 2026-12-17'
 description: 'Free OpenAI-compatible API access to Merkium''s own listed models. Free models: ceres-1.0, ceres-1.0-pro, ganymede-1.1, pluto-1.1-flash, pluto-1.1-pro, pluto-1.2-flash and 1 more. Create a free API key in the Console without a credit card. Space out each request, including follow-ups to tool calls…'
 permalink: /providers/merkium/
 last_modified_at: 2026-12-17
@@ -12,7 +12,7 @@ model_sort: true
 
 # Merkium free tier
 
-🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-14 · [merkium.nl](https://www.merkium.nl) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-17 · [merkium.nl](https://www.merkium.nl) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

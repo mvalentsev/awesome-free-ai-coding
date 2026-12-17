@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'arrow-2.5 free: 1 provider, limits and ids, provider probes 2026-12-14'
+title: 'arrow-2.5 free: 1 provider, limits and ids, provider probes 2026-12-17'
 description: arrow-2.5 is served free by Vercel AI Gateway. It asks for a card on file. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/arrow-2.5/
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-17
 crumb: arrow-2.5
 ---
 
@@ -11,7 +11,7 @@ crumb: arrow-2.5
 
 # Where arrow-2.5 is free
 
-**One row on the list serves `arrow-2.5` free:** Vercel AI Gateway. It asks for a card on file. The provider's last scheduled probe was on 2026-12-14; its offer is rechecked twice a week.
+**One row on the list serves `arrow-2.5` free:** Vercel AI Gateway. It asks for a card on file. The provider's last scheduled probe was on 2026-12-17; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: arrow-2.5
 
 ### [Vercel AI Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/)
 
-🧭 Aggregators (one key, many providers) · card required · last probe 2026-12-14 · listed since 2026-12-16
+🧭 Aggregators (one key, many providers) · card required · last probe 2026-12-17 · listed since 2026-12-16
 
 OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes
 

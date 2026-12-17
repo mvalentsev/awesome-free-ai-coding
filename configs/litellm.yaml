@@ -1954,6 +1954,28 @@ model_list:
       AuthenticationErrorAllowedFails: 0
       InternalServerErrorAllowedFails: 0
       RateLimitErrorAllowedFails: 0
+- model_name: free/strong
+  litellm_params:
+    model: openai/deepseek-v4.1-flash
+    api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+    api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
+    use_chat_completions_api: true
+  model_info:
+    allowed_fails_policy:
+      AuthenticationErrorAllowedFails: 0
+      InternalServerErrorAllowedFails: 0
+      RateLimitErrorAllowedFails: 0
+- model_name: free/strong
+  litellm_params:
+    model: openai/deepseek-v4.1-flash:free
+    api_base: https://tokenharbor.ai/v1
+    api_key: os.environ/TOKEN_HARBOR_API_KEY
+    use_chat_completions_api: true
+  model_info:
+    allowed_fails_policy:
+      AuthenticationErrorAllowedFails: 0
+      InternalServerErrorAllowedFails: 0
+      RateLimitErrorAllowedFails: 0
 - model_name: free/nokey
   litellm_params:
     model: openai/nvidia/nemotron-3.5-bolt

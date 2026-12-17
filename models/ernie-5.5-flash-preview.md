@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'ernie-5.5-flash-preview free: 1 provider, limits and ids, provider probes 2026-12-14'
+title: 'ernie-5.5-flash-preview free: 1 provider, limits and ids, provider probes 2026-12-17'
 description: ernie-5.5-flash-preview is served free by AIHubMix (free models). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/ernie-5.5-flash-preview/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-17
 crumb: ernie-5.5-flash-preview
 ---
 
@@ -11,7 +11,7 @@ crumb: ernie-5.5-flash-preview
 
 # Where ernie-5.5-flash-preview is free
 
-**One row on the list serves `ernie-5.5-flash-preview` free:** AIHubMix (free models). It asks for no card. The provider's last scheduled probe was on 2026-12-14; its offer is rechecked twice a week.
+**One row on the list serves `ernie-5.5-flash-preview` free:** AIHubMix (free models). It asks for no card. The provider's last scheduled probe was on 2026-12-17; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: ernie-5.5-flash-preview
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-14 · listed since 2026-11-26
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-17 · listed since 2026-11-26
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 

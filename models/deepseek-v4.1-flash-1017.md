@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'deepseek-v4.1-flash-1017 free: 3 providers, limits and ids, provider probes 2026-12-14'
+title: 'deepseek-v4.1-flash-1017 free: 3 providers, limits and ids, provider probes 2026-12-14 or later'
 description: deepseek-v4.1-flash-1017 is served free by Freebuff, AMD Radeon Cloud Token Factory and cheapllm.shop. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4.1-flash-1017/
 last_modified_at: 2026-12-17
@@ -11,7 +11,7 @@ crumb: deepseek-v4.1-flash-1017
 
 # Where deepseek-v4.1-flash-1017 is free
 
-**3 rows on the list serve `deepseek-v4.1-flash-1017` free:** Freebuff, AMD Radeon Cloud Token Factory and cheapllm.shop. None asks for a card. The providers' last scheduled probes were on 2026-12-14; their offers are rechecked twice a week. It measures **notable**: in the upper half of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017), below its strong bar.
+**3 rows on the list serve `deepseek-v4.1-flash-1017` free:** Freebuff, AMD Radeon Cloud Token Factory and cheapllm.shop. None asks for a card. The providers' last scheduled probes were on 2026-12-14 or later; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: deepseek-v4.1-flash-1017
 
 ### [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-14 · listed since 2026-11-08
+🤖 Coding agents & CLIs · no card · last probe 2026-12-17 · listed since 2026-11-08
 
 Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.
 
@@ -43,7 +43,7 @@ DeepSeek V4.1 Flash Fast is the default at full access. At limited access the de
 
 ### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-14 · listed since 2026-12-02
+🔌 LLM APIs with free tier · no card · last probe 2026-12-17 · listed since 2026-12-02
 
 Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance
 
@@ -85,10 +85,10 @@ Email registration and an API key are required. All keys and signed-in chat shar
 
 ## Related models
 
+- [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) — free at opencode, Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), OrcaRouter (free models) and BeatAPI (free models)
 - [`deepseek-v4-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/) — free at Alibaba Cloud Model Studio (DashScope, international)
 - [`deepseek-v3.2`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v3.2/) — free at Kiro
 - [`deepseek-v4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/) — free at Alibaba Cloud Model Studio (DashScope, international), BazaarLink, AtomCode, FreeInference (Harvard SEAS) and OrcaRouter (free models)
-- [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) — free at opencode, Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), OrcaRouter (free models) and BeatAPI (free models)
 
 ---
 

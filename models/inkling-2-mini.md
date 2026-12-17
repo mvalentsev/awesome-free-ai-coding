@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'inkling-2-mini free: 2 providers, limits and ids, provider probes 2026-12-14'
+title: 'inkling-2-mini free: 2 providers, limits and ids, provider probes 2026-12-17'
 description: inkling-2-mini is served free by LLMTR and Destiny. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/inkling-2-mini/
 last_modified_at: 2026-12-17
@@ -11,7 +11,7 @@ crumb: inkling-2-mini
 
 # Where inkling-2-mini is free
 
-**2 rows on the list serve `inkling-2-mini` free:** LLMTR and Destiny. None asks for a card. The providers' last scheduled probes were on 2026-12-14; their offers are rechecked twice a week.
+**2 rows on the list serve `inkling-2-mini` free:** LLMTR and Destiny. None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: inkling-2-mini
 
 ### [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-14 · listed since 2026-12-17
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-17 · listed since 2026-12-17
 
 Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up
 
@@ -37,7 +37,7 @@ Turkish OpenAI-compatible gateway with free models on a zero balance and dated p
 
 ### [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-14 · listed since 2026-12-14
+🤖 Coding agents & CLIs · no card · last probe 2026-12-17 · listed since 2026-12-14
 
 Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.
 

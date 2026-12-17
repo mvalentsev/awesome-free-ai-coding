@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'Cline free tier: limits, free models, verified 2026-12-14'
+title: 'Cline free tier: limits, free models, verified 2026-12-17'
 description: 'Existing Cline accounts can use rotating free models in the coding agent for VS Code, JetBrains, the terminal and Cline Desktop. New account registration is closed. Free models: nemotron-3.5-super-vl-120b-a12b, nemotron-3.5-lightning. Choose a model marked Free in the Cline provider. Promotions…'
 permalink: /providers/cline/
 last_modified_at: 2026-12-17
@@ -12,7 +12,7 @@ model_sort: true
 
 # Cline free tier
 
-🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-14 · [cline.bot](https://cline.bot) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-17 · [cline.bot](https://cline.bot) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

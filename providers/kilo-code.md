@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'Kilo Code free tier: limits, free models, verified 2026-12-14'
+title: 'Kilo Code free tier: limits, free models, verified 2026-12-17'
 description: 'Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models. Free models: nemotron-3.5-super-vl-120b-a12b, nemotron-3-ultra, nemotron-3.5-lightning, flint-v1.1, nemotron-3-nano-omni. The free-model lineup rotates. Auto Free routes over…'
 permalink: /providers/kilo-code/
 last_modified_at: 2026-12-17
@@ -12,7 +12,7 @@ model_sort: true
 
 # Kilo Code free tier
 
-🤖 Coding agents & CLIs · no card · not offered in Iran, Syria, Cuba and 1 more place · **live** — last verified by a probe on 2026-12-14 · [kilo.ai](https://kilo.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · not offered in Iran, Syria, Cuba and 1 more place · **live** — last verified by a probe on 2026-12-17 · [kilo.ai](https://kilo.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

@@ -3,7 +3,7 @@ layout: default
 title: 'Freepi free tier: limits, free models, verified 2026-12-14'
 description: Terminal coding agent with an ad-funded daily allowance and a personal inference API. Run `npx -y free-pi-cli@latest` in a terminal and sign in with GitHub, Google or email. Use `/usage` to see the account's credits and refill time. Past the CLI allowance, slower spare capacity is available when…
 permalink: /providers/freepi/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-17
 crumb: Freepi
 ---
 
@@ -11,7 +11,7 @@ crumb: Freepi
 
 # Freepi free tier
 
-🤖 Coding agents & CLIs · no card · provisional — added on 2026-12-14, a regular row from the first probe it passes on or after 2026-12-28 · **live** — last verified by a probe on 2026-12-14 · [freepi.ai](https://freepi.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · provisional — added on 2026-12-14, a regular row from the first probe it passes on or after 2026-12-28 · **live** — last verified by a probe on 2026-12-14; the probe since has not found that evidence, and 3 misses in a row archive the row · [freepi.ai](https://freepi.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

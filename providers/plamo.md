@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'PLaMo API (Preferred Networks) free tier: limits, free models, verified 2026-12-14'
+title: 'PLaMo API (Preferred Networks) free tier: limits, free models, verified 2026-12-17'
 description: 'Preferred Networks model API with a Free plan for eligible users in Japan. Free models: plamo-3.0-prime, plamo-3.1-prime. Registration and use are limited to adults resident in Japan or Japanese entities. Free inputs and outputs are stored and used for training; personal information must not be…'
 permalink: /providers/plamo/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-17
 crumb: PLaMo API (Preferred Networks)
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # PLaMo API (Preferred Networks) free tier
 
-🔌 LLM APIs with free tier · no card · offered only in Japan · **live** — last verified by a probe on 2026-12-14 · [plamo.preferredai.jp](https://plamo.preferredai.jp/api) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · offered only in Japan · **live** — last verified by a probe on 2026-12-17 · [plamo.preferredai.jp](https://plamo.preferredai.jp/api) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 
