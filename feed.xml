@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-17T22:15:01Z</updated>
+  <updated>2026-12-17T22:50:05Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/orcarouter/20261217T225005Z</id>
+    <title>Free models changed: OrcaRouter (free models)</title>
+    <link rel="alternate" href="https://www.orcarouter.ai"/>
+    <updated>2026-12-17T22:50:05Z</updated>
+    <summary type="text">dropped deepseek-v4-flash, deepseek-v4.1-flash · free models: glm-5.3-flash</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/cheapllm-shop/20261217T221501Z</id>
     <title>Free models changed: cheapllm.shop</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://pollinations.ai"/>
     <updated>2026-12-07T22:17:32Z</updated>
     <summary type="text">Classic OpenAI-compatible text API with an anonymous, rate-limited route.</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/restored/routerplex/20261207T221732Z</id>
-    <title>Restored: RouterPlex</title>
-    <link rel="alternate" href="https://routerplex.com"/>
-    <updated>2026-12-07T22:17:32Z</updated>
-    <summary type="text">A one-time $1 of free credit on a prepaid reseller that bills its catalog at vendor list prices with 0% markup, no card — one key on both wires, OpenAI-compatible Chat Completions and an Anthropic Messages base Claude Code takes as it is</summary>
   </entry>
 </feed>

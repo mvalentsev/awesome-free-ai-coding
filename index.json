@@ -19234,7 +19234,7 @@
       ],
       "card_required": false,
       "offering": "Free model APIs for accounts with established GitHub linkage",
-      "limits": "10 requests/minute; 50 requests/day per workspace (before any top-up)\n\n20 requests/minute; 800 requests/day per workspace ($20 lifetime spend)\n\nThe workspace owner must link a GitHub account registered for some time, unless lifetime spend exempts the workspace. The lowest tier also has a small unpublished per-request prompt cap. Day buckets reset at 00:00 UTC. Free models never fall back to a paid model; availability and limits can change. Requests are routed to upstream providers under their own policies. The rate-limit guide states \"OrcaRouter rate-limits at the workspace level, not per API key.\"",
+      "limits": "10 requests/minute; 50 requests/day per workspace (before any top-up)\n\n20 requests/minute; 800 requests/day per workspace ($20 lifetime spend)\n\nDeepSeek tier: 100 requests/minute; 500 requests/day per workspace ($20 lifetime spend); for `deepseek/deepseek-v4.1-flash-1214-free`\n\nThe workspace owner must link a GitHub account registered for some time, unless lifetime spend exempts the workspace. The lowest tier also has a small unpublished per-request prompt cap. Day buckets reset at 00:00 UTC. Free models never fall back to a paid model; availability and limits can change. Requests are routed to upstream providers under their own policies. The rate-limit guide states \"OrcaRouter rate-limits at the workspace level, not per API key.\" The public package lists a separate DeepSeek tier for funded workspaces. The guide does not explain how it interacts with the general limits.",
       "quotas": [
         {
           "amount": 10.0,
@@ -19279,18 +19279,40 @@
           "source": "https://api.orcarouter.ai/api/free-package/public",
           "quote": "\"min_paid_usd\":20,\"rpm\":20,\"rpd\":800}",
           "value_phrase": "\"rpd\":800"
+        },
+        {
+          "amount": 100.0,
+          "unit": "requests",
+          "period": "minute",
+          "scope": "workspace",
+          "label": "DeepSeek tier",
+          "condition": "$20 lifetime spend",
+          "condition_quote": "\"min_paid_usd\":20,",
+          "source": "https://api.orcarouter.ai/api/free-package/public",
+          "quote": "\"min_paid_usd\":20,\"rpm\":100,\"rpd\":500}",
+          "value_phrase": "\"rpm\":100",
+          "model_ids": [
+            "deepseek/deepseek-v4.1-flash-1214-free"
+          ]
+        },
+        {
+          "amount": 500.0,
+          "unit": "requests",
+          "period": "day",
+          "scope": "workspace",
+          "label": "DeepSeek tier",
+          "condition": "$20 lifetime spend",
+          "condition_quote": "\"min_paid_usd\":20,",
+          "source": "https://api.orcarouter.ai/api/free-package/public",
+          "quote": "\"min_paid_usd\":20,\"rpm\":100,\"rpd\":500}",
+          "value_phrase": "\"rpd\":500",
+          "model_ids": [
+            "deepseek/deepseek-v4.1-flash-1214-free"
+          ]
         }
       ],
       "free_part": "models",
       "models": [
-        {
-          "family": "deepseek-v4-flash",
-          "aa_auto": false
-        },
-        {
-          "family": "deepseek-v4.1-flash",
-          "aa_auto": false
-        },
         {
           "family": "glm-5.3-flash",
           "aa_auto": false
@@ -19302,16 +19324,22 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "deepseek/deepseek-v4-flash-free",
-          "deepseek/deepseek-v4.1-flash-free",
-          "z-ai/glm-5.3-flash-free"
+          "z-ai/glm-5.3-flash-free",
+          "deepseek/deepseek-v4.1-flash-1214-free"
         ],
         "ignored_ids": [
           "orca/orcaverify-text1.0-free",
           "tencent/hy3-free",
           "tencent/hy4-preview-free"
         ],
-        "note": "Create an OrcaRouter key and keep the exact -free ID. The listed variants declare Chat Completions in the public catalog. Paid siblings and the separately gated Security Research models have different access conditions. Read the error reason: rate windows, capacity, prompt size and GitHub eligibility are different failures."
+        "free_since": [
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214-free",
+            "on": "2026-12-17",
+            "source": "https://api.orcarouter.ai/v1/models"
+          }
+        ],
+        "note": "Create an OrcaRouter key and use the exact -free ID for Chat Completions. A rejected request can indicate a rate limit, a prompt size limit, capacity or GitHub eligibility."
       },
       "border": {
         "left_out": [],
@@ -19339,22 +19367,17 @@
       "search": {
         "name": "OrcaRouter (free models)",
         "models": [
-          "deepseek-v4-flash",
-          "deepseek-v4.1-flash",
           "glm-5.3-flash"
         ],
         "ids": [
-          "deepseek/deepseek-v4-flash-free",
-          "deepseek/deepseek-v4.1-flash-free",
-          "z-ai/glm-5.3-flash-free"
+          "z-ai/glm-5.3-flash-free",
+          "deepseek/deepseek-v4.1-flash-1214-free"
         ],
         "what": "Free model APIs for accounts with established GitHub linkage",
-        "limits": "10 requests/minute; 50 requests/day per workspace (before any top-up)\n\n20 requests/minute; 800 requests/day per workspace ($20 lifetime spend)\n\nThe workspace owner must link a GitHub account registered for some time, unless lifetime spend exempts the workspace. The lowest tier also has a small unpublished per-request prompt cap. Day buckets reset at 00:00 UTC. Free models never fall back to a paid model; availability and limits can change. Requests are routed to upstream providers under their own policies. The rate-limit guide states \"OrcaRouter rate-limits at the workspace level, not per API key.\"",
+        "limits": "10 requests/minute; 50 requests/day per workspace (before any top-up)\n\n20 requests/minute; 800 requests/day per workspace ($20 lifetime spend)\n\nDeepSeek tier: 100 requests/minute; 500 requests/day per workspace ($20 lifetime spend); for `deepseek/deepseek-v4.1-flash-1214-free`\n\nThe workspace owner must link a GitHub account registered for some time, unless lifetime spend exempts the workspace. The lowest tier also has a small unpublished per-request prompt cap. Day buckets reset at 00:00 UTC. Free models never fall back to a paid model; availability and limits can change. Requests are routed to upstream providers under their own policies. The rate-limit guide states \"OrcaRouter rate-limits at the workspace level, not per API key.\" The public package lists a separate DeepSeek tier for funded workspaces. The guide does not explain how it interacts with the general limits.",
         "why": "",
         "access": "",
         "modelAccess": {
-          "deepseek-v4-flash": "",
-          "deepseek-v4.1-flash": "",
           "glm-5.3-flash": ""
         },
         "section": {
@@ -23333,7 +23356,6 @@
         "alibaba-model-studio",
         "token-harbor",
         "zro",
-        "orcarouter",
         "beatapi"
       ],
       "tier": "strong",
@@ -23641,8 +23663,7 @@
         "alibaba-model-studio",
         "bazaarlink",
         "atomcode",
-        "freeinference",
-        "orcarouter"
+        "freeinference"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/"
     },

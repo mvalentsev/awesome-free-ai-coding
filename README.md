@@ -41,7 +41,7 @@
 <br>
 
 - [`glm-5.4`][] — [AIHubMix (free models)](https://aihubmix.com) · [ZCode (Z.ai)](https://zcode.z.ai/en)
-- [`deepseek-v4.1-flash`][] — [opencode](https://opencode.ai) · [Alibaba Cloud Model Studio (DashScope, international)](https://www.alibabacloud.com/en/product/modelstudio) · [Token Harbor](https://tokenharbor.ai) · [Zro (MoonMath)](https://zro.moonmath.ai) · [OrcaRouter (free models)](https://www.orcarouter.ai) · [BeatAPI (free models)](https://beatapi.io)
+- [`deepseek-v4.1-flash`][] — [opencode](https://opencode.ai) · [Alibaba Cloud Model Studio (DashScope, international)](https://www.alibabacloud.com/en/product/modelstudio) · [Token Harbor](https://tokenharbor.ai) · [Zro (MoonMath)](https://zro.moonmath.ai) · [BeatAPI (free models)](https://beatapi.io)
 - [`mimo-v2.6-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-pro/) — [AIHubMix (free models)](https://aihubmix.com)
 - [`minimax-m3.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m3.1-flash/) — [NVIDIA NIM (build.nvidia.com)](https://build.nvidia.com)
 - [`qwen3.8-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-flash/) — [Alibaba Cloud Model Studio (DashScope, international)](https://www.alibabacloud.com/en/product/modelstudio) · [AMD Radeon Cloud Token Factory](https://developer.amd.com.cn/login?source=bjOVsdlfc)
@@ -227,7 +227,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Kiosapi.id](https://kiosapi.id)** — Indonesian OpenAI-compatible gateway from PT Mura Teras Kreatif with a daily free allowance on selected open models, independent of its prepaid models<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kiosapi-id/) · [🔑 key](https://kiosapi.id/dashboard/keys) · [`gemma-4-26b-a4b`][] · [`glm-4.7-flash`][] · `sea-lion-27b`</sub>
 - **[NovAI](https://aiapi-pro.com)** — Hong Kong OpenAI-compatible gateway with a recurring free allowance on selected text and vision models, separate from its signup credit<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/novai/) · [🔑 key](https://aiapi-pro.com/register.html) · `glm-4.1v-thinking-flash` · [`glm-4.6v-flash`][] · [`glm-4.7-flash`][]</sub>
 - **[1min.AI](https://1min.ai)** — Multi-provider AI platform with a no-card Free plan, credits obtainable without purchase, and an OpenAI-compatible API that spends the same credit balance<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/onemin-ai/) · [🔑 key](https://app.1min.ai/)</sub>
-- **[OrcaRouter (free models)](https://www.orcarouter.ai)** — Free model APIs for accounts with established GitHub linkage<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/orcarouter/) · [🔑 key](https://www.orcarouter.ai) · [`deepseek-v4-flash`][] · [`deepseek-v4.1-flash`][] · [`glm-5.3-flash`][]</sub>
+- **[OrcaRouter (free models)](https://www.orcarouter.ai)** — Free model APIs for accounts with established GitHub linkage<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/orcarouter/) · [🔑 key](https://www.orcarouter.ai) · [`glm-5.3-flash`][]</sub>
 - **[AnyAPI](https://anyapi.ai)** — A free model API with a separate daily AnyToken allowance<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/anyapi/) · [🔑 key](https://dash.anyapi.ai/?page=api-keys) · [`ling-3.0-flash-fin`](https://mvalentsev.github.io/awesome-free-ai-coding/models/ling-3.0-flash-fin/) · [`ling-3.0-flash-sante`](https://mvalentsev.github.io/awesome-free-ai-coding/models/ling-3.0-flash-sante/) · [`qwen3.8-27b`][]</sub>
 - **[BeatAPI (free models)](https://beatapi.io)** — A no-top-up API for free text-model variants<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/) · [🔑 key](https://beatapi.io/dashboard/apikeys) · [`deepseek-v4.1-flash`][] · [`glm-5.3-flash`][] · [`hy4-flash`][]</sub>
 - **[Experiential Labs](https://www.experientiallabs.ai)** 💳 (requires $1 card verification) — Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/experiential-labs/) · [🔑 key](https://platform.experientiallabs.ai)</sub>
@@ -243,11 +243,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2026-12-17` | 🔄 Free models changed **[OrcaRouter (free models)](https://www.orcarouter.ai)** | <sub>dropped deepseek-v4-flash, deepseek-v4.1-flash</sub> |
 | `2026-12-17` | 🔄 Free models changed **[cheapllm.shop](https://cheapllm.shop)** | <sub>dropped deepseek-v4.1-flash-1017</sub> |
 | `2026-12-17` | 🔄 Free models changed **[AIHubMix (free models)](https://aihubmix.com)** | <sub>dropped kimi-for-coding, kimi-k3</sub> |
 | `2026-12-17` | 🔄 Free models changed **[Kilo Code](https://kilo.ai)** | <sub>dropped beam-1.0</sub> |
 | `2026-12-17` | 🔄 Free models changed **[AIHubMix (free models)](https://aihubmix.com)** | <sub>added flint-v1.1</sub> |
-| `2026-12-17` | 🔄 Free models changed **[Kilo Code](https://kilo.ai)** | <sub>added flint-v1.1</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 

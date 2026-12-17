@@ -1292,14 +1292,11 @@
         "apiKey": "{env:ORCAROUTER_API_KEY}"
       },
       "models": {
-        "deepseek/deepseek-v4-flash-free": {
-          "name": "deepseek/deepseek-v4-flash-free"
-        },
-        "deepseek/deepseek-v4.1-flash-free": {
-          "name": "deepseek/deepseek-v4.1-flash-free"
-        },
         "z-ai/glm-5.3-flash-free": {
           "name": "z-ai/glm-5.3-flash-free"
+        },
+        "deepseek/deepseek-v4.1-flash-1214-free": {
+          "name": "deepseek/deepseek-v4.1-flash-1214-free"
         }
       }
     },

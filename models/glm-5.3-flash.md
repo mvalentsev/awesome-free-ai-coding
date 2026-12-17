@@ -127,17 +127,11 @@ No card. This is an experimental research service with capacity-dependent limits
 
 Free model APIs for accounts with established GitHub linkage
 
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
 - Limits, in the vendor's words: 10 requests/minute; 50 requests/day per workspace (before any top-up)
 
 20 requests/minute; 800 requests/day per workspace ($20 lifetime spend)
 
-The workspace owner must link a GitHub account registered for some time, unless lifetime spend exempts the workspace. The lowest tier also has a small unpublished per-request prompt cap. Day buckets reset at 00:00 UTC. Free models never fall back to a paid model; availability and limits can change. Requests are routed to upstream providers under their own policies. The rate-limit guide states "OrcaRouter rate-limits at the workspace level, not per API key."
-
-</details>
-
+The workspace owner must link a GitHub account registered for some time, unless lifetime spend exempts the workspace. The lowest tier also has a small unpublished per-request prompt cap. Day buckets reset at 00:00 UTC. Free models never fall back to a paid model; availability and limits can change. Requests are routed to upstream providers under their own policies. The rate-limit guide states "OrcaRouter rate-limits at the workspace level, not per API key." The public package lists a separate DeepSeek tier for funded workspaces. The guide does not explain how it interacts with the general limits.
 - Base URL: `https://api.orcarouter.ai/v1`
 - Key: `ORCAROUTER_API_KEY` — get one at <https://www.orcarouter.ai>
 - Callable ids: `z-ai/glm-5.3-flash-free`

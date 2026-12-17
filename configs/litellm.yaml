@@ -1422,21 +1422,15 @@ model_list:
     api_base: https://api.notrack.ai/v1
     api_key: os.environ/NOTRACK_AI_API_KEY
     use_chat_completions_api: true
-- model_name: orcarouter/deepseek/deepseek-v4-flash-free
-  litellm_params:
-    model: openai/deepseek/deepseek-v4-flash-free
-    api_base: https://api.orcarouter.ai/v1
-    api_key: os.environ/ORCAROUTER_API_KEY
-    use_chat_completions_api: true
-- model_name: orcarouter/deepseek/deepseek-v4.1-flash-free
-  litellm_params:
-    model: openai/deepseek/deepseek-v4.1-flash-free
-    api_base: https://api.orcarouter.ai/v1
-    api_key: os.environ/ORCAROUTER_API_KEY
-    use_chat_completions_api: true
 - model_name: orcarouter/z-ai/glm-5.3-flash-free
   litellm_params:
     model: openai/z-ai/glm-5.3-flash-free
+    api_base: https://api.orcarouter.ai/v1
+    api_key: os.environ/ORCAROUTER_API_KEY
+    use_chat_completions_api: true
+- model_name: orcarouter/deepseek/deepseek-v4.1-flash-1214-free
+  litellm_params:
+    model: openai/deepseek/deepseek-v4.1-flash-1214-free
     api_base: https://api.orcarouter.ai/v1
     api_key: os.environ/ORCAROUTER_API_KEY
     use_chat_completions_api: true
