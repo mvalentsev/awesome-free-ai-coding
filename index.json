@@ -414,7 +414,7 @@
           "nvidia/nemotron-3.5-super-vl:free",
           "recursive/flint-v1.1:free",
           "liquid/lfm-3-1.7b:free",
-          "meta/muse-ember-1.1:free"
+          "z-ai/glm-5.3:free"
         ],
         "model_bindings": {
           "nvidia/nemotron-3.5-super-vl:free": {
@@ -435,18 +435,13 @@
           "google/lyria-3-pro-preview",
           "google/lyria-3-clip-preview",
           "scaledown/toolcall:free",
+          "scaledown/toolcall-fast:free",
+          "~z-ai/glm-latest:free",
           "~recursive/flint-latest:free"
         ],
         "no_family_ids": [
           "openrouter/free",
           "liquid/lfm-3-1.7b:free"
-        ],
-        "free_since": [
-          {
-            "id": "meta/muse-ember-1.1:free",
-            "on": "2026-12-09",
-            "source": "https://freetokens.fyi/channels/openrouter"
-          }
         ],
         "anthropic_base_url": "https://openrouter.ai/api",
         "codex": {
@@ -505,7 +500,7 @@
           "nvidia/nemotron-3.5-super-vl:free",
           "recursive/flint-v1.1:free",
           "liquid/lfm-3-1.7b:free",
-          "meta/muse-ember-1.1:free"
+          "z-ai/glm-5.3:free"
         ],
         "what": "One API key for a rotating set of :free model variants, open-weight and stealth models among them",
         "limits": "50 requests/day; 20 requests/minute per account\n\n1,000 requests/day per account (with at least 9 credits purchased all-time)\n\nOpenRouter's FAQ says its free models \"have low rate limits\" and \"are usually not suitable for production use\", and its limits page warns that a negative credit balance can produce errors \"including for free models\" and that a 429 can come from the upstream provider rather than the platform (read 2026-09-27). The docs define the daily counter as \"Free-model requests recorded so far in the current UTC day\".",
@@ -1758,10 +1753,6 @@
           "aa_model": "nemotron-3-5-lightning"
         },
         {
-          "family": "beam-1.0",
-          "aa_auto": false
-        },
-        {
           "family": "flint-v1.1"
         },
         {
@@ -1783,19 +1774,14 @@
           "stealth/glyph-cluster",
           "nvidia/nemotron-3.5-super-vl:free",
           "recursive/flint-v1.1:free",
-          "meta/muse-ember-1.1:free"
+          "z-ai/glm-5.3:free",
+          "upstage/solar-mini-4-5-free"
         ],
         "model_bindings": {
           "nvidia/nemotron-3.5-super-vl:free": {
             "family": "nemotron-3.5-super-vl-120b-a12b",
             "source": "https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/modelcard",
             "quote": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4"
-          },
-          "reflection/beam-contributor": {
-            "family": "beam-1.0",
-            "source": "https://api.kilo.ai/api/gateway/models",
-            "quote": "Beam 1.0 Contributor",
-            "read": "catalog"
           }
         },
         "free_routers": {
@@ -1817,7 +1803,6 @@
           }
         },
         "ignored_ids": [
-          "reflection/beam-contributor",
           "nvidia/nemotron-3.5-content-safety:free",
           "inclusionai/ling-3.1-flash-1019-free",
           "thinkingmachines/inkling-small:free",
@@ -1825,24 +1810,18 @@
           "thinkingmachines/inkling-2-small:free",
           "nvidia/nemotron-3.5-lightning-free",
           "apodex/apodex-1.1-mini:free",
-          "scaledown/toolcall:free"
+          "scaledown/toolcall:free",
+          "scaledown/toolcall-fast:free"
         ],
         "no_family_ids": [
           "kilo-auto/free",
           "stealth/glyph-cluster"
         ],
-        "free_since": [
-          {
-            "id": "meta/muse-ember-1.1:free",
-            "on": "2026-12-09",
-            "source": "https://freetokens.fyi/channels/kilo-code"
-          }
-        ],
         "refuses_bearer": true,
         "codex": {
           "base_url": "https://api.kilo.ai/api/gateway"
         },
-        "note": "Use free IDs without a key; metered IDs require sign-in. kilo-auto/free and openrouter/free choose a free model automatically. Beam 1.0 Contributor has separate terms. “Reflection may use prompts and outputs to improve its models.”"
+        "note": "Use free IDs without a key; metered IDs require sign-in. kilo-auto/free and openrouter/free choose a free model automatically."
       },
       "data_use": {
         "trains": "yes",
@@ -1890,7 +1869,6 @@
           "nemotron-3.5-lightning",
           "nemotron-3-nano-omni",
           "nemotron-3.5-super-vl-120b-a12b",
-          "beam-1.0",
           "flint-v1.1"
         ],
         "ids": [
@@ -1902,7 +1880,8 @@
           "stealth/glyph-cluster",
           "nvidia/nemotron-3.5-super-vl:free",
           "recursive/flint-v1.1:free",
-          "meta/muse-ember-1.1:free"
+          "z-ai/glm-5.3:free",
+          "upstage/solar-mini-4-5-free"
         ],
         "what": "Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models",
         "limits": "200 requests/hour per IP\n\nThe free-model lineup rotates. Auto Free routes over the free models in the catalog's autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.",
@@ -1913,7 +1892,6 @@
           "nemotron-3.5-lightning": "",
           "nemotron-3-nano-omni": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "beam-1.0": "",
           "flint-v1.1": ""
         },
         "section": {
@@ -6490,7 +6468,7 @@
       ],
       "card_required": false,
       "offering": "OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients",
-      "limits": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-kimi-k3-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `k2.6-code-preview-free`, `coding-minimax-m2.1-free`, `kimi-for-coding-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `dots-3-note-preview-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply to their named model IDs; the remaining routes have no numerical budget published. Request limits and campaign durations apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI advises against agentic coding with the listed LFM models.",
+      "limits": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-minimax-m2.1-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `dots-3-note-preview-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply to their named model IDs; the remaining routes have no numerical budget published. Request limits and campaign durations apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI advises against agentic coding with the listed LFM models.",
       "quotas": [
         {
           "amount": 5.0,
@@ -6507,7 +6485,6 @@
             "coding-glm-5.3-free",
             "xiaomi-mimo-v2.6-flash-free",
             "coding-glm-5.2-free",
-            "coding-kimi-k3-free",
             "coding-glm-5.1-free",
             "coding-minimax-m2.7-free",
             "coding-glm-5-free",
@@ -6532,7 +6509,6 @@
             "coding-glm-5.3-free",
             "xiaomi-mimo-v2.6-flash-free",
             "coding-glm-5.2-free",
-            "coding-kimi-k3-free",
             "coding-glm-5.1-free",
             "coding-minimax-m2.7-free",
             "coding-glm-5-free",
@@ -6553,7 +6529,6 @@
           "model_ids": [
             "xiaomi-mimo-v2.6-pro-free",
             "xiaomi-mimo-v2.6-flash-free",
-            "coding-kimi-k3-free",
             "coding-glm-5.1-free",
             "coding-minimax-m2.7-free"
           ],
@@ -6604,9 +6579,7 @@
             "coding-minimax-m3-free",
             "glm-4.7-flash-free",
             "coding-glm-4.7-free",
-            "k2.6-code-preview-free",
             "coding-minimax-m2.1-free",
-            "kimi-for-coding-free",
             "coding-glm-4.6-free",
             "coding-minimax-m2-free"
           ],
@@ -6710,9 +6683,7 @@
           "quote": "500 total requests per day",
           "read": "catalog",
           "model_ids": [
-            "k2.6-code-preview-free",
             "coding-minimax-m2.1-free",
-            "kimi-for-coding-free",
             "coding-minimax-m2-free"
           ],
           "reviewed_on": "2026-10-06"
@@ -6727,9 +6698,7 @@
           "quote": "daily quota of 1 million tokens",
           "read": "catalog",
           "model_ids": [
-            "k2.6-code-preview-free",
             "coding-minimax-m2.1-free",
-            "kimi-for-coding-free",
             "coding-minimax-m2-free"
           ],
           "reviewed_on": "2026-10-06"
@@ -7000,13 +6969,6 @@
           "family": "intern-s2-preview-35b"
         },
         {
-          "family": "kimi-for-coding"
-        },
-        {
-          "family": "kimi-k3",
-          "aa_model": "kimi-k3"
-        },
-        {
           "family": "mimo-v2-flash",
           "aa_model": "mimo-v2-flash"
         },
@@ -7050,8 +7012,6 @@
         "model_ids": [
           "coding-glm-5.2-free",
           "coding-glm-5.1-free",
-          "coding-kimi-k3-free",
-          "kimi-for-coding-free",
           "north-mini-code-free",
           "nemotron-3-ultra-550b-a55b-free",
           "agents-a1-free",
@@ -7070,7 +7030,6 @@
           "dots-3-note-preview-free",
           "glm-4.7-flash-free",
           "intern-s2-free",
-          "k2.6-code-preview-free",
           "lfm-2.5-2.6b-free",
           "mimo-v2-flash-free",
           "nemotron-3-nano-omni-30b-a3b-reasoning-free",
@@ -7085,7 +7044,7 @@
           "particle-1-free",
           "lfm-3-1.7b-free",
           "flint-v1.1-free",
-          "muse-ember-1.1-free"
+          "glm-5.3-free"
         ],
         "model_bindings": {
           "intern-s2-free": {
@@ -7110,6 +7069,7 @@
         },
         "ignored_ids": [
           "flint-latest-free",
+          "glm-latest-free",
           "happywan",
           "happywan-prime",
           "qwen3.6-plus-preview-free",
@@ -7130,16 +7090,8 @@
           "crouton-alpha-free"
         ],
         "no_family_ids": [
-          "k2.6-code-preview-free",
           "lfm-2.5-2.6b-free",
           "lfm-3-1.7b-free"
-        ],
-        "free_since": [
-          {
-            "id": "muse-ember-1.1-free",
-            "on": "2026-12-09",
-            "source": "https://aihubmix.com/models/muse-ember-1.1-free"
-          }
         ],
         "anthropic_base_url": "https://aihubmix.com",
         "codex": {
@@ -7147,7 +7099,7 @@
           "source": "https://docs.aihubmix.com/en/api/Codex-CLI",
           "quote": "Connect AIHubMix in Codex (CLI and desktop app)"
         },
-        "note": "The listed -free IDs are zero-priced. intern-s2-free serves Intern-S2-Preview 35B; k2.6-code-preview-free describes kimi-for-coding. For Claude Code, use https://aihubmix.com as ANTHROPIC_BASE_URL."
+        "note": "The listed -free IDs are zero-priced. intern-s2-free serves Intern-S2-Preview 35B. For Claude Code, use https://aihubmix.com as ANTHROPIC_BASE_URL."
       },
       "border": {
         "left_out": [],
@@ -7178,7 +7130,6 @@
           "glm-5.4",
           "glm-5.3",
           "glm-5.3-flash",
-          "kimi-k3",
           "glm-5.2",
           "glm-5.1",
           "glm-5",
@@ -7187,7 +7138,6 @@
           "nemotron-3-ultra",
           "minimax-m3",
           "minimax-m2.7",
-          "kimi-for-coding",
           "glm-4.7",
           "glm-4.7-flash",
           "glm-4.6",
@@ -7213,8 +7163,6 @@
         "ids": [
           "coding-glm-5.2-free",
           "coding-glm-5.1-free",
-          "coding-kimi-k3-free",
-          "kimi-for-coding-free",
           "north-mini-code-free",
           "nemotron-3-ultra-550b-a55b-free",
           "agents-a1-free",
@@ -7233,7 +7181,6 @@
           "dots-3-note-preview-free",
           "glm-4.7-flash-free",
           "intern-s2-free",
-          "k2.6-code-preview-free",
           "lfm-2.5-2.6b-free",
           "mimo-v2-flash-free",
           "nemotron-3-nano-omni-30b-a3b-reasoning-free",
@@ -7248,17 +7195,16 @@
           "particle-1-free",
           "lfm-3-1.7b-free",
           "flint-v1.1-free",
-          "muse-ember-1.1-free"
+          "glm-5.3-free"
         ],
         "what": "OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients",
-        "limits": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-kimi-k3-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `k2.6-code-preview-free`, `coding-minimax-m2.1-free`, `kimi-for-coding-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `dots-3-note-preview-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply to their named model IDs; the remaining routes have no numerical budget published. Request limits and campaign durations apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI advises against agentic coding with the listed LFM models.",
+        "limits": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-minimax-m2.1-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `dots-3-note-preview-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply to their named model IDs; the remaining routes have no numerical budget published. Request limits and campaign durations apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI advises against agentic coding with the listed LFM models.",
         "why": "",
         "access": "",
         "modelAccess": {
           "glm-5.4": "",
           "glm-5.3": "",
           "glm-5.3-flash": "",
-          "kimi-k3": "",
           "glm-5.2": "",
           "glm-5.1": "",
           "glm-5": "",
@@ -7267,7 +7213,6 @@
           "nemotron-3-ultra": "",
           "minimax-m3": "",
           "minimax-m2.7": "",
-          "kimi-for-coding": "",
           "glm-4.7": "",
           "glm-4.7-flash": "",
           "glm-4.6": "",
@@ -23702,7 +23647,6 @@
     {
       "family": "beam-1.0",
       "rows": [
-        "kilo-code",
         "freebuff",
         "vercel-ai-gateway"
       ],
@@ -24096,19 +24040,6 @@
       "rows": [
         "lg-exaone"
       ]
-    },
-    {
-      "family": "kimi-for-coding",
-      "rows": [
-        "aihubmix"
-      ]
-    },
-    {
-      "family": "kimi-k3",
-      "rows": [
-        "aihubmix"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3/"
     },
     {
       "family": "laguna-s-2.1",
@@ -24619,6 +24550,11 @@
       "family": "k2-horizon-375b-a23b",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/k2-horizon-375b-a23b/"
+    },
+    {
+      "family": "kimi-k3",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3/"
     },
     {
       "family": "kimi-k3.1-pro",

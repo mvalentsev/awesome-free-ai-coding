@@ -135,9 +135,9 @@ model_list:
     api_key: os.environ/OPENROUTER_API_KEY
     use_chat_completions_api: true
     max_tokens: 8192
-- model_name: openrouter-free/meta/muse-ember-1.1:free
+- model_name: openrouter-free/z-ai/glm-5.3:free
   litellm_params:
-    model: openai/meta/muse-ember-1.1:free
+    model: openai/z-ai/glm-5.3:free
     api_base: https://openrouter.ai/api/v1
     api_key: os.environ/OPENROUTER_API_KEY
     use_chat_completions_api: true
@@ -249,18 +249,6 @@ model_list:
     api_base: https://aihubmix.com/v1
     api_key: os.environ/AIHUBMIX_API_KEY
     use_chat_completions_api: true
-- model_name: aihubmix/coding-kimi-k3-free
-  litellm_params:
-    model: openai/coding-kimi-k3-free
-    api_base: https://aihubmix.com/v1
-    api_key: os.environ/AIHUBMIX_API_KEY
-    use_chat_completions_api: true
-- model_name: aihubmix/kimi-for-coding-free
-  litellm_params:
-    model: openai/kimi-for-coding-free
-    api_base: https://aihubmix.com/v1
-    api_key: os.environ/AIHUBMIX_API_KEY
-    use_chat_completions_api: true
 - model_name: aihubmix/north-mini-code-free
   litellm_params:
     model: openai/north-mini-code-free
@@ -369,12 +357,6 @@ model_list:
     api_base: https://aihubmix.com/v1
     api_key: os.environ/AIHUBMIX_API_KEY
     use_chat_completions_api: true
-- model_name: aihubmix/k2.6-code-preview-free
-  litellm_params:
-    model: openai/k2.6-code-preview-free
-    api_base: https://aihubmix.com/v1
-    api_key: os.environ/AIHUBMIX_API_KEY
-    use_chat_completions_api: true
 - model_name: aihubmix/lfm-2.5-2.6b-free
   litellm_params:
     model: openai/lfm-2.5-2.6b-free
@@ -459,9 +441,9 @@ model_list:
     api_base: https://aihubmix.com/v1
     api_key: os.environ/AIHUBMIX_API_KEY
     use_chat_completions_api: true
-- model_name: aihubmix/muse-ember-1.1-free
+- model_name: aihubmix/glm-5.3-free
   litellm_params:
-    model: openai/muse-ember-1.1-free
+    model: openai/glm-5.3-free
     api_base: https://aihubmix.com/v1
     api_key: os.environ/AIHUBMIX_API_KEY
     use_chat_completions_api: true

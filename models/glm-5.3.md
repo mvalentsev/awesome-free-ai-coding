@@ -3,7 +3,7 @@ layout: default
 title: 'glm-5.3 free: 3 providers, limits and ids, provider probes 2026-12-14'
 description: glm-5.3 is served free by AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international) and ZCode (Z.ai). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-5.3/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-17
 crumb: glm-5.3
 ---
 
@@ -36,7 +36,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 - Key: `AIHUBMIX_API_KEY` — get one at <https://console.aihubmix.com/workspaces/default/keys>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://aihubmix.com`
 - Codex CLI: [`configs/codex/aihubmix.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/aihubmix.config.toml) — copy it to `~/.codex/`, then `codex -p aihubmix -m coding-glm-5.3-free`; set up on the lane by the vendor's own page, <https://docs.aihubmix.com/en/api/Codex-CLI>: "Connect AIHubMix in Codex (CLI and desktop app)"
-- Callable ids: `coding-glm-5.3-free`
+- Callable ids: `coding-glm-5.3-free`, `glm-5.3-free`
 
 ### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
 
