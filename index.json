@@ -12072,8 +12072,8 @@
         "https://docs.vlm.run/gateway/introduction"
       ],
       "card_required": false,
-      "offering": "OpenAI-compatible gateway whose GPU-served vision and language models accept anonymous callers — no signup or key — in beta",
-      "limits": "Anonymous lane: 10 requests/minute; 30 requests/hour; 100 requests/day per IP\n\nGPU-served models are public and anonymous; frontier models require paid access. All three IP windows apply together and are shared by callers behind the same NAT or proxy. The gateway is beta; anonymous access is intended for evaluation. The operator is Autonomi AI Inc.; its terms render in a browser.",
+      "offering": "OpenAI-compatible gateway with anonymous text and image chat in beta",
+      "limits": "Anonymous lane: 10 requests/minute; 30 requests/hour; 100 requests/day per IP\n\nAnonymous spend cap: $2/day per IP\n\nAnonymous access is for evaluation. Callers behind the same NAT or proxy share the request and spending limits. The spending window starts with the first charge. The request that crosses the cap completes. The next returns 429.",
       "quotas": [
         {
           "amount": 10.0,
@@ -12161,19 +12161,21 @@
             "active_class": ""
           },
           "reviewed_on": "2026-10-06"
+        },
+        {
+          "amount": 2.0,
+          "unit": "USD",
+          "period": "day",
+          "scope": "ip",
+          "label": "Anonymous spend cap",
+          "source": "https://docs.vlm.run/gateway/authentication",
+          "quote": "Anonymous calls also share a spend cap of $2.00 per client IP per day."
         }
       ],
       "free_part": "models",
       "models": [
         {
-          "family": "diffusiongemma"
-        },
-        {
           "family": "qwen3.5-0.8b"
-        },
-        {
-          "family": "qwen3.8-27b",
-          "aa_model": "qwen3-8-27b"
         }
       ],
       "api": {
@@ -12182,41 +12184,25 @@
         "auth": "none",
         "openai_compatible": true,
         "model_ids": [
-          "qwen/qwen3.8-27b",
-          "qwen/qwen3.5-0.8b",
-          "google/diffusiongemma-26b-a4b-it"
+          "qwen/qwen3.5-0.8b"
         ],
-        "model_limits": {
-          "qwen/qwen3.8-27b": {
-            "context_tokens": 168000,
-            "output_tokens": 32000,
-            "source": "https://gateway.vlm.run/v1/openai/models"
-          }
-        },
-        "opencode_output_tokens": {
-          "qwen/qwen3.8-27b": 4096
-        },
         "refuses_bearer": true,
-        "note": "Omit Authorization; generic bearer tokens return 401. The OpenCode profile uses the catalog context/output limits and a separate request budget for qwen/qwen3.8-27b. Only that ID advertises tool support; the other listed IDs are ordinary-chat choices.",
-        "notice": {
-          "since": "2026-11-05",
-          "text": "Anonymous requests to `qwen/qwen3.8-27b`, the listed tool-capable model, currently return HTTP 401 asking for an API key. Its anonymous coding-agent connection is unavailable in the current checks; the other listed IDs are ordinary-chat choices.",
-          "url": "https://docs.vlm.run/gateway/authentication"
-        }
+        "note": "Omit Authorization. Use this model for ordinary chat. It does not advertise tool support. Qwen3.8 and DiffusionGemma currently require an organization with a payment method for Chat Completions."
       },
       "border": {
         "left_out": [],
-        "on": "2026-09-26",
-        "source": "https://vlm.run/terms-of-service",
+        "on": "2026-12-17",
+        "source": "https://app.termly.io/api/v1/consumer/policies/ea52e83a-a1da-44ad-8cd4-7bb69329df71/content",
         "quote": "",
-        "read": "page",
+        "read": "none",
         "also_named": []
       },
       "probe": {
         "type": "page-keywords",
         "endpoint": "https://docs.vlm.run/gateway/models",
         "keywords": [
-          "qwen/qwen3.8-27b"
+          "qwen/qwen3.5-0.8b",
+          "Both work without a credit card."
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -12233,22 +12219,16 @@
       "search": {
         "name": "VLM Run Gateway",
         "models": [
-          "qwen3.8-27b",
-          "diffusiongemma",
           "qwen3.5-0.8b"
         ],
         "ids": [
-          "qwen/qwen3.8-27b",
-          "qwen/qwen3.5-0.8b",
-          "google/diffusiongemma-26b-a4b-it"
+          "qwen/qwen3.5-0.8b"
         ],
-        "what": "OpenAI-compatible gateway whose GPU-served vision and language models accept anonymous callers — no signup or key — in beta",
-        "limits": "Anonymous lane: 10 requests/minute; 30 requests/hour; 100 requests/day per IP\n\nGPU-served models are public and anonymous; frontier models require paid access. All three IP windows apply together and are shared by callers behind the same NAT or proxy. The gateway is beta; anonymous access is intended for evaluation. The operator is Autonomi AI Inc.; its terms render in a browser.",
+        "what": "OpenAI-compatible gateway with anonymous text and image chat in beta",
+        "limits": "Anonymous lane: 10 requests/minute; 30 requests/hour; 100 requests/day per IP\n\nAnonymous spend cap: $2/day per IP\n\nAnonymous access is for evaluation. Callers behind the same NAT or proxy share the request and spending limits. The spending window starts with the first charge. The request that crosses the cap completes. The next returns 429.",
         "why": "",
         "access": "",
         "modelAccess": {
-          "qwen3.8-27b": "",
-          "diffusiongemma": "",
           "qwen3.5-0.8b": ""
         },
         "section": {
@@ -23682,13 +23662,6 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1017/"
     },
     {
-      "family": "diffusiongemma",
-      "rows": [
-        "vlm-run-gateway"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/diffusiongemma/"
-    },
-    {
       "family": "dots-3-note",
       "rows": [
         "aihubmix"
@@ -24294,7 +24267,6 @@
         "llmtr",
         "alibaba-model-studio",
         "regolo",
-        "vlm-run-gateway",
         "amd-token-factory",
         "destiny",
         "ovh-ai-endpoints",
@@ -24413,6 +24385,11 @@
       "family": "claude-sonnet-4.6",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-sonnet-4.6/"
+    },
+    {
+      "family": "diffusiongemma",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/diffusiongemma/"
     },
     {
       "family": "gemini-3.5-flash",

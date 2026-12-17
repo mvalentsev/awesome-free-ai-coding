@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'diffusiongemma free: 1 provider, limits and ids, provider probes 2026-12-17'
-description: diffusiongemma is served free by VLM Run Gateway. It asks for no card; it answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'diffusiongemma free: no current listing, last listed 2026-12-17'
+description: No row currently lists diffusiongemma under Free models. The list carried it at VLM Run Gateway, NVIDIA NIM (build.nvidia.com) and FreeInference (Harvard SEAS) until 2026-12-17. Each row's page gives its current offer.
 permalink: /models/diffusiongemma/
 last_modified_at: 2026-12-17
 crumb: diffusiongemma
@@ -9,37 +9,15 @@ crumb: diffusiongemma
 
 {% raw %}
 
-# Where diffusiongemma is free
+# diffusiongemma: no current free listing
 
-**One row on the list serves `diffusiongemma` free:** VLM Run Gateway. It asks for no card; it answers with no account at all. The provider's last scheduled probe was on 2026-12-17; its offer is rechecked twice a week.
+**No row currently lists `diffusiongemma` under Free models.** The list carried it at VLM Run Gateway, NVIDIA NIM (build.nvidia.com) and FreeInference (Harvard SEAS) until 2026-12-17. Each row's page says what it offers now.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
-## Who serves it free
+## Rows that listed it
 
-### [VLM Run Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vlm-run-gateway/)
-
-🔌 LLM APIs with free tier · no card · last probe 2026-12-17 · listed since 2026-10-09
-
-OpenAI-compatible gateway whose GPU-served vision and language models accept anonymous callers — no signup or key — in beta
-
-> ⚠️ **Does not work as published since [2026-11-05](https://docs.vlm.run/gateway/authentication).** Anonymous requests to `qwen/qwen3.8-27b`, the listed tool-capable model, currently return HTTP 401 asking for an API key. Its anonymous coding-agent connection is unavailable in the current checks; the other listed IDs are ordinary-chat choices.
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Anonymous lane: 10 requests/minute; 30 requests/hour; 100 requests/day per IP
-
-GPU-served models are public and anonymous; frontier models require paid access. All three IP windows apply together and are shared by callers behind the same NAT or proxy. The gateway is beta; anonymous access is intended for evaluation. The operator is Autonomi AI Inc.; its terms render in a browser.
-
-</details>
-
-- Base URL: `https://gateway.vlm.run/v1/openai`
-- Key: none — the lane is anonymous
-- Callable ids: `google/diffusiongemma-26b-a4b-it`
-
-## Rows that listed it before
-
+- [VLM Run Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vlm-run-gateway/) — listed 2026-10-09 to 2026-12-17
 - [NVIDIA NIM (build.nvidia.com)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/) — listed 2026-09-24 to 2026-12-13
 - [FreeInference (Harvard SEAS)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/) — listed 2026-09-24 to 2026-10-26
 

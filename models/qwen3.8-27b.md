@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'qwen3.8-27b free: 9 providers, limits and ids, provider probes 2026-12-17'
-description: qwen3.8-27b is served free by Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, VLM Run Gateway, AMD Radeon Cloud Token Factory, Destiny, OVHcloud AI Endpoints and AnyAPI. None asks for a card; VLM Run Gateway and OVHcloud AI Endpoints answer with no account at all…
+title: 'qwen3.8-27b free: 8 providers, limits and ids, provider probes 2026-12-17'
+description: qwen3.8-27b is served free by Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, AMD Radeon Cloud Token Factory, Destiny, OVHcloud AI Endpoints and AnyAPI. None asks for a card; OVHcloud AI Endpoints answers with no account at all. Each one's limits in the vendor's…
 permalink: /models/qwen3.8-27b/
 last_modified_at: 2026-12-17
 crumb: qwen3.8-27b
@@ -11,7 +11,7 @@ crumb: qwen3.8-27b
 
 # Where qwen3.8-27b is free
 
-**9 rows on the list serve `qwen3.8-27b` free:** Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, VLM Run Gateway, AMD Radeon Cloud Token Factory, Destiny, OVHcloud AI Endpoints and AnyAPI. None asks for a card; VLM Run Gateway and OVHcloud AI Endpoints answer with no account at all. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
+**8 rows on the list serve `qwen3.8-27b` free:** Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, AMD Radeon Cloud Token Factory, Destiny, OVHcloud AI Endpoints and AnyAPI. None asks for a card; OVHcloud AI Endpoints answers with no account at all. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -99,27 +99,6 @@ EU (Italian) zero-retention inference; a month of full model access on a daily t
 - Callable ids: `qwen3.8-27b`
 - What you send is not used to train models ([the vendor's words](https://regolo.ai/faq/)).
 
-### [VLM Run Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vlm-run-gateway/)
-
-🔌 LLM APIs with free tier · no card · last probe 2026-12-17 · listed since 2026-09-17
-
-OpenAI-compatible gateway whose GPU-served vision and language models accept anonymous callers — no signup or key — in beta
-
-> ⚠️ **Does not work as published since [2026-11-05](https://docs.vlm.run/gateway/authentication).** Anonymous requests to `qwen/qwen3.8-27b`, the listed tool-capable model, currently return HTTP 401 asking for an API key. Its anonymous coding-agent connection is unavailable in the current checks; the other listed IDs are ordinary-chat choices.
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Anonymous lane: 10 requests/minute; 30 requests/hour; 100 requests/day per IP
-
-GPU-served models are public and anonymous; frontier models require paid access. All three IP windows apply together and are shared by callers behind the same NAT or proxy. The gateway is beta; anonymous access is intended for evaluation. The operator is Autonomi AI Inc.; its terms render in a browser.
-
-</details>
-
-- Base URL: `https://gateway.vlm.run/v1/openai`
-- Key: none — the lane is anonymous
-- Callable ids: `qwen/qwen3.8-27b`
-
 ### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
 
 🔌 LLM APIs with free tier · no card · last probe 2026-12-17 · listed since 2026-12-02
@@ -203,6 +182,7 @@ AnyTokens are internal billing units, not model tokens. The daily wallet does no
 
 ## Rows that listed it before
 
+- [VLM Run Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vlm-run-gateway/) — listed 2026-09-17 to 2026-12-17
 - [Hetzner Inference API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/hetzner-inference/) — listed 2026-09-17 to 2026-12-08; the row itself is archived
 - [IteraCompute](https://mvalentsev.github.io/awesome-free-ai-coding/providers/iteracompute/) — listed 2026-10-21 to 2026-11-26
 - [LLM Tech](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtech/) — listed 2026-09-18 to 2026-11-01; the row itself is archived

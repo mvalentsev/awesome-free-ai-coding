@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-17T22:50:05Z</updated>
+  <updated>2026-12-17T23:19:57Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/vlm-run-gateway/20261217T231957Z</id>
+    <title>Free models changed: VLM Run Gateway</title>
+    <link rel="alternate" href="https://vlm.run"/>
+    <updated>2026-12-17T23:19:57Z</updated>
+    <summary type="text">dropped diffusiongemma, qwen3.8-27b · free models: qwen3.5-0.8b</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/orcarouter/20261217T225005Z</id>
     <title>Free models changed: OrcaRouter (free models)</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://www.jetbrains.com/ai/"/>
     <updated>2026-12-07T22:17:32Z</updated>
     <summary type="text">AI Free in eligible JetBrains IDEs, with code completion and a recurring cloud AI allowance. · free models: mellum</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/restored/pollinations/20261207T221732Z</id>
-    <title>Restored: Pollinations.AI</title>
-    <link rel="alternate" href="https://pollinations.ai"/>
-    <updated>2026-12-07T22:17:32Z</updated>
-    <summary type="text">Classic OpenAI-compatible text API with an anonymous, rate-limited route.</summary>
   </entry>
 </feed>

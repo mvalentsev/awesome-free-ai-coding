@@ -6998,12 +6998,10 @@ entries:
   - https://docs.vlm.run/gateway/models
   - https://docs.vlm.run/gateway/introduction
   card_required: false
-  offering: OpenAI-compatible gateway whose GPU-served vision and language models
-    accept anonymous callers — no signup or key — in beta
-  limits: GPU-served models are public and anonymous; frontier models require paid
-    access. All three IP windows apply together and are shared by callers behind the
-    same NAT or proxy. The gateway is beta; anonymous access is intended for evaluation.
-    The operator is Autonomi AI Inc.; its terms render in a browser.
+  offering: OpenAI-compatible gateway with anonymous text and image chat in beta
+  limits: Anonymous access is for evaluation. Callers behind the same NAT or proxy
+    share the request and spending limits. The spending window starts with the first
+    charge. The request that crosses the cap completes. The next returns 429.
   quotas:
   - amount: 10.0
     unit: requests
@@ -7077,11 +7075,15 @@ entries:
       active_tab: ''
       active_class: ''
     reviewed_on: '2026-10-06'
+  - amount_from_quote: true
+    unit: USD
+    period: day
+    scope: ip
+    label: Anonymous spend cap
+    source: https://docs.vlm.run/gateway/authentication
+    quote: Anonymous calls also share a spend cap of $2.00 per client IP per day.
   free_part: models
   models:
-  - family: qwen3.8-27b
-    aa_model: qwen3-8-27b
-  - family: diffusiongemma
   - family: qwen3.5-0.8b
   api:
     base_url: https://gateway.vlm.run/v1/openai
@@ -7089,36 +7091,22 @@ entries:
     auth: none
     openai_compatible: true
     model_ids:
-    - qwen/qwen3.8-27b
     - qwen/qwen3.5-0.8b
-    - google/diffusiongemma-26b-a4b-it
-    model_limits:
-      qwen/qwen3.8-27b:
-        context_tokens: 168000
-        output_tokens: 32000
-    opencode_output_tokens:
-      qwen/qwen3.8-27b: 4096
     refuses_bearer: true
-    note: Omit Authorization; generic bearer tokens return 401. The OpenCode profile
-      uses the catalog context/output limits and a separate request budget for qwen/qwen3.8-27b.
-      Only that ID advertises tool support; the other listed IDs are ordinary-chat
-      choices.
-    notice:
-      since: '2026-11-05'
-      text: Anonymous requests to `qwen/qwen3.8-27b`, the listed tool-capable model,
-        currently return HTTP 401 asking for an API key. Its anonymous coding-agent
-        connection is unavailable in the current checks; the other listed IDs are
-        ordinary-chat choices.
-      url: https://docs.vlm.run/gateway/authentication
+    note: Omit Authorization. Use this model for ordinary chat. It does not advertise
+      tool support. Qwen3.8 and DiffusionGemma currently require an organization with
+      a payment method for Chat Completions.
   border:
     left_out: []
-    'on': '2026-09-26'
-    source: https://vlm.run/terms-of-service
+    'on': '2026-12-17'
+    source: https://app.termly.io/api/v1/consumer/policies/ea52e83a-a1da-44ad-8cd4-7bb69329df71/content
+    read: none
   probe:
     type: page-keywords
     endpoint: https://docs.vlm.run/gateway/models
     keywords:
-    - qwen/qwen3.8-27b
+    - qwen/qwen3.5-0.8b
+    - Both work without a credit card.
     free_marker: ''
     require_zero_price: false
     catalog: https://gateway.vlm.run/v1/openai/models

@@ -687,22 +687,8 @@
         "baseURL": "https://gateway.vlm.run/v1/openai"
       },
       "models": {
-        "qwen/qwen3.8-27b": {
-          "name": "qwen/qwen3.8-27b",
-          "limit": {
-            "context": 168000,
-            "output": 32000
-          },
-          "options": {
-            "max_completion_tokens": 4096,
-            "max_tokens": 4096
-          }
-        },
         "qwen/qwen3.5-0.8b": {
           "name": "qwen/qwen3.5-0.8b"
-        },
-        "google/diffusiongemma-26b-a4b-it": {
-          "name": "google/diffusiongemma-26b-a4b-it"
         }
       }
     },
