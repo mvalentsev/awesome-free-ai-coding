@@ -1373,24 +1373,6 @@ model_list:
   model_info:
     access: free until 2026-12-31 23:59+08:00
     source: https://www.qiniu.com/ai/free-models/conatus-2026
-- model_name: logfare/deepseek-v4.1-flash
-  litellm_params:
-    model: openai/deepseek-v4.1-flash
-    api_base: https://logfare.ai/v1
-    api_key: os.environ/LOGFARE_API_KEY
-    use_chat_completions_api: true
-- model_name: logfare/qwen-3.8-27b
-  litellm_params:
-    model: openai/qwen-3.8-27b
-    api_base: https://logfare.ai/v1
-    api_key: os.environ/LOGFARE_API_KEY
-    use_chat_completions_api: true
-- model_name: logfare/amazon/ergo-1.0
-  litellm_params:
-    model: openai/amazon/ergo-1.0
-    api_base: https://logfare.ai/v1
-    api_key: os.environ/LOGFARE_API_KEY
-    use_chat_completions_api: true
 - model_name: routerplex/deepseek-v4-flash
   litellm_params:
     model: openai/deepseek-v4-flash

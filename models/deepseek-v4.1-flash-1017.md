@@ -3,7 +3,7 @@ layout: default
 title: 'deepseek-v4.1-flash-1017 free: 3 providers, limits and ids, provider probes 2026-12-14'
 description: deepseek-v4.1-flash-1017 is served free by Freebuff, AMD Radeon Cloud Token Factory and cheapllm.shop. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4.1-flash-1017/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-17
 crumb: deepseek-v4.1-flash-1017
 ---
 
@@ -88,7 +88,7 @@ Email registration and an API key are required. All keys and signed-in chat shar
 - [`deepseek-v4-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/) — free at Alibaba Cloud Model Studio (DashScope, international)
 - [`deepseek-v3.2`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v3.2/) — free at Kiro
 - [`deepseek-v4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/) — free at Alibaba Cloud Model Studio (DashScope, international), BazaarLink, AtomCode, FreeInference (Harvard SEAS) and OrcaRouter (free models)
-- [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) — free at opencode, Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), Logfare (Standard models), OrcaRouter (free models) and BeatAPI (free models)
+- [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) — free at opencode, Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath), OrcaRouter (free models) and BeatAPI (free models)
 
 ---
 

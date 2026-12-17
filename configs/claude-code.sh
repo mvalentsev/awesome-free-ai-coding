@@ -237,20 +237,6 @@ claude-fireworks-ai() {
   claude "$@"
 }
 
-# ── Logfare (Standard models) · get a key: https://logfare.ai/register
-#    callable ids: deepseek-v4.1-flash, qwen-3.8-27b, amazon/ergo-1.0
-claude-logfare() {
-  if [ -z "${LOGFARE_API_KEY:-}" ]; then
-    echo "claude-logfare: set LOGFARE_API_KEY first (configs/free-llm.env.example)" >&2
-    return 1
-  fi
-  ANTHROPIC_BASE_URL="https://logfare.ai" \
-  ANTHROPIC_AUTH_TOKEN="$LOGFARE_API_KEY" \
-  ANTHROPIC_API_KEY="" \
-  ANTHROPIC_MODEL="deepseek-v4.1-flash" \
-  claude "$@"
-}
-
 # ── RouterPlex · get a key: https://routerplex.com/sign-up
 #    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/routerplex/
 #    callable ids: deepseek-v4-flash, glm-5.3-flash, claude-sonnet-4-6

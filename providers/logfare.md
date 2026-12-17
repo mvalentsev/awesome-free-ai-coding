@@ -1,23 +1,23 @@
 ---
 layout: default
-title: 'Logfare (Standard models) free tier: limits, free models, verified 2026-12-14'
+title: 'Logfare (Standard models) free tier (archived): what it offered, and why it left the list'
 description: 'Free OpenAI-compatible model gateway operated by Solexsis Research LLC, with a Standard tier and optional data-consent tiers. Free models: deepseek-v4.1-flash. One account per person; Discord verification and continued server membership are required. New-account limits apply for the first 24…'
 permalink: /providers/logfare/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-17
 crumb: Logfare (Standard models)
 ---
 
 {% raw %}
 
-# Logfare (Standard models) free tier
+# Logfare (Standard models) free tier (archived)
 
-🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-14 · [logfare.ai](https://logfare.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · **archived** — vendor-announced shutdown on 2026-12-17 · [logfare.ai](https://logfare.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
-## What you get
+## What it offered
 
 Free OpenAI-compatible model gateway operated by Solexsis Research LLC, with a Standard tier and optional data-consent tiers
 
-## Free models
+## Free models it listed
 
 [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/)
 
@@ -37,31 +37,6 @@ One account per person; Discord verification and continued server membership are
 
 The vendor announced a shutdown on 2026-12-17.
 
-## Where it is offered
-
-The vendor names no country it keeps the offer from ([source](https://logfare.ai/tos), read 2026-11-11).
-
-## What happens to what you send
-
-What you send may be used to train or improve models. In the vendor's words: “If — and only if — you opt in at /consent, your post-scrub request and response content may also be used to train and fine-tune the models we operate.” ([source](https://logfare.ai/privacy)).
-
-## Connect
-
-- Base URL: `https://logfare.ai/v1`
-- Key: `LOGFARE_API_KEY` — get one at <https://logfare.ai/register>
-- Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://logfare.ai`
-- Callable ids: `deepseek-v4.1-flash`, `amazon/ergo-1.0`, `qwen-3.8-27b`
-- Note: Register, link Discord and keep server membership. The listed IDs have an active Standard route with tools. Chat and streaming use /chat/completions. Messages use /v1/messages. Premium and Pro require separate data consents.
-
-Try it from your terminal with your key in `LOGFARE_API_KEY` — it goes from your machine to the vendor and nowhere else:
-
-```sh
-curl -s https://logfare.ai/v1/chat/completions \
-  -H "Authorization: Bearer $LOGFARE_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{"model":"deepseek-v4.1-flash","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
-```
-
 ## Evidence
 
 - Probe: the page at <https://logfare.ai/docs>, anchored on `There are three tiers, and every one is free`, `New accounts use the new-account budget for their first 24 hours`; ids and model names checked in <https://logfare.ai/v1/models>
@@ -76,11 +51,12 @@ curl -s https://logfare.ai/v1/chat/completions \
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-17` — Archived: vendor-announced shutdown on 2026-12-17
 - `2026-12-11` — Free models changed: added deepseek-v4.1-flash
 - `2026-11-11` — Added: Free OpenAI-compatible model gateway operated by Solexsis Research LLC, with a Standard tier and optional data-consent tiers
 
 ---
 
-Generated from `registry.yaml` and re-verified twice a week; the full list, the Atom feed and the machinery are at <https://github.com/mvalentsev/awesome-free-ai-coding>.
+Generated from `registry.yaml`. No probe reads this row any more — it left the list for good unless a reviewer brings it back; the full list, the Atom feed and the machinery are at <https://github.com/mvalentsev/awesome-free-ai-coding>.
 
 {% endraw %}

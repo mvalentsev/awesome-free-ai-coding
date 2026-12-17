@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-16T10:02:56Z</updated>
+  <updated>2026-12-17T00:53:34Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/logfare/20261217T005334Z</id>
+    <title>Archived: Logfare (Standard models)</title>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/logfare/"/>
+    <updated>2026-12-17T00:53:34Z</updated>
+    <summary type="text">vendor-announced shutdown on 2026-12-17</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/amd-token-factory/20261216T100256Z</id>
     <title>Free models changed: AMD Radeon Cloud Token Factory</title>
@@ -136,7 +143,7 @@
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/logfare/20261211T225659Z</id>
     <title>Free models changed: Logfare (Standard models)</title>
-    <link rel="alternate" href="https://logfare.ai"/>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/logfare/"/>
     <updated>2026-12-11T22:56:59Z</updated>
     <summary type="text">added deepseek-v4.1-flash · free models: deepseek-v4.1-flash</summary>
   </entry>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://heydeer.ai/"/>
     <updated>2026-12-07T13:39:56Z</updated>
     <summary type="text">AI reviews of GitHub pull requests and local Git changes with bundled Free workspace credits, including private repositories.</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/thegitai/20261207T133956Z</id>
-    <title>Added: TheGitAI</title>
-    <link rel="alternate" href="https://thegit.ai"/>
-    <updated>2026-12-07T13:39:56Z</updated>
-    <summary type="text">Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.</summary>
   </entry>
 </feed>
