@@ -11878,83 +11878,29 @@ entries:
   - https://cheapllm.shop/v1/models
   - https://cheapllm.shop/privacy
   card_required: false
-  offering: OpenAI- and Anthropic-compatible model API with a permanent Free allowance
-  limits: Email registration and an API key are required. All keys and signed-in chat
-    share the account allowance. Beyond it, paid use draws on purchased priority credit.
-    Free requests are for personal use and may not be resold or proxied for other
-    users. Busy requests can return 503 with Retry-After. The operator says API prompts
-    and answers are not stored. Request metadata and signed-in chat history are retained.
+  offering: Model API with free Chat Completions and Messages for personal use
+  limits: Register by email and create an API key. Free requests need no credit. Do
+    not resell or proxy free access. The operator retains request metadata and signed-in
+    chat history.
   quotas:
   - amount_from_quote: true
-    unit: input tokens
-    period: hour
-    rolling: true
-    scope: account-model
-    label: Current allowance
-    quote: 25,000 input and 2,000 output tokens per hour
-    value_phrase: 25,000 input
-    period_quote: tokens per hour
-    model_ids:
-    - deepseek-v4.1-flash-1017
-    reviewed_on: '2026-12-11'
-  - amount_from_quote: true
-    unit: output tokens
-    period: hour
-    rolling: true
-    scope: account-model
-    label: Current allowance
-    quote: 25,000 input and 2,000 output tokens per hour
-    value_phrase: 2,000 output tokens
-    period_quote: tokens per hour
-    model_ids:
-    - deepseek-v4.1-flash-1017
-    reviewed_on: '2026-12-11'
-  - amount_from_quote: true
-    unit: input tokens
-    period: hour
-    rolling: true
-    scope: account-model
-    label: Guaranteed minimum
-    source: https://cheapllm.shop/terms
-    quote: at least 5,000 input tokens and 1,000 output tokens per hour
-    value_phrase: 5,000 input tokens
-    period_quote: tokens per hour
-    model_ids:
-    - deepseek-v4.1-flash-1017
-    reviewed_on: '2026-12-11'
-  - amount_from_quote: true
-    unit: output tokens
-    period: hour
-    rolling: true
-    scope: account-model
-    label: Guaranteed minimum
-    source: https://cheapllm.shop/terms
-    quote: at least 5,000 input tokens and 1,000 output tokens per hour
-    value_phrase: 1,000 output tokens
-    period_quote: tokens per hour
-    model_ids:
-    - deepseek-v4.1-flash-1017
-    reviewed_on: '2026-12-11'
+    unit: requests
+    period: concurrent
+    scope: account
+    label: Free requests
+    quote: Up to 4 requests at once per account
   free_part: models
-  models:
-  - family: deepseek-v4.1-flash-1017
-    aa_auto: false
+  models: []
   api:
     base_url: https://cheapllm.shop/v1
     key_url: https://cheapllm.shop/signup
     auth: api-key
     openai_compatible: true
     model_ids:
-    - deepseek-v4.1-flash-1017
     - qwen4-35b-a3b
     anthropic_base_url: https://cheapllm.shop
-    codex:
-      source: https://cheapllm.shop/docs
-      quote: Tools built for the OpenAI Responses API (Codex CLI, recent OpenAI SDK
-        code) can call POST /v1/responses
-    note: Use the exact model ID with your account key. DeepSeek supports all listed
-      endpoints. Qwen supports Chat Completions and Messages without an hourly token
-      limit. Choose DeepSeek for Responses and Codex CLI. Responses is stateless.
+    note: Use the exact Qwen ID for Chat Completions or Messages. DeepSeek requires
+      credit. The free model does not support the native Responses endpoint.
   border:
     left_out: []
     'on': '2026-11-10'
@@ -11964,9 +11910,7 @@ entries:
     type: page-keywords
     endpoint: https://cheapllm.shop/docs
     keywords:
-    - permanent free tier
-    - per account over a rolling hour
-    - qwen4-35b-a3b is free with no hourly limit
+    - qwen4-35b-a3b is free with no hourly limit and needs no credit
     free_marker: ''
     require_zero_price: false
     catalog: https://cheapllm.shop/v1/models

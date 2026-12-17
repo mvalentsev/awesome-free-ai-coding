@@ -822,9 +822,6 @@
         "apiKey": "{env:CHEAPLLM_SHOP_API_KEY}"
       },
       "models": {
-        "deepseek-v4.1-flash-1017": {
-          "name": "deepseek-v4.1-flash-1017"
-        },
         "qwen4-35b-a3b": {
           "name": "qwen4-35b-a3b"
         }

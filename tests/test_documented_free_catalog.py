@@ -9,28 +9,26 @@ import pytest
 from freetier_radar.prober import ProbeStatus, probe_entry
 
 
-@pytest.mark.parametrize('current_input,minimum_input,expected', [
-    (25000, 5000, ProbeStatus.PASS),
-    (20000, 5000, ProbeStatus.STALE_IDS),
-    (25000, 4000, ProbeStatus.STALE_IDS),
+@pytest.mark.parametrize('access,slots,expected', [
+    ('free', 4, ProbeStatus.PASS),
+    ('paid', 4, ProbeStatus.FAIL),
+    ('free', 2, ProbeStatus.STALE_IDS),
 ])
-async def test_cheapllm_current_and_guaranteed_allowances_are_checked_independently(
-        registry_entry, current_input, minimum_input, expected):
-    # https://cheapllm.shop/docs and /terms, checked 2026-12-11.
+async def test_free_route_and_concurrency_check_docs_even_when_both_ids_exist(
+        registry_entry, access, slots, expected):
+    # https://cheapllm.shop/docs and /v1/models, checked 2026-12-17.
     entry = registry_entry('cheapllm-shop')
-    docs = f"""Free accounts get {current_input:,} input and 2,000 output tokens per hour on
-    deepseek-v4.1-flash-1017. qwen4-35b-a3b is free with no hourly limit.
-    Every account has a permanent free tier, per account over a rolling hour."""
-    terms = f"""Every account keeps a free tier on the main model of at least {minimum_input:,}
-    input tokens and 1,000 output tokens per hour, without a card."""
+    docs = f"""deepseek-v4.1-flash-1017 Credit only, no free tier
+    qwen4-35b-a3b is {access} with no hourly limit and needs no credit.
+    Up to {slots} requests at once per account"""
+
     def respond(request):
         if request.url.path == '/docs':
             return httpx.Response(200, text=docs)
-        if request.url.path == '/terms':
-            return httpx.Response(200, text=terms)
         if request.url.path == '/v1/models':
             return httpx.Response(200, json={'data': [{'id': mid} for mid in ('deepseek-v4.1-flash-1017', 'qwen4-35b-a3b')]})
         return httpx.Response(401)
+
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
         result = await probe_entry(client, entry, attempts=1, backoff=0)
     assert result.status is expected, result.detail

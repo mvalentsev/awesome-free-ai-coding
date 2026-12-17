@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-17T01:37:40Z</updated>
+  <updated>2026-12-17T22:15:01Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/cheapllm-shop/20261217T221501Z</id>
+    <title>Free models changed: cheapllm.shop</title>
+    <link rel="alternate" href="https://cheapllm.shop"/>
+    <updated>2026-12-17T22:15:01Z</updated>
+    <summary type="text">dropped deepseek-v4.1-flash-1017</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/aihubmix/20261217T013740Z</id>
     <title>Free models changed: AIHubMix (free models)</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://routerplex.com"/>
     <updated>2026-12-07T22:17:32Z</updated>
     <summary type="text">A one-time $1 of free credit on a prepaid reseller that bills its catalog at vendor list prices with 0% markup, no card — one key on both wires, OpenAI-compatible Chat Completions and an Anthropic Messages base Claude Code takes as it is</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/llmtr/20261207T215705Z</id>
-    <title>Free models changed: LLMTR</title>
-    <link rel="alternate" href="https://llmtr.com"/>
-    <updated>2026-12-07T21:57:05Z</updated>
-    <summary type="text">dropped mark-1x-27b · free models: nemotron-3-ultra, qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b, kimi-k3.1-pro, sage-s2.1-flash</summary>
   </entry>
 </feed>

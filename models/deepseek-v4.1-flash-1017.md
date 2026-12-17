@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'deepseek-v4.1-flash-1017 free: 3 providers, limits and ids, provider probes 2026-12-14 or later'
-description: deepseek-v4.1-flash-1017 is served free by Freebuff, AMD Radeon Cloud Token Factory and cheapllm.shop. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'deepseek-v4.1-flash-1017 free: 2 providers, limits and ids, provider probes 2026-12-17'
+description: deepseek-v4.1-flash-1017 is served free by Freebuff and AMD Radeon Cloud Token Factory. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4.1-flash-1017/
 last_modified_at: 2026-12-17
 crumb: deepseek-v4.1-flash-1017
@@ -11,7 +11,7 @@ crumb: deepseek-v4.1-flash-1017
 
 # Where deepseek-v4.1-flash-1017 is free
 
-**3 rows on the list serve `deepseek-v4.1-flash-1017` free:** Freebuff, AMD Radeon Cloud Token Factory and cheapllm.shop. None asks for a card. The providers' last scheduled probes were on 2026-12-14 or later; their offers are rechecked twice a week.
+**2 rows on the list serve `deepseek-v4.1-flash-1017` free:** Freebuff and AMD Radeon Cloud Token Factory. None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -66,22 +66,9 @@ China-site AMD AI Developer Program account and API key required. Registration a
 - Callable ids: `DeepSeek-V4.1-Flash`
 - What you send is not used to train models ([the vendor's words](https://amd-aim.github.io/radeon-cloud-docs/api/terms/)).
 
-### [cheapllm.shop](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/)
+## Rows that listed it before
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-14 · listed since 2026-11-24
-
-OpenAI- and Anthropic-compatible model API with a permanent Free allowance
-
-- Limits, in the vendor's words: Current allowance: 25,000 input tokens/rolling hour; 2,000 output tokens/rolling hour per account per model; for `deepseek-v4.1-flash-1017`
-
-Guaranteed minimum: 5,000 input tokens/rolling hour; 1,000 output tokens/rolling hour per account per model; for `deepseek-v4.1-flash-1017`
-
-Email registration and an API key are required. All keys and signed-in chat share the account allowance. Beyond it, paid use draws on purchased priority credit. Free requests are for personal use and may not be resold or proxied for other users. Busy requests can return 503 with Retry-After. The operator says API prompts and answers are not stored. Request metadata and signed-in chat history are retained.
-- Base URL: `https://cheapllm.shop/v1`
-- Key: `CHEAPLLM_SHOP_API_KEY` — get one at <https://cheapllm.shop/signup>
-- Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://cheapllm.shop`
-- Codex CLI: [`configs/codex/cheapllm-shop.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/cheapllm-shop.config.toml) — copy it to `~/.codex/`, then `codex -p cheapllm-shop`; set up on the lane by the vendor's own page, <https://cheapllm.shop/docs>: "Tools built for the OpenAI Responses API (Codex CLI, recent OpenAI SDK code) can call POST /v1/responses"
-- Callable ids: `deepseek-v4.1-flash-1017`
+- [cheapllm.shop](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/) — listed 2026-11-24 to 2026-12-17
 
 ## Related models
 
