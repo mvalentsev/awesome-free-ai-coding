@@ -10555,15 +10555,9 @@ entries:
     openai_compatible: true
     model_ids:
     - qwen/qwen3.8-27b:free
-    - z-ai/glm-5.3:free
-    - moonshotai/kimi-k3.1-pro:free
     - qwen/qwen4-35b-a3b-uncensored:free
     - deepseek/deepseek-v4.1-flash-1017:free
     free_since:
-    - ids:
-      - z-ai/glm-5.3:free
-      - moonshotai/kimi-k3.1-pro:free
-      'on': '2026-12-04'
     - id: qwen/qwen4-35b-a3b-uncensored:free
       'on': '2026-12-05'
     note: Use a key belonging to the team whose balance and allowance you intend to

@@ -3,7 +3,7 @@ layout: default
 title: 'Infron free tier: limits, free models, verified 2026-12-14'
 description: OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance. Free requests do not consume the required balance on your Personal or shared team. The team's daily allowance covers all of its Free model requests. New accounts start with no…
 permalink: /providers/infron/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-17
 crumb: Infron
 ---
 
@@ -39,7 +39,7 @@ What you send may be used to train or improve models unless you turn that off. I
 
 - Base URL: `https://llm.onerouter.pro/v1`
 - Key: `INFRON_API_KEY` — get one at <https://infron.ai/dashboard/apiKeys>
-- Callable ids: `deepseek/deepseek-v4.1-flash-1017:free`, `moonshotai/kimi-k3.1-pro:free`, `qwen/qwen3.8-27b:free`, `qwen/qwen4-35b-a3b-uncensored:free`, `z-ai/glm-5.3:free`
+- Callable ids: `deepseek/deepseek-v4.1-flash-1017:free`, `qwen/qwen3.8-27b:free`, `qwen/qwen4-35b-a3b-uncensored:free`
 - Note: Use a key belonging to the team whose balance and allowance you intend to use. Select the exact `:free` ID.
 
 Try it from your terminal with your key in `INFRON_API_KEY` — it goes from your machine to the vendor and nowhere else:

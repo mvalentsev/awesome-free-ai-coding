@@ -1089,12 +1089,6 @@
         "qwen/qwen3.8-27b:free": {
           "name": "qwen/qwen3.8-27b:free (requires a balance of at least $5)"
         },
-        "z-ai/glm-5.3:free": {
-          "name": "z-ai/glm-5.3:free (requires a balance of at least $5)"
-        },
-        "moonshotai/kimi-k3.1-pro:free": {
-          "name": "moonshotai/kimi-k3.1-pro:free (requires a balance of at least $5)"
-        },
         "qwen/qwen4-35b-a3b-uncensored:free": {
           "name": "qwen/qwen4-35b-a3b-uncensored:free (requires a balance of at least $5)"
         },

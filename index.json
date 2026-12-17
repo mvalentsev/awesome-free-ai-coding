@@ -17340,22 +17340,10 @@
         "openai_compatible": true,
         "model_ids": [
           "qwen/qwen3.8-27b:free",
-          "z-ai/glm-5.3:free",
-          "moonshotai/kimi-k3.1-pro:free",
           "qwen/qwen4-35b-a3b-uncensored:free",
           "deepseek/deepseek-v4.1-flash-1017:free"
         ],
         "free_since": [
-          {
-            "id": "z-ai/glm-5.3:free",
-            "on": "2026-12-04",
-            "source": "https://llm.onerouter.pro/v1/models"
-          },
-          {
-            "id": "moonshotai/kimi-k3.1-pro:free",
-            "on": "2026-12-04",
-            "source": "https://llm.onerouter.pro/v1/models"
-          },
           {
             "id": "qwen/qwen4-35b-a3b-uncensored:free",
             "on": "2026-12-05",
@@ -17397,8 +17385,6 @@
         "models": [],
         "ids": [
           "qwen/qwen3.8-27b:free",
-          "z-ai/glm-5.3:free",
-          "moonshotai/kimi-k3.1-pro:free",
           "qwen/qwen4-35b-a3b-uncensored:free",
           "deepseek/deepseek-v4.1-flash-1017:free"
         ],
@@ -17419,8 +17405,6 @@
         "models": {},
         "ids": {
           "qwen/qwen3.8-27b:free": "requires a balance of at least $5",
-          "z-ai/glm-5.3:free": "requires a balance of at least $5",
-          "moonshotai/kimi-k3.1-pro:free": "requires a balance of at least $5",
           "qwen/qwen4-35b-a3b-uncensored:free": "requires a balance of at least $5",
           "deepseek/deepseek-v4.1-flash-1017:free": "requires a balance of at least $5"
         }

@@ -1245,24 +1245,6 @@ model_list:
   model_info:
     access: requires a balance of at least $5
     source: https://infronai.gitbook.io/docs/overview/free-models
-- model_name: infron/z-ai/glm-5.3:free
-  litellm_params:
-    model: openai/z-ai/glm-5.3:free
-    api_base: https://llm.onerouter.pro/v1
-    api_key: os.environ/INFRON_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    access: requires a balance of at least $5
-    source: https://infronai.gitbook.io/docs/overview/free-models
-- model_name: infron/moonshotai/kimi-k3.1-pro:free
-  litellm_params:
-    model: openai/moonshotai/kimi-k3.1-pro:free
-    api_base: https://llm.onerouter.pro/v1
-    api_key: os.environ/INFRON_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    access: requires a balance of at least $5
-    source: https://infronai.gitbook.io/docs/overview/free-models
 - model_name: infron/qwen/qwen4-35b-a3b-uncensored:free
   litellm_params:
     model: openai/qwen/qwen4-35b-a3b-uncensored:free
