@@ -3,7 +3,7 @@ layout: default
 title: 'nemotron-3.5-super-vl-120b-a12b free: 7 providers, limits and ids, provider probes 2026-12-10 or later'
 description: nemotron-3.5-super-vl-120b-a12b is served free by opencode, OpenRouter (free models), Kilo Code, NVIDIA NIM (build.nvidia.com), Cline, AIHubMix (free models) and LLMTR. None asks for a card; Kilo Code answers with no account at all. Each one's limits in the vendor's words, the ids to call and the…
 permalink: /models/nemotron-3.5-super-vl-120b-a12b/
-last_modified_at: 2026-12-15
+last_modified_at: 2026-12-17
 crumb: nemotron-3.5-super-vl-120b-a12b
 ---
 
@@ -99,16 +99,16 @@ No card, but an API key requires an NVIDIA Developer Program account and phone v
 
 🤖 Coding agents & CLIs · no card · last probe 2026-12-14 · listed since 2026-10-29
 
-Open-source coding agent for VS Code, JetBrains, the terminal and Cline Desktop; signing in to its own Cline provider unlocks a rotating set of free models, each with a daily allowance, beside pay-as-you-go credits, the $9.99 ClinePass plan and BYOK
+Existing Cline accounts can use rotating free models in the coding agent for VS Code, JetBrains, the terminal and Cline Desktop. New account registration is closed.
 
 <details markdown="block">
 <summary>Provider-wide limits</summary>
 
 - Limits, in the vendor's words: Free model promotions: Daily usage allowance: amount not published per account per model
 
-Cloud Agents: 10 sessions at once; 50 sessions/day per account
+Choose a model marked Free in the Cline provider. Promotions exclude the Cline API. You can no longer start Cloud tasks. Free usage may improve model performance and quality. When sign-in and the hosted providers shut down, the open-source apps will still work with local models or your own provider key.
 
-Free promotions require a Cline account, with Google, GitHub or email signup and no card. The picker's free list rotates. Use these promotions in the IDE extensions, CLI or Cline Desktop; their free quotas do not cover the Cline API. Free usage may improve model performance and quality. For Cloud Agents in the browser, connect GitHub and pick a repository. ClineFree offers "free models you can use to try Cloud Agents without paying anything".
+The vendor announced a shutdown on 2027-01-15.
 
 </details>
 

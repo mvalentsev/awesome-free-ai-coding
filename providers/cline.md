@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Cline free tier: limits, free models, verified 2026-12-14'
-description: 'Open-source coding agent for VS Code, JetBrains, the terminal and Cline Desktop; signing in to its own Cline provider unlocks a rotating set of free models, each with a daily allowance, beside pay-as-you-go credits, the $9.99 ClinePass plan and BYOK. Free models: nemotron-3.5-super-vl-120b-a12b…'
+description: 'Existing Cline accounts can use rotating free models in the coding agent for VS Code, JetBrains, the terminal and Cline Desktop. New account registration is closed. Free models: nemotron-3.5-super-vl-120b-a12b, nemotron-3.5-lightning. Choose a model marked Free in the Cline provider. Promotions…'
 permalink: /providers/cline/
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-17
 crumb: Cline
 model_sort: true
 ---
@@ -16,7 +16,7 @@ model_sort: true
 
 ## What you get
 
-Open-source coding agent for VS Code, JetBrains, the terminal and Cline Desktop; signing in to its own Cline provider unlocks a rotating set of free models, each with a daily allowance, beside pay-as-you-go credits, the $9.99 ClinePass plan and BYOK
+Existing Cline accounts can use rotating free models in the coding agent for VS Code, JetBrains, the terminal and Cline Desktop. New account registration is closed.
 
 ## Free models
 
@@ -26,9 +26,9 @@ Open-source coding agent for VS Code, JetBrains, the terminal and Cline Desktop;
 
 Free model promotions: Daily usage allowance: amount not published per account per model
 
-Cloud Agents: 10 sessions at once; 50 sessions/day per account
+Choose a model marked Free in the Cline provider. Promotions exclude the Cline API. You can no longer start Cloud tasks. Free usage may improve model performance and quality. When sign-in and the hosted providers shut down, the open-source apps will still work with local models or your own provider key.
 
-Free promotions require a Cline account, with Google, GitHub or email signup and no card. The picker's free list rotates. Use these promotions in the IDE extensions, CLI or Cline Desktop; their free quotas do not cover the Cline API. Free usage may improve model performance and quality. For Cloud Agents in the browser, connect GitHub and pick a repository. ClineFree offers "free models you can use to try Cloud Agents without paying anything".
+The vendor announced a shutdown on 2027-01-15.
 
 ## Where it is offered
 
@@ -53,6 +53,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 - Source: <https://docs.cline.bot/usage/cloud-agents>
 - Source: <https://raw.githubusercontent.com/cline/cline/main/apps/cli/src/utils/cline-pass-errors.ts>
 - Source: <https://raw.githubusercontent.com/cline/cline/main/sdk/packages/llms/src/catalog/catalog.generated.ts>
+- Source: <https://docs.cline.bot/joining-replit>
 
 ## History
 
