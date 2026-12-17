@@ -2177,6 +2177,30 @@ def catalog_entry(*ids: str) -> Entry:
 PAGE_OK = "qwen3-coder on the free tier, no credit card"
 
 
+@respx.mock(assert_all_called=False)
+async def test_keyed_api_requires_one_explicit_free_list(respx_mock):
+    raw = catalog_entry('qwen3-coder').model_dump()
+    raw.update(free_part='models', models=[{'family': 'qwen3-coder'}])
+    raw['api']['openai_compatible'] = True
+    label = 'Available through the API at no charge.'
+    raw['probe'].update(catalog=None, authenticated_models=True, model_plan={'list_after': label})
+    entry = Entry.model_validate(raw)
+    pricing = respx_mock.get(entry.probe.endpoint)
+    respx_mock.get(entry.api.base_url + '/models').respond(401, json={'error': {'message': 'Missing API key'}})
+    offered = f'<p>{label}</p><ul><li><code>qwen3-coder</code></li></ul>'
+    paid = offered.replace(label, 'Paid models')
+    async with httpx.AsyncClient() as client:
+        for html, valid in [(offered, True), (offered.replace('qwen3-coder', 'other') + paid, False),
+                            (offered.replace('qwen3-coder', 'qwen3-coder-pro'), False),
+                            (f'<div title="{offered}"></div>', False),
+                            (f'<script>{offered}</script>', False),
+                            (offered * 2, False), ('<template>' + offered + '</template>', False),
+                            (offered.replace('</code>', '</code> (paid)'), False)]:
+            pricing.respond(200, html=f'<p>{PAGE_OK}</p>{html}')
+            result = await probe_entry(client, entry, attempts=1, backoff=0)
+            assert (result.status is ProbeStatus.PASS) == valid, (html, result)
+
+
 @pytest.mark.parametrize('status,body,expected', [
     (401, {'error': {'message': 'Missing API key'}}, ProbeStatus.PASS),
     (401, '<h1>Proxy login</h1>', ProbeStatus.INCONCLUSIVE),

@@ -404,6 +404,13 @@ class ModelPlanTable(BaseModel):
         return self
 
 
+class ModelPlanList(BaseModel):
+    """An explicit free API statement immediately preceding a list of IDs."""
+    model_config = ConfigDict(extra="forbid")
+    list_after: str = Field(pattern=r"^(?:Currently )?[Aa]vailable through the API at no charge\.$")
+    source: None = None
+
+
 class ModelTableExclusion(BaseModel):
     """A sourced, dated decision about an exact eligible table row."""
     model_config = ConfigDict(extra="forbid")
@@ -483,7 +490,7 @@ class Probe(BaseModel):
     keywords_in_actions: bool = Field(default=False, exclude_if=lambda v: not v)
     module_price_model: str | None = Field(default=None, min_length=1, exclude_if=lambda value: value is None)
     model_prices: ModelPriceTable | None = Field(default=None, exclude_if=lambda v: v is None)
-    model_plan: ModelPlanTable | None = Field(default=None, exclude_if=lambda v: v is None)
+    model_plan: ModelPlanTable | ModelPlanList | None = Field(default=None, exclude_if=lambda v: v is None)
     model_name_source: str | None = None
     model_exclusions: list[ModelTableExclusion] = Field(default_factory=list, exclude_if=lambda v: not v)
     model_cards: ModelCards | None = Field(default=None, exclude_if=lambda v: v is None)
@@ -3159,6 +3166,8 @@ def _row_payload(e: Entry) -> dict:
             del quota_payload["amount"]
         if quota.window_from_quote:
             quota_payload.pop("window", None)
+            if quota.request_interval() == (quota.value_phrase, quota.period_quote):
+                del quota_payload["value_phrase"], quota_payload["period_quote"]
         if quota.follow is None and quota.source == e.probe.quota_source(quota.read):
             del quota_payload["source"]
     if (plan := e.probe.model_plan) and plan.source == e.probe.endpoint and e.probe.follow is None:

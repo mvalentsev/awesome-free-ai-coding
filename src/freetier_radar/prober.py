@@ -24,6 +24,7 @@ from .source_urls import valid_source_url
 from .quotas import json_field
 
 from .models import (
+    ModelPlanList,
     utc_today,
     CHALLENGE_MARKERS, DEAD_MARKERS, OPENCODE_OUTPUT_FIELD,
     OPENCODE_LEGACY_OUTPUT_FIELD, Entry, Follow, ModelFamily, Probe, ProbeType,
@@ -2185,6 +2186,39 @@ def _table_models(body: str, headers: list[str], name_column: str,
             and all(row[i].casefold() == included_value.casefold() for i in values)]
 
 
+class _ModelList(HTMLParser):
+    """Read one paragraph and adjacent list. Extra prose can change eligibility."""
+
+    def __init__(self):
+        super().__init__()
+        self.tokens: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        self.tokens.append('<' + tag + '>' if not attrs else '<other>')
+
+    def handle_data(self, data):
+        if data.strip():
+            self.tokens.append(html.escape(data.strip()))
+
+    def handle_endtag(self, tag):
+        self.tokens.append('</' + tag + '>')
+
+    def models(self, label: str) -> list[str]:
+        tokens = self.tokens
+        starts = [i + 3 for i, token in enumerate(tokens)
+                  if token == '<p>' and tokens[i+1:i+3] == [label, '</p>']]
+        if len(starts) != 1 or tokens[starts[0]:starts[0]+1] != ['<ul>']:
+            return []
+        i = starts[0] + 1
+        ids = []
+        while tokens[i:i+2] == ['<li>', '<code>']:
+            if tokens[i+3:i+5] != ['</code>', '</li>'] or not re.fullmatch(r'[\w./:-]+', tokens[i+2]):
+                return []
+            ids.append(tokens[i+2])
+            i += 5
+        return ids if tokens[i:i+1] == ['</ul>'] and len(set(ids)) == len(ids) else []
+
+
 def free_table_models(resp: httpx.Response, entry: Entry) -> list[str] | None:
     """One eligibility extraction for family validity and complete table review."""
     if entry.probe.type is not ProbeType.PAGE_KEYWORDS:
@@ -2193,6 +2227,12 @@ def free_table_models(resp: httpx.Response, entry: Entry) -> list[str] | None:
         return _table_models(resp.text, binding.headers, binding.name_column,
                              binding.price_columns, binding.free_value)
     if binding := entry.probe.model_plan:
+        if isinstance(binding, ModelPlanList):
+            from .page_reader import without_templates
+            parser = _ModelList()
+            parser.feed(without_templates(resp.text))
+            parser.close()
+            return parser.models(binding.list_after)
         return _table_models(resp.text, binding.headers, binding.name_column,
                              [binding.plan_column], binding.included_value)
     return None
@@ -2224,6 +2264,10 @@ def model_table_findings(resp: httpx.Response | None, entry: Entry, today: date,
     covered.update(key(n.family) for n in entry.newcomers if not n.table_name)
     lane = lane_ids(entry)
     if lane:
+        if isinstance(entry.probe.model_plan, ModelPlanList):
+            missing = [mid for mid in lane.model_ids if mid not in free]
+            if missing:
+                notes.append('model list: missing exact free IDs: ' + ', '.join(missing))
         covered.update(key(mid.rsplit('/', 1)[-1].removesuffix(':free').removesuffix('-free'))
                        for mid in lane.model_ids)
         eligible = {key(name) for name in free}

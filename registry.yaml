@@ -11330,27 +11330,20 @@ entries:
   category: api-free-tier
   url: https://www.merkium.nl
   source_urls:
-  - https://www.merkium.nl/docs
-  - https://www.merkium.nl/docs/pricing
-  - https://www.merkium.nl/docs/authentication
-  - https://www.merkium.nl/docs/models
-  - https://www.merkium.nl/docs/rate-limits
+  - https://www.merkium.nl/llms.txt
+  - https://www.merkium.nl/models
   - https://www.merkium.nl/privacy
   - https://www.merkium.nl/legal
-  - https://www.merkium.nl/research/ganymede-1-1-technical-report
   card_required: false
   offering: Free OpenAI-compatible API access to Merkium's own listed models
-  limits: Sign in and create a free API key in the Console; no card or billing step.
-    The spacing limit applies to each step of a tool-call round trip. Honor Retry-After
-    on HTTP 429. The pricing docs list legacy models as free. The operator reports
-    a smaller live catalog. The public terms page is a review draft without an effective
-    date.
+  limits: Create a free API key in the Console without a credit card. Space out each
+    request, including follow-ups to tool calls. Honor Retry-After on HTTP 429. The
+    pricing page lists legacy models that may be missing from your account's catalog.
   quotas:
   - amount_from_quote: true
     unit: requests
     period: minute
     scope: key
-    source: https://www.merkium.nl/docs/rate-limits
     quote: 30 requests per minute per API key
   - amount_from_quote: true
     unit: requests
@@ -11358,10 +11351,7 @@ entries:
     window_from_quote: true
     rolling: true
     scope: key
-    source: https://www.merkium.nl/docs/rate-limits
-    quote: 1 request every 2 seconds
-    value_phrase: 1 request
-    period_quote: 2 seconds
+    quote: one request every two seconds
   free_part: models
   models:
   - family: ganymede-1.1
@@ -11391,10 +11381,8 @@ entries:
     - ceres-1.0-pro
     - pluto-1.1-flash
     - pluto-1.1-pro
-    note: Create a key in the Console API tab. Set the OpenAI-compatible base URL
-      verbatim and use /chat/completions for chat, streaming and tool calls. Use the
-      same key to check /models before selecting a legacy ID. The operator confirmed
-      ganymede-1.1 on the Free API.
+    note: Check /models with your key before selecting an ID from the pricing page.
+      Use /chat/completions for chat, streaming and tool calls.
   data_use:
     trains: 'no'
     quote: Your conversations are never used to train, fine-tune or evaluate Merkium
@@ -11402,26 +11390,19 @@ entries:
     url: https://www.merkium.nl/privacy
   border:
     left_out: []
-    'on': '2026-11-05'
-    source: https://www.merkium.nl/docs/pricing
+    'on': '2026-12-17'
+    source: https://www.merkium.nl/legal
   probe:
     type: page-keywords
-    endpoint: https://www.merkium.nl/docs/pricing
+    endpoint: https://www.merkium.nl/pricing
     keywords:
-    - The current models are free permanently, with no credit card and no billing
-      step
-    - ganymede-1.1
+    - Current models are available through the Merkium API at no charge.
     free_marker: ''
     require_zero_price: false
     authenticated_models: true
     machinery_keywords: []
     model_plan:
-      headers:
-      - Model ID
-      - Price
-      name_column: Model ID
-      plan_column: Price
-      included_value: Free
+      list_after: Currently available through the API at no charge.
   first_seen: '2026-11-05'
   last_verified: '2026-12-14'
   probe_failures: 0

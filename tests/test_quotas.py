@@ -113,19 +113,19 @@ async def test_table_rate_checks_the_entire_window(window):
         Entry.model_validate({**BASE, 'quotas': [{**quota, 'period': 'hour'}]})
 
 
-@pytest.mark.parametrize('published_window', [2, 3])
+@pytest.mark.parametrize('published_window', ['two', 'three'])
 @respx.mock
 async def test_quota_window_comes_from_the_checked_interval(published_window):
     from freetier_radar.models import _row_payload
     from freetier_radar.quotas import quota_summary, structured_quotas
 
     entry = Entry.model_validate({**BASE, 'quotas': [{
-        **QUOTA, 'amount': 1, 'period': 'second', 'window_from_quote': True, 'rolling': True,
-        'quote': '1 request every 2 seconds', 'value_phrase': '1 request',
-        'period_quote': '2 seconds',
+        **QUOTA, 'amount': None, 'amount_from_quote': True,
+        'period': 'second', 'window_from_quote': True, 'rolling': True,
+        'quote': 'one request every two seconds',
     }]})
     row = _row_payload(entry)
-    assert 'window' not in row['quotas'][0]
+    assert not {'window', 'amount', 'period_quote', 'value_phrase'} & row['quotas'][0].keys()
     entry = Entry.model_validate(row)
     assert '1 request/rolling 2 seconds' in quota_summary(entry)
     quota = structured_quotas(entry)[0]
@@ -133,10 +133,10 @@ async def test_quota_window_comes_from_the_checked_interval(published_window):
     assert 'window_from_quote' not in quota
 
     respx.get(entry.probe.endpoint).respond(200, text=entry.probe.keywords[0])
-    respx.get(QUOTA['source']).respond(200, text=f'1 request every {published_window} seconds')
+    respx.get(QUOTA['source']).respond(200, text=f'one request every {published_window} seconds')
     async with httpx.AsyncClient() as client:
         result = await probe_entry(client, entry, attempts=1, backoff=0)
-    assert result.status is (ProbeStatus.PASS if published_window == 2 else ProbeStatus.STALE_IDS)
+    assert result.status is (ProbeStatus.PASS if published_window == 'two' else ProbeStatus.STALE_IDS)
 
 
 @pytest.mark.parametrize(('overrides', 'expected'), [

@@ -48,6 +48,7 @@ from .validate import PROSE_LIMITS
 from .words import number as _word, ordinal as _ordinal, series as _series, weeks as _weeks
 from .borders import INNOVATION_GRAPH_URL, SHARED
 from .countries import country_name
+from .models import ModelPlanList
 from .quotas import UNKNOWN_RECHECK_DAYS, QuotaTable, UsageQuota
 from .quality import (CRITERIA, ELIGIBILITY_FIELDS, ELIGIBILITY_MAX_AGE_DAYS,
                       CONFLICT_STATES, WITHDRAWAL_VERDICTS)
@@ -781,6 +782,12 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r"`probe\.(model_prices)` binds",
           lambda root: tuple(k for k in ("model_prices",) if k in Probe.model_fields),
           "models.ModelPriceTable and prober.unevidenced_families; paid-input/free-output HTTP-boundary regression"),
+    Claim("CONTRIBUTING.md", r"`probe.model_plan\.(list_after)` names",
+          lambda root: tuple(k for k in ModelPlanList.model_fields if k == "list_after"),
+          "prober._ModelList and the HTTP controls for a keyed model list"),
+    Claim("CONTRIBUTING.md", r"set both `(amount_from_quote)` and `(window_from_quote)`",
+          lambda root: tuple(k for k in ("amount_from_quote", "window_from_quote") if k in UsageQuota.model_fields),
+          "UsageQuota and its HTTP interval and serialization controls"),
     Claim("CONTRIBUTING.md", r"`probe\.(model_plan)` binds",
           lambda root: tuple(k for k in ("model_plan",) if k in Probe.model_fields),
           "models.ModelPlanTable and prober._table_models; Free/Enterprise, missing/duplicate table and duplicate-model HTTP controls"),

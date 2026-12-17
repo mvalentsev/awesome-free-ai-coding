@@ -269,6 +269,10 @@ def _table_changes(body: str, quota: UsageQuota) -> list[str]:
     return notes
 
 
+_NUMBER_WORDS = {'one':1,'two':2,'three':3,'four':4,'five':5,'six':6,'seven':7,'eight':8,
+                 'nine':9,'ten':10,'eleven':11,'twelve':12,'fifteen':15,'twenty':20}
+
+
 def _numbers(text: str) -> set[float]:
     # LLMTR uses Turkish "500.000" and "500 bin" for its daily token cap:
     # https://llmtr.com/blog/shanghai-ai-lab-modelleri-intern-s2-atria-dawn-agents-a1-sage
@@ -281,16 +285,22 @@ def _numbers(text: str) -> set[float]:
     for m in re.finditer(r'(?<![a-zA-Z0-9_.])([0-9][0-9,]*(?:\.[0-9]+)?(?:e[+-]?[0-9]+)?)\s*(million|milyon|thousand|bin\b|[mk]\b|万|亿)?', text, re.I):
         scale = {'million':1e6,'milyon':1e6,'m':1e6,'thousand':1e3,'bin':1e3,'k':1e3,'万':1e4,'亿':1e8}.get((m[2] or '').lower(),1)
         values.add(float(m[1].replace(',',''))*scale)
-    words = {'one':1,'two':2,'three':3,'four':4,'five':5,'six':6,'seven':7,'eight':8,
-             'nine':9,'ten':10,'eleven':11,'twelve':12,'fifteen':15,'twenty':20}
     modifiers = r'(?:concurrent|free(?:[ -]model)?|queued(?:\s+or\s+running)?|running|outstanding)'
-    for m in re.finditer(r'\b('+'|'.join(words)+r')[ -]+(?:'+modifiers+r'\s+)*(requests?|calls?|credits?|tasks?|reviews?|days?|weeks?|months?|hours?|dollars?|tokens?)\b',text,re.I):
-        values.add(words[m[1].lower()])
+    for m in re.finditer(r'\b('+'|'.join(_NUMBER_WORDS)+r')[ -]+(?:'+modifiers+r'\s+)*(requests?|calls?|credits?|tasks?|reviews?|seconds?|minutes?|days?|weeks?|months?|hours?|dollars?|tokens?)\b',text,re.I):
+        values.add(_NUMBER_WORDS[m[1].lower()])
     return values
 
 
 class UsageQuota(BaseModel):
     model_config = ConfigDict(extra='forbid')
+
+    def request_interval(self) -> tuple[str, str] | None:
+        if self.amount_from_quote and self.window_from_quote and self.unit == 'requests':
+            parts = re.fullmatch(r'(\w+ requests?) every (\w+ \w+)', self.quote, re.I)
+            if parts:
+                return parts[1], parts[2]
+        return None
+
     amount: float | None = Field(default=None, gt=0, allow_inf_nan=False)
     amount_from_quote: bool = Field(default=False, strict=True, exclude_if=lambda v: not v)
     unit: Literal['requests','queries','tokens','neurons','credits','USD','tasks','one-hour sessions','list-price value','usage',
@@ -366,16 +376,18 @@ class UsageQuota(BaseModel):
         if '…' in self.quote or '...' in self.quote:
             raise ValueError('quota.quote needs one complete source fragment')
         if self.window_from_quote:
+            if not (self.value_phrase or self.period_quote) and (parts := self.request_interval()):
+                self.value_phrase, self.period_quote = parts
             phrase = ' '.join(self.period_quote.casefold().split())
-            interval = re.fullmatch(r'(?:(?:per|every) )?([1-9][0-9]*)[ -]?(s|seconds?|minutes?|hours?|days?|weeks?|months?)',
+            interval = re.fullmatch(r'(?:(?:per|every) )?([1-9][0-9]*|[a-z]+(?=[ -]))[ -]?(s|seconds?|minutes?|hours?|days?|weeks?|months?)',
                                     phrase)
             unit = ('second' if interval[2] == 's' else interval[2].removesuffix('s')) if interval else None
-            if interval is None or unit != self.period:
+            if interval is None or unit != self.period or not (interval[1].isdigit() or interval[1] in _NUMBER_WORDS):
                 raise ValueError('quota.period_quote needs one positive whole interval in quota.period units')
             quoted = ' '.join(self.quote.casefold().split())
             if not re.search(r'(?<![\w.,])' + re.escape(phrase) + r'(?!\w)', quoted):
                 raise ValueError('quota.period_quote must occur in the quota quote')
-            window = int(interval[1])
+            window = int(interval[1]) if interval[1].isdigit() else _NUMBER_WORDS[interval[1]]
             if 'window' in self.model_fields_set and self.window != window:
                 raise ValueError('quota.window does not match the interval in its source phrase')
             self.window = window

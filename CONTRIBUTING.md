@@ -355,7 +355,7 @@ evidence without advertising a current allowance.
 ### Page and catalog evidence
 
 Set `probe.authenticated_models` for an own-key OpenAI-compatible lane whose
-Free model table backs its IDs and whose `/models` endpoint requires a key.
+free model table or list backs its IDs and whose `/models` endpoint requires a key.
 The probe derives `/models` from `api.base_url` and sends an anonymous GET.
 A structured HTTP 401 confirms the documented auth gate. A public model list
 is checked for configured IDs. A route outage leaves verification inconclusive.
@@ -709,6 +709,13 @@ one exact plan column. Only an explicit inclusion mark in that cell qualifies
 the model; availability on another plan or elsewhere on the page does not.
 Missing or duplicate tables and duplicate model rows require review. This uses
 the same table reader as price eligibility, whose two-price requirement remains.
+
+For a free API list, `probe.model_plan.list_after` names the exact paragraph
+immediately before the list. Use it only for a single unambiguous offer with
+one code-formatted ID per item. Keep any paid alternatives outside that list.
+For a quota written as a request count followed by “every” and an interval,
+set both `amount_from_quote` and `window_from_quote` and supply the full quote
+once. The reader extracts the two phrases and checks the interval unit.
 
 ### Client compatibility
 
