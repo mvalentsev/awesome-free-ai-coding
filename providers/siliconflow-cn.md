@@ -3,7 +3,7 @@ layout: default
 title: 'SiliconFlow (China) free tier: limits, free models, verified 2026-12-17'
 description: 'Zero-priced small chat models on SiliconFlow China, after real-name verification with accepted mainland, Hong Kong, Macau or Taiwan documents. Free models: deepseek-r1-0528-qwen3-8b, glm-4-9b-0414, glm-z1-9b-0414, qwen2.5-7b, qwen3-8b, qwen3.5-4b and 1 more. Free models are zero-priced but require…'
 permalink: /providers/siliconflow-cn/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: SiliconFlow (China)
 model_sort: true
 ---
@@ -34,7 +34,7 @@ Offered only in mainland China, Hong Kong, Taiwan and Macao ([source](https://do
 
 ## What happens to what you send
 
-What you send is not used to train models. In the vendor's words: “我们不会长期存储您的任何业务输入与输出数据；不会将您的业务数据用于任何大模型的预训练、微调或其他商业用途；” ([source](https://docs.siliconflow.cn/docs/legals/privacy-policy)).
+What you send is not used to train models. In the vendor's words: “无论您是否开启增强诊断，我们均不会将您的业务数据用于任何大模型的预训练、微调或其他模型训练用途。” ([source](https://docs.siliconflow.cn/docs/legals/privacy-policy)).
 
 ## Connect
 

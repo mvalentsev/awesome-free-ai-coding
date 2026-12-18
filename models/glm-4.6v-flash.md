@@ -3,7 +3,7 @@ layout: default
 title: 'glm-4.6v-flash free: 2 providers, limits and ids, provider probes 2026-12-17'
 description: glm-4.6v-flash is served free by Z.ai (Zhipu GLM) and NovAI. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-4.6v-flash/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: glm-4.6v-flash
 ---
 
@@ -21,14 +21,14 @@ crumb: glm-4.6v-flash
 
 🔌 LLM APIs with free tier · no card · last probe 2026-12-17 · listed since 2026-08-14
 
-GLM Flash models free on the API, vision included (OpenAI-compatible at api.z.ai/api/paas/v4)
+Free text and vision models on the OpenAI-compatible GLM Flash API
 
 <details markdown="block">
 <summary>Provider-wide limits</summary>
 
 - Limits, in the vendor's words: Free Flash models: Usage allowance: amount not published (period not published) per account
 
-GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash have free input and output prices. The flagship rows' limited-time-free cached-storage column does not make their input or output free. No numerical rate or usage allowance is published.
+Input and output are free for the listed models. Free cached storage alone does not cover inference on the flagship models. No numerical usage allowance is published. API terms allow training for safety, abuse prevention, feedback and troubleshooting.
 
 </details>
 
@@ -36,7 +36,7 @@ GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash have free input and output price
 - Key: `ZAI_GLM_API_KEY` — get one at <https://z.ai/manage-apikey/apikey-list>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://api.z.ai/api/anthropic`
 - Callable ids: `glm-4.6v-flash`
-- What you send is not used to train models ([the vendor's words](https://docs.z.ai/legal-agreement/terms-of-use)).
+- What you send may be used to train or improve models ([the vendor's words](https://docs.z.ai/legal-agreement/terms-of-use)).
 
 ### [NovAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/novai/)
 

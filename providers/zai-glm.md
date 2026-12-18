@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Z.ai (Zhipu GLM) free tier: limits, free models, verified 2026-12-17'
-description: 'GLM Flash models free on the API, vision included (OpenAI-compatible at api.z.ai/api/paas/v4). Free models: glm-4.5-flash, glm-4.6v-flash, glm-4.7-flash. GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash have free input and output prices. The flagship rows'' limited-time-free cached-storage column…'
+description: 'Free text and vision models on the OpenAI-compatible GLM Flash API. Free models: glm-4.5-flash, glm-4.6v-flash, glm-4.7-flash. Input and output are free for the listed models. Free cached storage alone does not cover inference on the flagship models. No numerical usage allowance is published. API…'
 permalink: /providers/zai-glm/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: Z.ai (Zhipu GLM)
 model_sort: true
 ---
@@ -16,7 +16,7 @@ model_sort: true
 
 ## What you get
 
-GLM Flash models free on the API, vision included (OpenAI-compatible at api.z.ai/api/paas/v4)
+Free text and vision models on the OpenAI-compatible GLM Flash API
 
 ## Free models
 
@@ -26,7 +26,7 @@ GLM Flash models free on the API, vision included (OpenAI-compatible at api.z.ai
 
 Free Flash models: Usage allowance: amount not published (period not published) per account
 
-GLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash have free input and output prices. The flagship rows' limited-time-free cached-storage column does not make their input or output free. No numerical rate or usage allowance is published.
+Input and output are free for the listed models. Free cached storage alone does not cover inference on the flagship models. No numerical usage allowance is published. API terms allow training for safety, abuse prevention, feedback and troubleshooting.
 
 ## Where it is offered
 
@@ -34,7 +34,7 @@ Not offered in Cuba, Iran or North Korea, under comprehensive US embargo, and in
 
 ## What happens to what you send
 
-What you send is not used to train models. In the vendor's words: “For enterprises and developers using API Services, we will not use your User Content for developing or improving Services unless you explicitly agree to such use.” ([source](https://docs.z.ai/legal-agreement/terms-of-use)).
+What you send may be used to train or improve models. In the vendor's words: “We will not train models on such User Content, except as necessary to prevent abuse, maintain the safety and security of the Services, improve our safety mechanisms, or address feedback and troubleshooting requests you submit.” ([source](https://docs.z.ai/legal-agreement/terms-of-use)).
 
 ## Connect
 
@@ -42,7 +42,7 @@ What you send is not used to train models. In the vendor's words: “For enterpr
 - Key: `ZAI_GLM_API_KEY` — get one at <https://z.ai/manage-apikey/apikey-list>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://api.z.ai/api/anthropic`
 - Callable ids: `glm-4.5-flash`, `glm-4.6v-flash`, `glm-4.7-flash`
-- Note: the ids are the chat completion reference's own, where glm-4.7-flash and glm-4.5-flash sit in its model enum; Coding-Plan keys use https://api.z.ai/api/coding/paas/v4 instead. The Claude Code guide sets ANTHROPIC_BASE_URL to https://api.z.ai/api/anthropic with "your_zai_api_key" as the token and names Coding-Plan ids (glm-5.3, glm-5.3-flash); whether the free Flash ids answer on that route is not stated, and the route answers 401 keyless (2026-09-05)
+- Note: Use a general API key for the listed Flash models. Coding Plan keys use a separate endpoint. The Claude Code guide covers Coding Plan models and does not confirm free Flash access through the Messages API.
 
 Try it from your terminal with your key in `ZAI_GLM_API_KEY` — it goes from your machine to the vendor and nowhere else:
 

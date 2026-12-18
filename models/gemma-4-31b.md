@@ -3,7 +3,7 @@ layout: default
 title: 'gemma-4-31b free: 6 providers, limits and ids, provider probes 2026-12-17'
 description: gemma-4-31b is served free by OpenRouter (free models), Requesty, AIHubMix (free models), Regolo AI, AMD Radeon Cloud Token Factory and Opper. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemma-4-31b/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: gemma-4-31b
 ---
 
@@ -130,13 +130,13 @@ EU-hosted model gateway advertising a free route before adding a card; current d
 
 - Limits, in the vendor's words: Advertised route; free access unconfirmed: Usage allowance: published sources disagree (period not published); scope not published
 
-The signup guide advertises a free US-hosted Gemma route before adding a card, but the current directory has no free routes and its Gemma page lists paid alternatives. The API catalog retains the ID without a price or availability claim. Free access remains unconfirmed. Paid credit purchases add a 3% fee. Opper Technology AB operates in Sweden on AWS Stockholm.
+The signup guide advertises a free US-hosted Gemma route before adding a card, but the current directory has no free routes and its Gemma page lists paid alternatives. The API catalog retains the ID without a price or availability claim. Free access remains unconfirmed. Check the serving provider's training and retention policies before sending code.
 - Base URL: `https://api.opper.ai/v3/compat`
 - Key: `OPPER_API_KEY` — get one at <https://platform.opper.ai/settings/api-keys>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://api.opper.ai/v3/compat`
 - Codex CLI: [`configs/codex/opper.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/opper.config.toml) — copy it to `~/.codex/`, then `codex -p opper`; set up on the lane by the vendor's own page, <https://docs.opper.ai/integrations/coding-agents/codex>: "Run OpenAI's Codex CLI on any model in the Opper catalog"
 - Callable ids: `gemini/gemma-4-31b`
-- What you send is not used to train models ([the vendor's words](https://opper.ai/pricing)).
+- Training policy not established ([the vendor's words](https://opper.ai/pricing)).
 
 ## Rows that listed it before
 

@@ -3485,8 +3485,8 @@
         "https://docs.z.ai/guides/overview/pricing.md"
       ],
       "card_required": false,
-      "offering": "GLM Flash models free on the API, vision included (OpenAI-compatible at api.z.ai/api/paas/v4)",
-      "limits": "Free Flash models: Usage allowance: amount not published (period not published) per account\n\nGLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash have free input and output prices. The flagship rows' limited-time-free cached-storage column does not make their input or output free. No numerical rate or usage allowance is published.",
+      "offering": "Free text and vision models on the OpenAI-compatible GLM Flash API",
+      "limits": "Free Flash models: Usage allowance: amount not published (period not published) per account\n\nInput and output are free for the listed models. Free cached storage alone does not cover inference on the flagship models. No numerical usage allowance is published. API terms allow training for safety, abuse prevention, feedback and troubleshooting.",
       "quotas": [
         {
           "unit": "usage",
@@ -3494,7 +3494,7 @@
           "label": "Free Flash models",
           "source": "https://docs.z.ai/guides/overview/pricing.md",
           "quote": "GLM-4.7-Flash | Free",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-18",
           "amount": null,
           "period": null
         }
@@ -3523,11 +3523,11 @@
           "glm-4.6v-flash"
         ],
         "anthropic_base_url": "https://api.z.ai/api/anthropic",
-        "note": "the ids are the chat completion reference's own, where glm-4.7-flash and glm-4.5-flash sit in its model enum; Coding-Plan keys use https://api.z.ai/api/coding/paas/v4 instead. The Claude Code guide sets ANTHROPIC_BASE_URL to https://api.z.ai/api/anthropic with \"your_zai_api_key\" as the token and names Coding-Plan ids (glm-5.3, glm-5.3-flash); whether the free Flash ids answer on that route is not stated, and the route answers 401 keyless (2026-09-05)"
+        "note": "Use a general API key for the listed Flash models. Coding Plan keys use a separate endpoint. The Claude Code guide covers Coding Plan models and does not confirm free Flash access through the Messages API."
       },
       "data_use": {
-        "trains": "no",
-        "quote": "For enterprises and developers using API Services, we will not use your User Content for developing or improving Services unless you explicitly agree to such use.",
+        "trains": "yes",
+        "quote": "We will not train models on such User Content, except as necessary to prevent abuse, maintain the safety and security of the Services, improve our safety mechanisms, or address feedback and troubleshooting requests you submit.",
         "url": "https://docs.z.ai/legal-agreement/terms-of-use"
       },
       "border": {
@@ -3577,8 +3577,8 @@
           "glm-4.5-flash",
           "glm-4.6v-flash"
         ],
-        "what": "GLM Flash models free on the API, vision included (OpenAI-compatible at api.z.ai/api/paas/v4)",
-        "limits": "Free Flash models: Usage allowance: amount not published (period not published) per account\n\nGLM-4.7-Flash, GLM-4.5-Flash and GLM-4.6V-Flash have free input and output prices. The flagship rows' limited-time-free cached-storage column does not make their input or output free. No numerical rate or usage allowance is published.",
+        "what": "Free text and vision models on the OpenAI-compatible GLM Flash API",
+        "limits": "Free Flash models: Usage allowance: amount not published (period not published) per account\n\nInput and output are free for the listed models. Free cached storage alone does not cover inference on the flagship models. No numerical usage allowance is published. API terms allow training for safety, abuse prevention, feedback and troubleshooting.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -5009,9 +5009,6 @@
         },
         {
           "family": "flint-v1.1"
-        },
-        {
-          "family": "laguna-s-2.1"
         }
       ],
       "api": {
@@ -5021,7 +5018,6 @@
         "openai_compatible": true,
         "model_ids": [
           "nvidia/nemotron-3.5-lightning-free",
-          "poolside/laguna-s-2.1-free",
           "stealth/glyph-cluster",
           "recursive/flint-v1.1",
           "subquadratic/subq-savant-1.4",
@@ -5082,7 +5078,7 @@
           "source": "https://vercel.com/docs/ai-gateway/coding-agents/openai-codex",
           "quote": "Point Codex at its own compatibility endpoint"
         },
-        "note": "Use the IDs listed here. Catalog pricing can depend on the provider and change after a promotion. For Claude Code, leave ANTHROPIC_API_KEY empty when using the Anthropic-format base above. Laguna Free is absent from the API catalog despite its zero-price model page, so availability is unconfirmed."
+        "note": "Use the IDs listed here. Catalog pricing can depend on the provider and change after a promotion. For Claude Code, leave ANTHROPIC_API_KEY empty when using the Anthropic-format base above."
       },
       "data_use": {
         "trains": "opt-out",
@@ -5115,7 +5111,6 @@
       "search": {
         "name": "Vercel AI Gateway",
         "models": [
-          "laguna-s-2.1",
           "nemotron-3.5-lightning",
           "beam-1.0",
           "arrow-2.5",
@@ -5123,7 +5118,6 @@
         ],
         "ids": [
           "nvidia/nemotron-3.5-lightning-free",
-          "poolside/laguna-s-2.1-free",
           "stealth/glyph-cluster",
           "recursive/flint-v1.1",
           "subquadratic/subq-savant-1.4",
@@ -5134,7 +5128,6 @@
         "why": "",
         "access": "",
         "modelAccess": {
-          "laguna-s-2.1": "",
           "nemotron-3.5-lightning": "",
           "beam-1.0": "",
           "arrow-2.5": "until 2026-12-18",
@@ -5150,7 +5143,6 @@
       "access_labels": {
         "offer": "",
         "models": {
-          "laguna-s-2.1": "",
           "nemotron-3.5-lightning": "",
           "beam-1.0": "",
           "arrow-2.5": "until 2026-12-18",
@@ -5158,7 +5150,6 @@
         },
         "ids": {
           "nvidia/nemotron-3.5-lightning-free": "",
-          "poolside/laguna-s-2.1-free": "",
           "stealth/glyph-cluster": "",
           "recursive/flint-v1.1": "",
           "subquadratic/subq-savant-1.4": "",
@@ -10507,7 +10498,7 @@
         "https://standardcompute.com/integrations/claude-code"
       ],
       "card_required": false,
-      "offering": "A one-time $0.25 of smart-routed compute on a flat-rate agent gateway, no card — a real key on both wires, OpenAI-compatible Chat Completions and an Anthropic Messages base Claude Code takes as it is",
+      "offering": "One-time trial for eligible accounts on a model gateway supporting OpenAI Chat Completions and Anthropic Messages",
       "limits": "Platform compute: $0.25 once per account\n\nA finite platform-compute trial, not a recurring budget or fixed token count. No card is required, but eligibility and availability are discretionary; contact support if activation offers no grant. No expiry or per-token conversion is published. The vendor recommends a small connection test and warns that a longer coding comparison may need paid allowance.",
       "quotas": [
         {
@@ -10518,7 +10509,6 @@
           "label": "Platform compute",
           "source": "https://standardcompute.com/free-trial",
           "quote": "Eligible new accounts receive $0.25 of trial compute after activation.",
-          "value_phrase": "Eligible new accounts receive $0.25 of trial compute after activation.",
           "reviewed_on": "2026-10-06"
         }
       ],
@@ -10534,11 +10524,11 @@
           "StandardCompute"
         ],
         "anthropic_base_url": "https://api.stdcmpt.com",
-        "note": "one key, two wires: https://api.stdcmpt.com/v1 for OpenAI-shaped clients and https://api.stdcmpt.com for Claude Code — \"Claude Code uses https://api.stdcmpt.com without /v1\". /v1/models is keyless and lists the pool the router picks from, 40 unpriced ids on 2026-09-07 with Claude, GPT and Grok among them; requests are smart-routed across it unless a call pins one id. The two ids here are the router's own"
+        "note": "Use the same key with both protocols. Claude Code uses the Anthropic base without /v1. Check Regions & privacy for the routing rules on your key before sending code."
       },
       "data_use": {
-        "trains": "no",
-        "quote": "Your prompts are never used for training. By us, or by any provider we route to.",
+        "trains": "unknown",
+        "quote": "Standard Compute does not use your prompts or outputs to train models. The Regions & privacy page shows whether no-training and zero data retention enforcement are active for your keys. When active, both are required for upstream routing.",
         "url": "https://standardcompute.com"
       },
       "border": {
@@ -10574,7 +10564,7 @@
           "anthropic/claude-standardcompute",
           "StandardCompute"
         ],
-        "what": "A one-time $0.25 of smart-routed compute on a flat-rate agent gateway, no card — a real key on both wires, OpenAI-compatible Chat Completions and an Anthropic Messages base Claude Code takes as it is",
+        "what": "One-time trial for eligible accounts on a model gateway supporting OpenAI Chat Completions and Anthropic Messages",
         "limits": "Platform compute: $0.25 once per account\n\nA finite platform-compute trial, not a recurring budget or fixed token count. No card is required, but eligibility and availability are discretionary; contact support if activation offers no grant. No expiry or per-token conversion is published. The vendor recommends a small connection test and warns that a longer coding comparison may need paid allowance.",
         "why": "",
         "access": "",
@@ -12527,7 +12517,7 @@
       ],
       "card_required": false,
       "offering": "EU-hosted model gateway advertising a free route before adding a card; current documentation conflicts on its availability",
-      "limits": "Advertised route; free access unconfirmed: Usage allowance: published sources disagree (period not published); scope not published\n\nThe signup guide advertises a free US-hosted Gemma route before adding a card, but the current directory has no free routes and its Gemma page lists paid alternatives. The API catalog retains the ID without a price or availability claim. Free access remains unconfirmed. Paid credit purchases add a 3% fee. Opper Technology AB operates in Sweden on AWS Stockholm.",
+      "limits": "Advertised route; free access unconfirmed: Usage allowance: published sources disagree (period not published); scope not published\n\nThe signup guide advertises a free US-hosted Gemma route before adding a card, but the current directory has no free routes and its Gemma page lists paid alternatives. The API catalog retains the ID without a price or availability claim. Free access remains unconfirmed. Check the serving provider's training and retention policies before sending code.",
       "quotas": [
         {
           "unit": "usage",
@@ -12536,7 +12526,7 @@
           "label": "Advertised route; free access unconfirmed",
           "source": "https://opper.ai/sign-up/free.md",
           "quote": "gemini/gemma-4-31b is a free model, so this call works before you add a card.",
-          "reviewed_on": "2026-11-12",
+          "reviewed_on": "2026-12-18",
           "amount": null,
           "period": null
         }
@@ -12562,11 +12552,11 @@
           "source": "https://docs.opper.ai/integrations/coding-agents/codex",
           "quote": "Run OpenAI's Codex CLI on any model in the Opper catalog"
         },
-        "note": "The signup guide advertises gemini/gemma-4-31b as free before adding a card, but the model directory omits that route; availability is uncertain. For Claude Code, use ANTHROPIC_BASE_URL=https://api.opper.ai/v3/compat; the client appends /v1/messages."
+        "note": "Confirm the free route in your account before adding a card or sending requests. For Claude Code, use the Anthropic base without /v1/messages."
       },
       "data_use": {
-        "trains": "no",
-        "quote": "Opper never trains on your data. Per-provider data policies are listed in the models directory.",
+        "trains": "unknown",
+        "quote": "Opper does not use your prompts, responses or files to train AI models. The provider serving your request processes it, and provider retention and training policies vary by route.",
         "url": "https://opper.ai/pricing"
       },
       "border": {
@@ -12605,7 +12595,7 @@
           "gemini/gemma-4-31b"
         ],
         "what": "EU-hosted model gateway advertising a free route before adding a card; current documentation conflicts on its availability",
-        "limits": "Advertised route; free access unconfirmed: Usage allowance: published sources disagree (period not published); scope not published\n\nThe signup guide advertises a free US-hosted Gemma route before adding a card, but the current directory has no free routes and its Gemma page lists paid alternatives. The API catalog retains the ID without a price or availability claim. Free access remains unconfirmed. Paid credit purchases add a 3% fee. Opper Technology AB operates in Sweden on AWS Stockholm.",
+        "limits": "Advertised route; free access unconfirmed: Usage allowance: published sources disagree (period not published); scope not published\n\nThe signup guide advertises a free US-hosted Gemma route before adding a card, but the current directory has no free routes and its Gemma page lists paid alternatives. The API catalog retains the ID without a price or availability claim. Free access remains unconfirmed. Check the serving provider's training and retention policies before sending code.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -14616,7 +14606,7 @@
           "condition_quote": "未开启动态限流的免费模型，其 Rate Limits 固定",
           "source": "https://docs.siliconflow.cn/docs/userguide/faqs/rate-limit-and-upgradation",
           "quote": "未开启动态限流的免费模型，其 Rate Limits 固定",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-18",
           "amount": null,
           "period": null
         }
@@ -14669,7 +14659,7 @@
       },
       "data_use": {
         "trains": "no",
-        "quote": "我们不会长期存储您的任何业务输入与输出数据；不会将您的业务数据用于任何大模型的预训练、微调或其他商业用途；",
+        "quote": "无论您是否开启增强诊断，我们均不会将您的业务数据用于任何大模型的预训练、微调或其他模型训练用途。",
         "url": "https://docs.siliconflow.cn/docs/legals/privacy-policy"
       },
       "border": {
@@ -18398,11 +18388,25 @@
       },
       "first_seen": "2026-11-04",
       "last_verified": "2026-12-17",
+      "delisted": {
+        "on": "2026-12-18",
+        "reason": "Starter credits do not cover Toast 1 because Chat Completions and Responses require Scale or Enterprise"
+      },
+      "archive_review": {
+        "checked_on": "2026-12-18",
+        "sources": [
+          "https://www.mixedbread.com/docs/platform/billing",
+          "https://www.mixedbread.com/docs/agent/chat-completions",
+          "https://www.mixedbread.com/docs/agent/responses",
+          "https://www.mixedbread.com/docs/agent/models",
+          "https://www.mixedbread.com/docs/agent/integrations/opencode"
+        ]
+      },
       "probe_failures": 0,
       "provisional": false,
       "rank": 97,
       "no_account": false,
-      "archived": false,
+      "archived": true,
       "search": {
         "name": "Mixedbread",
         "models": [],
@@ -18411,7 +18415,7 @@
         ],
         "what": "OpenAI-compatible API for the Toast 1 knowledge and search model, with one-time Starter credit and no card required",
         "limits": "Starter credits: $5 once per service plan\n\nCreate an account and an API key; a restricted key needs the Completions scope. Starter credits do not renew, and their expiry is not published. They fund usage at the standard rates; hosted searches and data storage have separate charges against the balance. The published search and upload rate limits do not establish a Chat Completions allowance. The terms license use for internal business purposes. Privacy and security pages exclude model training, but the Free-tier terms permit it; this conflict is unresolved. Both legal policies specify indefinite retention of Free usage data. The API documents store=false for response-content retention, but its relationship to the Free-tier legal retention rule is not established.",
-        "why": "",
+        "why": "delisted on 2026-12-18: Starter credits do not cover Toast 1 because Chat Completions and Responses require Scale or Enterprise",
         "access": "",
         "modelAccess": {},
         "section": {
@@ -18421,6 +18425,7 @@
           "nocard"
         ]
       },
+      "archived_because": "delisted on 2026-12-18: Starter credits do not cover Toast 1 because Chat Completions and Responses require Scale or Enterprise",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/mixedbread/"
     },
     {
@@ -23099,7 +23104,6 @@
       "llm-kiwi",
       "miapi",
       "sail-research",
-      "mixedbread",
       "plamo",
       "freepi",
       "bytez",
@@ -23177,7 +23181,6 @@
       "llm-kiwi",
       "miapi",
       "sail-research",
-      "mixedbread",
       "plamo",
       "freepi",
       "pollinations",
@@ -23282,7 +23285,6 @@
       "llm-kiwi",
       "miapi",
       "sail-research",
-      "mixedbread",
       "plamo",
       "freepi",
       "pollinations",
@@ -23911,13 +23913,6 @@
       ]
     },
     {
-      "family": "laguna-s-2.1",
-      "rows": [
-        "vercel-ai-gateway"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/laguna-s-2.1/"
-    },
-    {
       "family": "laguna-xs-2.1",
       "rows": [
         "nvidia-nim"
@@ -24452,6 +24447,11 @@
       "family": "kolibri-1",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/kolibri-1/"
+    },
+    {
+      "family": "laguna-s-2.1",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/laguna-s-2.1/"
     },
     {
       "family": "ling-3.0-flash",
@@ -27316,6 +27316,16 @@
       "checked_on": "2026-12-11",
       "reason": "The Yancheng hackathon offers token vouchers to applicants who bind a project account and submit a proposal for review. The gift terms allow discretionary grants. Billing accepts eligible model vouchers for API calls. The general registration and billing guides do not establish a guaranteed signup voucher. The event rules, gift terms and billing guide are at https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a, https://opencsg.com/policy#benefits and https://opencsg.com/docs/en/billing/.",
       "reopen_if": "Official terms document an obtainable signup model voucher, including identity and payment requirements, eligible API usage and expiry.",
+      "current": true
+    },
+    {
+      "domains": [
+        "mixedbread.com"
+      ],
+      "name": "Mixedbread",
+      "checked_on": "2026-12-18",
+      "reason": "Starter still includes a one-time credit without a card. The billing guide and both generation API references now restrict Toast 1 to Scale and Enterprise. Starter organizations receive a payment error on Chat Completions and Responses. The OpenCode integration has the same plan requirement. Search and document processing alone do not provide a coding model. The archived registry entry links the five sources.",
+      "reopen_if": "The billing guide and an API reference confirm generation on Starter or another plan without a recurring subscription. Verify the exact callable model and its credit eligibility before restoring access.",
       "current": true
     }
   ]

@@ -66,7 +66,7 @@ claude-zai-glm() {
 # ── Vercel AI Gateway · card required · get a key: https://vercel.com/dashboard/ai-gateway/api-keys
 # quiverai/arrow-2.5: free until 2026-12-18 UTC;
 # https://vercel.com/changelog/quiverai-arrow-2-5-and-arrow-2-5-telos-now-available-on-ai-gateway-for-free
-#    callable ids: nvidia/nemotron-3.5-lightning-free, poolside/laguna-s-2.1-free, stealth/glyph-cluster, recursive/flint-v1.1, subquadratic/subq-savant-1.4, quiverai/arrow-2.5
+#    callable ids: nvidia/nemotron-3.5-lightning-free, stealth/glyph-cluster, recursive/flint-v1.1, subquadratic/subq-savant-1.4, quiverai/arrow-2.5
 claude-vercel-ai-gateway() {
   if [ -z "${VERCEL_AI_GATEWAY_API_KEY:-}" ]; then
     echo "claude-vercel-ai-gateway: set VERCEL_AI_GATEWAY_API_KEY first (configs/free-llm.env.example)" >&2

@@ -409,9 +409,6 @@
         "nvidia/nemotron-3.5-lightning-free": {
           "name": "nvidia/nemotron-3.5-lightning-free"
         },
-        "poolside/laguna-s-2.1-free": {
-          "name": "poolside/laguna-s-2.1-free"
-        },
         "stealth/glyph-cluster": {
           "name": "stealth/glyph-cluster"
         },
@@ -1450,23 +1447,6 @@
         },
         "deepseek-ai/DeepSeek-V4-Flash-0731": {
           "name": "deepseek-ai/DeepSeek-V4-Flash-0731"
-        }
-      }
-    },
-    "mixedbread": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Mixedbread",
-      "options": {
-        "baseURL": "https://api.mixedbread.com/v1",
-        "apiKey": "{env:MIXEDBREAD_API_KEY}"
-      },
-      "models": {
-        "toast-1": {
-          "name": "toast-1",
-          "limit": {
-            "context": 131072,
-            "output": 4096
-          }
         }
       }
     },

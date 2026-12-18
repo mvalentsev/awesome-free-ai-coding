@@ -5,8 +5,22 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-18T00:01:48Z</updated>
+  <updated>2026-12-18T09:17:57Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/mixedbread/20261218T091757Z</id>
+    <title>Archived: Mixedbread</title>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/mixedbread/"/>
+    <updated>2026-12-18T09:17:57Z</updated>
+    <summary type="text">delisted on 2026-12-18: Starter credits do not cover Toast 1 because Chat Completions and Responses require Scale or Enterprise</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/vercel-ai-gateway/20261218T091757Z</id>
+    <title>Free models changed: Vercel AI Gateway</title>
+    <link rel="alternate" href="https://vercel.com/ai-gateway"/>
+    <updated>2026-12-18T09:17:57Z</updated>
+    <summary type="text">dropped laguna-s-2.1 · free models: nemotron-3.5-lightning, beam-1.0, arrow-2.5, flint-v1.1</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/freebuff/20261218T000148Z</id>
     <title>Free models changed: Freebuff</title>
@@ -342,19 +356,5 @@
     <link rel="alternate" href="https://openrouter.ai"/>
     <updated>2026-12-08T19:47:26Z</updated>
     <summary type="text">dropped dots-3-note, ernie-5.5-flash-preview, north-mini-code · free models: nemotron-3-ultra, gemma-4-31b, gemma-4-26b-a4b, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, particle-1</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/antigravity/20261208T121036Z</id>
-    <title>Free models changed: Google Antigravity</title>
-    <link rel="alternate" href="https://antigravity.google"/>
-    <updated>2026-12-08T12:10:36Z</updated>
-    <summary type="text">added gemini-4-hydrogen · free models: gemini-4-hydrogen</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/hetzner-inference/20261208T041621Z</id>
-    <title>Archived: Hetzner Inference API</title>
-    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/hetzner-inference/"/>
-    <updated>2026-12-08T04:16:21Z</updated>
-    <summary type="text">vendor-announced shutdown on 2026-12-08</summary>
   </entry>
 </feed>

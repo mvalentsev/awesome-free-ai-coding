@@ -3,7 +3,7 @@ layout: default
 title: 'laguna-xs-2.1 free: 1 provider, limits and ids, provider probes 2026-12-17'
 description: laguna-xs-2.1 is served free by NVIDIA NIM (build.nvidia.com). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/laguna-xs-2.1/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: laguna-xs-2.1
 ---
 
@@ -44,10 +44,6 @@ No card, but an API key requires an NVIDIA Developer Program account and phone v
 - [OpenRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/) — listed 2026-09-24 to 2026-11-01
 - [Nous Portal (Hermes Agent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nous-portal/) — listed 2026-09-30 to 2026-11-01
 - [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) — listed 2026-09-24 to 2026-10-27
-
-## Related models
-
-- [`laguna-s-2.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/laguna-s-2.1/) — free at Vercel AI Gateway
 
 ---
 

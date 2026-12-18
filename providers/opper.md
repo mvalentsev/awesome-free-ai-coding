@@ -3,7 +3,7 @@ layout: default
 title: 'Opper free tier: limits, free models, verified 2026-12-17'
 description: 'EU-hosted model gateway advertising a free route before adding a card; current documentation conflicts on its availability. Free models: gemma-4-31b. The signup guide advertises a free US-hosted Gemma route before adding a card, but the current directory has no free routes and its Gemma page lists…'
 permalink: /providers/opper/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: Opper
 ---
 
@@ -25,7 +25,7 @@ EU-hosted model gateway advertising a free route before adding a card; current d
 
 Advertised route; free access unconfirmed: Usage allowance: published sources disagree (period not published); scope not published
 
-The signup guide advertises a free US-hosted Gemma route before adding a card, but the current directory has no free routes and its Gemma page lists paid alternatives. The API catalog retains the ID without a price or availability claim. Free access remains unconfirmed. Paid credit purchases add a 3% fee. Opper Technology AB operates in Sweden on AWS Stockholm.
+The signup guide advertises a free US-hosted Gemma route before adding a card, but the current directory has no free routes and its Gemma page lists paid alternatives. The API catalog retains the ID without a price or availability claim. Free access remains unconfirmed. Check the serving provider's training and retention policies before sending code.
 
 ## Where it is offered
 
@@ -33,7 +33,7 @@ The vendor names no country it keeps the offer from ([source](https://opper.ai/t
 
 ## What happens to what you send
 
-What you send is not used to train models. In the vendor's words: “Opper never trains on your data. Per-provider data policies are listed in the models directory.” ([source](https://opper.ai/pricing)).
+Training policy not established. In the vendor's words: “Opper does not use your prompts, responses or files to train AI models. The provider serving your request processes it, and provider retention and training policies vary by route.” ([source](https://opper.ai/pricing)).
 
 ## Connect
 
@@ -42,7 +42,7 @@ What you send is not used to train models. In the vendor's words: “Opper never
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://api.opper.ai/v3/compat`
 - Codex CLI: [`configs/codex/opper.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/opper.config.toml) — copy it to `~/.codex/`, then `codex -p opper`; set up on the lane by the vendor's own page, <https://docs.opper.ai/integrations/coding-agents/codex>: "Run OpenAI's Codex CLI on any model in the Opper catalog"
 - Callable ids: `gemini/gemma-4-31b`
-- Note: The signup guide advertises gemini/gemma-4-31b as free before adding a card, but the model directory omits that route; availability is uncertain. For Claude Code, use ANTHROPIC_BASE_URL=https://api.opper.ai/v3/compat; the client appends /v1/messages.
+- Note: Confirm the free route in your account before adding a card or sending requests. For Claude Code, use the Anthropic base without /v1/messages.
 
 Try it from your terminal with your key in `OPPER_API_KEY` — it goes from your machine to the vendor and nowhere else:
 

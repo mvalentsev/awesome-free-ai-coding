@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Standard Compute free tier: limits, free models, verified 2026-12-17'
-description: A one-time $0.25 of smart-routed compute on a flat-rate agent gateway, no card — a real key on both wires, OpenAI-compatible Chat Completions and an Anthropic Messages base Claude Code takes as it is. A finite platform-compute trial, not a recurring budget or fixed token count. No card is…
+description: One-time trial for eligible accounts on a model gateway supporting OpenAI Chat Completions and Anthropic Messages. A finite platform-compute trial, not a recurring budget or fixed token count. No card is required, but eligibility and availability are discretionary; contact support if activation…
 permalink: /providers/standardcompute/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: Standard Compute
 ---
 
@@ -15,7 +15,7 @@ crumb: Standard Compute
 
 ## What you get
 
-A one-time $0.25 of smart-routed compute on a flat-rate agent gateway, no card — a real key on both wires, OpenAI-compatible Chat Completions and an Anthropic Messages base Claude Code takes as it is
+One-time trial for eligible accounts on a model gateway supporting OpenAI Chat Completions and Anthropic Messages
 
 ## Free models
 
@@ -33,7 +33,7 @@ The vendor names no country it keeps the offer from ([source](https://standardco
 
 ## What happens to what you send
 
-What you send is not used to train models. In the vendor's words: “Your prompts are never used for training. By us, or by any provider we route to.” ([source](https://standardcompute.com)).
+Training policy not established. In the vendor's words: “Standard Compute does not use your prompts or outputs to train models. The Regions & privacy page shows whether no-training and zero data retention enforcement are active for your keys. When active, both are required for upstream routing.” ([source](https://standardcompute.com)).
 
 ## Connect
 
@@ -41,7 +41,7 @@ What you send is not used to train models. In the vendor's words: “Your prompt
 - Key: `STANDARDCOMPUTE_API_KEY` — get one at <https://standardcompute.com/signup>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://api.stdcmpt.com`
 - Callable ids: `anthropic/claude-standardcompute`, `StandardCompute`
-- Note: one key, two wires: https://api.stdcmpt.com/v1 for OpenAI-shaped clients and https://api.stdcmpt.com for Claude Code — "Claude Code uses https://api.stdcmpt.com without /v1". /v1/models is keyless and lists the pool the router picks from, 40 unpriced ids on 2026-09-07 with Claude, GPT and Grok among them; requests are smart-routed across it unless a call pins one id. The two ids here are the router's own
+- Note: Use the same key with both protocols. Claude Code uses the Anthropic base without /v1. Check Regions & privacy for the routing rules on your key before sending code.
 
 Try it from your terminal with your key in `STANDARDCOMPUTE_API_KEY` — it goes from your machine to the vendor and nowhere else:
 

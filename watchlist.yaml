@@ -3912,3 +3912,18 @@ watched:
     reopen_if: >-
       Official terms document an obtainable signup model voucher, including
       identity and payment requirements, eligible API usage and expiry.
+
+  - domains: [mixedbread.com]
+    name: Mixedbread
+    checked_on: '2026-12-18'
+    reason: >-
+      Starter still includes a one-time credit without a card. The billing
+      guide and both generation API references now restrict Toast 1 to Scale
+      and Enterprise. Starter organizations receive a payment error on Chat
+      Completions and Responses. The OpenCode integration has the same plan
+      requirement. Search and document processing alone do not provide a
+      coding model. The archived registry entry links the five sources.
+    reopen_if: >-
+      The billing guide and an API reference confirm generation on Starter
+      or another plan without a recurring subscription. Verify the exact
+      callable model and its credit eligibility before restoring access.
