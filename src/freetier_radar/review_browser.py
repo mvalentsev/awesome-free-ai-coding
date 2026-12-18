@@ -77,6 +77,16 @@ def _client_configs(bundle: Bundle, revision: str) -> dict:
     return json.loads(block.group(1)) if block else {}
 
 
+def _strong_families(rows: list[dict]) -> dict[str, list[str]]:
+    """Browse marks a provider's measured variants and filters entire rows.
+
+    A family can have a score while another provider's variant is unconfirmed.
+    """
+    return {row['id']: [m['family'] for m in row.get('models', [])
+                        if not m.get('superseded_by') and m.get('tier') in ('strong', 'frontier')]
+            for row in rows}
+
+
 def browser_plan(bundle: Bundle) -> dict:
     scope = scoped(bundle)
     browser_changed, shared_layout = browser_scope(scope['paths'])
@@ -188,6 +198,7 @@ def browser_plan(bundle: Bundle) -> dict:
             'readme_url': f"{REPO_URL}/tree/{scope['sha']}",
             'chart_date': json.loads(blob(bundle.repo, scope['sha'], 'src/freetier_radar/intelligence-index.json'))['read_on']
                           if 'src/freetier_radar/intelligence-index.json' in scope['paths'] else None,
+            'strong_families': _strong_families(execution_rows),
             'models': execution_models, 'rows': execution_rows, 'folded_targets': folded_targets,
             'catalog_limits': {row['id']: ''.join(_LimitsText(row['limits']).parts)
                                for row in execution_rows if row.get('page_catalog')},

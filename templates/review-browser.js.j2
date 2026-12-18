@@ -144,16 +144,19 @@ async (page) => {
           if(!selected.has(prefix+'browse/'+model.family)) continue;
           await page.locator('#q').fill(model.family);
           await page.waitForFunction(f=>new URL(location.href).searchParams.get('q')===f,model.family);
-          for(const id of model.rows.filter(id=>plan.rows.some(e=>e.id===id))) {
+          const providers=model.rows.filter(id=>Object.hasOwn(plan.strong_families,id));
+          for(const id of providers) {
             const row=page.locator('#rows tr').filter({has:page.locator('a[href$="/providers/'+id+'/"]')});
             if(await row.count()!==1 || !await row.locator('a[href="'+model.page+'"]').count()) throw Error('Missing browse association: '+id+' '+model.family);
-            if(['strong','frontier'].includes(model.tier) && !await row.locator('a[href="'+model.page+'"] .strong').count()) throw Error('Missing strong mark');
+            const marked=await row.locator('a[href="'+model.page+'"] .strong').count();
+            if(Boolean(marked)!==plan.strong_families[id].includes(model.family)) throw Error('Wrong strong mark: '+id+' '+model.family);
           }
           if(['strong','frontier'].includes(model.tier)) {
             await page.locator('#strong').check();
             await page.waitForFunction(()=>new URL(location.href).searchParams.get('strong')==='1');
-            for(const id of model.rows.filter(id=>plan.rows.some(e=>e.id===id))) {
-              if(await page.locator('#rows tr').filter({has:page.locator('a[href$="/providers/'+id+'/"]')}).count()!==1) throw Error('Strong filter removed a serving row');
+            for(const id of providers) {
+              const count=await page.locator('#rows tr').filter({has:page.locator('a[href$="/providers/'+id+'/"]')}).count();
+              if(count!==(plan.strong_families[id].length?1:0)) throw Error('Wrong strong filter result: '+id+' '+model.family);
             }
             await page.locator('#strong').uncheck();
             await page.waitForFunction(()=>!new URL(location.href).searchParams.has('strong'));

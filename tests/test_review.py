@@ -1787,6 +1787,21 @@ async def test_unread_historical_sources_stay_visible_without_certifying_current
     assert all(r["passed"] for r in result["model_checks"])
 
 
+def test_browse_strong_filter_uses_each_providers_measured_variants():
+    from freetier_radar.review_browser import _strong_families
+
+    held = {'family': 'flash-1214', 'aa_auto': False}
+    rows = [
+        {'id': 'measured', 'models': [{'family': 'flash-1214', 'tier': 'strong'}]},
+        {'id': 'unconfirmed', 'models': [held]},
+        {'id': 'other', 'models': [held, {'family': 'another', 'tier': 'frontier'}]},
+        {'id': 'old', 'models': [{'family': 'predecessor', 'tier': 'strong', 'superseded_by': 'new'}]},
+    ]
+    assert _strong_families(rows) == {
+        'measured': ['flash-1214'], 'unconfirmed': [], 'other': ['another'], 'old': [],
+    }
+
+
 def test_browser_batches_keep_full_coverage_and_do_not_accept_a_partial_run(tmp_path, history_repo):
     from freetier_radar.review_browser import accept_browser, browser_plan, browser_script
     repo = history_repo
