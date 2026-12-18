@@ -3,7 +3,7 @@ layout: default
 title: 'north-mini-code free: 2 providers, limits and ids, provider probes 2026-12-17'
 description: north-mini-code is served free by AIHubMix (free models) and Cohere (trial keys). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/north-mini-code/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: north-mini-code
 ---
 
@@ -51,7 +51,7 @@ Cohere's Command models via free trial API keys that never expire, plus a 30B/3B
 
 Trial Chat models: 20 requests/minute per key per model
 
-North Mini Code on production keys: 500 requests/minute per key per model
+North Mini Code on production and evaluation keys: 500 requests/minute per key per model
 
 Trial keys are for evaluation, not production or commercial use; new accounts start with Trial keys. Chat limits differ from those for reranking, embeddings, tokenization and audio. North Mini Code is free on both Trial and production keys until the corresponding rate limit is reached. The trial monthly request allowance applies alongside its per-model rate caps.
 

@@ -295,7 +295,7 @@ entries:
     calls the table "a high level summary and there may be exceptions"; the account
     limits page gives the exact values.
   quotas:
-  - amount: 30.0
+  - amount: 10.0
     unit: requests
     period: minute
     scope: organization-model
@@ -326,7 +326,7 @@ entries:
     - openai/gpt-oss-20b
     - qwen/qwen3.8-27b
     reviewed_on: '2026-10-06'
-  - amount: 1000.0
+  - amount: 100.0
     unit: requests
     period: day
     scope: organization-model
@@ -2216,26 +2216,25 @@ entries:
     until the corresponding rate limit is reached. The trial monthly request allowance
     applies alongside its per-model rate caps.
   quotas:
-  - amount: 1000.0
+  - amount_from_quote: true
     unit: requests
     period: month
     scope: key
     label: Trial keys
     quote: Trial keys (and prod keys on newer chat model variants) are limited to
       1,000 API calls a month.
-  - amount: 20.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: key-model
     label: Trial Chat models
     quote: Trial rate limit
-    period_quote: 20 req / min
     read: table
     table:
       headers:
       - Model
       - Trial rate limit
-      - Production rate limit
+      - Production and evaluation rate limit
       column: Trial rate limit
       rows:
       - Command A+
@@ -2249,32 +2248,31 @@ entries:
       - North Mini Code
       row_column: 0
       where: {}
-      cell_part: ''
+      cell_part: 20 req / min
       active_tab: ''
       active_class: ''
-    reviewed_on: '2026-10-06'
-  - amount: 500.0
+    reviewed_on: '2026-12-18'
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: key-model
-    label: North Mini Code on production keys
-    quote: Production rate limit
-    period_quote: 500 req / min
+    label: North Mini Code on production and evaluation keys
+    quote: Production and evaluation rate limit
     read: table
     table:
       headers:
       - Model
       - Trial rate limit
-      - Production rate limit
-      column: Production rate limit
+      - Production and evaluation rate limit
+      column: Production and evaluation rate limit
       rows:
       - North Mini Code
       row_column: 0
       where: {}
-      cell_part: ''
+      cell_part: 500 req / min
       active_tab: ''
       active_class: ''
-    reviewed_on: '2026-10-06'
+    reviewed_on: '2026-12-18'
   free_part: models
   models:
   - family: command-a-plus

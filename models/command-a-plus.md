@@ -3,7 +3,7 @@ layout: default
 title: 'command-a-plus free: 1 provider, limits and ids, provider probes 2026-12-17'
 description: command-a-plus is served free by Cohere (trial keys). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/command-a-plus/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: command-a-plus
 ---
 
@@ -30,7 +30,7 @@ Cohere's Command models via free trial API keys that never expire, plus a 30B/3B
 
 Trial Chat models: 20 requests/minute per key per model
 
-North Mini Code on production keys: 500 requests/minute per key per model
+North Mini Code on production and evaluation keys: 500 requests/minute per key per model
 
 Trial keys are for evaluation, not production or commercial use; new accounts start with Trial keys. Chat limits differ from those for reranking, embeddings, tokenization and audio. North Mini Code is free on both Trial and production keys until the corresponding rate limit is reached. The trial monthly request allowance applies alongside its per-model rate caps.
 

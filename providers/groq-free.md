@@ -3,7 +3,7 @@ layout: default
 title: 'Groq free tier: limits, free models, verified 2026-12-17'
 description: 'Fast inference against a free plan Groq publishes as a per-model rate table. Free models: gpt-oss-120b, gpt-oss-20b, qwen3.8-27b. These are the Free Plan limits for the coding models, shared by keys in the same organization. Classifiers, guardrails, speech and voice models have separate limits…'
 permalink: /providers/groq-free/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: Groq
 model_sort: true
 ---
@@ -24,7 +24,7 @@ Fast inference against a free plan Groq publishes as a per-model rate table
 
 ## Limits, in the vendor's words
 
-Coding models: 30 requests/minute; 1,000 requests/day; 8,000 tokens/minute; 200,000 tokens/day per organization per model; for `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`
+Coding models: 10 requests/minute; 100 requests/day; 8,000 tokens/minute; 200,000 tokens/day per organization per model; for `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`
 
 These are the Free Plan limits for the coding models, shared by keys in the same organization. Classifiers, guardrails, speech and voice models have separate limits; their API examples do not establish free coding-model eligibility. Groq calls the table "a high level summary and there may be exceptions"; the account limits page gives the exact values.
 

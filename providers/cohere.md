@@ -3,7 +3,7 @@ layout: default
 title: 'Cohere (trial keys) free tier: limits, free models, verified 2026-12-17'
 description: 'Cohere''s Command models via free trial API keys that never expire, plus a 30B/3B Apache-2.0 coding model Cohere prices at zero on every key type. Free models: command-a-plus, north-mini-code, command-a, command-a-reasoning, command-a-vision, command-r and 2 more. Trial keys are for evaluation, not…'
 permalink: /providers/cohere/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: Cohere (trial keys)
 model_sort: true
 ---
@@ -28,7 +28,7 @@ Trial keys: 1,000 requests/month per key
 
 Trial Chat models: 20 requests/minute per key per model
 
-North Mini Code on production keys: 500 requests/minute per key per model
+North Mini Code on production and evaluation keys: 500 requests/minute per key per model
 
 Trial keys are for evaluation, not production or commercial use; new accounts start with Trial keys. Chat limits differ from those for reranking, embeddings, tokenization and audio. North Mini Code is free on both Trial and production keys until the corresponding rate limit is reached. The trial monthly request allowance applies alongside its per-model rate caps.
 

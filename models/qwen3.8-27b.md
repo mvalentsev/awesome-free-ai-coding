@@ -3,7 +3,7 @@ layout: default
 title: 'qwen3.8-27b free: 8 providers, limits and ids, provider probes 2026-12-17'
 description: qwen3.8-27b is served free by Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, AMD Radeon Cloud Token Factory, Destiny, OVHcloud AI Endpoints and AnyAPI. None asks for a card; OVHcloud AI Endpoints answers with no account at all. Each one's limits in the vendor's…
 permalink: /models/qwen3.8-27b/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: qwen3.8-27b
 ---
 
@@ -23,7 +23,7 @@ crumb: qwen3.8-27b
 
 Fast inference against a free plan Groq publishes as a per-model rate table
 
-- Limits, in the vendor's words: Coding models: 30 requests/minute; 1,000 requests/day; 8,000 tokens/minute; 200,000 tokens/day per organization per model; for `qwen/qwen3.8-27b`
+- Limits, in the vendor's words: Coding models: 10 requests/minute; 100 requests/day; 8,000 tokens/minute; 200,000 tokens/day per organization per model; for `qwen/qwen3.8-27b`
 
 <details markdown="block">
 <summary>Provider-wide limits</summary>
