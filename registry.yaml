@@ -1527,6 +1527,10 @@ entries:
   - family: minimax-m3.1-flash
     aa_model: minimax-m3-1-flash
   - family: nemotron-3.5-bolt-e4b
+  - family: kimi-k3.1-pro
+    aa_auto: false
+  - family: inkling-2-small
+    aa_auto: false
   api:
     base_url: https://integrate.api.nvidia.com/v1
     key_url: https://build.nvidia.com
@@ -1578,12 +1582,6 @@ entries:
     - mistralai/mistral-large-4-1t-a52b
     - nvidia/nemotron-3.5-decision-8b
     - perplexity-ai/pplx-decider-v1.3
-    free_since:
-    - ids:
-      - moonshotai/kimi-k3.1-pro
-      - thinkingmachines/inkling-2-mini
-      - thinkingmachines/inkling-2-small
-      'on': '2026-12-18'
     note: Use available chat endpoints marked Free Endpoint. /v1/models also lists
       older IDs without a free mark, so catalog membership alone does not establish
       free access.

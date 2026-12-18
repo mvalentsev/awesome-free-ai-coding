@@ -3282,6 +3282,14 @@
           "aa_model": "nemotron-3-5-super-vl"
         },
         {
+          "family": "inkling-2-small",
+          "aa_auto": false
+        },
+        {
+          "family": "kimi-k3.1-pro",
+          "aa_auto": false
+        },
+        {
           "family": "laguna-xs-2.1"
         },
         {
@@ -3363,23 +3371,6 @@
           "nvidia/nemotron-3.5-decision-8b",
           "perplexity-ai/pplx-decider-v1.3"
         ],
-        "free_since": [
-          {
-            "id": "moonshotai/kimi-k3.1-pro",
-            "on": "2026-12-18",
-            "source": "https://integrate.api.nvidia.com/v1/models"
-          },
-          {
-            "id": "thinkingmachines/inkling-2-mini",
-            "on": "2026-12-18",
-            "source": "https://integrate.api.nvidia.com/v1/models"
-          },
-          {
-            "id": "thinkingmachines/inkling-2-small",
-            "on": "2026-12-18",
-            "source": "https://integrate.api.nvidia.com/v1/models"
-          }
-        ],
         "note": "Use available chat endpoints marked Free Endpoint. /v1/models also lists older IDs without a free mark, so catalog membership alone does not establish free access."
       },
       "data_use": {
@@ -3437,7 +3428,9 @@
           "nemotron-3.5-super-vl-120b-a12b",
           "step-5-preview-600b-a27b",
           "minimax-m3.1-flash",
-          "nemotron-3.5-bolt-e4b"
+          "nemotron-3.5-bolt-e4b",
+          "kimi-k3.1-pro",
+          "inkling-2-small"
         ],
         "ids": [
           "z-ai/glm-5.3-flash",
@@ -3466,7 +3459,9 @@
           "nemotron-3.5-super-vl-120b-a12b": "",
           "step-5-preview-600b-a27b": "",
           "minimax-m3.1-flash": "",
-          "nemotron-3.5-bolt-e4b": ""
+          "nemotron-3.5-bolt-e4b": "",
+          "kimi-k3.1-pro": "",
+          "inkling-2-small": ""
         },
         "section": {
           "id": "api-free-tier"
@@ -3486,7 +3481,9 @@
           "nemotron-3.5-super-vl-120b-a12b": "",
           "step-5-preview-600b-a27b": "",
           "minimax-m3.1-flash": "",
-          "nemotron-3.5-bolt-e4b": ""
+          "nemotron-3.5-bolt-e4b": "",
+          "kimi-k3.1-pro": "",
+          "inkling-2-small": ""
         },
         "ids": {
           "z-ai/glm-5.3-flash": "",
@@ -24043,6 +24040,12 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/"
     },
     {
+      "family": "inkling-2-small",
+      "rows": [
+        "nvidia-nim"
+      ]
+    },
+    {
       "family": "intern-s2-preview-35b",
       "rows": [
         "aihubmix"
@@ -24053,6 +24056,13 @@
       "rows": [
         "lg-exaone"
       ]
+    },
+    {
+      "family": "kimi-k3.1-pro",
+      "rows": [
+        "nvidia-nim"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/"
     },
     {
       "family": "laguna-xs-2.1",
@@ -24644,11 +24654,6 @@
       "family": "kimi-k3",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3/"
-    },
-    {
-      "family": "kimi-k3.1-pro",
-      "rows": [],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/"
     },
     {
       "family": "kolibri-1",

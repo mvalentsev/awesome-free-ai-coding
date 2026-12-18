@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-18T21:23:48Z</updated>
+  <updated>2026-12-18T21:46:14Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/nvidia-nim/20261218T214614Z</id>
+    <title>Free models changed: NVIDIA NIM (build.nvidia.com)</title>
+    <link rel="alternate" href="https://build.nvidia.com"/>
+    <updated>2026-12-18T21:46:14Z</updated>
+    <summary type="text">added inkling-2-small, kimi-k3.1-pro · free models: glm-5.3-flash, nemotron-3-ultra, laguna-xs-2.1, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, step-5-preview-600b-a27b, minimax-m3.1-flash, nemotron-3.5-bolt-e4b, kimi-k3.1-pro, inkling-2-small</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/vercel-ai-gateway/20261218T212348Z</id>
     <title>Free models changed: Vercel AI Gateway</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://crowllm.com"/>
     <updated>2026-12-11T08:02:41Z</updated>
     <summary type="text">Free OpenAI-compatible Chat Completions with an account API key</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/routeway/20261211T074744Z</id>
-    <title>Free models changed: Routeway</title>
-    <link rel="alternate" href="https://routeway.ai"/>
-    <updated>2026-12-11T07:47:44Z</updated>
-    <summary type="text">dropped muse-glimmer-30b</summary>
   </entry>
 </feed>
