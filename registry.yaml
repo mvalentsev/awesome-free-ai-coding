@@ -707,8 +707,8 @@ entries:
     offers are trial-only and exclude personal or confidential data. Flint 1.1 Free
     allows data use for model improvement. Muse Ember 1.1 Free excludes training and
     is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free
-    excludes training and allows abuse review. Hy4 flash Free states zero retention
-    and no training.
+    has its own daily request limit, excludes training and allows abuse review. Hy4
+    flash Free states zero retention and no training.
   quotas:
   - unit: usage
     scope: unspecified
@@ -734,15 +734,14 @@ entries:
   - family: hy4-flash
     table_name: Hy4 flash Free
     aa_auto: false
+  - family: subq-savant-1.4
+    table_name: SubQ Savant 1.4 Free
+    aa_auto: false
   newcomers:
   - family: flint-v1.1
     'on': '2026-12-02'
     source: https://opencode.ai/inference/v1/models
     table_name: Flint 1.1 Free
-  - family: subq-savant-1.4
-    'on': '2026-12-04'
-    source: https://opencode.ai/inference/v1/models
-    table_name: SubQ Savant 1.4 Free
   - family: muse-ember-1.1
     'on': '2026-12-08'
     source: https://opencode.ai/inference/v1/models
@@ -4466,12 +4465,11 @@ entries:
     hour allowance and a choice of free models.
   limits: “Displayed allowances are for full access. Sign in to confirm your account’s
     allowance.” “Accounts created before November 3 keep their other models until
-    those are retired.” The Free pricing table includes Muse Ember 1.1. The FAQ does
-    not yet list it in the picker. “Promotional prices are temporary, and any price
-    may change.” “Your daily hours reset at midnight in your local timezone.” “Freebuff
-    collects prompts, messages, code, files, repository data, and agent traces when
-    you use features that need them”. “We also share a hashed form of a verified number
-    with advertising and measurement providers, as described in Personalized Advertising
+    those are retired.” “Promotional prices are temporary, and any price may change.”
+    “Your daily hours reset at midnight in your local timezone.” “Freebuff collects
+    prompts, messages, code, files, repository data, and agent traces when you use
+    features that need them”. “We also share a hashed form of a verified number with
+    advertising and measurement providers, as described in Personalized Advertising
     above, unless you have opted out of ad personalization or your browser sends a
     Global Privacy Control signal.”
   free_part: models
@@ -4511,7 +4509,7 @@ entries:
         kind: paid
         note: These models require a paid plan for newer accounts; earlier accounts
           retain eligible selections until retirement.
-        reviewed_on: '2026-12-11'
+        reviewed_on: '2026-12-18'
         source: https://freebuff.com/plans
       terra:
         kind: paid
@@ -4521,7 +4519,7 @@ entries:
         kind: wallet
         note: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker
           lists it.
-        reviewed_on: '2026-12-11'
+        reviewed_on: '2026-12-18'
         source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts
       specialist:
         kind: specialist
@@ -4545,6 +4543,7 @@ entries:
       first_free:
         'on': '2026-12-04'
         source: https://raw.githubusercontent.com/CodebuffAI/codebuff/1b11d3d67571f37d4c0133f9397ff9775f13c099/common/src/constants/freebuff-models.ts
+      listed: true
     - name: MiMo v2.6 Flash Fast
       model:
         family: mimo-v2.6-flash
@@ -4592,15 +4591,6 @@ entries:
         'on': '2026-11-14'
         source: https://freebuff.com/llms.txt
       listed: true
-    - name: Muse Ember 1.1
-      model:
-        family: muse-ember-1.1
-      hours: unlimited
-      limited: true
-      first_free:
-        'on': '2026-12-11'
-        source: https://freebuff.com/plans
-      in_picker: false
     - name: Glyph Cluster
       hours: unlimited
       limited: true
@@ -4682,7 +4672,7 @@ entries:
     - DeepSeek V4.1 Flash Fast is the default at full access.
     - At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek
       V4.1 Flash with a paid plan.
-    reviewed_on: '2026-12-11'
+    reviewed_on: '2026-12-18'
   data_use:
     trains: 'yes'
     quote: 'DeepSeek V4.1 Flash: The same DeepSeek model at a steady speed. May use
@@ -6760,10 +6750,12 @@ entries:
     scope: account
     label: Free models
     source: https://portal.nousresearch.com/
-    quote: Standard rate limits
-    reviewed_on: '2026-12-11'
+    quote: Rate limits Standard
+    reviewed_on: '2026-12-18'
   free_part: models
-  models: []
+  models:
+  - family: solar-mini-4.5
+    aa_auto: false
   api:
     base_url: https://inference-api.nousresearch.com/v1
     key_url: https://portal.nousresearch.com
@@ -6775,9 +6767,6 @@ entries:
       upstage/solar-mini-4-5:free:
         context_tokens: 524288
         output_tokens: 131072
-    free_since:
-    - id: upstage/solar-mini-4-5:free
-      'on': '2026-12-04'
     note: For saved configurations using upstage/solar-mini4:free, the API returned
       a zero-amount x402 quote on December 11, 2026. The portal no longer lists that
       ID, and the quote does not identify its current model version.

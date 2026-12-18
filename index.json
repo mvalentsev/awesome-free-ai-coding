@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -1553,7 +1553,7 @@
       ],
       "card_required": false,
       "offering": "Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK",
-      "limits": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nUse `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA offers are trial-only and exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free excludes training and allows abuse review. Hy4 flash Free states zero retention and no training.",
+      "limits": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nUse `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA offers are trial-only and exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free has its own daily request limit, excludes training and allows abuse review. Hy4 flash Free states zero retention and no training.",
       "quotas": [
         {
           "unit": "usage",
@@ -1596,6 +1596,11 @@
           "family": "hy4-flash",
           "table_name": "Hy4 flash Free",
           "aa_auto": false
+        },
+        {
+          "family": "subq-savant-1.4",
+          "table_name": "SubQ Savant 1.4 Free",
+          "aa_auto": false
         }
       ],
       "newcomers": [
@@ -1604,12 +1609,6 @@
           "on": "2026-12-02",
           "source": "https://opencode.ai/inference/v1/models",
           "table_name": "Flint 1.1 Free"
-        },
-        {
-          "family": "subq-savant-1.4",
-          "on": "2026-12-04",
-          "source": "https://opencode.ai/inference/v1/models",
-          "table_name": "SubQ Savant 1.4 Free"
         },
         {
           "family": "muse-ember-1.1",
@@ -1691,11 +1690,12 @@
           "mimo-v2.6-flash",
           "deepseek-v4.1-flash",
           "nemotron-3.5-super-vl-120b-a12b",
-          "hy4-flash"
+          "hy4-flash",
+          "subq-savant-1.4"
         ],
         "ids": [],
         "what": "Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK",
-        "limits": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nUse `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA offers are trial-only and exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free excludes training and allows abuse review. Hy4 flash Free states zero retention and no training.",
+        "limits": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nUse `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA offers are trial-only and exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free has its own daily request limit, excludes training and allows abuse review. Hy4 flash Free states zero retention and no training.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -1704,7 +1704,8 @@
           "mimo-v2.6-flash": "",
           "deepseek-v4.1-flash": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "hy4-flash": ""
+          "hy4-flash": "",
+          "subq-savant-1.4": ""
         },
         "section": {
           "id": "agent-cli"
@@ -8165,7 +8166,7 @@
       ],
       "card_required": false,
       "offering": "Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.",
-      "limits": "“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” The Free pricing table includes Muse Ember 1.1. The FAQ does not yet list it in the picker. “Promotional prices are temporary, and any price may change.” “Your daily hours reset at midnight in your local timezone.” “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).\n\nHour estimates use the full-access allowance on one model. Solar Pro 4: unmetered offer; available in limited mode; Solar Mini 4.5: unmetered offer; available in limited mode; MiMo v2.6 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash: shared daily hours; 15 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Fast: shared daily hours; 10 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Efficient: shared daily hours; 30 hours with the whole allowance; available in limited mode; Beam 1.0: unmetered offer; available in limited mode; Nemotron 3.5 Lightning: unmetered offer; available in limited mode; Muse Ember 1.1: unmetered offer; available in limited mode; Glyph Cluster: unmetered offer; available in limited mode; GPT-6 Luna: paid plan; Muse Spark 1.3: paid plan; Muse Ember: paid plan; Claude Haiku 5.5 · 100k context: paid plan; GPT-6.1 Terra: paid plan; GLM 5.3 Flash: offer ended 2026-11-06 05:00+00:00; Gemini 4 Argon: offer ended 2026-10-27 UTC; Gemini 3.8 Flash: offer ended 2026-10-27 UTC; MiMo 2.6 Pro: offer ended 2026-10-29 UTC; GPT-6.1 Sol: offer ended 2026-11-04 UTC; DeepSeek V4.1 Flash Fast 10/17: offer ended 2026-11-08 UTC; Gemini 3.1 Flash Lite: specialist tasks only.\n\nGPT-6 Luna, Muse Spark 1.3, Muse Ember, Claude Haiku 5.5 · 100k context: These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement. (source: https://freebuff.com/plans). GPT-6.1 Terra: OpenAI's model, on paid plans, two sessions a day. MiMo v2.6 Flash Fast: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. (source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts). Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research.\n\nDeepSeek V4.1 Flash Fast is the default at full access. At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan. (source: https://freebuff.com/llms.txt).",
+      "limits": "“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Promotional prices are temporary, and any price may change.” “Your daily hours reset at midnight in your local timezone.” “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).\n\nHour estimates use the full-access allowance on one model. Solar Pro 4: unmetered offer; available in limited mode; Solar Mini 4.5: unmetered offer; available in limited mode; MiMo v2.6 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash: shared daily hours; 15 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Fast: shared daily hours; 10 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Efficient: shared daily hours; 30 hours with the whole allowance; available in limited mode; Beam 1.0: unmetered offer; available in limited mode; Nemotron 3.5 Lightning: unmetered offer; available in limited mode; Glyph Cluster: unmetered offer; available in limited mode; GPT-6 Luna: paid plan; Muse Spark 1.3: paid plan; Muse Ember: paid plan; Claude Haiku 5.5 · 100k context: paid plan; GPT-6.1 Terra: paid plan; GLM 5.3 Flash: offer ended 2026-11-06 05:00+00:00; Gemini 4 Argon: offer ended 2026-10-27 UTC; Gemini 3.8 Flash: offer ended 2026-10-27 UTC; MiMo 2.6 Pro: offer ended 2026-10-29 UTC; GPT-6.1 Sol: offer ended 2026-11-04 UTC; DeepSeek V4.1 Flash Fast 10/17: offer ended 2026-11-08 UTC; Gemini 3.1 Flash Lite: specialist tasks only.\n\nGPT-6 Luna, Muse Spark 1.3, Muse Ember, Claude Haiku 5.5 · 100k context: These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement. (source: https://freebuff.com/plans). GPT-6.1 Terra: OpenAI's model, on paid plans, two sessions a day. MiMo v2.6 Flash Fast: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. (source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts). Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research.\n\nDeepSeek V4.1 Flash Fast is the default at full access. At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan. (source: https://freebuff.com/llms.txt).",
       "free_part": "models",
       "models": [
         {
@@ -8185,19 +8186,10 @@
           "aa_auto": false
         },
         {
-          "family": "solar-pro-4"
-        }
-      ],
-      "newcomers": [
-        {
-          "family": "solar-mini-4.5",
-          "on": "2026-12-04",
-          "source": "https://raw.githubusercontent.com/CodebuffAI/codebuff/1b11d3d67571f37d4c0133f9397ff9775f13c099/common/src/constants/freebuff-models.ts"
+          "family": "solar-mini-4.5"
         },
         {
-          "family": "muse-ember-1.1",
-          "on": "2026-12-11",
-          "source": "https://freebuff.com/plans"
+          "family": "solar-pro-4"
         }
       ],
       "page_catalog": {
@@ -8270,7 +8262,7 @@
           "paid": {
             "kind": "paid",
             "note": "These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement.",
-            "reviewed_on": "2026-12-11",
+            "reviewed_on": "2026-12-18",
             "source": "https://freebuff.com/plans"
           },
           "terra": {
@@ -8281,7 +8273,7 @@
           "legacy-mimo": {
             "kind": "wallet",
             "note": "MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it.",
-            "reviewed_on": "2026-12-11",
+            "reviewed_on": "2026-12-18",
             "source": "https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts"
           },
           "specialist": {
@@ -8313,7 +8305,8 @@
             "first_free": {
               "on": "2026-12-04",
               "source": "https://raw.githubusercontent.com/CodebuffAI/codebuff/1b11d3d67571f37d4c0133f9397ff9775f13c099/common/src/constants/freebuff-models.ts"
-            }
+            },
+            "listed": true
           },
           {
             "name": "MiMo v2.6 Flash Fast",
@@ -8381,19 +8374,6 @@
               "source": "https://freebuff.com/llms.txt"
             },
             "listed": true
-          },
-          {
-            "name": "Muse Ember 1.1",
-            "model": {
-              "family": "muse-ember-1.1"
-            },
-            "hours": "unlimited",
-            "limited": true,
-            "first_free": {
-              "on": "2026-12-11",
-              "source": "https://freebuff.com/plans"
-            },
-            "in_picker": false
           },
           {
             "name": "Glyph Cluster",
@@ -8521,7 +8501,7 @@
           "DeepSeek V4.1 Flash Fast is the default at full access.",
           "At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan."
         ],
-        "reviewed_on": "2026-12-11"
+        "reviewed_on": "2026-12-18"
       },
       "data_use": {
         "trains": "yes",
@@ -8557,6 +8537,7 @@
         "name": "Freebuff",
         "models": [
           "solar-pro-4",
+          "solar-mini-4.5",
           "mimo-v2.6-flash",
           "deepseek-v4.1-flash-1017",
           "beam-1.0",
@@ -8564,11 +8545,12 @@
         ],
         "ids": [],
         "what": "Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.",
-        "limits": "“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” The Free pricing table includes Muse Ember 1.1. The FAQ does not yet list it in the picker. “Promotional prices are temporary, and any price may change.” “Your daily hours reset at midnight in your local timezone.” “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).\n\nHour estimates use the full-access allowance on one model. Solar Pro 4: unmetered offer; available in limited mode; Solar Mini 4.5: unmetered offer; available in limited mode; MiMo v2.6 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash: shared daily hours; 15 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Fast: shared daily hours; 10 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Efficient: shared daily hours; 30 hours with the whole allowance; available in limited mode; Beam 1.0: unmetered offer; available in limited mode; Nemotron 3.5 Lightning: unmetered offer; available in limited mode; Muse Ember 1.1: unmetered offer; available in limited mode; Glyph Cluster: unmetered offer; available in limited mode; GPT-6 Luna: paid plan; Muse Spark 1.3: paid plan; Muse Ember: paid plan; Claude Haiku 5.5 · 100k context: paid plan; GPT-6.1 Terra: paid plan; GLM 5.3 Flash: offer ended 2026-11-06 05:00+00:00; Gemini 4 Argon: offer ended 2026-10-27 UTC; Gemini 3.8 Flash: offer ended 2026-10-27 UTC; MiMo 2.6 Pro: offer ended 2026-10-29 UTC; GPT-6.1 Sol: offer ended 2026-11-04 UTC; DeepSeek V4.1 Flash Fast 10/17: offer ended 2026-11-08 UTC; Gemini 3.1 Flash Lite: specialist tasks only.\n\nGPT-6 Luna, Muse Spark 1.3, Muse Ember, Claude Haiku 5.5 · 100k context: These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement. (source: https://freebuff.com/plans). GPT-6.1 Terra: OpenAI's model, on paid plans, two sessions a day. MiMo v2.6 Flash Fast: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. (source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts). Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research.\n\nDeepSeek V4.1 Flash Fast is the default at full access. At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan. (source: https://freebuff.com/llms.txt).",
+        "limits": "“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Promotional prices are temporary, and any price may change.” “Your daily hours reset at midnight in your local timezone.” “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).\n\nHour estimates use the full-access allowance on one model. Solar Pro 4: unmetered offer; available in limited mode; Solar Mini 4.5: unmetered offer; available in limited mode; MiMo v2.6 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash: shared daily hours; 15 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Fast: shared daily hours; 10 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Efficient: shared daily hours; 30 hours with the whole allowance; available in limited mode; Beam 1.0: unmetered offer; available in limited mode; Nemotron 3.5 Lightning: unmetered offer; available in limited mode; Glyph Cluster: unmetered offer; available in limited mode; GPT-6 Luna: paid plan; Muse Spark 1.3: paid plan; Muse Ember: paid plan; Claude Haiku 5.5 · 100k context: paid plan; GPT-6.1 Terra: paid plan; GLM 5.3 Flash: offer ended 2026-11-06 05:00+00:00; Gemini 4 Argon: offer ended 2026-10-27 UTC; Gemini 3.8 Flash: offer ended 2026-10-27 UTC; MiMo 2.6 Pro: offer ended 2026-10-29 UTC; GPT-6.1 Sol: offer ended 2026-11-04 UTC; DeepSeek V4.1 Flash Fast 10/17: offer ended 2026-11-08 UTC; Gemini 3.1 Flash Lite: specialist tasks only.\n\nGPT-6 Luna, Muse Spark 1.3, Muse Ember, Claude Haiku 5.5 · 100k context: These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement. (source: https://freebuff.com/plans). GPT-6.1 Terra: OpenAI's model, on paid plans, two sessions a day. MiMo v2.6 Flash Fast: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. (source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts). Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research.\n\nDeepSeek V4.1 Flash Fast is the default at full access. At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan. (source: https://freebuff.com/llms.txt).",
         "why": "",
         "access": "",
         "modelAccess": {
           "solar-pro-4": "Unmetered offer",
+          "solar-mini-4.5": "Unmetered offer",
           "mimo-v2.6-flash": "MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it.",
           "deepseek-v4.1-flash-1017": "",
           "beam-1.0": "Unmetered offer",
@@ -8585,6 +8567,7 @@
         "offer": "",
         "models": {
           "solar-pro-4": "Unmetered offer",
+          "solar-mini-4.5": "Unmetered offer",
           "mimo-v2.6-flash": "MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it.",
           "deepseek-v4.1-flash-1017": "",
           "beam-1.0": "Unmetered offer",
@@ -11707,14 +11690,19 @@
           "scope": "account",
           "label": "Free models",
           "source": "https://portal.nousresearch.com/",
-          "quote": "Standard rate limits",
-          "reviewed_on": "2026-12-11",
+          "quote": "Rate limits Standard",
+          "reviewed_on": "2026-12-18",
           "amount": null,
           "period": null
         }
       ],
       "free_part": "models",
-      "models": [],
+      "models": [
+        {
+          "family": "solar-mini-4.5",
+          "aa_auto": false
+        }
+      ],
       "api": {
         "base_url": "https://inference-api.nousresearch.com/v1",
         "key_url": "https://portal.nousresearch.com",
@@ -11730,13 +11718,6 @@
             "source": "https://inference-api.nousresearch.com/v1/models"
           }
         },
-        "free_since": [
-          {
-            "id": "upstage/solar-mini-4-5:free",
-            "on": "2026-12-04",
-            "source": "https://inference-api.nousresearch.com/v1/models"
-          }
-        ],
         "note": "For saved configurations using upstage/solar-mini4:free, the API returned a zero-amount x402 quote on December 11, 2026. The portal no longer lists that ID, and the quote does not identify its current model version."
       },
       "data_use": {
@@ -11769,7 +11750,9 @@
       "archived": false,
       "search": {
         "name": "Nous Portal (Hermes Agent)",
-        "models": [],
+        "models": [
+          "solar-mini-4.5"
+        ],
         "ids": [
           "upstage/solar-mini-4-5:free"
         ],
@@ -11777,7 +11760,9 @@
         "limits": "Free models: Usage allowance: amount not published (period not published) per account\n\nThe Free plan covers the models on the portal’s Free Models list and includes no monthly credits. Choose the exact :free variant in Hermes or use a portal key with an API client. Discounted models draw on a paid credit balance.",
         "why": "",
         "access": "",
-        "modelAccess": {},
+        "modelAccess": {
+          "solar-mini-4.5": ""
+        },
         "section": {
           "id": "aggregator"
         },
@@ -24318,6 +24303,14 @@
       ]
     },
     {
+      "family": "solar-mini-4.5",
+      "rows": [
+        "freebuff",
+        "nous-portal"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-mini-4.5/"
+    },
+    {
       "family": "solar-pro-4",
       "rows": [
         "freebuff",
@@ -24331,6 +24324,12 @@
         "nvidia-nim"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/step-5-preview-600b-a27b/"
+    },
+    {
+      "family": "subq-savant-1.4",
+      "rows": [
+        "opencode"
+      ]
     },
     {
       "family": "swe-1.6",
@@ -25586,7 +25585,7 @@
       "checked_on": "2026-09-18",
       "reason": "Nothing free is left. b.ai itself still renders the word BAI and nothing else, but docs.b.ai is server-rendered and its sitemap lists the LLM service's pages. \"Promotions and Pricing Updates\" ended the free models the Chinese list credited it with: for Qwen3.8-Flash, Hy3 and MiMo-V2.5 \"The current free offer changes to a limited-time discount at 17:00 on September 16, 2026 (Singapore Time, UTC+8)\", billed from then \"at 10% of the standard reference price\", and every model in \"Pricing and Usage\" carries a price. What remains is a referral gift, not a sign-up one: a friend who registers through an invitation link \"can claim a dedicated invitation registration gift of 300,000 Credits\" — $0.30 at 1,000,000 Credits to the dollar — valid 30 days. Login is by Web3 wallet or Google, and api.b.ai/v1/models answers 401 without a key (2026-09-18).",
       "reopen_if": "A model priced at zero on the promotions page again, or a grant to anyone who signs up, without an invitation.",
-      "current": true
+      "current": false
     },
     {
       "domains": [

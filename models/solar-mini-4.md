@@ -3,7 +3,7 @@ layout: default
 title: 'solar-mini-4 free: no current listing, last listed 2026-12-11'
 description: No row currently lists solar-mini-4 under Free models. The list carried it at Freebuff, Nous Portal (Hermes Agent) and Cline until 2026-12-11. Each row's page gives its current offer.
 permalink: /models/solar-mini-4/
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-18
 crumb: solar-mini-4
 ---
 
@@ -23,6 +23,7 @@ crumb: solar-mini-4
 
 ## Related models
 
+- [`solar-mini-4.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-mini-4.5/) — free at Freebuff (Unmetered offer) and Nous Portal (Hermes Agent)
 - [`solar-pro-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-pro-4/) — free at Freebuff (Unmetered offer) and Upstage (Solar API) (until 2027-03-31)
 
 ---

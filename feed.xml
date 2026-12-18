@@ -5,8 +5,29 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-17T23:19:57Z</updated>
+  <updated>2026-12-18T00:01:48Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/freebuff/20261218T000148Z</id>
+    <title>Free models changed: Freebuff</title>
+    <link rel="alternate" href="https://freebuff.com"/>
+    <updated>2026-12-18T00:01:48Z</updated>
+    <summary type="text">added solar-mini-4.5 · free models: solar-pro-4, solar-mini-4.5, mimo-v2.6-flash, deepseek-v4.1-flash-1017, beam-1.0, nemotron-3.5-lightning</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/nous-portal/20261218T000148Z</id>
+    <title>Free models changed: Nous Portal (Hermes Agent)</title>
+    <link rel="alternate" href="https://portal.nousresearch.com"/>
+    <updated>2026-12-18T00:01:48Z</updated>
+    <summary type="text">added solar-mini-4.5 · free models: solar-mini-4.5</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/opencode/20261218T000148Z</id>
+    <title>Free models changed: opencode</title>
+    <link rel="alternate" href="https://opencode.ai"/>
+    <updated>2026-12-18T00:01:48Z</updated>
+    <summary type="text">added subq-savant-1.4 · free models: big-pickle, nemotron-3.5-lightning, mimo-v2.6-flash, deepseek-v4.1-flash, nemotron-3.5-super-vl-120b-a12b, hy4-flash, subq-savant-1.4</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/vlm-run-gateway/20261217T231957Z</id>
     <title>Free models changed: VLM Run Gateway</title>
@@ -335,26 +356,5 @@
     <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/hetzner-inference/"/>
     <updated>2026-12-08T04:16:21Z</updated>
     <summary type="text">vendor-announced shutdown on 2026-12-08</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/restored/codeant/20261207T221732Z</id>
-    <title>Restored: CodeAnt AI</title>
-    <link rel="alternate" href="https://codeant.ai"/>
-    <updated>2026-12-07T22:17:32Z</updated>
-    <summary type="text">CodeAnt Free includes AI pull-request reviews for existing repositories and access through the CLI and IDE, without a card.</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/restored/freeinference/20261207T221732Z</id>
-    <title>Restored: FreeInference (Harvard SEAS)</title>
-    <link rel="alternate" href="https://freeinference.org"/>
-    <updated>2026-12-07T22:17:32Z</updated>
-    <summary type="text">Harvard SEAS's MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup · free models: deepseek-v4-flash, glm-5.3-flash, qwen3.6</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/restored/jetbrains-ai/20261207T221732Z</id>
-    <title>Restored: JetBrains AI (AI Free)</title>
-    <link rel="alternate" href="https://www.jetbrains.com/ai/"/>
-    <updated>2026-12-07T22:17:32Z</updated>
-    <summary type="text">AI Free in eligible JetBrains IDEs, with code completion and a recurring cloud AI allowance. · free models: mellum</summary>
   </entry>
 </feed>

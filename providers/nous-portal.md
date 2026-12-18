@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Nous Portal (Hermes Agent) free tier: limits, free models, verified 2026-12-17'
-description: Nous Research's inference portal with a $0 Free plan for :free models, accessible through an OpenAI-compatible API and Hermes Agent. The Free plan covers the models on the portal’s Free Models list and includes no monthly credits. Choose the exact :free variant in Hermes or use a portal key with…
+description: 'Nous Research''s inference portal with a $0 Free plan for :free models, accessible through an OpenAI-compatible API and Hermes Agent. Free models: solar-mini-4.5. The Free plan covers the models on the portal’s Free Models list and includes no monthly credits. Choose the exact :free variant in…'
 permalink: /providers/nous-portal/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: Nous Portal (Hermes Agent)
 ---
 
@@ -19,7 +19,7 @@ Nous Research's inference portal with a $0 Free plan for :free models, accessibl
 
 ## Free models
 
-No free model family is currently listed here; callable ids, where the row has them, are under Connect.
+[`solar-mini-4.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-mini-4.5/)
 
 ## Limits, in the vendor's words
 
@@ -65,6 +65,7 @@ curl -s https://inference-api.nousresearch.com/v1/chat/completions \
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-18` — Free models changed: added solar-mini-4.5
 - `2026-12-11` — Free models changed: dropped solar-mini-4, step-3.7-flash
 - `2026-11-17` — Free models changed: dropped beam-1.0
 - `2026-11-02` — Free models changed: added beam-1.0
