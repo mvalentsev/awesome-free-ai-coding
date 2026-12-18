@@ -366,6 +366,20 @@ WAYBACK = ("https://web.archive.org/web/20260914103442/"
            "https://www.alibabacloud.com/help/en/model-studio/model-pricing")
 
 
+def test_direct_page_evidence_round_trips_without_repeating_the_probe_url(tmp_path):
+    url = "https://x.ai/pricing"
+    probe = {"type": "page-keywords", "endpoint": url, "keywords": ["Free models for developers"]}
+    api = {"base_url": "https://api.x.ai/v1", "model_ids": ["m-1", "m-2"],
+           "model_bindings": {"m-1": {"family": "m-1", "quote": "Model One", "source": url}},
+           "free_since": [{"id": "m-1", "on": "2026-09-14", "source": url},
+                          {"id": "m-2", "on": "2026-09-14", "source": WAYBACK}]}
+    entry = Entry.model_validate({**sample_entry(), "probe": probe, "api": api})
+    path = tmp_path / "registry.yaml"
+    save_registry(path, [entry])
+    assert path.read_text().count(url) == 1
+    assert load_registry(path) == [entry]
+
+
 def test_an_earlier_record_of_a_free_id_is_one_the_lane_lists(tmp_path: Path):
     """A Wayback snapshot of the vendor's free list, or the vendor's own snapshot
     of its lane, can show an id free before this registry first read it; the

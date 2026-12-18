@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Pollinations.AI free tier: limits, free models, verified 2026-12-17'
-description: Classic OpenAI-compatible text API with an anonymous, rate-limited route. The Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. Classic caps the prompt at 16,000 characters, counting messages and tool definitions. The separate…
+description: Classic OpenAI-compatible text API with an anonymous, rate-limited route. Classic lists gpt-oss-20b as an alias of openai-fast (GPT-6 Luna). Its API reports one reply per network every 45 seconds and a 16,000-character prompt limit including messages and tool definitions. Follow Retry-After. The…
 permalink: /providers/pollinations/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: Pollinations.AI
 ---
 
@@ -12,6 +12,8 @@ crumb: Pollinations.AI
 # Pollinations.AI free tier
 
 🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-17 · [pollinations.ai](https://pollinations.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+
+> ⚠️ **Does not work as published since [2026-12-18](https://github.com/pollinations/pollinations/issues/23417).** Classic chat requests fail with `Invalid model or alias` for `openai/gpt-6-luna:classic`, even on short prompts. Switching to the gpt-oss-20b alias returns the same error.
 
 ## What you get
 
@@ -23,9 +25,7 @@ No free model family is currently listed here; callable ids, where the row has t
 
 ## Limits, in the vendor's words
 
-Classic anonymous text: Usage allowance: amount not published (period not published); scope not published
-
-The Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b alias currently answers as gpt-6-luna-classic. Classic caps the prompt at 16,000 characters, counting messages and tool definitions. The separate current API requires a personal key for generation. Its FAQ says "the blue Free badge and ∞ / $1 mean requests cost nothing" and describes which badges require a positive balance.
+Classic lists gpt-oss-20b as an alias of openai-fast (GPT-6 Luna). Its API reports one reply per network every 45 seconds and a 16,000-character prompt limit including messages and tool definitions. Follow Retry-After. The separate generation API requires a key. Even models with the Free badge "still require a positive eligible balance".
 
 ## Where it is offered
 
@@ -36,7 +36,7 @@ The vendor names no country it keeps the offer from ([source](https://pollinatio
 - Base URL: `https://text.pollinations.ai/openai`
 - Key: none — the lane is anonymous
 - Callable ids: `openai-fast`
-- OpenCode: A standard agent turn exceeds the Classic request limit. Short API requests work.
+- OpenCode: A standard agent turn exceeds the Classic prompt limit.
 
 Try it from your terminal — the lane takes no key:
 
@@ -49,8 +49,7 @@ curl -s https://text.pollinations.ai/openai/chat/completions \
 ## Evidence
 
 - Probe: the page at <https://text.pollinations.ai/models>, anchored on `"tier":"anonymous"`, `"name":"openai-fast"`
-- Source: <https://text.pollinations.ai/models>
-- Source: <https://raw.githubusercontent.com/pollinations/pollinations/HEAD/enter.pollinations.ai/POLLEN_FAQ.md>
+- Source: <https://raw.githubusercontent.com/pollinations/pollinations/HEAD/enter.pollinations.ai/HELP.md>
 - Source: <https://raw.githubusercontent.com/pollinations/pollinations/HEAD/gen.pollinations.ai/src/docs/authentication.md>
 
 ## History

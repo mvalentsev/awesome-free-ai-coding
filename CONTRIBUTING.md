@@ -614,8 +614,11 @@ prints ids that are owed a family and names unreadable free lists;
 family already names. An older record that proves an id was free belongs in
 `api.free_since` (or `client_lane.free_since`) with the id, date and record; the
 record goes when the family joins. Multiple IDs observed together can share one `ids` list
-and date. A catalog observation inherits the probe catalog URL. A separate dated
-source keeps its own URL.
+and date. An observation inherits the probe catalog URL, falling back to a
+directly probed page when there is no catalog. Model bindings inherit the
+source for their read mode, either the catalog or the directly probed page.
+Keep explicit URLs for independent records, including historical snapshots.
+For a probe that follows a link, name the actual evidence page explicitly.
 
 A row with no lane or structured page catalog records a page-only model in
 `newcomers`: its family, first free date and source. Models first observed

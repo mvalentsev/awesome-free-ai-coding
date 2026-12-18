@@ -233,7 +233,6 @@ entries:
     model_bindings:
       gemini-2.5-flash-lite:
         family: gemini-2.5-flash-lite
-        source: https://ai.google.dev/gemini-api/docs/pricing
         quote: gemini-2.5-flash-lite
     note: Pass the key as Bearer. Use current model IDs directly. Requests to deprecated
       IDs can be redirected and billed at the replacement model's rates. Hydrogen
@@ -1737,23 +1736,15 @@ entries:
   category: api-free-tier
   url: https://pollinations.ai
   source_urls:
-  - https://text.pollinations.ai/models
-  - https://raw.githubusercontent.com/pollinations/pollinations/HEAD/enter.pollinations.ai/POLLEN_FAQ.md
+  - https://raw.githubusercontent.com/pollinations/pollinations/HEAD/enter.pollinations.ai/HELP.md
   - https://raw.githubusercontent.com/pollinations/pollinations/HEAD/gen.pollinations.ai/src/docs/authentication.md
   card_required: false
   offering: Classic OpenAI-compatible text API with an anonymous, rate-limited route.
-  limits: The Classic catalog describes openai-fast as GPT-6 Luna. Its gpt-oss-20b
-    alias currently answers as gpt-6-luna-classic. Classic caps the prompt at 16,000
-    characters, counting messages and tool definitions. The separate current API requires
-    a personal key for generation. Its FAQ says "the blue Free badge and ∞ / $1 mean
-    requests cost nothing" and describes which badges require a positive balance.
-  quotas:
-  - unit: usage
-    scope: unspecified
-    label: Classic anonymous text
-    source: https://raw.githubusercontent.com/pollinations/pollinations/HEAD/enter.pollinations.ai/POLLEN_FAQ.md
-    quote: free, rate-limited text and image generation without an account
-    reviewed_on: '2026-12-14'
+  limits: Classic lists gpt-oss-20b as an alias of openai-fast (GPT-6 Luna). Its API
+    reports one reply per network every 45 seconds and a 16,000-character prompt limit
+    including messages and tool definitions. Follow Retry-After. The separate generation
+    API requires a key. Even models with the Free badge "still require a positive
+    eligible balance".
   free_part: models
   models: []
   api:
@@ -1765,17 +1756,20 @@ entries:
     model_bindings:
       openai-fast:
         family: gpt-6-luna
-        source: https://text.pollinations.ai/models
         quote: '"description":"GPT-6 Luna, no reasoning (Azure)"'
     opencode_unavailable:
       since: '2026-12-07'
-      text: A standard agent turn exceeds the Classic request limit. Short API requests
-        work.
+      text: A standard agent turn exceeds the Classic prompt limit.
     free_since:
     - id: openai-fast
       'on': '2026-11-29'
-      source: https://text.pollinations.ai/models
     note: ''
+    notice:
+      since: '2026-12-18'
+      text: Classic chat requests fail with `Invalid model or alias` for `openai/gpt-6-luna:classic`,
+        even on short prompts. Switching to the gpt-oss-20b alias returns the same
+        error.
+      url: https://github.com/pollinations/pollinations/issues/23417
   border:
     left_out: []
     'on': '2026-09-26'
@@ -5685,15 +5679,12 @@ entries:
     model_bindings:
       glm-5.3-flash:
         family: glm-5.3-flash
-        source: https://doc.freeinference.org/models
         quote: glm-5.3-flash
       deepseek-v4-flash:
         family: deepseek-v4-flash
-        source: https://doc.freeinference.org/models
         quote: deepseek-v4-flash
       qwen3.6-35b:
         family: qwen3.6
-        source: https://doc.freeinference.org/models
         quote: qwen3.6-35b
     anthropic_base_url: https://freeinference.org/anthropic
     note: Use a model marked Free in the documentation and returned for your key by
@@ -8948,7 +8939,6 @@ entries:
     model_bindings:
       gemini-2.5-flash-lite:
         family: gemini-2.5-flash-lite
-        source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview
         quote: gemini-2.5-flash-lite
     note: 'Use the "global endpoint without a project ID or location", with your API
       key: `https://aiplatform.googleapis.com/v1/publishers/google/models/{model}:streamGenerateContent?key={API_KEY}`,
@@ -12605,7 +12595,6 @@ entries:
     model_bindings:
       Prism-ML/Ternary-Bonsai-27B:
         family: ternary-bonsai-27b
-        source: https://docs.together.ai/docs/serverless/models
         quote: Ternary Bonsai 27B Prism-ML/Ternary-Bonsai-27B
     note: Use the serverless ID as printed. The named variant is based on Qwen3.6
       27B and supports function calling according to the catalog.

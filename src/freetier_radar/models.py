@@ -529,12 +529,16 @@ class Probe(BaseModel):
             return source
         return value
 
-    def quota_source(self, read: str) -> str | None:
+    def evidence_source(self, read: str) -> str | None:
         if read == "catalog":
             return self.model_catalog
         if self.type is ProbeType.PAGE_KEYWORDS and self.follow is None:
             return self.endpoint
         return None
+
+    @property
+    def free_since_source(self) -> str | None:
+        return self.model_catalog or self.evidence_source("page")
 
     def carries_marker(self, model_id: str) -> bool:
         """Whether an id carries `free_marker` in any case — every id does where
@@ -2148,7 +2152,7 @@ class Entry(BaseModel):
         bound = quotas.copy()
         for i in inherited:
             read = quotas[i].get("read", "page")
-            source = probe.quota_source(read)
+            source = probe.evidence_source(read)
             if not source:
                 raise ValueError(f"a {read} quota needs an explicit source or a matching probe source")
             bound[i] = {**quotas[i], "source": source}
@@ -2241,16 +2245,16 @@ class Entry(BaseModel):
             lane = data.get(field)
             if not isinstance(lane, dict) or not isinstance(lane.get("free_since"), list):
                 continue
-            catalog = Probe.model_validate(data["probe"]).model_catalog
+            default_source = Probe.model_validate(data["probe"]).free_since_source
             dates = []
             for record in lane["free_since"]:
                 if not isinstance(record, dict):
                     dates.append(record)
                     continue
                 if "source" not in record:
-                    if not catalog:
-                        raise ValueError("free_since needs a dated source or a probe catalog")
-                    record = {**record, "source": catalog}
+                    if not default_source:
+                        raise ValueError("free_since needs a dated source, a probe catalog or a direct page")
+                    record = {**record, "source": default_source}
                 if "ids" not in record:
                     dates.append(record)
                     continue
@@ -2263,7 +2267,7 @@ class Entry(BaseModel):
 
     @model_validator(mode="before")
     @classmethod
-    def _inherited_catalog_binding_sources(cls, data):
+    def _inherited_binding_sources(cls, data):
         if not isinstance(data, dict) or "probe" not in data:
             return data
         for field in ("api", "client_lane"):
@@ -2271,14 +2275,16 @@ class Entry(BaseModel):
             if not isinstance(lane, dict) or not isinstance(bindings := lane.get("model_bindings"), dict):
                 continue
             to_bind = {mid: binding for mid, binding in bindings.items()
-                       if isinstance(binding, dict) and binding.get("read") == "catalog"
-                       and "source" not in binding}
+                       if isinstance(binding, dict) and "source" not in binding}
             if to_bind:
                 probe = Probe.model_validate(data["probe"])
-                if not probe.model_catalog:
-                    raise ValueError("a catalog model binding needs a source or a probe catalog")
-                bound = {mid: {**binding, "source": probe.model_catalog}
-                         for mid, binding in to_bind.items()}
+                bound = {}
+                for mid, binding in to_bind.items():
+                    read = binding.get("read", "page")
+                    source = probe.evidence_source(read)
+                    if not source:
+                        raise ValueError(f"a {read} model binding needs a source or a matching probe")
+                    bound[mid] = {**binding, "source": source}
                 data = {**data, "probe": probe, field: {**lane, "model_bindings": bindings | bound}}
         return data
 
@@ -3168,7 +3174,7 @@ def _row_payload(e: Entry) -> dict:
             quota_payload.pop("window", None)
             if quota.request_interval() == (quota.value_phrase, quota.period_quote):
                 del quota_payload["value_phrase"], quota_payload["period_quote"]
-        if quota.follow is None and quota.source == e.probe.quota_source(quota.read):
+        if quota.follow is None and quota.source == e.probe.evidence_source(quota.read):
             del quota_payload["source"]
     if (plan := e.probe.model_plan) and plan.source == e.probe.endpoint and e.probe.follow is None:
         row["probe"]["model_plan"].pop("source")
@@ -3189,7 +3195,7 @@ def _row_payload(e: Entry) -> dict:
                 ids = [record.id for record in group]
                 saved = {"id": ids[0]} if len(ids) == 1 else {"ids": ids}
                 saved["on"] = on.isoformat()
-                if source != e.probe.model_catalog:
+                if source != e.probe.free_since_source:
                     saved["source"] = source
                 dates.append(saved)
             row[field]["free_since"] = dates
@@ -3198,9 +3204,9 @@ def _row_payload(e: Entry) -> dict:
                 if mid in lane.model_ids and access.until_date_quote and access.source == e.probe.endpoint:
                     del row[field]['model_access'][mid]['source']
         for mid, binding in lane.model_bindings.items():
-            if binding.read == "catalog" and binding.source == e.probe.model_catalog:
+            if binding.source == e.probe.evidence_source(binding.read):
                 del row[field]["model_bindings"][mid]["source"]
-            elif (access := lane.model_access.get(mid)) and access.until_time_quote and access.source == binding.source:
+            if (access := lane.model_access.get(mid)) and access.until_time_quote and access.source == binding.source:
                 del row[field]['model_access'][mid]['source']
     if e.page_catalog:
         if e.models != e.page_catalog.published() or e.newcomers != e.page_catalog.waiting():

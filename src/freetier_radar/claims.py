@@ -464,7 +464,7 @@ def _catalog_binding_source(root: Path) -> tuple[str, ...]:
     endpoint = 'https://vendor.example/models'
     raw = {'probe': {'type': 'api-models', 'endpoint': endpoint},
            'api': {'model_bindings': {'vendor/model': {'read': 'catalog'}}}}
-    bound = Entry._inherited_catalog_binding_sources(raw)
+    bound = Entry._inherited_binding_sources(raw)
     return ('inherits',) if bound['api']['model_bindings']['vendor/model'].get('source') == endpoint else ()
 
 
@@ -474,7 +474,12 @@ def _catalog_observation_group(root: Path) -> tuple[str, ...]:
     raw = {'probe': {'type': 'api-models', 'endpoint': source}, 'api': {'free_since': [group]}}
     dates = Entry._expand_lane_dates(raw)['api']['free_since']
     expected = [{'id': mid, 'on': group['on'], 'source': source} for mid in group['ids']]
-    return ('ids', 'inherits') if dates == expected else ()
+    page = {'type': 'page-keywords', 'endpoint': source, 'keywords': ['Free models for developers']}
+    direct = Entry._expand_lane_dates({**raw, 'probe': page})['api']['free_since']
+    binding = Entry._inherited_binding_sources({'probe': page, 'api': {'model_bindings': {'one': {}}}})
+    if binding['api']['model_bindings']['one']['source'] != source:
+        return ()
+    return ('ids', 'inherits') if dates == direct == expected else ()
 
 
 def _catalog_names(root: Path) -> tuple[str, ...]:
@@ -702,7 +707,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           "models.Probe and the separate pricing/model HTTP controls in tests/test_prober.py"),
     Claim("CONTRIBUTING.md", r'Use `(catalog)` when the\s+same probe catalog supplies the IDs and names',
           _catalog_names, "models.Probe.model_inventory_source and the writer round trip in tests/test_render.py"),
-    Claim("CONTRIBUTING.md", r'can share one `(ids)` list\s+and date\. A catalog observation (inherits) the probe catalog URL',
+    Claim("CONTRIBUTING.md", r'can share one `(ids)` list\s+and date\. An observation (inherits) the probe catalog URL, falling back to a\s+directly probed page',
           _catalog_observation_group, "models.Entry._expand_lane_dates and the writer round trip in tests/test_bars.py"),
     Claim("CONTRIBUTING.md", r'Set `(amount_from_quote): true` on a page or catalog',
           lambda root: tuple(k for k in UsageQuota.model_fields if k == 'amount_from_quote'),
@@ -775,7 +780,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           "quotes.model_binding_changes; exact-ID identity, other-row quote and duplicate-row HTTP controls in tests/test_model_bindings.py"),
     Claim("CONTRIBUTING.md", r"The binding (inherits) the row's probe catalog when `source` is omitted",
           _catalog_binding_source,
-          "models.Entry._inherited_catalog_binding_sources; registry round-trip and named lane HTTP control in tests/test_model_bindings.py"),
+          "models.Entry._inherited_binding_sources; registry round-trip and named lane HTTP control in tests/test_model_bindings.py"),
     Claim("CONTRIBUTING.md", r"`api\.(model_bindings)\[ID\]` or `client_lane\.(model_bindings)\[ID\]`",
           lambda root: tuple("model_bindings" for kind in (ApiInfo, ClientLane) if "model_bindings" in kind.model_fields),
           "models.entry_id_family; tests/test_model_bindings.py covers HTTP identity drift, distinct gateways, model pages and expiry"),
