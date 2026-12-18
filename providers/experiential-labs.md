@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Experiential Labs free tier: limits, free models, verified 2026-12-17'
-description: Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits. The plan model is DeepSeek Flash Latest. Its card names 1214 while Pricing still lists 1017. Check the version and allowance before use. Clef uses a…
+description: Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits. Pricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free core pool. The DeepSeek Flash Latest card names 1214. Check the version and…
 permalink: /providers/experiential-labs/
 last_modified_at: 2026-12-18
 crumb: Experiential Labs
@@ -27,7 +27,7 @@ Free core models: 10 requests/minute; 250,000 input tokens/minute per organizati
 
 Free core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC
 
-The plan model is DeepSeek Flash Latest. Its card names 1214 while Pricing still lists 1017. Check the version and allowance before use. Clef uses a decision API. Verification can be a temporary hold or a charge credited to your balance. A settled purchase also verifies the organization. Free prompt and response storage cannot be disabled.
+Pricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free core pool. The DeepSeek Flash Latest card names 1214. Check the version and allowance before use. Clef uses a decision API. Verification can be a temporary hold or a charge credited to your balance. A settled purchase also verifies the organization. Free prompt and response storage cannot be disabled.
 
 ## Where it is offered
 

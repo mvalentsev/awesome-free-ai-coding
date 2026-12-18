@@ -2061,11 +2061,11 @@ entries:
     payment_kind: card verification
   offering: Open-source AI gateway backed by Y Combinator; its pricing page advertises
     a recurring Free core-model pool, separate from paid wallet credits
-  limits: The plan model is DeepSeek Flash Latest. Its card names 1214 while Pricing
-    still lists 1017. Check the version and allowance before use. Clef uses a decision
-    API. Verification can be a temporary hold or a charge credited to your balance.
-    A settled purchase also verifies the organization. Free prompt and response storage
-    cannot be disabled.
+  limits: Pricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free
+    core pool. The DeepSeek Flash Latest card names 1214. Check the version and allowance
+    before use. Clef uses a decision API. Verification can be a temporary hold or
+    a charge credited to your balance. A settled purchase also verifies the organization.
+    Free prompt and response storage cannot be disabled.
   quotas:
   - amount_from_quote: true
     unit: requests
@@ -2514,6 +2514,7 @@ entries:
   - https://vercel.com/ai-gateway/models/subquadratic/subq-savant-1.4
   - https://vercel.com/ai-gateway/models/quiverai/arrow-2.5
   - https://vercel.com/ai-gateway/models/subquadratic/subq-snap-1.3
+  - https://vercel.com/ai-gateway/models/langchain/raven-1
   card_required: true
   offering: OpenAI-compatible model gateway with recurring free credit after adding
     a payment method, plus separate zero-priced model routes
@@ -2546,8 +2547,6 @@ entries:
   - family: nemotron-3.5-lightning
     aa_model: nemotron-3-5-lightning
   - family: beam-1.0
-  - family: arrow-2.5
-    aa_auto: false
   - family: flint-v1.1
   api:
     base_url: https://ai-gateway.vercel.sh/v1
@@ -2559,7 +2558,6 @@ entries:
     - stealth/glyph-cluster
     - recursive/flint-v1.1
     - subquadratic/subq-savant-1.4
-    - quiverai/arrow-2.5
     model_bindings:
       reflection/beam-contributor:
         family: beam-1.0
@@ -2591,6 +2589,8 @@ entries:
     - parallel/parallel-decisions-fast
     - meta/muse-ember-1.1
     - subquadratic/subq-snap-1.3
+    - quiverai/arrow-2.5
+    - langchain/raven-1
     no_family_ids:
     - stealth/glyph-cluster
     free_since:
@@ -2705,7 +2705,7 @@ entries:
     label: Additional IP guard
     source: https://bazaarlink.ai/free
     quote: with an additional IP guard
-    reviewed_on: '2026-11-17'
+    reviewed_on: '2026-12-18'
   free_part: models
   models:
   - family: deepseek-v4-flash
@@ -2725,6 +2725,7 @@ entries:
     - nvidia/nemotron-3.5-lightning-free:free
     - stealth/glyph-cluster:free
     - qwen/qwen3.7-flash:free
+    - deepseek/deepseek-flash-free:free
     ignored_ids:
     - beam
     - beam-free
@@ -2732,13 +2733,18 @@ entries:
     - glyph-cluster
     - inclusionai/ling-3.1-flash-1019:free
     - ling-3.1-flash-1019
+    - beam-contributor
+    - reflection/beam-contributor:free
     no_family_ids:
     - auto:free
     - stealth/glyph-cluster:free
+    - deepseek/deepseek-flash-free:free
     note: The listed :free routes use the shared free allowance. auto:free uses its
       own free routing pool and can use paid routing on a funded account "unless paid
       fallback is disabled". Glyph Cluster is a stealth model with an undisclosed
-      identity.
+      identity. DeepSeek Flash Free can route to V4 Flash 0731 or V4.1 Flash 1017.
+      The separate Beam Contributor offer allows Reflection to use prompts and outputs
+      to improve its models.
   border:
     left_out: []
     'on': '2026-09-26'
@@ -10505,6 +10511,7 @@ entries:
   - https://infron.ai/privacy-policy
   - https://llm.onerouter.pro/v1/models
   - https://infron.ai/models/qwen/qwen3.8-27b:free
+  - https://infron.ai/models/z-ai/glm-5.3-flash-abliterated:free
   card_required: false
   access:
     source: https://infronai.gitbook.io/docs/overview/free-models
@@ -10539,9 +10546,12 @@ entries:
     - qwen/qwen3.8-27b:free
     - qwen/qwen4-35b-a3b-uncensored:free
     - deepseek/deepseek-v4.1-flash-1017:free
+    - z-ai/glm-5.3-flash-abliterated:free
     free_since:
     - id: qwen/qwen4-35b-a3b-uncensored:free
       'on': '2026-12-05'
+    - id: z-ai/glm-5.3-flash-abliterated:free
+      'on': '2026-12-18'
     note: Use a key belonging to the team whose balance and allowance you intend to
       use. Select the exact `:free` ID.
   data_use:

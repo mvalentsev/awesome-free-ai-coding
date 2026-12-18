@@ -545,15 +545,6 @@ model_list:
     api_base: https://ai-gateway.vercel.sh/v1
     api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
     use_chat_completions_api: true
-- model_name: vercel-ai-gateway/quiverai/arrow-2.5
-  litellm_params:
-    model: openai/quiverai/arrow-2.5
-    api_base: https://ai-gateway.vercel.sh/v1
-    api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    access: free until 2026-12-18 UTC
-    source: https://vercel.com/changelog/quiverai-arrow-2-5-and-arrow-2-5-telos-now-available-on-ai-gateway-for-free
 - model_name: alibaba-model-studio/qwen3.8-max
   litellm_params:
     model: openai/qwen3.8-max
@@ -749,6 +740,12 @@ model_list:
 - model_name: bazaarlink/qwen/qwen3.7-flash:free
   litellm_params:
     model: openai/qwen/qwen3.7-flash:free
+    api_base: https://api.bazaarlink.ai/v1
+    api_key: os.environ/BAZAARLINK_API_KEY
+    use_chat_completions_api: true
+- model_name: bazaarlink/deepseek/deepseek-flash-free:free
+  litellm_params:
+    model: openai/deepseek/deepseek-flash-free:free
     api_base: https://api.bazaarlink.ai/v1
     api_key: os.environ/BAZAARLINK_API_KEY
     use_chat_completions_api: true
@@ -1263,6 +1260,15 @@ model_list:
 - model_name: infron/deepseek/deepseek-v4.1-flash-1017:free
   litellm_params:
     model: openai/deepseek/deepseek-v4.1-flash-1017:free
+    api_base: https://llm.onerouter.pro/v1
+    api_key: os.environ/INFRON_API_KEY
+    use_chat_completions_api: true
+  model_info:
+    access: requires a balance of at least $5
+    source: https://infronai.gitbook.io/docs/overview/free-models
+- model_name: infron/z-ai/glm-5.3-flash-abliterated:free
+  litellm_params:
+    model: openai/z-ai/glm-5.3-flash-abliterated:free
     api_base: https://llm.onerouter.pro/v1
     api_key: os.environ/INFRON_API_KEY
     use_chat_completions_api: true

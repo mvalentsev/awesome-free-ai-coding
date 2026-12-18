@@ -417,9 +417,6 @@
         },
         "subquadratic/subq-savant-1.4": {
           "name": "subquadratic/subq-savant-1.4"
-        },
-        "quiverai/arrow-2.5": {
-          "name": "quiverai/arrow-2.5 (until 2026-12-18)"
         }
       }
     },
@@ -539,6 +536,9 @@
         },
         "qwen/qwen3.7-flash:free": {
           "name": "qwen/qwen3.7-flash:free"
+        },
+        "deepseek/deepseek-flash-free:free": {
+          "name": "deepseek/deepseek-flash-free:free"
         }
       }
     },
@@ -1083,6 +1083,9 @@
         },
         "deepseek/deepseek-v4.1-flash-1017:free": {
           "name": "deepseek/deepseek-v4.1-flash-1017:free (requires a balance of at least $5)"
+        },
+        "z-ai/glm-5.3-flash-abliterated:free": {
+          "name": "z-ai/glm-5.3-flash-abliterated:free (requires a balance of at least $5)"
         }
       }
     },

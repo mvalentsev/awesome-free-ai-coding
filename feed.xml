@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-18T21:13:28Z</updated>
+  <updated>2026-12-18T21:23:48Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/vercel-ai-gateway/20261218T212348Z</id>
+    <title>Free models changed: Vercel AI Gateway</title>
+    <link rel="alternate" href="https://vercel.com/ai-gateway"/>
+    <updated>2026-12-18T21:23:48Z</updated>
+    <summary type="text">dropped arrow-2.5 · free models: nemotron-3.5-lightning, beam-1.0, flint-v1.1</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/amd-token-factory/20261218T211328Z</id>
     <title>Free models changed: AMD Radeon Cloud Token Factory</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://routeway.ai"/>
     <updated>2026-12-11T07:47:44Z</updated>
     <summary type="text">dropped muse-glimmer-30b</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/crowllm/20261210T210503Z</id>
-    <title>Archived: CrowLLM (free models)</title>
-    <link rel="alternate" href="https://crowllm.com"/>
-    <updated>2026-12-10T21:05:03Z</updated>
-    <summary type="text">3 failed probes in a row, last passed 2026-11-30</summary>
   </entry>
 </feed>

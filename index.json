@@ -4276,7 +4276,7 @@
         "payment_kind": "card verification"
       },
       "offering": "Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits",
-      "limits": "Free core models: 10 requests/minute; 250,000 input tokens/minute per organization per model\n\nFree core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC\n\nThe plan model is DeepSeek Flash Latest. Its card names 1214 while Pricing still lists 1017. Check the version and allowance before use. Clef uses a decision API. Verification can be a temporary hold or a charge credited to your balance. A settled purchase also verifies the organization. Free prompt and response storage cannot be disabled.",
+      "limits": "Free core models: 10 requests/minute; 250,000 input tokens/minute per organization per model\n\nFree core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC\n\nPricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free core pool. The DeepSeek Flash Latest card names 1214. Check the version and allowance before use. Clef uses a decision API. Verification can be a temporary hold or a charge credited to your balance. A settled purchase also verifies the organization. Free prompt and response storage cannot be disabled.",
       "quotas": [
         {
           "amount": 10.0,
@@ -4350,7 +4350,7 @@
         "models": [],
         "ids": [],
         "what": "Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits",
-        "limits": "Free core models: 10 requests/minute; 250,000 input tokens/minute per organization per model\n\nFree core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC\n\nThe plan model is DeepSeek Flash Latest. Its card names 1214 while Pricing still lists 1017. Check the version and allowance before use. Clef uses a decision API. Verification can be a temporary hold or a charge credited to your balance. A settled purchase also verifies the organization. Free prompt and response storage cannot be disabled.",
+        "limits": "Free core models: 10 requests/minute; 250,000 input tokens/minute per organization per model\n\nFree core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC\n\nPricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free core pool. The DeepSeek Flash Latest card names 1214. Check the version and allowance before use. Clef uses a decision API. Verification can be a temporary hold or a charge credited to your balance. A settled purchase also verifies the organization. Free prompt and response storage cannot be disabled.",
         "why": "",
         "access": "requires $1 card verification",
         "modelAccess": {},
@@ -4959,7 +4959,8 @@
         "https://vercel.com/ai-gateway/models/flint-v1.1",
         "https://vercel.com/ai-gateway/models/subquadratic/subq-savant-1.4",
         "https://vercel.com/ai-gateway/models/quiverai/arrow-2.5",
-        "https://vercel.com/ai-gateway/models/subquadratic/subq-snap-1.3"
+        "https://vercel.com/ai-gateway/models/subquadratic/subq-snap-1.3",
+        "https://vercel.com/ai-gateway/models/langchain/raven-1"
       ],
       "card_required": true,
       "offering": "OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes",
@@ -4991,10 +4992,6 @@
       "free_part": "models",
       "models": [
         {
-          "family": "arrow-2.5",
-          "aa_auto": false
-        },
-        {
           "family": "beam-1.0"
         },
         {
@@ -5014,8 +5011,7 @@
           "nvidia/nemotron-3.5-lightning-free",
           "stealth/glyph-cluster",
           "recursive/flint-v1.1",
-          "subquadratic/subq-savant-1.4",
-          "quiverai/arrow-2.5"
+          "subquadratic/subq-savant-1.4"
         ],
         "model_bindings": {
           "reflection/beam-contributor": {
@@ -5054,7 +5050,9 @@
           "inclusionai/ling-3.1-flash-1019",
           "parallel/parallel-decisions-fast",
           "meta/muse-ember-1.1",
-          "subquadratic/subq-snap-1.3"
+          "subquadratic/subq-snap-1.3",
+          "quiverai/arrow-2.5",
+          "langchain/raven-1"
         ],
         "no_family_ids": [
           "stealth/glyph-cluster"
@@ -5107,15 +5105,13 @@
         "models": [
           "nemotron-3.5-lightning",
           "beam-1.0",
-          "arrow-2.5",
           "flint-v1.1"
         ],
         "ids": [
           "nvidia/nemotron-3.5-lightning-free",
           "stealth/glyph-cluster",
           "recursive/flint-v1.1",
-          "subquadratic/subq-savant-1.4",
-          "quiverai/arrow-2.5"
+          "subquadratic/subq-savant-1.4"
         ],
         "what": "OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes",
         "limits": "Gateway credit: $5/month per team\n\nFree credit rate limits: Requests allowance: amount not published (period not published); scope not published (Limits apply per model.)\n\nA team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Credit spends at provider list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, \"Every request needs one, including BYOK requests.\" The Beam launch offer has ended. Vercel lists a separate zero-priced Beam Contributor route under terms that say “Reflection may use prompts and outputs to improve its models.”",
@@ -5124,7 +5120,6 @@
         "modelAccess": {
           "nemotron-3.5-lightning": "",
           "beam-1.0": "",
-          "arrow-2.5": "until 2026-12-18",
           "flint-v1.1": ""
         },
         "section": {
@@ -5139,15 +5134,13 @@
         "models": {
           "nemotron-3.5-lightning": "",
           "beam-1.0": "",
-          "arrow-2.5": "until 2026-12-18",
           "flint-v1.1": ""
         },
         "ids": {
           "nvidia/nemotron-3.5-lightning-free": "",
           "stealth/glyph-cluster": "",
           "recursive/flint-v1.1": "",
-          "subquadratic/subq-savant-1.4": "",
-          "quiverai/arrow-2.5": "free until 2026-12-18 UTC"
+          "subquadratic/subq-savant-1.4": ""
         }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/"
@@ -5241,7 +5234,7 @@
           "label": "Additional IP guard",
           "source": "https://bazaarlink.ai/free",
           "quote": "with an additional IP guard",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-18",
           "amount": null,
           "period": null
         }
@@ -5271,7 +5264,8 @@
           "auto:free",
           "nvidia/nemotron-3.5-lightning-free:free",
           "stealth/glyph-cluster:free",
-          "qwen/qwen3.7-flash:free"
+          "qwen/qwen3.7-flash:free",
+          "deepseek/deepseek-flash-free:free"
         ],
         "ignored_ids": [
           "beam",
@@ -5279,13 +5273,16 @@
           "nemotron-3.5-lightning-free",
           "glyph-cluster",
           "inclusionai/ling-3.1-flash-1019:free",
-          "ling-3.1-flash-1019"
+          "ling-3.1-flash-1019",
+          "beam-contributor",
+          "reflection/beam-contributor:free"
         ],
         "no_family_ids": [
           "auto:free",
-          "stealth/glyph-cluster:free"
+          "stealth/glyph-cluster:free",
+          "deepseek/deepseek-flash-free:free"
         ],
-        "note": "The listed :free routes use the shared free allowance. auto:free uses its own free routing pool and can use paid routing on a funded account \"unless paid fallback is disabled\". Glyph Cluster is a stealth model with an undisclosed identity."
+        "note": "The listed :free routes use the shared free allowance. auto:free uses its own free routing pool and can use paid routing on a funded account \"unless paid fallback is disabled\". Glyph Cluster is a stealth model with an undisclosed identity. DeepSeek Flash Free can route to V4 Flash 0731 or V4.1 Flash 1017. The separate Beam Contributor offer allows Reflection to use prompts and outputs to improve its models."
       },
       "border": {
         "left_out": [],
@@ -5322,7 +5319,8 @@
           "auto:free",
           "nvidia/nemotron-3.5-lightning-free:free",
           "stealth/glyph-cluster:free",
-          "qwen/qwen3.7-flash:free"
+          "qwen/qwen3.7-flash:free",
+          "deepseek/deepseek-flash-free:free"
         ],
         "what": "OpenAI-compatible gateway with a shared free allowance on selected models and an auto:free router",
         "limits": "Without credit: 10 requests/rolling minute; 60 weighted units/day per account\n\nWith credit: 20 requests/rolling minute; 120 weighted units/day per account\n\nFree models: 2 requests at once per account\n\nFree models: 20 requests/minute shared across the endpoint\n\nAdditional IP guard: Requests allowance: amount not published (period not published) per IP\n\nThe free models share each account's daily weighted allowance, reset at 00:00 UTC. Longer inputs can consume more units. Account concurrency and the site-wide rate also apply. The platform grants free eligibility per model; a regular ID can have a free quota alongside its paid price. After the free quota, paid fallback needs an enabled setting and sufficient account credit.",
@@ -17313,7 +17311,8 @@
         "https://infron.ai/terms-of-use",
         "https://infron.ai/privacy-policy",
         "https://llm.onerouter.pro/v1/models",
-        "https://infron.ai/models/qwen/qwen3.8-27b:free"
+        "https://infron.ai/models/qwen/qwen3.8-27b:free",
+        "https://infron.ai/models/z-ai/glm-5.3-flash-abliterated:free"
       ],
       "card_required": false,
       "access": {
@@ -17345,12 +17344,18 @@
         "model_ids": [
           "qwen/qwen3.8-27b:free",
           "qwen/qwen4-35b-a3b-uncensored:free",
-          "deepseek/deepseek-v4.1-flash-1017:free"
+          "deepseek/deepseek-v4.1-flash-1017:free",
+          "z-ai/glm-5.3-flash-abliterated:free"
         ],
         "free_since": [
           {
             "id": "qwen/qwen4-35b-a3b-uncensored:free",
             "on": "2026-12-05",
+            "source": "https://llm.onerouter.pro/v1/models"
+          },
+          {
+            "id": "z-ai/glm-5.3-flash-abliterated:free",
+            "on": "2026-12-18",
             "source": "https://llm.onerouter.pro/v1/models"
           }
         ],
@@ -17390,7 +17395,8 @@
         "ids": [
           "qwen/qwen3.8-27b:free",
           "qwen/qwen4-35b-a3b-uncensored:free",
-          "deepseek/deepseek-v4.1-flash-1017:free"
+          "deepseek/deepseek-v4.1-flash-1017:free",
+          "z-ai/glm-5.3-flash-abliterated:free"
         ],
         "what": "OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance",
         "limits": "Free models: 1,000 requests/day per team. 00:00 UTC\n\nFree requests do not consume the required balance on your Personal or shared team. The team's daily allowance covers all of its Free model requests. New accounts start with no credit. For pay-as-you-go top-ups, the pricing guide lists \"Platform Fees (5%+$0.35)\". Cards and Alipay are accepted. Free routes may use different providers from paid variants and have no SLA. The pricing guide describes credits as non-expiring. The terms reserve the right to expire unused credits 365 days after purchase. Infron stores request metadata. Prompt and response logging is off by default. Upstream retention depends on the provider.",
@@ -17410,7 +17416,8 @@
         "ids": {
           "qwen/qwen3.8-27b:free": "requires a balance of at least $5",
           "qwen/qwen4-35b-a3b-uncensored:free": "requires a balance of at least $5",
-          "deepseek/deepseek-v4.1-flash-1017:free": "requires a balance of at least $5"
+          "deepseek/deepseek-v4.1-flash-1017:free": "requires a balance of at least $5",
+          "z-ai/glm-5.3-flash-abliterated:free": "requires a balance of at least $5"
         }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/infron/"
@@ -23573,13 +23580,6 @@
       ]
     },
     {
-      "family": "arrow-2.5",
-      "rows": [
-        "vercel-ai-gateway"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/arrow-2.5/"
-    },
-    {
       "family": "beam-1.0",
       "rows": [
         "freebuff",
@@ -24517,6 +24517,11 @@
       "family": "apodex-1.1-mini",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/apodex-1.1-mini/"
+    },
+    {
+      "family": "arrow-2.5",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/arrow-2.5/"
     },
     {
       "family": "atria-dawn",
