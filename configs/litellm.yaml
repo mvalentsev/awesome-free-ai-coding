@@ -758,9 +758,9 @@ model_list:
     api_base: https://api.inferbase.ai/v1
     api_key: os.environ/INFERBASE_API_KEY
     use_chat_completions_api: true
-- model_name: lg-exaone/k-exaone_v2.5
+- model_name: lg-exaone/k-exaone
   litellm_params:
-    model: openai/k-exaone_v2.5
+    model: openai/k-exaone
     api_base: https://api.exaone.ai/v1
     api_key: os.environ/LG_EXAONE_API_KEY
     use_chat_completions_api: true

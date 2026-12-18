@@ -3,7 +3,7 @@ layout: default
 title: 'LG AI Research EXAONE free tier: limits, free models, verified 2026-12-17'
 description: 'Free non-commercial API from LG AI Research. Free models: k-exaone-2.5. Sign in and create an API key. The rate-limit docs describe response headers and a higher daily limit for users who opt in to data use for training. They do not publish a plan-wide numeric cap or a free end date.'
 permalink: /providers/lg-exaone/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: LG AI Research EXAONE
 ---
 
@@ -35,8 +35,8 @@ The vendor names no country it keeps the offer from ([source](https://docs.exaon
 
 - Base URL: `https://api.exaone.ai/v1`
 - Key: `LG_EXAONE_API_KEY` — get one at <https://docs.exaone.ai/en/docs/overview>
-- Callable ids: `k-exaone_v2.5`
-- Note: Copy the exact ID with its underscore. The EXAONE Tabular endpoint serves structured-data prediction.
+- Callable ids: `k-exaone`
+- Note: Use the listed ID for text chat. The EXAONE Tabular endpoint serves structured-data prediction.
 
 Try it from your terminal with your key in `LG_EXAONE_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
@@ -44,7 +44,7 @@ Try it from your terminal with your key in `LG_EXAONE_API_KEY` — it goes from 
 curl -s https://api.exaone.ai/v1/chat/completions \
   -H "Authorization: Bearer $LG_EXAONE_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model":"k-exaone_v2.5","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+  -d '{"model":"k-exaone","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
 ```
 
 ## Evidence

@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Alibaba Cloud Model Studio (DashScope, international) free tier: limits, free models, verified 2026-12-17'
-description: 'Model-specific free token grants in Singapore, typically one million tokens valid for 90 days; some models retain only previously issued allowances; OpenAI-compatible. Free models: deepseek-v4.1-flash, qwen3.8-flash, deepseek-v4-pro, deepseek-v4-flash, glm-5.1, glm-5.2 and 22 more. Free token…'
+description: 'Model-specific token grants in Singapore on an OpenAI-compatible API. Some models retain only previously issued allowances. Free models: deepseek-v4.1-flash, qwen3.8-flash, deepseek-v4-pro, deepseek-v4-flash, glm-5.1, glm-5.2 and 22 more. Free token grants apply in Singapore (international)…'
 permalink: /providers/alibaba-model-studio/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: Alibaba Cloud Model Studio (DashScope, international)
 model_sort: true
 ---
@@ -16,7 +16,7 @@ model_sort: true
 
 ## What you get
 
-Model-specific free token grants in Singapore, typically one million tokens valid for 90 days; some models retain only previously issued allowances; OpenAI-compatible
+Model-specific token grants in Singapore on an OpenAI-compatible API. Some models retain only previously issued allowances.
 
 ## Free models
 
@@ -26,11 +26,11 @@ Model-specific free token grants in Singapore, typically one million tokens vali
 
 Typical model token grant: 1,000,000 tokens once per account per model (Where granted; valid for 90 days from activation, model release or approval, whichever is later)
 
-Removed model-grant campaigns: Usage allowance: see your account for values (period not published) per account per model (only previously issued quotas, until expiry or exhaustion; the November 15 list includes Qwen3.8 Max 0902, DeepSeek V4.1 Flash 1017, DeepSeek V4 Pro and Kimi K3); for `deepseek-v4-pro`
+Removed model-grant campaigns: Usage allowance: see your account for values (period not published) per account per model (only previously issued quotas, until expiry or exhaustion); for `deepseek-v4-pro`, `qwen3.7-flash`, `qwen3.7-max`
 
 Separate OAuth allowance: 2,000 requests/day; scope not published (separate from API-key token grants)
 
-Free token grants apply in Singapore (international), independently per model and dated snapshot. Current pricing tables decide new-grant eligibility. New grants exclude Qwen3.8 Max 0902, DeepSeek V4.1 Flash 1017, DeepSeek V4 Pro and Kimi K3. Previously issued quotas remain usable until expiry or exhaustion. Check the console for each model's remaining quota. Kimi and glm-5.2-fast-preview have no API-key grant. Account information must be completed before activation. After the grant, usage is automatically billed pay-as-you-go unless Free Quota Only is enabled separately for the model; that switch is disabled by default. OAuth has a separate allowance; its eligible models and reset time are not established here.
+Free token grants apply in Singapore (international), independently per model and dated snapshot. Current pricing tables decide new-grant eligibility. A dated snapshot can lose its grant independently of the undated model. Check the console for each model's remaining quota. Kimi and glm-5.2-fast-preview have no API-key grant. Account information must be completed before activation. After the grant, usage is automatically billed pay-as-you-go unless Free Quota Only is enabled separately for the model; that switch is disabled by default. OAuth has a separate allowance; its eligible models and reset time are not established here.
 
 ## Where it is offered
 

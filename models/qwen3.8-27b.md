@@ -61,7 +61,7 @@ Turkish OpenAI-compatible gateway with free models on a zero balance and dated p
 
 🔌 LLM APIs with free tier · no card · not offered in mainland China · last probe 2026-12-17 · listed since 2026-09-25
 
-Model-specific free token grants in Singapore, typically one million tokens valid for 90 days; some models retain only previously issued allowances; OpenAI-compatible
+Model-specific token grants in Singapore on an OpenAI-compatible API. Some models retain only previously issued allowances.
 
 <details markdown="block">
 <summary>Provider-wide limits</summary>
@@ -70,7 +70,7 @@ Model-specific free token grants in Singapore, typically one million tokens vali
 
 Separate OAuth allowance: 2,000 requests/day; scope not published (separate from API-key token grants)
 
-Free token grants apply in Singapore (international), independently per model and dated snapshot. Current pricing tables decide new-grant eligibility. New grants exclude Qwen3.8 Max 0902, DeepSeek V4.1 Flash 1017, DeepSeek V4 Pro and Kimi K3. Previously issued quotas remain usable until expiry or exhaustion. Check the console for each model's remaining quota. Kimi and glm-5.2-fast-preview have no API-key grant. Account information must be completed before activation. After the grant, usage is automatically billed pay-as-you-go unless Free Quota Only is enabled separately for the model; that switch is disabled by default. OAuth has a separate allowance; its eligible models and reset time are not established here.
+Free token grants apply in Singapore (international), independently per model and dated snapshot. Current pricing tables decide new-grant eligibility. A dated snapshot can lose its grant independently of the undated model. Check the console for each model's remaining quota. Kimi and glm-5.2-fast-preview have no API-key grant. Account information must be completed before activation. After the grant, usage is automatically billed pay-as-you-go unless Free Quota Only is enabled separately for the model; that switch is disabled by default. OAuth has a separate allowance; its eligible models and reset time are not established here.
 
 </details>
 

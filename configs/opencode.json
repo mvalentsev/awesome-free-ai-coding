@@ -563,8 +563,8 @@
         "apiKey": "{env:LG_EXAONE_API_KEY}"
       },
       "models": {
-        "k-exaone_v2.5": {
-          "name": "k-exaone_v2.5"
+        "k-exaone": {
+          "name": "k-exaone"
         }
       }
     },

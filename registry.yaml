@@ -197,7 +197,7 @@ entries:
     state: account-specific
     source: https://ai.google.dev/gemini-api/docs/rate-limits
     quote: View your active rate limits in AI Studio
-    reviewed_on: '2026-12-03'
+    reviewed_on: '2026-12-18'
   free_part: models
   models:
   - family: gemini-3.8-flash
@@ -235,11 +235,9 @@ entries:
         family: gemini-2.5-flash-lite
         source: https://ai.google.dev/gemini-api/docs/pricing
         quote: gemini-2.5-flash-lite
-    note: Pass the key as Bearer. Google says "API requests to `gemini-2.5-pro` automatically
-      route to the replacement model, `gemini-3.8-flash`" and "API requests to `gemini-2.5-flash`
-      automatically route to the replacement model, `gemini-3.5-flash-lite`". The
-      replacements apply their own rates. Use their IDs directly. Hydrogen supports
-      implicit caching. Explicit caching is unavailable.
+    note: Pass the key as Bearer. Use current model IDs directly. Requests to deprecated
+      IDs can be redirected and billed at the replacement model's rates. Hydrogen
+      supports implicit caching. Explicit caching is unavailable.
   data_use:
     trains: 'yes'
     quote: When you use Unpaid Services, including, for example, Google AI Studio
@@ -1804,20 +1802,19 @@ entries:
   - https://www.alibabacloud.com/help/en/model-studio/model-pricing
   - https://www.alibabacloud.com/help/en/model-studio/new-free-quota
   card_required: false
-  offering: Model-specific free token grants in Singapore, typically one million tokens
-    valid for 90 days; some models retain only previously issued allowances; OpenAI-compatible
+  offering: Model-specific token grants in Singapore on an OpenAI-compatible API.
+    Some models retain only previously issued allowances.
   limits: Free token grants apply in Singapore (international), independently per
     model and dated snapshot. Current pricing tables decide new-grant eligibility.
-    New grants exclude Qwen3.8 Max 0902, DeepSeek V4.1 Flash 1017, DeepSeek V4 Pro
-    and Kimi K3. Previously issued quotas remain usable until expiry or exhaustion.
-    Check the console for each model's remaining quota. Kimi and glm-5.2-fast-preview
-    have no API-key grant. Account information must be completed before activation.
-    After the grant, usage is automatically billed pay-as-you-go unless Free Quota
-    Only is enabled separately for the model; that switch is disabled by default.
-    OAuth has a separate allowance; its eligible models and reset time are not established
+    A dated snapshot can lose its grant independently of the undated model. Check
+    the console for each model's remaining quota. Kimi and glm-5.2-fast-preview have
+    no API-key grant. Account information must be completed before activation. After
+    the grant, usage is automatically billed pay-as-you-go unless Free Quota Only
+    is enabled separately for the model; that switch is disabled by default. OAuth
+    has a separate allowance; its eligible models and reset time are not established
     here.
   quotas:
-  - amount: 1000000.0
+  - amount_from_quote: true
     unit: tokens
     period: one-time
     scope: account-model
@@ -1829,8 +1826,6 @@ entries:
       is approved (whichever is later).
     source: https://www.alibabacloud.com/help/en/model-studio/new-free-quota
     quote: each model has its own independent free quota (typically 1,000,000 tokens)
-    value_phrase: each model has its own independent free quota (typically 1,000,000
-      tokens)
     period_quote: The first time you activate Alibaba Cloud Model Studio, the system
       automatically grants your free quota
     reviewed_on: '2026-10-29'
@@ -1838,31 +1833,30 @@ entries:
     scope: account-model
     state: account-specific
     label: Removed model-grant campaigns
-    condition: only previously issued quotas, until expiry or exhaustion; the November
-      15 list includes Qwen3.8 Max 0902, DeepSeek V4.1 Flash 1017, DeepSeek V4 Pro
-      and Kimi K3
-    condition_quote: 2026-11-15 deepseek-v4.1-flash-1017 qwen3.8-max-0902 deepseek-v4-pro
-      kimi-k3
+    condition: only previously issued quotas, until expiry or exhaustion
+    condition_quote: qwen3.7-flash qwen3.7-max 2026-11-15 deepseek-v4.1-flash-1017
+      qwen3.8-max-0902 deepseek-v4-pro kimi-k3
     source: https://www.alibabacloud.com/help/en/model-studio/new-free-quota
-    quote: After removal, new users will no longer receive a free quota for the model;
-      quotas already issued to existing users remain available until they expire or
+    quote: After removal, new users no longer receive the free quota for these models;
+      quotas already granted to existing users remain usable until they expire or
       are exhausted.
     model_ids:
     - deepseek-v4-pro
-    reviewed_on: '2026-11-17'
-  - amount: 2000.0
+    - qwen3.7-flash
+    - qwen3.7-max
+    reviewed_on: '2026-12-18'
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: unspecified
     label: Separate OAuth allowance
     condition: separate from API-key token grants
-    condition_quote: which is separate from the API Key free quota system in the Alibaba
-      Cloud Model Studio console
+    condition_quote: which is separate from the API Key free quota system in the Model
+      Studio console
     source: https://www.alibabacloud.com/help/en/model-studio/new-free-quota
-    quote: OAuth authentication provides an independent free quota for model inference
-      (2,000 calls per day)
-    value_phrase: 2,000 calls per day
-    reviewed_on: '2026-11-17'
+    quote: OAuth authentication provides an independent free quota (2,000 calls per
+      day)
+    reviewed_on: '2026-12-18'
   free_part: models
   models:
   - family: qwen3.8-max
@@ -12921,7 +12915,7 @@ entries:
     source: https://docs.exaone.ai/en/docs/rate-limits
     quote: You can check your remaining usage through Rate limit Headers included
       in each response.
-    reviewed_on: '2026-11-30'
+    reviewed_on: '2026-12-18'
   free_part: models
   models:
   - family: k-exaone-2.5
@@ -12931,14 +12925,14 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - k-exaone_v2.5
+    - k-exaone
     model_bindings:
-      k-exaone_v2.5:
+      k-exaone:
         family: k-exaone-2.5
         source: https://docs.exaone.ai/en/docs/k-exaone-2.5
-        quote: model string k-exaone_v2.5
-    note: Copy the exact ID with its underscore. The EXAONE Tabular endpoint serves
-      structured-data prediction.
+        quote: model string k-exaone mandatory
+    note: Use the listed ID for text chat. The EXAONE Tabular endpoint serves structured-data
+      prediction.
   border:
     left_out: []
     'on': '2026-11-30'

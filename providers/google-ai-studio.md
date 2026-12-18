@@ -3,7 +3,7 @@ layout: default
 title: 'Google AI Studio (Gemini API) free tier: limits, free models, verified 2026-12-17'
 description: 'Free tier on the Gemini API, priced model by model rather than as one account quota. Free models: gemini-3.5-flash-lite, gemini-2.5-flash-lite, gemini-3-flash, gemini-3.1-flash-lite, gemini-3.6-flash, gemini-3.8-flash and 2 more. Free eligibility is priced per model. The current Flash, Flash-Lite…'
 permalink: /providers/google-ai-studio/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: Google AI Studio (Gemini API)
 model_sort: true
 ---
@@ -41,7 +41,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 - Base URL: `https://generativelanguage.googleapis.com/v1beta/openai/`
 - Key: `GOOGLE_AI_STUDIO_API_KEY` — get one at <https://aistudio.google.com/apikey>
 - Callable ids: `gemini-3.5-flash-lite`, `gemini-2.5-flash-lite`, `gemini-3-flash-preview`, `gemini-3.1-flash-lite`, `gemini-3.6-flash`, `gemini-3.8-flash`, `gemini-4-hydrogen`, `gemma-4-26b-a4b-it`, `gemma-4-31b-it`
-- Note: Pass the key as Bearer. Google says "API requests to `gemini-2.5-pro` automatically route to the replacement model, `gemini-3.8-flash`" and "API requests to `gemini-2.5-flash` automatically route to the replacement model, `gemini-3.5-flash-lite`". The replacements apply their own rates. Use their IDs directly. Hydrogen supports implicit caching. Explicit caching is unavailable.
+- Note: Pass the key as Bearer. Use current model IDs directly. Requests to deprecated IDs can be redirected and billed at the replacement model's rates. Hydrogen supports implicit caching. Explicit caching is unavailable.
 
 Try it from your terminal with your key in `GOOGLE_AI_STUDIO_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
