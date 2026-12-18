@@ -827,3 +827,11 @@ def test_chinese_hundred_million_token_quotas_keep_their_scale(amount, phrase):
         amount=amount, unit="tokens", period="day", scope="account",
         source="https://www.qiniu.com/ai/free-models/conatus-2026", quote=phrase)
     assert quota.amount == amount
+
+
+def test_daily_rate_can_share_the_unit_of_a_paired_minute_rate():
+    rate = dict(amount_from_quote=True, unit='requests', period='day', scope='account',
+                source=QUOTA['source'], quote='15 requests a minute, 400 a day', value_phrase='400 a day')
+    assert '400 requests/day' in quota_text(rate)
+    with pytest.raises(ValueError, match='unit and period'):
+        quota_text({**rate, 'quote': '15 tokens a minute, 400 a day'})

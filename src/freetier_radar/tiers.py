@@ -57,11 +57,10 @@ SCORES_PATH = Path(__file__).with_name("intelligence-index.json")
 TIMEOUT = httpx.Timeout(60.0, connect=10.0)
 FRONTIER_WITHIN = 10.0
 STRONG_WITHIN = 25.0
-# AA's methodology and complete leaderboard, reviewed 2026-11-26:
-# https://artificialanalysis.ai/methodology/intelligence-benchmarking
-# Terminal-Bench uses updated verifiers and FrontierCode regrades existing attempts.
-# A new revision needs a review before it can replace the measured series.
-INDEX_VERSION = "5.0.2"
+# https://artificialanalysis.ai/methodology/intelligence-benchmarking, 2026-12-18:
+# v5.1 reweights nine evaluations, including FrontierPhysics and Terminal-Bench-Science.
+# Review new revisions before replacing the complete measured series.
+INDEX_VERSION = "5.1"
 
 # Artificial Analysis /leaderboards/models, checked 2026-10-19: Next.js ships
 # string chunks; scored rows use initialModels, older pages used models.
@@ -295,6 +294,22 @@ class Mark:
         return not self.unknown and self.registered is not self.measured
 
 
+def _unscored_reason(family: str, score: Scored | None) -> str | None:
+    if score is None:
+        return "missing"
+    if score.deprecated:
+        return "deprecated"
+    if score.index is None:
+        return "unscored"
+    # artificialanalysis.ai/models/deepseek-v4-1-flash, 2026-12-18:
+    # the slug stayed put when the release name changed to Flash 1214.
+    name = score.name.partition("(")[0].strip()
+    match = re.search(r"[ -](\d{4}|\d{6}|\d{8})$", name)
+    if match and _checkpoint_date(match[1]) and match[1] not in family.split("-"):
+        return "checkpoint mismatch"
+    return None
+
+
 def review(entries: list[Entry], models: dict[str, Scored]) -> tuple[Scored, list[Mark]]:
     """The top of the index, and one mark per family that names an aa_model —
     families that name none have nothing to measure and carry no tier.
@@ -314,7 +329,7 @@ def review(entries: list[Entry], models: dict[str, Scored]) -> tuple[Scored, lis
                 marks[m.family] = Mark(
                     family=m.family, aa_model=m.aa_model, registered=m.tier,
                     measured=(measured_tier(scored.index, top.index, median)
-                              if scored and not scored.deprecated else None),
+                              if not _unscored_reason(m.family, scored) else None),
                     score=scored)
             elif not mark.moved and m.tier is not mark.registered:
                 marks[m.family] = replace(mark, registered=m.tier)
@@ -338,7 +353,7 @@ def unmeasured(entries: list[Entry], models: dict[str, Scored]) -> list[tuple[st
         for m in e.models:
             if m.superseded_by is None and m.family not in measured and m.family not in held and m.family not in found:
                 scored = models.get(m.family.replace(".", "-"))
-                if scored is not None and scored.index is not None and not scored.deprecated:
+                if scored is not None and not _unscored_reason(m.family, scored):
                     found[m.family] = scored
     return sorted(found.items())
 
@@ -393,17 +408,16 @@ def keep_scores(path: Path, entries: list[Entry], board: dict[str, Scored], toda
     picture should say what the board says today. A family whose aa_model the
     board no longer lists keeps its mark in the registry and has no score here."""
     top = index_top(board)
-    measured = {m.family: board[m.aa_model] for e in entries for m in e.models
-                if m.aa_model and m.aa_model in board and board[m.aa_model].index is not None
-                and not board[m.aa_model].deprecated}
-    unscored = {}
+    measured, unscored = {}, {}
     for entry in entries:
         for model in entry.models:
-            if model.aa_model and model.family not in measured:
-                score = board.get(model.aa_model)
-                reason = ("missing" if score is None else
-                          "deprecated" if score.deprecated else "unscored")
+            if not model.aa_model:
+                continue
+            score = board.get(model.aa_model)
+            if reason := _unscored_reason(model.family, score):
                 unscored[model.family] = {"slug": model.aa_model, "reason": reason}
+            else:
+                measured[model.family] = score
     # To the tenth the pictures print: the board recomputes its decimals, and a
     # file that changed on every run would bury the day a score really moved.
     data = {"read_on": today.isoformat(), "source": LEADERBOARD_URL, "version": version,
@@ -436,6 +450,10 @@ async def _amain(registry: Path, write: bool, scores: Path | None = None) -> int
           f"notable from {median:.1f}, the median of its {len(_current(board))} current models")
     moved = [m for m in marks if m.moved]
     unknown = [m for m in marks if m.unknown]
+    for mark in marks:
+        if _unscored_reason(mark.family, mark.score) == "checkpoint mismatch":
+            print(f"  review binding: {mark.family}: {mark.aa_model} now names "
+                  f"{mark.score.name}. Score withheld until the checkpoint matches.")
     for m in moved:
         estimated = ", estimated" if m.score.estimated else ""
         score = f"{m.score.index:.1f}" if m.score.index is not None else "no current score"

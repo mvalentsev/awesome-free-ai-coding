@@ -71,7 +71,7 @@ async def test_reviewed_patch_revision_replaces_old_scores_through_the_http_writ
     assert load_registry(registry)[0].models[1].tier is None
 
 
-@pytest.mark.parametrize('version', ['5.0.1', None, 'ambiguous'])
+@pytest.mark.parametrize('version', ['5.0.2', None, 'ambiguous'])
 @respx.mock
 async def test_an_unreviewed_index_revision_cannot_overwrite_tiers_or_measurements(tmp_path, version):
     metadata = '' if version is None else json.dumps({'name':
@@ -397,6 +397,29 @@ def test_review_says_which_marks_the_index_no_longer_backs():
                      "agnes-3.0-flash": (None, Tier.STRONG)}
     assert [m.family for m in marks if m.unknown] == ["renamed"]
     assert "unmeasured" not in {m.family for m in marks}
+
+
+@respx.mock
+async def test_reused_slug_only_measures_the_named_checkpoint(tmp_path, capsys):
+    slug = 'deepseek-v4-1-flash'
+    family = 'deepseek-v4.1-flash'
+    rows = [*SCORED, {'slug': slug, 'name': 'DeepSeek V4.1 Flash 1214 (Max)',
+                      'deprecated': False, 'intelligenceIndex': 37.7}]
+    respx.get(LEADERBOARD_URL).mock(return_value=httpx.Response(200, text=flight_page(rows)))
+    registry, scores = tmp_path / 'registry.yaml', tmp_path / 'scores.json'
+    save_registry(registry, [entry('a', {'family': family, 'aa_model': slug, 'tier': 'strong'},
+                                   {'family': family + '-1017', 'aa_model': slug},
+                                   {'family': family + '-1214', 'aa_model': slug})])
+    assert await _amain(registry, write=True, scores=scores) == 0
+    assert [m.tier for m in load_registry(registry)[0].models] == [None, None, Tier.STRONG]
+    snapshot = json.loads(scores.read_text())
+    assert list(snapshot['families']) == [family + '-1214']
+    assert snapshot['unscored'][family]['reason'] == 'checkpoint mismatch'
+    assert 'DeepSeek V4.1 Flash 1214' in capsys.readouterr().out
+
+    save_registry(registry, [entry('b', {'family': family})])
+    assert await _amain(registry, write=True, scores=scores) == 0
+    assert load_registry(registry)[0].models[0].aa_model is None
 
 
 @respx.mock

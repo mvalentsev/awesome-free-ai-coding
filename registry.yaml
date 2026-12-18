@@ -705,7 +705,7 @@ entries:
     allows data use for model improvement. Muse Ember 1.1 Free excludes training and
     is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free
     has its own daily request limit, excludes training and allows abuse review. Hy4
-    flash Free states zero retention and no training.
+    flash Free and DeepSeek Flash Free state zero retention and no training.
   quotas:
   - unit: usage
     scope: unspecified
@@ -721,7 +721,7 @@ entries:
     aa_model: nemotron-3-5-lightning
   - family: mimo-v2.6-flash
     aa_model: mimo-v2-6-flash
-  - family: deepseek-v4.1-flash
+  - family: deepseek-v4.1-flash-1214
     table_name: DeepSeek V4.1 Flash 1214 Free
     tier: strong
     aa_model: deepseek-v4-1-flash
@@ -1862,12 +1862,11 @@ entries:
   - family: qwen3.8-27b
     aa_model: qwen3-8-27b
   - family: deepseek-v4-pro
-    aa_model: deepseek-v4-pro
+    aa_auto: false
   - family: deepseek-v4-flash
     aa_model: deepseek-v4-flash
   - family: deepseek-v4.1-flash
-    tier: strong
-    aa_model: deepseek-v4-1-flash
+    aa_auto: false
   - family: glm-5.3
     aa_model: glm-5-3
   - family: glm-5.2
@@ -2051,15 +2050,21 @@ entries:
   - https://api.experientiallabs.ai/api/models/gpt-6-astra
   - https://api.experientiallabs.ai/api/models/claude-fable-5.1
   - https://docs.experientiallabs.ai/kb/free-models
+  - https://docs.experientiallabs.ai/kb/credits-and-billing
+  - https://platform.experientiallabs.ai/models/deepseek-flash-latest
+  - https://api.experientiallabs.ai/api/models/deepseek-v4.1-flash-1214-uncensored
   card_required: true
   access:
-    initial_payment_quote: We verify your card with a $1 hold.
+    source: https://docs.experientiallabs.ai/kb/credits-and-billing
+    initial_payment_quote: 'Verification costs $1: either a temporary hold that is
+      released, or a charge credited to your balance.'
     payment_kind: card verification
   offering: Open-source AI gateway backed by Y Combinator; its pricing page advertises
     a recurring Free core-model pool, separate from paid wallet credits
-  limits: Pricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free
-    core pool. Clef uses a decision API. The card hold is released. The Free models
-    guide also includes payment-verified organizations. Free prompt and response storage
+  limits: The plan model is DeepSeek Flash Latest. Its card names 1214 while Pricing
+    still lists 1017. Check the version and allowance before use. Clef uses a decision
+    API. Verification can be a temporary hold or a charge credited to your balance.
+    A settled purchase also verifies the organization. Free prompt and response storage
     cannot be disabled.
   quotas:
   - amount_from_quote: true
@@ -2094,11 +2099,9 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids: []
-    no_ids: The documented core routes can draw on credits after the allowance. The
-      provider lists available free promotion IDs in your organization's authenticated
-      model catalog.
-    note: Use the exact :free ID for a launch promotion. Requests stop when its allowance
-      runs out.
+    no_ids: The available free-only IDs depend on your organization and active promotions.
+    note: Core requests can spend credits after the free allowance. Use an exact :free
+      ID from your organization’s catalog for a promotion that stops at its limit.
   border:
     left_out: []
     'on': '2026-09-26'
@@ -2753,28 +2756,31 @@ entries:
   provisional: false
   rank: 60
 - id: tokenrouter
-  name: TokenRouter (PaleBlueDot)
+  name: TokenRouter
   category: aggregator
   url: https://www.tokenrouter.com
   source_urls:
   - https://api.tokenrouter.com/api/pricing
+  - https://www.tokenrouter.com/docs/terms-of-use/
+  - https://www.tokenrouter.com/docs/rate-limits-concurrency/
   card_required: false
-  offering: OpenAI-compatible gateway with a zero-priced free-model route in its default
-    group beside metered models
-  limits: The free route belongs to the default group. Other catalog routes are metered,
-    apart from unmarked zero-priced stealth routes. No numerical free request or token
-    budget is published.
+  offering: OpenAI-compatible gateway with zero-priced models in the default group
+    alongside metered models
+  limits: Use the exact free IDs. Concurrency depends on account balance. “TokenRouter
+    API Keys are not permanent and have a maximum validity period of 30 days.”
   quotas:
   - unit: usage
     scope: account
-    label: Free route
+    label: Free routes
     source: https://api.tokenrouter.com/api/pricing
     quote: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
-    reviewed_on: '2026-11-12'
+    reviewed_on: '2026-12-18'
   free_part: models
   models:
   - family: nemotron-3-nano-omni
     aa_model: nemotron-3-nano-omni-30b-a3b
+  - family: deepseek-v4.1-flash-1017
+    aa_model: deepseek-v4-1-flash-1017
   api:
     base_url: https://api.tokenrouter.com/v1
     key_url: https://www.tokenrouter.com/console/token
@@ -2782,15 +2788,19 @@ entries:
     openai_compatible: true
     model_ids:
     - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
-    ignored_ids:
-    - stealth/union-alpha
-    - stealth/ox-alpha
-    note: Use the zero-priced free-model ID in the default group. PaleBlueDot AI runs
-      tokenrouter.com; similarly named gateways on other TLDs are separate services
-      and their keys do not work here.
+    - deepseek/deepseek-v4.1-flash-1214-free
+    - deepseek/deepseek-v4.1-flash-1017-free
+    - z-ai/glm-5.3-flash-free
+    free_since:
+    - ids:
+      - deepseek/deepseek-v4.1-flash-1214-free
+      - z-ai/glm-5.3-flash-free
+      'on': '2026-12-17'
+    note: Create a key at tokenrouter.com and select a listed free ID. Similar names
+      on other domains refer to separate services.
   border:
     left_out: [BY, CU, IR, KP, RU, SY]
-    'on': '2026-09-26'
+    'on': '2026-12-18'
     source: https://www.tokenrouter.com/docs/conditions-of-use/
     quote: for or on behalf of parties located in, headquartered in, or having a parent
       company headquartered in Russia, Belarus, Iran, North Korea, Cuba, or the occupied
@@ -4537,8 +4547,8 @@ entries:
       in_picker: false
     - name: DeepSeek V4.1 Flash
       model:
-        family: deepseek-v4.1-flash-1017
-        aa_model: deepseek-v4-1-flash-1017
+        family: deepseek-v4.1-flash-1214
+        aa_auto: false
       hours: 15
       limited: true
       first_free:
@@ -5542,21 +5552,30 @@ entries:
   provisional: false
   rank: 85
 - id: codebuddy
-  name: WorkBuddy Code (Tencent)
+  name: WorkBuddy (Tencent)
   category: agent-cli
-  url: https://www.codebuddy.ai
+  url: https://www.workbuddy.ai/
   source_urls:
   - https://www.workbuddy.ai/docs/ide/Account/Subscription
   - https://www.workbuddy.ai/docs/workbuddy/check-in-credits
   - https://www.workbuddy.ai/document/term
+  - https://www.workbuddy.ai/docs/ide/Account/pricing
+  - https://x.com/WorkBuddy_AI/status/2132550219271479469
+  - https://x.com/WorkBuddy_AI/status/2132724791874637946
   card_required: false
-  offering: Tencent's coding agent, previously CodeBuddy, with recurring Free plan
-    credits and optional desktop check-in rewards
-  limits: Free includes a subset of models and automatic model selection. GPT, Gemini
-    and Grok require a paid plan. Desktop check-ins earn additional rewards on monthly
-    milestones. Rewards are tied to the calendar month. Users must be at least 18.
-    A 2026-09-25 DNS measurement found the international site, login and extension
-    endpoint unavailable from US, Indian and Russian networks.
+  remaining_free:
+    source: https://www.workbuddy.ai/docs/ide/Account/Subscription
+    quote: When a paid plan expires, your account moves to Free automatically, the
+      100 Credits are granted monthly as usual, and check-in Credits follow the Free
+      rates.
+    free_part: sum
+  offering: Tencent’s WorkBuddy desktop agent and WorkBuddy Code (formerly CodeBuddy),
+    with Free plan credits and optional desktop check-in rewards
+  limits: Select DeepSeek Flash in the international WorkBuddy desktop app and check
+    its free label before sending. WorkBuddy Code Free includes a subset of models
+    and automatic model selection. GPT, Gemini and Grok require a paid plan. Desktop
+    check-ins earn additional rewards on monthly milestones. Rewards are tied to the
+    calendar month. Users must be at least 18.
   quotas:
   - amount_from_quote: true
     unit: credits
@@ -5565,6 +5584,7 @@ entries:
     label: Base Free plan
     reset: Plan Credits (Base and Bonus) reset at the start of each plan cycle and
       do not roll over.
+    source: https://www.workbuddy.ai/docs/ide/Account/pricing
     quote: Base Credits per month
     read: table
     table:
@@ -5587,6 +5607,7 @@ entries:
     period: day
     scope: account
     label: Desktop check-in
+    source: https://www.workbuddy.ai/docs/ide/Account/pricing
     quote: Daily check-in
     read: table
     table:
@@ -5613,19 +5634,26 @@ entries:
       days.
     source: https://www.workbuddy.ai/docs/ide/Account/Subscription
     quote: New users receive 250 Credits on sign-up.
-  free_part: sum
-  models: []
+  free_part: models
+  models:
+  - family: deepseek-v4.1-flash-1214
+    aa_auto: false
+  model_access:
+    deepseek-v4.1-flash-1214:
+      until: '2026-12-31'
+      quote: DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy, and FREE through the
+        end of December!
+      deadline_quote: FREE through the end of December!
   border:
-    left_out: [IN, RU, US]
-    'on': '2026-09-26'
-    source: https://dns.google/resolve?name=www.codebuddy.ai&type=A
+    left_out: [IN, RU]
+    'on': '2026-12-18'
+    source: https://dns.google/resolve?name=www.workbuddy.ai&type=A
     read: dns
   probe:
     type: page-keywords
-    endpoint: https://www.workbuddy.ai/docs/ide/Account/pricing
+    endpoint: https://x.com/WorkBuddy_AI/status/2132550219271479469
     keywords:
-    - Individual Plans
-    - Some models (GPT, Gemini and Grok series not available)
+    - DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -6584,6 +6612,7 @@ entries:
   - https://tokenharbor.ai/docs/api/curl
   - https://tokenharbor.ai/terms
   - https://tokenharbor.ai/docs/api/rate-limits
+  - https://tokenharbor.ai/models/deepseek-v4.1-flash:free
   card_required: false
   offering: 'OpenAI- and Anthropic-compatible gateway with a standing $0 plan: a rotating
     lineup of :free ids on a value-based allowance per rolling 7-day period, no card'
@@ -6597,7 +6626,8 @@ entries:
     diagnostics and model or product improvement. Token Harbor says it does not train
     models itself; upstream providers may train under their own terms. Limited-time
     campaigns may expressly use the paid-route data policy instead. The operator is
-    Token Harbor PTE. LTD., Singapore.'
+    Token Harbor PTE. LTD., Singapore. The free Flash ID does not specify a dated
+    release.'
   quotas:
   - unit: list-price value
     period: day
@@ -6609,7 +6639,7 @@ entries:
     quote: Your first free request starts a personal rolling 7-day period. The allowance
       is value-based rather than a fixed request count, because different models and
       requests have different costs. Your dashboard shows usage as a percentage.
-    reviewed_on: '2026-11-12'
+    reviewed_on: '2026-12-18'
   - amount: 60.0
     unit: requests
     period: minute
@@ -6651,8 +6681,7 @@ entries:
   free_part: models
   models:
   - family: deepseek-v4.1-flash
-    tier: strong
-    aa_model: deepseek-v4-1-flash
+    aa_auto: false
   - family: mimo-v2.6-flash
     aa_model: mimo-v2-6-flash
   api:
@@ -10414,10 +10443,10 @@ entries:
     scope: unspecified
     label: Free plan
     quote: Free daily usage on DeepSeek V4.1 Flash. Resets every day.
-    reviewed_on: '2026-12-06'
+    reviewed_on: '2026-12-18'
   free_part: models
   models:
-  - family: deepseek-v4.1-flash
+  - family: deepseek-v4.1-flash-0910
     aa_auto: false
   api:
     base_url: https://zro.moonmath.ai/v1
@@ -10428,9 +10457,10 @@ entries:
     - deepseek-v4.1-flash
     model_bindings:
       deepseek-v4.1-flash:
-        family: deepseek-v4.1-flash
+        family: deepseek-v4.1-flash-0910
         source: https://zro.moonmath.ai/docs/models/deepseek-v4.1-flash
-        quote: Model ID deepseek-v4.1-flash
+        quote: deepseek-ai/DeepSeek-V4.1-Flash
+        target: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
     note: Create an account and API key for the Free plan and select the listed Flash
       ID. Other models and auto routing use metered rates. The vendor documents Chat
       Completions, Responses and Messages; these configurations use Chat Completions.
@@ -10456,6 +10486,7 @@ entries:
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
+    model_name_source: https://zro.moonmath.ai/docs/models/deepseek-v4.1-flash
   first_seen: '2026-11-01'
   last_verified: '2026-12-17'
   probe_failures: 0
@@ -12299,7 +12330,7 @@ entries:
   models:
   - family: mimo-v2.6-flash
     aa_auto: false
-  - family: deepseek-v4.1-flash-1017
+  - family: deepseek-v4.1-flash-1214
     aa_auto: false
   - family: deepseek-v4-flash-0731
     aa_auto: false
@@ -12339,9 +12370,9 @@ entries:
     - Qwen3.8-Flash-Next
     model_bindings:
       DeepSeek-V4.1-Flash:
-        family: deepseek-v4.1-flash-1017
-        source: https://amd-aim.github.io/radeon-cloud-docs/models/deepseek-v4-1-flash/
-        quote: The Token Factory card for this model is titled DeepSeek-V4.1-Flash-1017.
+        family: deepseek-v4.1-flash-1214
+        source: https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3ADeepSeek-V4.1-Flash
+        quote: DeepSeek-V4.1-Flash-1214 served by the AMD GPU Cloud
       DeepSeek-V4-Flash:
         family: deepseek-v4-flash-0731
         source: https://amd-aim.github.io/radeon-cloud-docs/models/deepseek-v4-flash/
@@ -13561,3 +13592,79 @@ entries:
   probe_failures: 1
   provisional: true
   rank: 98
+- id: scoutcode
+  name: ScoutCode
+  category: agent-cli
+  url: https://www.scoutcode.dev/
+  source_urls:
+  - https://www.scoutcode.dev/models
+  - https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214
+  - https://www.scoutcode.dev/privacy
+  - https://www.scoutcode.dev/terms
+  - https://github.com/gentraxyz/scoutcode
+  card_required: false
+  offering: Desktop coding agent for Windows, macOS and Linux with free requests,
+    no API key or sign-in required
+  limits: Each agent step, including a tool call, counts as a request. Scout can silently
+    switch models or providers and send the same files and conversation to the fallback.
+    The selected model and the name in the response do not guarantee which model ran.
+    Verify a free account for the higher limits. Paid models use separate credit.
+  quotas:
+  - amount_from_quote: true
+    unit: requests
+    period: minute
+    scope: person
+    label: Guest
+    source: https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214
+    quote: Free without one 10 requests a minute, 200 a day
+    value_phrase: 10 requests a minute
+  - amount_from_quote: true
+    unit: requests
+    period: day
+    scope: person
+    label: Guest
+    reset: The limits reset at midnight UTC.
+    source: https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214
+    quote: Free without one 10 requests a minute, 200 a day
+    value_phrase: 200 a day
+  - amount_from_quote: true
+    unit: requests
+    period: minute
+    scope: account
+    label: Verified
+    source: https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214
+    quote: Free with an account 15 requests a minute, 400 a day
+    value_phrase: 15 requests a minute
+  - amount_from_quote: true
+    unit: requests
+    period: day
+    scope: account
+    label: Verified
+    reset: The limits reset at midnight UTC.
+    source: https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214
+    quote: Free with an account 15 requests a minute, 400 a day
+    value_phrase: 400 a day
+  free_part: models
+  models: []
+  data_use:
+    trains: 'yes'
+    quote: Some free models may log prompts or use them to improve their models
+    url: https://www.scoutcode.dev/terms
+  border:
+    left_out: []
+    'on': '2026-12-18'
+    source: https://www.scoutcode.dev/terms
+  probe:
+    type: page-keywords
+    endpoint: https://www.scoutcode.dev/
+    keywords:
+    - The free models cost nothing per request, with no card and no trial
+    - Each step the agent takes, tool calls included, counts as a request.
+    free_marker: ''
+    require_zero_price: false
+    machinery_keywords: []
+  first_seen: '2026-12-18'
+  last_verified: '2026-12-18'
+  probe_failures: 0
+  provisional: true
+  rank: 44

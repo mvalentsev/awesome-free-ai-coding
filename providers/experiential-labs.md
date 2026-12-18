@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Experiential Labs free tier: limits, free models, verified 2026-12-17'
-description: Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits. Pricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free core pool. Clef uses a decision API. The card hold is released. The Free models…
+description: Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits. The plan model is DeepSeek Flash Latest. Its card names 1214 while Pricing still lists 1017. Check the version and allowance before use. Clef uses a…
 permalink: /providers/experiential-labs/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: Experiential Labs
 ---
 
@@ -27,7 +27,7 @@ Free core models: 10 requests/minute; 250,000 input tokens/minute per organizati
 
 Free core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC
 
-Pricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free core pool. Clef uses a decision API. The card hold is released. The Free models guide also includes payment-verified organizations. Free prompt and response storage cannot be disabled.
+The plan model is DeepSeek Flash Latest. Its card names 1214 while Pricing still lists 1017. Check the version and allowance before use. Clef uses a decision API. Verification can be a temporary hold or a charge credited to your balance. A settled purchase also verifies the organization. Free prompt and response storage cannot be disabled.
 
 ## Where it is offered
 
@@ -37,8 +37,8 @@ The vendor names no country it keeps the offer from ([source](https://www.experi
 
 - Base URL: `https://api.experientiallabs.ai/v1`
 - Key: `EXPERIENTIAL_LABS_API_KEY` — get one at <https://platform.experientiallabs.ai>
-- Callable ids: none listed — The documented core routes can draw on credits after the allowance. The provider lists available free promotion IDs in your organization's authenticated model catalog.
-- Note: Use the exact :free ID for a launch promotion. Requests stop when its allowance runs out.
+- Callable ids: none listed — The available free-only IDs depend on your organization and active promotions.
+- Note: Core requests can spend credits after the free allowance. Use an exact :free ID from your organization’s catalog for a promotion that stops at its limit.
 
 Check your key from your terminal — with it in `EXPERIENTIAL_LABS_API_KEY`, the vendor's catalog lists the models it can call:
 
@@ -60,6 +60,9 @@ curl -s https://api.experientiallabs.ai/v1/models \
 - Source: <https://api.experientiallabs.ai/api/models/gpt-6-astra>
 - Source: <https://api.experientiallabs.ai/api/models/claude-fable-5.1>
 - Source: <https://docs.experientiallabs.ai/kb/free-models>
+- Source: <https://docs.experientiallabs.ai/kb/credits-and-billing>
+- Source: <https://platform.experientiallabs.ai/models/deepseek-flash-latest>
+- Source: <https://api.experientiallabs.ai/api/models/deepseek-v4.1-flash-1214-uncensored>
 
 ## History
 

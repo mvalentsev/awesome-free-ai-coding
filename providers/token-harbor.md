@@ -3,7 +3,7 @@ layout: default
 title: 'Token Harbor free tier: limits, free models, verified 2026-12-17'
 description: 'OpenAI- and Anthropic-compatible gateway with a standing $0 plan: a rotating lineup of :free ids on a value-based allowance per rolling 7-day period, no card. Free models: deepseek-v4.1-flash, mimo-v2.6-flash. Enable explicit :free routes in the dashboard before calling them; the rotating model…'
 permalink: /providers/token-harbor/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: Token Harbor
 model_sort: true
 ---
@@ -30,7 +30,7 @@ Free accounts: 60 requests/minute; 1,800 requests/hour per account
 
 Free accounts: 100 requests/minute; 3,000 requests/hour per IP
 
-Enable explicit :free routes in the dashboard before calling them; the rotating model set is listed under Free. The dashboard shows usage as a percentage. Exhausted free routes stop instead of charging the wallet. Request-rate caps apply to Free accounts across models and API keys. "There is no limit on concurrent requests, on any plan." "Free accounts: up to 4 MB (4,000,000 bytes)." Oversized requests return `413 request_too_large`. Permanent free routes require data sharing: staff and third-party AI tools may analyze retained prompts and responses for diagnostics and model or product improvement. Token Harbor says it does not train models itself; upstream providers may train under their own terms. Limited-time campaigns may expressly use the paid-route data policy instead. The operator is Token Harbor PTE. LTD., Singapore.
+Enable explicit :free routes in the dashboard before calling them; the rotating model set is listed under Free. The dashboard shows usage as a percentage. Exhausted free routes stop instead of charging the wallet. Request-rate caps apply to Free accounts across models and API keys. "There is no limit on concurrent requests, on any plan." "Free accounts: up to 4 MB (4,000,000 bytes)." Oversized requests return `413 request_too_large`. Permanent free routes require data sharing: staff and third-party AI tools may analyze retained prompts and responses for diagnostics and model or product improvement. Token Harbor says it does not train models itself; upstream providers may train under their own terms. Limited-time campaigns may expressly use the paid-route data policy instead. The operator is Token Harbor PTE. LTD., Singapore. The free Flash ID does not specify a dated release.
 
 ## Where it is offered
 
@@ -69,6 +69,7 @@ curl -s https://tokenharbor.ai/v1/chat/completions \
 - Source: <https://tokenharbor.ai/docs/api/curl>
 - Source: <https://tokenharbor.ai/terms>
 - Source: <https://tokenharbor.ai/docs/api/rate-limits>
+- Source: <https://tokenharbor.ai/models/deepseek-v4.1-flash:free>
 
 ## History
 

@@ -5,8 +5,57 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-18T09:17:57Z</updated>
+  <updated>2026-12-18T21:13:28Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/amd-token-factory/20261218T211328Z</id>
+    <title>Free models changed: AMD Radeon Cloud Token Factory</title>
+    <link rel="alternate" href="https://developer.amd.com.cn/login?source=bjOVsdlfc"/>
+    <updated>2026-12-18T21:13:28Z</updated>
+    <summary type="text">added deepseek-v4.1-flash-1214; dropped deepseek-v4.1-flash-1017 · free models: mimo-v2.6-flash, deepseek-v4.1-flash-1214, deepseek-v4-flash-0731, glm-5.3-flash, qwen3.8-27b, gemma-4-31b, minicpm-v-4.7-35b-a3b, minicpm-v-4.7-1b, minicpm5-2b, hy4-flash, qwen3.8-flash</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/codebuddy/20261218T211328Z</id>
+    <title>Free models changed: WorkBuddy (Tencent)</title>
+    <link rel="alternate" href="https://www.workbuddy.ai/"/>
+    <updated>2026-12-18T21:13:28Z</updated>
+    <summary type="text">added deepseek-v4.1-flash-1214 · free models: deepseek-v4.1-flash-1214</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/freebuff/20261218T211328Z</id>
+    <title>Free models changed: Freebuff</title>
+    <link rel="alternate" href="https://freebuff.com"/>
+    <updated>2026-12-18T21:13:28Z</updated>
+    <summary type="text">added deepseek-v4.1-flash-1214; dropped deepseek-v4.1-flash-1017 · free models: solar-pro-4, solar-mini-4.5, mimo-v2.6-flash, deepseek-v4.1-flash-1214, beam-1.0, nemotron-3.5-lightning</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/opencode/20261218T211328Z</id>
+    <title>Free models changed: opencode</title>
+    <link rel="alternate" href="https://opencode.ai"/>
+    <updated>2026-12-18T21:13:28Z</updated>
+    <summary type="text">added deepseek-v4.1-flash-1214; dropped deepseek-v4.1-flash · free models: big-pickle, nemotron-3.5-lightning, mimo-v2.6-flash, deepseek-v4.1-flash-1214, nemotron-3.5-super-vl-120b-a12b, hy4-flash, subq-savant-1.4</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/scoutcode/20261218T211328Z</id>
+    <title>Added: ScoutCode</title>
+    <link rel="alternate" href="https://www.scoutcode.dev/"/>
+    <updated>2026-12-18T21:13:28Z</updated>
+    <summary type="text">Desktop coding agent for Windows, macOS and Linux with free requests, no API key or sign-in required</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/tokenrouter/20261218T211328Z</id>
+    <title>Free models changed: TokenRouter</title>
+    <link rel="alternate" href="https://www.tokenrouter.com"/>
+    <updated>2026-12-18T21:13:28Z</updated>
+    <summary type="text">added deepseek-v4.1-flash-1017 · free models: nemotron-3-nano-omni, deepseek-v4.1-flash-1017</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/zro/20261218T211328Z</id>
+    <title>Free models changed: Zro (MoonMath)</title>
+    <link rel="alternate" href="https://zro.moonmath.ai"/>
+    <updated>2026-12-18T21:13:28Z</updated>
+    <summary type="text">added deepseek-v4.1-flash-0910; dropped deepseek-v4.1-flash · free models: deepseek-v4.1-flash-0910</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/mixedbread/20261218T091757Z</id>
     <title>Archived: Mixedbread</title>
@@ -307,54 +356,5 @@
     <link rel="alternate" href="https://crowllm.com"/>
     <updated>2026-12-10T21:05:03Z</updated>
     <summary type="text">3 failed probes in a row, last passed 2026-11-30</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/simplellm/20261210T210503Z</id>
-    <title>Archived: SimpleLLM</title>
-    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/simplellm/"/>
-    <updated>2026-12-10T21:05:03Z</updated>
-    <summary type="text">3 failed probes in a row, last passed 2026-11-30</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/myspec/20261210T094434Z</id>
-    <title>Added: MySpec</title>
-    <link rel="alternate" href="https://myspec.dev/"/>
-    <updated>2026-12-10T09:44:34Z</updated>
-    <summary type="text">Spec-driven AI software architect and MCP server (web app plus local stdio CLI) with bundled Free AI usage to draft four-file spec bundles for coding agents.</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/aihubmix/20261210T083210Z</id>
-    <title>Free models changed: AIHubMix (free models)</title>
-    <link rel="alternate" href="https://aihubmix.com"/>
-    <updated>2026-12-10T08:32:10Z</updated>
-    <summary type="text">added glm-5.4 · free models: glm-5.4, glm-5.3, glm-5.3-flash, kimi-k3, glm-5.2, glm-5.1, glm-5, glm-5-turbo, north-mini-code, nemotron-3-ultra, minimax-m3, minimax-m2.7, kimi-for-coding, glm-4.7, glm-4.7-flash, glm-4.6, minimax-m2.5, minimax-m2.1, minimax-m2, mimo-v2-flash, dots-3-note, nemotron-3.5-lightning, nemotron-3-nano-omni, agents-a1, intern-s2-preview-35b, mimo-v2.6-flash, mimo-v2.6-pro, gemma-4-26b-a4b, gemma-4-31b, flint-v1.0, nemotron-3.5-super-vl-120b-a12b, ernie-5.5-flash-preview, particle-1</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/zcode/20261210T083210Z</id>
-    <title>Free models changed: ZCode (Z.ai)</title>
-    <link rel="alternate" href="https://zcode.z.ai/en"/>
-    <updated>2026-12-10T08:32:10Z</updated>
-    <summary type="text">added glm-5.4 · free models: glm-5.4, glm-5.3, glm-5-turbo, glm-5.3-flash</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/novita/20261209T161557Z</id>
-    <title>Free models changed: Novita AI</title>
-    <link rel="alternate" href="https://novita.ai/"/>
-    <updated>2026-12-09T16:15:57Z</updated>
-    <summary type="text">dropped apodex-1.1-mini</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/kilo-code/20261208T194726Z</id>
-    <title>Free models changed: Kilo Code</title>
-    <link rel="alternate" href="https://kilo.ai"/>
-    <updated>2026-12-08T19:47:26Z</updated>
-    <summary type="text">dropped dots-3-note, north-mini-code · free models: nemotron-3-ultra, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, ernie-5.5-flash-preview, beam-1.0, particle-1</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/openrouter-free/20261208T194726Z</id>
-    <title>Free models changed: OpenRouter (free models)</title>
-    <link rel="alternate" href="https://openrouter.ai"/>
-    <updated>2026-12-08T19:47:26Z</updated>
-    <summary type="text">dropped dots-3-note, ernie-5.5-flash-preview, north-mini-code · free models: nemotron-3-ultra, gemma-4-31b, gemma-4-26b-a4b, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, particle-1</summary>
   </entry>
 </feed>

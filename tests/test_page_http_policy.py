@@ -68,6 +68,13 @@ async def test_all_page_readers_agree_on_which_bodies_can_supply_evidence(status
     ('type="module"', '<template data-mint="manifest">' + QUOTE + '</template>', 'id="root"', False),
     ('async', '', '', False),
     ('async', QUOTE, '', True),
+    ('async', '<noscript>' + QUOTE + '</noscript>', '', False),
+    ('async', '<noscript><div data-prerender-content="complete" data-prerender-route="/pricing">'
+     '<p>' + QUOTE + '</p></div></noscript>', '', True),
+    ('async', '<noscript><div data-prerender-content="complete" data-prerender-route="/elsewhere">'
+     + QUOTE + '</div></noscript>', '', False),
+    ('async', '<noscript><div data-prerender-content="complete" data-prerender-route="/pricing">'
+     '<template>' + QUOTE + '</template></div></noscript>', '', False),
     ('async', '<script type="application/ld+json">{"@type":"FAQPage","mainEntity":'
      '[{"@type":"Question","name":"What is free?","acceptedAnswer":'
      '{"@type":"Answer","text":"' + QUOTE + '"}}]}</script>', '', True),

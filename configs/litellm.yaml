@@ -858,6 +858,24 @@ model_list:
     api_base: https://api.tokenrouter.com/v1
     api_key: os.environ/TOKENROUTER_API_KEY
     use_chat_completions_api: true
+- model_name: tokenrouter/deepseek/deepseek-v4.1-flash-1214-free
+  litellm_params:
+    model: openai/deepseek/deepseek-v4.1-flash-1214-free
+    api_base: https://api.tokenrouter.com/v1
+    api_key: os.environ/TOKENROUTER_API_KEY
+    use_chat_completions_api: true
+- model_name: tokenrouter/deepseek/deepseek-v4.1-flash-1017-free
+  litellm_params:
+    model: openai/deepseek/deepseek-v4.1-flash-1017-free
+    api_base: https://api.tokenrouter.com/v1
+    api_key: os.environ/TOKENROUTER_API_KEY
+    use_chat_completions_api: true
+- model_name: tokenrouter/z-ai/glm-5.3-flash-free
+  litellm_params:
+    model: openai/z-ai/glm-5.3-flash-free
+    api_base: https://api.tokenrouter.com/v1
+    api_key: os.environ/TOKENROUTER_API_KEY
+    use_chat_completions_api: true
 - model_name: amd-token-factory/MiMo-V2.6-Flash
   litellm_params:
     model: openai/MiMo-V2.6-Flash
@@ -1923,28 +1941,6 @@ model_list:
     model: openai/coding-glm-5.4-free
     api_base: https://aihubmix.com/v1
     api_key: os.environ/AIHUBMIX_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    allowed_fails_policy:
-      AuthenticationErrorAllowedFails: 0
-      InternalServerErrorAllowedFails: 0
-      RateLimitErrorAllowedFails: 0
-- model_name: free/strong
-  litellm_params:
-    model: openai/deepseek-v4.1-flash
-    api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
-    api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    allowed_fails_policy:
-      AuthenticationErrorAllowedFails: 0
-      InternalServerErrorAllowedFails: 0
-      RateLimitErrorAllowedFails: 0
-- model_name: free/strong
-  litellm_params:
-    model: openai/deepseek-v4.1-flash:free
-    api_base: https://tokenharbor.ai/v1
-    api_key: os.environ/TOKEN_HARBOR_API_KEY
     use_chat_completions_api: true
   model_info:
     allowed_fails_policy:

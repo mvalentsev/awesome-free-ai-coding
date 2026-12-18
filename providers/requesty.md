@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Requesty free tier: limits, free models, verified 2026-12-17'
-description: 'OpenAI-compatible router with free models beside a metered catalog, routing, caching and fallbacks. Free models: nemotron-3-ultra, nemotron-3.5-lightning, gemma-4-31b, nemotron-3-nano-omni. No credit card for the Free plan, which serves free models only. Routing, caching, fallbacks, spend tracking…'
+description: 'OpenAI-compatible router with free models beside a metered catalog, routing, caching and fallbacks. Free models: gemma-4-31b, nemotron-3-nano-omni, nemotron-3-ultra, nemotron-3.5-lightning. No credit card for the Free plan, which serves free models only. Routing, caching, fallbacks, spend tracking…'
 permalink: /providers/requesty/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: Requesty
 model_sort: true
 ---
@@ -20,7 +20,7 @@ OpenAI-compatible router with free models beside a metered catalog, routing, cac
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="nemotron-3-ultra">[`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/)</span>, <span data-model-family="nemotron-3.5-lightning">[`nemotron-3.5-lightning`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-lightning/)</span>, <span data-model-family="gemma-4-31b">[`gemma-4-31b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-31b/)</span>, <span data-model-family="nemotron-3-nano-omni">[`nemotron-3-nano-omni`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-nano-omni/)</span></span>
+<span data-model-sort-inline><span data-model-family="gemma-4-31b">[`gemma-4-31b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-31b/)</span>, <span data-model-family="nemotron-3-nano-omni">[`nemotron-3-nano-omni`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-nano-omni/)</span>, <span data-model-family="nemotron-3-ultra">[`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/)</span>, <span data-model-family="nemotron-3.5-lightning">[`nemotron-3.5-lightning`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-lightning/)</span></span>
 
 ## Limits, in the vendor's words
 
@@ -41,7 +41,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 - Base URL: `https://router.requesty.ai/v1`
 - Key: `REQUESTY_API_KEY` — get one at <https://app.requesty.ai/api-keys>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://router.requesty.ai`
-- Callable ids: `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-lightning-30b-a3b`, `google/gemma-4-31b-it`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`
+- Callable ids: `google/gemma-4-31b-it`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-lightning-30b-a3b`
 - Note: Use the exact ID shown for the free route. The catalog discloses provider training use on the listed NVIDIA routes. The EU endpoint is available for EU data residency.
 
 Try it from your terminal with your key in `REQUESTY_API_KEY` — it goes from your machine to the vendor and nowhere else:

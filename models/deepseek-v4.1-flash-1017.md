@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'deepseek-v4.1-flash-1017 free: 2 providers, limits and ids, provider probes 2026-12-17'
-description: deepseek-v4.1-flash-1017 is served free by Freebuff and AMD Radeon Cloud Token Factory. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'deepseek-v4.1-flash-1017 free: 1 provider, limits and ids, provider probes 2026-12-17'
+description: deepseek-v4.1-flash-1017 is served free by TokenRouter. It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4.1-flash-1017/
 last_modified_at: 2026-12-18
 crumb: deepseek-v4.1-flash-1017
@@ -11,71 +11,38 @@ crumb: deepseek-v4.1-flash-1017
 
 # Where deepseek-v4.1-flash-1017 is free
 
-**2 rows on the list serve `deepseek-v4.1-flash-1017` free:** Freebuff and AMD Radeon Cloud Token Factory. None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
+**One row on the list serves `deepseek-v4.1-flash-1017` free:** TokenRouter. It asks for no card. The provider's last scheduled probe was on 2026-12-17; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## Who serves it free
 
-### [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/)
+### [TokenRouter](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-17 · listed since 2026-11-08
+🧭 Aggregators (one key, many providers) · no card · not offered in Russia, Iran, Belarus and 3 more places · last probe 2026-12-17 · listed since 2026-12-18
 
-Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.
+OpenAI-compatible gateway with zero-priced models in the default group alongside metered models
 
-<details markdown="block">
-<summary>Provider-wide limits</summary>
+- Limits, in the vendor's words: Free routes: Usage allowance: amount not published (period not published) per account
 
-- Limits, in the vendor's words: “Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Promotional prices are temporary, and any price may change.” “Your daily hours reset at midnight in your local timezone.” “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”
-
-Daily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).
-
-Hour estimates use the full-access allowance on one model. Solar Pro 4: unmetered offer; available in limited mode; Solar Mini 4.5: unmetered offer; available in limited mode; MiMo v2.6 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash: shared daily hours; 15 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Fast: shared daily hours; 10 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Efficient: shared daily hours; 30 hours with the whole allowance; available in limited mode; Beam 1.0: unmetered offer; available in limited mode; Nemotron 3.5 Lightning: unmetered offer; available in limited mode; Glyph Cluster: unmetered offer; available in limited mode; GPT-6 Luna: paid plan; Muse Spark 1.3: paid plan; Muse Ember: paid plan; Claude Haiku 5.5 · 100k context: paid plan; GPT-6.1 Terra: paid plan; GLM 5.3 Flash: offer ended 2026-11-06 05:00+00:00; Gemini 4 Argon: offer ended 2026-10-27 UTC; Gemini 3.8 Flash: offer ended 2026-10-27 UTC; MiMo 2.6 Pro: offer ended 2026-10-29 UTC; GPT-6.1 Sol: offer ended 2026-11-04 UTC; DeepSeek V4.1 Flash Fast 10/17: offer ended 2026-11-08 UTC; Gemini 3.1 Flash Lite: specialist tasks only.
-
-GPT-6 Luna, Muse Spark 1.3, Muse Ember, Claude Haiku 5.5 · 100k context: These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement. (source: https://freebuff.com/plans). GPT-6.1 Terra: OpenAI's model, on paid plans, two sessions a day. MiMo v2.6 Flash Fast: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. (source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts). Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research.
-
-DeepSeek V4.1 Flash Fast is the default at full access. At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan. (source: https://freebuff.com/llms.txt).
-
-</details>
-
-- No API endpoint to paste: this row is a tool you install or sign in to.
-- What you send may be used to train or improve models ([the vendor's words](https://freebuff.com/llms.txt)).
-
-### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
-
-🔌 LLM APIs with free tier · no card · last probe 2026-12-17 · listed since 2026-12-02
-
-Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Shared API usage: Daily points allowance: see your account for values per account. 00:00 Beijing time
-
-Typical gateway limit: 20 requests/minute per account (typical; current limits are returned in response headers)
-
-Typical platform limit: 30 requests/minute; 8 requests at once per key (typical; current limits are returned in response headers)
-
-China-site AMD AI Developer Program account and API key required. Registration asks for name, email and phone, with email or phone verification; some accounts need approval before receiving a key. Points meter shared API usage, carry no monetary value and are separate from GPU-instance credits. All models share the daily cap and rate limits; response headers and the usage endpoint report current allowances. For evaluation, prototyping and development; production workloads and reselling access are prohibited. Prompts and outputs are logged for two days, with longer retention for abuse or legal investigations; metadata is retained longer.
-
-</details>
-
-- Base URL: `https://developer.amd.com.cn/radeon/api/v1`
-- Key: `AMD_TOKEN_FACTORY_API_KEY` — get one at <https://developer.amd.com.cn/login?source=bjOVsdlfc>
-- Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://developer.amd.com.cn/radeon/api`
-- Callable ids: `DeepSeek-V4.1-Flash`
-- What you send is not used to train models ([the vendor's words](https://amd-aim.github.io/radeon-cloud-docs/api/terms/)).
+Use the exact free IDs. Concurrency depends on account balance. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”
+- Base URL: `https://api.tokenrouter.com/v1`
+- Key: `TOKENROUTER_API_KEY` — get one at <https://www.tokenrouter.com/console/token>
+- Callable ids: `deepseek/deepseek-v4.1-flash-1017-free`
 
 ## Rows that listed it before
 
+- [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/) — listed 2026-11-08 to 2026-12-18
+- [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/) — listed 2026-12-02 to 2026-12-18
 - [cheapllm.shop](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/) — listed 2026-11-24 to 2026-12-17
 
 ## Related models
 
-- [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) — free at opencode, Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath) and BeatAPI (free models)
-- [`deepseek-v4-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/) — free at Alibaba Cloud Model Studio (DashScope, international)
+- [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) — free at opencode, Freebuff, AMD Radeon Cloud Token Factory and WorkBuddy (Tencent) (until 2026-12-31)
 - [`deepseek-v3.2`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v3.2/) — free at Kiro
 - [`deepseek-v4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/) — free at Alibaba Cloud Model Studio (DashScope, international), BazaarLink, AtomCode and FreeInference (Harvard SEAS)
+- [`deepseek-v4-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/) — free at Alibaba Cloud Model Studio (DashScope, international)
+- [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) — free at Alibaba Cloud Model Studio (DashScope, international), Token Harbor and BeatAPI (free models)
 
 ---
 

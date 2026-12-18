@@ -452,6 +452,11 @@ class UsageQuota(BaseModel):
             ) and phrase.casefold().endswith(' input'):
                 # In "N input and M output tokens", both counts share the noun.
                 unit_phrase += ' tokens'
+            # ScoutCode model cards, 2026-12-18: "15 requests a minute, 400 a day".
+            if (self.unit == 'requests' and self.period == 'day'
+                    and re.fullmatch(r'[\d,]+ a day', phrase, re.I)
+                    and re.search(r'\b[\d,]+ requests a minute, ' + re.escape(phrase) + r'\b', self.quote, re.I)):
+                unit_phrase += ' requests'
             if not re.search(units, unit_phrase, re.I) or (periods and not re.search(periods, period_evidence, re.I)):
                 raise ValueError('quota unit and period need evidence in their source quote')
         if (self.amount is None or self.period is None or self.state or self.scope in ('unspecified','disputed')) and self.reviewed_on is None:

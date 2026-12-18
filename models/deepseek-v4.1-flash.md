@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'deepseek-v4.1-flash free: 5 providers, limits and ids, provider probes 2026-12-17'
-description: deepseek-v4.1-flash is served free by opencode, Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath) and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'deepseek-v4.1-flash free: 3 providers, limits and ids, provider probes 2026-12-17'
+description: deepseek-v4.1-flash is served free by Alibaba Cloud Model Studio (DashScope, international), Token Harbor and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4.1-flash/
 last_modified_at: 2026-12-18
 crumb: deepseek-v4.1-flash
@@ -11,30 +11,11 @@ crumb: deepseek-v4.1-flash
 
 # Where deepseek-v4.1-flash is free
 
-**5 rows on the list serve `deepseek-v4.1-flash` free:** opencode, Alibaba Cloud Model Studio (DashScope, international), Token Harbor, Zro (MoonMath) and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week. It measures **strong**: within 25 points of the top of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/deepseek-v4-1-flash).
+**3 rows on the list serve `deepseek-v4.1-flash` free:** Alibaba Cloud Model Studio (DashScope, international), Token Harbor and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## Who serves it free
-
-### [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)
-
-🤖 Coding agents & CLIs · no card · last probe 2026-12-17 · listed since 2026-10-29
-
-Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Free model usage: Usage allowance: amount not published (period not published); scope not published
-
-Use `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA offers are trial-only and exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free has its own daily request limit, excludes training and allows abuse review. Hy4 flash Free states zero retention and no training.
-
-</details>
-
-- No API endpoint to paste: this row is a tool you install or sign in to.
-- In opencode's own model list: `DeepSeek V4.1 Flash 1214 Free`
-- What you send may be used to train or improve models ([the vendor's words](https://opencode.ai/v2/docs/console/models/)).
 
 ### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
 
@@ -73,7 +54,7 @@ Free accounts: 60 requests/minute; 1,800 requests/hour per account
 
 Free accounts: 100 requests/minute; 3,000 requests/hour per IP
 
-Enable explicit :free routes in the dashboard before calling them; the rotating model set is listed under Free. The dashboard shows usage as a percentage. Exhausted free routes stop instead of charging the wallet. Request-rate caps apply to Free accounts across models and API keys. "There is no limit on concurrent requests, on any plan." "Free accounts: up to 4 MB (4,000,000 bytes)." Oversized requests return `413 request_too_large`. Permanent free routes require data sharing: staff and third-party AI tools may analyze retained prompts and responses for diagnostics and model or product improvement. Token Harbor says it does not train models itself; upstream providers may train under their own terms. Limited-time campaigns may expressly use the paid-route data policy instead. The operator is Token Harbor PTE. LTD., Singapore.
+Enable explicit :free routes in the dashboard before calling them; the rotating model set is listed under Free. The dashboard shows usage as a percentage. Exhausted free routes stop instead of charging the wallet. Request-rate caps apply to Free accounts across models and API keys. "There is no limit on concurrent requests, on any plan." "Free accounts: up to 4 MB (4,000,000 bytes)." Oversized requests return `413 request_too_large`. Permanent free routes require data sharing: staff and third-party AI tools may analyze retained prompts and responses for diagnostics and model or product improvement. Token Harbor says it does not train models itself; upstream providers may train under their own terms. Limited-time campaigns may expressly use the paid-route data policy instead. The operator is Token Harbor PTE. LTD., Singapore. The free Flash ID does not specify a dated release.
 
 </details>
 
@@ -83,20 +64,6 @@ Enable explicit :free routes in the dashboard before calling them; the rotating 
 - Codex CLI: [`configs/codex/token-harbor.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/token-harbor.config.toml) — copy it to `~/.codex/`, then `codex -p token-harbor`; set up on the lane by the vendor's own page, <https://tokenharbor.ai/docs/integrations/codex>: "Point OpenAI Codex at Token Harbor manually"
 - Callable ids: `deepseek-v4.1-flash:free`
 - What you send may be used to train or improve models ([the vendor's words](https://tokenharbor.ai/terms)).
-
-### [Zro (MoonMath)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zro/)
-
-🔌 LLM APIs with free tier · no card · last probe 2026-12-17 · listed since 2026-11-15
-
-OpenAI-compatible inference for coding agents from MoonMath, with a recurring Free plan on selected Flash models
-
-- Limits, in the vendor's words: Free plan: Daily usage allowance: amount not published; scope not published
-
-Reset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage packs. Free allowance requests may have content and logs retained. The Terms exclude requests paid by a plan or usage pack from request-body retention, including paid requests made on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Account, billing and operational metadata are retained, and inference providers follow their own operational logging terms. Optional agent tools have separate prices.
-- Base URL: `https://zro.moonmath.ai/v1`
-- Key: `ZRO_API_KEY` — get one at <https://zro.moonmath.ai/get-started?plan=free>
-- Callable ids: `deepseek-v4.1-flash`
-- Training policy not established ([the vendor's words](https://zro.moonmath.ai/terms)).
 
 ### [BeatAPI (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/)
 
@@ -121,6 +88,8 @@ Free calls are counted separately from paid rate limits, but can also be refused
 
 ## Rows that listed it before
 
+- [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) — listed 2026-10-29 to 2026-12-18
+- [Zro (MoonMath)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zro/) — listed 2026-11-15 to 2026-12-18
 - [OrcaRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/orcarouter/) — listed 2026-11-22 to 2026-12-17
 - [Logfare (Standard models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/logfare/) — listed 2026-12-11 to 2026-12-17; the row itself is archived
 - [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) — listed 2026-10-12 to 2026-10-16, 2026-12-14 to 2026-12-14
@@ -132,10 +101,11 @@ Free calls are counted separately from paid rate limits, but can also be refused
 
 ## Related models
 
-- [`deepseek-v4-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/) — free at Alibaba Cloud Model Studio (DashScope, international)
+- [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) — free at opencode, Freebuff, AMD Radeon Cloud Token Factory and WorkBuddy (Tencent) (until 2026-12-31)
 - [`deepseek-v3.2`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v3.2/) — free at Kiro
 - [`deepseek-v4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/) — free at Alibaba Cloud Model Studio (DashScope, international), BazaarLink, AtomCode and FreeInference (Harvard SEAS)
-- [`deepseek-v4.1-flash-1017`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1017/) — free at Freebuff and AMD Radeon Cloud Token Factory
+- [`deepseek-v4-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/) — free at Alibaba Cloud Model Studio (DashScope, international)
+- [`deepseek-v4.1-flash-1017`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1017/) — free at TokenRouter
 
 ---
 

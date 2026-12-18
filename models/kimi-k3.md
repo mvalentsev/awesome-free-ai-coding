@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'kimi-k3 free: no current listing, last listed 2026-12-17'
-description: No row currently lists kimi-k3 under Free models. The list carried it at AIHubMix (free models), NVIDIA NIM (build.nvidia.com), Sail Research and TokenRouter (PaleBlueDot) until 2026-12-17. Each row's page gives its current offer.
+description: No row currently lists kimi-k3 under Free models. The list carried it at AIHubMix (free models), NVIDIA NIM (build.nvidia.com), Sail Research and TokenRouter until 2026-12-17. Each row's page gives its current offer.
 permalink: /models/kimi-k3/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: kimi-k3
 ---
 
@@ -11,7 +11,7 @@ crumb: kimi-k3
 
 # kimi-k3: no current free listing
 
-**No row currently lists `kimi-k3` under Free models.** The list carried it at AIHubMix (free models), NVIDIA NIM (build.nvidia.com), Sail Research and TokenRouter (PaleBlueDot) until 2026-12-17. Each row's page says what it offers now.
+**No row currently lists `kimi-k3` under Free models.** The list carried it at AIHubMix (free models), NVIDIA NIM (build.nvidia.com), Sail Research and TokenRouter until 2026-12-17. Each row's page says what it offers now.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -20,7 +20,7 @@ crumb: kimi-k3
 - [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/) — listed 2026-09-16 to 2026-12-17
 - [NVIDIA NIM (build.nvidia.com)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/) — listed 2026-09-22 to 2026-10-15
 - [Sail Research](https://mvalentsev.github.io/awesome-free-ai-coding/providers/sail-research/) — listed 2026-09-21 to 2026-09-25
-- [TokenRouter (PaleBlueDot)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/) — listed 2026-08-05 to 2026-08-14
+- [TokenRouter](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/) — listed 2026-08-05 to 2026-08-14
 
 ---
 

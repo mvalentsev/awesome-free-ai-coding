@@ -60,7 +60,7 @@
       "Crush + Charm Hyper",
       "Vercel AI Gateway",
       "BazaarLink",
-      "TokenRouter (PaleBlueDot)",
+      "TokenRouter",
       "SambaNova Cloud",
       "Routeway",
       "Requesty",
@@ -80,7 +80,7 @@
       "MegaNova",
       "LLMTR",
       "Qodo",
-      "WorkBuddy Code (Tencent)",
+      "WorkBuddy (Tencent)",
       "FreeInference (Harvard SEAS)",
       "OpenTyphoon (SCB 10X)",
       "IBM watsonx.ai (Lite plan)",
@@ -186,7 +186,8 @@
       "TheGitAI",
       "AetherComputee",
       "MySpec",
-      "Freepi"
+      "Freepi",
+      "ScoutCode"
     ],
     "sections": [
       {
@@ -376,27 +377,27 @@
           "aa_model": "nemotron-3-5-super-vl"
         },
         {
-          "family": "nemotron-3-ultra",
-          "aa_model": "nvidia-nemotron-3-ultra-550b-a55b"
-        },
-        {
-          "family": "nemotron-3.5-lightning",
-          "aa_model": "nemotron-3-5-lightning"
-        },
-        {
-          "family": "gemma-4-31b",
-          "aa_model": "gemma-4-31b"
+          "family": "flint-v1.1"
         },
         {
           "family": "gemma-4-26b-a4b",
           "aa_model": "gemma-4-26b-a4b"
         },
         {
-          "family": "flint-v1.1"
+          "family": "gemma-4-31b",
+          "aa_model": "gemma-4-31b"
         },
         {
           "family": "nemotron-3-nano-omni",
           "aa_model": "nemotron-3-nano-omni-30b-a3b"
+        },
+        {
+          "family": "nemotron-3-ultra",
+          "aa_model": "nvidia-nemotron-3-ultra-550b-a55b"
+        },
+        {
+          "family": "nemotron-3.5-lightning",
+          "aa_model": "nemotron-3-5-lightning"
         }
       ],
       "api": {
@@ -560,10 +561,6 @@
       "free_part": "models",
       "models": [
         {
-          "family": "gemini-3.5-flash-lite",
-          "aa_model": "gemini-3-5-flash-lite"
-        },
-        {
           "family": "gemini-2.5-flash-lite",
           "aa_auto": false
         },
@@ -574,6 +571,10 @@
         {
           "family": "gemini-3.1-flash-lite",
           "aa_model": "gemini-3-1-flash-lite-preview"
+        },
+        {
+          "family": "gemini-3.5-flash-lite",
+          "aa_model": "gemini-3-5-flash-lite"
         },
         {
           "family": "gemini-3.6-flash",
@@ -1094,12 +1095,12 @@
       "free_part": "models",
       "models": [
         {
-          "family": "gpt-oss-120b",
-          "aa_model": "gpt-oss-120b"
-        },
-        {
           "family": "gpt-oss-20b",
           "aa_model": "gpt-oss-20b"
+        },
+        {
+          "family": "gpt-oss-120b",
+          "aa_model": "gpt-oss-120b"
         },
         {
           "family": "qwen3.8-27b",
@@ -1553,7 +1554,7 @@
       ],
       "card_required": false,
       "offering": "Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK",
-      "limits": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nUse `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA offers are trial-only and exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free has its own daily request limit, excludes training and allows abuse review. Hy4 flash Free states zero retention and no training.",
+      "limits": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nUse `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA offers are trial-only and exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free has its own daily request limit, excludes training and allows abuse review. Hy4 flash Free and DeepSeek Flash Free state zero retention and no training.",
       "quotas": [
         {
           "unit": "usage",
@@ -1569,24 +1570,15 @@
       "free_part": "models",
       "models": [
         {
-          "family": "deepseek-v4.1-flash",
+          "family": "deepseek-v4.1-flash-1214",
           "table_name": "DeepSeek V4.1 Flash 1214 Free",
           "tier": "strong",
           "aa_model": "deepseek-v4-1-flash"
         },
         {
-          "family": "mimo-v2.6-flash",
-          "aa_model": "mimo-v2-6-flash"
-        },
-        {
           "family": "nemotron-3.5-super-vl-120b-a12b",
           "table_name": "Nemotron 3.5 Super VL Free",
           "aa_model": "nemotron-3-5-super-vl"
-        },
-        {
-          "family": "nemotron-3.5-lightning",
-          "table_name": "Nemotron 3.5 Lightning Free",
-          "aa_model": "nemotron-3-5-lightning"
         },
         {
           "family": "big-pickle",
@@ -1596,6 +1588,15 @@
           "family": "hy4-flash",
           "table_name": "Hy4 flash Free",
           "aa_auto": false
+        },
+        {
+          "family": "mimo-v2.6-flash",
+          "aa_model": "mimo-v2-6-flash"
+        },
+        {
+          "family": "nemotron-3.5-lightning",
+          "table_name": "Nemotron 3.5 Lightning Free",
+          "aa_model": "nemotron-3-5-lightning"
         },
         {
           "family": "subq-savant-1.4",
@@ -1688,21 +1689,21 @@
           "big-pickle",
           "nemotron-3.5-lightning",
           "mimo-v2.6-flash",
-          "deepseek-v4.1-flash",
+          "deepseek-v4.1-flash-1214",
           "nemotron-3.5-super-vl-120b-a12b",
           "hy4-flash",
           "subq-savant-1.4"
         ],
         "ids": [],
         "what": "Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK",
-        "limits": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nUse `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA offers are trial-only and exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free has its own daily request limit, excludes training and allows abuse review. Hy4 flash Free states zero retention and no training.",
+        "limits": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nUse `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA offers are trial-only and exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free has its own daily request limit, excludes training and allows abuse review. Hy4 flash Free and DeepSeek Flash Free state zero retention and no training.",
         "why": "",
         "access": "",
         "modelAccess": {
           "big-pickle": "",
           "nemotron-3.5-lightning": "",
           "mimo-v2.6-flash": "",
-          "deepseek-v4.1-flash": "",
+          "deepseek-v4.1-flash-1214": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
           "hy4-flash": "",
           "subq-savant-1.4": ""
@@ -1748,19 +1749,19 @@
           "aa_model": "nemotron-3-5-super-vl"
         },
         {
+          "family": "flint-v1.1"
+        },
+        {
+          "family": "nemotron-3-nano-omni",
+          "aa_model": "nemotron-3-nano-omni-30b-a3b"
+        },
+        {
           "family": "nemotron-3-ultra",
           "aa_model": "nvidia-nemotron-3-ultra-550b-a55b"
         },
         {
           "family": "nemotron-3.5-lightning",
           "aa_model": "nemotron-3-5-lightning"
-        },
-        {
-          "family": "flint-v1.1"
-        },
-        {
-          "family": "nemotron-3-nano-omni",
-          "aa_model": "nemotron-3-nano-omni-30b-a3b"
         }
       ],
       "api": {
@@ -3271,10 +3272,6 @@
       "free_part": "models",
       "models": [
         {
-          "family": "minimax-m3.1-flash",
-          "aa_model": "minimax-m3-1-flash"
-        },
-        {
           "family": "glm-5.3-flash",
           "aa_model": "glm-5-3-flash"
         },
@@ -3283,22 +3280,26 @@
           "aa_model": "nemotron-3-5-super-vl"
         },
         {
-          "family": "nemotron-3-ultra",
-          "aa_model": "nvidia-nemotron-3-ultra-550b-a55b"
-        },
-        {
-          "family": "nemotron-3.5-lightning",
-          "aa_model": "nemotron-3-5-lightning"
-        },
-        {
           "family": "laguna-xs-2.1"
+        },
+        {
+          "family": "minimax-m3.1-flash",
+          "aa_model": "minimax-m3-1-flash"
         },
         {
           "family": "nemotron-3-nano-omni",
           "aa_model": "nemotron-3-nano-omni-30b-a3b"
         },
         {
+          "family": "nemotron-3-ultra",
+          "aa_model": "nvidia-nemotron-3-ultra-550b-a55b"
+        },
+        {
           "family": "nemotron-3.5-bolt-e4b"
+        },
+        {
+          "family": "nemotron-3.5-lightning",
+          "aa_model": "nemotron-3-5-lightning"
         },
         {
           "family": "step-5-preview-600b-a27b",
@@ -3861,21 +3862,16 @@
       "free_part": "models",
       "models": [
         {
-          "family": "deepseek-v4.1-flash",
-          "tier": "strong",
-          "aa_model": "deepseek-v4-1-flash"
-        },
-        {
-          "family": "qwen3.8-flash",
-          "aa_model": "qwen3-8-flash-next"
+          "family": "deepseek-v4-flash",
+          "aa_model": "deepseek-v4-flash"
         },
         {
           "family": "deepseek-v4-pro",
-          "aa_model": "deepseek-v4-pro"
+          "aa_auto": false
         },
         {
-          "family": "deepseek-v4-flash",
-          "aa_model": "deepseek-v4-flash"
+          "family": "deepseek-v4.1-flash",
+          "aa_auto": false
         },
         {
           "family": "glm-5.1",
@@ -3950,6 +3946,10 @@
         {
           "family": "qwen3.8-27b",
           "aa_model": "qwen3-8-27b"
+        },
+        {
+          "family": "qwen3.8-flash",
+          "aa_model": "qwen3-8-flash-next"
         },
         {
           "family": "qwen3.8-max",
@@ -4138,8 +4138,7 @@
           "id": "api-free-tier"
         },
         "flags": [
-          "nocard",
-          "strong"
+          "nocard"
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/"
@@ -4264,17 +4263,20 @@
         "https://api.experientiallabs.ai/api/models/clef-flash",
         "https://api.experientiallabs.ai/api/models/gpt-6-astra",
         "https://api.experientiallabs.ai/api/models/claude-fable-5.1",
-        "https://docs.experientiallabs.ai/kb/free-models"
+        "https://docs.experientiallabs.ai/kb/free-models",
+        "https://docs.experientiallabs.ai/kb/credits-and-billing",
+        "https://platform.experientiallabs.ai/models/deepseek-flash-latest",
+        "https://api.experientiallabs.ai/api/models/deepseek-v4.1-flash-1214-uncensored"
       ],
       "card_required": true,
       "access": {
-        "source": "https://www.experientiallabs.ai/pricing",
+        "source": "https://docs.experientiallabs.ai/kb/credits-and-billing",
         "initial_payment_usd": 1.0,
-        "initial_payment_quote": "We verify your card with a $1 hold.",
+        "initial_payment_quote": "Verification costs $1: either a temporary hold that is released, or a charge credited to your balance.",
         "payment_kind": "card verification"
       },
       "offering": "Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits",
-      "limits": "Free core models: 10 requests/minute; 250,000 input tokens/minute per organization per model\n\nFree core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC\n\nPricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free core pool. Clef uses a decision API. The card hold is released. The Free models guide also includes payment-verified organizations. Free prompt and response storage cannot be disabled.",
+      "limits": "Free core models: 10 requests/minute; 250,000 input tokens/minute per organization per model\n\nFree core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC\n\nThe plan model is DeepSeek Flash Latest. Its card names 1214 while Pricing still lists 1017. Check the version and allowance before use. Clef uses a decision API. Verification can be a temporary hold or a charge credited to your balance. A settled purchase also verifies the organization. Free prompt and response storage cannot be disabled.",
       "quotas": [
         {
           "amount": 10.0,
@@ -4315,8 +4317,8 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [],
-        "no_ids": "The documented core routes can draw on credits after the allowance. The provider lists available free promotion IDs in your organization's authenticated model catalog.",
-        "note": "Use the exact :free ID for a launch promotion. Requests stop when its allowance runs out."
+        "no_ids": "The available free-only IDs depend on your organization and active promotions.",
+        "note": "Core requests can spend credits after the free allowance. Use an exact :free ID from your organization’s catalog for a promotion that stops at its limit."
       },
       "border": {
         "left_out": [],
@@ -4348,7 +4350,7 @@
         "models": [],
         "ids": [],
         "what": "Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits",
-        "limits": "Free core models: 10 requests/minute; 250,000 input tokens/minute per organization per model\n\nFree core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC\n\nPricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free core pool. Clef uses a decision API. The card hold is released. The Free models guide also includes payment-verified organizations. Free prompt and response storage cannot be disabled.",
+        "limits": "Free core models: 10 requests/minute; 250,000 input tokens/minute per organization per model\n\nFree core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC\n\nThe plan model is DeepSeek Flash Latest. Its card names 1214 while Pricing still lists 1017. Check the version and allowance before use. Clef uses a decision API. Verification can be a temporary hold or a charge credited to your balance. A settled purchase also verifies the organization. Free prompt and response storage cannot be disabled.",
         "why": "",
         "access": "requires $1 card verification",
         "modelAccess": {},
@@ -4989,10 +4991,6 @@
       "free_part": "models",
       "models": [
         {
-          "family": "nemotron-3.5-lightning",
-          "aa_model": "nemotron-3-5-lightning"
-        },
-        {
           "family": "arrow-2.5",
           "aa_auto": false
         },
@@ -5001,6 +4999,10 @@
         },
         {
           "family": "flint-v1.1"
+        },
+        {
+          "family": "nemotron-3.5-lightning",
+          "aa_model": "nemotron-3-5-lightning"
         }
       ],
       "api": {
@@ -5247,12 +5249,12 @@
       "free_part": "models",
       "models": [
         {
-          "family": "nemotron-3.5-lightning",
-          "aa_model": "nemotron-3-5-lightning"
-        },
-        {
           "family": "deepseek-v4-flash",
           "aa_model": "deepseek-v4-flash"
+        },
+        {
+          "family": "nemotron-3.5-lightning",
+          "aa_model": "nemotron-3-5-lightning"
         },
         {
           "family": "qwen3.7-flash",
@@ -5342,29 +5344,35 @@
     },
     {
       "id": "tokenrouter",
-      "name": "TokenRouter (PaleBlueDot)",
+      "name": "TokenRouter",
       "category": "aggregator",
       "url": "https://www.tokenrouter.com",
       "source_urls": [
-        "https://api.tokenrouter.com/api/pricing"
+        "https://api.tokenrouter.com/api/pricing",
+        "https://www.tokenrouter.com/docs/terms-of-use/",
+        "https://www.tokenrouter.com/docs/rate-limits-concurrency/"
       ],
       "card_required": false,
-      "offering": "OpenAI-compatible gateway with a zero-priced free-model route in its default group beside metered models",
-      "limits": "Free route: Usage allowance: amount not published (period not published) per account\n\nThe free route belongs to the default group. Other catalog routes are metered, apart from unmarked zero-priced stealth routes. No numerical free request or token budget is published.",
+      "offering": "OpenAI-compatible gateway with zero-priced models in the default group alongside metered models",
+      "limits": "Free routes: Usage allowance: amount not published (period not published) per account\n\nUse the exact free IDs. Concurrency depends on account balance. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”",
       "quotas": [
         {
           "unit": "usage",
           "scope": "account",
-          "label": "Free route",
+          "label": "Free routes",
           "source": "https://api.tokenrouter.com/api/pricing",
           "quote": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-          "reviewed_on": "2026-11-12",
+          "reviewed_on": "2026-12-18",
           "amount": null,
           "period": null
         }
       ],
       "free_part": "models",
       "models": [
+        {
+          "family": "deepseek-v4.1-flash-1017",
+          "aa_model": "deepseek-v4-1-flash-1017"
+        },
         {
           "family": "nemotron-3-nano-omni",
           "aa_model": "nemotron-3-nano-omni-30b-a3b"
@@ -5376,13 +5384,24 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "deepseek/deepseek-v4.1-flash-1214-free",
+          "deepseek/deepseek-v4.1-flash-1017-free",
+          "z-ai/glm-5.3-flash-free"
         ],
-        "ignored_ids": [
-          "stealth/union-alpha",
-          "stealth/ox-alpha"
+        "free_since": [
+          {
+            "id": "deepseek/deepseek-v4.1-flash-1214-free",
+            "on": "2026-12-17",
+            "source": "https://api.tokenrouter.com/api/pricing"
+          },
+          {
+            "id": "z-ai/glm-5.3-flash-free",
+            "on": "2026-12-17",
+            "source": "https://api.tokenrouter.com/api/pricing"
+          }
         ],
-        "note": "Use the zero-priced free-model ID in the default group. PaleBlueDot AI runs tokenrouter.com; similarly named gateways on other TLDs are separate services and their keys do not work here."
+        "note": "Create a key at tokenrouter.com and select a listed free ID. Similar names on other domains refer to separate services."
       },
       "border": {
         "left_out": [
@@ -5393,7 +5412,7 @@
           "RU",
           "SY"
         ],
-        "on": "2026-09-26",
+        "on": "2026-12-18",
         "source": "https://www.tokenrouter.com/docs/conditions-of-use/",
         "quote": "for or on behalf of parties located in, headquartered in, or having a parent company headquartered in Russia, Belarus, Iran, North Korea, Cuba, or the occupied regions of Ukraine",
         "read": "page",
@@ -5425,19 +5444,24 @@
       "no_account": false,
       "archived": false,
       "search": {
-        "name": "TokenRouter (PaleBlueDot)",
+        "name": "TokenRouter",
         "models": [
-          "nemotron-3-nano-omni"
+          "nemotron-3-nano-omni",
+          "deepseek-v4.1-flash-1017"
         ],
         "ids": [
-          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "deepseek/deepseek-v4.1-flash-1214-free",
+          "deepseek/deepseek-v4.1-flash-1017-free",
+          "z-ai/glm-5.3-flash-free"
         ],
-        "what": "OpenAI-compatible gateway with a zero-priced free-model route in its default group beside metered models",
-        "limits": "Free route: Usage allowance: amount not published (period not published) per account\n\nThe free route belongs to the default group. Other catalog routes are metered, apart from unmarked zero-priced stealth routes. No numerical free request or token budget is published.",
+        "what": "OpenAI-compatible gateway with zero-priced models in the default group alongside metered models",
+        "limits": "Free routes: Usage allowance: amount not published (period not published) per account\n\nUse the exact free IDs. Concurrency depends on account balance. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”",
         "why": "",
         "access": "",
         "modelAccess": {
-          "nemotron-3-nano-omni": ""
+          "nemotron-3-nano-omni": "",
+          "deepseek-v4.1-flash-1017": ""
         },
         "section": {
           "id": "aggregator"
@@ -5693,20 +5717,20 @@
       "free_part": "models",
       "models": [
         {
-          "family": "nemotron-3-ultra",
-          "aa_model": "nvidia-nemotron-3-ultra-550b-a55b"
-        },
-        {
-          "family": "nemotron-3.5-lightning",
-          "aa_model": "nemotron-3-5-lightning"
-        },
-        {
           "family": "gemma-4-31b",
           "aa_model": "gemma-4-31b"
         },
         {
           "family": "nemotron-3-nano-omni",
           "aa_model": "nemotron-3-nano-omni-30b-a3b"
+        },
+        {
+          "family": "nemotron-3-ultra",
+          "aa_model": "nvidia-nemotron-3-ultra-550b-a55b"
+        },
+        {
+          "family": "nemotron-3.5-lightning",
+          "aa_model": "nemotron-3-5-lightning"
         }
       ],
       "api": {
@@ -6880,26 +6904,6 @@
           "aa_model": "glm-5-3-flash"
         },
         {
-          "family": "mimo-v2.6-flash",
-          "aa_model": "mimo-v2-6-flash"
-        },
-        {
-          "family": "nemotron-3-ultra",
-          "aa_model": "nvidia-nemotron-3-ultra-550b-a55b"
-        },
-        {
-          "family": "nemotron-3.5-lightning",
-          "aa_model": "nemotron-3-5-lightning"
-        },
-        {
-          "family": "gemma-4-31b",
-          "aa_model": "gemma-4-31b"
-        },
-        {
-          "family": "gemma-4-26b-a4b",
-          "aa_model": "gemma-4-26b-a4b"
-        },
-        {
           "family": "north-mini-code",
           "aa_model": "north-mini-code"
         },
@@ -6918,6 +6922,14 @@
         },
         {
           "family": "flint-v1.1"
+        },
+        {
+          "family": "gemma-4-26b-a4b",
+          "aa_model": "gemma-4-26b-a4b"
+        },
+        {
+          "family": "gemma-4-31b",
+          "aa_model": "gemma-4-31b"
         },
         {
           "family": "glm-4.6",
@@ -6959,6 +6971,10 @@
           "aa_model": "mimo-v2-flash"
         },
         {
+          "family": "mimo-v2.6-flash",
+          "aa_model": "mimo-v2-6-flash"
+        },
+        {
           "family": "minimax-m2",
           "aa_model": "minimax-m2"
         },
@@ -6981,6 +6997,14 @@
         {
           "family": "nemotron-3-nano-omni",
           "aa_model": "nemotron-3-nano-omni-30b-a3b"
+        },
+        {
+          "family": "nemotron-3-ultra",
+          "aa_model": "nvidia-nemotron-3-ultra-550b-a55b"
+        },
+        {
+          "family": "nemotron-3.5-lightning",
+          "aa_model": "nemotron-3-5-lightning"
         },
         {
           "family": "nemotron-3.5-super-vl-120b-a12b"
@@ -7995,20 +8019,12 @@
       "free_part": "models",
       "models": [
         {
-          "family": "gemma-4-31b",
-          "aa_model": "gemma-4-31b"
-        },
-        {
-          "family": "mistral-small-4",
-          "aa_model": "mistral-small-4"
-        },
-        {
-          "family": "gpt-oss-120b",
-          "aa_model": "gpt-oss-120b"
-        },
-        {
           "family": "apertus-70b",
           "aa_model": "apertus-70b-instruct"
+        },
+        {
+          "family": "gemma-4-31b",
+          "aa_model": "gemma-4-31b"
         },
         {
           "family": "glm-5.2",
@@ -8017,6 +8033,14 @@
         {
           "family": "gpt-oss-20b",
           "aa_model": "gpt-oss-20b"
+        },
+        {
+          "family": "gpt-oss-120b",
+          "aa_model": "gpt-oss-120b"
+        },
+        {
+          "family": "mistral-small-4",
+          "aa_model": "mistral-small-4"
         },
         {
           "family": "qwen3.5-9b",
@@ -8151,16 +8175,16 @@
       "free_part": "models",
       "models": [
         {
-          "family": "mimo-v2.6-flash",
-          "aa_model": "mimo-v2-6-flash"
-        },
-        {
           "family": "beam-1.0",
           "aa_auto": false
         },
         {
-          "family": "deepseek-v4.1-flash-1017",
-          "aa_model": "deepseek-v4-1-flash-1017"
+          "family": "deepseek-v4.1-flash-1214",
+          "aa_auto": false
+        },
+        {
+          "family": "mimo-v2.6-flash",
+          "aa_model": "mimo-v2-6-flash"
         },
         {
           "family": "nemotron-3.5-lightning",
@@ -8307,8 +8331,8 @@
           {
             "name": "DeepSeek V4.1 Flash",
             "model": {
-              "family": "deepseek-v4.1-flash-1017",
-              "aa_model": "deepseek-v4-1-flash-1017"
+              "family": "deepseek-v4.1-flash-1214",
+              "aa_auto": false
             },
             "hours": 15,
             "limited": true,
@@ -8520,7 +8544,7 @@
           "solar-pro-4",
           "solar-mini-4.5",
           "mimo-v2.6-flash",
-          "deepseek-v4.1-flash-1017",
+          "deepseek-v4.1-flash-1214",
           "beam-1.0",
           "nemotron-3.5-lightning"
         ],
@@ -8533,7 +8557,7 @@
           "solar-pro-4": "Unmetered offer",
           "solar-mini-4.5": "Unmetered offer",
           "mimo-v2.6-flash": "MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it.",
-          "deepseek-v4.1-flash-1017": "",
+          "deepseek-v4.1-flash-1214": "",
           "beam-1.0": "Unmetered offer",
           "nemotron-3.5-lightning": "Unmetered offer"
         },
@@ -8550,7 +8574,7 @@
           "solar-pro-4": "Unmetered offer",
           "solar-mini-4.5": "Unmetered offer",
           "mimo-v2.6-flash": "MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it.",
-          "deepseek-v4.1-flash-1017": "",
+          "deepseek-v4.1-flash-1214": "",
           "beam-1.0": "Unmetered offer",
           "nemotron-3.5-lightning": "Unmetered offer"
         },
@@ -9723,17 +9747,25 @@
     },
     {
       "id": "codebuddy",
-      "name": "WorkBuddy Code (Tencent)",
+      "name": "WorkBuddy (Tencent)",
       "category": "agent-cli",
-      "url": "https://www.codebuddy.ai",
+      "url": "https://www.workbuddy.ai/",
       "source_urls": [
         "https://www.workbuddy.ai/docs/ide/Account/Subscription",
         "https://www.workbuddy.ai/docs/workbuddy/check-in-credits",
-        "https://www.workbuddy.ai/document/term"
+        "https://www.workbuddy.ai/document/term",
+        "https://www.workbuddy.ai/docs/ide/Account/pricing",
+        "https://x.com/WorkBuddy_AI/status/2132550219271479469",
+        "https://x.com/WorkBuddy_AI/status/2132724791874637946"
       ],
       "card_required": false,
-      "offering": "Tencent's coding agent, previously CodeBuddy, with recurring Free plan credits and optional desktop check-in rewards",
-      "limits": "Base Free plan: 100 credits/month per account. Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over.\n\nDesktop check-in: 25 credits/day per account\n\nSignup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.\n\nFree includes a subset of models and automatic model selection. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn additional rewards on monthly milestones. Rewards are tied to the calendar month. Users must be at least 18. A 2026-09-25 DNS measurement found the international site, login and extension endpoint unavailable from US, Indian and Russian networks.",
+      "remaining_free": {
+        "source": "https://www.workbuddy.ai/docs/ide/Account/Subscription",
+        "quote": "When a paid plan expires, your account moves to Free automatically, the 100 Credits are granted monthly as usual, and check-in Credits follow the Free rates.",
+        "free_part": "sum"
+      },
+      "offering": "Tencent’s WorkBuddy desktop agent and WorkBuddy Code (formerly CodeBuddy), with Free plan credits and optional desktop check-in rewards",
+      "limits": "Base Free plan: 100 credits/month per account. Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over.\n\nDesktop check-in: 25 credits/day per account\n\nSignup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.\n\nSelect DeepSeek Flash in the international WorkBuddy desktop app and check its free label before sending. WorkBuddy Code Free includes a subset of models and automatic model selection. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn additional rewards on monthly milestones. Rewards are tied to the calendar month. Users must be at least 18.",
       "quotas": [
         {
           "amount": 100.0,
@@ -9803,26 +9835,37 @@
           "quote": "New users receive 250 Credits on sign-up."
         }
       ],
-      "free_part": "sum",
-      "models": [],
+      "free_part": "models",
+      "models": [
+        {
+          "family": "deepseek-v4.1-flash-1214",
+          "aa_auto": false
+        }
+      ],
+      "model_access": {
+        "deepseek-v4.1-flash-1214": {
+          "source": "https://x.com/WorkBuddy_AI/status/2132550219271479469",
+          "until": "2026-12-31",
+          "quote": "DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy, and FREE through the end of December!",
+          "deadline_quote": "FREE through the end of December!"
+        }
+      },
       "border": {
         "left_out": [
           "IN",
-          "RU",
-          "US"
+          "RU"
         ],
-        "on": "2026-09-26",
-        "source": "https://dns.google/resolve?name=www.codebuddy.ai&type=A",
+        "on": "2026-12-18",
+        "source": "https://dns.google/resolve?name=www.workbuddy.ai&type=A",
         "quote": "",
         "read": "dns",
         "also_named": []
       },
       "probe": {
         "type": "page-keywords",
-        "endpoint": "https://www.workbuddy.ai/docs/ide/Account/pricing",
+        "endpoint": "https://x.com/WorkBuddy_AI/status/2132550219271479469",
         "keywords": [
-          "Individual Plans",
-          "Some models (GPT, Gemini and Grok series not available)"
+          "DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -9836,20 +9879,31 @@
       "no_account": false,
       "archived": false,
       "search": {
-        "name": "WorkBuddy Code (Tencent)",
-        "models": [],
+        "name": "WorkBuddy (Tencent)",
+        "models": [
+          "deepseek-v4.1-flash-1214"
+        ],
         "ids": [],
-        "what": "Tencent's coding agent, previously CodeBuddy, with recurring Free plan credits and optional desktop check-in rewards",
-        "limits": "Base Free plan: 100 credits/month per account. Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over.\n\nDesktop check-in: 25 credits/day per account\n\nSignup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.\n\nFree includes a subset of models and automatic model selection. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn additional rewards on monthly milestones. Rewards are tied to the calendar month. Users must be at least 18. A 2026-09-25 DNS measurement found the international site, login and extension endpoint unavailable from US, Indian and Russian networks.",
+        "what": "Tencent’s WorkBuddy desktop agent and WorkBuddy Code (formerly CodeBuddy), with Free plan credits and optional desktop check-in rewards",
+        "limits": "Base Free plan: 100 credits/month per account. Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over.\n\nDesktop check-in: 25 credits/day per account\n\nSignup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.\n\nSelect DeepSeek Flash in the international WorkBuddy desktop app and check its free label before sending. WorkBuddy Code Free includes a subset of models and automatic model selection. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn additional rewards on monthly milestones. Rewards are tied to the calendar month. Users must be at least 18.",
         "why": "",
         "access": "",
-        "modelAccess": {},
+        "modelAccess": {
+          "deepseek-v4.1-flash-1214": "until 2026-12-31"
+        },
         "section": {
           "id": "agent-cli"
         },
         "flags": [
           "nocard"
         ]
+      },
+      "access_labels": {
+        "offer": "",
+        "models": {
+          "deepseek-v4.1-flash-1214": "until 2026-12-31"
+        },
+        "ids": {}
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/"
     },
@@ -11476,11 +11530,12 @@
         "https://tokenharbor.ai/docs/integrations/claude-code",
         "https://tokenharbor.ai/docs/api/curl",
         "https://tokenharbor.ai/terms",
-        "https://tokenharbor.ai/docs/api/rate-limits"
+        "https://tokenharbor.ai/docs/api/rate-limits",
+        "https://tokenharbor.ai/models/deepseek-v4.1-flash:free"
       ],
       "card_required": false,
       "offering": "OpenAI- and Anthropic-compatible gateway with a standing $0 plan: a rotating lineup of :free ids on a value-based allowance per rolling 7-day period, no card",
-      "limits": "Free routes: Rolling 7-day list-price value allowance: amount not published per account\n\nFree accounts: 60 requests/minute; 1,800 requests/hour per account\n\nFree accounts: 100 requests/minute; 3,000 requests/hour per IP\n\nEnable explicit :free routes in the dashboard before calling them; the rotating model set is listed under Free. The dashboard shows usage as a percentage. Exhausted free routes stop instead of charging the wallet. Request-rate caps apply to Free accounts across models and API keys. \"There is no limit on concurrent requests, on any plan.\" \"Free accounts: up to 4 MB (4,000,000 bytes).\" Oversized requests return `413 request_too_large`. Permanent free routes require data sharing: staff and third-party AI tools may analyze retained prompts and responses for diagnostics and model or product improvement. Token Harbor says it does not train models itself; upstream providers may train under their own terms. Limited-time campaigns may expressly use the paid-route data policy instead. The operator is Token Harbor PTE. LTD., Singapore.",
+      "limits": "Free routes: Rolling 7-day list-price value allowance: amount not published per account\n\nFree accounts: 60 requests/minute; 1,800 requests/hour per account\n\nFree accounts: 100 requests/minute; 3,000 requests/hour per IP\n\nEnable explicit :free routes in the dashboard before calling them; the rotating model set is listed under Free. The dashboard shows usage as a percentage. Exhausted free routes stop instead of charging the wallet. Request-rate caps apply to Free accounts across models and API keys. \"There is no limit on concurrent requests, on any plan.\" \"Free accounts: up to 4 MB (4,000,000 bytes).\" Oversized requests return `413 request_too_large`. Permanent free routes require data sharing: staff and third-party AI tools may analyze retained prompts and responses for diagnostics and model or product improvement. Token Harbor says it does not train models itself; upstream providers may train under their own terms. Limited-time campaigns may expressly use the paid-route data policy instead. The operator is Token Harbor PTE. LTD., Singapore. The free Flash ID does not specify a dated release.",
       "quotas": [
         {
           "unit": "list-price value",
@@ -11491,7 +11546,7 @@
           "label": "Free routes",
           "source": "https://tokenharbor.ai/faq",
           "quote": "Your first free request starts a personal rolling 7-day period. The allowance is value-based rather than a fixed request count, because different models and requests have different costs. Your dashboard shows usage as a percentage.",
-          "reviewed_on": "2026-11-12",
+          "reviewed_on": "2026-12-18",
           "amount": null
         },
         {
@@ -11543,8 +11598,7 @@
       "models": [
         {
           "family": "deepseek-v4.1-flash",
-          "tier": "strong",
-          "aa_model": "deepseek-v4-1-flash"
+          "aa_auto": false
         },
         {
           "family": "mimo-v2.6-flash",
@@ -11619,7 +11673,7 @@
           "mimo-v2.6-flash:free"
         ],
         "what": "OpenAI- and Anthropic-compatible gateway with a standing $0 plan: a rotating lineup of :free ids on a value-based allowance per rolling 7-day period, no card",
-        "limits": "Free routes: Rolling 7-day list-price value allowance: amount not published per account\n\nFree accounts: 60 requests/minute; 1,800 requests/hour per account\n\nFree accounts: 100 requests/minute; 3,000 requests/hour per IP\n\nEnable explicit :free routes in the dashboard before calling them; the rotating model set is listed under Free. The dashboard shows usage as a percentage. Exhausted free routes stop instead of charging the wallet. Request-rate caps apply to Free accounts across models and API keys. \"There is no limit on concurrent requests, on any plan.\" \"Free accounts: up to 4 MB (4,000,000 bytes).\" Oversized requests return `413 request_too_large`. Permanent free routes require data sharing: staff and third-party AI tools may analyze retained prompts and responses for diagnostics and model or product improvement. Token Harbor says it does not train models itself; upstream providers may train under their own terms. Limited-time campaigns may expressly use the paid-route data policy instead. The operator is Token Harbor PTE. LTD., Singapore.",
+        "limits": "Free routes: Rolling 7-day list-price value allowance: amount not published per account\n\nFree accounts: 60 requests/minute; 1,800 requests/hour per account\n\nFree accounts: 100 requests/minute; 3,000 requests/hour per IP\n\nEnable explicit :free routes in the dashboard before calling them; the rotating model set is listed under Free. The dashboard shows usage as a percentage. Exhausted free routes stop instead of charging the wallet. Request-rate caps apply to Free accounts across models and API keys. \"There is no limit on concurrent requests, on any plan.\" \"Free accounts: up to 4 MB (4,000,000 bytes).\" Oversized requests return `413 request_too_large`. Permanent free routes require data sharing: staff and third-party AI tools may analyze retained prompts and responses for diagnostics and model or product improvement. Token Harbor says it does not train models itself; upstream providers may train under their own terms. Limited-time campaigns may expressly use the paid-route data policy instead. The operator is Token Harbor PTE. LTD., Singapore. The free Flash ID does not specify a dated release.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -11631,8 +11685,7 @@
         },
         "flags": [
           "nocard",
-          "claude",
-          "strong"
+          "claude"
         ]
       },
       "access_labels": {
@@ -17160,14 +17213,14 @@
           "label": "Free plan",
           "source": "https://zro.moonmath.ai/pricing",
           "quote": "Free daily usage on DeepSeek V4.1 Flash. Resets every day.",
-          "reviewed_on": "2026-12-06",
+          "reviewed_on": "2026-12-18",
           "amount": null
         }
       ],
       "free_part": "models",
       "models": [
         {
-          "family": "deepseek-v4.1-flash",
+          "family": "deepseek-v4.1-flash-0910",
           "aa_auto": false
         }
       ],
@@ -17181,9 +17234,10 @@
         ],
         "model_bindings": {
           "deepseek-v4.1-flash": {
-            "family": "deepseek-v4.1-flash",
+            "family": "deepseek-v4.1-flash-0910",
             "source": "https://zro.moonmath.ai/docs/models/deepseek-v4.1-flash",
-            "quote": "Model ID deepseek-v4.1-flash"
+            "quote": "deepseek-ai/DeepSeek-V4.1-Flash",
+            "target": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
           }
         },
         "note": "Create an account and API key for the Free plan and select the listed Flash ID. Other models and auto routing use metered rates. The vendor documents Chat Completions, Responses and Messages; these configurations use Chat Completions. Authenticated generation and Free activation have not been checked here."
@@ -17212,7 +17266,8 @@
         ],
         "free_marker": "",
         "require_zero_price": false,
-        "machinery_keywords": []
+        "machinery_keywords": [],
+        "model_name_source": "https://zro.moonmath.ai/docs/models/deepseek-v4.1-flash"
       },
       "first_seen": "2026-11-01",
       "last_verified": "2026-12-17",
@@ -17224,7 +17279,7 @@
       "search": {
         "name": "Zro (MoonMath)",
         "models": [
-          "deepseek-v4.1-flash"
+          "deepseek-v4.1-flash-0910"
         ],
         "ids": [
           "deepseek-v4.1-flash"
@@ -17234,7 +17289,7 @@
         "why": "",
         "access": "",
         "modelAccess": {
-          "deepseek-v4.1-flash": ""
+          "deepseek-v4.1-flash-0910": ""
         },
         "section": {
           "id": "api-free-tier"
@@ -19948,7 +20003,7 @@
           "aa_auto": false
         },
         {
-          "family": "deepseek-v4.1-flash-1017",
+          "family": "deepseek-v4.1-flash-1214",
           "aa_auto": false
         },
         {
@@ -20009,9 +20064,9 @@
         ],
         "model_bindings": {
           "DeepSeek-V4.1-Flash": {
-            "family": "deepseek-v4.1-flash-1017",
-            "source": "https://amd-aim.github.io/radeon-cloud-docs/models/deepseek-v4-1-flash/",
-            "quote": "The Token Factory card for this model is titled DeepSeek-V4.1-Flash-1017."
+            "family": "deepseek-v4.1-flash-1214",
+            "source": "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3ADeepSeek-V4.1-Flash",
+            "quote": "DeepSeek-V4.1-Flash-1214 served by the AMD GPU Cloud"
           },
           "DeepSeek-V4-Flash": {
             "family": "deepseek-v4-flash-0731",
@@ -20072,7 +20127,7 @@
         "name": "AMD Radeon Cloud Token Factory",
         "models": [
           "mimo-v2.6-flash",
-          "deepseek-v4.1-flash-1017",
+          "deepseek-v4.1-flash-1214",
           "deepseek-v4-flash-0731",
           "glm-5.3-flash",
           "qwen3.8-27b",
@@ -20103,7 +20158,7 @@
         "access": "",
         "modelAccess": {
           "mimo-v2.6-flash": "",
-          "deepseek-v4.1-flash-1017": "",
+          "deepseek-v4.1-flash-1214": "",
           "deepseek-v4-flash-0731": "",
           "glm-5.3-flash": "",
           "qwen3.8-27b": "",
@@ -22029,6 +22084,116 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/freepi/"
+    },
+    {
+      "id": "scoutcode",
+      "name": "ScoutCode",
+      "category": "agent-cli",
+      "url": "https://www.scoutcode.dev/",
+      "source_urls": [
+        "https://www.scoutcode.dev/models",
+        "https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214",
+        "https://www.scoutcode.dev/privacy",
+        "https://www.scoutcode.dev/terms",
+        "https://github.com/gentraxyz/scoutcode"
+      ],
+      "card_required": false,
+      "offering": "Desktop coding agent for Windows, macOS and Linux with free requests, no API key or sign-in required",
+      "limits": "Guest: 10 requests/minute per person\n\nGuest: 200 requests/day per person. The limits reset at midnight UTC.\n\nVerified: 15 requests/minute per account\n\nVerified: 400 requests/day per account. The limits reset at midnight UTC.\n\nEach agent step, including a tool call, counts as a request. Scout can silently switch models or providers and send the same files and conversation to the fallback. The selected model and the name in the response do not guarantee which model ran. Verify a free account for the higher limits. Paid models use separate credit.",
+      "quotas": [
+        {
+          "amount": 10.0,
+          "unit": "requests",
+          "period": "minute",
+          "scope": "person",
+          "label": "Guest",
+          "source": "https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214",
+          "quote": "Free without one 10 requests a minute, 200 a day",
+          "value_phrase": "10 requests a minute"
+        },
+        {
+          "amount": 200.0,
+          "unit": "requests",
+          "period": "day",
+          "scope": "person",
+          "label": "Guest",
+          "reset": "The limits reset at midnight UTC.",
+          "source": "https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214",
+          "quote": "Free without one 10 requests a minute, 200 a day",
+          "value_phrase": "200 a day"
+        },
+        {
+          "amount": 15.0,
+          "unit": "requests",
+          "period": "minute",
+          "scope": "account",
+          "label": "Verified",
+          "source": "https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214",
+          "quote": "Free with an account 15 requests a minute, 400 a day",
+          "value_phrase": "15 requests a minute"
+        },
+        {
+          "amount": 400.0,
+          "unit": "requests",
+          "period": "day",
+          "scope": "account",
+          "label": "Verified",
+          "reset": "The limits reset at midnight UTC.",
+          "source": "https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214",
+          "quote": "Free with an account 15 requests a minute, 400 a day",
+          "value_phrase": "400 a day"
+        }
+      ],
+      "free_part": "models",
+      "models": [],
+      "data_use": {
+        "trains": "yes",
+        "quote": "Some free models may log prompts or use them to improve their models",
+        "url": "https://www.scoutcode.dev/terms"
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-18",
+        "source": "https://www.scoutcode.dev/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://www.scoutcode.dev/",
+        "keywords": [
+          "The free models cost nothing per request, with no card and no trial",
+          "Each step the agent takes, tool calls included, counts as a request."
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-18",
+      "last_verified": "2026-12-18",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 44,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "ScoutCode",
+        "models": [],
+        "ids": [],
+        "what": "Desktop coding agent for Windows, macOS and Linux with free requests, no API key or sign-in required",
+        "limits": "Guest: 10 requests/minute per person\n\nGuest: 200 requests/day per person. The limits reset at midnight UTC.\n\nVerified: 15 requests/minute per account\n\nVerified: 400 requests/day per account. The limits reset at midnight UTC.\n\nEach agent step, including a tool call, counts as a request. Scout can silently switch models or providers and send the same files and conversation to the fallback. The selected model and the name in the response do not guarantee which model ran. Verify a free account for the higher limits. Paid models use separate credit.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "agent-cli"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/scoutcode/"
     }
   ],
   "countries": [
@@ -23298,6 +23463,17 @@
   },
   "models": [
     {
+      "family": "deepseek-v4.1-flash-1214",
+      "rows": [
+        "opencode",
+        "freebuff",
+        "amd-token-factory",
+        "codebuddy"
+      ],
+      "tier": "strong",
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/"
+    },
+    {
       "family": "glm-5.4",
       "rows": [
         "aihubmix",
@@ -23307,45 +23483,11 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/"
     },
     {
-      "family": "deepseek-v4.1-flash",
-      "rows": [
-        "opencode",
-        "alibaba-model-studio",
-        "token-harbor",
-        "zro",
-        "beatapi"
-      ],
-      "tier": "strong",
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/"
-    },
-    {
       "family": "mimo-v2.6-pro",
       "rows": [
         "aihubmix"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-pro/"
-    },
-    {
-      "family": "minimax-m3.1-flash",
-      "rows": [
-        "nvidia-nim"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m3.1-flash/"
-    },
-    {
-      "family": "qwen3.8-flash",
-      "rows": [
-        "alibaba-model-studio",
-        "amd-token-factory"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-flash/"
-    },
-    {
-      "family": "gpt-6-luna",
-      "rows": [
-        "openai-codex-cli"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-6-luna/"
     },
     {
       "family": "glm-5.3-flash",
@@ -23361,22 +23503,11 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/"
     },
     {
-      "family": "mimo-v2.6-flash",
+      "family": "gpt-6-luna",
       "rows": [
-        "opencode",
-        "freebuff",
-        "aihubmix",
-        "token-harbor",
-        "amd-token-factory"
+        "openai-codex-cli"
       ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-flash/"
-    },
-    {
-      "family": "deepseek-v4-pro",
-      "rows": [
-        "alibaba-model-studio"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/"
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-6-luna/"
     },
     {
       "family": "inkling-2-mini",
@@ -23400,82 +23531,11 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/"
     },
     {
-      "family": "nemotron-3-ultra",
-      "rows": [
-        "openrouter-free",
-        "kilo-code",
-        "requesty",
-        "nvidia-nim",
-        "aihubmix",
-        "llmtr"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/"
-    },
-    {
-      "family": "gemini-3.5-flash-lite",
-      "rows": [
-        "google-ai-studio"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.5-flash-lite/"
-    },
-    {
       "family": "command-a-plus",
       "rows": [
         "cohere"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/command-a-plus/"
-    },
-    {
-      "family": "nemotron-3.5-lightning",
-      "rows": [
-        "opencode",
-        "openrouter-free",
-        "kilo-code",
-        "requesty",
-        "nvidia-nim",
-        "freebuff",
-        "cline",
-        "aihubmix",
-        "vercel-ai-gateway",
-        "bazaarlink"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-lightning/"
-    },
-    {
-      "family": "gemma-4-31b",
-      "rows": [
-        "openrouter-free",
-        "requesty",
-        "aihubmix",
-        "regolo",
-        "amd-token-factory",
-        "opper"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-31b/"
-    },
-    {
-      "family": "mistral-small-4",
-      "rows": [
-        "regolo"
-      ]
-    },
-    {
-      "family": "gemma-4-26b-a4b",
-      "rows": [
-        "openrouter-free",
-        "aihubmix",
-        "kiosapi-id"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-26b-a4b/"
-    },
-    {
-      "family": "gpt-oss-120b",
-      "rows": [
-        "groq-free",
-        "regolo",
-        "ovh-ai-endpoints"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-120b/"
     },
     {
       "family": "north-mini-code",
@@ -23631,10 +23691,31 @@
       ]
     },
     {
+      "family": "deepseek-v4-pro",
+      "rows": [
+        "alibaba-model-studio"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/"
+    },
+    {
+      "family": "deepseek-v4.1-flash",
+      "rows": [
+        "alibaba-model-studio",
+        "token-harbor",
+        "beatapi"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/"
+    },
+    {
+      "family": "deepseek-v4.1-flash-0910",
+      "rows": [
+        "zro"
+      ]
+    },
+    {
       "family": "deepseek-v4.1-flash-1017",
       "rows": [
-        "freebuff",
-        "amd-token-factory"
+        "tokenrouter"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1017/"
     },
@@ -23730,6 +23811,13 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.1-pro/"
     },
     {
+      "family": "gemini-3.5-flash-lite",
+      "rows": [
+        "google-ai-studio"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.5-flash-lite/"
+    },
+    {
       "family": "gemini-3.6-flash",
       "rows": [
         "google-ai-studio"
@@ -23756,6 +23844,27 @@
       "rows": [
         "google-ai-studio"
       ]
+    },
+    {
+      "family": "gemma-4-26b-a4b",
+      "rows": [
+        "openrouter-free",
+        "aihubmix",
+        "kiosapi-id"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-26b-a4b/"
+    },
+    {
+      "family": "gemma-4-31b",
+      "rows": [
+        "openrouter-free",
+        "requesty",
+        "aihubmix",
+        "regolo",
+        "amd-token-factory",
+        "opper"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-31b/"
     },
     {
       "family": "glm-4-9b-0414",
@@ -23866,6 +23975,15 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-20b/"
     },
     {
+      "family": "gpt-oss-120b",
+      "rows": [
+        "groq-free",
+        "regolo",
+        "ovh-ai-endpoints"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-120b/"
+    },
+    {
       "family": "grok-4.5",
       "rows": [
         "cursor-hobby"
@@ -23945,6 +24063,17 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2-flash/"
     },
     {
+      "family": "mimo-v2.6-flash",
+      "rows": [
+        "opencode",
+        "freebuff",
+        "aihubmix",
+        "token-harbor",
+        "amd-token-factory"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-flash/"
+    },
+    {
       "family": "minicpm5-2b",
       "rows": [
         "amd-token-factory"
@@ -24000,9 +24129,22 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m3/"
     },
     {
+      "family": "minimax-m3.1-flash",
+      "rows": [
+        "nvidia-nim"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m3.1-flash/"
+    },
+    {
       "family": "mistral-small-3.2",
       "rows": [
         "meganova"
+      ]
+    },
+    {
+      "family": "mistral-small-4",
+      "rows": [
+        "regolo"
       ]
     },
     {
@@ -24018,10 +24160,38 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-nano-omni/"
     },
     {
+      "family": "nemotron-3-ultra",
+      "rows": [
+        "openrouter-free",
+        "kilo-code",
+        "requesty",
+        "nvidia-nim",
+        "aihubmix",
+        "llmtr"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/"
+    },
+    {
       "family": "nemotron-3.5-bolt-e4b",
       "rows": [
         "nvidia-nim"
       ]
+    },
+    {
+      "family": "nemotron-3.5-lightning",
+      "rows": [
+        "opencode",
+        "openrouter-free",
+        "kilo-code",
+        "requesty",
+        "nvidia-nim",
+        "freebuff",
+        "cline",
+        "aihubmix",
+        "vercel-ai-gateway",
+        "bazaarlink"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-lightning/"
     },
     {
       "family": "particle-1",
@@ -24243,6 +24413,14 @@
         "anyapi"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/"
+    },
+    {
+      "family": "qwen3.8-flash",
+      "rows": [
+        "alibaba-model-studio",
+        "amd-token-factory"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-flash/"
     },
     {
       "family": "qwen3.8-max",

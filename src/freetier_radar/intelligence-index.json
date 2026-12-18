@@ -1,117 +1,57 @@
 {
-  "read_on": "2026-12-17",
+  "read_on": "2026-12-18",
   "source": "https://artificialanalysis.ai/leaderboards/models",
-  "version": "5.0.2",
+  "version": "5.1",
   "top": {
     "slug": "claude-fable-5-2",
     "name": "Claude Fable 5.2 (Max, Default Fallback)",
-    "index": 64.8
+    "index": 61.6
   },
-  "median": 30.3,
+  "median": 36.5,
   "families": {
     "command-a-plus": {
       "slug": "command-a-plus",
-      "index": 6.2,
+      "index": 5.9,
       "estimated": false
     },
-    "deepseek-v4-pro": {
-      "slug": "deepseek-v4-pro",
-      "index": 23.1,
-      "estimated": false
-    },
-    "deepseek-v4.1-flash": {
+    "deepseek-v4.1-flash-1214": {
       "slug": "deepseek-v4-1-flash",
-      "index": 40.6,
-      "estimated": false
-    },
-    "gemini-3.5-flash-lite": {
-      "slug": "gemini-3-5-flash-lite",
-      "index": 11.7,
-      "estimated": false
-    },
-    "gemma-4-26b-a4b": {
-      "slug": "gemma-4-26b-a4b",
-      "index": 4.0,
-      "estimated": false
-    },
-    "gemma-4-31b": {
-      "slug": "gemma-4-31b",
-      "index": 4.4,
-      "estimated": false
-    },
-    "gemma-4-e4b": {
-      "slug": "gemma-4-e4b",
-      "index": 4.8,
+      "index": 37.7,
       "estimated": false
     },
     "glm-5.3-flash": {
       "slug": "glm-5-3-flash",
-      "index": 27.7,
+      "index": 25.9,
       "estimated": false
     },
     "glm-5.4": {
       "slug": "glm-5-4",
-      "index": 41.7,
+      "index": 37.2,
       "estimated": false
     },
     "gpt-6-luna": {
       "slug": "gpt-6-luna",
-      "index": 27.9,
-      "estimated": false
-    },
-    "gpt-oss-120b": {
-      "slug": "gpt-oss-120b",
-      "index": 3.8,
+      "index": 24.4,
       "estimated": false
     },
     "inkling-2-mini": {
       "slug": "inkling-2-mini",
-      "index": 20.1,
-      "estimated": false
-    },
-    "mimo-v2.6-flash": {
-      "slug": "mimo-v2-6-flash",
-      "index": 26.8,
+      "index": 19.0,
       "estimated": false
     },
     "mimo-v2.6-pro": {
       "slug": "mimo-v2-6-pro",
-      "index": 29.9,
-      "estimated": false
-    },
-    "minimax-m3.1-flash": {
-      "slug": "minimax-m3-1-flash",
-      "index": 29.1,
-      "estimated": false
-    },
-    "mistral-small-4": {
-      "slug": "mistral-small-4",
-      "index": 4.3,
-      "estimated": false
-    },
-    "nemotron-3-ultra": {
-      "slug": "nvidia-nemotron-3-ultra-550b-a55b",
-      "index": 11.8,
-      "estimated": false
-    },
-    "nemotron-3.5-lightning": {
-      "slug": "nemotron-3-5-lightning",
-      "index": 5.5,
+      "index": 27.4,
       "estimated": false
     },
     "nemotron-3.5-super-vl-120b-a12b": {
       "slug": "nemotron-3-5-super-vl",
-      "index": 13.6,
+      "index": 12.5,
       "estimated": false
     },
     "north-mini-code": {
       "slug": "north-mini-code",
-      "index": 3.4,
-      "estimated": false
-    },
-    "qwen3.8-flash": {
-      "slug": "qwen3-8-flash-next",
-      "index": 28.5,
+      "index": 3.3,
       "estimated": false
     }
   },
@@ -160,6 +100,10 @@
       "slug": "gemini-3-1-pro-preview",
       "reason": "unscored"
     },
+    "gemini-3.5-flash-lite": {
+      "slug": "gemini-3-5-flash-lite",
+      "reason": "unscored"
+    },
     "gemini-3.6-flash": {
       "slug": "gemini-3-6-flash",
       "reason": "deprecated"
@@ -167,6 +111,18 @@
     "gemini-3.8-flash": {
       "slug": "gemini-3-8-flash",
       "reason": "deprecated"
+    },
+    "gemma-4-26b-a4b": {
+      "slug": "gemma-4-26b-a4b",
+      "reason": "unscored"
+    },
+    "gemma-4-31b": {
+      "slug": "gemma-4-31b",
+      "reason": "unscored"
+    },
+    "gemma-4-e4b": {
+      "slug": "gemma-4-e4b",
+      "reason": "unscored"
     },
     "glm-4.6": {
       "slug": "glm-4-6",
@@ -204,6 +160,10 @@
       "slug": "gpt-4-1",
       "reason": "deprecated"
     },
+    "gpt-oss-120b": {
+      "slug": "gpt-oss-120b",
+      "reason": "unscored"
+    },
     "gpt-oss-20b": {
       "slug": "gpt-oss-20b",
       "reason": "unscored"
@@ -219,6 +179,10 @@
     "mimo-v2.5": {
       "slug": "mimo-v2-5-0424",
       "reason": "deprecated"
+    },
+    "mimo-v2.6-flash": {
+      "slug": "mimo-v2-6-flash",
+      "reason": "unscored"
     },
     "minimax-m2": {
       "slug": "minimax-m2",
@@ -240,9 +204,17 @@
       "slug": "minimax-m3",
       "reason": "deprecated"
     },
+    "minimax-m3.1-flash": {
+      "slug": "minimax-m3-1-flash",
+      "reason": "unscored"
+    },
     "mistral-small-3.2": {
       "slug": "mistral-small-3-2",
       "reason": "deprecated"
+    },
+    "mistral-small-4": {
+      "slug": "mistral-small-4",
+      "reason": "unscored"
     },
     "nemotron-3-nano-omni": {
       "slug": "nemotron-3-nano-omni-30b-a3b",
@@ -251,6 +223,14 @@
     "nemotron-3-super": {
       "slug": "nvidia-nemotron-3-super-120b-a12b",
       "reason": "deprecated"
+    },
+    "nemotron-3-ultra": {
+      "slug": "nvidia-nemotron-3-ultra-550b-a55b",
+      "reason": "unscored"
+    },
+    "nemotron-3.5-lightning": {
+      "slug": "nemotron-3-5-lightning",
+      "reason": "unscored"
     },
     "qwen3-coder-next": {
       "slug": "qwen3-coder-next",
@@ -307,6 +287,10 @@
     "qwen3.8-27b": {
       "slug": "qwen3-8-27b",
       "reason": "deprecated"
+    },
+    "qwen3.8-flash": {
+      "slug": "qwen3-8-flash-next",
+      "reason": "unscored"
     },
     "qwen3.8-max": {
       "slug": "qwen3-8-max",

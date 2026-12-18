@@ -666,7 +666,7 @@
     },
     "tokenrouter": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "TokenRouter (PaleBlueDot)",
+      "name": "TokenRouter",
       "options": {
         "baseURL": "https://api.tokenrouter.com/v1",
         "apiKey": "{env:TOKENROUTER_API_KEY}"
@@ -674,6 +674,15 @@
       "models": {
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
           "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+        },
+        "deepseek/deepseek-v4.1-flash-1214-free": {
+          "name": "deepseek/deepseek-v4.1-flash-1214-free"
+        },
+        "deepseek/deepseek-v4.1-flash-1017-free": {
+          "name": "deepseek/deepseek-v4.1-flash-1017-free"
+        },
+        "z-ai/glm-5.3-flash-free": {
+          "name": "z-ai/glm-5.3-flash-free"
         }
       }
     },

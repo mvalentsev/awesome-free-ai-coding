@@ -219,7 +219,7 @@ def jsonld_questions(text: str) -> Iterator[tuple[str, str]]:
 
 
 class _PageShell(HTMLParser):
-    def __init__(self):
+    def __init__(self, path: str = ""):
         super().__init__()
         self.indexes = []
         self.body = False
@@ -229,6 +229,10 @@ class _PageShell(HTMLParser):
         self.client_bootstrap = False
         self.structured = None
         self.faq = []
+        self.path = path.rstrip("/")
+        self.noscript = False
+        self.prerender_depth = 0
+        self.prerender_text = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -241,6 +245,16 @@ class _PageShell(HTMLParser):
         if (tag == "script" and attrs.get("src")
                 and attrs.get("type", "").lower() in ("", "module", "text/javascript", "application/javascript")):
             self.client_bootstrap = True
+        # www.tokenrouter.com/docs/conditions-of-use/, checked 2026-12-18:
+        # the complete route document is served as a no-JavaScript fallback.
+        if tag == "noscript" and self.body and not self.hidden:
+            self.noscript = True
+        if tag == "div" and self.noscript and self.hidden == 1:
+            if self.prerender_depth:
+                self.prerender_depth += 1
+            elif (self.path and attrs.get("data-prerender-content") == "complete"
+                  and (attrs.get("data-prerender-route") or "").rstrip("/") == self.path):
+                self.prerender_depth = 1
         if tag in ("script", "style", "noscript"):
             self.hidden += 1
 
@@ -248,6 +262,15 @@ class _PageShell(HTMLParser):
         if tag == 'script' and self.structured is not None:
             self.faq.extend(answer for _, answer in jsonld_questions(''.join(self.structured)) if answer.strip())
             self.structured = None
+        if tag == "div" and self.prerender_depth:
+            self.prerender_depth -= 1
+            if not self.prerender_depth:
+                self.text.extend(self.prerender_text)
+                self.prerender_text.clear()
+        if tag == "noscript":
+            self.noscript = False
+            self.prerender_depth = 0
+            self.prerender_text.clear()
         if tag in ("script", "style", "noscript"):
             self.hidden = max(0, self.hidden - 1)
         if tag == "body":
@@ -258,6 +281,8 @@ class _PageShell(HTMLParser):
             self.structured.append(data)
         if self.body and not self.hidden:
             self.text.append(data)
+        elif self.prerender_depth and self.hidden == 1:
+            self.prerender_text.append(data)
 
 
 def empty_framer_page(response: httpx.Response) -> bool:
@@ -293,7 +318,11 @@ def empty_app_page(response: httpx.Response) -> bool:
     if (not response.is_success
             or "html" not in response.headers.get("content-type", "").lower()):
         return False
-    parsed = _PageShell()
+    try:
+        path = response.url.path
+    except RuntimeError:  # An unbound response cannot establish the route.
+        path = ""
+    parsed = _PageShell(path)
     parsed.feed(without_templates(response.text))
     if not parsed.seen_body or not parsed.client_bootstrap or "".join(parsed.text).strip():
         return False

@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'nemotron-3-nano-omni free: 6 providers, limits and ids, provider probes 2026-12-17'
-description: nemotron-3-nano-omni is served free by OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models) and TokenRouter (PaleBlueDot). None asks for a card; Kilo Code answers with no account at all. Each one's limits in the vendor's words, the ids to call and…
+description: nemotron-3-nano-omni is served free by OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models) and TokenRouter. None asks for a card; Kilo Code answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's…
 permalink: /models/nemotron-3-nano-omni/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: nemotron-3-nano-omni
 ---
 
@@ -11,7 +11,7 @@ crumb: nemotron-3-nano-omni
 
 # Where nemotron-3-nano-omni is free
 
-**6 rows on the list serve `nemotron-3-nano-omni` free:** OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models) and TokenRouter (PaleBlueDot). None asks for a card; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
+**6 rows on the list serve `nemotron-3-nano-omni` free:** OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models) and TokenRouter. None asks for a card; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -112,15 +112,15 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 - Codex CLI: [`configs/codex/aihubmix.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/aihubmix.config.toml) — copy it to `~/.codex/`, then `codex -p aihubmix -m nemotron-3-nano-omni-30b-a3b-reasoning-free`; set up on the lane by the vendor's own page, <https://docs.aihubmix.com/en/api/Codex-CLI>: "Connect AIHubMix in Codex (CLI and desktop app)"
 - Callable ids: `nemotron-3-nano-omni-30b-a3b-reasoning-free`
 
-### [TokenRouter (PaleBlueDot)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/)
+### [TokenRouter](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/)
 
 🧭 Aggregators (one key, many providers) · no card · not offered in Russia, Iran, Belarus and 3 more places · last probe 2026-12-17 · listed since 2026-08-05
 
-OpenAI-compatible gateway with a zero-priced free-model route in its default group beside metered models
+OpenAI-compatible gateway with zero-priced models in the default group alongside metered models
 
-- Limits, in the vendor's words: Free route: Usage allowance: amount not published (period not published) per account
+- Limits, in the vendor's words: Free routes: Usage allowance: amount not published (period not published) per account
 
-The free route belongs to the default group. Other catalog routes are metered, apart from unmarked zero-priced stealth routes. No numerical free request or token budget is published.
+Use the exact free IDs. Concurrency depends on account balance. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”
 - Base URL: `https://api.tokenrouter.com/v1`
 - Key: `TOKENROUTER_API_KEY` — get one at <https://www.tokenrouter.com/console/token>
 - Callable ids: `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`

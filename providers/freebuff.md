@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Freebuff free tier: limits, free models, verified 2026-12-17'
-description: 'Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models. Free models: mimo-v2.6-flash, beam-1.0, deepseek-v4.1-flash-1017, nemotron-3.5-lightning, solar-mini-4.5, solar-pro-4. “Displayed allowances are for full access. Sign in to…'
+description: 'Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models. Free models: beam-1.0, deepseek-v4.1-flash-1214, mimo-v2.6-flash, nemotron-3.5-lightning, solar-mini-4.5, solar-pro-4. “Displayed allowances are for full access. Sign in to…'
 permalink: /providers/freebuff/
 last_modified_at: 2026-12-18
 crumb: Freebuff
@@ -20,7 +20,7 @@ Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour 
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="mimo-v2.6-flash">[`mimo-v2.6-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-flash/) (MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it.)</span>, <span data-model-family="beam-1.0">[`beam-1.0`](https://mvalentsev.github.io/awesome-free-ai-coding/models/beam-1.0/) (Unmetered offer)</span>, <span data-model-family="deepseek-v4.1-flash-1017">[`deepseek-v4.1-flash-1017`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1017/)</span>, <span data-model-family="nemotron-3.5-lightning">[`nemotron-3.5-lightning`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-lightning/) (Unmetered offer)</span>, <span data-model-family="solar-mini-4.5">[`solar-mini-4.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-mini-4.5/) (Unmetered offer)</span>, <span data-model-family="solar-pro-4">[`solar-pro-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-pro-4/) (Unmetered offer)</span></span>
+<span data-model-sort-inline><span data-model-family="beam-1.0">[`beam-1.0`](https://mvalentsev.github.io/awesome-free-ai-coding/models/beam-1.0/) (Unmetered offer)</span>, <span data-model-family="deepseek-v4.1-flash-1214">[`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/)</span>, <span data-model-family="mimo-v2.6-flash">[`mimo-v2.6-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-flash/) (MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it.)</span>, <span data-model-family="nemotron-3.5-lightning">[`nemotron-3.5-lightning`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-lightning/) (Unmetered offer)</span>, <span data-model-family="solar-mini-4.5">[`solar-mini-4.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-mini-4.5/) (Unmetered offer)</span>, <span data-model-family="solar-pro-4">[`solar-pro-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-pro-4/) (Unmetered offer)</span></span>
 
 ## Limits, in the vendor's words
 
@@ -63,6 +63,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-18` — Free models changed: added deepseek-v4.1-flash-1214; dropped deepseek-v4.1-flash-1017
 - `2026-12-18` — Free models changed: added solar-mini-4.5
 - `2026-12-11` — Free models changed: dropped solar-mini-4
 - `2026-11-28` — Free models changed: added beam-1.0, nemotron-3.5-lightning

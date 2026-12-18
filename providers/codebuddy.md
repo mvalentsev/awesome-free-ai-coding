@@ -1,25 +1,25 @@
 ---
 layout: default
-title: 'WorkBuddy Code (Tencent) free tier: limits, free models, verified 2026-12-17'
-description: Tencent's coding agent, previously CodeBuddy, with recurring Free plan credits and optional desktop check-in rewards. Free includes a subset of models and automatic model selection. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn additional rewards on monthly milestones. Rewards…
+title: 'WorkBuddy (Tencent) free tier: limits, free models, verified 2026-12-17'
+description: 'Tencent’s WorkBuddy desktop agent and WorkBuddy Code (formerly CodeBuddy), with Free plan credits and optional desktop check-in rewards. Free models: deepseek-v4.1-flash-1214. Select DeepSeek Flash in the international WorkBuddy desktop app and check its free label before sending. WorkBuddy Code…'
 permalink: /providers/codebuddy/
-last_modified_at: 2026-12-17
-crumb: WorkBuddy Code (Tencent)
+last_modified_at: 2026-12-18
+crumb: WorkBuddy (Tencent)
 ---
 
 {% raw %}
 
-# WorkBuddy Code (Tencent) free tier
+# WorkBuddy (Tencent) free tier
 
-🤖 Coding agents & CLIs · no card · not offered in the United States, India and Russia · **live** — last verified by a probe on 2026-12-17 · [codebuddy.ai](https://www.codebuddy.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · not offered in India and Russia · **live** — last verified by a probe on 2026-12-17 · [workbuddy.ai](https://www.workbuddy.ai/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 
-Tencent's coding agent, previously CodeBuddy, with recurring Free plan credits and optional desktop check-in rewards
+Tencent’s WorkBuddy desktop agent and WorkBuddy Code (formerly CodeBuddy), with Free plan credits and optional desktop check-in rewards
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+[`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) (until 2026-12-31)
 
 ## Limits, in the vendor's words
 
@@ -29,27 +29,32 @@ Desktop check-in: 25 credits/day per account
 
 Signup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.
 
-Free includes a subset of models and automatic model selection. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn additional rewards on monthly milestones. Rewards are tied to the calendar month. Users must be at least 18. A 2026-09-25 DNS measurement found the international site, login and extension endpoint unavailable from US, Indian and Russian networks.
+Select DeepSeek Flash in the international WorkBuddy desktop app and check its free label before sending. WorkBuddy Code Free includes a subset of models and automatic model selection. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn additional rewards on monthly milestones. Rewards are tied to the calendar month. Users must be at least 18.
 
 ## Where it is offered
 
-Not offered in the United States, India and Russia ([the host's DNS answer](https://dns.google/resolve?name=www.codebuddy.ai&type=A), read 2026-09-26). That leaves out 33.2% of the developers GitHub counts, beyond the countries under comprehensive US embargo ([Innovation Graph](https://innovationgraph.github.com/), 2026 Q1).
+Not offered in India and Russia ([the host's DNS answer](https://dns.google/resolve?name=www.workbuddy.ai&type=A), read 2026-12-18). That leaves out 16.3% of the developers GitHub counts, beyond the countries under comprehensive US embargo ([Innovation Graph](https://innovationgraph.github.com/), 2026 Q1).
 
 ## Connect
 
 - No API endpoint to paste: this row is a tool you install or sign in to.
+- deepseek-v4.1-flash-1214: free until 2026-12-31 UTC ([conditions](https://x.com/WorkBuddy_AI/status/2132550219271479469))
 
 ## Evidence
 
-- Probe: the page at <https://www.workbuddy.ai/docs/ide/Account/pricing>, anchored on `Individual Plans`, `Some models (GPT, Gemini and Grok series not available)`
+- Probe: the page at <https://x.com/WorkBuddy_AI/status/2132550219271479469>, anchored on `DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy`
 - Source: <https://www.workbuddy.ai/docs/ide/Account/Subscription>
 - Source: <https://www.workbuddy.ai/docs/workbuddy/check-in-credits>
 - Source: <https://www.workbuddy.ai/document/term>
+- Source: <https://www.workbuddy.ai/docs/ide/Account/pricing>
+- Source: <https://x.com/WorkBuddy_AI/status/2132550219271479469>
+- Source: <https://x.com/WorkBuddy_AI/status/2132724791874637946>
 
 ## History
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-18` — Free models changed: added deepseek-v4.1-flash-1214
 - `2026-09-02` — Added: Tencent's VS Code / JetBrains / CLI coding agent whose Free plan carries 100 credits a month, a daily activity bonus of 30 and 250 welcome credits, with every model open while the promotion runs
 
 ---

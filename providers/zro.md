@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Zro (MoonMath) free tier: limits, free models, verified 2026-12-17'
-description: 'OpenAI-compatible inference for coding agents from MoonMath, with a recurring Free plan on selected Flash models. Free models: deepseek-v4.1-flash. Reset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage…'
+description: 'OpenAI-compatible inference for coding agents from MoonMath, with a recurring Free plan on selected Flash models. Free models: deepseek-v4.1-flash-0910. Reset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and…'
 permalink: /providers/zro/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-18
 crumb: Zro (MoonMath)
 ---
 
@@ -19,7 +19,7 @@ OpenAI-compatible inference for coding agents from MoonMath, with a recurring Fr
 
 ## Free models
 
-[`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/)
+`deepseek-v4.1-flash-0910`
 
 ## Limits, in the vendor's words
 
@@ -53,7 +53,7 @@ curl -s https://zro.moonmath.ai/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://zro.moonmath.ai/pricing>, anchored on `Free daily usage on DeepSeek V4.1 Flash.`, `Resets every day.`, `OpenAI-compatible API`, `Requests using the daily allowance may be retained.`
+- Probe: the page at <https://zro.moonmath.ai/pricing>, anchored on `Free daily usage on DeepSeek V4.1 Flash.`, `Resets every day.`, `OpenAI-compatible API`, `Requests using the daily allowance may be retained.`; model names checked in <https://zro.moonmath.ai/docs/models/deepseek-v4.1-flash>
 - Source: <https://zro.moonmath.ai/docs/models>
 - Source: <https://zro.moonmath.ai/docs/models/retired>
 - Source: <https://zro.moonmath.ai/docs/quickstart>
@@ -67,6 +67,7 @@ curl -s https://zro.moonmath.ai/v1/chat/completions \
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-18` — Free models changed: added deepseek-v4.1-flash-0910; dropped deepseek-v4.1-flash
 - `2026-11-15` — Free models changed: added deepseek-v4.1-flash
 - `2026-11-01` — Added: OpenAI-compatible inference for coding agents from MoonMath, with a recurring Free plan on selected Flash models
 
