@@ -1731,15 +1731,15 @@
       ],
       "card_required": false,
       "offering": "Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models",
-      "limits": "200 requests/hour per IP\n\nThe free-model lineup rotates. Auto Free routes over the free models in the catalog's autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.",
+      "limits": "100 requests/hour per IP\n\nThe free-model lineup rotates. Auto Free routes over the free models in the catalog's autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.",
       "quotas": [
         {
-          "amount": 200.0,
+          "amount": 100.0,
           "unit": "requests",
           "period": "hour",
           "scope": "ip",
           "source": "https://kilo.ai/docs/gateway/authentication",
-          "quote": "The gateway allows unauthenticated access for free models only. Anonymous requests are identified by IP address and are subject to rate limiting (200 requests per hour per IP)"
+          "quote": "The gateway allows unauthenticated access for free models only. Anonymous requests are identified by IP address and are subject to rate limiting (100 requests per hour per IP)"
         }
       ],
       "free_part": "models",
@@ -1778,7 +1778,6 @@
           "stealth/glyph-cluster",
           "nvidia/nemotron-3.5-super-vl:free",
           "recursive/flint-v1.1:free",
-          "z-ai/glm-5.3:free",
           "upstage/solar-mini-4-5-free"
         ],
         "model_bindings": {
@@ -1815,7 +1814,8 @@
           "nvidia/nemotron-3.5-lightning-free",
           "apodex/apodex-1.1-mini:free",
           "scaledown/toolcall:free",
-          "scaledown/toolcall-fast:free"
+          "scaledown/toolcall-fast:free",
+          "~recursive/flint-latest:free"
         ],
         "no_family_ids": [
           "kilo-auto/free",
@@ -1884,11 +1884,10 @@
           "stealth/glyph-cluster",
           "nvidia/nemotron-3.5-super-vl:free",
           "recursive/flint-v1.1:free",
-          "z-ai/glm-5.3:free",
           "upstage/solar-mini-4-5-free"
         ],
         "what": "Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models",
-        "limits": "200 requests/hour per IP\n\nThe free-model lineup rotates. Auto Free routes over the free models in the catalog's autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.",
+        "limits": "100 requests/hour per IP\n\nThe free-model lineup rotates. Auto Free routes over the free models in the catalog's autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -3242,7 +3241,10 @@
         "https://build.nvidia.com/nvidia/nemotron-3.5-bolt-e4b",
         "https://build.nvidia.com/z-ai/glm-5-3",
         "https://build.nvidia.com/meta/llama-3.2-90b-vision-instruct",
-        "https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b/modelcard"
+        "https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b/modelcard",
+        "https://build.nvidia.com/moonshotai/kimi-k3_1-pro",
+        "https://build.nvidia.com/thinkingmachines/inkling-2-mini",
+        "https://build.nvidia.com/thinkingmachines/inkling-2-small"
       ],
       "card_required": false,
       "offering": "Free endpoints for the models build.nvidia.com marks \"Free Endpoint\", open-weight models from several labs among them, called with a free NVIDIA Developer Program key at integrate.api.nvidia.com/v1 (OpenAI-compatible)",
@@ -3320,7 +3322,10 @@
           "nvidia/nemotron-3.5-super-vl-120b-a12b",
           "stepfun-ai/step-5-preview",
           "minimaxai/minimax-m3.1-flash",
-          "nvidia/nemotron-3.5-bolt-e4b"
+          "nvidia/nemotron-3.5-bolt-e4b",
+          "moonshotai/kimi-k3.1-pro",
+          "thinkingmachines/inkling-2-mini",
+          "thinkingmachines/inkling-2-small"
         ],
         "model_bindings": {
           "stepfun-ai/step-5-preview": {
@@ -3354,7 +3359,26 @@
           "google/diffusiongemma-26b-a4b-it",
           "meta/llama-3.2-11b-vision-instruct",
           "fastino/gliner2-pii",
-          "mistralai/mistral-large-4-1t-a52b"
+          "mistralai/mistral-large-4-1t-a52b",
+          "nvidia/nemotron-3.5-decision-8b",
+          "perplexity-ai/pplx-decider-v1.3"
+        ],
+        "free_since": [
+          {
+            "id": "moonshotai/kimi-k3.1-pro",
+            "on": "2026-12-18",
+            "source": "https://integrate.api.nvidia.com/v1/models"
+          },
+          {
+            "id": "thinkingmachines/inkling-2-mini",
+            "on": "2026-12-18",
+            "source": "https://integrate.api.nvidia.com/v1/models"
+          },
+          {
+            "id": "thinkingmachines/inkling-2-small",
+            "on": "2026-12-18",
+            "source": "https://integrate.api.nvidia.com/v1/models"
+          }
         ],
         "note": "Use available chat endpoints marked Free Endpoint. /v1/models also lists older IDs without a free mark, so catalog membership alone does not establish free access."
       },
@@ -3424,7 +3448,10 @@
           "nvidia/nemotron-3.5-super-vl-120b-a12b",
           "stepfun-ai/step-5-preview",
           "minimaxai/minimax-m3.1-flash",
-          "nvidia/nemotron-3.5-bolt-e4b"
+          "nvidia/nemotron-3.5-bolt-e4b",
+          "moonshotai/kimi-k3.1-pro",
+          "thinkingmachines/inkling-2-mini",
+          "thinkingmachines/inkling-2-small"
         ],
         "what": "Free endpoints for the models build.nvidia.com marks \"Free Endpoint\", open-weight models from several labs among them, called with a free NVIDIA Developer Program key at integrate.api.nvidia.com/v1 (OpenAI-compatible)",
         "limits": "Published ceiling: 40 requests/minute; 10,000 requests/day per account\n\nNo card, but an API key requires an NVIDIA Developer Program account and phone verification in a supported country. Published ceilings can vary by model and traffic can cause throttling. Vendor forum reports describe new personal keys that can list models but receive 404 on chat calls; an issued key alone does not establish working inference. Model pages identify available and deprecated endpoints; copy current IDs from the catalog.",
@@ -3470,7 +3497,10 @@
           "nvidia/nemotron-3.5-super-vl-120b-a12b": "",
           "stepfun-ai/step-5-preview": "",
           "minimaxai/minimax-m3.1-flash": "",
-          "nvidia/nemotron-3.5-bolt-e4b": ""
+          "nvidia/nemotron-3.5-bolt-e4b": "",
+          "moonshotai/kimi-k3.1-pro": "",
+          "thinkingmachines/inkling-2-mini": "",
+          "thinkingmachines/inkling-2-small": ""
         }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/"
@@ -7095,7 +7125,9 @@
           "dubbing_v1",
           "dubbing_v2",
           "xing4.0-29b-a4b-free",
-          "crouton-alpha-free"
+          "crouton-alpha-free",
+          "muse-image-2",
+          "muse-video-2"
         ],
         "no_family_ids": [
           "lfm-2.5-2.6b-free",

@@ -136,9 +136,6 @@
             "output": 235929
           }
         },
-        "z-ai/glm-5.3:free": {
-          "name": "z-ai/glm-5.3:free"
-        },
         "upstage/solar-mini-4-5-free": {
           "name": "upstage/solar-mini-4-5-free"
         }
@@ -200,6 +197,15 @@
         },
         "nvidia/nemotron-3.5-bolt-e4b": {
           "name": "nvidia/nemotron-3.5-bolt-e4b"
+        },
+        "moonshotai/kimi-k3.1-pro": {
+          "name": "moonshotai/kimi-k3.1-pro"
+        },
+        "thinkingmachines/inkling-2-mini": {
+          "name": "thinkingmachines/inkling-2-mini"
+        },
+        "thinkingmachines/inkling-2-small": {
+          "name": "thinkingmachines/inkling-2-small"
         }
       }
     },

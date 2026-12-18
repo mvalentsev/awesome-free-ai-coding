@@ -40,7 +40,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 - Base URL: `https://integrate.api.nvidia.com/v1`
 - Key: `NVIDIA_NIM_API_KEY` — get one at <https://build.nvidia.com>
-- Callable ids: `z-ai/glm-5.3-flash`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `poolside/laguna-xs-2.1`, `minimaxai/minimax-m3.1-flash`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-bolt-e4b`, `nvidia/nemotron-3.5-lightning-30b-a3b`, `stepfun-ai/step-5-preview`
+- Callable ids: `z-ai/glm-5.3-flash`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `poolside/laguna-xs-2.1`, `minimaxai/minimax-m3.1-flash`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-bolt-e4b`, `nvidia/nemotron-3.5-lightning-30b-a3b`, `stepfun-ai/step-5-preview`, `moonshotai/kimi-k3.1-pro`, `thinkingmachines/inkling-2-mini`, `thinkingmachines/inkling-2-small`
 - Note: Use available chat endpoints marked Free Endpoint. /v1/models also lists older IDs without a free mark, so catalog membership alone does not establish free access.
 
 Try it from your terminal with your key in `NVIDIA_NIM_API_KEY` — it goes from your machine to the vendor and nowhere else:
@@ -66,6 +66,9 @@ curl -s https://integrate.api.nvidia.com/v1/chat/completions \
 - Source: <https://build.nvidia.com/z-ai/glm-5-3>
 - Source: <https://build.nvidia.com/meta/llama-3.2-90b-vision-instruct>
 - Source: <https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b/modelcard>
+- Source: <https://build.nvidia.com/moonshotai/kimi-k3_1-pro>
+- Source: <https://build.nvidia.com/thinkingmachines/inkling-2-mini>
+- Source: <https://build.nvidia.com/thinkingmachines/inkling-2-small>
 
 ## History
 

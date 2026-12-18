@@ -66,7 +66,7 @@ OpenRouter's FAQ says its free models "have low rate limits" and "are usually no
 
 Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models
 
-- Limits, in the vendor's words: 200 requests/hour per IP
+- Limits, in the vendor's words: 100 requests/hour per IP
 
 The free-model lineup rotates. Auto Free routes over the free models in the catalog's autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.
 - Base URL: `https://api.kilo.ai/api/gateway`

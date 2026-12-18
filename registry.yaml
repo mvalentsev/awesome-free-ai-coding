@@ -813,7 +813,7 @@ entries:
     scope: ip
     source: https://kilo.ai/docs/gateway/authentication
     quote: The gateway allows unauthenticated access for free models only. Anonymous
-      requests are identified by IP address and are subject to rate limiting (200
+      requests are identified by IP address and are subject to rate limiting (100
       requests per hour per IP)
   free_part: models
   models:
@@ -840,7 +840,6 @@ entries:
     - stealth/glyph-cluster
     - nvidia/nemotron-3.5-super-vl:free
     - recursive/flint-v1.1:free
-    - z-ai/glm-5.3:free
     - upstage/solar-mini-4-5-free
     model_bindings:
       nvidia/nemotron-3.5-super-vl:free:
@@ -869,6 +868,7 @@ entries:
     - apodex/apodex-1.1-mini:free
     - scaledown/toolcall:free
     - scaledown/toolcall-fast:free
+    - ~recursive/flint-latest:free
     no_family_ids:
     - kilo-auto/free
     - stealth/glyph-cluster
@@ -1479,6 +1479,9 @@ entries:
   - https://build.nvidia.com/z-ai/glm-5-3
   - https://build.nvidia.com/meta/llama-3.2-90b-vision-instruct
   - https://build.nvidia.com/mistralai/mistral-large-4-1t-a52b/modelcard
+  - https://build.nvidia.com/moonshotai/kimi-k3_1-pro
+  - https://build.nvidia.com/thinkingmachines/inkling-2-mini
+  - https://build.nvidia.com/thinkingmachines/inkling-2-small
   card_required: false
   offering: Free endpoints for the models build.nvidia.com marks "Free Endpoint",
     open-weight models from several labs among them, called with a free NVIDIA Developer
@@ -1539,6 +1542,9 @@ entries:
     - stepfun-ai/step-5-preview
     - minimaxai/minimax-m3.1-flash
     - nvidia/nemotron-3.5-bolt-e4b
+    - moonshotai/kimi-k3.1-pro
+    - thinkingmachines/inkling-2-mini
+    - thinkingmachines/inkling-2-small
     model_bindings:
       stepfun-ai/step-5-preview:
         family: step-5-preview-600b-a27b
@@ -1570,6 +1576,14 @@ entries:
     - meta/llama-3.2-11b-vision-instruct
     - fastino/gliner2-pii
     - mistralai/mistral-large-4-1t-a52b
+    - nvidia/nemotron-3.5-decision-8b
+    - perplexity-ai/pplx-decider-v1.3
+    free_since:
+    - ids:
+      - moonshotai/kimi-k3.1-pro
+      - thinkingmachines/inkling-2-mini
+      - thinkingmachines/inkling-2-small
+      'on': '2026-12-18'
     note: Use available chat endpoints marked Free Endpoint. /v1/models also lists
       older IDs without a free mark, so catalog membership alone does not establish
       free access.
@@ -3829,6 +3843,8 @@ entries:
     - dubbing_v2
     - xing4.0-29b-a4b-free
     - crouton-alpha-free
+    - muse-image-2
+    - muse-video-2
     no_family_ids:
     - lfm-2.5-2.6b-free
     - lfm-3-1.7b-free

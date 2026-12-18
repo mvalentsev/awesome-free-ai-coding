@@ -237,6 +237,24 @@ model_list:
     api_base: https://integrate.api.nvidia.com/v1
     api_key: os.environ/NVIDIA_NIM_API_KEY
     use_chat_completions_api: true
+- model_name: nvidia-nim/moonshotai/kimi-k3.1-pro
+  litellm_params:
+    model: openai/moonshotai/kimi-k3.1-pro
+    api_base: https://integrate.api.nvidia.com/v1
+    api_key: os.environ/NVIDIA_NIM_API_KEY
+    use_chat_completions_api: true
+- model_name: nvidia-nim/thinkingmachines/inkling-2-mini
+  litellm_params:
+    model: openai/thinkingmachines/inkling-2-mini
+    api_base: https://integrate.api.nvidia.com/v1
+    api_key: os.environ/NVIDIA_NIM_API_KEY
+    use_chat_completions_api: true
+- model_name: nvidia-nim/thinkingmachines/inkling-2-small
+  litellm_params:
+    model: openai/thinkingmachines/inkling-2-small
+    api_base: https://integrate.api.nvidia.com/v1
+    api_key: os.environ/NVIDIA_NIM_API_KEY
+    use_chat_completions_api: true
 - model_name: aihubmix/coding-glm-5.2-free
   litellm_params:
     model: openai/coding-glm-5.2-free
