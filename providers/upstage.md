@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Upstage (Solar API) free tier: limits, free models, verified 2026-12-17'
-description: 'Approved schools, universities, hospitals and nonprofits get free API model access for up to one year. Free models: solar-pro-4. Institutional approval is required; apply to the program and receive instructions by email. Access lasts up to one year within the program usage period ending March 31…'
+description: 'Schools, universities, university hospitals and nonprofits can apply for free API access. Free models: solar-pro-4. Apply through the program page. Upstage reviews applications and emails instructions to approved institutions. Browser trials and document processing have separate terms.'
 permalink: /providers/upstage/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-19
 crumb: Upstage (Solar API)
 ---
 
@@ -15,7 +15,7 @@ crumb: Upstage (Solar API)
 
 ## What you get
 
-Approved schools, universities, hospitals and nonprofits get free API model access for up to one year
+Schools, universities, university hospitals and nonprofits can apply for free API access.
 
 ## Free models
 
@@ -23,9 +23,9 @@ Approved schools, universities, hospitals and nonprofits get free API model acce
 
 ## Limits, in the vendor's words
 
-Approved institutional access: Usage allowance: amount not published (period not published); scope not published (up to one year within the program usage period, after approval)
+Approved institutional access: Usage allowance: amount not published (period not published); scope not published (up to one year from approval, within the program period)
 
-Institutional approval is required; apply to the program and receive instructions by email. Access lasts up to one year within the program usage period ending March 31, 2027. Numerical usage limits are not published. General API signup credit is unconfirmed; browser-only free testing and document-agent runs are separate from coding-model API access.
+Apply through the program page. Upstage reviews applications and emails instructions to approved institutions. Browser trials and document processing have separate terms.
 
 ## Where it is offered
 
@@ -53,7 +53,7 @@ curl -s https://api.upstage.ai/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://www.upstage.ai/events/ai-initiative-2025-en>, anchored on `Free access to AI models`, `Solar Pro 4`, `internal review and approval`, `March 31, 2027`
+- Probe: the page at <https://www.upstage.ai/events/ai-initiative-2025-en>, anchored on `Free access to AI models`, `Solar Pro 4`, `internal review and approval`
 - Source: <https://console.upstage.ai/docs/getting-started>
 - Source: <https://console.upstage.ai/>
 - Source: <https://www.upstage.ai/events/ai-initiative-2025-en>

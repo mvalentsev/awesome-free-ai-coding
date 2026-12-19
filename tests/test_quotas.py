@@ -19,7 +19,7 @@ def quota_text(quota):
     return quota_summary(Entry.model_validate({**BASE, 'quotas': [quota]}))
 
 
-@pytest.mark.parametrize('published', [200, 150])
+@pytest.mark.parametrize('published', [200, 150, '1,200', '1200', '0.200', '1\u202f200'])
 @respx.mock
 async def test_quota_amount_from_quote_round_trips_and_rechecks(published):
     from freetier_radar.models import _row_payload
@@ -41,6 +41,40 @@ async def test_quota_amount_from_quote_round_trips_and_rechecks(published):
     async with httpx.AsyncClient() as client:
         result = await probe_entry(client, entry, attempts=1, backoff=0)
     assert result.status is (ProbeStatus.PASS if published == 200 else ProbeStatus.STALE_IDS)
+
+
+def test_normalization_keeps_one_source_for_an_unambiguous_amount():
+    from freetier_radar.models import _row_payload
+    from freetier_radar.quotas import structured_quotas
+
+    entry = Entry.model_validate({**BASE, 'quotas': [QUOTA, {
+        **QUOTA, 'amount': None, 'reviewed_on': '2026-10-01', 'quote': 'Up to 200 requests on paid plans',
+    }]})
+    row = _row_payload(entry)
+    fixed, unknown = row['quotas']
+    assert 'amount' not in fixed and fixed['amount_from_quote']
+    assert 'amount_from_quote' not in unknown
+    fixed['quote'] = '1,200 requests per hour per IP'
+    assert [q['amount'] for q in structured_quotas(Entry.model_validate(row))] == [1200, None]
+
+
+@pytest.mark.parametrize('description', ['1200 requests per hour per IP', '200 requests per hour per IP'])
+def test_catalog_quota_needs_the_entire_number_and_a_unique_model(description):
+    from freetier_radar.quotas import UsageQuota, quota_changes
+
+    quota = UsageQuota(**QUOTA, read='catalog', model_ids=['alpha'])
+    model = {'id': 'alpha', 'description': description}
+    assert bool(quota_changes(json.dumps({'data': [model]}), quota)) == description.startswith('1200')
+    conflict = {'id': 'alpha', 'description': '10 requests per hour'}
+    assert quota_changes(json.dumps({'data': [conflict, model]}), quota)
+
+
+def test_quota_selector_must_not_take_a_suffix_from_another_amount():
+    from freetier_radar.quotas import UsageQuota
+
+    with pytest.raises(ValueError, match='value_phrase'):
+        UsageQuota(**{**QUOTA, 'quote': '200 tokens or 1,200 requests per hour per IP',
+                      'value_phrase': QUOTA['quote']})
 
 
 @pytest.mark.parametrize(('free_cell', 'expected'), [

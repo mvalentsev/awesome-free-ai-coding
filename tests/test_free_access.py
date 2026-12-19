@@ -73,6 +73,7 @@ def test_detailed_access_labels_preserve_the_exact_deadline_precision():
     {"source": PAID["source"], "until_date_quote": "Free until Oct 6, 2026 9 AM UTC"},
     {"source": PAID["source"], "until_time_quote": "Free until 6 October 2026, 24:01 (TRT)"},
     {"source": PAID["source"], "until_time_quote": "Free until 6 October 2026, 23:59 (XYZ)"},
+    {"source": PAID["source"], "until_time_quote": "March 31, 2027 13:00 PM (KST)"},
     {"source": PAID["source"], "until_time_quote": "This API will shut down on 10/6/2026 at 1:00 AM PST (08:00 UTC)."},
     {"source": PAID["source"], "until_year": 2026, "until": '2026-10-06'},
     {"source": PAID["source"], "until_year": 2026, "until_date_quote": "Free through Monday, October 6."},
@@ -729,6 +730,8 @@ def test_expiry_command_uses_one_instant_for_deadlines_history_and_pages(tmp_pat
 
 
 @pytest.mark.parametrize('quote, changed_quote, cutover', [
+    ('March 31, 2027 11:00 PM (KST)', 'March 31, 2027 11:00 AM (KST)', '2027-03-31T23:00:00+09:00'),
+    ('4 January 2027, 23:59 (TRT)', '14 January 2027, 23:59 (TRT)', '2027-01-04T23:59:00+03:00'),
     ('本期活动于 2026 年 12 月 31 日 23:59（北京时间）结束',
      '本期活动于 2026 年 12 月 30 日 23:59（北京时间）结束', '2026-12-31T23:59:00+08:00'),
     ('Preview is free until 6 October 2026, 24:00 (TRT)',

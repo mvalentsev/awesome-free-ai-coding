@@ -27,6 +27,7 @@ from pathlib import Path
 import httpx
 
 from .page_reader import page_evidence, recover_page
+from .words import contains_phrase
 from .models import ProbeType, Entry, FreeAccess, RemainingFree, is_archived, load_registry, utc_today
 from .prober import CONCURRENCY, TAG, UA, _plain_spaces, _rendered, dead_marker_hit, page_response_ok, probe_document, read_indices
 from .quotas import active_quotas, resolved_quota_entry, source_index_urls
@@ -324,7 +325,7 @@ def quote_found(quote: str, pages: list[str]) -> bool:
     fragments = [flatten(part).strip(" ,;:.") for part in _ELLIPSIS.split(quote)]
     if len(fragments) > 1:
         fragments = [part for part in fragments if words(part) >= MIN_WORDS]
-    return bool(fragments) and all(part and any(part in page for page in pages) for part in fragments)
+    return bool(fragments) and all(part and any(contains_phrase(page, part) for page in pages) for part in fragments)
 
 
 def remaining_free_finding(offer: RemainingFree, body: str | None) -> str | None:

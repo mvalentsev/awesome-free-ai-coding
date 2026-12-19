@@ -4407,18 +4407,18 @@
         "https://console.upstage.ai/docs/resources/faq"
       ],
       "card_required": false,
-      "offering": "Approved schools, universities, hospitals and nonprofits get free API model access for up to one year",
-      "limits": "Approved institutional access: Usage allowance: amount not published (period not published); scope not published (up to one year within the program usage period, after approval)\n\nInstitutional approval is required; apply to the program and receive instructions by email. Access lasts up to one year within the program usage period ending March 31, 2027. Numerical usage limits are not published. General API signup credit is unconfirmed; browser-only free testing and document-agent runs are separate from coding-model API access.",
+      "offering": "Schools, universities, university hospitals and nonprofits can apply for free API access.",
+      "limits": "Approved institutional access: Usage allowance: amount not published (period not published); scope not published (up to one year from approval, within the program period)\n\nApply through the program page. Upstage reviews applications and emails instructions to approved institutions. Browser trials and document processing have separate terms.",
       "quotas": [
         {
           "unit": "usage",
           "scope": "unspecified",
           "label": "Approved institutional access",
-          "condition": "up to one year within the program usage period, after approval",
+          "condition": "up to one year from approval, within the program period",
           "condition_quote": "Available from application approval until March 31, 2027",
           "source": "https://www.upstage.ai/events/ai-initiative-2025-en",
           "quote": "Free access to AI models (Solar Pro 4, Document Parse) for up to one year",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-19",
           "amount": null,
           "period": null
         }
@@ -4441,7 +4441,8 @@
         "model_access": {
           "solar-pro4": {
             "source": "https://www.upstage.ai/events/ai-initiative-2025-en",
-            "until": "2027-03-31T23:00:00+09:00"
+            "until": "2027-03-31T23:00:00+09:00",
+            "until_time_quote": "March 31, 2027 11:00 PM (KST)"
           }
         },
         "note": ""
@@ -4465,8 +4466,7 @@
         "keywords": [
           "Free access to AI models",
           "Solar Pro 4",
-          "internal review and approval",
-          "March 31, 2027"
+          "internal review and approval"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -4487,8 +4487,8 @@
         "ids": [
           "solar-pro4"
         ],
-        "what": "Approved schools, universities, hospitals and nonprofits get free API model access for up to one year",
-        "limits": "Approved institutional access: Usage allowance: amount not published (period not published); scope not published (up to one year within the program usage period, after approval)\n\nInstitutional approval is required; apply to the program and receive instructions by email. Access lasts up to one year within the program usage period ending March 31, 2027. Numerical usage limits are not published. General API signup credit is unconfirmed; browser-only free testing and document-agent runs are separate from coding-model API access.",
+        "what": "Schools, universities, university hospitals and nonprofits can apply for free API access.",
+        "limits": "Approved institutional access: Usage allowance: amount not published (period not published); scope not published (up to one year from approval, within the program period)\n\nApply through the program page. Upstage reviews applications and emails instructions to approved institutions. Browser trials and document processing have separate terms.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -8187,11 +8187,12 @@
         "https://freebuff.com/llms.txt",
         "https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-models.ts",
         "https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-sol-promo.ts",
-        "https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts"
+        "https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts",
+        "https://freebuff.com/blog/does-freebuff-require-id-verification-or-credit-card-2026"
       ],
       "card_required": false,
       "offering": "Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.",
-      "limits": "“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Promotional prices are temporary, and any price may change.” “Your daily hours reset at midnight in your local timezone.” “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).\n\nHour estimates use the full-access allowance on one model. Solar Pro 4: unmetered offer; available in limited mode; Solar Mini 4.5: unmetered offer; available in limited mode; MiMo v2.6 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash: shared daily hours; 15 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Fast: shared daily hours; 10 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Efficient: shared daily hours; 30 hours with the whole allowance; available in limited mode; Beam 1.0: unmetered offer; available in limited mode; Nemotron 3.5 Lightning: unmetered offer; available in limited mode; Glyph Cluster: unmetered offer; available in limited mode; GPT-6 Luna: paid plan; Muse Spark 1.3: paid plan; Muse Ember: paid plan; Claude Haiku 5.5 · 100k context: paid plan; GPT-6.1 Terra: paid plan; GLM 5.3 Flash: offer ended 2026-11-06 05:00+00:00; Gemini 4 Argon: offer ended 2026-10-27 UTC; Gemini 3.8 Flash: offer ended 2026-10-27 UTC; MiMo 2.6 Pro: offer ended 2026-10-29 UTC; GPT-6.1 Sol: offer ended 2026-11-04 UTC; DeepSeek V4.1 Flash Fast 10/17: offer ended 2026-11-08 UTC; Gemini 3.1 Flash Lite: specialist tasks only.\n\nGPT-6 Luna, Muse Spark 1.3, Muse Ember, Claude Haiku 5.5 · 100k context: These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement. (source: https://freebuff.com/plans). GPT-6.1 Terra: OpenAI's model, on paid plans, two sessions a day. MiMo v2.6 Flash Fast: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. (source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts). Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research.\n\nDeepSeek V4.1 Flash Fast is the default at full access. At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan. (source: https://freebuff.com/llms.txt).",
+      "limits": "“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Your daily hours reset at midnight in your local timezone.” Freebuff says it disabled optional VPN identity checks. Some signups “may be asked for a standard SMS phone check”. The forthcoming terms allow broader identity checks. “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).\n\nHour estimates use the full-access allowance on one model. Solar Pro 4: unmetered offer; available in limited mode; Solar Mini 4.5: unmetered offer; available in limited mode; MiMo v2.6 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash: shared daily hours; 15 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Fast: shared daily hours; 10 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Efficient: shared daily hours; 30 hours with the whole allowance; available in limited mode; Beam 1.0: unmetered offer; available in limited mode; Nemotron 3.5 Lightning: unmetered offer; available in limited mode; Glyph Cluster: unmetered offer; available in limited mode; GPT-6 Luna: paid plan; Muse Spark 1.3: paid plan; Muse Ember: paid plan; Claude Haiku 5.5 · 100k context: paid plan; GPT-6.1 Terra: paid plan; GLM 5.3 Flash: offer ended 2026-11-06 05:00+00:00; Gemini 4 Argon: offer ended 2026-10-27 UTC; Gemini 3.8 Flash: offer ended 2026-10-27 UTC; MiMo 2.6 Pro: offer ended 2026-10-29 UTC; GPT-6.1 Sol: offer ended 2026-11-04 UTC; DeepSeek V4.1 Flash Fast 10/17: offer ended 2026-11-08 UTC; Gemini 3.1 Flash Lite: specialist tasks only.\n\nGPT-6 Luna, Muse Spark 1.3, Muse Ember, Claude Haiku 5.5 · 100k context: These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement. (source: https://freebuff.com/plans). GPT-6.1 Terra: OpenAI's model, on paid plans, two sessions a day. MiMo v2.6 Flash Fast: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. (source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts). Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research.\n\nDeepSeek V4.1 Flash Fast is the default at full access. At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan. (source: https://freebuff.com/llms.txt).",
       "free_part": "models",
       "models": [
         {
@@ -8570,7 +8571,7 @@
         ],
         "ids": [],
         "what": "Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.",
-        "limits": "“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Promotional prices are temporary, and any price may change.” “Your daily hours reset at midnight in your local timezone.” “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).\n\nHour estimates use the full-access allowance on one model. Solar Pro 4: unmetered offer; available in limited mode; Solar Mini 4.5: unmetered offer; available in limited mode; MiMo v2.6 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash: shared daily hours; 15 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Fast: shared daily hours; 10 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Efficient: shared daily hours; 30 hours with the whole allowance; available in limited mode; Beam 1.0: unmetered offer; available in limited mode; Nemotron 3.5 Lightning: unmetered offer; available in limited mode; Glyph Cluster: unmetered offer; available in limited mode; GPT-6 Luna: paid plan; Muse Spark 1.3: paid plan; Muse Ember: paid plan; Claude Haiku 5.5 · 100k context: paid plan; GPT-6.1 Terra: paid plan; GLM 5.3 Flash: offer ended 2026-11-06 05:00+00:00; Gemini 4 Argon: offer ended 2026-10-27 UTC; Gemini 3.8 Flash: offer ended 2026-10-27 UTC; MiMo 2.6 Pro: offer ended 2026-10-29 UTC; GPT-6.1 Sol: offer ended 2026-11-04 UTC; DeepSeek V4.1 Flash Fast 10/17: offer ended 2026-11-08 UTC; Gemini 3.1 Flash Lite: specialist tasks only.\n\nGPT-6 Luna, Muse Spark 1.3, Muse Ember, Claude Haiku 5.5 · 100k context: These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement. (source: https://freebuff.com/plans). GPT-6.1 Terra: OpenAI's model, on paid plans, two sessions a day. MiMo v2.6 Flash Fast: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. (source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts). Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research.\n\nDeepSeek V4.1 Flash Fast is the default at full access. At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan. (source: https://freebuff.com/llms.txt).",
+        "limits": "“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Your daily hours reset at midnight in your local timezone.” Freebuff says it disabled optional VPN identity checks. Some signups “may be asked for a standard SMS phone check”. The forthcoming terms allow broader identity checks. “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).\n\nHour estimates use the full-access allowance on one model. Solar Pro 4: unmetered offer; available in limited mode; Solar Mini 4.5: unmetered offer; available in limited mode; MiMo v2.6 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash: shared daily hours; 15 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Fast: shared daily hours; 10 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Efficient: shared daily hours; 30 hours with the whole allowance; available in limited mode; Beam 1.0: unmetered offer; available in limited mode; Nemotron 3.5 Lightning: unmetered offer; available in limited mode; Glyph Cluster: unmetered offer; available in limited mode; GPT-6 Luna: paid plan; Muse Spark 1.3: paid plan; Muse Ember: paid plan; Claude Haiku 5.5 · 100k context: paid plan; GPT-6.1 Terra: paid plan; GLM 5.3 Flash: offer ended 2026-11-06 05:00+00:00; Gemini 4 Argon: offer ended 2026-10-27 UTC; Gemini 3.8 Flash: offer ended 2026-10-27 UTC; MiMo 2.6 Pro: offer ended 2026-10-29 UTC; GPT-6.1 Sol: offer ended 2026-11-04 UTC; DeepSeek V4.1 Flash Fast 10/17: offer ended 2026-11-08 UTC; Gemini 3.1 Flash Lite: specialist tasks only.\n\nGPT-6 Luna, Muse Spark 1.3, Muse Ember, Claude Haiku 5.5 · 100k context: These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement. (source: https://freebuff.com/plans). GPT-6.1 Terra: OpenAI's model, on paid plans, two sessions a day. MiMo v2.6 Flash Fast: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. (source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts). Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research.\n\nDeepSeek V4.1 Flash Fast is the default at full access. At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan. (source: https://freebuff.com/llms.txt).",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -9129,11 +9130,14 @@
         "https://llmtr.com/models/creekside/qwen3.8-27b-creekside-free",
         "https://llmtr.com/models/creekside/qwen3.6-35b-a3b-creekside-free",
         "https://llmtr.com/models/creekside/gemma-4-31b-it-creekside-free",
-        "https://llmtr.com/models/creekside/muse-glimmer-30b-creekside-free"
+        "https://llmtr.com/models/creekside/muse-glimmer-30b-creekside-free",
+        "https://llmtr.com/docs/en/gateway/liquid/",
+        "https://llmtr.com/docs/en/gateway/parallel/",
+        "https://llmtr.com/docs/en/gateway/prime-intellect/"
       ],
       "card_required": false,
       "offering": "Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up",
-      "limits": "Nemotron Ultra and Qwen3.8 27B: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together; does not renew; can end early if the free allocation runs out); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account per model (20,000 characters across all messages; no tool calling; can end early if the free allocation runs out); for `parallel/parallel-free`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database. For free Nemotron3.5 Super VL, inputs \"may be retained by the provider and used to improve the model\".",
+      "limits": "Nemotron Ultra and Qwen3.8 27B: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nINTELLECT-4: Usage allowance: amount not published (period not published); scope not published (May end early. The provider may store prompts and answers and use them for training. Keep sensitive data out.); for `prime-intellect/intellect-4-free`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
       "quotas": [
         {
           "unit": "usage",
@@ -9155,12 +9159,14 @@
           "period": "day",
           "scope": "unspecified",
           "label": "Nemotron3.5 Super VL",
+          "condition": "The provider may retain text, images and videos to improve the model.",
+          "condition_quote": "Text, images and videos sent to the free row may be retained by the provider and used to improve the model",
           "source": "https://llmtr.com/docs/en/gateway/nemotron-3-5-super-vl/",
           "quote": "free of charge with a daily quota",
           "model_ids": [
             "nvidia/nemotron-3.5-super-vl-free"
           ],
-          "reviewed_on": "2026-12-14",
+          "reviewed_on": "2026-12-19",
           "amount": null
         },
         {
@@ -9168,28 +9174,43 @@
           "period": "one-time",
           "scope": "unspecified",
           "label": "LFM3",
-          "condition": "Input and output count together; does not renew; can end early if the free allocation runs out",
-          "condition_quote": "ücretsiz kullanım için ayrılan kota daha önce biterse o tarihten önce kapanır.",
-          "source": "https://llmtr.com/models/liquid/lfm3-1.7b-free",
-          "quote": "Ücretsiz kullanım bir hakla sınırlıdır; hak girdi ve çıktıyı birlikte sayar ve dönem içinde yenilenmez.",
+          "condition": "Input and output count together, including reasoning. No refill. The offer can end early.",
+          "condition_quote": "Reasoning tokens count as output against your allowance",
+          "source": "https://llmtr.com/docs/en/gateway/liquid/",
+          "quote": "Free use is limited by an allowance that counts input and output together and does not renew during the offer.",
           "model_ids": [
             "liquid/lfm3-1.7b-free"
           ],
-          "reviewed_on": "2026-12-14",
+          "reviewed_on": "2026-12-19",
           "amount": null
         },
         {
           "unit": "usage",
-          "scope": "account-model",
+          "scope": "account",
           "label": "Parallel",
-          "condition": "20,000 characters across all messages; no tool calling; can end early if the free allocation runs out",
-          "condition_quote": "ücretsiz kullanım için ayrılan kota daha önce biterse o tarihten önce kapanır. Hesap başına ücretsiz kullanım sınırlıdır.",
-          "source": "https://llmtr.com/models/parallel/parallel-free",
-          "quote": "Yalnızca metin kabul eder; mesajlar toplam 20.000 karakteri geçemez. Araç çağrısı yoktur.",
+          "condition": "Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.",
+          "condition_quote": "Messages can total at most 20,000 characters and at least one user message is required.",
+          "source": "https://llmtr.com/docs/en/gateway/parallel/",
+          "quote": "Free use is limited per account, and the two models share one allowance.",
           "model_ids": [
             "parallel/parallel-free"
           ],
-          "reviewed_on": "2026-12-14",
+          "reviewed_on": "2026-12-19",
+          "amount": null,
+          "period": null
+        },
+        {
+          "unit": "usage",
+          "scope": "unspecified",
+          "label": "INTELLECT-4",
+          "condition": "May end early. The provider may store prompts and answers and use them for training. Keep sensitive data out.",
+          "condition_quote": "On the free version, prompts and responses may be stored by the provider and used for model training.",
+          "source": "https://llmtr.com/docs/en/gateway/prime-intellect/",
+          "quote": "it may end earlier",
+          "model_ids": [
+            "prime-intellect/intellect-4-free"
+          ],
+          "reviewed_on": "2026-12-19",
           "amount": null,
           "period": null
         }
@@ -9203,6 +9224,10 @@
         {
           "family": "nemotron-3.5-super-vl-120b-a12b",
           "aa_model": "nemotron-3-5-super-vl"
+        },
+        {
+          "family": "intellect-4",
+          "aa_auto": false
         },
         {
           "family": "nemotron-3-ultra",
@@ -9224,7 +9249,8 @@
           "nvidia/nemotron-3.5-super-vl-free",
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
-          "thinkingmachines/inkling-2-mini-free"
+          "thinkingmachines/inkling-2-mini-free",
+          "prime-intellect/intellect-4-free"
         ],
         "model_bindings": {
           "internlm/intern-s2-free": {
@@ -9272,6 +9298,11 @@
             "family": "inkling-2-mini",
             "source": "https://llmtr.com/en/models/thinkingmachines/inkling-2-mini-free",
             "quote": "Canonical ID thinkingmachines/inkling-2-mini-free"
+          },
+          "prime-intellect/intellect-4-free": {
+            "family": "intellect-4",
+            "source": "https://llmtr.com/docs/en/gateway/prime-intellect/",
+            "quote": "prime-intellect/intellect-4-free is the same model"
           }
         },
         "model_access": {
@@ -9346,12 +9377,14 @@
             "until": "2026-10-31T23:59:00+03:00"
           },
           "liquid/lfm3-1.7b-free": {
-            "source": "https://llmtr.com/models/liquid/lfm3-1.7b-free",
-            "until": "2026-12-30T23:59:00+03:00"
+            "source": "https://llmtr.com/docs/en/gateway/liquid/",
+            "until": "2026-12-30T23:59:00+03:00",
+            "until_time_quote": "is free until 30 December 2026, 23:59 (TRT)"
           },
           "parallel/parallel-free": {
-            "source": "https://llmtr.com/models/parallel/parallel-free",
-            "until": "2027-01-04T23:59:00+03:00"
+            "source": "https://llmtr.com/docs/en/gateway/parallel/",
+            "until": "2027-01-04T23:59:00+03:00",
+            "until_time_quote": "are free until 4 January 2027, 23:59 (TRT)"
           },
           "qwen/qwen3.8-max-free": {
             "source": "https://llmtr.com/models/qwen/qwen3.8-max-free",
@@ -9406,6 +9439,11 @@
             "source": "https://llmtr.com/en/models/aleph-alpha/bienenelfe-1.1",
             "until": "2026-12-15T00:00:00Z",
             "until_time_quote": "It is free until 15 December 2026 00:00 UTC"
+          },
+          "prime-intellect/intellect-4-free": {
+            "source": "https://llmtr.com/docs/en/gateway/prime-intellect/",
+            "until": "2026-12-22T23:59:00+03:00",
+            "until_time_quote": "free until 22 December 2026, 23:59 (TRT)"
           }
         },
         "model_limits": {
@@ -9634,7 +9672,8 @@
           "nemotron-3-ultra",
           "qwen3.8-27b",
           "nemotron-3.5-super-vl-120b-a12b",
-          "inkling-2-mini"
+          "inkling-2-mini",
+          "intellect-4"
         ],
         "ids": [
           "nvidia/nemotron-3-ultra-550b-a55b",
@@ -9642,17 +9681,19 @@
           "nvidia/nemotron-3.5-super-vl-free",
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
-          "thinkingmachines/inkling-2-mini-free"
+          "thinkingmachines/inkling-2-mini-free",
+          "prime-intellect/intellect-4-free"
         ],
         "what": "Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up",
-        "limits": "Nemotron Ultra and Qwen3.8 27B: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together; does not renew; can end early if the free allocation runs out); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account per model (20,000 characters across all messages; no tool calling; can end early if the free allocation runs out); for `parallel/parallel-free`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database. For free Nemotron3.5 Super VL, inputs \"may be retained by the provider and used to improve the model\".",
+        "limits": "Nemotron Ultra and Qwen3.8 27B: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nINTELLECT-4: Usage allowance: amount not published (period not published); scope not published (May end early. The provider may store prompts and answers and use them for training. Keep sensitive data out.); for `prime-intellect/intellect-4-free`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
         "why": "",
         "access": "",
         "modelAccess": {
           "nemotron-3-ultra": "",
           "qwen3.8-27b": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "inkling-2-mini": ""
+          "inkling-2-mini": "",
+          "intellect-4": "until 2026-12-22"
         },
         "section": {
           "id": "aggregator"
@@ -9667,7 +9708,8 @@
           "nemotron-3-ultra": "",
           "qwen3.8-27b": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "inkling-2-mini": ""
+          "inkling-2-mini": "",
+          "intellect-4": "until 2026-12-22"
         },
         "ids": {
           "nvidia/nemotron-3-ultra-550b-a55b": "",
@@ -9675,7 +9717,8 @@
           "nvidia/nemotron-3.5-super-vl-free": "",
           "liquid/lfm3-1.7b-free": "free until 2026-12-30 23:59+03:00",
           "parallel/parallel-free": "free until 2027-01-04 23:59+03:00",
-          "thinkingmachines/inkling-2-mini-free": ""
+          "thinkingmachines/inkling-2-mini-free": "",
+          "prime-intellect/intellect-4-free": "free until 2026-12-22 23:59+03:00"
         }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/"
@@ -10695,7 +10738,7 @@
           "reviewed_on": "2026-10-06"
         },
         {
-          "amount": 4.0,
+          "amount": 4,
           "unit": "requests",
           "period": "concurrent",
           "scope": "account",
@@ -16269,7 +16312,7 @@
       "limits": "All free models: 1 request at once per account\n\nGeneral: Per-minute requests allowance: see your account for values; scope not published\n\nFree models: Hourly requests allowance: see your account for values; Daily requests allowance: see your account for values; Hourly tokens allowance: see your account for values; Daily tokens allowance: see your account for values; scope not published\n\nAn account and API key are required. The free request slot is shared across all free models and account keys, for streaming and non-streaming chat; paid requests use separate limits. Other request and token budgets depend on configuration; the authenticated rate-limit endpoint reports current minute, hourly and daily counters. Those counters do not establish one scope for every key, model and upstream limit or show whether the free slot is occupied. The public catalog can list an enabled alias whose backend is disabled, so listing does not prove a successful completion. Planned or disabled rows are excluded. Other numeric budgets and reset times are not publicly fixed.",
       "quotas": [
         {
-          "amount": 1.0,
+          "amount": 1,
           "unit": "requests",
           "period": "concurrent",
           "scope": "account",
@@ -24175,6 +24218,13 @@
       "rows": [
         "nvidia-nim"
       ]
+    },
+    {
+      "family": "intellect-4",
+      "rows": [
+        "llmtr"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/intellect-4/"
     },
     {
       "family": "intern-s2-preview-35b",

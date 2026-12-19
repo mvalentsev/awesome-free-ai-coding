@@ -9,12 +9,31 @@ scout's PR cut a long sentence here too, so each cut reads the same.
 """
 from __future__ import annotations
 
-__all__ = ["number", "ordinal", "weeks", "series", "clip"]
+import re
+
+__all__ = ["contains_phrase", "number", "ordinal", "weeks", "series", "clip"]
 
 _NUMBERS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven",
             8: "eight", 9: "nine", 10: "ten"}
 _ORDINALS = {1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth", 6: "sixth",
              7: "seventh", 8: "eighth", 9: "ninth", 10: "tenth"}
+
+
+def contains_phrase(text: str, phrase: str) -> bool:
+    """Match normalized evidence without taking part of a larger number."""
+    if not phrase or phrase not in text:
+        return False
+    left = r"(?<!\d)(?<!\d[.,'])" if phrase[0].isdigit() else ''
+    right = r"(?!\d|[.,']\d)" if phrase[-1].isdigit() else ''
+    # Page normalization folds thin and nonbreaking spaces into plain spaces.
+    # A standalone zero before a cap is a separate value (e.g. "$0 100 requests").
+    if left and re.match(r'\d{3}(?!\d)', phrase):
+        left += r'(?<![1-9] )(?<!\d\d )'
+    if right and not re.search(r'(?<!\d)0$', phrase):
+        right += r'(?! \d{3}(?!\d))'
+    if not left and not right:
+        return True
+    return re.search(left + re.escape(phrase) + right, text) is not None
 
 
 def number(n: int) -> str:

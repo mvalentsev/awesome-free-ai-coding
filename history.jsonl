@@ -569,3 +569,4 @@
 {"ts": "2026-12-19T02:58:09.991578Z", "event": "models", "id": "bazaarlink", "name": "BazaarLink", "url": "https://bazaarlink.ai", "models": ["nemotron-3.5-lightning", "qwen3.7-flash"], "detail": "dropped deepseek-v4-flash"}
 {"ts": "2026-12-19T02:58:09.991578Z", "event": "models", "id": "infron", "name": "Infron", "url": "https://infron.ai", "models": ["qwen4-35b-a3b-uncensored"], "detail": "added qwen4-35b-a3b-uncensored"}
 {"ts": "2026-12-19T14:47:16.545242Z", "event": "added", "id": "vaaya", "name": "Vaaya", "url": "https://vaaya.ai/free-llm-api", "models": [], "detail": "OpenAI-compatible chat with a shared daily allowance for open models"}
+{"ts": "2026-12-19T19:58:59.338497Z", "event": "models", "id": "llmtr", "name": "LLMTR", "url": "https://llmtr.com", "models": ["nemotron-3-ultra", "qwen3.8-27b", "nemotron-3.5-super-vl-120b-a12b", "inkling-2-mini", "intellect-4"], "detail": "added intellect-4"}

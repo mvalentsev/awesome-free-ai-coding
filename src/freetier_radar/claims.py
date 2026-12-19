@@ -486,6 +486,8 @@ def _shared_source(root: Path) -> tuple[str, ...]:
     from .models import _RegistryDumper, _link_evidence
     url = "https://example.org/policy"
     row = {"id": "sample", "source_urls": [url], "probe": {"endpoint": url},
+           "api": {"model_ids": ["one"], "model_access": {"one": {"source": url}}},
+           "page_catalog": {"source": url, "budgets": [{"amount_source": url}]},
            "quotas": [{"source": url}], "access": {"source": url},
            "border": {"source": url}, "data_use": {"url": url}}
     _link_evidence(row)
@@ -738,7 +740,9 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r'can share one `(ids)` list\s+and date\. An observation (inherits) the probe catalog URL, falling back to a\s+directly probed page',
           _catalog_observation_group, "models.Entry._expand_lane_dates and the writer round trip in tests/test_bars.py"),
     Claim("CONTRIBUTING.md", r'Set `(amount_from_quote): true` on a page or catalog',
-          lambda root: tuple(k for k in UsageQuota.model_fields if k == 'amount_from_quote'),
+          lambda root: ('amount_from_quote',) if UsageQuota(
+              amount=30, unit='requests', period='minute', scope='account',
+              source='https://example.org/pricing', quote='30 requests per minute').amount_from_quote else (),
           "quotas.UsageQuota; registry round trip and HTTP drift controls in tests/test_quotas.py"),
     Claim("CONTRIBUTING.md", r'For a table, set `(amount_from_quote): true` with the full value\s+in `table\.(cell_part)`',
           lambda root: ('amount_from_quote', 'cell_part') if ('amount_from_quote' in UsageQuota.model_fields
@@ -780,6 +784,12 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           lambda root: ('until_time_quote', 'until')
           if {'until_time_quote', 'until'} <= FreeAccess.model_fields.keys() else (),
           "models.FreeAccess and quotes.access_quotes; catalog probe and expiry regression in tests/test_free_access.py"),
+    Claim("CONTRIBUTING.md", r'an (AM/PM) time with a supported\s+zone such as (KST)',
+          lambda root: ("AM/PM", "KST") if FreeAccess.model_validate({
+              "source": "https://example.org/program",
+              "until_time_quote": "March 31, 2027 12:00 AM (KST)",
+          }).ends_at.isoformat() == "2027-03-31T00:00:00+09:00" else (),
+          "models.quoted_time_deadline and tests/test_free_access.py"),
     Claim("CONTRIBUTING.md", r'a shutdown\s+notice with matching Pacific and (UTC) times',
           lambda root: ("UTC",) if FreeAccess.model_validate({
               "source": "https://example.com/models/preview",

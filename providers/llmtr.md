@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'LLMTR free tier: limits, free models, verified 2026-12-17'
-description: 'Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up. Free models: inkling-2-mini, nemotron-3.5-super-vl-120b-a12b, nemotron-3-ultra, qwen3.8-27b. Some free chat routes are available with zero balance before a top-up. Paid…'
+description: 'Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up. Free models: inkling-2-mini, nemotron-3.5-super-vl-120b-a12b, intellect-4, nemotron-3-ultra, qwen3.8-27b. Some free chat routes are available with zero balance before a…'
 permalink: /providers/llmtr/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-19
 crumb: LLMTR
 model_sort: true
 ---
@@ -20,19 +20,21 @@ Turkish OpenAI-compatible gateway with free models on a zero balance and dated p
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="inkling-2-mini">[`inkling-2-mini`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-mini/)</span>, <span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="nemotron-3-ultra">[`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/)</span>, <span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span></span>
+<span data-model-sort-inline><span data-model-family="inkling-2-mini">[`inkling-2-mini`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-mini/)</span>, <span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="intellect-4">[`intellect-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/intellect-4/) (until 2026-12-22)</span>, <span data-model-family="nemotron-3-ultra">[`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/)</span>, <span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span></span>
 
 ## Limits, in the vendor's words
 
 Nemotron Ultra and Qwen3.8 27B: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`
 
-Nemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3.5-super-vl-free`
+Nemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`
 
-LFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together; does not renew; can end early if the free allocation runs out); for `liquid/lfm3-1.7b-free`
+LFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`
 
-Parallel: Usage allowance: amount not published (period not published) per account per model (20,000 characters across all messages; no tool calling; can end early if the free allocation runs out); for `parallel/parallel-free`
+Parallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`
 
-Some free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database. For free Nemotron3.5 Super VL, inputs "may be retained by the provider and used to improve the model".
+INTELLECT-4: Usage allowance: amount not published (period not published); scope not published (May end early. The provider may store prompts and answers and use them for training. Keep sensitive data out.); for `prime-intellect/intellect-4-free`
+
+Some free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.
 
 ## Where it is offered
 
@@ -46,9 +48,10 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 - Base URL: `https://llmtr.com/v1`
 - Key: `LLMTR_API_KEY` — get one at <https://llmtr.com/dashboard/api-keys>
-- Callable ids: `thinkingmachines/inkling-2-mini-free`, `nvidia/nemotron-3.5-super-vl-free`, `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`, `liquid/lfm3-1.7b-free`, `parallel/parallel-free`
-- `liquid/lfm3-1.7b-free`: free until 2026-12-30 23:59+03:00 ([conditions](https://llmtr.com/models/liquid/lfm3-1.7b-free))
-- `parallel/parallel-free`: free until 2027-01-04 23:59+03:00 ([conditions](https://llmtr.com/models/parallel/parallel-free))
+- Callable ids: `thinkingmachines/inkling-2-mini-free`, `nvidia/nemotron-3.5-super-vl-free`, `prime-intellect/intellect-4-free`, `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`, `liquid/lfm3-1.7b-free`, `parallel/parallel-free`
+- `prime-intellect/intellect-4-free`: free until 2026-12-22 23:59+03:00 ([conditions](https://llmtr.com/docs/en/gateway/prime-intellect/))
+- `liquid/lfm3-1.7b-free`: free until 2026-12-30 23:59+03:00 ([conditions](https://llmtr.com/docs/en/gateway/liquid/))
+- `parallel/parallel-free`: free until 2027-01-04 23:59+03:00 ([conditions](https://llmtr.com/docs/en/gateway/parallel/))
 - Note: New accounts have a lower free allowance for 24 hours. Nemotron3.5 VL: omit reasoning_effort; reasoning: false disables thinking.
 
 Try it from your terminal with your key in `LLMTR_API_KEY` — it goes from your machine to the vendor and nowhere else:
@@ -118,11 +121,15 @@ curl -s https://llmtr.com/v1/chat/completions \
 - Source: <https://llmtr.com/models/creekside/qwen3.6-35b-a3b-creekside-free>
 - Source: <https://llmtr.com/models/creekside/gemma-4-31b-it-creekside-free>
 - Source: <https://llmtr.com/models/creekside/muse-glimmer-30b-creekside-free>
+- Source: <https://llmtr.com/docs/en/gateway/liquid/>
+- Source: <https://llmtr.com/docs/en/gateway/parallel/>
+- Source: <https://llmtr.com/docs/en/gateway/prime-intellect/>
 
 ## History
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-19` — Free models changed: added intellect-4
 - `2026-12-17` — Free models changed: added inkling-2-mini
 - `2026-12-16` — Free models changed: dropped sage-s2.1-flash
 - `2026-12-16` — Free models changed: dropped muse-ember-1.1

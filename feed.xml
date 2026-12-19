@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-19T14:47:16Z</updated>
+  <updated>2026-12-19T19:58:59Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/llmtr/20261219T195859Z</id>
+    <title>Free models changed: LLMTR</title>
+    <link rel="alternate" href="https://llmtr.com"/>
+    <updated>2026-12-19T19:58:59Z</updated>
+    <summary type="text">added intellect-4 · free models: nemotron-3-ultra, qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b, inkling-2-mini, intellect-4</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/vaaya/20261219T144716Z</id>
     <title>Added: Vaaya</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://kiosapi.id"/>
     <updated>2026-12-11T21:33:01Z</updated>
     <summary type="text">dropped llama-3.1-8b, qwen3-30b · free models: glm-4.7-flash, gemma-4-26b-a4b, sea-lion-27b</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/nous-portal/20261211T213301Z</id>
-    <title>Free models changed: Nous Portal (Hermes Agent)</title>
-    <link rel="alternate" href="https://portal.nousresearch.com"/>
-    <updated>2026-12-11T21:33:01Z</updated>
-    <summary type="text">dropped solar-mini-4, step-3.7-flash</summary>
   </entry>
 </feed>

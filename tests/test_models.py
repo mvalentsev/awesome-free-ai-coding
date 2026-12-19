@@ -1019,3 +1019,19 @@ def test_shared_evidence_url_is_edited_once_per_provider(tmp_path):
     assert second == entries[1]
     save_registry(path, [second])
     assert before.endswith(path.read_text().removeprefix("entries:\n"))
+
+
+def test_current_model_sources_follow_edits_without_moving_expired_evidence(tmp_path):
+    source = "https://example.org/offers"
+    row = {**sample_entry(), "source_urls": [source], "models": [],
+           "api": {"model_ids": ["today"], "ignored_ids": ["past"],
+                   "model_access": {mid: {"source": source, "until": day}
+                                    for mid, day in [("today", "2027-01-01"), ("past", "2026-01-01")]}}}
+    path = tmp_path / "registry.yaml"
+    save_registry(path, [Entry.model_validate(row)])
+    saved = path.read_text()
+    updated = "https://example.org/new-offers"
+    path.write_text(saved.replace(source, updated, 1))
+    access = load_registry(path)[0].api.model_access
+    assert access["today"].source == updated
+    assert access["past"].source == source

@@ -75,7 +75,8 @@ parser checks any named weekday. Date-only offers use the inclusive UTC calendar
 cutoff. When the quote is on the directly probed page, omit the access source and leave the
 deadline out of `probe.keywords`. The registry retains the quote as the date
 source. `until_time_quote` supplies `until` for a source with an explicit date,
-time and zone. It accepts a 24-hour time with a supported zone or a shutdown
+time and zone. It accepts a 24-hour time or an AM/PM time with a supported
+zone such as KST. It also accepts a shutdown
 notice with matching Pacific and UTC times. The scheduled probe checks the quote
 independently of model identity. Omit the access source when the quote uses the
 same page as its model binding. Use an explicit `until` for a source with a different
@@ -328,9 +329,12 @@ Other quotas can inherit the direct page probe URL. Keep a separate source for
 independent pages and indexed documents. Conditions and reset words need
 evidence on the same source. Set `amount_from_quote: true` on a page or catalog
 quota whose quote supplies one positive amount. Use `value_phrase` to identify
-the amount when the quote contains other numbers. The registry writer saves the
-quote as the source of the amount, and the published quota still includes the
-numeric amount. For a table, set `amount_from_quote: true` with the full value
+the amount when the quote contains other numbers. Normalization also converts
+an explicit amount to this form when the selected phrase gives that value alone.
+Leave the amount and the flag out for an unpublished cap. The probe checks the
+whole number in the phrase, so “200 requests” cannot match “1,200 requests”.
+The published quota still includes the numeric amount.
+For a table, set `amount_from_quote: true` with the full value
 in `table.cell_part`. The probe compares the entire selected cell, including
 the unit and interval printed there. For a cell in the form
 “N, on a S-second sliding window” the amount comes from N and the configured
@@ -360,7 +364,8 @@ evidence without advertising a current allowance.
 
 Keep each shared evidence URL in `source_urls`. The registry writer uses
 YAML anchors for matching probe, quota, payment, region and data-use links
-within a provider. Edit the URL after `&` to move all its references together.
+within a provider, including plan pages, current model IDs, their access
+conditions and output budgets. Edit the URL after `&` to move all its references together.
 To move just one check, replace its `*` reference with the new URL and add
 that source to the list. Run `freetier-check --normalize` to regenerate the
 names. Keep connection targets, historical citations and vendor quotes separate.

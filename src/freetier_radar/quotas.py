@@ -9,6 +9,7 @@ from datetime import date
 from typing import TYPE_CHECKING, Literal
 from .html_actions import VOID_TAGS
 from .source_urls import valid_source_url
+from .words import contains_phrase
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -425,10 +426,15 @@ class UsageQuota(BaseModel):
                 if len(numbers) != 1:
                     raise ValueError('a multi-number quota quote needs a specific value_phrase')
                 phrase = self.quote
-            if ' '.join(phrase.casefold().split()) not in ' '.join(self.quote.casefold().split()):
+            if not contains_phrase(' '.join(self.quote.casefold().split()), ' '.join(phrase.casefold().split())):
                 raise ValueError('quota.value_phrase must be part of its source quote')
-            if self.amount not in _numbers(phrase):
+            amounts = _numbers(phrase)
+            if self.amount not in amounts:
                 raise ValueError('quota.amount is not the number in its value_phrase')
+            # A fixed page or catalog amount already verified against a single
+            # value can be reconstructed on every load. Never infer a missing cap.
+            if len(amounts) == 1:
+                self.amount_from_quote = True
             units = {'requests':r'\b(?:requests?|(?:api )?calls?)\b|(?<![a-z])(?:rpm|rpd|rps|req)(?![a-z])|请求|调用',
                      'USD':r'\$|\b(?:USD|dollars?)\b', 'INR':r'₹|\bINR\b',
                      'credits':r'\b(?:credits?|Hypercredits?)\b|积分|魔粒',
@@ -520,28 +526,36 @@ def quota_changes(body: str, quota: UsageQuota) -> list[str]:
     import httpx
     if quota.follow is not None:
         return ['quota source index could not be resolved to its current document']
-    def found(text):
-        return flatten(quota.quote) in flatten(text)
+    evidence = ((quota.quote, 'quote'), (quota.reset, 'reset'),
+                (quota.condition_quote, 'condition'), (quota.period_quote, 'renewal/grant evidence'))
+    phrases = [(flatten(phrase), label) for phrase, label in evidence if phrase]
     if quota.read == 'catalog':
         try:
             response = httpx.Response(200, text=body)
             items = _catalog_items(response) or []
         except (ValueError, TypeError):
             items = []
-        by_id = {_model_id(m): m for m in items}
-        def evidenced(model):
-            text = str(model.get('description') or model.get('desc') or '')
-            return (found(text) and (not quota.reset or flatten(quota.reset) in flatten(text))
-                    and (not quota.period_quote or flatten(quota.period_quote) in flatten(text))
-                    and (not quota.condition_quote or flatten(quota.condition_quote) in flatten(text)))
-        return [f'{mid}: quota quote no longer in this model description' for mid in quota.model_ids
-                if mid not in by_id or not evidenced(by_id[mid])]
+        by_id = {}
+        for item in items:
+            by_id.setdefault(_model_id(item), []).append(item)
+        notes = []
+        for mid in quota.model_ids:
+            matches = by_id.get(mid, [])
+            if len(matches) > 1:
+                notes.append(f'{mid}: ambiguous quota evidence for duplicate catalog ID')
+                continue
+            if not matches:
+                notes.append(f'{mid}: quota model missing from catalog')
+                continue
+            model = matches[0]
+            text = flatten(str(model.get('description') or model.get('desc') or ''))
+            if not all(contains_phrase(text, phrase) for phrase, _ in phrases):
+                notes.append(f'{mid}: quota quote no longer in this model description')
+        return notes
     notes = []
     texts = page_texts(body)
-    for phrase, label in ((quota.quote, 'quote'), (quota.reset, 'reset'),
-                          (quota.condition_quote, 'condition'),
-                          (quota.period_quote, 'renewal/grant evidence')):
-        if phrase and not any(flatten(phrase) in text for text in texts):
+    for phrase, label in phrases:
+        if not any(contains_phrase(text, phrase) for text in texts):
             notes.append(f'quota {label} no longer on its source')
     if quota.read == 'constant':
         values = re.findall(r'\bconst\s+' + re.escape(quota.constant) + r'\s*=\s*([0-9]+(?:\.[0-9]+)?(?:e[+-]?[0-9]+)?)\s*[;,]', body, re.I)

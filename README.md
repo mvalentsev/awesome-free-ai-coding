@@ -3,7 +3,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/hero-narrow.svg">
-  <img alt="awesome-free-ai-coding — 128 live offers, 123 need no card, 147 free models, 85 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
+  <img alt="awesome-free-ai-coding — 128 live offers, 123 need no card, 148 free models, 85 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
 </picture>
 
 [![pipeline](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml/badge.svg)](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml)
@@ -52,7 +52,7 @@
 
 </details>
 
-[All 147 free model families](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index), including those without current scores, remain in the model index.
+[All 148 free model families](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index), including those without current scores, remain in the model index.
 
 **Or pick by what you need:**
 
@@ -189,7 +189,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[NoTrack API](https://notrack.ai/api)** — Operator-hosted OpenAI-compatible API with a first-key trial budget for its single NoTrack Uncensored model<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/notrack-ai/) · [🔑 key](https://notrack.ai/api-keys)</sub>
 - **[Standard Compute](https://standardcompute.com)** — One-time trial for eligible accounts on a model gateway supporting OpenAI Chat Completions and Anthropic Messages<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/standardcompute/) · [🔑 key](https://standardcompute.com/signup)</sub>
 - **[Novita AI](https://novita.ai/)** — OpenAI-compatible inference API with a documented voucher for first-time users<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/novita/) · [🔑 key](https://novita.ai/settings/key-management)</sub>
-- **[Upstage (Solar API)](https://www.upstage.ai/events/ai-initiative-2025-en)** — Approved schools, universities, hospitals and nonprofits get free API model access for up to one year<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/upstage/) · [🔑 key](https://console.upstage.ai/api-keys) · [`solar-pro-4`][] (until 2027-03-31)</sub>
+- **[Upstage (Solar API)](https://www.upstage.ai/events/ai-initiative-2025-en)** — Schools, universities, university hospitals and nonprofits can apply for free API access.<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/upstage/) · [🔑 key](https://console.upstage.ai/api-keys) · [`solar-pro-4`][] (until 2027-03-31)</sub>
 - **[DeepSource](https://deepsource.com)** — AI code review and suggested fixes on existing repositories, with a no-card introductory trial and bundled AI Review credits<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/deepsource/)</sub>
 - **[Vectoree](https://vectoree.ai/)** — Welcome credit for an OpenAI-compatible gateway<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vectoree/)</sub>
 - **[Abliterator.ai](https://abliterator.ai)** 🧪 — One-time inference credit for eligible new Google sign-ups, with Chat Completions and Messages endpoints.<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/abliterator-ai/) · [🔑 key](https://abliterator.ai/keys)</sub>
@@ -203,7 +203,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Requesty](https://www.requesty.ai)** 👁 — OpenAI-compatible router with free models beside a metered catalog, routing, caching and fallbacks<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/requesty/) · [🔑 key](https://app.requesty.ai/api-keys) · [`gemma-4-31b`][] · [`nemotron-3-nano-omni`][] · [`nemotron-3-ultra`][] · [`nemotron-3.5-lightning`][]</sub>
 - **[AIHubMix (free models)](https://aihubmix.com)** — OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/) · [🔑 key](https://console.aihubmix.com/workspaces/default/keys) · [`glm-5.4`][] · [`mimo-v2.6-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-pro/) · [`glm-5.3-flash`][] · [`north-mini-code`][] · [`agents-a1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/agents-a1/) · [`dots-3-note`](https://mvalentsev.github.io/awesome-free-ai-coding/models/dots-3-note/) · [+26 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)</sub>
 - **[Routeway](https://routeway.ai)** — OpenAI-compatible gateway with a rotating :free chat-model lane beside metered models<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/routeway/) · [🔑 key](https://routeway.ai/dashboard/keys)</sub>
-- **[LLMTR](https://llmtr.com)** 👁 — Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) · [🔑 key](https://llmtr.com/dashboard/api-keys) · [`inkling-2-mini`][] · [`nemotron-3.5-super-vl-120b-a12b`][] · [`nemotron-3-ultra`][] · [`qwen3.8-27b`][]</sub>
+- **[LLMTR](https://llmtr.com)** 👁 — Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) · [🔑 key](https://llmtr.com/dashboard/api-keys) · [`inkling-2-mini`][] · [`nemotron-3.5-super-vl-120b-a12b`][] · [`intellect-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/intellect-4/) (until 2026-12-22) · [`nemotron-3-ultra`][] · [`qwen3.8-27b`][]</sub>
 - **[Vercel AI Gateway](https://vercel.com/ai-gateway)** 💳 👁 — OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/) · [🔑 key](https://vercel.com/dashboard/ai-gateway/api-keys) · [`beam-1.0`][] · [`flint-v1.1`][] · [`nemotron-3.5-lightning`][]</sub>
 - **[Vaaya](https://vaaya.ai/free-llm-api)** 🧪 — OpenAI-compatible chat with a shared daily allowance for open models<br><sub>[verified 2026-12-19](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vaaya/) · [🔑 key](https://vaaya.ai/free-llm-api/key)</sub>
 - **[BazaarLink](https://bazaarlink.ai)** — OpenAI-compatible gateway with a shared free allowance on selected models and an auto:free router<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/bazaarlink/) · [🔑 key](https://bazaarlink.ai/keys) · [`nemotron-3.5-lightning`][] · [`qwen3.7-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.7-flash/)</sub>
@@ -225,7 +225,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[CrowLLM (free models)](https://crowllm.com)** — Free OpenAI-compatible Chat Completions with an account API key<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/) · [🔑 key](https://crowllm.com/keys)</sub>
 - **[Liquid Inference (Architect)](https://inference.ai.exchange)** — Inference exchange with a daily allowance for models offered at zero price. Create a workspace API key to use it without a balance or card.<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/liquid-inference/) · [🔑 key](https://inference.ai.exchange)</sub>
 
-**🧠 Looking for one model in particular?** [The website's model index](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index) names all 147 model families on the list and everyone who serves each one free; the comparison is [under Start here](#-start-here). A model gets [a page of its own](https://mvalentsev.github.io/awesome-free-ai-coding/models/) once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion.
+**🧠 Looking for one model in particular?** [The website's model index](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index) names all 148 model families on the list and everyone who serves each one free; the comparison is [under Start here](#-start-here). A model gets [a page of its own](https://mvalentsev.github.io/awesome-free-ai-coding/models/) once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion.
 
 <details>
 <summary><b>🕰 What changed</b> — the last 5 registry events, and an <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a> of each new one</summary>
@@ -233,11 +233,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2026-12-19` | 🔄 Free models changed **[LLMTR](https://llmtr.com)** | <sub>added intellect-4</sub> |
 | `2026-12-19` | ➕ Added **[Vaaya](https://vaaya.ai/free-llm-api)** | <sub>OpenAI-compatible chat with a shared daily allowance for open models</sub> |
 | `2026-12-19` | 🔄 Free models changed **[BazaarLink](https://bazaarlink.ai)** | <sub>dropped deepseek-v4-flash</sub> |
 | `2026-12-19` | 🔄 Free models changed **[Infron](https://infron.ai)** | <sub>added qwen4-35b-a3b-uncensored</sub> |
 | `2026-12-18` | 🔄 Free models changed **[NVIDIA NIM (build.nvidia.com)](https://build.nvidia.com)** | <sub>added inkling-2-small, kimi-k3.1-pro</sub> |
-| `2026-12-18` | 🔄 Free models changed **[Vercel AI Gateway](https://vercel.com/ai-gateway)** | <sub>dropped arrow-2.5</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 

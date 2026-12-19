@@ -571,14 +571,14 @@ entries:
     AI Gateway credits even if neurons remain; the pricing page identifies them. The
     free text-generation rate does not apply to models requiring paid access.
   quotas:
-  - amount: 10000.0
+  - amount_from_quote: true
     unit: neurons
     period: day
     scope: account
     reset: All limits reset daily at 00:00 UTC.
     quote: Our free allocation allows anyone to use a total of 10,000 Neurons per
       day at no charge.
-  - amount: 300.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: account
@@ -1144,7 +1144,7 @@ entries:
     to individual developers who do not receive Copilot through an organization or
     enterprise.
   quotas:
-  - amount: 2000.0
+  - amount_from_quote: true
     unit: completions
     period: month
     scope: account
@@ -1413,7 +1413,7 @@ entries:
     label: Free plan
     quote: Explore Codex capabilities on quick coding tasks
     reviewed_on: '2026-12-15'
-  - amount: 100.0
+  - amount_from_quote: true
     unit: USD
     scope: person
     label: One-time Codex student grant
@@ -1692,7 +1692,7 @@ entries:
     token and use the paid project/model limits; they do not create a larger free
     allowance.
   quotas:
-  - amount: 2.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: disputed
@@ -1990,7 +1990,7 @@ entries:
     change. They spend at each provider's own rates across the router's catalog; a
     spending balance does not make any individual model free.
   quotas:
-  - amount: 0.1
+  - amount_from_quote: true
     unit: USD
     period: month
     scope: account
@@ -2140,21 +2140,19 @@ entries:
   - https://www.upstage.ai/pricing
   - https://console.upstage.ai/docs/resources/faq
   card_required: false
-  offering: Approved schools, universities, hospitals and nonprofits get free API
-    model access for up to one year
-  limits: Institutional approval is required; apply to the program and receive instructions
-    by email. Access lasts up to one year within the program usage period ending March
-    31, 2027. Numerical usage limits are not published. General API signup credit
-    is unconfirmed; browser-only free testing and document-agent runs are separate
-    from coding-model API access.
+  offering: Schools, universities, university hospitals and nonprofits can apply for
+    free API access.
+  limits: Apply through the program page. Upstage reviews applications and emails
+    instructions to approved institutions. Browser trials and document processing
+    have separate terms.
   quotas:
   - unit: usage
     scope: unspecified
     label: Approved institutional access
-    condition: up to one year within the program usage period, after approval
+    condition: up to one year from approval, within the program period
     condition_quote: Available from application approval until March 31, 2027
     quote: Free access to AI models (Solar Pro 4, Document Parse) for up to one year
-    reviewed_on: '2026-11-17'
+    reviewed_on: '2026-12-19'
   free_part: models
   models:
   - family: solar-pro-4
@@ -2168,8 +2166,7 @@ entries:
     - solar-pro4
     model_access:
       solar-pro4:
-        source: https://www.upstage.ai/events/ai-initiative-2025-en
-        until: '2027-03-31T23:00:00+09:00'
+        until_time_quote: March 31, 2027 11:00 PM (KST)
     note: ''
   data_use:
     trains: 'no'
@@ -2187,7 +2184,6 @@ entries:
     - Free access to AI models
     - Solar Pro 4
     - internal review and approval
-    - March 31, 2027
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -2357,7 +2353,7 @@ entries:
     quote: The 2-week Pro Trial includes 300 credits
     value_phrase: The 2-week Pro Trial includes 300 credits
     reviewed_on: '2026-10-06'
-  - amount: 100.0
+  - amount_from_quote: true
     unit: credits
     period: day
     scope: account
@@ -2453,7 +2449,7 @@ entries:
     or email. Hypercredits are the vendor's usage unit; no fixed token count follows
     from the allowance.
   quotas:
-  - amount: 100.0
+  - amount_from_quote: true
     unit: Hypercredits
     period: month
     scope: account
@@ -2652,7 +2648,7 @@ entries:
     can have a free quota alongside its paid price. After the free quota, paid fallback
     needs an enabled setting and sufficient account credit.
   quotas:
-  - amount: 10.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     rolling: true
@@ -2663,7 +2659,7 @@ entries:
     value_phrase: 'No credit: 10 RPM'
     period_quote: RPM uses a rolling 60-second window
     reviewed_on: '2026-11-10'
-  - amount: 60.0
+  - amount_from_quote: true
     unit: weighted units
     period: day
     scope: account
@@ -2672,7 +2668,7 @@ entries:
     quote: 60 weighted units/day
     value_phrase: 60 weighted units/day
     reviewed_on: '2026-11-10'
-  - amount: 20.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     rolling: true
@@ -2683,7 +2679,7 @@ entries:
     value_phrase: 'With credit: 20 RPM'
     period_quote: RPM uses a rolling 60-second window
     reviewed_on: '2026-11-10'
-  - amount: 120.0
+  - amount_from_quote: true
     unit: weighted units
     period: day
     scope: account
@@ -2692,7 +2688,7 @@ entries:
     quote: 120 weighted units/day
     value_phrase: 120 weighted units/day
     reviewed_on: '2026-11-10'
-  - amount: 2.0
+  - amount_from_quote: true
     unit: requests
     period: concurrent
     scope: account
@@ -2701,7 +2697,7 @@ entries:
     quote: 'Concurrent free requests per account: 2'
     value_phrase: 'Concurrent free requests per account: 2'
     reviewed_on: '2026-11-10'
-  - amount: 20.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: endpoint
@@ -3165,7 +3161,7 @@ entries:
     cloud partners. The free-offer page names no model, while the model API docs publish
     the per-user rate. No token or credit budget or expiry is stated.
   quotas:
-  - amount: 10.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: account
@@ -3280,7 +3276,7 @@ entries:
     but its routed model names are unpublished. Unlimited Economy use requires the
     paid Professional plan. The premium welcome credit is a separate one-time mode.
   quotas:
-  - amount: 10.0
+  - amount_from_quote: true
     unit: interactions
     period: day
     scope: account
@@ -3288,7 +3284,7 @@ entries:
     quote: 10 free AI interactions every day on Economy models
     value_phrase: 10 free AI interactions every day on Economy models
     reviewed_on: '2026-10-06'
-  - amount: 1.0
+  - amount_from_quote: true
     unit: USD
     period: one-time
     scope: account
@@ -3881,7 +3877,7 @@ entries:
     prices; a launch discount is not a separate free model. Retrieve any data you
     need from the Mercury API or platform dashboard before the wind-down.
   quotas:
-  - amount: 100000000.0
+  - amount_from_quote: true
     unit: tokens
     period: one-time
     scope: account
@@ -4019,7 +4015,7 @@ entries:
     free access. Further top-ups are crypto. Requests go to independent decentralized
     operators under FROMZERO OÜ''s terms.'
   quotas:
-  - amount: 100000000.0
+  - amount_from_quote: true
     unit: tokens
     period: one-time
     scope: account
@@ -4309,7 +4305,7 @@ entries:
     failure does not establish shutdown. Query Model Discovery for current callable
     IDs, since static examples can name an older ID.
   quotas:
-  - amount: 3.0
+  - amount_from_quote: true
     unit: requests
     period: second
     scope: ip
@@ -4378,7 +4374,7 @@ entries:
     trial publishes. Brick v1 Beta is a lightweight prompt-complexity classifier for
     LLM routing pipelines and is excluded from coding configs.'
   quotas:
-  - amount: 1000000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: account
@@ -4458,35 +4454,37 @@ entries:
   source_urls:
   - &freebuff-source-1 https://freebuff.com/
   - https://freebuff.com/cli
-  - https://freebuff.com/plans
+  - &freebuff-source-3 https://freebuff.com/plans
   - https://freebuff.com/terms-of-service
   - https://freebuff.com/privacy-policy
   - &freebuff-source-6 https://freebuff.com/llms.txt
   - https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-models.ts
   - https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-sol-promo.ts
-  - https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts
+  - &freebuff-source-9 https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts
+  - https://freebuff.com/blog/does-freebuff-require-id-verification-or-credit-card-2026
   card_required: false
   offering: Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily
     hour allowance and a choice of free models.
   limits: “Displayed allowances are for full access. Sign in to confirm your account’s
     allowance.” “Accounts created before November 3 keep their other models until
-    those are retired.” “Promotional prices are temporary, and any price may change.”
-    “Your daily hours reset at midnight in your local timezone.” “Freebuff collects
-    prompts, messages, code, files, repository data, and agent traces when you use
-    features that need them”. “We also share a hashed form of a verified number with
-    advertising and measurement providers, as described in Personalized Advertising
-    above, unless you have opted out of ad personalization or your browser sends a
-    Global Privacy Control signal.”
+    those are retired.” “Your daily hours reset at midnight in your local timezone.”
+    Freebuff says it disabled optional VPN identity checks. Some signups “may be asked
+    for a standard SMS phone check”. The forthcoming terms allow broader identity
+    checks. “Freebuff collects prompts, messages, code, files, repository data, and
+    agent traces when you use features that need them”. “We also share a hashed form
+    of a verified number with advertising and measurement providers, as described
+    in Personalized Advertising above, unless you have opted out of ad personalization
+    or your browser sends a Global Privacy Control signal.”
   free_part: models
   page_catalog:
-    source: https://freebuff.com/llms.txt
+    source: *freebuff-source-6
     unit: hours
     period: day
     budgets:
     - id: full
       quote: Full access covers US, CA, GB, AU, NZ, IE, NO, SE, DK, FI, NL, AT, LU,
         IS, DE, CH, FR, ES, IT, PT, BE, LI, MT and KR.
-      amount_source: https://freebuff.com/plans
+      amount_source: *freebuff-source-3
       amount_quote: Free $0 / month No card required 30 hours refilled daily
     - id: else
       quote: Anywhere else, or over a VPN, Freebuff still works for free in limited
@@ -4509,23 +4507,23 @@ entries:
       wallet:
         kind: wallet
         quote: Usage is measured in hours.
-        source: https://freebuff.com/plans
+        source: *freebuff-source-3
       paid:
         kind: paid
         note: These models require a paid plan for newer accounts; earlier accounts
           retain eligible selections until retirement.
         reviewed_on: '2026-12-18'
-        source: https://freebuff.com/plans
+        source: *freebuff-source-3
       terra:
         kind: paid
         quote: 'GPT-6.1 Terra: OpenAI''s model, on paid plans, two sessions a day.'
-        source: https://freebuff.com/llms.txt
+        source: *freebuff-source-6
       legacy-mimo:
         kind: wallet
         note: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker
           lists it.
         reviewed_on: '2026-12-18'
-        source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts
+        source: *freebuff-source-9
       specialist:
         kind: specialist
         quote: Gemini 3.1 Flash Lite handles specialist tasks such as file finding
@@ -4818,7 +4816,7 @@ entries:
     model_ids:
     - zai-org/GLM-4.7-Flash
     reviewed_on: '2026-10-06'
-  - amount: 60.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: account
@@ -4827,7 +4825,7 @@ entries:
     quote: 60 requests per minute
     value_phrase: 60 requests per minute
     reviewed_on: '2026-10-06'
-  - amount: 200000.0
+  - amount_from_quote: true
     unit: tokens
     period: minute
     scope: account
@@ -4855,10 +4853,10 @@ entries:
     - meganova-ai/manta-pro-1.0
     model_access:
       zai-org/GLM-4.7-Flash:
-        source: https://docs.meganova.ai/tiers/tier-2.md
+        source: *meganova-source-5
         initial_payment_usd: 1.0
       meganova-ai/manta-pro-1.0:
-        source: https://docs.meganova.ai/tiers/tier-2.md
+        source: *meganova-source-5
         initial_payment_usd: 1.0
     ignored_ids:
     - Systran/faster-whisper-large-v3
@@ -4954,8 +4952,8 @@ entries:
   - https://llmtr.com/blog/jais-3-vs-k2-horizon
   - https://llmtr.com/models/poolside/laguna-xs-2.1
   - https://llmtr.com/models/nvidia/nemotron-3-super-120b-a12b
-  - &llmtr-source-45 https://llmtr.com/models/liquid/lfm3-1.7b-free
-  - &llmtr-source-46 https://llmtr.com/models/parallel/parallel-free
+  - https://llmtr.com/models/liquid/lfm3-1.7b-free
+  - https://llmtr.com/models/parallel/parallel-free
   - https://llmtr.com/en/models/lgai/k-exaone-2.5
   - https://llmtr.com/models/agnes/agnes-3.0-flash
   - https://llmtr.com/models/agnes/agnes-2.5-flash
@@ -4965,14 +4963,15 @@ entries:
   - https://llmtr.com/models/creekside/qwen3.6-35b-a3b-creekside-free
   - https://llmtr.com/models/creekside/gemma-4-31b-it-creekside-free
   - https://llmtr.com/models/creekside/muse-glimmer-30b-creekside-free
+  - &llmtr-source-56 https://llmtr.com/docs/en/gateway/liquid/
+  - &llmtr-source-57 https://llmtr.com/docs/en/gateway/parallel/
+  - &llmtr-source-58 https://llmtr.com/docs/en/gateway/prime-intellect/
   card_required: false
   offering: Turkish OpenAI-compatible gateway with free models on a zero balance and
     dated previews; some previews require a previous top-up
   limits: Some free chat routes are available with zero balance before a top-up. Paid
     use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt
     and response bodies are not permanently written to the usage and billing database.
-    For free Nemotron3.5 Super VL, inputs "may be retained by the provider and used
-    to improve the model".
   quotas:
   - unit: usage
     period: day
@@ -5024,11 +5023,14 @@ entries:
     period: day
     scope: unspecified
     label: Nemotron3.5 Super VL
+    condition: The provider may retain text, images and videos to improve the model.
+    condition_quote: Text, images and videos sent to the free row may be retained
+      by the provider and used to improve the model
     source: *llmtr-source-23
     quote: free of charge with a daily quota
     model_ids:
     - nvidia/nemotron-3.5-super-vl-free
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-19'
   - unit: usage
     period: day
     scope: unspecified
@@ -5038,7 +5040,7 @@ entries:
     model_ids:
     - reflection/beam-1.0-501b-a23b
     reviewed_on: '2026-10-22'
-  - amount: 200000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: account-model
@@ -5052,7 +5054,7 @@ entries:
     model_ids:
     - ifm/jais-3-mova-36b-a4b
     reviewed_on: '2026-11-01'
-  - amount: 200000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: account-model
@@ -5067,7 +5069,7 @@ entries:
     model_ids:
     - ifm/k2-horizon-375b-a23b
     reviewed_on: '2026-11-01'
-  - amount: 5000000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: account-model
@@ -5080,7 +5082,7 @@ entries:
     model_ids:
     - minimax/minimax-m3.1-flash-free
     reviewed_on: '2026-10-22'
-  - amount: 10000000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: person
@@ -5092,7 +5094,7 @@ entries:
     model_ids:
     - voltropy/vast-10m-flash-free
     reviewed_on: '2026-10-22'
-  - amount: 500000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: disputed
@@ -5119,30 +5121,29 @@ entries:
     period: one-time
     scope: unspecified
     label: LFM3
-    condition: Input and output count together; does not renew; can end early if the
-      free allocation runs out
-    condition_quote: ücretsiz kullanım için ayrılan kota daha önce biterse o tarihten
-      önce kapanır.
-    source: *llmtr-source-45
-    quote: Ücretsiz kullanım bir hakla sınırlıdır; hak girdi ve çıktıyı birlikte sayar
-      ve dönem içinde yenilenmez.
+    condition: Input and output count together, including reasoning. No refill. The
+      offer can end early.
+    condition_quote: Reasoning tokens count as output against your allowance
+    source: *llmtr-source-56
+    quote: Free use is limited by an allowance that counts input and output together
+      and does not renew during the offer.
     model_ids:
     - liquid/lfm3-1.7b-free
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-19'
   - unit: usage
-    scope: account-model
+    scope: account
     label: Parallel
-    condition: 20,000 characters across all messages; no tool calling; can end early
-      if the free allocation runs out
-    condition_quote: ücretsiz kullanım için ayrılan kota daha önce biterse o tarihten
-      önce kapanır. Hesap başına ücretsiz kullanım sınırlıdır.
-    source: *llmtr-source-46
-    quote: Yalnızca metin kabul eder; mesajlar toplam 20.000 karakteri geçemez. Araç
-      çağrısı yoktur.
+    condition: Shared with Parallel Search. Up to 20,000 characters across all messages.
+      Chat ignores tools. Inputs and outputs may be stored and used for training.
+      The offer can end early.
+    condition_quote: Messages can total at most 20,000 characters and at least one
+      user message is required.
+    source: *llmtr-source-57
+    quote: Free use is limited per account, and the two models share one allowance.
     model_ids:
     - parallel/parallel-free
-    reviewed_on: '2026-12-14'
-  - amount: 3000000.0
+    reviewed_on: '2026-12-19'
+  - amount_from_quote: true
     unit: tokens
     scope: account-model
     label: Qwen3.8 Max promotion
@@ -5193,6 +5194,18 @@ entries:
     - creekside/gemma-4-31b-it-creekside-free
     - creekside/muse-glimmer-30b-creekside-free
     reviewed_on: '2026-11-17'
+  - unit: usage
+    scope: unspecified
+    label: INTELLECT-4
+    condition: May end early. The provider may store prompts and answers and use them
+      for training. Keep sensitive data out.
+    condition_quote: On the free version, prompts and responses may be stored by the
+      provider and used for model training.
+    source: *llmtr-source-58
+    quote: it may end earlier
+    model_ids:
+    - prime-intellect/intellect-4-free
+    reviewed_on: '2026-12-19'
   free_part: models
   models:
   - family: nemotron-3-ultra
@@ -5203,6 +5216,8 @@ entries:
     aa_model: nemotron-3-5-super-vl
   - family: inkling-2-mini
     aa_model: inkling-2-mini
+  - family: intellect-4
+    aa_auto: false
   api:
     base_url: https://llmtr.com/v1
     key_url: https://llmtr.com/dashboard/api-keys
@@ -5215,6 +5230,7 @@ entries:
     - liquid/lfm3-1.7b-free
     - parallel/parallel-free
     - thinkingmachines/inkling-2-mini-free
+    - prime-intellect/intellect-4-free
     model_bindings:
       internlm/intern-s2-free:
         family: intern-s2-397b
@@ -5253,6 +5269,10 @@ entries:
         family: inkling-2-mini
         source: https://llmtr.com/en/models/thinkingmachines/inkling-2-mini-free
         quote: Canonical ID thinkingmachines/inkling-2-mini-free
+      prime-intellect/intellect-4-free:
+        family: intellect-4
+        source: *llmtr-source-58
+        quote: prime-intellect/intellect-4-free is the same model
     model_access:
       minimax/minimax-m3.1-flash-preview:
         source: https://llmtr.com/models/minimax/minimax-m3.1-flash-preview
@@ -5308,11 +5328,11 @@ entries:
         source: https://llmtr.com/models/internlm/sage-a1.5-free
         until: '2026-10-31T23:59:00+03:00'
       liquid/lfm3-1.7b-free:
-        source: https://llmtr.com/models/liquid/lfm3-1.7b-free
-        until: '2026-12-30T23:59:00+03:00'
+        source: *llmtr-source-56
+        until_time_quote: is free until 30 December 2026, 23:59 (TRT)
       parallel/parallel-free:
-        source: https://llmtr.com/models/parallel/parallel-free
-        until: '2027-01-04T23:59:00+03:00'
+        source: *llmtr-source-57
+        until_time_quote: are free until 4 January 2027, 23:59 (TRT)
       qwen/qwen3.8-max-free:
         source: https://llmtr.com/models/qwen/qwen3.8-max-free
         until: '2026-11-13T03:00:00+03:00'
@@ -5345,6 +5365,8 @@ entries:
           23:59 (TRT)
       aleph-alpha/bienenelfe-1.1:
         until_time_quote: It is free until 15 December 2026 00:00 UTC
+      prime-intellect/intellect-4-free:
+        until_time_quote: free until 22 December 2026, 23:59 (TRT)
     model_limits:
     - context_tokens:
         qwen/qwen3.8-27b-free: 131042
@@ -5867,7 +5889,7 @@ entries:
     do not incur charges. Its covered foundation models are listed separately. The
     compute allowance and inference-token budget measure different kinds of usage.
   quotas:
-  - amount: 300000.0
+  - amount_from_quote: true
     unit: tokens
     period: month
     scope: plan
@@ -5875,7 +5897,7 @@ entries:
     quote: 300,000 tokens per month
     value_phrase: 300,000 tokens per month
     reviewed_on: '2026-11-01'
-  - amount: 20.0
+  - amount_from_quote: true
     unit: CUH
     period: month
     scope: plan
@@ -5883,7 +5905,7 @@ entries:
     quote: 20 CUH per month
     value_phrase: 20 CUH per month
     reviewed_on: '2026-11-01'
-  - amount: 2.0
+  - amount_from_quote: true
     unit: requests
     period: second
     scope: plan
@@ -6020,7 +6042,7 @@ entries:
     rate covers Sarvam-105B. Some v2 catalog models require per-organization Provisioned
     Throughput; listing alone does not grant access. A card requirement is not documented.
   quotas:
-  - amount: 100.0
+  - amount_from_quote: true
     unit: INR
     period: one-time
     scope: account
@@ -6029,7 +6051,7 @@ entries:
     value_phrase: ₹100 worth of free credits
     period_quote: on signup
     reviewed_on: '2026-11-10'
-  - amount: 60.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: account
@@ -6171,7 +6193,7 @@ entries:
     quote: $1 free credit for eligible verified accounts
     period_quote: once during key creation, not immediately after signup
     reviewed_on: '2026-10-06'
-  - amount: 10.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: account
@@ -6179,7 +6201,7 @@ entries:
     quote: 10 requests per minute
     value_phrase: 10 requests per minute
     reviewed_on: '2026-10-06'
-  - amount: 250000.0
+  - amount_from_quote: true
     unit: tokens
     period: minute
     scope: account
@@ -6187,7 +6209,7 @@ entries:
     quote: 250,000 tokens per minute
     value_phrase: 250,000 tokens per minute
     reviewed_on: '2026-10-06'
-  - amount: 4.0
+  - amount_from_quote: true
     unit: requests
     period: concurrent
     scope: account
@@ -6388,7 +6410,7 @@ entries:
     Google, GitHub or Discord; multiple accounts may not combine capacity. Prompt
     and response bodies are not stored or retained.
   quotas:
-  - amount: 15.0
+  - amount_from_quote: true
     unit: requests
     period: week
     scope: account
@@ -6555,7 +6577,7 @@ entries:
     condition_quote: for 14 days from when you start the trial
     quote: unlimited Edit Predictions for 14 days from when you start the trial
     reviewed_on: '2026-11-26'
-  - amount: 10.0
+  - amount_from_quote: true
     unit: USD
     period: month
     scope: account
@@ -6643,7 +6665,7 @@ entries:
       is value-based rather than a fixed request count, because different models and
       requests have different costs. Your dashboard shows usage as a percentage.
     reviewed_on: '2026-12-18'
-  - amount: 60.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: account
@@ -6653,7 +6675,7 @@ entries:
       your API keys and all models.
     value_phrase: 60 requests/minute
     reviewed_on: '2026-10-27'
-  - amount: 1800.0
+  - amount_from_quote: true
     unit: requests
     period: hour
     scope: account
@@ -6663,7 +6685,7 @@ entries:
       your API keys and all models.
     value_phrase: 1,800 requests/hour
     reviewed_on: '2026-10-27'
-  - amount: 100.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: ip
@@ -6672,7 +6694,7 @@ entries:
     quote: 100 requests/minute and 3,000 requests/hour per IP address.
     value_phrase: 100 requests/minute
     reviewed_on: '2026-10-27'
-  - amount: 3000.0
+  - amount_from_quote: true
     unit: requests
     period: hour
     scope: ip
@@ -6926,7 +6948,7 @@ entries:
     expiry or recurrence is stated. Credit spends at list token prices. The low account
     rate applies when no payment method or no credit is present.
   quotas:
-  - amount: 1.0
+  - amount_from_quote: true
     unit: USD
     scope: account
     state: disputed
@@ -6934,7 +6956,7 @@ entries:
     quote: $1 credit
     value_phrase: $1 credit
     reviewed_on: '2026-11-17'
-  - amount: 10.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: account
@@ -7214,7 +7236,7 @@ entries:
     quote: \$1 free credits, refreshed every 4 weeks
     value_phrase: \$1 free credits, refreshed every 4 weeks
     reviewed_on: '2026-10-22'
-  - amount: 1.0
+  - amount_from_quote: true
     unit: requests
     period: concurrent
     scope: account
@@ -7399,7 +7421,7 @@ entries:
     marked free models require a purchased resource package. Sign in through Gitee;
     acceptance of non-mainland phone numbers is unverified.
   quotas:
-  - amount: 100.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account
@@ -7529,7 +7551,7 @@ entries:
     partners. Prompt, input and output logging is off by default, but no TEE, E2EE
     or confidential-compute guarantee is offered.
   quotas:
-  - amount: 5.0
+  - amount_from_quote: true
     unit: USD
     period: one-time
     scope: account
@@ -7719,14 +7741,14 @@ entries:
     does not meet that condition. The eligible subset is unpublished. Usage bills
     at provider list prices without token markup; top-ups start at $5 plus a 5% fee.
   quotas:
-  - amount: 0.05
+  - amount_from_quote: true
     unit: USD
     scope: account
     label: Signup credit
     quote: an agent-created account has $0.05
     value_phrase: an agent-created account has $0.05
     reviewed_on: '2026-11-12'
-  - amount: 1.0
+  - amount_from_quote: true
     unit: USD
     period: one-time
     scope: account
@@ -7804,7 +7826,7 @@ entries:
     quote: All unused signup credits and bonuses expire 14 days after signup.
     period_quote: signup credits
     reviewed_on: '2026-11-17'
-  - amount: 100.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account
@@ -7812,7 +7834,7 @@ entries:
     quote: Free accounts have a daily request limit of 100 requests.
     value_phrase: Free accounts have a daily request limit of 100 requests.
     reviewed_on: '2026-11-12'
-  - amount: 3.0
+  - amount_from_quote: true
     unit: requests
     period: concurrent
     scope: account
@@ -7873,7 +7895,7 @@ entries:
     models; DeepSeek V4 Pro has zero L0 RPM. No card requirement or credit expiry
     is published.
   quotas:
-  - amount: 2.0
+  - amount_from_quote: true
     unit: USD
     period: one-time
     scope: account
@@ -7883,7 +7905,7 @@ entries:
       free credits.'
     period_quote: welcome! you've got
     reviewed_on: '2026-10-06'
-  - amount: 4.0
+  - amount_from_quote: true
     unit: USD
     period: one-time
     scope: account
@@ -8614,7 +8636,7 @@ entries:
     Prompts and completions are volatile and not persisted or trained on; metadata
     including IP is retained 13 months. GPUs are in Italy behind a German edge.
   quotas:
-  - amount: 20000000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: ip
@@ -8629,7 +8651,7 @@ entries:
     label: Shared trial key
     quote: 'Shared and rate-limited: 16 concurrent requests'
     reviewed_on: '2026-10-29'
-  - amount: 64.0
+  - amount_from_quote: true
     unit: requests
     period: concurrent
     scope: endpoint
@@ -8793,7 +8815,7 @@ entries:
     non-commercial, unsuitable for production requiring high concurrency or SLA; older
     models can be replaced.
   quotas:
-  - amount: 200.0
+  - amount_from_quote: true
     unit: credits
     period: day
     scope: account
@@ -8808,7 +8830,7 @@ entries:
       field: Data.TargetPrefix
       suffix: /dist/magicube/intro/intro_CN.md
     reviewed_on: '2026-11-26'
-  - amount: 50.0
+  - amount_from_quote: true
     unit: credits
     period: day
     scope: account
@@ -9252,7 +9274,7 @@ entries:
     quote: 有限的体验额度，含为期 2 周的试用及 300 Credits
     value_phrase: 有限的体验额度，含为期 2 周的试用及 300 Credits
     reviewed_on: '2026-11-10'
-  - amount: 100.0
+  - amount_from_quote: true
     unit: credits
     period: day
     scope: account
@@ -9479,7 +9501,7 @@ entries:
     privacy policy does not establish the upstream providers' retention or training
     rules. Users must be at least 18.
   quotas:
-  - amount: 0.5
+  - amount_from_quote: true
     unit: USD
     period: one-time
     scope: account
@@ -9769,7 +9791,7 @@ entries:
     completion. Planned or disabled rows are excluded. Other numeric budgets and reset
     times are not publicly fixed.
   quotas:
-  - amount: 1.0
+  - amount_from_quote: true
     unit: requests
     period: concurrent
     scope: account
@@ -9952,7 +9974,7 @@ entries:
     it does not store or train on prompts; upstream providers apply their own policies.
     Users must be at least 18.
   quotas:
-  - amount: 10.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account
@@ -9966,7 +9988,7 @@ entries:
       resetting at 00:00 UTC+8.
     value_phrase: 10 free-model calls per day
     reviewed_on: '2026-11-10'
-  - amount: 5.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: account
@@ -9978,7 +10000,7 @@ entries:
       resetting at 00:00 UTC+8.
     value_phrase: 5 requests per minute
     reviewed_on: '2026-11-10'
-  - amount: 2.0
+  - amount_from_quote: true
     unit: USD
     period: one-time
     scope: account
@@ -10238,7 +10260,7 @@ entries:
     trial" with no payment method required. De-identified customer data can be used
     for AI training; organization admins can turn this off in Data & Privacy.
   quotas:
-  - amount: 50.0
+  - amount_from_quote: true
     unit: credits
     period: month
     scope: unspecified
@@ -10255,7 +10277,7 @@ entries:
     quote: Greptile is free for qualified non-commercial projects with an OSI-approved
       license.
     reviewed_on: '2026-11-17'
-  - amount: 500.0
+  - amount_from_quote: true
     unit: credits
     period: month
     scope: unspecified
@@ -10315,7 +10337,7 @@ entries:
     third-party model providers may not train their own models on it. The CLI docs
     say "Attribution tracking is enabled by default" and document how to disable it.
   quotas:
-  - amount: 20.0
+  - amount_from_quote: true
     unit: reviews
     period: month
     scope: organization
@@ -10453,7 +10475,7 @@ entries:
     model_bindings:
       deepseek-v4.1-flash:
         family: deepseek-v4.1-flash-0910
-        source: https://zro.moonmath.ai/docs/models/deepseek-v4.1-flash
+        source: *zro-source-7
         quote: deepseek-ai/DeepSeek-V4.1-Flash
         target: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash
     note: Create an account and API key for the Free plan and select the listed Flash
@@ -10576,7 +10598,7 @@ entries:
   - https://kiosapi.id/docs/agents
   - &kiosapi-id-source-4 https://kiosapi.id/terms
   - https://kiosapi.id/privacy
-  - https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/
+  - &kiosapi-id-source-6 https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/
   card_required: false
   offering: Indonesian OpenAI-compatible gateway from PT Mura Teras Kreatif with a
     daily free allowance on selected open models, independent of its prepaid models
@@ -10623,7 +10645,7 @@ entries:
     model_bindings:
       google/gemma-4-26b:
         family: gemma-4-26b-a4b
-        source: https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/
+        source: *kiosapi-id-source-6
         quote: '@cf/google/gemma-4-26b-a4b-it'
     note: Use a live key for Chat Completions. Test keys return fixed responses. GLM
       and Gemma accept function tools. SEA-LION accepts text without function tools.
@@ -10677,7 +10699,7 @@ entries:
     quote: 1min.AI offers numerous ways for users to obtain free credits without making
       a purchase, and these credits never expire.
     reviewed_on: '2026-11-16'
-  - amount: 60.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: person
@@ -10743,7 +10765,7 @@ entries:
     token use and price are retained. Trial activation and authenticated generation
     have not been checked here.
   quotas:
-  - amount: 0.5
+  - amount_from_quote: true
     unit: USD
     period: one-time
     scope: unspecified
@@ -10756,7 +10778,7 @@ entries:
     value_phrase: $0.50 of free credit
     period_quote: Trial keys (before the first top-up)
     reviewed_on: '2026-11-16'
-  - amount: 60.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: key
@@ -10766,7 +10788,7 @@ entries:
     quote: 'Trial keys (before the first top-up): concurrent requests — 2, requests
       per minute — 60.'
     value_phrase: requests per minute — 60
-  - amount: 2.0
+  - amount_from_quote: true
     unit: requests
     period: concurrent
     scope: key
@@ -11119,7 +11141,7 @@ entries:
     These policies conflict, so treat Free prompts and code as potentially retained
     and used for training. Paid Privacy Mode promises do not apply to Free.
   quotas:
-  - amount: 6.0
+  - amount_from_quote: true
     unit: USD
     period: one-time
     scope: account
@@ -11235,7 +11257,7 @@ entries:
     of Free usage data. The API documents store=false for response-content retention,
     but its relationship to the Free-tier legal retention rule is not established.
   quotas:
-  - amount: 5.0
+  - amount_from_quote: true
     unit: USD
     period: one-time
     scope: plan
@@ -11456,9 +11478,9 @@ entries:
   - https://anyapi.ai/ai-models
   - https://docs.anyapi.ai/get-started/quick-start.md
   - https://docs.anyapi.ai/features/privacy-logging.md
-  - https://anyapi.ai/ai-models/qwen-qwen3-8-27b-free
-  - https://anyapi.ai/ai-models/inclusionai-ling-3-0-flash-fin-free
-  - https://anyapi.ai/ai-models/inclusionai-ling-3-0-flash-sante-free
+  - &anyapi-source-6 https://anyapi.ai/ai-models/qwen-qwen3-8-27b-free
+  - &anyapi-source-7 https://anyapi.ai/ai-models/inclusionai-ling-3-0-flash-fin-free
+  - &anyapi-source-8 https://anyapi.ai/ai-models/inclusionai-ling-3-0-flash-sante-free
   card_required: false
   offering: A free model API with a separate daily AnyToken allowance
   limits: AnyTokens are internal billing units, not model tokens. The daily wallet
@@ -11466,7 +11488,7 @@ entries:
     Browser Playground access is a separate mode. Requests go to third-party providers
     with their own data policies; the documentation offers provider-selection controls.
   quotas:
-  - amount: 100000.0
+  - amount_from_quote: true
     unit: AnyTokens
     period: day
     scope: account
@@ -11495,17 +11517,17 @@ entries:
     model_bindings:
       qwen/qwen3.8-27b:free:
         family: qwen3.8-27b
-        source: https://anyapi.ai/ai-models/qwen-qwen3-8-27b-free
+        source: *anyapi-source-6
         quote: 'Input price 0 Anytoken Output price 0 Anytoken Qwen3.8 27B: Agentic
           Coding at Local Scale, Free to Deploy'
       inclusionai/ling-3.0-flash-fin:free:
         family: ling-3.0-flash-fin
-        source: https://anyapi.ai/ai-models/inclusionai-ling-3-0-flash-fin-free
+        source: *anyapi-source-7
         quote: 'Input price 0 Anytoken Output price 0 Anytoken Ling 3.0 Flash Fin:
           A Finance-Specialized MoE for Source-Grounded Investment Workflows'
       inclusionai/ling-3.0-flash-sante:free:
         family: ling-3.0-flash-sante
-        source: https://anyapi.ai/ai-models/inclusionai-ling-3-0-flash-sante-free
+        source: *anyapi-source-8
         quote: Input price 0 Anytoken Output price 0 Anytoken A Medical-Domain Fine-Tune
           Built for Clinical Reasoning and Evidence Retrieval Ling 3.0 Flash Sante
           is inclusionAI's (Ant Group) health and medicine fine-tune of Ling 3.0 Flash.
@@ -11537,7 +11559,7 @@ entries:
   source_urls:
   - &plamo-source-1 https://docs.plamo.preferredai.jp/en/pricing
   - https://docs.plamo.preferredai.jp/en/getting-started
-  - https://docs.plamo.preferredai.jp/en/api
+  - &plamo-source-3 https://docs.plamo.preferredai.jp/en/api
   - &plamo-source-4 https://docs.plamo.preferredai.jp/en/limit
   card_required: false
   offering: Preferred Networks model API with a Free plan for eligible users in Japan
@@ -11570,11 +11592,11 @@ entries:
     model_bindings:
       plamo-3.1-prime:
         family: plamo-3.1-prime
-        source: https://docs.plamo.preferredai.jp/en/api
+        source: *plamo-source-3
         quote: plamo-3.1-prime 262,144 tokens 20,480 tokens Yes
       plamo-3.0-prime:
         family: plamo-3.0-prime
-        source: https://docs.plamo.preferredai.jp/en/api
+        source: *plamo-source-3
         quote: plamo-3.0-prime 262,144 tokens 20,480 tokens Yes
     note: Select the Free API plan, then create a key in the Console. Prefer the current
       model ID. The API reference states that the older ID will switch to the current
@@ -11618,14 +11640,14 @@ entries:
     has separate caps. Upstream model and data conditions are not separately stated.
     The privacy policy states "Usage logs are retained for up to 90 days."
   quotas:
-  - amount: 100.0
+  - amount_from_quote: true
     unit: queries
     period: month
     scope: account
     quote: Free $0 100 queries / month 1 API key 60 req/min All endpoints Refills
       monthly
     value_phrase: 100 queries / month
-  - amount: 60.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: unspecified
@@ -11688,7 +11710,7 @@ entries:
     without notice and no daily allowance is promised. Free model contexts, output
     limits and reasoning settings are not those of the paid siblings.
   quotas:
-  - amount: 1.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: account
@@ -11960,7 +11982,7 @@ entries:
     docs describe fingerprints only. “To have your account and logs deleted, now or
     after the shutdown, email support@logfare.ai with your username.”
   quotas:
-  - amount: 2500.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account
@@ -11991,7 +12013,7 @@ entries:
       active_tab: ''
       active_class: ''
     reviewed_on: '2026-11-24'
-  - amount: 5000.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account
@@ -12022,7 +12044,7 @@ entries:
       active_tab: ''
       active_class: ''
     reviewed_on: '2026-11-24'
-  - amount: 10000.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account
@@ -12053,7 +12075,7 @@ entries:
       active_tab: ''
       active_class: ''
     reviewed_on: '2026-11-24'
-  - amount: 500.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account
@@ -12084,7 +12106,7 @@ entries:
       active_tab: ''
       active_class: ''
     reviewed_on: '2026-11-24'
-  - amount: 40000.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: ip
@@ -12822,7 +12844,7 @@ entries:
     scope: account
     quote: The Free plan includes $10 of credits a month
     reviewed_on: '2026-11-30'
-  - amount: 4.0
+  - amount_from_quote: true
     unit: requests
     period: concurrent
     scope: account
@@ -12920,7 +12942,7 @@ entries:
   url: https://docs.exaone.ai/en/docs/overview
   source_urls:
   - &lg-exaone-source-1 https://docs.exaone.ai/en/docs/changelog
-  - https://docs.exaone.ai/en/docs/k-exaone-2.5
+  - &lg-exaone-source-2 https://docs.exaone.ai/en/docs/k-exaone-2.5
   - &lg-exaone-source-3 https://docs.exaone.ai/en/docs/rate-limits
   - &lg-exaone-source-4 https://docs.exaone.ai/en/terms/terms-of-service
   card_required: false
@@ -12949,7 +12971,7 @@ entries:
     model_bindings:
       k-exaone:
         family: k-exaone-2.5
-        source: https://docs.exaone.ai/en/docs/k-exaone-2.5
+        source: *lg-exaone-source-2
         quote: model string k-exaone mandatory
     note: Use the listed ID for text chat. The EXAONE Tabular endpoint serves structured-data
       prediction.
@@ -13030,7 +13052,7 @@ entries:
     first and expire at renewal. Free-only accounts have a lower request rate shown
     in the dashboard. The catalog charges its per-model rates against the allowance.
   quotas:
-  - amount: 1000000.0
+  - amount_from_quote: true
     unit: tokens
     period: month
     scope: account

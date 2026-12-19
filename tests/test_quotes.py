@@ -142,6 +142,12 @@ def test_a_quote_joined_across_an_ellipsis_is_checked_fragment_by_fragment():
     assert not quote_found("Pick a chat model marked free … and your prompts are never stored", [page])
 
 
+def test_quote_ending_in_a_number_checks_the_whole_value_and_all_occurrences():
+    quote = 'Free credit of $10'
+    assert not quote_found(quote, ['free credit of $100 or free credit of $10.50'])
+    assert quote_found(quote, ['free credit of $100. free credit of $10.'])
+
+
 def test_short_explicit_quotes_still_need_to_be_present():
     assert quote_found('Big Pickle', ['the list includes big pickle'])
     assert not quote_found('Big Pickle', ['the list includes a different model'])

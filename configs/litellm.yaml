@@ -522,7 +522,7 @@ model_list:
     use_chat_completions_api: true
   model_info:
     access: free until 2026-12-30 23:59+03:00
-    source: https://llmtr.com/models/liquid/lfm3-1.7b-free
+    source: https://llmtr.com/docs/en/gateway/liquid/
 - model_name: llmtr/parallel/parallel-free
   litellm_params:
     model: openai/parallel/parallel-free
@@ -532,13 +532,22 @@ model_list:
     max_tokens: 20000
   model_info:
     access: free until 2027-01-04 23:59+03:00
-    source: https://llmtr.com/models/parallel/parallel-free
+    source: https://llmtr.com/docs/en/gateway/parallel/
 - model_name: llmtr/thinkingmachines/inkling-2-mini-free
   litellm_params:
     model: openai/thinkingmachines/inkling-2-mini-free
     api_base: https://llmtr.com/v1
     api_key: os.environ/LLMTR_API_KEY
     use_chat_completions_api: true
+- model_name: llmtr/prime-intellect/intellect-4-free
+  litellm_params:
+    model: openai/prime-intellect/intellect-4-free
+    api_base: https://llmtr.com/v1
+    api_key: os.environ/LLMTR_API_KEY
+    use_chat_completions_api: true
+  model_info:
+    access: free until 2026-12-22 23:59+03:00
+    source: https://llmtr.com/docs/en/gateway/prime-intellect/
 - model_name: vercel-ai-gateway/nvidia/nemotron-3.5-lightning-free
   litellm_params:
     model: openai/nvidia/nemotron-3.5-lightning-free

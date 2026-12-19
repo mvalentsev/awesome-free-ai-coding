@@ -3,7 +3,7 @@ layout: default
 title: 'Freebuff free tier: limits, free models, verified 2026-12-17'
 description: 'Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models. Free models: beam-1.0, deepseek-v4.1-flash-1214, mimo-v2.6-flash, nemotron-3.5-lightning, solar-mini-4.5, solar-pro-4. “Displayed allowances are for full access. Sign in to…'
 permalink: /providers/freebuff/
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-19
 crumb: Freebuff
 model_sort: true
 ---
@@ -24,7 +24,7 @@ Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour 
 
 ## Limits, in the vendor's words
 
-“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Promotional prices are temporary, and any price may change.” “Your daily hours reset at midnight in your local timezone.” “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”
+“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Your daily hours reset at midnight in your local timezone.” Freebuff says it disabled optional VPN identity checks. Some signups “may be asked for a standard SMS phone check”. The forthcoming terms allow broader identity checks. “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”
 
 Daily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).
 
@@ -58,6 +58,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 - Source: <https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-models.ts>
 - Source: <https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-sol-promo.ts>
 - Source: <https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts>
+- Source: <https://freebuff.com/blog/does-freebuff-require-id-verification-or-credit-card-2026>
 
 ## History
 

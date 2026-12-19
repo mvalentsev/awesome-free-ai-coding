@@ -3,7 +3,7 @@ layout: default
 title: 'solar-pro-4 free: 2 providers, limits and ids, provider probes 2026-12-17'
 description: solar-pro-4 is served free by Freebuff and Upstage (Solar API). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/solar-pro-4/
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-19
 crumb: solar-pro-4
 ---
 
@@ -26,7 +26,7 @@ Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour 
 <details markdown="block">
 <summary>Provider-wide limits</summary>
 
-- Limits, in the vendor's words: “Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Promotional prices are temporary, and any price may change.” “Your daily hours reset at midnight in your local timezone.” “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”
+- Limits, in the vendor's words: “Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Your daily hours reset at midnight in your local timezone.” Freebuff says it disabled optional VPN identity checks. Some signups “may be asked for a standard SMS phone check”. The forthcoming terms allow broader identity checks. “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”
 
 Daily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).
 
@@ -45,11 +45,11 @@ DeepSeek V4.1 Flash Fast is the default at full access. At limited access the de
 
 🎁 Trials (no card when possible) · no card · last probe 2026-12-17 · listed since 2026-11-17
 
-Approved schools, universities, hospitals and nonprofits get free API model access for up to one year
+Schools, universities, university hospitals and nonprofits can apply for free API access.
 
-- Limits, in the vendor's words: Approved institutional access: Usage allowance: amount not published (period not published); scope not published (up to one year within the program usage period, after approval)
+- Limits, in the vendor's words: Approved institutional access: Usage allowance: amount not published (period not published); scope not published (up to one year from approval, within the program period)
 
-Institutional approval is required; apply to the program and receive instructions by email. Access lasts up to one year within the program usage period ending March 31, 2027. Numerical usage limits are not published. General API signup credit is unconfirmed; browser-only free testing and document-agent runs are separate from coding-model API access.
+Apply through the program page. Upstage reviews applications and emails instructions to approved institutions. Browser trials and document processing have separate terms.
 - Base URL: `https://api.upstage.ai/v1`
 - Key: `UPSTAGE_API_KEY` — get one at <https://console.upstage.ai/api-keys>
 - Callable ids: `solar-pro4`

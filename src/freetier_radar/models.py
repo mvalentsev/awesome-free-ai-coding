@@ -1953,6 +1953,7 @@ def quoted_through_day(quote: str, year: int | None) -> date | None:
 
 # Abbreviations in vendor deadline quotes carry these fixed offsets.
 _DEADLINE_ZONES = {"UTC": timezone.utc, "TRT": timezone(timedelta(hours=3)),
+                   "KST": timezone(timedelta(hours=9)),
                    "PST": timezone(timedelta(hours=-8)), "PDT": timezone(timedelta(hours=-7))}
 
 
@@ -1978,13 +1979,20 @@ def quoted_time_deadline(quote: str) -> datetime | None:
                            r"([0-9]{2}):([0-9]{2})（北京时间）结束", text)
     if beijing:
         return datetime(*map(int, beijing.groups()), tzinfo=timezone(timedelta(hours=8)))
-    clock = re.search(r"(?: at |,? )([0-9]{2}):([0-9]{2}) (?:\(([A-Z]+)\)|([A-Z]+))[.!]?$", text)
+    clock = re.search(r"(?: at |,? )([0-9]{1,2}):([0-9]{2}) (?:([AP]M) )?"
+                      r"(?:\(([A-Z]+)\)|([A-Z]+))[.!]?$", text)
     if clock:
         day_text = text[:clock.start()]
         if any(match.end() == len(day_text) for match in _ANNOUNCEMENT_DATE.finditer(day_text)):
             day = announcement_date(day_text)
-            zone = _DEADLINE_ZONES.get(clock[3] or clock[4])
+            zone = _DEADLINE_ZONES.get(clock[4] or clock[5])
             hour, minute = int(clock[1]), int(clock[2])
+            if clock[3]:
+                if not 1 <= hour <= 12:
+                    return None
+                hour = hour % 12 + (12 if clock[3] == "PM" else 0)
+            elif len(clock[1]) != 2:
+                return None
             valid_clock = hour < 24 and minute < 60 or (hour, minute) == (24, 0)
             if day is not None and zone is not None and valid_clock and (day != date.max or hour < 24):
                 return datetime.combine(day, time.min, zone) + timedelta(hours=hour, minutes=minute)
@@ -3343,6 +3351,17 @@ def _link_evidence(row: dict) -> None:
     for fact in (*row.get("quotas", []), row.get("border"), row.get("access")):
         reuse(fact, "source")
     reuse(row.get("data_use"), "url")
+    if catalog := row.get("page_catalog"):
+        reuse(catalog, "source")
+        for budget in catalog.get("budgets", []):
+            reuse(budget, "amount_source")
+        for condition in catalog.get("conditions", {}).values():
+            reuse(condition, "source")
+    for field in ("api", "client_lane"):
+        lane = row.get(field, {})
+        for mid in lane.get("model_ids", []):
+            for checks in ("model_bindings", "model_access", "opencode_output_sources"):
+                reuse(lane.get(checks, {}).get(mid), "source")
 
 
 def save_registry(path: Path, entries: list[Entry]) -> None:
