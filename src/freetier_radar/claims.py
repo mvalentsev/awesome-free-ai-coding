@@ -482,6 +482,17 @@ def _catalog_observation_group(root: Path) -> tuple[str, ...]:
     return ('ids', 'inherits') if dates == direct == expected else ()
 
 
+def _shared_source(root: Path) -> tuple[str, ...]:
+    from .models import _RegistryDumper, _link_evidence
+    url = "https://example.org/policy"
+    row = {"id": "sample", "source_urls": [url], "probe": {"endpoint": url},
+           "quotas": [{"source": url}], "access": {"source": url},
+           "border": {"source": url}, "data_use": {"url": url}}
+    _link_evidence(row)
+    text = yaml.dump(row, Dumper=_RegistryDumper, sort_keys=False)
+    return ("source_urls",) if text.count(url) == 1 and yaml.safe_load(text) == row else ()
+
+
 def _standard_catalog(root: Path) -> tuple[str, ...]:
     from .models import API_CATALOG_REFERENCE
     raw = {"api": {"base_url": "https://example.org/api/v1/"}, "source_urls": [API_CATALOG_REFERENCE],
@@ -781,6 +792,8 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
               "until_time_quote": "本期活动于 2026 年 8 月 20 日 11:15（北京时间）结束",
           }).ends_at.isoformat() == "2026-08-20T11:15:00+08:00" else (),
           "models.quoted_time_deadline, bars.arrivals and the expiry and renewal tests"),
+    Claim("CONTRIBUTING.md", r"Keep each shared evidence URL in `(source_urls)`", _shared_source,
+          "models.save_registry, _link_evidence and the provider isolation test"),
     Claim("CONTRIBUTING.md", r'Use `(api\.base_url/models)` for a standard catalog', _standard_catalog,
           "models.Entry and the catalog round trip in tests/test_models.py"),
     Claim("CONTRIBUTING.md", r'Give each group a `(context_tokens)` map keyed by ID and\s+one `(output_tokens)`',

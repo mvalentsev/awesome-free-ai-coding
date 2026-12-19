@@ -358,6 +358,13 @@ evidence without advertising a current allowance.
 
 ### Page and catalog evidence
 
+Keep each shared evidence URL in `source_urls`. The registry writer uses
+YAML anchors for matching probe, quota, payment, region and data-use links
+within a provider. Edit the URL after `&` to move all its references together.
+To move just one check, replace its `*` reference with the new URL and add
+that source to the list. Run `freetier-check --normalize` to regenerate the
+names. Keep connection targets, historical citations and vendor quotes separate.
+
 Use `api.base_url/models` for a standard catalog in an API probe's
 `endpoint` or a page probe's `catalog`. It appends the models path to the
 entire HTTPS API base, including version and gateway prefixes. Use the same

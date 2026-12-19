@@ -5,7 +5,7 @@ entries:
   url: https://openrouter.ai
   source_urls:
   - https://openrouter.ai/docs/faq
-  - https://openrouter.ai/docs/api_reference/limits
+  - &openrouter-free-source-2 https://openrouter.ai/docs/api_reference/limits
   - https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration
   - https://huggingface.co/LiquidAI/LFM3-1.7B
   card_required: false
@@ -22,7 +22,7 @@ entries:
     unit: requests
     period: day
     scope: account
-    source: https://openrouter.ai/docs/api_reference/limits
+    source: *openrouter-free-source-2
     quote: Credits purchased (all time) Requests per minute Requests per day
     read: table
     table:
@@ -42,7 +42,7 @@ entries:
     unit: requests
     period: minute
     scope: account
-    source: https://openrouter.ai/docs/api_reference/limits
+    source: *openrouter-free-source-2
     quote: Credits purchased (all time) Requests per minute Requests per day
     read: table
     table:
@@ -66,7 +66,7 @@ entries:
     condition: with at least 9 credits purchased all-time
     condition_quote: starting one credit below the table’s threshold (currently 9
       credits)
-    source: https://openrouter.ai/docs/api_reference/limits
+    source: *openrouter-free-source-2
     quote: Credits purchased (all time) Requests per minute Requests per day
     read: table
     table:
@@ -168,8 +168,8 @@ entries:
   category: api-free-tier
   url: https://aistudio.google.com
   source_urls:
-  - https://ai.google.dev/gemini-api/docs/pricing
-  - https://ai.google.dev/gemini-api/docs/rate-limits
+  - &google-ai-studio-source-1 https://ai.google.dev/gemini-api/docs/pricing
+  - &google-ai-studio-source-2 https://ai.google.dev/gemini-api/docs/rate-limits
   - https://ai.google.dev/gemini-api/docs/changelog
   - https://ai.google.dev/gemma/docs/core/gemma_on_gemini_api
   - https://ai.google.dev/gemini-api/docs/models/gemini-3.7-flash
@@ -195,7 +195,7 @@ entries:
   - unit: usage
     scope: project-model
     state: account-specific
-    source: https://ai.google.dev/gemini-api/docs/rate-limits
+    source: *google-ai-studio-source-2
     quote: View your active rate limits in AI Studio
     reviewed_on: '2026-12-18'
   free_part: models
@@ -264,7 +264,7 @@ entries:
       and territories
   probe:
     type: page-keywords
-    endpoint: https://ai.google.dev/gemini-api/docs/pricing
+    endpoint: *google-ai-studio-source-1
     keywords:
     - gemini-3.8-flash
     - free of charge
@@ -281,7 +281,7 @@ entries:
   category: api-free-tier
   url: https://groq.com
   source_urls:
-  - https://console.groq.com/docs/rate-limits
+  - &groq-free-source-1 https://console.groq.com/docs/rate-limits
   - https://console.groq.com/docs/deprecations
   card_required: false
   offering: Fast inference against a free plan Groq publishes as a per-model rate
@@ -448,7 +448,7 @@ entries:
     source: https://console.groq.com/docs/legal/services-agreement
   probe:
     type: page-keywords
-    endpoint: https://console.groq.com/docs/rate-limits
+    endpoint: *groq-free-source-1
     keywords:
     - free plan limits
     - qwen/qwen3.8-27b
@@ -468,7 +468,7 @@ entries:
   - https://mistral.ai/pricing
   - https://docs.mistral.ai/admin/billing-usage/subscriptions
   - https://docs.mistral.ai/getting-started/quickstarts/studio/activate-and-generate-api-key
-  - https://docs.mistral.ai/admin/billing-usage/usage-limits
+  - &mistral-free-source-4 https://docs.mistral.ai/admin/billing-usage/usage-limits
   - https://docs.mistral.ai/vibe/
   - https://help.mistral.ai/en/articles/698531-why-am-i-hitting-api-rate-limits-and-how-do-i-increase-them
   card_required: false
@@ -501,7 +501,7 @@ entries:
     also_named: [AU, BD, CN, FR, IN, JP, KR, NZ, PK, SG, TH, UA, US, VN]
   probe:
     type: page-keywords
-    endpoint: https://docs.mistral.ai/admin/billing-usage/usage-limits
+    endpoint: *mistral-free-source-4
     keywords:
     - Free mode includes a monthly allowance for trying Vibe and Studio, but no API
       usage
@@ -561,8 +561,8 @@ entries:
   category: api-free-tier
   url: https://www.cloudflare.com/products/workers-ai/
   source_urls:
-  - https://developers.cloudflare.com/workers-ai/platform/pricing/
-  - https://developers.cloudflare.com/workers-ai/platform/limits/
+  - &cloudflare-workers-ai-source-1 https://developers.cloudflare.com/workers-ai/platform/pricing/
+  - &cloudflare-workers-ai-source-2 https://developers.cloudflare.com/workers-ai/platform/limits/
   card_required: false
   offering: Serverless model inference on Cloudflare, with an OpenAI-compatible API
     and a daily free allowance
@@ -583,7 +583,7 @@ entries:
     period: minute
     scope: account
     label: Free text generation
-    source: https://developers.cloudflare.com/workers-ai/platform/limits/
+    source: *cloudflare-workers-ai-source-2
     quote: Text Generation 300 requests per minute, unless the model requires the
       Workers Paid plan
     value_phrase: Text Generation 300 requests per minute, unless the model requires
@@ -611,7 +611,7 @@ entries:
     source: https://www.cloudflare.com/terms/
   probe:
     type: page-keywords
-    endpoint: https://developers.cloudflare.com/workers-ai/platform/pricing/
+    endpoint: *cloudflare-workers-ai-source-1
     keywords:
     - 10,000 neurons per day
     - free allocation
@@ -629,8 +629,8 @@ entries:
   url: https://ollama.com/cloud
   source_urls:
   - https://ollama.com/cloud
-  - https://ollama.com/pricing
-  - https://ollama.com/blog/transparent-pricing
+  - &ollama-cloud-source-2 https://ollama.com/pricing
+  - &ollama-cloud-source-3 https://ollama.com/blog/transparent-pricing
   - https://docs.ollama.com/cloud
   card_required: false
   offering: Cloud-hosted open models with a monthly starter allowance advertised in
@@ -666,14 +666,14 @@ entries:
     quote: Prompt or response data is never logged or trained on. … When Ollama partners
       with providers, we require no logging, no training, and zero data retention
       policies in place.
-    url: https://ollama.com/pricing
+    url: *ollama-cloud-source-2
   border:
     left_out: []
     'on': '2026-09-26'
     source: https://ollama.com/terms
   probe:
     type: page-keywords
-    endpoint: https://ollama.com/blog/transparent-pricing
+    endpoint: *ollama-cloud-source-3
     keywords:
     - The free plan now includes a small amount of monthly usage for a set of starter
       models.
@@ -691,7 +691,7 @@ entries:
   category: agent-cli
   url: https://opencode.ai
   source_urls:
-  - https://opencode.ai/v2/docs/console/models/
+  - &opencode-source-1 https://opencode.ai/v2/docs/console/models/
   - https://opencode.ai/docs/
   - https://github.com/anomalyco/opencode/issues/49590#issuecomment-5723721001
   - https://dev.meta.ai/docs/reasoning.md
@@ -746,14 +746,14 @@ entries:
   data_use:
     trains: 'yes'
     quote: During its free period, collected data may be used to improve the model.
-    url: https://opencode.ai/v2/docs/console/models/
+    url: *opencode-source-1
   border:
     left_out: []
     'on': '2026-09-26'
     source: https://opencode.ai/legal/terms-of-service
   probe:
     type: page-keywords
-    endpoint: https://opencode.ai/v2/docs/console/models/
+    endpoint: *opencode-source-1
     keywords:
     - big pickle
     - mimo-v2.6-flash-free
@@ -797,7 +797,7 @@ entries:
   url: https://kilo.ai
   source_urls:
   - https://kilo.ai/pricing
-  - https://kilo.ai/docs/gateway/authentication
+  - &kilo-code-source-2 https://kilo.ai/docs/gateway/authentication
   - https://kilocode.ai
   - https://openrouter.ai/docs/cookbook/get-started/free-models-router-playground
   card_required: false
@@ -811,7 +811,7 @@ entries:
     unit: requests
     period: hour
     scope: ip
-    source: https://kilo.ai/docs/gateway/authentication
+    source: *kilo-code-source-2
     quote: The gateway allows unauthenticated access for free models only. Anonymous
       requests are identified by IP address and are subject to rate limiting (100
       requests per hour per IP)
@@ -903,7 +903,7 @@ entries:
   category: agent-cli
   url: https://www.trae.ai
   source_urls:
-  - https://www.trae.ai/pricing
+  - &trae-source-1 https://www.trae.ai/pricing
   card_required: false
   offering: 'Free plan of TRAE''s AI IDE, TraeCode: Auto mode only, a one-time Basic
     usage allowance and limited autocompletion'
@@ -983,7 +983,7 @@ entries:
     quote: TRAE is currently available in the following countries and regions
   probe:
     type: page-keywords
-    endpoint: https://www.trae.ai/pricing
+    endpoint: *trae-source-1
     keywords: []
     free_marker: ''
     require_zero_price: false
@@ -1001,13 +1001,13 @@ entries:
   category: agent-cli
   url: https://devin.ai/desktop
   source_urls:
-  - https://devin.ai/pricing
-  - https://docs.devin.ai/desktop/accounts/quota
+  - &windsurf-source-1 https://devin.ai/pricing
+  - &windsurf-source-2 https://docs.devin.ai/desktop/accounts/quota
   - https://docs.devin.ai/desktop/accounts/usage
   - https://devin.ai/blog/windsurf-is-now-devin-desktop
   - https://windsurf.com
   - https://codeium.com
-  - https://docs.devin.ai/desktop/models.md
+  - &windsurf-source-7 https://docs.devin.ai/desktop/models.md
   card_required: false
   remaining_free:
     source: https://devin.ai/pricing
@@ -1028,7 +1028,7 @@ entries:
     condition: metered models only
     condition_quote: using a model that is free for your plan does not count against
       your quota
-    source: https://docs.devin.ai/desktop/accounts/quota
+    source: *windsurf-source-2
     quote: daily and weekly allowances
     reviewed_on: '2026-12-04'
   - unit: usage
@@ -1038,21 +1038,21 @@ entries:
     condition: metered models only
     condition_quote: using a model that is free for your plan does not count against
       your quota
-    source: https://docs.devin.ai/desktop/accounts/quota
+    source: *windsurf-source-2
     quote: daily and weekly allowances
     reviewed_on: '2026-12-04'
   - unit: completions
     scope: account
     state: unmetered
     label: Tab
-    source: https://devin.ai/pricing
+    source: *windsurf-source-1
     quote: Unlimited Tab completions
     reviewed_on: '2026-12-04'
   - unit: interactions
     scope: account
     state: unmetered
     label: Inline edits
-    source: https://devin.ai/pricing
+    source: *windsurf-source-1
     quote: Unlimited inline edits
     reviewed_on: '2026-12-04'
   free_part: models
@@ -1077,7 +1077,7 @@ entries:
     source: https://cognition.com/legal/platform-terms-of-service
   probe:
     type: page-keywords
-    endpoint: https://docs.devin.ai/desktop/models.md
+    endpoint: *windsurf-source-7
     keywords:
     - SWE-2 Flash
     free_marker: ''
@@ -1093,7 +1093,7 @@ entries:
   category: agent-cli
   url: https://mimo.xiaomi.com/coder
   source_urls:
-  - https://raw.githubusercontent.com/XiaomiMiMo/MiMo-Code/main/README.md
+  - &mimo-code-source-1 https://raw.githubusercontent.com/XiaomiMiMo/MiMo-Code/main/README.md
   - https://mimo.xiaomi.com/mimocode/start
   - https://github.com/XiaomiMiMo/MiMo-Code/blob/main/packages/opencode/src/util/free-api-sunset.ts
   - https://mimo.xiaomi.com/mimocode/models-provider
@@ -1111,7 +1111,7 @@ entries:
     aa_model: mimo-v2-5-0424
   probe:
     type: page-keywords
-    endpoint: https://raw.githubusercontent.com/XiaomiMiMo/MiMo-Code/main/README.md
+    endpoint: *mimo-code-source-1
     keywords:
     - mimo auto
     - mimo-v2.5
@@ -1134,8 +1134,8 @@ entries:
   category: agent-cli
   url: https://github.com/features/copilot
   source_urls:
-  - https://docs.github.com/en/copilot/get-started/plans
-  - https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals
+  - &github-copilot-free-source-1 https://docs.github.com/en/copilot/get-started/plans
+  - &github-copilot-free-source-2 https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals
   card_required: false
   offering: Free Copilot plan for individual developers in VS Code, JetBrains, Visual
     Studio and CLI; completions, limited chat and agent usage
@@ -1148,7 +1148,7 @@ entries:
     unit: completions
     period: month
     scope: account
-    source: https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals
+    source: *github-copilot-free-source-2
     quote: Copilot Free includes 2000 code completions per month
     value_phrase: Copilot Free includes 2000 code completions per month
     reviewed_on: '2026-10-29'
@@ -1156,7 +1156,7 @@ entries:
     period: month
     scope: account
     label: Chat and agent usage
-    source: https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals
+    source: *github-copilot-free-source-2
     quote: Copilot Free and Copilot Student both have an allowance of AI credits
     period_quote: monthly GitHub AI Credits allowance that varies by plan
     reviewed_on: '2026-11-17'
@@ -1177,7 +1177,7 @@ entries:
     also_named: [SY, UA]
   probe:
     type: page-keywords
-    endpoint: https://docs.github.com/en/copilot/get-started/plans
+    endpoint: *github-copilot-free-source-1
     keywords:
     - 2000 completions per month
     - Copilot Free and Copilot Student both have an allowance of AI credits
@@ -1194,7 +1194,7 @@ entries:
   category: agent-cli
   url: https://jules.google/
   source_urls:
-  - https://jules.google/docs/usage-limits
+  - &google-jules-source-1 https://jules.google/docs/usage-limits
   - https://jules.google/docs/changelog/2026-01-30/
   - https://jules.google/docs/changelog/2026-03-09/
   card_required: false
@@ -1264,7 +1264,7 @@ entries:
     quote: Worldwide, everywhere where the Gemini model is available
   probe:
     type: page-keywords
-    endpoint: https://jules.google/docs/usage-limits
+    endpoint: *google-jules-source-1
     keywords:
     - concurrent tasks
     - gemini 2.5 pro
@@ -1281,7 +1281,7 @@ entries:
   category: agent-cli
   url: https://kiro.dev/
   source_urls:
-  - https://kiro.dev/pricing/
+  - &kiro-source-1 https://kiro.dev/pricing/
   - https://kiro.dev/docs/models
   card_required: false
   offering: Perpetual free tier of AWS's spec-driven agentic IDE (successor to Amazon
@@ -1327,7 +1327,7 @@ entries:
     source: https://kiro.dev/faq/
   probe:
     type: page-keywords
-    endpoint: https://kiro.dev/pricing/
+    endpoint: *kiro-source-1
     keywords:
     - kiro free
     - 50 credits
@@ -1397,10 +1397,10 @@ entries:
   category: agent-cli
   url: https://learn.chatgpt.com/docs/pricing
   source_urls:
-  - https://learn.chatgpt.com/docs/pricing
+  - &openai-codex-cli-source-1 https://learn.chatgpt.com/docs/pricing
   - https://github.com/openai/codex
   - https://learn.chatgpt.com/docs/models
-  - https://chatgpt.com/codex/students/
+  - &openai-codex-cli-source-4 https://chatgpt.com/codex/students/
   card_required: false
   offering: Codex desktop access on a $0 ChatGPT Free plan, subject to rollout
   limits: The Free card names GPT-6 Luna. The Plus card explicitly includes web, CLI,
@@ -1423,7 +1423,7 @@ entries:
       universities in the United States or Canada and residing in the United States
       or Canada at the time of claiming the offer.
     reset: expire 12 months after the grant date
-    source: https://chatgpt.com/codex/students/
+    source: *openai-codex-cli-source-4
     quote: $100 in Codex credits for verified university students in the United States
       and Canada.
     reviewed_on: '2026-12-15'
@@ -1449,7 +1449,7 @@ entries:
       territories listed below may result in your account being blocked or suspended
   probe:
     type: page-keywords
-    endpoint: https://learn.chatgpt.com/docs/pricing
+    endpoint: *openai-codex-cli-source-1
     keywords:
     - Free Explore Codex capabilities on quick coding tasks. $0 /month Get Free GPT-6
       Luna at Standard speed in the desktop app, subject to rollout
@@ -1466,11 +1466,11 @@ entries:
   category: api-free-tier
   url: https://build.nvidia.com
   source_urls:
-  - https://build.nvidia.com/explore/discover
+  - &nvidia-nim-source-1 https://build.nvidia.com/explore/discover
   - https://build.nvidia.com/moonshotai/kimi-k3
   - https://forums.developer.nvidia.com/t/request-for-nvidia-nim-api-rate-limit-increase-40-200-rpm/369798.json
   - https://forums.developer.nvidia.com/t/account-access-verification-update/360900.json
-  - https://build.nvidia.com/api/runtime/config/otp-unsupported-countries.yaml
+  - &nvidia-nim-source-5 https://build.nvidia.com/api/runtime/config/otp-unsupported-countries.yaml
   - https://build.nvidia.com/nvidia/nemotron-3-super-120b-a12b
   - https://build.nvidia.com/minimaxai/minimax-m3.1-flash
   - https://build.nvidia.com/nvidia/nemotron-3.5-bolt-e4b
@@ -1496,7 +1496,7 @@ entries:
     period: minute
     scope: account
     label: Published ceiling
-    source: https://build.nvidia.com/explore/discover
+    source: *nvidia-nim-source-1
     quote: Up to 40 RPM
     reviewed_on: '2026-10-29'
   - amount_from_quote: true
@@ -1504,7 +1504,7 @@ entries:
     period: day
     scope: account
     label: Published ceiling
-    source: https://build.nvidia.com/explore/discover
+    source: *nvidia-nim-source-1
     quote: 10,000 requests per day
     reviewed_on: '2026-10-29'
   free_part: models
@@ -1591,7 +1591,7 @@ entries:
   border:
     left_out: [AF, BD, BY, CU, IR, KG, KP, KZ, PK, RU, SY, TJ, TZ, UZ]
     'on': '2026-09-26'
-    source: https://build.nvidia.com/api/runtime/config/otp-unsupported-countries.yaml
+    source: *nvidia-nim-source-5
     read: codes
   probe:
     type: api-models
@@ -1613,7 +1613,7 @@ entries:
   source_urls:
   - https://docs.z.ai/guides/overview/pricing
   - https://docs.z.ai/devpack/tool/claude
-  - https://docs.z.ai/guides/overview/pricing.md
+  - &zai-glm-source-3 https://docs.z.ai/guides/overview/pricing.md
   card_required: false
   offering: Free text and vision models on the OpenAI-compatible GLM Flash API
   limits: Input and output are free for the listed models. Free cached storage alone
@@ -1660,7 +1660,7 @@ entries:
     also_named: [CN, SG, US]
   probe:
     type: page-keywords
-    endpoint: https://docs.z.ai/guides/overview/pricing.md
+    endpoint: *zai-glm-source-3
     keywords:
     - GLM-4.7-Flash | Free | Free | Free | Free
     - GLM-4.5-Flash | Free | Free | Free | Free
@@ -1679,8 +1679,8 @@ entries:
   url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
   source_urls:
   - api.base_url/models
-  - https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-getting-started
-  - https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
+  - &ovh-ai-endpoints-source-2 https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-getting-started
+  - &ovh-ai-endpoints-source-3 https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
   - https://endpoints.ai.cloud.ovh.net/
   card_required: false
   offering: EU-hosted serverless API for open models, with anonymous OpenAI-compatible
@@ -1697,7 +1697,7 @@ entries:
     period: minute
     scope: disputed
     label: Anonymous lane
-    source: https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-getting-started
+    source: *ovh-ai-endpoints-source-2
     quote: 'Anonymous: 2 requests per minute, per IP and per model.'
     value_phrase: 'Anonymous: 2 requests per minute, per IP and per model.'
     reviewed_on: '2026-11-17'
@@ -1724,7 +1724,7 @@ entries:
     trains: 'no'
     quote: Your data is never used to train our models, and we only keep what is strictly
       necessary for billing.
-    url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
+    url: *ovh-ai-endpoints-source-3
   border:
     left_out: []
     'on': '2026-09-26'
@@ -1803,8 +1803,8 @@ entries:
   category: api-free-tier
   url: https://www.alibabacloud.com/en/product/modelstudio
   source_urls:
-  - https://www.alibabacloud.com/help/en/model-studio/model-pricing
-  - https://www.alibabacloud.com/help/en/model-studio/new-free-quota
+  - &alibaba-model-studio-source-1 https://www.alibabacloud.com/help/en/model-studio/model-pricing
+  - &alibaba-model-studio-source-2 https://www.alibabacloud.com/help/en/model-studio/new-free-quota
   card_required: false
   offering: Model-specific token grants in Singapore on an OpenAI-compatible API.
     Some models retain only previously issued allowances.
@@ -1828,7 +1828,7 @@ entries:
     condition_quote: The free quota is valid for 90 days, starting from the date you
       activate Alibaba Cloud Model Studio, the model is released, or your model request
       is approved (whichever is later).
-    source: https://www.alibabacloud.com/help/en/model-studio/new-free-quota
+    source: *alibaba-model-studio-source-2
     quote: each model has its own independent free quota (typically 1,000,000 tokens)
     period_quote: The first time you activate Alibaba Cloud Model Studio, the system
       automatically grants your free quota
@@ -1840,7 +1840,7 @@ entries:
     condition: only previously issued quotas, until expiry or exhaustion
     condition_quote: qwen3.7-flash qwen3.7-max 2026-11-15 deepseek-v4.1-flash-1017
       qwen3.8-max-0902 deepseek-v4-pro kimi-k3
-    source: https://www.alibabacloud.com/help/en/model-studio/new-free-quota
+    source: *alibaba-model-studio-source-2
     quote: After removal, new users no longer receive the free quota for these models;
       quotas already granted to existing users remain usable until they expire or
       are exhausted.
@@ -1857,7 +1857,7 @@ entries:
     condition: separate from API-key token grants
     condition_quote: which is separate from the API Key free quota system in the Model
       Studio console
-    source: https://www.alibabacloud.com/help/en/model-studio/new-free-quota
+    source: *alibaba-model-studio-source-2
     quote: OAuth authentication provides an independent free quota (2,000 calls per
       day)
     reviewed_on: '2026-12-18'
@@ -1965,7 +1965,7 @@ entries:
     also_named: [GB, MY]
   probe:
     type: page-keywords
-    endpoint: https://www.alibabacloud.com/help/en/model-studio/model-pricing
+    endpoint: *alibaba-model-studio-source-1
     keywords:
     - free quota
     - 'Validity: Within 90 days'
@@ -1982,7 +1982,7 @@ entries:
   category: aggregator
   url: https://huggingface.co/docs/inference-providers
   source_urls:
-  - https://huggingface.co/docs/inference-providers/pricing
+  - &huggingface-inference-source-1 https://huggingface.co/docs/inference-providers/pricing
   card_required: false
   offering: Routed access to 200+ models across providers (Groq, Cerebras, Together,
     etc.) with a free HF account
@@ -2022,7 +2022,7 @@ entries:
     source: https://huggingface.co/terms-of-service
   probe:
     type: page-keywords
-    endpoint: https://huggingface.co/docs/inference-providers/pricing
+    endpoint: *huggingface-inference-source-1
     keywords:
     - monthly credits
     - $0.10, subject to change
@@ -2050,7 +2050,7 @@ entries:
   category: aggregator
   url: https://www.experientiallabs.ai
   source_urls:
-  - https://www.experientiallabs.ai/pricing
+  - &experiential-labs-source-1 https://www.experientiallabs.ai/pricing
   - https://www.experientiallabs.ai/
   - https://platform.experientiallabs.ai/models
   - https://platform.experientiallabs.ai/llms.txt
@@ -2059,13 +2059,13 @@ entries:
   - https://api.experientiallabs.ai/api/models/clef-flash
   - https://api.experientiallabs.ai/api/models/gpt-6-astra
   - https://api.experientiallabs.ai/api/models/claude-fable-5.1
-  - https://docs.experientiallabs.ai/kb/free-models
-  - https://docs.experientiallabs.ai/kb/credits-and-billing
+  - &experiential-labs-source-10 https://docs.experientiallabs.ai/kb/free-models
+  - &experiential-labs-source-11 https://docs.experientiallabs.ai/kb/credits-and-billing
   - https://platform.experientiallabs.ai/models/deepseek-flash-latest
   - https://api.experientiallabs.ai/api/models/deepseek-v4.1-flash-1214-uncensored
   card_required: true
   access:
-    source: https://docs.experientiallabs.ai/kb/credits-and-billing
+    source: *experiential-labs-source-11
     initial_payment_quote: 'Verification costs $1: either a temporary hold that is
       released, or a charge credited to your balance.'
     payment_kind: card verification
@@ -2082,7 +2082,7 @@ entries:
     period: minute
     scope: organization-model
     label: Free core models
-    source: https://docs.experientiallabs.ai/kb/free-models
+    source: *experiential-labs-source-10
     quote: 10 requests and 250,000 input tokens per minute each
     value_phrase: 10 requests
     period_quote: per minute each
@@ -2091,7 +2091,7 @@ entries:
     period: minute
     scope: organization-model
     label: Free core models
-    source: https://docs.experientiallabs.ai/kb/free-models
+    source: *experiential-labs-source-10
     quote: 250,000 input tokens per minute each
   - amount_from_quote: true
     unit: tokens
@@ -2099,7 +2099,7 @@ entries:
     scope: plan
     label: Free core models
     reset: Daily windows reset at 00:00 UTC
-    source: https://docs.experientiallabs.ai/kb/free-models
+    source: *experiential-labs-source-10
     quote: 1 million input plus output tokens per day, shared
   free_part: models
   models: []
@@ -2118,7 +2118,7 @@ entries:
     source: https://www.experientiallabs.ai/terms
   probe:
     type: page-keywords
-    endpoint: https://www.experientiallabs.ai/pricing
+    endpoint: *experiential-labs-source-1
     keywords:
     - tokens/day shared across GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef
     free_marker: ''
@@ -2136,7 +2136,7 @@ entries:
   source_urls:
   - https://console.upstage.ai/docs/getting-started
   - https://console.upstage.ai/
-  - https://www.upstage.ai/events/ai-initiative-2025-en
+  - &upstage-source-3 https://www.upstage.ai/events/ai-initiative-2025-en
   - https://www.upstage.ai/pricing
   - https://console.upstage.ai/docs/resources/faq
   card_required: false
@@ -2182,7 +2182,7 @@ entries:
     source: https://www.upstage.ai/terms-of-service
   probe:
     type: page-keywords
-    endpoint: https://www.upstage.ai/events/ai-initiative-2025-en
+    endpoint: *upstage-source-3
     keywords:
     - Free access to AI models
     - Solar Pro 4
@@ -2201,7 +2201,7 @@ entries:
   category: api-free-tier
   url: https://cohere.com
   source_urls:
-  - https://docs.cohere.com/docs/rate-limits
+  - &cohere-source-1 https://docs.cohere.com/docs/rate-limits
   - https://cohere.com/pricing
   - https://docs.cohere.com/docs/north-mini-code-1.0
   - https://docs.cohere.com/docs/models
@@ -2315,7 +2315,7 @@ entries:
     also_named: [CA]
   probe:
     type: page-keywords
-    endpoint: https://docs.cohere.com/docs/rate-limits
+    endpoint: *cohere-source-1
     keywords:
     - trial keys
     - 1,000
@@ -2333,7 +2333,7 @@ entries:
   url: https://qoder.com
   source_urls:
   - https://docs.qoder.com/account/pricing
-  - https://docs.qoder.com/events/100credits
+  - &qoder-source-2 https://docs.qoder.com/events/100credits
   - https://docs.qoder.com/release-notes/lite-model-tier-retirement-notice
   card_required: false
   remaining_free:
@@ -2368,7 +2368,7 @@ entries:
       Pro, Pro+, or Ultra) can claim the daily 100 general-purpose Credits. Free users
       can no longer claim the reward. Credits claimed before the change remain available
       for their original 30-day validity periods.
-    source: https://docs.qoder.com/events/100credits
+    source: *qoder-source-2
     quote: claim the daily 100 general-purpose Credits
     reviewed_on: '2026-10-06'
   - unit: completions
@@ -2442,9 +2442,9 @@ entries:
   category: agent-cli
   url: https://hyper.charm.land
   source_urls:
-  - https://hyper.charm.land/faq
+  - &charm-hyper-source-1 https://hyper.charm.land/faq
   - https://github.com/charmbracelet/crush
-  - https://hyper.charm.land/docs/plans-billing.html
+  - &charm-hyper-source-3 https://hyper.charm.land/docs/plans-billing.html
   - https://hyper.charm.land/docs
   card_required: false
   offering: Charm's Crush terminal agent with Hyper, its official hosted model gateway;
@@ -2457,7 +2457,7 @@ entries:
     unit: Hypercredits
     period: month
     scope: account
-    source: https://hyper.charm.land/docs/plans-billing.html
+    source: *charm-hyper-source-3
     quote: Every new Hyper account starts on the free plan with 100 hypercredits that
       refresh monthly.
     value_phrase: Every new Hyper account starts on the free plan with 100 hypercredits
@@ -2477,7 +2477,7 @@ entries:
     source: https://hyper.charm.land/terms
   probe:
     type: page-keywords
-    endpoint: https://hyper.charm.land/faq
+    endpoint: *charm-hyper-source-1
     keywords:
     - 100 hypercredits
     - refreshing monthly
@@ -2508,8 +2508,8 @@ entries:
   url: https://vercel.com/ai-gateway
   source_urls:
   - https://vercel.com/ai-gateway/models/laguna-s-2.1-free
-  - https://vercel.com/docs/ai-gateway/pricing
-  - https://vercel.com/docs/ai-gateway/rate-limits
+  - &vercel-ai-gateway-source-2 https://vercel.com/docs/ai-gateway/pricing
+  - &vercel-ai-gateway-source-3 https://vercel.com/docs/ai-gateway/rate-limits
   - https://vercel.com/docs/ai-gateway/faq
   - https://vercel.com/docs/ai-gateway/openai-compat
   - https://vercel.com/docs/ai-gateway/sdks-and-apis/anthropic-messages-api
@@ -2541,7 +2541,7 @@ entries:
     period: month
     scope: team
     label: Gateway credit
-    source: https://vercel.com/docs/ai-gateway/pricing
+    source: *vercel-ai-gateway-source-2
     quote: $5/month included
     reviewed_on: '2026-10-06'
   - unit: requests
@@ -2549,7 +2549,7 @@ entries:
     label: Free credit rate limits
     condition: Limits apply per model.
     condition_quote: a lower limit per model
-    source: https://vercel.com/docs/ai-gateway/rate-limits
+    source: *vercel-ai-gateway-source-3
     quote: this page describes behavior rather than fixed numbers
     reviewed_on: '2026-12-16'
   free_part: models
@@ -2641,7 +2641,7 @@ entries:
   category: aggregator
   url: https://bazaarlink.ai
   source_urls:
-  - https://bazaarlink.ai/free
+  - &bazaarlink-source-1 https://bazaarlink.ai/free
   - https://bazaarlink.ai/en/docs
   card_required: false
   offering: OpenAI-compatible gateway with a shared free allowance on selected models
@@ -2658,7 +2658,7 @@ entries:
     rolling: true
     scope: account
     label: Without credit
-    source: https://bazaarlink.ai/free
+    source: *bazaarlink-source-1
     quote: 'No credit: 10 RPM'
     value_phrase: 'No credit: 10 RPM'
     period_quote: RPM uses a rolling 60-second window
@@ -2668,7 +2668,7 @@ entries:
     period: day
     scope: account
     label: Without credit
-    source: https://bazaarlink.ai/free
+    source: *bazaarlink-source-1
     quote: 60 weighted units/day
     value_phrase: 60 weighted units/day
     reviewed_on: '2026-11-10'
@@ -2678,7 +2678,7 @@ entries:
     rolling: true
     scope: account
     label: With credit
-    source: https://bazaarlink.ai/free
+    source: *bazaarlink-source-1
     quote: 'With credit: 20 RPM'
     value_phrase: 'With credit: 20 RPM'
     period_quote: RPM uses a rolling 60-second window
@@ -2688,7 +2688,7 @@ entries:
     period: day
     scope: account
     label: With credit
-    source: https://bazaarlink.ai/free
+    source: *bazaarlink-source-1
     quote: 120 weighted units/day
     value_phrase: 120 weighted units/day
     reviewed_on: '2026-11-10'
@@ -2697,7 +2697,7 @@ entries:
     period: concurrent
     scope: account
     label: Free models
-    source: https://bazaarlink.ai/free
+    source: *bazaarlink-source-1
     quote: 'Concurrent free requests per account: 2'
     value_phrase: 'Concurrent free requests per account: 2'
     reviewed_on: '2026-11-10'
@@ -2706,14 +2706,14 @@ entries:
     period: minute
     scope: endpoint
     label: Free models
-    source: https://bazaarlink.ai/free
+    source: *bazaarlink-source-1
     quote: 'Site-wide free cap: 20 RPM'
     value_phrase: 'Site-wide free cap: 20 RPM'
     reviewed_on: '2026-11-10'
   - unit: requests
     scope: ip
     label: Additional IP guard
-    source: https://bazaarlink.ai/free
+    source: *bazaarlink-source-1
     quote: with an additional IP guard
     reviewed_on: '2026-12-18'
   free_part: models
@@ -2773,7 +2773,7 @@ entries:
   category: aggregator
   url: https://www.tokenrouter.com
   source_urls:
-  - https://api.tokenrouter.com/api/pricing
+  - &tokenrouter-source-1 https://api.tokenrouter.com/api/pricing
   - https://www.tokenrouter.com/docs/terms-of-use/
   - https://www.tokenrouter.com/docs/rate-limits-concurrency/
   card_required: false
@@ -2785,7 +2785,7 @@ entries:
   - unit: usage
     scope: account
     label: Free routes
-    source: https://api.tokenrouter.com/api/pricing
+    source: *tokenrouter-source-1
     quote: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
     reviewed_on: '2026-12-18'
   free_part: models
@@ -2821,7 +2821,7 @@ entries:
     also_named: [CN, HK, KH, MM, MO, NI, UA, US, VE]
   probe:
     type: api-models
-    endpoint: https://api.tokenrouter.com/api/pricing
+    endpoint: *tokenrouter-source-1
     keywords: []
     free_marker: free
     require_zero_price: true
@@ -2836,7 +2836,7 @@ entries:
   category: api-free-tier
   url: https://cloud.sambanova.ai
   source_urls:
-  - https://docs.sambanova.ai/docs/en/models/rate-limits
+  - &sambanova-cloud-source-1 https://docs.sambanova.ai/docs/en/models/rate-limits
   card_required: false
   offering: Open-model inference on SambaNova hardware with an OpenAI-compatible API;
     public Free-tier documentation and console activation requirements disagree
@@ -2866,7 +2866,7 @@ entries:
     url: https://sambanova.ai/products/sambacloud
   probe:
     type: page-keywords
-    endpoint: https://docs.sambanova.ai/docs/en/models/rate-limits
+    endpoint: *sambanova-cloud-source-1
     keywords:
     - no payment method linked with your account
     - Meta-Llama-3.3-70B-Instruct
@@ -2901,8 +2901,8 @@ entries:
   source_urls:
   - api.base_url/models
   - https://docs.routeway.ai/getting-started/rate-limits
-  - https://docs.routeway.ai/getting-started/faq.md
-  - https://docs.routeway.ai/getting-started/rate-limits.md
+  - &routeway-source-3 https://docs.routeway.ai/getting-started/faq.md
+  - &routeway-source-4 https://docs.routeway.ai/getting-started/rate-limits.md
   card_required: false
   offering: OpenAI-compatible gateway with a rotating :free chat-model lane beside
     metered models
@@ -2918,7 +2918,7 @@ entries:
     scope: account
     state: disputed
     label: Rate-limits documentation
-    source: https://docs.routeway.ai/getting-started/rate-limits.md
+    source: *routeway-source-4
     quote: 5 Requests Per Minute (RPM)
     reviewed_on: '2026-12-11'
   - amount_from_quote: true
@@ -2927,7 +2927,7 @@ entries:
     scope: account
     state: disputed
     label: FAQ
-    source: https://docs.routeway.ai/getting-started/faq.md
+    source: *routeway-source-3
     quote: 20 requests/minute
     reviewed_on: '2026-12-11'
   - amount_from_quote: true
@@ -2935,7 +2935,7 @@ entries:
     period: day
     scope: account
     label: Free models
-    source: https://docs.routeway.ai/getting-started/rate-limits.md
+    source: *routeway-source-4
     quote: 200 Requests Per Day (RPD)
     reviewed_on: '2026-12-11'
   free_part: models
@@ -2979,7 +2979,7 @@ entries:
   category: aggregator
   url: https://www.requesty.ai
   source_urls:
-  - https://www.requesty.ai/pricing
+  - &requesty-source-1 https://www.requesty.ai/pricing
   - https://docs.requesty.ai/quickstart
   - api.base_url/models
   - https://docs.requesty.ai/integrations/claude-code
@@ -2994,7 +2994,7 @@ entries:
     unit: requests
     period: day
     scope: account
-    source: https://www.requesty.ai/pricing
+    source: *requesty-source-1
     quote: 200 requests per day
     reviewed_on: '2026-10-06'
   free_part: models
@@ -3050,8 +3050,8 @@ entries:
   url: https://antigravity.google
   source_urls:
   - https://antigravity.google/pricing
-  - https://antigravity.google/docs/plans
-  - https://antigravity.google/docs/models
+  - &antigravity-source-2 https://antigravity.google/docs/plans
+  - &antigravity-source-3 https://antigravity.google/docs/models
   - https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
   card_required: false
   offering: Google's agent-first app, IDE and CLI with a $0 Individual plan
@@ -3063,14 +3063,14 @@ entries:
     period: week
     scope: account
     label: Agent allowance
-    source: https://antigravity.google/docs/plans
+    source: *antigravity-source-2
     quote: A meaningful quota, refreshed weekly
     reviewed_on: '2026-12-04'
   - unit: completions
     scope: account
     state: unmetered
     label: Tab
-    source: https://antigravity.google/docs/plans
+    source: *antigravity-source-2
     quote: Unlimited Tab completions
     reviewed_on: '2026-12-04'
   free_part: models
@@ -3129,7 +3129,7 @@ entries:
     quote: Google Antigravity is available in the following countries and territories.
   probe:
     type: page-keywords
-    endpoint: https://antigravity.google/docs/models
+    endpoint: *antigravity-source-3
     keywords:
     - Choose a model
     - Free & Google AI Plus
@@ -3156,8 +3156,8 @@ entries:
   category: api-free-tier
   url: https://sea-lion.ai
   source_urls:
-  - https://sea-lion.ai/try-sea-lion/
-  - https://docs.sea-lion.ai/guides/inferencing/api
+  - &sea-lion-source-1 https://sea-lion.ai/try-sea-lion/
+  - &sea-lion-source-2 https://docs.sea-lion.ai/guides/inferencing/api
   card_required: false
   offering: AI Singapore's OpenAI-compatible API for its Southeast Asian language
     models
@@ -3169,7 +3169,7 @@ entries:
     unit: requests
     period: minute
     scope: account
-    source: https://docs.sea-lion.ai/guides/inferencing/api
+    source: *sea-lion-source-2
     quote: 10 requests per minute per user
     value_phrase: 10 requests per minute per user
     reviewed_on: '2026-10-06'
@@ -3195,7 +3195,7 @@ entries:
     source: https://sea-lion.ai/terms-of-use/
   probe:
     type: page-keywords
-    endpoint: https://sea-lion.ai/try-sea-lion/
+    endpoint: *sea-lion-source-1
     keywords:
     - 10 calls/min
     - prototype and test with our free api
@@ -3212,7 +3212,7 @@ entries:
   category: trial
   url: https://www.ai21.com
   source_urls:
-  - https://www.ai21.com/pricing/
+  - &ai21-labs-source-1 https://www.ai21.com/pricing/
   - https://docs.ai21.com/august-deprecation-notice
   - https://docs.ai21.com/docs/jamba-foundation-models.md
   - https://docs.ai21.com/docs/create-api-key.md
@@ -3243,7 +3243,7 @@ entries:
       so it never entered the generated configs
   probe:
     type: page-keywords
-    endpoint: https://www.ai21.com/pricing/
+    endpoint: *ai21-labs-source-1
     keywords:
     - $10 credits for 7 days
     - No credit card needed
@@ -3271,7 +3271,7 @@ entries:
   category: agent-cli
   url: https://www.codegpt.co
   source_urls:
-  - https://www.codegpt.co/pricing
+  - &codegpt-source-1 https://www.codegpt.co/pricing
   card_required: false
   offering: VS Code / JetBrains coding agent whose $0 plan includes model usage rather
     than only BYOK — a small daily allowance on its own Economy models, plus BYOK
@@ -3307,7 +3307,7 @@ entries:
       outside of the United States
   probe:
     type: page-keywords
-    endpoint: https://www.codegpt.co/pricing
+    endpoint: *codegpt-source-1
     keywords:
     - 10 free interactions every day on Economy models
     - $1.00 welcome credit for premium models
@@ -3325,13 +3325,13 @@ entries:
   url: https://aihubmix.com
   source_urls:
   - https://docs.aihubmix.com/en/blogs/free-ai-models
-  - https://aihubmix.com/api/v1/models
+  - &aihubmix-source-2 https://aihubmix.com/api/v1/models
   - https://docs.aihubmix.com/en/api/Claude-Code
   - https://aihubmix.com/models/qwen3.8-flash-free
   - https://aihubmix.com/models/qwen3.8-max-free
   - https://aihubmix.com/models/gemma-4-26b-a4b-it-free
   - https://aihubmix.com/models/gemma-4-31b-it-free
-  - https://aihubmix.com/models/intern-s2-free
+  - &aihubmix-source-8 https://aihubmix.com/models/intern-s2-free
   - https://aihubmix.com/models/flint-v1.0-free
   - https://aihubmix.com/models/flint-v1.1-free
   - https://aihubmix.com/models/nemotron-3.5-super-vl-free
@@ -3341,7 +3341,7 @@ entries:
   - https://docs.aihubmix.com/en/quick-start
   - https://aihubmix.com/models/retirements
   - https://aihubmix.com/models/particle-1-free
-  - https://aihubmix.com/models/lfm-3-1.7b-free
+  - &aihubmix-source-18 https://aihubmix.com/models/lfm-3-1.7b-free
   - https://huggingface.co/LiquidAI/LFM3-1.7B
   - https://aihubmix.com/models/crouton-alpha-free
   card_required: false
@@ -3550,7 +3550,7 @@ entries:
   - unit: usage
     scope: unspecified
     label: Other free routes
-    source: https://aihubmix.com/models/intern-s2-free
+    source: *aihubmix-source-8
     quote: Intern-S2-Preview is InternLM’s 35B scientific multimodal foundation model,
       designed for professional scientific reasoning, research agents, multimodal
       understanding, and complex scientific workflows. It scales the difficulty, diversity,
@@ -3691,7 +3691,7 @@ entries:
     label: LFM3 free route
     condition: Prompts and outputs may be retained and used
     condition_quote: Please note that prompts and outputs may be retained and used.
-    source: https://aihubmix.com/models/lfm-3-1.7b-free
+    source: *aihubmix-source-18
     quote: Developed by Liquid, lfm-3-1.7b-free is a compact 1.7B-parameter text model
       featuring an expansive 256K-token context window.
     model_ids:
@@ -3853,7 +3853,7 @@ entries:
     source: https://aihubmix.com/legal/terms
   probe:
     type: api-models
-    endpoint: https://aihubmix.com/api/v1/models
+    endpoint: *aihubmix-source-2
     keywords: []
     free_marker: free
     require_zero_price: true
@@ -3868,10 +3868,10 @@ entries:
   category: trial
   url: https://platform.inceptionlabs.ai
   source_urls:
-  - https://docs.inceptionlabs.ai/get-started
-  - https://docs.inceptionlabs.ai/resources/faq
+  - &inception-labs-source-1 https://docs.inceptionlabs.ai/get-started
+  - &inception-labs-source-2 https://docs.inceptionlabs.ai/resources/faq
   - https://docs.inceptionlabs.ai/get-started/models
-  - https://docs.inceptionlabs.ai/get-started/rate-limits
+  - &inception-labs-source-4 https://docs.inceptionlabs.ai/get-started/rate-limits
   card_required: false
   offering: A one-time signup token balance on Mercury diffusion models, including
     the current Mercury 3 chat model and earlier chat and code-edit models
@@ -3885,7 +3885,7 @@ entries:
     unit: tokens
     period: one-time
     scope: account
-    source: https://docs.inceptionlabs.ai/resources/faq
+    source: *inception-labs-source-2
     quote: every new account includes a one-time credit of 100 million free tokens.
     value_phrase: every new account includes a one-time credit of 100 million free
       tokens.
@@ -3894,7 +3894,7 @@ entries:
     unit: requests
     period: minute
     scope: account
-    source: https://docs.inceptionlabs.ai/get-started/rate-limits
+    source: *inception-labs-source-4
     quote: Limits per minute Free Tier Pay As You Go Tier Enterprise Tier API Requests
     read: table
     table:
@@ -3916,7 +3916,7 @@ entries:
     unit: input tokens
     period: minute
     scope: account
-    source: https://docs.inceptionlabs.ai/get-started/rate-limits
+    source: *inception-labs-source-4
     quote: Limits per minute Free Tier Pay As You Go Tier Enterprise Tier API Requests
     read: table
     table:
@@ -3938,7 +3938,7 @@ entries:
     unit: output tokens
     period: minute
     scope: account
-    source: https://docs.inceptionlabs.ai/get-started/rate-limits
+    source: *inception-labs-source-4
     quote: Limits per minute Free Tier Pay As You Go Tier Enterprise Tier API Requests
     read: table
     table:
@@ -3982,7 +3982,7 @@ entries:
     source: https://www.inceptionlabs.ai/docs/terms-of-use
   probe:
     type: page-keywords
-    endpoint: https://docs.inceptionlabs.ai/get-started
+    endpoint: *inception-labs-source-1
     keywords:
     - 100 million free tokens
     - no payment details required
@@ -4004,10 +4004,10 @@ entries:
   category: trial
   url: https://inference.dahl.global
   source_urls:
-  - https://inference.dahl.global/docs/tokens/
+  - &dahl-inference-source-1 https://inference.dahl.global/docs/tokens/
   - https://inference.dahl.global/docs/authentication/
   - https://inference.dahl.global/docs/models/
-  - https://inference.dahl.global/terms/
+  - &dahl-inference-source-4 https://inference.dahl.global/terms/
   card_required: false
   offering: An OpenAI-compatible gateway to open models served by the Gonka decentralized
     GPU network — GLM-5.3-Flash, DeepSeek V4 Flash and MiniMax M2.7 — whose sign-up
@@ -4042,10 +4042,10 @@ entries:
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://inference.dahl.global/terms/
+    source: *dahl-inference-source-4
   probe:
     type: page-keywords
-    endpoint: https://inference.dahl.global/docs/tokens/
+    endpoint: *dahl-inference-source-1
     keywords:
     - 100 million tokens as a gift at signup
     free_marker: ''
@@ -4063,7 +4063,7 @@ entries:
   url: https://poolside.ai
   source_urls:
   - https://platform.poolside.ai/
-  - https://docs.poolside.ai/get-started/quickstart
+  - &poolside-source-2 https://docs.poolside.ai/get-started/quickstart
   - https://docs.poolside.ai/api/overview
   card_required: false
   offering: Free self-serve developer access to Poolside's own Laguna coding models
@@ -4100,7 +4100,7 @@ entries:
     source: https://poolside.ai/legal/eula
   probe:
     type: page-keywords
-    endpoint: https://docs.poolside.ai/get-started/quickstart
+    endpoint: *poolside-source-2
     keywords:
     - Choose this option for fast, free developer access
     - fastest way to get a free Poolside API key
@@ -4125,9 +4125,9 @@ entries:
   category: api-free-tier
   url: https://www.sensenova.cn
   source_urls:
-  - https://www.sensenova.cn/token-plan
+  - &sensenova-source-1 https://www.sensenova.cn/token-plan
   - https://www.sensenova.cn/en/token-plan
-  - https://raw.githubusercontent.com/OpenSenseNova/SenseNova6.8/main/API.md
+  - &sensenova-source-3 https://raw.githubusercontent.com/OpenSenseNova/SenseNova6.8/main/API.md
   card_required: false
   offering: SenseTime's SenseNova API, with a $0 Free plan during public beta; registration
     and identity verification required
@@ -4139,7 +4139,7 @@ entries:
   - unit: usage
     scope: account
     label: Public beta
-    source: https://www.sensenova.cn/token-plan
+    source: *sensenova-source-1
     quote: 公测期完全免费开放，付费档位即将上线
     reviewed_on: '2026-11-26'
   free_part: models
@@ -4161,7 +4161,7 @@ entries:
     read: none
   probe:
     type: page-keywords
-    endpoint: https://raw.githubusercontent.com/OpenSenseNova/SenseNova6.8/main/API.md
+    endpoint: *sensenova-source-3
     keywords:
     - free token plan available
     - sensenova-6.8-flash-lite
@@ -4179,7 +4179,7 @@ entries:
   category: api-free-tier
   url: https://docs.hetzner.com/general/company-and-policy/experiments/inference/
   source_urls:
-  - https://docs.hetzner.com/general/company-and-policy/experiments/inference/
+  - &hetzner-inference-source-1 https://docs.hetzner.com/general/company-and-policy/experiments/inference/
   - https://experiments.hetzner.com/inference
   card_required: false
   offering: OpenAI-compatible API on Hetzner's own EU hardware, free for as long as
@@ -4281,7 +4281,7 @@ entries:
     source: https://www.hetzner.com/legal/terms-and-conditions/
   probe:
     type: page-keywords
-    endpoint: https://docs.hetzner.com/general/company-and-policy/experiments/inference/
+    endpoint: *hetzner-inference-source-1
     keywords:
     - remains in experimental status, it is free of charge
     - https://inference.hetzner.com/v1
@@ -4300,7 +4300,7 @@ entries:
   url: https://uncloseai.com
   source_urls:
   - https://uncloseai.com/
-  - https://uncloseai.com/inference.html
+  - &uncloseai-source-2 https://uncloseai.com/inference.html
   - api.base_url/models
   card_required: false
   offering: Keyless OpenAI-compatible chat endpoint — no signup, no key, no account
@@ -4314,7 +4314,7 @@ entries:
     period: second
     scope: ip
     label: Hermes public endpoint
-    source: https://uncloseai.com/inference.html
+    source: *uncloseai-source-2
     quote: 'hermes.ai.unturf.com : public, 3 requests per second per IP'
     value_phrase: 'hermes.ai.unturf.com : public, 3 requests per second per IP'
     reviewed_on: '2026-10-06'
@@ -4456,12 +4456,12 @@ entries:
   category: agent-cli
   url: https://freebuff.com
   source_urls:
-  - https://freebuff.com/
+  - &freebuff-source-1 https://freebuff.com/
   - https://freebuff.com/cli
   - https://freebuff.com/plans
   - https://freebuff.com/terms-of-service
   - https://freebuff.com/privacy-policy
-  - https://freebuff.com/llms.txt
+  - &freebuff-source-6 https://freebuff.com/llms.txt
   - https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-models.ts
   - https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-sol-promo.ts
   - https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts
@@ -4682,14 +4682,14 @@ entries:
     trains: 'yes'
     quote: 'DeepSeek V4.1 Flash: The same DeepSeek model at a steady speed. May use
       data for AI training.'
-    url: https://freebuff.com/llms.txt
+    url: *freebuff-source-6
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://freebuff.com/
+    source: *freebuff-source-1
   probe:
     type: page-keywords
-    endpoint: https://freebuff.com/llms.txt
+    endpoint: *freebuff-source-6
     keywords:
     - Advertisers pay for the models, so developers can code, build and deploy apps
       for free
@@ -4707,10 +4707,10 @@ entries:
   url: https://meganova.ai
   source_urls:
   - https://docs.meganova.ai/free-model-quota
-  - https://docs.meganova.ai/tiers/tier-1.md
+  - &meganova-source-2 https://docs.meganova.ai/tiers/tier-1.md
   - https://docs.meganova.ai/legal-docs/terms-of-service.md
   - api.base_url/models
-  - https://docs.meganova.ai/tiers/tier-2.md
+  - &meganova-source-5 https://docs.meganova.ai/tiers/tier-2.md
   card_required: false
   offering: 'OpenAI-compatible gateway with daily free model quotas: no-card Tier
     1, plus additional free access after a one-time deposit'
@@ -4725,7 +4725,7 @@ entries:
     period: day
     scope: account-model
     label: 'Tier 1: Manta Mini 1.0'
-    source: https://docs.meganova.ai/tiers/tier-1.md
+    source: *meganova-source-2
     quote: 'Manta Mini 1.0: 50 RPD'
     value_phrase: 'Manta Mini 1.0: 50 RPD'
     model_ids:
@@ -4736,7 +4736,7 @@ entries:
     period: day
     scope: account-model
     label: 'Tier 1: Manta Flash 1.0'
-    source: https://docs.meganova.ai/tiers/tier-1.md
+    source: *meganova-source-2
     quote: 'Manta Flash 1.0: 50 RPD'
     value_phrase: 'Manta Flash 1.0: 50 RPD'
     model_ids:
@@ -4747,7 +4747,7 @@ entries:
     period: day
     scope: account-model
     label: 'Tier 1: Mistral-Small-3.2-24B-Instruct-2506'
-    source: https://docs.meganova.ai/tiers/tier-1.md
+    source: *meganova-source-2
     quote: 'Mistral-Small-3.2-24B-Instruct-2506: 50 RPD'
     value_phrase: 'Mistral-Small-3.2-24B-Instruct-2506: 50 RPD'
     model_ids:
@@ -4760,7 +4760,7 @@ entries:
     label: 'Tier 2: Manta Mini 1.0'
     condition: After a $1 deposit
     condition_quote: $1 deposit to unlock
-    source: https://docs.meganova.ai/tiers/tier-2.md
+    source: *meganova-source-5
     quote: 'Manta Mini 1.0: 500 RPD'
     value_phrase: 'Manta Mini 1.0: 500 RPD'
     model_ids:
@@ -4773,7 +4773,7 @@ entries:
     label: 'Tier 2: Manta Flash 1.0'
     condition: After a $1 deposit
     condition_quote: $1 deposit to unlock
-    source: https://docs.meganova.ai/tiers/tier-2.md
+    source: *meganova-source-5
     quote: 'Manta Flash 1.0: 500 RPD'
     value_phrase: 'Manta Flash 1.0: 500 RPD'
     model_ids:
@@ -4786,7 +4786,7 @@ entries:
     label: 'Tier 2: Mistral-Small-3.2-24B-Instruct-2506'
     condition: After a $1 deposit
     condition_quote: $1 deposit to unlock
-    source: https://docs.meganova.ai/tiers/tier-2.md
+    source: *meganova-source-5
     quote: 'Mistral-Small-3.2-24B-Instruct-2506: 300 RPD'
     value_phrase: 'Mistral-Small-3.2-24B-Instruct-2506: 300 RPD'
     model_ids:
@@ -4799,7 +4799,7 @@ entries:
     label: 'Tier 2: Manta Pro 1.0'
     condition: After a $1 deposit
     condition_quote: $1 deposit to unlock
-    source: https://docs.meganova.ai/tiers/tier-2.md
+    source: *meganova-source-5
     quote: 'Manta Pro 1.0: 50 RPD'
     value_phrase: 'Manta Pro 1.0: 50 RPD'
     model_ids:
@@ -4812,7 +4812,7 @@ entries:
     label: 'Tier 2: GLM-4.7-Flash'
     condition: After a $1 deposit
     condition_quote: $1 deposit to unlock
-    source: https://docs.meganova.ai/tiers/tier-2.md
+    source: *meganova-source-5
     quote: 'GLM-4.7-Flash: 50 RPD'
     value_phrase: 'GLM-4.7-Flash: 50 RPD'
     model_ids:
@@ -4823,7 +4823,7 @@ entries:
     period: minute
     scope: account
     label: Tier 1
-    source: https://docs.meganova.ai/tiers/tier-1.md
+    source: *meganova-source-2
     quote: 60 requests per minute
     value_phrase: 60 requests per minute
     reviewed_on: '2026-10-06'
@@ -4832,7 +4832,7 @@ entries:
     period: minute
     scope: account
     label: Tier 1
-    source: https://docs.meganova.ai/tiers/tier-1.md
+    source: *meganova-source-2
     quote: 200,000 tokens per minute
     value_phrase: 200,000 tokens per minute
     reviewed_on: '2026-10-06'
@@ -4920,25 +4920,25 @@ entries:
   - https://llmtr.com/models/motif/motif-3
   - https://llmtr.com/models/tesseracted/kolibri-1
   - https://llmtr.com/models/qwen/qwen3.8-27b-free
-  - https://llmtr.com/models/apodex/apodex-1.1-mini-free
-  - https://llmtr.com/models/anthropic/claude-haiku-5.5-free
+  - &llmtr-source-11 https://llmtr.com/models/apodex/apodex-1.1-mini-free
+  - &llmtr-source-12 https://llmtr.com/models/anthropic/claude-haiku-5.5-free
   - https://llmtr.com/docs/en/gateway/system-one/
   - https://llmtr.com/models/nace/drex-v1.0-free
   - https://llmtr.com/models/nace/drex-v1.5-free
-  - https://llmtr.com/models/deepseek/deepseek-v4.1-flash-free
+  - &llmtr-source-16 https://llmtr.com/models/deepseek/deepseek-v4.1-flash-free
   - https://llmtr.com/models/heabsy/qwen3.8-27b-heabsy-free
-  - https://llmtr.com/docs/en/gateway/heabsy/
+  - &llmtr-source-18 https://llmtr.com/docs/en/gateway/heabsy/
   - https://llmtr.com/models/scaledown/summarize-free
   - https://llmtr.com/models/scaledown/extract-free
   - https://llmtr.com/models/scaledown/classify-free
   - https://llmtr.com/models/nvidia/nemotron-3.5-super-vl-free
-  - https://llmtr.com/docs/en/gateway/nemotron-3-5-super-vl/
-  - https://llmtr.com/models/reflection/beam-1.0-501b-a23b
+  - &llmtr-source-23 https://llmtr.com/docs/en/gateway/nemotron-3-5-super-vl/
+  - &llmtr-source-24 https://llmtr.com/models/reflection/beam-1.0-501b-a23b
   - https://llmtr.com/models/ifm/jais-3-mova-36b-a4b
   - https://llmtr.com/models/ifm/k2-horizon-375b-a23b
   - https://llmtr.com/models/nace/drex-max-free
-  - https://llmtr.com/models/minimax/minimax-m3.1-flash-free
-  - https://llmtr.com/models/voltropy/vast-10m-flash-free
+  - &llmtr-source-28 https://llmtr.com/models/minimax/minimax-m3.1-flash-free
+  - &llmtr-source-29 https://llmtr.com/models/voltropy/vast-10m-flash-free
   - https://llmtr.com/models/internlm/intern-s2-free
   - https://llmtr.com/models/internlm/atria-dawn-free
   - https://llmtr.com/models/internlm/atria-dawn-preview-free
@@ -4946,21 +4946,21 @@ entries:
   - https://llmtr.com/models/internlm/sage-a1.5-free
   - https://llmtr.com/models/baseten/elephant-1-free
   - https://llmtr.com/models/baseten/mammoth-1-free
-  - https://llmtr.com/blog/shanghai-ai-lab-modelleri-intern-s2-atria-dawn-agents-a1-sage
+  - &llmtr-source-37 https://llmtr.com/blog/shanghai-ai-lab-modelleri-intern-s2-atria-dawn-agents-a1-sage
   - https://llmtr.com/blog/shanghai-ai-lab-modellerinde-dusunmeyi-kapatma
   - https://llmtr.com/blog/shanghai-ai-lab-modelleri-1-kasim-2026-sonrasi
-  - https://llmtr.com/blog/arapca-dil-modeli-api-jais-3
-  - https://llmtr.com/blog/k2-horizon-reasoning-effort-max-tokens
+  - &llmtr-source-40 https://llmtr.com/blog/arapca-dil-modeli-api-jais-3
+  - &llmtr-source-41 https://llmtr.com/blog/k2-horizon-reasoning-effort-max-tokens
   - https://llmtr.com/blog/jais-3-vs-k2-horizon
   - https://llmtr.com/models/poolside/laguna-xs-2.1
   - https://llmtr.com/models/nvidia/nemotron-3-super-120b-a12b
-  - https://llmtr.com/models/liquid/lfm3-1.7b-free
-  - https://llmtr.com/models/parallel/parallel-free
+  - &llmtr-source-45 https://llmtr.com/models/liquid/lfm3-1.7b-free
+  - &llmtr-source-46 https://llmtr.com/models/parallel/parallel-free
   - https://llmtr.com/en/models/lgai/k-exaone-2.5
   - https://llmtr.com/models/agnes/agnes-3.0-flash
   - https://llmtr.com/models/agnes/agnes-2.5-flash
-  - https://llmtr.com/models/baidu/ernie-5.5-flash-preview-free
-  - https://llmtr.com/docs/en/gateway/creekside/
+  - &llmtr-source-50 https://llmtr.com/models/baidu/ernie-5.5-flash-preview-free
+  - &llmtr-source-51 https://llmtr.com/docs/en/gateway/creekside/
   - https://llmtr.com/models/creekside/qwen3.8-27b-creekside-free
   - https://llmtr.com/models/creekside/qwen3.6-35b-a3b-creekside-free
   - https://llmtr.com/models/creekside/gemma-4-31b-it-creekside-free
@@ -4988,7 +4988,7 @@ entries:
     period: day
     scope: account-model
     label: Apodex 1.1 Mini
-    source: https://llmtr.com/models/apodex/apodex-1.1-mini-free
+    source: *llmtr-source-11
     quote: Hesap başına günlük ücretsiz kullanım sınırlıdır
     model_ids:
     - apodex/apodex-1.1-mini-free
@@ -4997,7 +4997,7 @@ entries:
     period: day
     scope: account-model
     label: Claude Haiku 5.5
-    source: https://llmtr.com/models/anthropic/claude-haiku-5.5-free
+    source: *llmtr-source-12
     quote: Kullanım hesap başına günlük olarak sınırlıdır
     model_ids:
     - anthropic/claude-haiku-5.5-free
@@ -5006,7 +5006,7 @@ entries:
     period: day
     scope: account-model
     label: DeepSeek V4.1 Flash
-    source: https://llmtr.com/models/deepseek/deepseek-v4.1-flash-free
+    source: *llmtr-source-16
     quote: Hesap başına günlük ücretsiz kullanım sınırlıdır
     model_ids:
     - deepseek/deepseek-v4.1-flash-free
@@ -5015,7 +5015,7 @@ entries:
     period: day
     scope: account
     label: Heabsy Qwen3.8 27B
-    source: https://llmtr.com/docs/en/gateway/heabsy/
+    source: *llmtr-source-18
     quote: with a daily usage limit per account
     model_ids:
     - heabsy/qwen3.8-27b-heabsy-free
@@ -5024,7 +5024,7 @@ entries:
     period: day
     scope: unspecified
     label: Nemotron3.5 Super VL
-    source: https://llmtr.com/docs/en/gateway/nemotron-3-5-super-vl/
+    source: *llmtr-source-23
     quote: free of charge with a daily quota
     model_ids:
     - nvidia/nemotron-3.5-super-vl-free
@@ -5033,7 +5033,7 @@ entries:
     period: day
     scope: unspecified
     label: Beam 1.0
-    source: https://llmtr.com/models/reflection/beam-1.0-501b-a23b
+    source: *llmtr-source-24
     quote: günlük kotayla ücretsizdir
     model_ids:
     - reflection/beam-1.0-501b-a23b
@@ -5046,7 +5046,7 @@ entries:
     condition: Input and output count together
     condition_quote: girdi ve çıktı birlikte sayılır
     reset: 00:00'da (TSİ)
-    source: https://llmtr.com/blog/arapca-dil-modeli-api-jais-3
+    source: *llmtr-source-40
     quote: her hesabın bu model için günde 200.000 token hakkı vardır
     value_phrase: günde 200.000 token
     model_ids:
@@ -5061,7 +5061,7 @@ entries:
     condition_quote: girdi ve çıktı birlikte sayılır ve düşünme token'ları çıktıya
       dahildir
     reset: 00:00'da (TSİ)
-    source: https://llmtr.com/blog/k2-horizon-reasoning-effort-max-tokens
+    source: *llmtr-source-41
     quote: her hesabın bu model için günde 200.000 token hakkı vardır
     value_phrase: günde 200.000 token
     model_ids:
@@ -5073,7 +5073,7 @@ entries:
     scope: account-model
     label: MiniMax M3.1 Flash
     reset: 00:00’da (TSİ)
-    source: https://llmtr.com/models/minimax/minimax-m3.1-flash-free
+    source: *llmtr-source-28
     quote: Her hesap günde 5 milyon token kullanabilir; girdi, çıktı ve önbellekten
       okunan girdi birlikte sayılır, hak 00:00’da (TSİ) yenilenir.
     value_phrase: Her hesap günde 5 milyon token
@@ -5085,7 +5085,7 @@ entries:
     period: day
     scope: person
     label: Vast-10M Flash
-    source: https://llmtr.com/models/voltropy/vast-10m-flash-free
+    source: *llmtr-source-29
     quote: 26 Ekim 2026 23:59’a (TSİ) kadar kişi başı günde 10 milyon token (girdi
       ve çıktı birlikte) ücretsizdir.
     value_phrase: kişi başı günde 10 milyon token
@@ -5103,7 +5103,7 @@ entries:
       girdi ve çıktı birlikte sayılır, düşünme token'ları da dahildir ve yeni hesaplar
       ilk gün daha düşük bir hakla başlar.
     reset: 00:00'da (TSİ)
-    source: https://llmtr.com/blog/shanghai-ai-lab-modelleri-intern-s2-atria-dawn-agents-a1-sage
+    source: *llmtr-source-37
     quote: Hak her hesap için ve her model için ayrı, günde 500.000 token'dır; girdi
       ve çıktı birlikte sayılır, düşünme token'ları da dahildir ve yeni hesaplar ilk
       gün daha düşük bir hakla başlar.
@@ -5123,7 +5123,7 @@ entries:
       free allocation runs out
     condition_quote: ücretsiz kullanım için ayrılan kota daha önce biterse o tarihten
       önce kapanır.
-    source: https://llmtr.com/models/liquid/lfm3-1.7b-free
+    source: *llmtr-source-45
     quote: Ücretsiz kullanım bir hakla sınırlıdır; hak girdi ve çıktıyı birlikte sayar
       ve dönem içinde yenilenmez.
     model_ids:
@@ -5136,7 +5136,7 @@ entries:
       if the free allocation runs out
     condition_quote: ücretsiz kullanım için ayrılan kota daha önce biterse o tarihten
       önce kapanır. Hesap başına ücretsiz kullanım sınırlıdır.
-    source: https://llmtr.com/models/parallel/parallel-free
+    source: *llmtr-source-46
     quote: Yalnızca metin kabul eder; mesajlar toplam 20.000 karakteri geçemez. Araç
       çağrısı yoktur.
     model_ids:
@@ -5160,7 +5160,7 @@ entries:
     condition: Input, output and cached input count together; does not renew; thinking
       cannot be disabled or adjusted
     condition_quote: Model her istekte düşünür; düşünme kapatılamaz ve seviyesi ayarlanamaz.
-    source: https://llmtr.com/models/baidu/ernie-5.5-flash-preview-free
+    source: *llmtr-source-50
     quote: Ücretsiz kullanım bir token hakkı ve günlük istek hakkıyla sınırlıdır;
       girdi, çıktı ve önbellekten okunan girdi birlikte sayılır, token hakkı dönem
       içinde yenilenmez.
@@ -5171,7 +5171,7 @@ entries:
     period: day
     scope: unspecified
     label: ERNIE 5.5 Flash promotion
-    source: https://llmtr.com/models/baidu/ernie-5.5-flash-preview-free
+    source: *llmtr-source-50
     quote: Ücretsiz kullanım bir token hakkı ve günlük istek hakkıyla sınırlıdır;
       girdi, çıktı ve önbellekten okunan girdi birlikte sayılır, token hakkı dönem
       içinde yenilenmez.
@@ -5184,7 +5184,7 @@ entries:
     condition: quantized builds; provider states no request/response storage or training
     condition_quote: request and response content is not stored and is not used for
       model training
-    source: https://llmtr.com/docs/en/gateway/creekside/
+    source: *llmtr-source-51
     quote: The four rows ending in -free in the table are free until 23 November 2026,
       24:00 (TRT); if free use ends sooner, they close before that date.
     model_ids:
@@ -5505,7 +5505,7 @@ entries:
   category: trial
   url: https://www.qodo.ai
   source_urls:
-  - https://www.qodo.ai/pricing/
+  - &qodo-source-1 https://www.qodo.ai/pricing/
   - https://www.qodo.ai/terms-of-use/
   card_required: false
   offering: Agentic PR code review plus Git and IDE integrations on a 14-day Pro Team
@@ -5542,7 +5542,7 @@ entries:
     source: https://www.qodo.ai/terms/
   probe:
     type: page-keywords
-    endpoint: https://www.qodo.ai/pricing/
+    endpoint: *qodo-source-1
     keywords:
     - Unlimited reviews and credits
     - No credit card required
@@ -5559,11 +5559,11 @@ entries:
   category: agent-cli
   url: https://www.workbuddy.ai/
   source_urls:
-  - https://www.workbuddy.ai/docs/ide/Account/Subscription
+  - &codebuddy-source-1 https://www.workbuddy.ai/docs/ide/Account/Subscription
   - https://www.workbuddy.ai/docs/workbuddy/check-in-credits
   - https://www.workbuddy.ai/document/term
-  - https://www.workbuddy.ai/docs/ide/Account/pricing
-  - https://x.com/WorkBuddy_AI/status/2132550219271479469
+  - &codebuddy-source-4 https://www.workbuddy.ai/docs/ide/Account/pricing
+  - &codebuddy-source-5 https://x.com/WorkBuddy_AI/status/2132550219271479469
   - https://x.com/WorkBuddy_AI/status/2132724791874637946
   card_required: false
   remaining_free:
@@ -5587,7 +5587,7 @@ entries:
     label: Base Free plan
     reset: Plan Credits (Base and Bonus) reset at the start of each plan cycle and
       do not roll over.
-    source: https://www.workbuddy.ai/docs/ide/Account/pricing
+    source: *codebuddy-source-4
     quote: Base Credits per month
     read: table
     table:
@@ -5610,7 +5610,7 @@ entries:
     period: day
     scope: account
     label: Desktop check-in
-    source: https://www.workbuddy.ai/docs/ide/Account/pricing
+    source: *codebuddy-source-4
     quote: Daily check-in
     read: table
     table:
@@ -5635,7 +5635,7 @@ entries:
     label: Signup credit
     reset: The Credits are added immediately on first sign-in and are valid for 14
       days.
-    source: https://www.workbuddy.ai/docs/ide/Account/Subscription
+    source: *codebuddy-source-1
     quote: New users receive 250 Credits on sign-up.
   free_part: models
   models:
@@ -5654,7 +5654,7 @@ entries:
     read: dns
   probe:
     type: page-keywords
-    endpoint: https://x.com/WorkBuddy_AI/status/2132550219271479469
+    endpoint: *codebuddy-source-5
     keywords:
     - DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy
     free_marker: ''
@@ -5671,9 +5671,9 @@ entries:
   url: https://freeinference.org
   source_urls:
   - https://freeinference.org/
-  - https://doc.freeinference.org/models
+  - &freeinference-source-2 https://doc.freeinference.org/models
   - https://doc.freeinference.org/claude-code.html
-  - https://freeinference.org/terms
+  - &freeinference-source-4 https://freeinference.org/terms
   - https://freeinference.org/v1/models
   card_required: false
   offering: Harvard SEAS's MadSys Lab serving open models free to every account behind
@@ -5723,10 +5723,10 @@ entries:
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://freeinference.org/terms
+    source: *freeinference-source-4
   probe:
     type: page-keywords
-    endpoint: https://doc.freeinference.org/models
+    endpoint: *freeinference-source-2
     keywords:
     - Models marked Free work for every account
     - FreeInference does not charge you
@@ -5754,8 +5754,8 @@ entries:
   category: api-free-tier
   url: https://opentyphoon.ai
   source_urls:
-  - https://docs.opentyphoon.ai/en/faq/
-  - https://docs.opentyphoon.ai/en/rate-limits/
+  - &opentyphoon-source-1 https://docs.opentyphoon.ai/en/faq/
+  - &opentyphoon-source-2 https://docs.opentyphoon.ai/en/rate-limits/
   - api.base_url/models
   card_required: false
   offering: Thai-tuned open models from SCB 10X, the venture arm of Siam Commercial
@@ -5771,7 +5771,7 @@ entries:
     unit: requests
     period: second
     scope: account-model
-    source: https://docs.opentyphoon.ai/en/rate-limits/
+    source: *opentyphoon-source-2
     quote: Model Requests per Second Requests per Minute
     read: table
     table:
@@ -5794,7 +5794,7 @@ entries:
     unit: requests
     period: minute
     scope: account-model
-    source: https://docs.opentyphoon.ai/en/rate-limits/
+    source: *opentyphoon-source-2
     quote: Model Requests per Second Requests per Minute
     read: table
     table:
@@ -5830,14 +5830,14 @@ entries:
     trains: 'yes'
     quote: Yes, we are collecting usage data from the Typhoon API. We use this data
       to improve the model and the API.
-    url: https://docs.opentyphoon.ai/en/faq/
+    url: *opentyphoon-source-1
   border:
     left_out: []
     'on': '2026-09-26'
     source: https://opentyphoon.ai/tac
   probe:
     type: page-keywords
-    endpoint: https://docs.opentyphoon.ai/en/faq/
+    endpoint: *opentyphoon-source-1
     keywords:
     - the typhoon api is a research showcase and
     - free to use
@@ -5855,7 +5855,7 @@ entries:
   category: api-free-tier
   url: https://www.ibm.com/products/watsonx-ai
   source_urls:
-  - https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/wml-plans.html?context=wx
+  - &ibm-watsonx-ai-source-1 https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/wml-plans.html?context=wx
   - https://www.ibm.com/docs/en/watsonx/saas?topic=tutorials-signing-up-watsonx
   - https://www.ibm.com/products/watsonx-ai/pricing
   card_required: true
@@ -5918,7 +5918,7 @@ entries:
       not related to business, trade, craft, or professional purposes is not supported
   probe:
     type: page-keywords
-    endpoint: https://dataplatform.cloud.ibm.com/docs/content/wsj/getting-started/wml-plans.html?context=wx
+    endpoint: *ibm-watsonx-ai-source-1
     keywords:
     - watsonx.ai Runtime
     free_marker: ''
@@ -5939,7 +5939,7 @@ entries:
   url: https://www.sailresearch.com
   source_urls:
   - https://www.sailresearch.com/
-  - https://docs.sailresearch.com/pricing
+  - &sail-research-source-2 https://docs.sailresearch.com/pricing
   - https://docs.sailresearch.com/models
   card_required: true
   offering: Open-weight models for long-running agents — Kimi K3, GLM-5.3, DeepSeek
@@ -5988,7 +5988,7 @@ entries:
       Donetsk, and Luhansk regions, and Russia)
   probe:
     type: page-keywords
-    endpoint: https://docs.sailresearch.com/pricing
+    endpoint: *sail-research-source-2
     keywords:
     - $5/month in free credits when you attach a payment method
     free_marker: ''
@@ -6004,9 +6004,9 @@ entries:
   category: trial
   url: https://www.sarvam.ai
   source_urls:
-  - https://docs.sarvam.ai/api/getting-started/pricing.md
+  - &sarvam-source-1 https://docs.sarvam.ai/api/getting-started/pricing.md
   - https://docs.sarvam.ai/api/getting-started/models.md
-  - https://docs.sarvam.ai/api/getting-started/ratelimits.md
+  - &sarvam-source-3 https://docs.sarvam.ai/api/getting-started/ratelimits.md
   - https://docs.sarvam.ai/api-reference/authentication.md
   - https://docs.sarvam.ai/api-reference/beta-apis.md
   - https://api.sarvam.ai/v2/models
@@ -6024,7 +6024,7 @@ entries:
     unit: INR
     period: one-time
     scope: account
-    source: https://docs.sarvam.ai/api/getting-started/ratelimits.md
+    source: *sarvam-source-3
     quote: Sarvam offers ₹100 worth of free credits for every verified user on signup.
     value_phrase: ₹100 worth of free credits
     period_quote: on signup
@@ -6037,7 +6037,7 @@ entries:
     condition: Shared by all API keys under the account
     condition_quote: limits apply to your account as a whole, not individual API keys.
       All keys share the same rate limit pool.
-    source: https://docs.sarvam.ai/api/getting-started/ratelimits.md
+    source: *sarvam-source-3
     quote: '| **Rate Limit** | 60 req/min | 200 req/min | 300 req/min |'
     value_phrase: 60 req/min
     model_ids:
@@ -6068,7 +6068,7 @@ entries:
     source: https://www.sarvam.ai/terms-of-service
   probe:
     type: page-keywords
-    endpoint: https://docs.sarvam.ai/api/getting-started/pricing.md
+    endpoint: *sarvam-source-1
     keywords:
     - ₹100 worth of free credits
     - every verified user on signup
@@ -6085,7 +6085,7 @@ entries:
   category: trial
   url: https://standardcompute.com
   source_urls:
-  - https://standardcompute.com/free-trial
+  - &standardcompute-source-1 https://standardcompute.com/free-trial
   - https://standardcompute.com/pricing
   - https://standardcompute.com/integrations/claude-code
   card_required: false
@@ -6128,10 +6128,10 @@ entries:
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://standardcompute.com/free-trial
+    source: *standardcompute-source-1
   probe:
     type: page-keywords
-    endpoint: https://standardcompute.com/free-trial
+    endpoint: *standardcompute-source-1
     keywords:
     - $0.25 of trial compute
     - no card required
@@ -6148,10 +6148,10 @@ entries:
   category: trial
   url: https://routerplex.com
   source_urls:
-  - https://routerplex.com/
+  - &routerplex-source-1 https://routerplex.com/
   - https://routerplex.com/pricing
   - https://docs.routerplex.com/
-  - https://routerplex.com/terms
+  - &routerplex-source-4 https://routerplex.com/terms
   - https://docs.routerplex.com/claude-code
   card_required: false
   offering: A one-time $1 of free credit on a prepaid reseller that bills its catalog
@@ -6216,10 +6216,10 @@ entries:
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://routerplex.com/terms
+    source: *routerplex-source-4
   probe:
     type: page-keywords
-    endpoint: https://routerplex.com/
+    endpoint: *routerplex-source-1
     keywords:
     - $1 free credit for eligible verified accounts
     - Signup and guided setup have no payment step
@@ -6236,12 +6236,12 @@ entries:
   category: agent-cli
   url: https://cline.bot
   source_urls:
-  - https://docs.cline.bot/getting-started/free-models
-  - https://api.cline.bot/api/v1/ai/cline/recommended-models
+  - &cline-source-1 https://docs.cline.bot/getting-started/free-models
+  - &cline-source-2 https://api.cline.bot/api/v1/ai/cline/recommended-models
   - https://docs.cline.bot/getting-started/cline-provider
   - https://docs.cline.bot/usage/cline-desktop
   - https://docs.cline.bot/usage/cloud-agents
-  - https://raw.githubusercontent.com/cline/cline/main/apps/cli/src/utils/cline-pass-errors.ts
+  - &cline-source-6 https://raw.githubusercontent.com/cline/cline/main/apps/cli/src/utils/cline-pass-errors.ts
   - https://raw.githubusercontent.com/cline/cline/main/sdk/packages/llms/src/catalog/catalog.generated.ts
   card_required: false
   offering: Existing Cline accounts can use rotating free models in the coding agent
@@ -6256,7 +6256,7 @@ entries:
     period: day
     scope: account-model
     label: Free model promotions
-    source: https://raw.githubusercontent.com/cline/cline/main/apps/cli/src/utils/cline-pass-errors.ts
+    source: *cline-source-6
     quote: You've reached today's free usage limit for this model.
     reviewed_on: '2026-12-17'
   free_part: models
@@ -6276,14 +6276,14 @@ entries:
   data_use:
     trains: 'yes'
     quote: Free model usage may be used to help improve model performance and quality.
-    url: https://docs.cline.bot/getting-started/free-models
+    url: *cline-source-1
   border:
     left_out: []
     'on': '2026-09-26'
     source: https://cline.bot/tos
   probe:
     type: api-models
-    endpoint: https://api.cline.bot/api/v1/ai/cline/recommended-models
+    endpoint: *cline-source-2
     keywords: []
     free_marker: ''
     require_zero_price: false
@@ -6303,9 +6303,9 @@ entries:
   category: api-free-tier
   url: https://agnes-ai.com
   source_urls:
-  - https://wiki.agnes-ai.com/en/docs/pricing
+  - &agnes-ai-source-1 https://wiki.agnes-ai.com/en/docs/pricing
   - https://wiki.agnes-ai.com/en/docs/faqs
-  - https://wiki.agnes-ai.com/en/docs/tokenplan
+  - &agnes-ai-source-3 https://wiki.agnes-ai.com/en/docs/tokenplan
   - https://wiki.agnes-ai.cn/zh-Hans/docs/pricing
   card_required: false
   offering: Agnes AI's own models behind an OpenAI-compatible API, with its Flash
@@ -6322,7 +6322,7 @@ entries:
     scope: account
     state: account-specific
     label: Allowed and effective text rates for default users
-    source: https://wiki.agnes-ai.com/en/docs/tokenplan
+    source: *agnes-ai-source-3
     quote: adjusted dynamically based on platform capacity and service conditions
     reviewed_on: '2026-11-17'
   free_part: models
@@ -6355,7 +6355,7 @@ entries:
     source: https://agnes-ai.com/en/docs/terms-of-service
   probe:
     type: page-keywords
-    endpoint: https://wiki.agnes-ai.com/en/docs/pricing
+    endpoint: *agnes-ai-source-1
     keywords:
     - Cached input, input tokens, and output tokens are currently free for
     - agnes-3.0-flash
@@ -6372,13 +6372,13 @@ entries:
   category: api-free-tier
   url: https://yolo-auto.com
   source_urls:
-  - https://yolo-auto.com/
-  - https://yolo-auto.com/pricing
+  - &yolo-auto-source-1 https://yolo-auto.com/
+  - &yolo-auto-source-2 https://yolo-auto.com/pricing
   - https://yolo-auto.com/models
   - https://yolo-auto.com/docs
   - https://yolo-auto.com/free-llm-api
   - https://yolo-auto.com/about
-  - https://yolo-auto.com/terms
+  - &yolo-auto-source-7 https://yolo-auto.com/terms
   - https://huggingface.co/Qwen/Qwen3.8-Flash-Next
   card_required: false
   offering: One open-weight Qwen model served on the vendor's own flat-rate API for
@@ -6414,14 +6414,14 @@ entries:
   data_use:
     trains: 'no'
     quote: Your prompts and responses are not used for model training.
-    url: https://yolo-auto.com/pricing
+    url: *yolo-auto-source-2
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://yolo-auto.com/terms
+    source: *yolo-auto-source-7
   probe:
     type: page-keywords
-    endpoint: https://yolo-auto.com/
+    endpoint: *yolo-auto-source-1
     keywords:
     - 15 free requests a week
     - No card required, free forever
@@ -6452,10 +6452,10 @@ entries:
   category: agent-cli
   url: https://www.jetbrains.com/ai/
   source_urls:
-  - https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html
-  - https://www.jetbrains.com/help/ai/ai-service-license.html
+  - &jetbrains-ai-source-1 https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html
+  - &jetbrains-ai-source-2 https://www.jetbrains.com/help/ai/ai-service-license.html
   - https://www.jetbrains.com/help/ai-assistant/jetbrains-ai-subscription.html
-  - https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-territory/
+  - &jetbrains-ai-source-4 https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-territory/
   card_required: false
   offering: AI Free in eligible JetBrains IDEs, with code completion and a recurring
     cloud AI allowance.
@@ -6479,7 +6479,7 @@ entries:
   - unit: completions
     scope: account
     state: unmetered
-    source: https://www.jetbrains.com/help/ai/ai-service-license.html
+    source: *jetbrains-ai-source-2
     quote: Unlimited local and cloud code completion
     reviewed_on: '2026-12-14'
   free_part: models
@@ -6504,10 +6504,10 @@ entries:
       SV, SZ, TD, TG, TH, TJ, TL, TM, TN, TO, TR, TT, TV, TW, TZ, UA, UG, US, UY,
       UZ, VA, VC, VG, VI, VN, VU, WS, YE, YT, ZA, ZM, ZW]
     'on': '2026-09-26'
-    source: https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-territory/
+    source: *jetbrains-ai-source-4
   probe:
     type: page-keywords
-    endpoint: https://www.jetbrains.com/help/ai-assistant/licensing-and-subscriptions.html
+    endpoint: *jetbrains-ai-source-1
     keywords:
     - AI Free Free 3 AI Credits per 30-days
     free_marker: ''
@@ -6525,7 +6525,7 @@ entries:
   url: https://zed.dev
   source_urls:
   - https://zed.dev/pricing
-  - https://zed.dev/docs/account/plans-and-pricing
+  - &zed-source-2 https://zed.dev/docs/account/plans-and-pricing
   - https://zed.dev/docs/account/zed-hosted-models
   - https://zed.dev/education
   card_required: false
@@ -6589,7 +6589,7 @@ entries:
     source: https://zed.dev/terms
   probe:
     type: page-keywords
-    endpoint: https://zed.dev/docs/account/plans-and-pricing
+    endpoint: *zed-source-2
     keywords:
     - Trials include $5 of GPT-6 Luna usage
     - Trials automatically convert to Zed Free
@@ -6607,14 +6607,14 @@ entries:
   category: aggregator
   url: https://tokenharbor.ai
   source_urls:
-  - https://tokenharbor.ai/pricing
-  - https://tokenharbor.ai/faq
+  - &token-harbor-source-1 https://tokenharbor.ai/pricing
+  - &token-harbor-source-2 https://tokenharbor.ai/faq
   - https://tokenharbor.ai/docs/billing/cashback
   - https://tokenharbor.ai/models?category=free
   - https://tokenharbor.ai/docs/integrations/claude-code
   - https://tokenharbor.ai/docs/api/curl
-  - https://tokenharbor.ai/terms
-  - https://tokenharbor.ai/docs/api/rate-limits
+  - &token-harbor-source-7 https://tokenharbor.ai/terms
+  - &token-harbor-source-8 https://tokenharbor.ai/docs/api/rate-limits
   - https://tokenharbor.ai/models/deepseek-v4.1-flash:free
   card_required: false
   offering: 'OpenAI- and Anthropic-compatible gateway with a standing $0 plan: a rotating
@@ -6638,7 +6638,7 @@ entries:
     rolling: true
     scope: account
     label: Free routes
-    source: https://tokenharbor.ai/faq
+    source: *token-harbor-source-2
     quote: Your first free request starts a personal rolling 7-day period. The allowance
       is value-based rather than a fixed request count, because different models and
       requests have different costs. Your dashboard shows usage as a percentage.
@@ -6648,7 +6648,7 @@ entries:
     period: minute
     scope: account
     label: Free accounts
-    source: https://tokenharbor.ai/docs/api/rate-limits
+    source: *token-harbor-source-8
     quote: 60 requests/minute and 1,800 requests/hour per account, shared across all
       your API keys and all models.
     value_phrase: 60 requests/minute
@@ -6658,7 +6658,7 @@ entries:
     period: hour
     scope: account
     label: Free accounts
-    source: https://tokenharbor.ai/docs/api/rate-limits
+    source: *token-harbor-source-8
     quote: 60 requests/minute and 1,800 requests/hour per account, shared across all
       your API keys and all models.
     value_phrase: 1,800 requests/hour
@@ -6668,7 +6668,7 @@ entries:
     period: minute
     scope: ip
     label: Free accounts
-    source: https://tokenharbor.ai/docs/api/rate-limits
+    source: *token-harbor-source-8
     quote: 100 requests/minute and 3,000 requests/hour per IP address.
     value_phrase: 100 requests/minute
     reviewed_on: '2026-10-27'
@@ -6677,7 +6677,7 @@ entries:
     period: hour
     scope: ip
     label: Free accounts
-    source: https://tokenharbor.ai/docs/api/rate-limits
+    source: *token-harbor-source-8
     quote: 100 requests/minute and 3,000 requests/hour per IP address.
     value_phrase: 3,000 requests/hour
     reviewed_on: '2026-10-27'
@@ -6714,15 +6714,15 @@ entries:
     quote: Token Harbor does not train models on it itself. The providers that serve
       free models may also use these conversations under their own terms, including
       to train their own models.
-    url: https://tokenharbor.ai/terms
+    url: *token-harbor-source-7
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://tokenharbor.ai/terms
+    source: *token-harbor-source-7
     quote: the Service is restricted and not intended for use in certain jurisdictions
   probe:
     type: page-keywords
-    endpoint: https://tokenharbor.ai/pricing
+    endpoint: *token-harbor-source-1
     keywords:
     - Try Token Harbor with a free allowance and a rotating model lineup
     - Resets on a rolling 7-day period
@@ -6739,12 +6739,12 @@ entries:
   category: aggregator
   url: https://portal.nousresearch.com
   source_urls:
-  - https://portal.nousresearch.com/
+  - &nous-portal-source-1 https://portal.nousresearch.com/
   - https://portal.nousresearch.com/models
   - https://hermes-agent.nousresearch.com/docs/guides/run-nemotron-3-ultra-free
   - api.base_url/models
-  - https://portal.nousresearch.com/terms
-  - https://portal.nousresearch.com/privacy
+  - &nous-portal-source-5 https://portal.nousresearch.com/terms
+  - &nous-portal-source-6 https://portal.nousresearch.com/privacy
   card_required: false
   offering: Nous Research's inference portal with a $0 Free plan for :free models,
     accessible through an OpenAI-compatible API and Hermes Agent
@@ -6755,7 +6755,7 @@ entries:
   - unit: usage
     scope: account
     label: Free models
-    source: https://portal.nousresearch.com/
+    source: *nous-portal-source-1
     quote: Rate limits Standard
     reviewed_on: '2026-12-18'
   free_part: models
@@ -6781,11 +6781,11 @@ entries:
     quote: When Privacy Mode is enabled, we will not store your inference payloads
       and will not use such inference payloads for training, product improvement,
       or support purposes
-    url: https://portal.nousresearch.com/privacy
+    url: *nous-portal-source-6
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://portal.nousresearch.com/terms
+    source: *nous-portal-source-5
   probe:
     type: api-models
     endpoint: api.base_url/models
@@ -6804,7 +6804,7 @@ entries:
   url: https://aws.amazon.com/q/developer/
   source_urls:
   - https://aws.amazon.com/blogs/devops/amazon-q-developer-end-of-support-announcement/
-  - https://aws.amazon.com/q/developer/pricing/
+  - &amazon-q-developer-source-2 https://aws.amazon.com/q/developer/pricing/
   - https://aws.amazon.com/q/developer/
   card_required: false
   offering: AWS's coding assistant in the IDE and the CLI; its perpetual Free Tier
@@ -6830,7 +6830,7 @@ entries:
     url: https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/service-improvement.html
   probe:
     type: page-keywords
-    endpoint: https://aws.amazon.com/q/developer/pricing/
+    endpoint: *amazon-q-developer-source-2
     keywords:
     - 50 agentic requests per month
     - perpetual Free Tier with monthly limits
@@ -6859,10 +6859,10 @@ entries:
   category: api-free-tier
   url: https://llm7.io
   source_urls:
-  - https://docs.llm7.io/limits.md
+  - &llm7-source-1 https://docs.llm7.io/limits.md
   - https://docs.llm7.io/guides/models.md
   - https://docs.llm7.io/quickstart.md
-  - https://github.com/chigwell/llm7.io/blob/main/TERMS.md
+  - &llm7-source-4 https://github.com/chigwell/llm7.io/blob/main/TERMS.md
   - https://docs.llm7.io/guides/models-api.md
   - api.base_url/models
   - https://docs.llm7.io/llms.txt
@@ -6888,10 +6888,10 @@ entries:
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://github.com/chigwell/llm7.io/blob/main/TERMS.md
+    source: *llm7-source-4
   probe:
     type: page-keywords
-    endpoint: https://docs.llm7.io/limits.md
+    endpoint: *llm7-source-1
     keywords:
     - Free token
     - 100,000 tokens per 24 hours
@@ -6911,8 +6911,8 @@ entries:
   url: https://fireworks.ai
   source_urls:
   - https://fireworks.ai/pricing
-  - https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit
-  - https://docs.fireworks.ai/guides/quotas_usage/account-quotas
+  - &fireworks-ai-source-2 https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit
+  - &fireworks-ai-source-3 https://docs.fireworks.ai/guides/quotas_usage/account-quotas
   - https://docs.fireworks.ai/serverless/pricing
   - https://docs.fireworks.ai/getting-started/quickstart
   - https://docs.fireworks.ai/updates/changelog
@@ -6938,7 +6938,7 @@ entries:
     unit: requests
     period: minute
     scope: account
-    source: https://docs.fireworks.ai/guides/quotas_usage/account-quotas
+    source: *fireworks-ai-source-3
     quote: No payment method or no credits 10 RPM
     value_phrase: No payment method or no credits 10 RPM
     reviewed_on: '2026-10-29'
@@ -6971,7 +6971,7 @@ entries:
     source: https://fireworks.ai/terms-of-service
   probe:
     type: page-keywords
-    endpoint: https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit
+    endpoint: *fireworks-ai-source-2
     keywords:
     - When you finish your $1 credit
     free_marker: ''
@@ -6987,10 +6987,10 @@ entries:
   category: api-free-tier
   url: https://vlm.run
   source_urls:
-  - https://docs.vlm.run/gateway/authentication
-  - https://docs.vlm.run/gateway/rate-limits.md
+  - &vlm-run-gateway-source-1 https://docs.vlm.run/gateway/authentication
+  - &vlm-run-gateway-source-2 https://docs.vlm.run/gateway/rate-limits.md
   - https://docs.vlm.run/gateway/faq.md
-  - https://docs.vlm.run/gateway/models
+  - &vlm-run-gateway-source-4 https://docs.vlm.run/gateway/models
   - https://docs.vlm.run/gateway/introduction
   card_required: false
   offering: OpenAI-compatible gateway with anonymous text and image chat in beta
@@ -7003,7 +7003,7 @@ entries:
     period: minute
     scope: ip
     label: Anonymous lane
-    source: https://docs.vlm.run/gateway/rate-limits.md
+    source: *vlm-run-gateway-source-2
     quote: anonymous requests are capped per client IP
     period_quote: 10/min
     read: table
@@ -7027,7 +7027,7 @@ entries:
     period: hour
     scope: ip
     label: Anonymous lane
-    source: https://docs.vlm.run/gateway/rate-limits.md
+    source: *vlm-run-gateway-source-2
     quote: anonymous requests are capped per client IP
     period_quote: 30/hr
     read: table
@@ -7051,7 +7051,7 @@ entries:
     period: day
     scope: ip
     label: Anonymous lane
-    source: https://docs.vlm.run/gateway/rate-limits.md
+    source: *vlm-run-gateway-source-2
     quote: anonymous requests are capped per client IP
     period_quote: 100/day
     read: table
@@ -7075,7 +7075,7 @@ entries:
     period: day
     scope: ip
     label: Anonymous spend cap
-    source: https://docs.vlm.run/gateway/authentication
+    source: *vlm-run-gateway-source-1
     quote: Anonymous calls also share a spend cap of $2.00 per client IP per day.
   free_part: models
   models:
@@ -7098,7 +7098,7 @@ entries:
     read: none
   probe:
     type: page-keywords
-    endpoint: https://docs.vlm.run/gateway/models
+    endpoint: *vlm-run-gateway-source-4
     keywords:
     - qwen/qwen3.5-0.8b
     - Both work without a credit card.
@@ -7116,9 +7116,9 @@ entries:
   category: api-free-tier
   url: https://cloud.tencent.com/document/product/1823
   source_urls:
-  - https://cloud.tencent.com/document/product/1823/130053
+  - &tencent-tokenhub-source-1 https://cloud.tencent.com/document/product/1823/130053
   - https://cloud.tencent.com/document/product/1823/130058
-  - https://cloud.tencent.com/document/product/378/3629
+  - &tencent-tokenhub-source-3 https://cloud.tencent.com/document/product/378/3629
   - https://cloud.tencent.com/document/product/1823/130051
   - https://cloud.tencent.com/document/product/1823/131903
   card_required: false
@@ -7171,11 +7171,11 @@ entries:
   border:
     served: [CN, HK, MO, TW]
     'on': '2026-09-26'
-    source: https://cloud.tencent.com/document/product/378/3629
+    source: *tencent-tokenhub-source-3
     quote: 其他类型国际证件请前往 国际站 进行认证
   probe:
     type: page-keywords
-    endpoint: https://cloud.tencent.com/document/product/1823/130053
+    endpoint: *tencent-tokenhub-source-1
     keywords:
     - 100 万 Tokens 的免费体验额度
     - 2026 年 12 月 31 日
@@ -7192,7 +7192,7 @@ entries:
   category: api-free-tier
   url: https://bytez.com
   source_urls:
-  - https://docs.bytez.com/model-api/docs/billing.md
+  - &bytez-source-1 https://docs.bytez.com/model-api/docs/billing.md
   - https://docs.bytez.com/model-api/docs/billing
   - https://docs.bytez.com/model-api/docs/get-started.md
   card_required: false
@@ -7238,10 +7238,10 @@ entries:
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://docs.bytez.com/model-api/docs/billing.md
+    source: *bytez-source-1
   probe:
     type: page-keywords
-    endpoint: https://docs.bytez.com/model-api/docs/billing.md
+    endpoint: *bytez-source-1
     keywords:
     - \$0 / month - Get \$1 in free credits
     - Run open models up to 7B parameters
@@ -7259,7 +7259,7 @@ entries:
   url: https://www.arliai.com
   source_urls:
   - https://www.arliai.com/pricing
-  - https://www.arliai.com/docs/textgen
+  - &arli-ai-source-2 https://www.arliai.com/docs/textgen
   - https://www.arliai.com/quick-start
   - https://api.arliai.com/model/all
   card_required: false
@@ -7299,7 +7299,7 @@ entries:
     source: https://www.arliai.com/terms
   probe:
     type: page-keywords
-    endpoint: https://www.arliai.com/docs/textgen
+    endpoint: *arli-ai-source-2
     keywords:
     - Free accounts are able to use each model for a maximum of 5 requests every 2
       days
@@ -7317,9 +7317,9 @@ entries:
   url: https://opper.ai
   source_urls:
   - https://opper.ai/pricing.md
-  - https://opper.ai/llms.txt
+  - &opper-source-2 https://opper.ai/llms.txt
   - https://docs.opper.ai/guides/claude-code-router.md
-  - https://opper.ai/sign-up/free.md
+  - &opper-source-4 https://opper.ai/sign-up/free.md
   - https://opper.ai/models
   - https://opper.ai/google/gemma-4-31b-it.md
   card_required: false
@@ -7335,7 +7335,7 @@ entries:
     scope: unspecified
     state: disputed
     label: Advertised route; free access unconfirmed
-    source: https://opper.ai/sign-up/free.md
+    source: *opper-source-4
     quote: gemini/gemma-4-31b is a free model, so this call works before you add a
       card.
     reviewed_on: '2026-12-18'
@@ -7368,7 +7368,7 @@ entries:
     source: https://opper.ai/terms-of-service
   probe:
     type: page-keywords
-    endpoint: https://opper.ai/llms.txt
+    endpoint: *opper-source-2
     keywords:
     - gemini/gemma-4-31b is a free model
     - the free models work in the playground and the API
@@ -7386,7 +7386,7 @@ entries:
   category: aggregator
   url: https://moark.com
   source_urls:
-  - https://moark.com/docs/FAQ
+  - &moark-source-1 https://moark.com/docs/FAQ
   - https://moark.com/docs/getting-started
   - https://moark.com/docs/integrations/Development-Tools/claude_code
   card_required: false
@@ -7437,7 +7437,7 @@ entries:
     read: quote
   probe:
     type: page-keywords
-    endpoint: https://moark.com/docs/FAQ
+    endpoint: *moark-source-1
     keywords:
     - 每位用户每日拥有 100 次免费调用次数
     free_marker: ''
@@ -7454,8 +7454,8 @@ entries:
   category: api-free-tier
   url: https://www.mixlayer.com
   source_urls:
-  - https://www.mixlayer.com/pricing
-  - https://docs.mixlayer.com/credits-and-limits.md
+  - &mixlayer-source-1 https://www.mixlayer.com/pricing
+  - &mixlayer-source-2 https://docs.mixlayer.com/credits-and-limits.md
   - https://docs.mixlayer.com/introduction.md
   card_required: false
   offering: Serverless open models priced per token, one of them at $0 and callable
@@ -7468,7 +7468,7 @@ entries:
   - unit: usage
     scope: organization-model
     state: account-specific
-    source: https://docs.mixlayer.com/credits-and-limits.md
+    source: *mixlayer-source-2
     quote: Mixlayer does not publish fixed limit values because limits can differ
       by organization and model
     reviewed_on: '2026-12-11'
@@ -7498,7 +7498,7 @@ entries:
     source: https://www.mixlayer.com/terms-of-service
   probe:
     type: page-keywords
-    endpoint: https://www.mixlayer.com/pricing
+    endpoint: *mixlayer-source-1
     keywords:
     - qwen/qwen3.5-4b-free Free
     - $0.00 $0.00
@@ -7515,7 +7515,7 @@ entries:
   category: trial
   url: https://blueclaw.network
   source_urls:
-  - https://blueclaw.network/
+  - &blue-claw-source-1 https://blueclaw.network/
   - https://blueclaw.network/quickstart
   - https://blueclaw.network/how-it-works
   - https://blueclaw.network/operators
@@ -7553,7 +7553,7 @@ entries:
     source: https://blueclaw.network/terms
   probe:
     type: page-keywords
-    endpoint: https://blueclaw.network/
+    endpoint: *blue-claw-source-1
     keywords:
     - Every new account starts with a $5 welcome credit
     - No credit card required to start
@@ -7637,7 +7637,7 @@ entries:
   category: trial
   url: https://abliteration.ai
   source_urls:
-  - https://abliteration.ai/pricing
+  - &abliteration-ai-source-1 https://abliteration.ai/pricing
   - https://docs.abliteration.ai/models.md
   - https://docs.abliteration.ai/pricing.md
   - https://docs.abliteration.ai/api-reference/credits/get-the-credit-balance-for-the-api-keys-organization.md
@@ -7688,7 +7688,7 @@ entries:
     source: https://abliteration.ai/terms-of-service
   probe:
     type: page-keywords
-    endpoint: https://abliteration.ai/pricing
+    endpoint: *abliteration-ai-source-1
     keywords:
     - Eligible new accounts may receive introductory promotional credit to try the
       playground or API
@@ -7705,8 +7705,8 @@ entries:
   category: trial
   url: https://impossibl.com
   source_urls:
-  - https://impossibl.com/llms.txt
-  - https://api.impossibl.com/auth.md
+  - &impossibl-source-1 https://impossibl.com/llms.txt
+  - &impossibl-source-2 https://api.impossibl.com/auth.md
   - https://impossibl.com/docs/billing
   - https://impossibl.com/docs/integrations
   card_required: false
@@ -7731,7 +7731,7 @@ entries:
     period: one-time
     scope: account
     label: Email-claim grant
-    source: https://api.impossibl.com/auth.md
+    source: *impossibl-source-2
     quote: $1 in credits (granted once per human)
     value_phrase: $1 in credits (granted once per human)
     reviewed_on: '2026-10-06'
@@ -7757,7 +7757,7 @@ entries:
     source: https://impossibl.com/terms
   probe:
     type: page-keywords
-    endpoint: https://impossibl.com/llms.txt
+    endpoint: *impossibl-source-1
     keywords:
     - claiming adds an extra $1
     - a $0.05 signup bonus
@@ -7777,7 +7777,7 @@ entries:
   source_urls:
   - https://thegrid.ai/docs/start-here/quickstart.md
   - https://thegrid.ai/llms.txt
-  - https://thegrid.ai/docs/api-reference/errors-and-rate-limits.md
+  - &the-grid-source-3 https://thegrid.ai/docs/api-reference/errors-and-rate-limits.md
   - https://thegrid.ai/docs/instrument-specifications/current-instruments.md
   - https://thegrid.ai/docs/integrations-and-best-practices/integrations/claude-code.md
   - https://thegrid.ai/docs/data-handling-and-privacy/data-handling-and-privacy.md
@@ -7841,7 +7841,7 @@ entries:
     source: https://thegrid.ai/terms-of-use
   probe:
     type: page-keywords
-    endpoint: https://thegrid.ai/docs/api-reference/errors-and-rate-limits.md
+    endpoint: *the-grid-source-3
     keywords:
     - Free accounts have a daily request limit of 100 requests.
     - Make your first deposit to lift all daily request limits.
@@ -7859,10 +7859,10 @@ entries:
   category: trial
   url: https://www.hpc-ai.com/model-apis
   source_urls:
-  - https://www.hpc-ai.com/model-apis
+  - &hpc-ai-source-1 https://www.hpc-ai.com/model-apis
   - https://www.hpc-ai.com/doc/docs/Model-APIs/User-Guides/Rate-Limit/
   - https://www.hpc-ai.com/doc/docs/Model-APIs/User-Guides/QuickStart/
-  - https://www.hpc-ai.com/api/maas/v1/models
+  - &hpc-ai-source-4 https://www.hpc-ai.com/api/maas/v1/models
   card_required: false
   offering: OpenAI-compatible inference with $2 of signup credit, or $4 in total with
     the vendor invite code, before any deposit
@@ -7900,7 +7900,7 @@ entries:
     period: minute
     scope: account-model
     label: L0 before first deposit
-    source: https://www.hpc-ai.com/api/maas/v1/models
+    source: *hpc-ai-source-4
     quote: '"L0"'
     read: catalog-field
     catalog_field:
@@ -7938,7 +7938,7 @@ entries:
     period: minute
     scope: account-model
     label: Standard L0 models
-    source: https://www.hpc-ai.com/api/maas/v1/models
+    source: *hpc-ai-source-4
     quote: '"L0"'
     read: catalog-field
     catalog_field:
@@ -7975,7 +7975,7 @@ entries:
     period: minute
     scope: account-model
     label: 'L0: Claude Opus 4.6'
-    source: https://www.hpc-ai.com/api/maas/v1/models
+    source: *hpc-ai-source-4
     quote: '"L0"'
     read: catalog-field
     catalog_field:
@@ -8006,7 +8006,7 @@ entries:
     trains: 'no'
     quote: No customer request data is used for model training unless explicitly agreed
       otherwise.
-    url: https://www.hpc-ai.com/model-apis
+    url: *hpc-ai-source-1
   border:
     left_out: [CN]
     'on': '2026-10-19'
@@ -8016,12 +8016,12 @@ entries:
     also_named: [SG]
   probe:
     type: page-keywords
-    endpoint: https://www.hpc-ai.com/model-apis
+    endpoint: *hpc-ai-source-1
     keywords:
     - Do you offer a free trial for users?
     free_marker: ''
     require_zero_price: false
-    catalog: https://www.hpc-ai.com/api/maas/v1/models
+    catalog: *hpc-ai-source-4
     machinery_keywords:
     - in free credits. New accounts using the invite code
   first_seen: '2026-09-17'
@@ -8034,14 +8034,14 @@ entries:
   category: agent-cli
   url: https://mimocode.ai
   source_urls:
-  - https://mimocode.ai
+  - &mimocode-source-1 https://mimocode.ai
   card_required: false
   offering: Xiaomi's MiMo Code terminal coding agent
   limits: ''
   models: []
   probe:
     type: page-keywords
-    endpoint: https://mimocode.ai
+    endpoint: *mimocode-source-1
     keywords:
     - free
     free_marker: ''
@@ -8064,7 +8064,7 @@ entries:
   category: agent-cli
   url: https://aider.chat/
   source_urls:
-  - https://aider.chat/
+  - &aider-source-1 https://aider.chat/
   - https://aider.chat/docs/faq.html
   card_required: false
   offering: Free, open-source terminal coding agent with tight git integration; BYOK
@@ -8074,7 +8074,7 @@ entries:
   models: []
   probe:
     type: page-keywords
-    endpoint: https://aider.chat/
+    endpoint: *aider-source-1
     keywords:
     - open source
     - free
@@ -8101,7 +8101,7 @@ entries:
   category: api-free-tier
   url: https://developer.puter.com/tutorials/free-llm-api/
   source_urls:
-  - https://developer.puter.com/tutorials/free-llm-api/
+  - &puter-free-source-1 https://developer.puter.com/tutorials/free-llm-api/
   - https://docs.puter.com/rate-limits-and-quotas/index.md
   - https://docs.puter.com/supported-platforms/index.md
   card_required: false
@@ -8115,7 +8115,7 @@ entries:
   models: []
   probe:
     type: page-keywords
-    endpoint: https://developer.puter.com/tutorials/free-llm-api/
+    endpoint: *puter-free-source-1
     keywords:
     - free
     free_marker: ''
@@ -8142,7 +8142,7 @@ entries:
   category: trial
   url: https://gonka-api.org/
   source_urls:
-  - https://gonka-api.org/
+  - &easy-gonka-api-source-1 https://gonka-api.org/
   card_required: false
   offering: Third-party OpenAI-compatible broker to the permissionless Gonka decentralized
     inference network (Qwen, Kimi and other open models)
@@ -8154,7 +8154,7 @@ entries:
   - family: kimi-k2
   probe:
     type: page-keywords
-    endpoint: https://gonka-api.org/
+    endpoint: *easy-gonka-api-source-1
     keywords:
     - free tokens
     free_marker: ''
@@ -8174,7 +8174,7 @@ entries:
   category: trial
   url: https://platform.deepseek.com
   source_urls:
-  - https://api-docs.deepseek.com/quick_start/pricing/
+  - &deepseek-source-1 https://api-docs.deepseek.com/quick_start/pricing/
   - https://pricepertoken.com/endpoints/deepseek/free
   card_required: false
   offering: Official DeepSeek API; every new account gets a one-time free token grant,
@@ -8195,7 +8195,7 @@ entries:
     note: ''
   probe:
     type: page-keywords
-    endpoint: https://api-docs.deepseek.com/quick_start/pricing/
+    endpoint: *deepseek-source-1
     keywords:
     - deepseek-chat
     free_marker: ''
@@ -8219,7 +8219,7 @@ entries:
   category: api-free-tier
   url: https://platform.reka.ai
   source_urls:
-  - https://reka.ai/news/end-of-summer-updates
+  - &reka-source-1 https://reka.ai/news/end-of-summer-updates
   - https://docs.reka.ai/pricing
   card_required: false
   offering: Reka multimodal API (chat, research, vision) with free credits refreshed
@@ -8240,7 +8240,7 @@ entries:
       OpenAI schema
   probe:
     type: page-keywords
-    endpoint: https://reka.ai/news/end-of-summer-updates
+    endpoint: *reka-source-1
     keywords:
     - free tier
     - $10 in free credits
@@ -8318,7 +8318,7 @@ entries:
   category: api-free-tier
   url: https://longcat.chat/platform
   source_urls:
-  - https://longcat.chat/platform/docs/api-docs
+  - &longcat-source-1 https://longcat.chat/platform/docs/api-docs
   - https://x.com/Meituan_LongCat/status/2019773072849637725
   card_required: false
   offering: Meituan's LongCat platform — OpenAI- and Anthropic-compatible API with
@@ -8340,7 +8340,7 @@ entries:
       Code setup guide (cc-switch)
   probe:
     type: page-keywords
-    endpoint: https://longcat.chat/platform/docs/api-docs
+    endpoint: *longcat-source-1
     keywords:
     - /openai/v1/chat/completions
     - LongCat-2.0
@@ -8368,7 +8368,7 @@ entries:
   category: trial
   url: https://www.cerebras.ai
   source_urls:
-  - https://inference-docs.cerebras.ai/support/rate-limits
+  - &cerebras-free-source-1 https://inference-docs.cerebras.ai/support/rate-limits
   - https://www.cerebras.ai/pricing
   - https://inference-docs.cerebras.ai/models
   card_required: true
@@ -8406,7 +8406,7 @@ entries:
       with qwen-3.8-27b in its place'
   probe:
     type: page-keywords
-    endpoint: https://inference-docs.cerebras.ai/support/rate-limits
+    endpoint: *cerebras-free-source-1
     keywords:
     - after adding a verified payment method
     - credits expire 30 days after
@@ -8434,7 +8434,7 @@ entries:
   category: trial
   url: https://www.infomaniak.com/en/hosting/ai-services
   source_urls:
-  - https://www.infomaniak.com/en/support/faq/2845/getting-started-guide-ai-services-sovereign-ai-services
+  - &infomaniak-ai-source-1 https://www.infomaniak.com/en/support/faq/2845/getting-started-guide-ai-services-sovereign-ai-services
   - https://www.infomaniak.com/en/hosting/ai-services/prices
   card_required: true
   offering: Swiss sovereign-cloud API over open-weight models with a one-month trial
@@ -8462,7 +8462,7 @@ entries:
       rather than a standing lane, which is why the Free models column stays empty'
   probe:
     type: page-keywords
-    endpoint: https://www.infomaniak.com/en/support/faq/2845/getting-started-guide-ai-services-sovereign-ai-services
+    endpoint: *infomaniak-ai-source-1
     keywords:
     - One million free credits
     - A credit card is required to start using the API
@@ -8491,7 +8491,7 @@ entries:
   source_urls:
   - https://kenari.id/en/docs/billing
   - https://kenari.id/api/public/pricing
-  - https://kenari.id/v1/models
+  - &kenari-source-3 https://kenari.id/v1/models
   - https://kenari.id/docs/messages
   card_required: false
   offering: Indonesian OpenAI- and Anthropic-compatible gateway whose :free ids are
@@ -8522,7 +8522,7 @@ entries:
   - family: laguna-s-2.1
   probe:
     type: api-models
-    endpoint: https://kenari.id/v1/models
+    endpoint: *kenari-source-3
     keywords: []
     free_marker: :free
     require_zero_price: true
@@ -8542,7 +8542,7 @@ entries:
   category: api-free-tier
   url: https://www.scaleway.com/en/generative-apis/
   source_urls:
-  - https://www.scaleway.com/en/docs/generative-apis/faq/
+  - &scaleway-generative-source-1 https://www.scaleway.com/en/docs/generative-apis/faq/
   - https://www.scaleway.com/en/docs/generative-apis/quickstart/
   - https://www.scaleway.com/en/docs/generative-apis/reference-content/rate-limits/
   - https://www.scaleway.com/en/pricing/model-as-a-service/
@@ -8567,7 +8567,7 @@ entries:
     note: 'non-default project: https://api.scaleway.ai/{project_id}/v1'
   probe:
     type: page-keywords
-    endpoint: https://www.scaleway.com/en/docs/generative-apis/faq/
+    endpoint: *scaleway-generative-source-1
     keywords:
     - 1,000,000 tokens
     - free tier
@@ -8595,7 +8595,7 @@ entries:
   category: api-free-tier
   url: https://llmtech.eu
   source_urls:
-  - https://llmtech.eu/docs/
+  - &llmtech-source-1 https://llmtech.eu/docs/
   - https://llmtech.eu/agents/
   - https://llmtech.eu/security/
   - https://llmtech.eu/about/
@@ -8663,7 +8663,7 @@ entries:
     source: https://llmtech.eu/terms
   probe:
     type: page-keywords
-    endpoint: https://llmtech.eu/docs/
+    endpoint: *llmtech-source-1
     keywords:
     - 20M tokens per day per address
     free_marker: ''
@@ -8691,9 +8691,9 @@ entries:
   category: api-free-tier
   url: https://siliconflow.cn
   source_urls:
-  - https://siliconflow.cn/pricing
-  - https://docs.siliconflow.cn/docs/userguide/faqs/rate-limit-and-upgradation
-  - https://docs.siliconflow.cn/docs/userguide/faqs/authentication
+  - &siliconflow-cn-source-1 https://siliconflow.cn/pricing
+  - &siliconflow-cn-source-2 https://docs.siliconflow.cn/docs/userguide/faqs/rate-limit-and-upgradation
+  - &siliconflow-cn-source-3 https://docs.siliconflow.cn/docs/userguide/faqs/authentication
   - https://docs.siliconflow.cn/docs/userguide/quickstart
   - https://docs.siliconflow.cn/docs/api/messages-post
   card_required: false
@@ -8712,7 +8712,7 @@ entries:
     label: Verified free models
     condition: fixed limits unless dynamic rate limiting is enabled for the model
     condition_quote: 未开启动态限流的免费模型，其 Rate Limits 固定
-    source: https://docs.siliconflow.cn/docs/userguide/faqs/rate-limit-and-upgradation
+    source: *siliconflow-cn-source-2
     quote: 未开启动态限流的免费模型，其 Rate Limits 固定
     reviewed_on: '2026-12-18'
   free_part: models
@@ -8751,12 +8751,12 @@ entries:
   border:
     served: [CN, HK, MO, TW]
     'on': '2026-09-26'
-    source: https://docs.siliconflow.cn/docs/userguide/faqs/authentication
+    source: *siliconflow-cn-source-3
     quote: 不具有以上证件的用户，暂时不支持线上个人认证
     read: quote
   probe:
     type: page-keywords
-    endpoint: https://siliconflow.cn/pricing
+    endpoint: *siliconflow-cn-source-1
     keywords: []
     free_marker: ''
     require_zero_price: false
@@ -8886,8 +8886,8 @@ entries:
   category: trial
   url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview
   source_urls:
-  - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview
-  - https://cloud.google.com/terms/google-cloud-express
+  - &vertex-ai-express-source-1 https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview
+  - &vertex-ai-express-source-2 https://cloud.google.com/terms/google-cloud-express
   - https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes
   - https://cloud.google.com/resources/cloud-express-faqs
   - https://cloud.google.com/free/docs/free-cloud-features
@@ -8986,10 +8986,10 @@ entries:
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://cloud.google.com/terms/google-cloud-express
+    source: *vertex-ai-express-source-2
   probe:
     type: page-keywords
-    endpoint: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview
+    endpoint: *vertex-ai-express-source-1
     keywords:
     - try the Gemini platform for free for up to 90 days
     - need to provide billing information to sign up in the free tier
@@ -9007,7 +9007,7 @@ entries:
   url: https://zcode.z.ai/en
   source_urls:
   - https://zcode.z.ai/en/docs/welcome
-  - https://zcode.z.ai/en/docs/configuration
+  - &zcode-source-2 https://zcode.z.ai/en/docs/configuration
   - https://zcode.z.ai/en/docs/qa
   - https://zcode.z.ai/cn/docs/configuration
   card_required: false
@@ -9069,7 +9069,7 @@ entries:
     also_named: [CN, SG]
   probe:
     type: page-keywords
-    endpoint: https://zcode.z.ai/en/docs/configuration
+    endpoint: *zcode-source-2
     keywords:
     - New users can claim a Start Plan after signing in to ZCode
     - It is free and meant for trying ZCode Agent in real projects
@@ -9086,8 +9086,8 @@ entries:
   category: agent-cli
   url: https://www.autohand.ai/code/
   source_urls:
-  - https://docs.autohand.ai/getting-started/plans-and-pricing/free
-  - https://autohand.ai/terms-of-service
+  - &autohand-code-source-1 https://docs.autohand.ai/getting-started/plans-and-pricing/free
+  - &autohand-code-source-2 https://autohand.ai/terms-of-service
   card_required: false
   offering: Open-source coding agent for the terminal, VS Code, JetBrains and the
     desktop whose Free plan runs Autohand's own latency-first coding model with no
@@ -9202,11 +9202,11 @@ entries:
   border:
     left_out: []
     'on': '2026-09-27'
-    source: https://autohand.ai/terms-of-service
+    source: *autohand-code-source-2
     read: none
   probe:
     type: page-keywords
-    endpoint: https://docs.autohand.ai/getting-started/plans-and-pricing/free
+    endpoint: *autohand-code-source-1
     keywords:
     - 15 credits per rolling 5-hour window
     - ongoing access rather than a one time trial
@@ -9225,8 +9225,8 @@ entries:
   source_urls:
   - https://docs.qoder.cn/product-overview/billing-description
   - https://docs.qoder.cn/product-overview/credits
-  - https://docs.qoder.cn/events/100credits
-  - https://docs.qoder.cn/product-overview/account-and-subscription
+  - &qoder-cn-source-3 https://docs.qoder.cn/events/100credits
+  - &qoder-cn-source-4 https://docs.qoder.cn/product-overview/account-and-subscription
   - https://docs.qoder.com/product-series/quick-start
   card_required: false
   remaining_free:
@@ -9261,7 +9261,7 @@ entries:
       card. Each claim is valid for 30 days
     condition_quote: 每日领取 100 通用 Credits 仅面向试用期用户，专业版、高级版、旗舰版个人付费订阅用户，以及会员卡用户。体验版（免费）用户不再开放领取。调整前已领取的
       Credits 不受影响，在各自 30 天有效期内照常可用。
-    source: https://docs.qoder.cn/events/100credits
+    source: *qoder-cn-source-3
     quote: 每日领取 100 通用 Credits
     reviewed_on: '2026-11-10'
   - unit: completions
@@ -9298,7 +9298,7 @@ entries:
   border:
     left_out: []
     'on': '2026-09-27'
-    source: https://docs.qoder.cn/product-overview/account-and-subscription
+    source: *qoder-cn-source-4
   probe:
     type: page-keywords
   first_seen: '2026-09-27'
@@ -9311,7 +9311,7 @@ entries:
   category: agent-cli
   url: https://comate.baidu.com
   source_urls:
-  - https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a
+  - &baidu-comate-source-1 https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a
   card_required: false
   offering: Baidu's coding assistant for VS Code, JetBrains, Visual Studio and Xcode,
     with its own IDE and CLI; the free Personal Standard plan includes code completion
@@ -9342,7 +9342,7 @@ entries:
     source: https://cloud.baidu.com/doc/COMATE/s/glxiygwdx
   probe:
     type: page-keywords
-    endpoint: https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a
+    endpoint: *baidu-comate-source-1
     keywords:
     - 个人标准版
     - 赠7天有效期5000积分（首次）
@@ -9359,7 +9359,7 @@ entries:
   category: trial
   url: https://atomcode.atomgit.com/
   source_urls:
-  - https://atomcode.atomgit.com/docs/en/login.html
+  - &atomcode-source-1 https://atomcode.atomgit.com/docs/en/login.html
   card_required: false
   offering: Open-source terminal coding agent from AtomGit, the code host run by CSDN
     and the Open Atom Foundation, whose sign-in claims a free 30-day coding plan,
@@ -9391,10 +9391,10 @@ entries:
   border:
     left_out: []
     'on': '2026-09-27'
-    source: https://atomcode.atomgit.com/docs/en/login.html
+    source: *atomcode-source-1
   probe:
     type: page-keywords
-    endpoint: https://atomcode.atomgit.com/docs/en/login.html
+    endpoint: *atomcode-source-1
     keywords:
     - Free claim, 1,000 slots/day
     - rolling 5-hour window
@@ -9412,10 +9412,10 @@ entries:
   url: https://code.minimax.io/about
   source_urls:
   - https://code.minimax.io/docs/code/account/usage
-  - https://code.minimax.io/about
+  - &minimax-code-source-2 https://code.minimax.io/about
   - https://agent.minimax.io/docs/changelog
   - https://github.com/MiniMax-AI/minimax-code
-  - https://agent.minimax.io/doc/en/terms-of-service.html
+  - &minimax-code-source-5 https://agent.minimax.io/doc/en/terms-of-service.html
   - https://agent.minimax.cn/docs/code/account/usage
   - https://agent.minimaxi.com/docs/cli/quick-start
   card_required: false
@@ -9439,12 +9439,12 @@ entries:
   border:
     left_out: []
     'on': '2026-09-29'
-    source: https://agent.minimax.io/doc/en/terms-of-service.html
+    source: *minimax-code-source-5
     quote: We make no representation that the Services or its content is accessible
       or appropriate for use in all jurisdictions
   probe:
     type: page-keywords
-    endpoint: https://code.minimax.io/about
+    endpoint: *minimax-code-source-2
     keywords:
     - Log in daily to claim free credits and try programming, office work, content
       creation, and other tasks.
@@ -9461,13 +9461,13 @@ entries:
   category: trial
   url: https://wallabytoken.com
   source_urls:
-  - https://wallabytoken.com/docs
-  - https://wallabytoken.com/blog/p/kimi-k3-free-trial
+  - &wallaby-source-1 https://wallabytoken.com/docs
+  - &wallaby-source-2 https://wallabytoken.com/blog/p/kimi-k3-free-trial
   - https://wallabytoken.com/pricing.json
   - https://wallabytoken.com/about
-  - https://wallabytoken.com/terms
+  - &wallaby-source-5 https://wallabytoken.com/terms
   - https://wallabytoken.com/privacy
-  - https://wallabytoken.com/aup
+  - &wallaby-source-7 https://wallabytoken.com/aup
   card_required: false
   offering: OpenAI-compatible Kimi API from an Australian open-weight inference gateway,
     with $0.50 of signup credit and no card or initial payment
@@ -9486,14 +9486,14 @@ entries:
     label: Signup trial credit
     condition: No card or top-up required
     condition_quote: No card, no top-up, no sales call.
-    source: https://wallabytoken.com/blog/p/kimi-k3-free-trial
+    source: *wallaby-source-2
     quote: every new Wallaby Token account starts with $0.50 of free trial credit
       for the Kimi K3 API
     reviewed_on: '2026-10-29'
   - unit: requests
     scope: account
     label: Trial rate limit
-    source: https://wallabytoken.com/terms
+    source: *wallaby-source-5
     quote: may be restricted to specific models and lower rate limits
     reviewed_on: '2026-11-17'
   free_part: sum
@@ -9514,10 +9514,10 @@ entries:
   border:
     left_out: []
     'on': '2026-10-08'
-    source: https://wallabytoken.com/aup
+    source: *wallaby-source-7
   probe:
     type: page-keywords
-    endpoint: https://wallabytoken.com/docs
+    endpoint: *wallaby-source-1
     keywords:
     - $0.50 of free trial credit
     free_marker: ''
@@ -9533,12 +9533,12 @@ entries:
   category: api-free-tier
   url: https://www.aionlabs.ai
   source_urls:
-  - https://www.aionlabs.ai/pricing/
+  - &aion-labs-source-1 https://www.aionlabs.ai/pricing/
   - https://www.aionlabs.ai/docs/
   - https://www.aionlabs.ai/docs/quickstart/
-  - https://www.aionlabs.ai/docs/rate-limits/
+  - &aion-labs-source-4 https://www.aionlabs.ai/docs/rate-limits/
   - api.base_url/models
-  - https://www.aionlabs.ai/terms/
+  - &aion-labs-source-6 https://www.aionlabs.ai/terms/
   - https://www.aionlabs.ai/privacy/
   card_required: true
   offering: OpenAI-compatible text generation with a daily token allowance shared
@@ -9554,7 +9554,7 @@ entries:
     unit: requests
     period: minute
     scope: account
-    source: https://www.aionlabs.ai/docs/rate-limits/
+    source: *aion-labs-source-4
     quote: Tier Requests Per Minute
     read: table
     table:
@@ -9573,7 +9573,7 @@ entries:
     unit: tokens
     period: minute
     scope: account
-    source: https://www.aionlabs.ai/docs/rate-limits/
+    source: *aion-labs-source-4
     quote: Tier Tokens Per Minute Daily Token Limit
     read: table
     table:
@@ -9593,7 +9593,7 @@ entries:
     unit: tokens
     period: day
     scope: account
-    source: https://www.aionlabs.ai/docs/rate-limits/
+    source: *aion-labs-source-4
     quote: Tier Tokens Per Minute Daily Token Limit
     read: table
     table:
@@ -9628,15 +9628,15 @@ entries:
   data_use:
     trains: 'no'
     quote: We do not use your Input or Output to train models and we do not sell them.
-    url: https://www.aionlabs.ai/terms/
+    url: *aion-labs-source-6
   border:
     left_out: []
     'on': '2026-12-19'
-    source: https://www.aionlabs.ai/terms/
+    source: *aion-labs-source-6
     also_named: [PL]
   probe:
     type: page-keywords
-    endpoint: https://www.aionlabs.ai/pricing/
+    endpoint: *aion-labs-source-1
     keywords:
     - Try the API and browser chat with 20,000 tokens a day. We verify your card without
       charging it
@@ -9655,8 +9655,8 @@ entries:
   category: trial
   url: https://inferbase.ai
   source_urls:
-  - https://inferbase.ai/pricing
-  - https://inferbase.ai/terms
+  - &inferbase-source-1 https://inferbase.ai/pricing
+  - &inferbase-source-2 https://inferbase.ai/terms
   - https://inferbase.ai/subprocessors
   - https://inferbase.ai/docs/gateway/client-compatibility
   - https://inferbase.ai/docs/getting-started/quickstart
@@ -9728,10 +9728,10 @@ entries:
   border:
     left_out: []
     'on': '2026-10-14'
-    source: https://inferbase.ai/terms
+    source: *inferbase-source-2
   probe:
     type: page-keywords
-    endpoint: https://inferbase.ai/pricing
+    endpoint: *inferbase-source-1
     keywords:
     - A free plan with a 10-day trial on Inferbase's own models
     - no card is required
@@ -9751,10 +9751,10 @@ entries:
   url: https://simplellm.eu
   source_urls:
   - https://simplellm.eu/docs/models.md
-  - https://simplellm.eu/docs/limits.md
+  - &simplellm-source-2 https://simplellm.eu/docs/limits.md
   - https://simplellm.eu/docs/compatibility.md
   - https://simplellm.eu/docs/billing.md
-  - https://simplellm.eu/agb
+  - &simplellm-source-5 https://simplellm.eu/agb
   - https://simplellm.eu/impressum
   card_required: false
   offering: OpenAI-compatible chat API from Stage One Solutions UG in Germany, with
@@ -9774,7 +9774,7 @@ entries:
     period: concurrent
     scope: account
     label: All free models
-    source: https://simplellm.eu/docs/limits.md
+    source: *simplellm-source-2
     quote: Only one free-model request may run at a time per account.
     value_phrase: one free-model request may run at a time per account.
     reviewed_on: '2026-11-10'
@@ -9783,7 +9783,7 @@ entries:
     scope: unspecified
     state: account-specific
     label: General
-    source: https://simplellm.eu/docs/limits.md
+    source: *simplellm-source-2
     quote: general requests-per-minute counters
     reviewed_on: '2026-11-17'
   - unit: requests
@@ -9791,7 +9791,7 @@ entries:
     scope: unspecified
     state: account-specific
     label: Free models
-    source: https://simplellm.eu/docs/limits.md
+    source: *simplellm-source-2
     quote: free-model hourly/daily request and token counters
     reviewed_on: '2026-11-17'
   - unit: requests
@@ -9799,7 +9799,7 @@ entries:
     scope: unspecified
     state: account-specific
     label: Free models
-    source: https://simplellm.eu/docs/limits.md
+    source: *simplellm-source-2
     quote: free-model hourly/daily request and token counters
     reviewed_on: '2026-11-17'
   - unit: tokens
@@ -9807,7 +9807,7 @@ entries:
     scope: unspecified
     state: account-specific
     label: Free models
-    source: https://simplellm.eu/docs/limits.md
+    source: *simplellm-source-2
     quote: free-model hourly/daily request and token counters
     reviewed_on: '2026-11-17'
   - unit: tokens
@@ -9815,7 +9815,7 @@ entries:
     scope: unspecified
     state: account-specific
     label: Free models
-    source: https://simplellm.eu/docs/limits.md
+    source: *simplellm-source-2
     quote: free-model hourly/daily request and token counters
     reviewed_on: '2026-11-17'
   free_part: models
@@ -9840,7 +9840,7 @@ entries:
   border:
     left_out: []
     'on': '2026-10-14'
-    source: https://simplellm.eu/agb
+    source: *simplellm-source-5
     read: none
   probe:
     type: api-models
@@ -9860,19 +9860,19 @@ entries:
   url: https://iteracompute.com/free/
   source_urls:
   - https://iteracompute.com/pricing/
-  - https://iteracompute.com/free-tier-terms/
+  - &iteracompute-source-2 https://iteracompute.com/free-tier-terms/
   - https://iteracompute.com/docs.html
   - https://iteracompute.com/integrations/opencode/
   - https://iteracompute.com/models/qwen3-8-27b/
   - https://iteracompute.com/subprocessors/
   - https://iteracompute.com/changelog/
   - https://iteracompute.com/about/
-  - https://iteracompute.com/terms.html
-  - https://iteracompute.com/privacy.html
+  - &iteracompute-source-9 https://iteracompute.com/terms.html
+  - &iteracompute-source-10 https://iteracompute.com/privacy.html
   - https://iteracompute.com/models/auto/
   card_required: false
   access:
-    source: https://iteracompute.com/free-tier-terms/
+    source: *iteracompute-source-2
     prior_topup_required: true
   offering: An OpenAI-compatible Auto router with a retained monthly token allowance
     for eligible existing accounts.
@@ -9908,15 +9908,15 @@ entries:
     quote: Without your explicit authorization, we will not use your Model API call
       data, Interaction Data or Usage Data to train, fine-tune or optimize general-purpose
       foundation models offered to unspecified users.
-    url: https://iteracompute.com/privacy.html
+    url: *iteracompute-source-10
   border:
     left_out: []
     'on': '2026-10-18'
-    source: https://iteracompute.com/terms.html
+    source: *iteracompute-source-9
     also_named: [CN]
   probe:
     type: page-keywords
-    endpoint: https://iteracompute.com/free-tier-terms/
+    endpoint: *iteracompute-source-2
     keywords:
     - monthly Auto allowance
     - Later top-ups cannot unlock or increase this allowance
@@ -9934,13 +9934,13 @@ entries:
   category: aggregator
   url: https://aiapi-pro.com
   source_urls:
-  - https://aiapi-pro.com/free/index.html
-  - https://aiapi-pro.com/transparency.html
-  - https://aiapi-pro.com/register.html
+  - &novai-source-1 https://aiapi-pro.com/free/index.html
+  - &novai-source-2 https://aiapi-pro.com/transparency.html
+  - &novai-source-3 https://aiapi-pro.com/register.html
   - https://aiapi-pro.com/models/glm-4.7-flash.html
   - https://aiapi-pro.com/blog/free-ai-coding-api-cline-continue-aider-cursor
   - https://aiapi-pro.com/docs.md
-  - https://aiapi-pro.com/terms.html
+  - &novai-source-7 https://aiapi-pro.com/terms.html
   - https://aiapi-pro.com/privacy.html
   card_required: false
   offering: Hong Kong OpenAI-compatible gateway with a recurring free allowance on
@@ -9961,7 +9961,7 @@ entries:
     condition_quote: a one-time top-up removes the free-tier cap and removes NovAI's
       request rate limits entirely
     reset: 00:00 UTC+8
-    source: https://aiapi-pro.com/free/index.html
+    source: *novai-source-1
     quote: 10 free-model calls per day and 5 requests per minute on the free tier,
       resetting at 00:00 UTC+8.
     value_phrase: 10 free-model calls per day
@@ -9973,7 +9973,7 @@ entries:
     condition: before the first completed top-up
     condition_quote: a one-time top-up removes the free-tier cap and removes NovAI's
       request rate limits entirely
-    source: https://aiapi-pro.com/free/index.html
+    source: *novai-source-1
     quote: 10 free-model calls per day and 5 requests per minute on the free tier,
       resetting at 00:00 UTC+8.
     value_phrase: 5 requests per minute
@@ -9985,7 +9985,7 @@ entries:
     label: Separate signup credit
     condition: valid for 14 days
     condition_quote: valid 14 days
-    source: https://aiapi-pro.com/register.html
+    source: *novai-source-3
     quote: $2.00 welcome credit (valid 14 days)
     value_phrase: $2.00 welcome credit
     reviewed_on: '2026-11-10'
@@ -9998,7 +9998,7 @@ entries:
     condition_quote: none on accounts with any completed top-up; 5 requests/min before
       the first top-up (model providers may still throttle at peak hours, and those
       429s name the provider)
-    source: https://aiapi-pro.com/transparency.html
+    source: *novai-source-2
     quote: unlimited free-model calls after the first top-up
     reviewed_on: '2026-11-17'
   free_part: models
@@ -10024,7 +10024,7 @@ entries:
   border:
     left_out: []
     'on': '2026-10-22'
-    source: https://aiapi-pro.com/terms.html
+    source: *novai-source-7
   probe:
     type: api-models
     endpoint: api.base_url/models
@@ -10042,10 +10042,10 @@ entries:
   category: aggregator
   url: https://haimaker.ai/free/
   source_urls:
-  - https://api.haimaker.ai/public/model_hub
+  - &haimaker-source-1 https://api.haimaker.ai/public/model_hub
   - https://haimaker.ai/llms.txt
   - https://haimaker.ai/privacy-policy/
-  - https://haimaker.ai/terms-and-conditions/
+  - &haimaker-source-4 https://haimaker.ai/terms-and-conditions/
   card_required: false
   offering: OpenAI-compatible API gateway with a limited-time free model promotion,
     no card required
@@ -10096,14 +10096,14 @@ entries:
     quote: haimaker does not control and is not responsible for how Third-Party Model
       providers collect, use, store, process, retain, disclose, or train on data you
       submit when routing to their models.
-    url: https://haimaker.ai/terms-and-conditions/
+    url: *haimaker-source-4
   border:
     left_out: []
     'on': '2026-10-30'
-    source: https://haimaker.ai/terms-and-conditions/
+    source: *haimaker-source-4
   probe:
     type: api-models
-    endpoint: https://api.haimaker.ai/public/model_hub
+    endpoint: *haimaker-source-1
     keywords: []
     free_marker: ''
     require_zero_price: true
@@ -10127,10 +10127,10 @@ entries:
   category: agent-cli
   url: https://www.coderabbit.ai
   source_urls:
-  - https://docs.coderabbit.ai/management/plans
+  - &coderabbit-source-1 https://docs.coderabbit.ai/management/plans
   - https://docs.coderabbit.ai/cli
-  - https://www.coderabbit.ai/terms-of-service
-  - https://www.coderabbit.ai/privacy-policy
+  - &coderabbit-source-3 https://www.coderabbit.ai/terms-of-service
+  - &coderabbit-source-4 https://www.coderabbit.ai/privacy-policy
   card_required: false
   offering: Code reviews for local Git changes through an installed CLI or VS Code
     extension, with an ongoing Free plan alongside a separate introductory trial
@@ -10200,14 +10200,14 @@ entries:
     trains: 'yes'
     quote: The above representation does not apply to open-source projects (OSS).
       We use OSS to train our systems.
-    url: https://www.coderabbit.ai/privacy-policy
+    url: *coderabbit-source-4
   border:
     left_out: []
     'on': '2026-10-31'
-    source: https://www.coderabbit.ai/terms-of-service
+    source: *coderabbit-source-3
   probe:
     type: page-keywords
-    endpoint: https://docs.coderabbit.ai/management/plans
+    endpoint: *coderabbit-source-1
     keywords:
     - Free includes unlimited public and private repositories, PR summaries, and reviews
       in the VS Code extension and CLI
@@ -10225,10 +10225,10 @@ entries:
   category: agent-cli
   url: https://www.greptile.com
   source_urls:
-  - https://www.greptile.com/pricing
+  - &greptile-source-1 https://www.greptile.com/pricing
   - https://www.greptile.com/docs/account/billing-seats
   - https://www.greptile.com/docs/code-review/cli-onboarding
-  - https://www.greptile.com/terms-of-service
+  - &greptile-source-4 https://www.greptile.com/terms-of-service
   - https://www.greptile.com/security/privacy
   card_required: false
   offering: AI pull-request reviews on existing repositories with recurring Starter
@@ -10274,14 +10274,14 @@ entries:
     trains: opt-out
     quote: use such data to train and improve artificial intelligence algorithms and
       models … turn off Help us improve Greptile
-    url: https://www.greptile.com/terms-of-service
+    url: *greptile-source-4
   border:
     left_out: []
     'on': '2026-10-31'
-    source: https://www.greptile.com/terms-of-service
+    source: *greptile-source-4
   probe:
     type: page-keywords
-    endpoint: https://www.greptile.com/pricing
+    endpoint: *greptile-source-1
     keywords:
     - Starter
     - 50 free credits per month
@@ -10299,10 +10299,10 @@ entries:
   category: agent-cli
   url: https://cubic.dev
   source_urls:
-  - https://docs.cubic.dev/account/subscription
-  - https://docs.cubic.dev/ide/cli-review
+  - &cubic-source-1 https://docs.cubic.dev/account/subscription
+  - &cubic-source-2 https://docs.cubic.dev/ide/cli-review
   - https://docs.cubic.dev/account/privacy-security
-  - https://cubic.dev/terms
+  - &cubic-source-4 https://cubic.dev/terms
   - https://cubic.dev/privacy
   card_required: false
   offering: AI reviews for existing repositories, with an ongoing Free PR allowance
@@ -10328,7 +10328,7 @@ entries:
     scope: unspecified
     state: unmetered
     label: Interactive CLI during alpha
-    source: https://docs.cubic.dev/ide/cli-review
+    source: *cubic-source-2
     quote: CLI usage is unlimited during alpha, subject to rate limits that ensure
       fair access.
     reviewed_on: '2026-11-17'
@@ -10338,14 +10338,14 @@ entries:
     trains: 'yes'
     quote: to operate, protect, evaluate, train, fine-tune, and improve cubic and
       related developer products and services
-    url: https://cubic.dev/terms
+    url: *cubic-source-4
   border:
     left_out: []
     'on': '2026-10-31'
-    source: https://cubic.dev/terms
+    source: *cubic-source-4
   probe:
     type: page-keywords
-    endpoint: https://docs.cubic.dev/account/subscription
+    endpoint: *cubic-source-1
     keywords:
     - The free plan includes 20 AI reviews per month
     - with no credit card required
@@ -10363,9 +10363,9 @@ entries:
   url: https://codeant.ai
   source_urls:
   - https://docs.codeant.ai/cli/setup
-  - https://codeant.ai/pricing
-  - https://codeant.ai/terms-and-conditions
-  - https://codeant.ai/privacy-policy
+  - &codeant-source-2 https://codeant.ai/pricing
+  - &codeant-source-3 https://codeant.ai/terms-and-conditions
+  - &codeant-source-4 https://codeant.ai/privacy-policy
   card_required: false
   offering: CodeAnt Free includes AI pull-request reviews for existing repositories
     and access through the CLI and IDE, without a card.
@@ -10389,14 +10389,14 @@ entries:
     trains: 'no'
     quote: We do not use Customer Data to train, fine-tune or otherwise improve any
       AI model, ours or a third party’s.
-    url: https://codeant.ai/privacy-policy
+    url: *codeant-source-4
   border:
     left_out: []
     'on': '2026-10-31'
-    source: https://codeant.ai/terms-and-conditions
+    source: *codeant-source-3
   probe:
     type: page-keywords
-    endpoint: https://codeant.ai/pricing
+    endpoint: *codeant-source-2
     keywords:
     - Free for teams of up to 10 developers
     - Start free with GitHub No card
@@ -10418,8 +10418,8 @@ entries:
   - https://zro.moonmath.ai/docs/quickstart
   - https://zro.moonmath.ai/docs/api
   - https://zro.moonmath.ai/privacy
-  - https://zro.moonmath.ai/terms
-  - https://zro.moonmath.ai/docs/models/deepseek-v4.1-flash
+  - &zro-source-6 https://zro.moonmath.ai/terms
+  - &zro-source-7 https://zro.moonmath.ai/docs/models/deepseek-v4.1-flash
   - https://zro.moonmath.ai/docs/key-controls
   card_required: false
   offering: OpenAI-compatible inference for coding agents from MoonMath, with a recurring
@@ -10464,11 +10464,11 @@ entries:
     trains: unknown
     quote: requests made under the Free plan's free daily allowance are not covered
       by the zero-retention and no-training terms of this section
-    url: https://zro.moonmath.ai/terms
+    url: *zro-source-6
   border:
     left_out: []
     'on': '2026-11-15'
-    source: https://zro.moonmath.ai/terms
+    source: *zro-source-6
     read: none
   probe:
     type: page-keywords
@@ -10481,7 +10481,7 @@ entries:
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
-    model_name_source: https://zro.moonmath.ai/docs/models/deepseek-v4.1-flash
+    model_name_source: *zro-source-7
   first_seen: '2026-11-01'
   last_verified: '2026-12-17'
   probe_failures: 0
@@ -10492,11 +10492,11 @@ entries:
   category: api-free-tier
   url: https://infron.ai
   source_urls:
-  - https://infronai.gitbook.io/docs/overview/free-models
+  - &infron-source-1 https://infronai.gitbook.io/docs/overview/free-models
   - https://infronai.gitbook.io/docs/overview/pricing-and-fee-structure
-  - https://infronai.gitbook.io/docs/support/privacy-logging
+  - &infron-source-3 https://infronai.gitbook.io/docs/support/privacy-logging
   - https://infronai.gitbook.io/docs/llm-apis
-  - https://infron.ai/terms-of-use
+  - &infron-source-5 https://infron.ai/terms-of-use
   - https://infron.ai/privacy-policy
   - api.base_url/models
   - https://infron.ai/models/qwen/qwen3.8-27b:free
@@ -10504,7 +10504,7 @@ entries:
   - https://infron.ai/models/z-ai/glm-5.3-flash-abliterated:free
   card_required: false
   access:
-    source: https://infronai.gitbook.io/docs/overview/free-models
+    source: *infron-source-1
     balance_quote: Your Personal or shared team balance must be $5 or more.
   offering: OpenAI-compatible model gateway with a shared recurring Free request allowance,
     unlocked by a retained prepaid balance
@@ -10523,7 +10523,7 @@ entries:
     scope: team
     label: Free models
     reset: 00:00 UTC
-    source: https://infronai.gitbook.io/docs/overview/free-models
+    source: *infron-source-1
     quote: 1000 requests per day per team
   free_part: models
   models:
@@ -10548,11 +10548,11 @@ entries:
     trains: opt-out
     quote: If you opt out of training in your account settings, Infron AI will not
       route to providers that train.
-    url: https://infronai.gitbook.io/docs/support/privacy-logging
+    url: *infron-source-3
   border:
     left_out: []
     'on': '2026-11-15'
-    source: https://infron.ai/terms-of-use
+    source: *infron-source-5
     read: none
   probe:
     type: api-models
@@ -10571,10 +10571,10 @@ entries:
   category: aggregator
   url: https://kiosapi.id
   source_urls:
-  - https://kiosapi.id/docs
+  - &kiosapi-id-source-1 https://kiosapi.id/docs
   - https://kiosapi.id/pricing
   - https://kiosapi.id/docs/agents
-  - https://kiosapi.id/terms
+  - &kiosapi-id-source-4 https://kiosapi.id/terms
   - https://kiosapi.id/privacy
   - https://developers.cloudflare.com/workers-ai/models/gemma-4-26b-a4b-it/
   card_required: false
@@ -10592,7 +10592,7 @@ entries:
     scope: account
     label: Free models
     reset: 07:00 WIB
-    source: https://kiosapi.id/docs
+    source: *kiosapi-id-source-1
     quote: 'Free tier: 50 request/hari per akun (reset 07:00 WIB), wajib email terverifikasi.'
     value_phrase: 50 request/hari
   - amount_from_quote: true
@@ -10600,7 +10600,7 @@ entries:
     period: minute
     scope: unspecified
     label: Free rate limit
-    source: https://kiosapi.id/docs
+    source: *kiosapi-id-source-1
     quote: 'Rate limit free: 5 req/menit'
     reviewed_on: '2026-12-11'
   free_part: models
@@ -10631,7 +10631,7 @@ entries:
   border:
     left_out: []
     'on': '2026-11-02'
-    source: https://kiosapi.id/terms
+    source: *kiosapi-id-source-4
     read: none
   probe:
     type: api-models
@@ -10651,12 +10651,12 @@ entries:
   url: https://1min.ai
   source_urls:
   - https://1min.ai/pricing
-  - https://1min.ai/free-credits
+  - &onemin-ai-source-2 https://1min.ai/free-credits
   - https://docs.1min.ai/docs/api/create-api-key
   - https://docs.1min.ai/docs/api/specifications/credits-limits
   - https://docs.1min.ai/docs/api/specifications/rate-limits
-  - https://docs.1min.ai/docs/api/openai-compatible
-  - https://1min.ai/terms
+  - &onemin-ai-source-6 https://docs.1min.ai/docs/api/openai-compatible
+  - &onemin-ai-source-7 https://1min.ai/terms
   - https://1min.ai/privacy
   card_required: false
   offering: Multi-provider AI platform with a no-card Free plan, credits obtainable
@@ -10685,7 +10685,7 @@ entries:
     condition: Shared across API keys
     condition_quote: Generation shares the existing API limit of 60 requests/minute
       per user across API keys.
-    source: https://docs.1min.ai/docs/api/openai-compatible
+    source: *onemin-ai-source-6
     quote: Generation shares the existing API limit of 60 requests/minute per user
       across API keys.
     value_phrase: 60 requests/minute
@@ -10705,11 +10705,11 @@ entries:
   border:
     left_out: []
     'on': '2026-11-02'
-    source: https://1min.ai/terms
+    source: *onemin-ai-source-7
     read: none
   probe:
     type: page-keywords
-    endpoint: https://1min.ai/free-credits
+    endpoint: *onemin-ai-source-2
     keywords:
     - obtain free credits without making a purchase
     - these credits never expire
@@ -10726,10 +10726,10 @@ entries:
   category: trial
   url: https://notrack.ai/api
   source_urls:
-  - https://notrack.ai/api/docs
+  - &notrack-ai-source-1 https://notrack.ai/api/docs
   - https://notrack.ai/api-keys
   - https://notrack.ai/privacy
-  - https://notrack.ai/terms
+  - &notrack-ai-source-4 https://notrack.ai/terms
   - https://notrack.ai/acceptable-use
   - https://notrack.ai/refunds
   card_required: false
@@ -10791,11 +10791,11 @@ entries:
   border:
     left_out: []
     'on': '2026-11-02'
-    source: https://notrack.ai/terms
+    source: *notrack-ai-source-4
     read: none
   probe:
     type: page-keywords
-    endpoint: https://notrack.ai/api/docs
+    endpoint: *notrack-ai-source-1
     keywords:
     - your first key comes with $0.50 of free credit
     - good for 7 days
@@ -10813,10 +10813,10 @@ entries:
   category: agent-cli
   url: https://graphite.com
   source_urls:
-  - https://graphite.com/pricing
+  - &graphite-source-1 https://graphite.com/pricing
   - https://graphite.com/docs/ai-reviews
-  - https://graphite.com/docs/privacy-and-security
-  - https://graphite.com/terms-of-service
+  - &graphite-source-3 https://graphite.com/docs/privacy-and-security
+  - &graphite-source-4 https://graphite.com/terms-of-service
   - https://graphite.com/privacy
   card_required: false
   offering: AI pull-request reviews and repository chat with an ongoing Hobby plan
@@ -10843,15 +10843,15 @@ entries:
   data_use:
     trains: 'no'
     quote: These features are opt-in and do not store or train on your data.
-    url: https://graphite.com/docs/privacy-and-security
+    url: *graphite-source-3
   border:
     left_out: []
     'on': '2026-11-03'
-    source: https://graphite.com/terms-of-service
+    source: *graphite-source-4
     read: none
   probe:
     type: page-keywords
-    endpoint: https://graphite.com/pricing
+    endpoint: *graphite-source-1
     keywords:
     - Hobby
     - Personal account repos support
@@ -10869,11 +10869,11 @@ entries:
   category: agent-cli
   url: https://www.sourcery.ai
   source_urls:
-  - https://www.sourcery.ai/pricing
+  - &sourcery-source-1 https://www.sourcery.ai/pricing
   - https://docs.sourcery.ai/Code-Review/Integrations/GitHub/
   - https://docs.sourcery.ai/Code-Review/Integrations/GitLab/
-  - https://www.sourcery.ai/privacy
-  - https://www.sourcery.ai/terms
+  - &sourcery-source-4 https://www.sourcery.ai/privacy
+  - &sourcery-source-5 https://www.sourcery.ai/terms
   card_required: false
   offering: AI pull-request reviews, security checks and suggested fixes for public
     repositories, with a separate no-card trial for private repositories
@@ -10896,15 +10896,15 @@ entries:
   data_use:
     trains: 'no'
     quote: do not use any of your code or messages to train their models
-    url: https://www.sourcery.ai/privacy
+    url: *sourcery-source-4
   border:
     left_out: []
     'on': '2026-11-03'
-    source: https://www.sourcery.ai/terms
+    source: *sourcery-source-5
     read: none
   probe:
     type: page-keywords
-    endpoint: https://www.sourcery.ai/pricing
+    endpoint: *sourcery-source-1
     keywords:
     - Open Source 10,000 lines reviewed a month on public repos
     free_marker: ''
@@ -10920,10 +10920,10 @@ entries:
   category: trial
   url: https://deepsource.com
   source_urls:
-  - https://deepsource.com/pricing
+  - &deepsource-source-1 https://deepsource.com/pricing
   - https://docs.deepsource.com
-  - https://deepsource.com/legal/privacy
-  - https://deepsource.com/legal/terms
+  - &deepsource-source-3 https://deepsource.com/legal/privacy
+  - &deepsource-source-4 https://deepsource.com/legal/terms
   - https://deepsource.com/legal/pilot-evaluation
   card_required: false
   offering: AI code review and suggested fixes on existing repositories, with a no-card
@@ -10947,15 +10947,15 @@ entries:
   data_use:
     trains: 'no'
     quote: does not use your code or data to train … unless you explicitly opt in
-    url: https://deepsource.com/legal/privacy
+    url: *deepsource-source-3
   border:
     left_out: []
     'on': '2026-11-03'
-    source: https://deepsource.com/legal/terms
+    source: *deepsource-source-4
     read: none
   probe:
     type: page-keywords
-    endpoint: https://deepsource.com/pricing
+    endpoint: *deepsource-source-1
     keywords:
     - 14-day free trial
     - up to $50 in bundled AI Review credits
@@ -10976,7 +10976,7 @@ entries:
   - https://inference.ai.exchange/docs/quickstart.md
   - https://inference.ai.exchange/docs/fees.md
   - https://inference.ai.exchange/docs/data-handling.md
-  - https://inference.ai.exchange/docs/availability.md
+  - &liquid-inference-source-4 https://inference.ai.exchange/docs/availability.md
   - https://inference.ai.exchange/docs/provider.md
   - https://inference.ai.exchange/docs/keys.md
   - https://inference.ai.exchange/docs/market.md
@@ -11013,7 +11013,7 @@ entries:
   border:
     left_out: [CN, CU, IR, KP, RU, SY]
     'on': '2026-11-03'
-    source: https://inference.ai.exchange/docs/availability.md
+    source: *liquid-inference-source-4
     also_named: [HK, MO, UA, US, VE]
   probe:
     type: page-keywords
@@ -11037,13 +11037,13 @@ entries:
   source_urls:
   - https://llm.kiwi/pricing
   - https://docs.llm.kiwi/quickstart.md
-  - https://docs.llm.kiwi/limits.md
+  - &llm-kiwi-source-3 https://docs.llm.kiwi/limits.md
   - https://docs.llm.kiwi/models
   - https://docs.llm.kiwi/api-reference.md
   - api.base_url/models
   - https://llm.kiwi/register
   - https://llm.kiwi/privacy-policy
-  - https://llm.kiwi/terms-of-service
+  - &llm-kiwi-source-9 https://llm.kiwi/terms-of-service
   card_required: false
   offering: Hosted OpenAI-compatible API with a no-card Free plan and an automatic
     model router
@@ -11079,11 +11079,11 @@ entries:
   border:
     left_out: []
     'on': '2026-11-03'
-    source: https://llm.kiwi/terms-of-service
+    source: *llm-kiwi-source-9
     read: none
   probe:
     type: page-keywords
-    endpoint: https://docs.llm.kiwi/limits.md
+    endpoint: *llm-kiwi-source-3
     keywords:
     - LLM.kiwi is currently free to use without a credit card.
     - Free access does not mean unlimited capacity.
@@ -11101,12 +11101,12 @@ entries:
   category: trial
   url: https://www.summerengine.com
   source_urls:
-  - https://www.summerengine.com/pricing
+  - &summer-engine-source-1 https://www.summerengine.com/pricing
   - https://docs.summerengine.com/migration/godot.md
   - https://docs.summerengine.com/essentials/installation.md
   - https://docs.summerengine.com/security/privacy-mode.md
   - https://www.summerengine.com/privacy
-  - https://www.summerengine.com/terms
+  - &summer-engine-source-6 https://www.summerengine.com/terms
   - https://www.summerengine.com/legal/ai-terms
   card_required: false
   offering: Desktop game editor with a one-time, no-card credit for AI edits to scripts
@@ -11133,11 +11133,11 @@ entries:
   border:
     left_out: []
     'on': '2026-11-03'
-    source: https://www.summerengine.com/terms
+    source: *summer-engine-source-6
     read: none
   probe:
     type: page-keywords
-    endpoint: https://www.summerengine.com/pricing
+    endpoint: *summer-engine-source-1
     keywords:
     - Free App
     - $6 in one-time welcome credits for hosted AI
@@ -11155,12 +11155,12 @@ entries:
   category: agent-cli
   url: https://www.codacy.com
   source_urls:
-  - https://www.codacy.com/pricing
+  - &codacy-source-1 https://www.codacy.com/pricing
   - https://www.codacy.com/ai-reviewer
   - https://www.codacy.com/sign-up
   - https://docs.codacy.com/repositories-configure/integrations/github-integration/
   - https://docs.codacy.com/faq/code-analysis/does-codacy-place-limits-on-the-code-analysis/
-  - https://www.codacy.com/terms
+  - &codacy-source-6 https://www.codacy.com/terms
   - https://www.codacy.com/privacy
   card_required: false
   offering: AI pull-request reviews for public open-source GitHub repositories, with
@@ -11186,15 +11186,15 @@ entries:
   data_use:
     trains: 'no'
     quote: will not be used to train artificial intelligence models
-    url: https://www.codacy.com/terms
+    url: *codacy-source-6
   border:
     left_out: []
     'on': '2026-11-04'
-    source: https://www.codacy.com/terms
+    source: *codacy-source-6
     read: none
   probe:
     type: page-keywords
-    endpoint: https://www.codacy.com/pricing
+    endpoint: *codacy-source-1
     keywords:
     - Free forever for open-source projects
     - AI Reviewer & Merge Gates for Pull Requests
@@ -11213,14 +11213,14 @@ entries:
   url: https://www.mixedbread.com
   source_urls:
   - https://www.mixedbread.com/pricing
-  - https://www.mixedbread.com/docs/platform/billing
+  - &mixedbread-source-2 https://www.mixedbread.com/docs/platform/billing
   - https://www.mixedbread.com/docs/agent/chat-completions
   - https://www.mixedbread.com/docs/agent/responses
   - https://www.mixedbread.com/docs/agent/models
   - https://www.mixedbread.com/docs/agent/integrations/opencode
   - https://www.mixedbread.com/docs/platform/api-keys
   - https://www.mixedbread.com/docs/production/security
-  - https://www.mixedbread.com/pages/terms
+  - &mixedbread-source-9 https://www.mixedbread.com/pages/terms
   - https://www.mixedbread.com/pages/privacy
   card_required: false
   offering: OpenAI-compatible API for the Toast 1 knowledge and search model, with
@@ -11267,15 +11267,15 @@ entries:
   data_use:
     trains: unknown
     quote: Data collected under the Free Tier is retained indefinitely.
-    url: https://www.mixedbread.com/pages/terms
+    url: *mixedbread-source-9
   border:
     left_out: []
     'on': '2026-11-04'
-    source: https://www.mixedbread.com/pages/terms
+    source: *mixedbread-source-9
     read: none
   probe:
     type: page-keywords
-    endpoint: https://www.mixedbread.com/docs/platform/billing
+    endpoint: *mixedbread-source-2
     keywords:
     - The Starter plan is free
     - $5 in one-time credits
@@ -11307,8 +11307,8 @@ entries:
   source_urls:
   - https://www.merkium.nl/llms.txt
   - https://www.merkium.nl/models
-  - https://www.merkium.nl/privacy
-  - https://www.merkium.nl/legal
+  - &merkium-source-3 https://www.merkium.nl/privacy
+  - &merkium-source-4 https://www.merkium.nl/legal
   card_required: false
   offering: Free OpenAI-compatible API access to Merkium's own listed models
   limits: Create a free API key in the Console without a credit card. Space out each
@@ -11362,11 +11362,11 @@ entries:
     trains: 'no'
     quote: Your conversations are never used to train, fine-tune or evaluate Merkium
       models.
-    url: https://www.merkium.nl/privacy
+    url: *merkium-source-3
   border:
     left_out: []
     'on': '2026-12-17'
-    source: https://www.merkium.nl/legal
+    source: *merkium-source-4
   probe:
     type: page-keywords
     endpoint: https://www.merkium.nl/pricing
@@ -11388,13 +11388,13 @@ entries:
   category: aggregator
   url: https://jzstoken.com
   source_urls:
-  - https://jzstoken.com/docs/quick-start
+  - &jzstoken-source-1 https://jzstoken.com/docs/quick-start
   - https://jzstoken.com/docs/faq
-  - https://jzstoken.com/terms
+  - &jzstoken-source-3 https://jzstoken.com/terms
   - https://jzstoken.com/privacy
   card_required: false
   access:
-    source: https://jzstoken.com/docs/quick-start
+    source: *jzstoken-source-1
     initial_payment_quote: Buy credits (minimum $1.50).
   offering: A temporary free model API with a dedicated key and prepaid account
   limits: Credits do not expire and there is no monthly subscription. Any top-up fee
@@ -11431,7 +11431,7 @@ entries:
   border:
     left_out: []
     'on': '2026-11-08'
-    source: https://jzstoken.com/terms
+    source: *jzstoken-source-3
   probe:
     type: page-keywords
     endpoint: https://jzstoken.com/model-pricing/jzs-max-3.0
@@ -11451,8 +11451,8 @@ entries:
   category: aggregator
   url: https://anyapi.ai
   source_urls:
-  - https://anyapi.ai/pricing
-  - https://anyapi.ai/terms-of-service
+  - &anyapi-source-1 https://anyapi.ai/pricing
+  - &anyapi-source-2 https://anyapi.ai/terms-of-service
   - https://anyapi.ai/ai-models
   - https://docs.anyapi.ai/get-started/quick-start.md
   - https://docs.anyapi.ai/features/privacy-logging.md
@@ -11471,7 +11471,7 @@ entries:
     period: day
     scope: account
     reset: midnight UTC
-    source: https://anyapi.ai/terms-of-service
+    source: *anyapi-source-2
     quote: The Free plan provides Customer with up to 100,000 anyTokens per calendar
       day at no charge. Daily allowances reset at midnight UTC and do not carry over.
     value_phrase: 100,000 anyTokens per calendar day
@@ -11515,10 +11515,10 @@ entries:
   border:
     left_out: []
     'on': '2026-11-08'
-    source: https://anyapi.ai/terms-of-service
+    source: *anyapi-source-2
   probe:
     type: page-keywords
-    endpoint: https://anyapi.ai/pricing
+    endpoint: *anyapi-source-1
     keywords:
     - 100K / day
     - No credit card required
@@ -11535,10 +11535,10 @@ entries:
   category: api-free-tier
   url: https://plamo.preferredai.jp/api
   source_urls:
-  - https://docs.plamo.preferredai.jp/en/pricing
+  - &plamo-source-1 https://docs.plamo.preferredai.jp/en/pricing
   - https://docs.plamo.preferredai.jp/en/getting-started
   - https://docs.plamo.preferredai.jp/en/api
-  - https://docs.plamo.preferredai.jp/en/limit
+  - &plamo-source-4 https://docs.plamo.preferredai.jp/en/limit
   card_required: false
   offering: Preferred Networks model API with a Free plan for eligible users in Japan
   limits: Registration and use are limited to adults resident in Japan or Japanese
@@ -11583,7 +11583,7 @@ entries:
     trains: 'yes'
     quote: On the Free plan, input and output are stored and used for training in
       every feature.
-    url: https://docs.plamo.preferredai.jp/en/pricing
+    url: *plamo-source-1
   border:
     served: [JP]
     'on': '2026-11-09'
@@ -11591,7 +11591,7 @@ entries:
     read: none
   probe:
     type: page-keywords
-    endpoint: https://docs.plamo.preferredai.jp/en/limit
+    endpoint: *plamo-source-4
     keywords:
     - For plamo-3.0-prime and plamo-3.1-prime
     free_marker: ''
@@ -11609,7 +11609,7 @@ entries:
   url: https://miapi.uk
   source_urls:
   - https://miapi.uk/privacy.html
-  - https://miapi.uk/terms.html
+  - &miapi-source-2 https://miapi.uk/terms.html
   card_required: false
   offering: A monthly free API allowance for web-grounded answers with citations
   limits: The Free plan covers all endpoints. Query packs are a separate paid mode
@@ -11657,7 +11657,7 @@ entries:
   border:
     left_out: []
     'on': '2026-11-08'
-    source: https://miapi.uk/terms.html
+    source: *miapi-source-2
   probe:
     type: page-keywords
     endpoint: https://miapi.uk
@@ -11678,8 +11678,8 @@ entries:
   url: https://beatapi.io
   source_urls:
   - https://beatapi.io/pricing
-  - https://beatapi.io/terms-of-service
-  - https://docs.beatapi.io/free-models
+  - &beatapi-source-2 https://beatapi.io/terms-of-service
+  - &beatapi-source-3 https://docs.beatapi.io/free-models
   - https://docs.beatapi.io/faq/account-billing
   card_required: false
   offering: A no-top-up API for free text-model variants
@@ -11743,10 +11743,10 @@ entries:
   border:
     left_out: []
     'on': '2026-11-08'
-    source: https://beatapi.io/terms-of-service
+    source: *beatapi-source-2
   probe:
     type: page-keywords
-    endpoint: https://docs.beatapi.io/free-models
+    endpoint: *beatapi-source-3
     keywords:
     - A zero balance is fine, and so is an account that has never topped up
     - glm-5.3-flash-free
@@ -11767,9 +11767,9 @@ entries:
   url: https://www.orcarouter.ai
   source_urls:
   - https://docs.orcarouter.ai/routing/free-models.md
-  - https://api.orcarouter.ai/api/free-package/public
+  - &orcarouter-source-2 https://api.orcarouter.ai/api/free-package/public
   - https://docs.orcarouter.ai/getting-started/quickstart.md
-  - https://www.orcarouter.ai/terms.html
+  - &orcarouter-source-4 https://www.orcarouter.ai/terms.html
   - https://www.orcarouter.ai/privacy.html
   - https://docs.orcarouter.ai/operations/rate-limits.md
   card_required: false
@@ -11789,7 +11789,7 @@ entries:
     scope: workspace
     condition: before any top-up
     condition_quote: '"min_paid_usd":0,'
-    source: https://api.orcarouter.ai/api/free-package/public
+    source: *orcarouter-source-2
     quote: '"min_paid_usd":0,"rpm":10,"rpd":50}'
     value_phrase: '"rpm":10'
   - amount_from_quote: true
@@ -11798,7 +11798,7 @@ entries:
     scope: workspace
     condition: before any top-up
     condition_quote: '"min_paid_usd":0,'
-    source: https://api.orcarouter.ai/api/free-package/public
+    source: *orcarouter-source-2
     quote: '"min_paid_usd":0,"rpm":10,"rpd":50}'
     value_phrase: '"rpd":50'
   - amount_from_quote: true
@@ -11807,7 +11807,7 @@ entries:
     scope: workspace
     condition: $20 lifetime spend
     condition_quote: '"min_paid_usd":20,'
-    source: https://api.orcarouter.ai/api/free-package/public
+    source: *orcarouter-source-2
     quote: '"min_paid_usd":20,"rpm":20,"rpd":800}'
     value_phrase: '"rpm":20'
   - amount_from_quote: true
@@ -11816,7 +11816,7 @@ entries:
     scope: workspace
     condition: $20 lifetime spend
     condition_quote: '"min_paid_usd":20,'
-    source: https://api.orcarouter.ai/api/free-package/public
+    source: *orcarouter-source-2
     quote: '"min_paid_usd":20,"rpm":20,"rpd":800}'
     value_phrase: '"rpd":800'
   - amount_from_quote: true
@@ -11826,7 +11826,7 @@ entries:
     label: DeepSeek tier
     condition: $20 lifetime spend
     condition_quote: '"min_paid_usd":20,'
-    source: https://api.orcarouter.ai/api/free-package/public
+    source: *orcarouter-source-2
     quote: '"min_paid_usd":20,"rpm":100,"rpd":500}'
     value_phrase: '"rpm":100'
     model_ids:
@@ -11838,7 +11838,7 @@ entries:
     label: DeepSeek tier
     condition: $20 lifetime spend
     condition_quote: '"min_paid_usd":20,'
-    source: https://api.orcarouter.ai/api/free-package/public
+    source: *orcarouter-source-2
     quote: '"min_paid_usd":20,"rpm":100,"rpd":500}'
     value_phrase: '"rpd":500'
     model_ids:
@@ -11868,7 +11868,7 @@ entries:
   border:
     left_out: []
     'on': '2026-11-08'
-    source: https://www.orcarouter.ai/terms.html
+    source: *orcarouter-source-4
   probe:
     type: api-models
     endpoint: api.base_url/models
@@ -11886,9 +11886,9 @@ entries:
   category: api-free-tier
   url: https://cheapllm.shop
   source_urls:
-  - https://cheapllm.shop/docs
+  - &cheapllm-shop-source-1 https://cheapllm.shop/docs
   - https://cheapllm.shop/integrations
-  - https://cheapllm.shop/terms
+  - &cheapllm-shop-source-3 https://cheapllm.shop/terms
   - api.base_url/models
   - https://cheapllm.shop/privacy
   card_required: false
@@ -11918,11 +11918,11 @@ entries:
   border:
     left_out: []
     'on': '2026-11-10'
-    source: https://cheapllm.shop/terms
+    source: *cheapllm-shop-source-3
     read: none
   probe:
     type: page-keywords
-    endpoint: https://cheapllm.shop/docs
+    endpoint: *cheapllm-shop-source-1
     keywords:
     - qwen4-35b-a3b is free with no hourly limit and needs no credit
     free_marker: ''
@@ -11940,10 +11940,10 @@ entries:
   url: https://logfare.ai
   source_urls:
   - https://logfare.ai/
-  - https://logfare.ai/docs
+  - &logfare-source-2 https://logfare.ai/docs
   - api.base_url/models
-  - https://logfare.ai/tos
-  - https://logfare.ai/privacy
+  - &logfare-source-4 https://logfare.ai/tos
+  - &logfare-source-5 https://logfare.ai/privacy
   - https://logfare.ai/register
   card_required: false
   offering: Free OpenAI-compatible model gateway operated by Solexsis Research LLC,
@@ -12119,14 +12119,14 @@ entries:
     trains: 'yes'
     quote: If — and only if — you opt in at /consent, your post-scrub request and
       response content may also be used to train and fine-tune the models we operate.
-    url: https://logfare.ai/privacy
+    url: *logfare-source-5
   border:
     left_out: []
     'on': '2026-11-11'
-    source: https://logfare.ai/tos
+    source: *logfare-source-4
   probe:
     type: page-keywords
-    endpoint: https://logfare.ai/docs
+    endpoint: *logfare-source-2
     keywords:
     - There are three tiers, and every one is free
     - New accounts use the new-account budget for their first 24 hours
@@ -12165,7 +12165,7 @@ entries:
   - https://teapotrouter.com/en/docs/client-setup
   - https://teapotrouter.com/api/pricing
   - https://teapotrouter.com/en/pricing
-  - https://teapotrouter.com/en/terms
+  - &teapotrouter-source-8 https://teapotrouter.com/en/terms
   - https://teapotrouter.com/en/privacy
   card_required: false
   offering: Independent prepaid API gateway with discretionary signup credit
@@ -12203,7 +12203,7 @@ entries:
   border:
     left_out: []
     'on': '2026-11-17'
-    source: https://teapotrouter.com/en/terms
+    source: *teapotrouter-source-8
   probe:
     type: page-keywords
     endpoint: https://teapotrouter.com
@@ -12223,10 +12223,10 @@ entries:
   category: api-free-tier
   url: https://developer.amd.com.cn/login?source=bjOVsdlfc
   source_urls:
-  - https://amd-aim.github.io/radeon-cloud-docs/api/rate-limits/
-  - https://amd-aim.github.io/radeon-cloud-docs/api/usage/
-  - https://amd-aim.github.io/radeon-cloud-docs/api/terms/
-  - https://amd-aim.github.io/radeon-cloud-docs/guides/login/
+  - &amd-token-factory-source-1 https://amd-aim.github.io/radeon-cloud-docs/api/rate-limits/
+  - &amd-token-factory-source-2 https://amd-aim.github.io/radeon-cloud-docs/api/usage/
+  - &amd-token-factory-source-3 https://amd-aim.github.io/radeon-cloud-docs/api/terms/
+  - &amd-token-factory-source-4 https://amd-aim.github.io/radeon-cloud-docs/guides/login/
   - https://amd-aim.github.io/radeon-cloud-docs/api/messages/
   - https://amd-aim.github.io/radeon-cloud-docs/models/overview/
   card_required: false
@@ -12248,7 +12248,7 @@ entries:
     state: account-specific
     label: Shared API usage
     reset: 00:00 Beijing time
-    source: https://amd-aim.github.io/radeon-cloud-docs/api/usage/
+    source: *amd-token-factory-source-2
     quote: Limits differ between accounts
     reviewed_on: '2026-12-15'
   - amount_from_quote: true
@@ -12258,7 +12258,7 @@ entries:
     label: Typical gateway limit
     condition: typical; current limits are returned in response headers
     condition_quote: Typical value
-    source: https://amd-aim.github.io/radeon-cloud-docs/api/rate-limits/
+    source: *amd-token-factory-source-1
     quote: Requests per minute
     read: table
     table:
@@ -12283,7 +12283,7 @@ entries:
     label: Typical platform limit
     condition: typical; current limits are returned in response headers
     condition_quote: Typical value
-    source: https://amd-aim.github.io/radeon-cloud-docs/api/rate-limits/
+    source: *amd-token-factory-source-1
     quote: Requests per minute
     read: table
     table:
@@ -12308,7 +12308,7 @@ entries:
     label: Typical platform limit
     condition: typical; current limits are returned in response headers
     condition_quote: Typical value
-    source: https://amd-aim.github.io/radeon-cloud-docs/api/rate-limits/
+    source: *amd-token-factory-source-1
     quote: Concurrent requests
     read: table
     table:
@@ -12383,11 +12383,11 @@ entries:
   data_use:
     trains: 'no'
     quote: We do not train models on your data
-    url: https://amd-aim.github.io/radeon-cloud-docs/api/terms/
+    url: *amd-token-factory-source-3
   border:
     left_out: []
     'on': '2026-11-18'
-    source: https://amd-aim.github.io/radeon-cloud-docs/guides/login/
+    source: *amd-token-factory-source-4
   probe:
     type: page-keywords
     endpoint: https://amd-aim.github.io/radeon-cloud-docs/guides/token-factory/
@@ -12423,11 +12423,11 @@ entries:
   source_urls:
   - https://blockrun.ai/docs/api-reference/models
   - https://blockrun.ai/docs/api-reference/chat-completions
-  - https://blockrun.ai/docs/api-reference/rate-limits
+  - &blockrun-source-3 https://blockrun.ai/docs/api-reference/rate-limits
   - https://blockrun.ai/docs/getting-started/sdk-developers
   - https://blockrun.ai/faq
-  - https://blockrun.ai/privacy
-  - https://blockrun.ai/terms
+  - &blockrun-source-6 https://blockrun.ai/privacy
+  - &blockrun-source-7 https://blockrun.ai/terms
   card_required: false
   offering: Keyless OpenAI-compatible chat and tools
   limits: Both IP limits apply across the free lane. The gateway can substitute another
@@ -12438,13 +12438,13 @@ entries:
     unit: requests
     period: minute
     scope: ip
-    source: https://blockrun.ai/docs/api-reference/rate-limits
+    source: *blockrun-source-3
     quote: 10 requests per minute (burst)
   - amount_from_quote: true
     unit: requests
     period: hour
     scope: ip
-    source: https://blockrun.ai/docs/api-reference/rate-limits
+    source: *blockrun-source-3
     quote: 100 requests per hour (sustained)
   free_part: models
   models: []
@@ -12472,11 +12472,11 @@ entries:
     trains: 'yes'
     quote: Free models run on free tiers whose terms may let the host use prompts
       to improve its service
-    url: https://blockrun.ai/privacy
+    url: *blockrun-source-6
   border:
     left_out: []
     'on': '2026-11-19'
-    source: https://blockrun.ai/terms
+    source: *blockrun-source-7
   probe:
     type: api-models
     endpoint: api.base_url/models
@@ -12494,8 +12494,8 @@ entries:
   category: api-free-tier
   url: https://xinghuo.xfyun.cn/sparkapi
   source_urls:
-  - https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html
-  - https://www.xfyun.cn/doc/authentication/personal.html
+  - &iflytek-spark-source-1 https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html
+  - &iflytek-spark-source-2 https://www.xfyun.cn/doc/authentication/personal.html
   - https://console.xfyun.cn/
   card_required: false
   offering: Free Spark Lite HTTP API
@@ -12523,12 +12523,12 @@ entries:
   border:
     left_out: []
     'on': '2026-11-19'
-    source: https://www.xfyun.cn/doc/authentication/personal.html
+    source: *iflytek-spark-source-2
     quote: 港澳台及海外地区用户请填写有效证件信息，进入人工审核
     read: quote
   probe:
     type: page-keywords
-    endpoint: https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html
+    endpoint: *iflytek-spark-source-1
     keywords:
     - 具有更高的响应速度,支持 免费使用
     - lite指向Lite版本
@@ -12546,9 +12546,9 @@ entries:
   category: trial
   url: https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh
   source_urls:
-  - https://docs.volcengine.com/docs/ark/activation-management?lang=zh
+  - &volcengine-ark-source-1 https://docs.volcengine.com/docs/ark/activation-management?lang=zh
   - https://docs.volcengine.com/docs/ark/quick-start-beginner?lang=zh
-  - https://docs.volcengine.com/docs/account-related/account-registration-process?lang=zh
+  - &volcengine-ark-source-3 https://docs.volcengine.com/docs/account-related/account-registration-process?lang=zh
   card_required: false
   offering: No-card online inference trial for new accounts
   limits: Registration requires a phone number that receives SMS at +86. Enable the
@@ -12578,12 +12578,12 @@ entries:
   border:
     served: [CN]
     'on': '2026-11-19'
-    source: https://docs.volcengine.com/docs/account-related/account-registration-process?lang=zh
+    source: *volcengine-ark-source-3
     quote: 1 个可正常接收短信的手机号（+86）
     read: quote
   probe:
     type: page-keywords
-    endpoint: https://docs.volcengine.com/docs/ark/activation-management?lang=zh
+    endpoint: *volcengine-ark-source-1
     keywords:
     - 50w token 免费额度
     - 接近免费额度后服务将暂停
@@ -12602,11 +12602,11 @@ entries:
   source_urls:
   - https://www.together.ai/pricing
   - https://www.together.ai/models/prism-ml-ternary-bonsai-27b
-  - https://docs.together.ai/docs/serverless/models
-  - https://docs.together.ai/docs/billing-credits
+  - &together-ai-source-3 https://docs.together.ai/docs/serverless/models
+  - &together-ai-source-4 https://docs.together.ai/docs/billing-credits
   card_required: false
   access:
-    source: https://docs.together.ai/docs/billing-credits
+    source: *together-ai-source-4
     initial_payment_quote: Your organization’s first purchase must be at least $15.
   offering: Zero-priced serverless chat after activation
   limits: Together documents prepaid activation for new organizations and suspends
@@ -12635,7 +12635,7 @@ entries:
     source: https://www.together.ai/terms-of-service
   probe:
     type: page-keywords
-    endpoint: https://docs.together.ai/docs/serverless/models
+    endpoint: *together-ai-source-3
     keywords:
     - Prism-ML/Ternary-Bonsai-27B
     free_marker: ''
@@ -12672,7 +12672,7 @@ entries:
   - https://crowllm.com/pricing
   - api.base_url/models
   - https://crowllm.com/docs/authentication
-  - https://crowllm.com/terms-of-service
+  - &crowllm-source-5 https://crowllm.com/terms-of-service
   card_required: false
   offering: Free OpenAI-compatible Chat Completions with an account API key
   limits: The Free account queues requests with a low request ceiling and no burst
@@ -12713,7 +12713,7 @@ entries:
   border:
     left_out: []
     'on': '2026-11-23'
-    source: https://crowllm.com/terms-of-service
+    source: *crowllm-source-5
     read: none
   probe:
     type: api-models
@@ -12791,9 +12791,9 @@ entries:
   category: agent-cli
   url: https://ccode.si/
   source_urls:
-  - https://ccode.si/docs/plans/free-plan
+  - &ccode-source-1 https://ccode.si/docs/plans/free-plan
   - https://ccode.si/docs/api
-  - https://ccode.si/terms
+  - &ccode-source-3 https://ccode.si/terms
   card_required: false
   offering: Terminal coding agent with hosted model credits that renew on the Free
     plan.
@@ -12833,10 +12833,10 @@ entries:
   border:
     left_out: []
     'on': '2026-11-30'
-    source: https://ccode.si/terms
+    source: *ccode-source-3
   probe:
     type: page-keywords
-    endpoint: https://ccode.si/docs/plans/free-plan
+    endpoint: *ccode-source-1
     keywords:
     - Connect GitHub to access the Free plan
     - credits refresh every month
@@ -12919,10 +12919,10 @@ entries:
   category: api-free-tier
   url: https://docs.exaone.ai/en/docs/overview
   source_urls:
-  - https://docs.exaone.ai/en/docs/changelog
+  - &lg-exaone-source-1 https://docs.exaone.ai/en/docs/changelog
   - https://docs.exaone.ai/en/docs/k-exaone-2.5
-  - https://docs.exaone.ai/en/docs/rate-limits
-  - https://docs.exaone.ai/en/terms/terms-of-service
+  - &lg-exaone-source-3 https://docs.exaone.ai/en/docs/rate-limits
+  - &lg-exaone-source-4 https://docs.exaone.ai/en/terms/terms-of-service
   card_required: false
   offering: Free non-commercial API from LG AI Research
   limits: Sign in and create an API key. The rate-limit docs describe response headers
@@ -12932,7 +12932,7 @@ entries:
   - unit: requests
     scope: account
     state: account-specific
-    source: https://docs.exaone.ai/en/docs/rate-limits
+    source: *lg-exaone-source-3
     quote: You can check your remaining usage through Rate limit Headers included
       in each response.
     reviewed_on: '2026-12-18'
@@ -12956,10 +12956,10 @@ entries:
   border:
     left_out: []
     'on': '2026-11-30'
-    source: https://docs.exaone.ai/en/terms/terms-of-service
+    source: *lg-exaone-source-4
   probe:
     type: page-keywords
-    endpoint: https://docs.exaone.ai/en/docs/changelog
+    endpoint: *lg-exaone-source-1
     keywords:
     - This service is currently available free of charge
     - K-EXAONE 2.5
@@ -12976,7 +12976,7 @@ entries:
   category: agent-cli
   url: https://evot.ai/
   source_urls:
-  - https://auto.evot.ai/legal/terms
+  - &evot-source-1 https://auto.evot.ai/legal/terms
   - https://auto.evot.ai/legal/privacy
   - https://github.com/evotai/evot
   card_required: false
@@ -12995,14 +12995,14 @@ entries:
     trains: unknown
     quote: Upstream providers receive what they need to generate a reply. That hop
       is governed by their own terms and privacy policies
-    url: https://auto.evot.ai/legal/terms
+    url: *evot-source-1
   border:
     left_out: []
     'on': '2026-11-30'
-    source: https://auto.evot.ai/legal/terms
+    source: *evot-source-1
   probe:
     type: page-keywords
-    endpoint: https://auto.evot.ai/legal/terms
+    endpoint: *evot-source-1
     keywords:
     - our shared free pool
     - Evot Free is free within its limits
@@ -13019,11 +13019,11 @@ entries:
   category: api-free-tier
   url: https://gonkabroker.com/free-llm-api/
   source_urls:
-  - https://gonkabroker.com/free-llm-api/
+  - &gonka-broker-source-1 https://gonkabroker.com/free-llm-api/
   - https://docs.gonkabroker.com/guides/billing-and-deposits/
   - https://docs.gonkabroker.com/reference/limits-and-quotas/
   - https://docs.gonkabroker.com/reference/supported-models/
-  - https://app.gonkabroker.com/terms-of-service
+  - &gonka-broker-source-5 https://app.gonkabroker.com/terms-of-service
   card_required: false
   offering: Monthly inference credit on the Gonka network
   limits: Activate the grant by verifying a mobile number by SMS. Free funds are spent
@@ -13063,10 +13063,10 @@ entries:
   border:
     left_out: []
     'on': '2026-11-30'
-    source: https://app.gonkabroker.com/terms-of-service
+    source: *gonka-broker-source-5
   probe:
     type: page-keywords
-    endpoint: https://gonkabroker.com/free-llm-api/
+    endpoint: *gonka-broker-source-1
     keywords:
     - at least 1M tokens of any model
     - no credit card
@@ -13083,9 +13083,9 @@ entries:
   category: trial
   url: https://vectoree.ai/
   source_urls:
-  - https://vectoree.ai/dashboard/login
+  - &vectoree-source-1 https://vectoree.ai/dashboard/login
   - https://docs.vectoree.ai/codex
-  - https://vectoree.ai/terms
+  - &vectoree-source-3 https://vectoree.ai/terms
   card_required: false
   offering: Welcome credit for an OpenAI-compatible gateway
   limits: Sign up and create a project to start onboarding. The gateway bills later
@@ -13107,10 +13107,10 @@ entries:
   border:
     left_out: []
     'on': '2026-11-30'
-    source: https://vectoree.ai/terms
+    source: *vectoree-source-3
   probe:
     type: page-keywords
-    endpoint: https://vectoree.ai/dashboard/login
+    endpoint: *vectoree-source-1
     keywords:
     - Up to $3 welcome credit across 3 onboarding steps
     free_marker: ''
@@ -13126,8 +13126,8 @@ entries:
   category: api-free-tier
   url: https://www.qiniu.com/ai/free-models/conatus-2026
   source_urls:
-  - https://www.qiniu.com/ai/free-models/conatus-2026
-  - https://developer.qiniu.com/aitokenapi/13462/aitoken-use-faq
+  - &qiniu-conatus-source-1 https://www.qiniu.com/ai/free-models/conatus-2026
+  - &qiniu-conatus-source-2 https://developer.qiniu.com/aitokenapi/13462/aitoken-use-faq
   - https://developer.qiniu.com/aitokenapi/13255/verify-real-name
   - https://developer.qiniu.com/aitokenapi/13390/chat-completions
   card_required: false
@@ -13175,12 +13175,12 @@ entries:
   border:
     served: [CN]
     'on': '2026-11-30'
-    source: https://developer.qiniu.com/aitokenapi/13462/aitoken-use-faq
+    source: *qiniu-conatus-source-2
     quote: 目前AI产品仅支持中国大陆账号使用，暂不支持海外账号。
     read: quote
   probe:
     type: page-keywords
-    endpoint: https://www.qiniu.com/ai/free-models/conatus-2026
+    endpoint: *qiniu-conatus-source-1
     keywords:
     - qiniu/conatus-free
     - 届时停止调用服务
@@ -13250,9 +13250,9 @@ entries:
   category: agent-cli
   url: https://heydeer.ai/
   source_urls:
-  - https://heydeer.ai/docs/plans
-  - https://heydeer.ai/docs/cli
-  - https://heydeer.ai/security
+  - &heydeer-source-1 https://heydeer.ai/docs/plans
+  - &heydeer-source-2 https://heydeer.ai/docs/cli
+  - &heydeer-source-3 https://heydeer.ai/security
   card_required: false
   offering: AI reviews of GitHub pull requests and local Git changes with bundled
     Free workspace credits, including private repositories.
@@ -13278,14 +13278,14 @@ entries:
     period: concurrent
     scope: repository
     label: Pull request reviews
-    source: https://heydeer.ai/docs/plans
+    source: *heydeer-source-1
     quote: runs 1 review at a time in each repository
   - amount_from_quote: true
     unit: reviews
     period: hour
     scope: person
     label: Local CLI reviews
-    source: https://heydeer.ai/docs/cli
+    source: *heydeer-source-2
     quote: Each person can run up to 30 reviews per hour.
   free_part: unnamed
   models: []
@@ -13293,7 +13293,7 @@ entries:
     trains: unknown
     quote: HeyDeer does not use your source code, instructions, or review and fix
       results to train its own AI models.
-    url: https://heydeer.ai/security
+    url: *heydeer-source-3
   border:
     left_out: []
     'on': '2026-12-07'
@@ -13597,9 +13597,9 @@ entries:
   url: https://www.scoutcode.dev/
   source_urls:
   - https://www.scoutcode.dev/models
-  - https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214
+  - &scoutcode-source-2 https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214
   - https://www.scoutcode.dev/privacy
-  - https://www.scoutcode.dev/terms
+  - &scoutcode-source-4 https://www.scoutcode.dev/terms
   - https://github.com/gentraxyz/scoutcode
   card_required: false
   offering: Desktop coding agent for Windows, macOS and Linux with free requests,
@@ -13614,7 +13614,7 @@ entries:
     period: minute
     scope: person
     label: Guest
-    source: https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214
+    source: *scoutcode-source-2
     quote: Free without one 10 requests a minute, 200 a day
     value_phrase: 10 requests a minute
   - amount_from_quote: true
@@ -13623,7 +13623,7 @@ entries:
     scope: person
     label: Guest
     reset: The limits reset at midnight UTC.
-    source: https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214
+    source: *scoutcode-source-2
     quote: Free without one 10 requests a minute, 200 a day
     value_phrase: 200 a day
   - amount_from_quote: true
@@ -13631,7 +13631,7 @@ entries:
     period: minute
     scope: account
     label: Verified
-    source: https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214
+    source: *scoutcode-source-2
     quote: Free with an account 15 requests a minute, 400 a day
     value_phrase: 15 requests a minute
   - amount_from_quote: true
@@ -13640,7 +13640,7 @@ entries:
     scope: account
     label: Verified
     reset: The limits reset at midnight UTC.
-    source: https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214
+    source: *scoutcode-source-2
     quote: Free with an account 15 requests a minute, 400 a day
     value_phrase: 400 a day
   free_part: models
@@ -13648,11 +13648,11 @@ entries:
   data_use:
     trains: 'yes'
     quote: Some free models may log prompts or use them to improve their models
-    url: https://www.scoutcode.dev/terms
+    url: *scoutcode-source-4
   border:
     left_out: []
     'on': '2026-12-18'
-    source: https://www.scoutcode.dev/terms
+    source: *scoutcode-source-4
   probe:
     type: page-keywords
     endpoint: https://www.scoutcode.dev/
@@ -13672,8 +13672,8 @@ entries:
   category: aggregator
   url: https://vaaya.ai/free-llm-api
   source_urls:
-  - https://vaaya.ai/free-llm-api
-  - https://vaaya.ai/terms
+  - &vaaya-source-1 https://vaaya.ai/free-llm-api
+  - &vaaya-source-2 https://vaaya.ai/terms
   - https://vaaya.ai/privacy
   - https://raw.githubusercontent.com/vaaya-ai/free-llm-api-examples/main/README.md
   card_required: false
@@ -13691,13 +13691,13 @@ entries:
     period: day
     scope: account
     reset: Resets at midnight IST
-    source: https://vaaya.ai/free-llm-api
+    source: *vaaya-source-1
     quote: 200,000 tokens a day
   - amount_from_quote: true
     unit: requests
     period: minute
     scope: account
-    source: https://vaaya.ai/free-llm-api
+    source: *vaaya-source-1
     quote: 30 requests a minute per account
   free_part: models
   models: []
@@ -13732,11 +13732,11 @@ entries:
     trains: 'no'
     quote: Prompts are never used to train models, and the company that runs the free
       models does not keep them.
-    url: https://vaaya.ai/free-llm-api
+    url: *vaaya-source-1
   border:
     left_out: [CN]
     'on': '2026-12-19'
-    source: https://vaaya.ai/terms
+    source: *vaaya-source-2
     quote: Free models are not available in mainland China
     read: quote
   probe:

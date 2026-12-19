@@ -3186,10 +3186,24 @@ class _FlowList(list):
     allow-list is 230 codes)."""
 
 
+class _SourceURL(str):
+    """One named URL in one provider's source list."""
+    anchor: str
+
+
 class _RegistryDumper(yaml.SafeDumper):
-    pass
+    def ignore_aliases(self, data):
+        if isinstance(data, _SourceURL):
+            return False
+        return super().ignore_aliases(data)
+
+    def generate_anchor(self, node):
+        if isinstance(node.value, _SourceURL):
+            return node.value.anchor
+        return super().generate_anchor(node)
 
 
+_RegistryDumper.add_representer(_SourceURL, yaml.SafeDumper.represent_str)
 _RegistryDumper.add_representer(
     _FlowList, lambda d, data: d.represent_sequence("tag:yaml.org,2002:seq", data, flow_style=True))
 
@@ -3310,9 +3324,37 @@ def _row_payload(e: Entry) -> dict:
     return row
 
 
+def _link_evidence(row: dict) -> None:
+    # Let the YAML writer emit an anchor only for a source used again in this
+    # row. Keep connection targets, archived citations and literal quotes independent.
+    links = {}
+    for number, url in enumerate(row["source_urls"], start=1):
+        if url.startswith("https://"):
+            link = _SourceURL(url)
+            link.anchor = f"{row['id']}-source-{number}"
+            row["source_urls"][number - 1] = links[url] = link
+
+    def reuse(block, field):
+        if block and block.get(field) in links:
+            block[field] = links[block[field]]
+
+    for field in ("endpoint", "catalog", "model_name_source"):
+        reuse(row["probe"], field)
+    for fact in (*row.get("quotas", []), row.get("border"), row.get("access")):
+        reuse(fact, "source")
+    reuse(row.get("data_use"), "url")
+
+
 def save_registry(path: Path, entries: list[Entry]) -> None:
-    payload = {"entries": [_row_payload(e) for e in entries]}
+    rows = [_row_payload(e) for e in entries]
+    # Keep unusual IDs and duplicate candidates readable for validation.
+    linked = set()
+    for row in rows:
+        name = row["id"]
+        if name not in linked and re.fullmatch(r"[a-zA-Z0-9_-]+", name):
+            _link_evidence(row)
+            linked.add(name)
     path.write_text(
-        yaml.dump(payload, Dumper=_RegistryDumper, sort_keys=False, allow_unicode=True),
+        yaml.dump({"entries": rows}, Dumper=_RegistryDumper, sort_keys=False, allow_unicode=True),
         encoding="utf-8",
     )
