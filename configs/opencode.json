@@ -528,9 +528,6 @@
         "apiKey": "{env:BAZAARLINK_API_KEY}"
       },
       "models": {
-        "deepseek/deepseek-v4-flash-0731free:free": {
-          "name": "deepseek/deepseek-v4-flash-0731free:free"
-        },
         "auto:free": {
           "name": "auto:free"
         },

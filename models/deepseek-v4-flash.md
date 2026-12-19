@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'deepseek-v4-flash free: 4 providers, limits and ids, provider probes 2026-12-17'
-description: deepseek-v4-flash is served free by Alibaba Cloud Model Studio (DashScope, international), BazaarLink, AtomCode and FreeInference (Harvard SEAS). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'deepseek-v4-flash free: 3 providers, limits and ids, provider probes 2026-12-17'
+description: deepseek-v4-flash is served free by Alibaba Cloud Model Studio (DashScope, international), AtomCode and FreeInference (Harvard SEAS). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4-flash/
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-19
 crumb: deepseek-v4-flash
 ---
 
@@ -11,7 +11,7 @@ crumb: deepseek-v4-flash
 
 # Where deepseek-v4-flash is free
 
-**4 rows on the list serve `deepseek-v4-flash` free:** Alibaba Cloud Model Studio (DashScope, international), BazaarLink, AtomCode and FreeInference (Harvard SEAS). None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
+**3 rows on the list serve `deepseek-v4-flash` free:** Alibaba Cloud Model Studio (DashScope, international), AtomCode and FreeInference (Harvard SEAS). None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -38,33 +38,6 @@ Free token grants apply in Singapore (international), independently per model an
 - Key: `ALIBABA_MODEL_STUDIO_API_KEY` — get one at <https://modelstudio.console.alibabacloud.com>
 - Callable ids: `deepseek-v4-flash-0731`
 - What you send is not used to train models ([the vendor's words](https://www.alibabacloud.com/help/en/model-studio/privacy-notice)).
-
-### [BazaarLink](https://mvalentsev.github.io/awesome-free-ai-coding/providers/bazaarlink/)
-
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-17 · listed since 2026-09-28
-
-OpenAI-compatible gateway with a shared free allowance on selected models and an auto:free router
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Without credit: 10 requests/rolling minute; 60 weighted units/day per account
-
-With credit: 20 requests/rolling minute; 120 weighted units/day per account
-
-Free models: 2 requests at once per account
-
-Free models: 20 requests/minute shared across the endpoint
-
-Additional IP guard: Requests allowance: amount not published (period not published) per IP
-
-The free models share each account's daily weighted allowance, reset at 00:00 UTC. Longer inputs can consume more units. Account concurrency and the site-wide rate also apply. The platform grants free eligibility per model; a regular ID can have a free quota alongside its paid price. After the free quota, paid fallback needs an enabled setting and sufficient account credit.
-
-</details>
-
-- Base URL: `https://api.bazaarlink.ai/v1`
-- Key: `BAZAARLINK_API_KEY` — get one at <https://bazaarlink.ai/keys>
-- Callable ids: `deepseek/deepseek-v4-flash-0731free:free`
 
 ### [AtomCode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/atomcode/)
 
@@ -105,6 +78,7 @@ No card. This is an experimental research service with capacity-dependent limits
 
 ## Rows that listed it before
 
+- [BazaarLink](https://mvalentsev.github.io/awesome-free-ai-coding/providers/bazaarlink/) — listed 2026-08-03 to 2026-08-19, 2026-09-28 to 2026-12-19
 - [OrcaRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/orcarouter/) — listed 2026-11-22 to 2026-12-17
 - [Routeway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/routeway/) — listed 2026-09-16 to 2026-11-01
 - [Dahl Inference](https://mvalentsev.github.io/awesome-free-ai-coding/providers/dahl-inference/) — listed 2026-09-21 to 2026-09-25

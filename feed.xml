@@ -5,8 +5,22 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-18T21:46:14Z</updated>
+  <updated>2026-12-19T02:58:09Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/bazaarlink/20261219T025809Z</id>
+    <title>Free models changed: BazaarLink</title>
+    <link rel="alternate" href="https://bazaarlink.ai"/>
+    <updated>2026-12-19T02:58:09Z</updated>
+    <summary type="text">dropped deepseek-v4-flash · free models: nemotron-3.5-lightning, qwen3.7-flash</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/infron/20261219T025809Z</id>
+    <title>Free models changed: Infron</title>
+    <link rel="alternate" href="https://infron.ai"/>
+    <updated>2026-12-19T02:58:09Z</updated>
+    <summary type="text">added qwen4-35b-a3b-uncensored · free models: qwen4-35b-a3b-uncensored</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/nvidia-nim/20261218T214614Z</id>
     <title>Free models changed: NVIDIA NIM (build.nvidia.com)</title>
@@ -342,19 +356,5 @@
     <link rel="alternate" href="https://plamo.preferredai.jp/api"/>
     <updated>2026-12-11T21:33:01Z</updated>
     <summary type="text">added plamo-3.0-prime, plamo-3.1-prime · free models: plamo-3.1-prime, plamo-3.0-prime</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/requesty/20261211T081900Z</id>
-    <title>Free models changed: Requesty</title>
-    <link rel="alternate" href="https://www.requesty.ai"/>
-    <updated>2026-12-11T08:19:00Z</updated>
-    <summary type="text">dropped leanstral-1.5, ling-3.1-flash, muse-glimmer-30b, nemotron-3-nano-30b · free models: nemotron-3-ultra, gemma-4-31b, nemotron-3.5-lightning, nemotron-3-nano-omni</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/restored/crowllm/20261211T080241Z</id>
-    <title>Restored: CrowLLM (free models)</title>
-    <link rel="alternate" href="https://crowllm.com"/>
-    <updated>2026-12-11T08:02:41Z</updated>
-    <summary type="text">Free OpenAI-compatible Chat Completions with an account API key</summary>
   </entry>
 </feed>

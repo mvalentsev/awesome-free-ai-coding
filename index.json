@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -5269,10 +5269,6 @@
       "free_part": "models",
       "models": [
         {
-          "family": "deepseek-v4-flash",
-          "aa_model": "deepseek-v4-flash"
-        },
-        {
           "family": "nemotron-3.5-lightning",
           "aa_model": "nemotron-3-5-lightning"
         },
@@ -5287,7 +5283,6 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "deepseek/deepseek-v4-flash-0731free:free",
           "auto:free",
           "nvidia/nemotron-3.5-lightning-free:free",
           "stealth/glyph-cluster:free",
@@ -5337,12 +5332,10 @@
       "search": {
         "name": "BazaarLink",
         "models": [
-          "deepseek-v4-flash",
           "nemotron-3.5-lightning",
           "qwen3.7-flash"
         ],
         "ids": [
-          "deepseek/deepseek-v4-flash-0731free:free",
           "auto:free",
           "nvidia/nemotron-3.5-lightning-free:free",
           "stealth/glyph-cluster:free",
@@ -5354,7 +5347,6 @@
         "why": "",
         "access": "",
         "modelAccess": {
-          "deepseek-v4-flash": "",
           "nemotron-3.5-lightning": "",
           "qwen3.7-flash": ""
         },
@@ -17341,6 +17333,7 @@
         "https://infron.ai/privacy-policy",
         "https://llm.onerouter.pro/v1/models",
         "https://infron.ai/models/qwen/qwen3.8-27b:free",
+        "https://infron.ai/models/qwen/qwen4-35b-a3b-uncensored:free",
         "https://infron.ai/models/z-ai/glm-5.3-flash-abliterated:free"
       ],
       "card_required": false,
@@ -17364,7 +17357,12 @@
         }
       ],
       "free_part": "models",
-      "models": [],
+      "models": [
+        {
+          "family": "qwen4-35b-a3b-uncensored",
+          "aa_auto": false
+        }
+      ],
       "api": {
         "base_url": "https://llm.onerouter.pro/v1",
         "key_url": "https://infron.ai/dashboard/apiKeys",
@@ -17377,11 +17375,6 @@
           "z-ai/glm-5.3-flash-abliterated:free"
         ],
         "free_since": [
-          {
-            "id": "qwen/qwen4-35b-a3b-uncensored:free",
-            "on": "2026-12-05",
-            "source": "https://llm.onerouter.pro/v1/models"
-          },
           {
             "id": "z-ai/glm-5.3-flash-abliterated:free",
             "on": "2026-12-18",
@@ -17420,7 +17413,9 @@
       "archived": false,
       "search": {
         "name": "Infron",
-        "models": [],
+        "models": [
+          "qwen4-35b-a3b-uncensored"
+        ],
         "ids": [
           "qwen/qwen3.8-27b:free",
           "qwen/qwen4-35b-a3b-uncensored:free",
@@ -17431,7 +17426,9 @@
         "limits": "Free models: 1,000 requests/day per team. 00:00 UTC\n\nFree requests do not consume the required balance on your Personal or shared team. The team's daily allowance covers all of its Free model requests. New accounts start with no credit. For pay-as-you-go top-ups, the pricing guide lists \"Platform Fees (5%+$0.35)\". Cards and Alipay are accepted. Free routes may use different providers from paid variants and have no SLA. The pricing guide describes credits as non-expiring. The terms reserve the right to expire unused credits 365 days after purchase. Infron stores request metadata. Prompt and response logging is off by default. Upstream retention depends on the provider.",
         "why": "",
         "access": "requires a balance of at least $5",
-        "modelAccess": {},
+        "modelAccess": {
+          "qwen4-35b-a3b-uncensored": "requires a balance of at least $5"
+        },
         "section": {
           "id": "api-free-tier"
         },
@@ -17441,7 +17438,9 @@
       },
       "access_labels": {
         "offer": "requires a balance of at least $5",
-        "models": {},
+        "models": {
+          "qwen4-35b-a3b-uncensored": "requires a balance of at least $5"
+        },
         "ids": {
           "qwen/qwen3.8-27b:free": "requires a balance of at least $5",
           "qwen/qwen4-35b-a3b-uncensored:free": "requires a balance of at least $5",
@@ -23707,7 +23706,6 @@
       "family": "deepseek-v4-flash",
       "rows": [
         "alibaba-model-studio",
-        "bazaarlink",
         "atomcode",
         "freeinference"
       ],
@@ -24470,6 +24468,12 @@
         "alibaba-model-studio"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-max/"
+    },
+    {
+      "family": "qwen4-35b-a3b-uncensored",
+      "rows": [
+        "infron"
+      ]
     },
     {
       "family": "qwen-flash",
