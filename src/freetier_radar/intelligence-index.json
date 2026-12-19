@@ -1,5 +1,5 @@
 {
-  "read_on": "2026-12-18",
+  "read_on": "2026-12-19",
   "source": "https://artificialanalysis.ai/leaderboards/models",
   "version": "5.1",
   "top": {
@@ -7,7 +7,7 @@
     "name": "Claude Fable 5.2 (Max, Default Fallback)",
     "index": 61.6
   },
-  "median": 36.5,
+  "median": 36.3,
   "families": {
     "command-a-plus": {
       "slug": "command-a-plus",

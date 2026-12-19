@@ -80,6 +80,10 @@ notice with matching Pacific and UTC times. The scheduled probe checks the quote
 independently of model identity. Omit the access source when the quote uses the
 same page as its model binding. Use an explicit `until` for a source with a different
 format.
+For a Beijing time cutoff, quote the entire end clause from 本期活动于
+through （北京时间）结束. The same cutoff governs both expiry and the
+two-week continuity check. An uninterrupted renewal at the cutoff keeps
+the original start date.
 For a minimum account balance, use `minimum_balance_usd` with a `balance_quote`
 from the same source. For a model-specific quote containing one unambiguous USD
 amount, `balance_quote` supplies `minimum_balance_usd`. A balance floor can apply
@@ -353,6 +357,12 @@ release before checking its allowance. Ended model promotions retain their quota
 evidence without advertising a current allowance.
 
 ### Page and catalog evidence
+
+Use `api.base_url/models` for a standard catalog in an API probe's
+`endpoint` or a page probe's `catalog`. It appends the models path to the
+entire HTTPS API base, including version and gateway prefixes. Use the same
+reference in `source_urls` when the catalog is also evidence. A separate
+catalog host, query or nonstandard path needs its full URL.
 
 Set `probe.authenticated_models` for an own-key OpenAI-compatible lane whose
 free model table or list backs its IDs and whose `/models` endpoint requires a key.
@@ -653,6 +663,10 @@ and `output_tokens`. By default, `read: catalog` compares the limits with this
 row's checked catalog on every verification, reporting changed or unavailable
 context and output values. Catalog limits use `probe.endpoint` or `probe.catalog`
 as their source.
+Models sharing a source and output cap can use a list of groups in
+`api.model_limits`. Give each group a `context_tokens` map keyed by ID and
+one `output_tokens` value. Each ID must occur once. The writer groups
+adjacent entries with identical settings apart from context size.
 For an official OpenCode configuration example, set `read: opencode-config` and
 `source_provider` to its exact provider key, and give the example's `source`.
 The source is re-read for the exact

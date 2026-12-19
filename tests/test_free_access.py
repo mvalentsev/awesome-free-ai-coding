@@ -729,6 +729,8 @@ def test_expiry_command_uses_one_instant_for_deadlines_history_and_pages(tmp_pat
 
 
 @pytest.mark.parametrize('quote, changed_quote, cutover', [
+    ('本期活动于 2026 年 12 月 31 日 23:59（北京时间）结束',
+     '本期活动于 2026 年 12 月 30 日 23:59（北京时间）结束', '2026-12-31T23:59:00+08:00'),
     ('Preview is free until 6 October 2026, 24:00 (TRT)',
      'Preview is free until 7 October 2026, 24:00 (TRT)', '2026-10-07T00:00:00+03:00'),
     ('Preview is free until 6 October 2026, 23:59 (TRT)',

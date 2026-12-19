@@ -34,6 +34,19 @@ watched:
       permitted to serve the free pool through this gateway. Recheck the
       model, allowance and onboarding on that pool's own sources.
 
+  - domains: [anyrouter.top]
+    name: AnyRouter
+    checked_on: '2026-12-19'
+    reason: >-
+      The operator describes a Claude Code relay at https://docs.anyrouter.top/
+      and advertises a limited signup bonus and rewards for invitations.
+      The guide identifies no authorized upstream and gives no terms for
+      the daily check-in credits reported by users. The registration page
+      at https://anyrouter.top/register returned a browser challenge.
+    reopen_if: >-
+      The operator documents the source of model access and its authorization
+      to provide it, with current enrollment and credit terms for the API.
+
   - domains: [ark-labs.cloud]
     name: ARK Cloud
     checked_on: '2026-11-04'

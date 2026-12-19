@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-19T02:58:09Z</updated>
+  <updated>2026-12-19T14:47:16Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/vaaya/20261219T144716Z</id>
+    <title>Added: Vaaya</title>
+    <link rel="alternate" href="https://vaaya.ai/free-llm-api"/>
+    <updated>2026-12-19T14:47:16Z</updated>
+    <summary type="text">OpenAI-compatible chat with a shared daily allowance for open models</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/bazaarlink/20261219T025809Z</id>
     <title>Free models changed: BazaarLink</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://portal.nousresearch.com"/>
     <updated>2026-12-11T21:33:01Z</updated>
     <summary type="text">dropped solar-mini-4, step-3.7-flash</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/plamo/20261211T213301Z</id>
-    <title>Free models changed: PLaMo API (Preferred Networks)</title>
-    <link rel="alternate" href="https://plamo.preferredai.jp/api"/>
-    <updated>2026-12-11T21:33:01Z</updated>
-    <summary type="text">added plamo-3.0-prime, plamo-3.1-prime · free models: plamo-3.1-prime, plamo-3.0-prime</summary>
   </entry>
 </feed>

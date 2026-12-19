@@ -945,3 +945,54 @@ def test_a_row_id_is_never_the_name_of_a_provider_page_that_is_no_rows(taken):
     the page of services checked; a row by either name would overwrite one."""
     with pytest.raises(ValidationError, match="is not a row's page name"):
         Entry.model_validate({**sample_entry(), "id": taken})
+
+
+@pytest.mark.parametrize("kind,field", [("api-models", "endpoint"), ("page-keywords", "catalog")])
+def test_standard_model_catalog_follows_the_api_base(tmp_path, kind, field):
+    row = sample_entry()
+    base = "https://example.org/nested/v1"
+    row["api"] = {"base_url": base + "/", "model_ids": ["one"]}
+    row["source_urls"].append(base + "/models")
+    row["models"] = []
+    row["probe"] = {"type": kind, "endpoint": "https://example.org/free",
+                    "keywords": ["Free calls for software developers"], field: base + "/models"}
+    original = Entry.model_validate(row)
+    path = tmp_path / "registry.yaml"
+    save_registry(path, [original])
+    saved = yaml.safe_load(path.read_text())["entries"][0]
+    assert saved["probe"][field] == "api.base_url/models"
+    assert load_registry(path) == [original]
+    saved["api"]["base_url"] = "https://new.example/v2"
+    moved = Entry.model_validate(saved)
+    assert moved.probe.model_catalog == "https://new.example/v2/models"
+    assert moved.source_urls == [row["source_urls"][0], moved.probe.model_catalog]
+    for bad in (None, "http://example.org", base + "?token=1", base + "#fragment"):
+        saved["api"]["base_url"] = bad
+        with pytest.raises(ValidationError, match="api.base_url/models"):
+            Entry.model_validate(saved)
+    row["probe"][field] = base + "/models?free=true"
+    save_registry(path, [Entry.model_validate(row)])
+    assert load_registry(path)[0].probe.model_catalog == row["probe"][field]
+
+
+def test_shared_client_limits_keep_contexts_and_sources_separate(tmp_path):
+    row = sample_entry()
+    limits = {"read": "opencode-config", "source_provider": "vendor",
+              "source": "https://example.org/config.json", "output_tokens": 8192}
+    shared = {**limits, "context_tokens": {"one": 32768, "two": 65536}}
+    other = {"context_tokens": {"three": 65536}, "output_tokens": 4096}
+    row["api"] = {"base_url": "https://example.org/v1", "model_ids": ["one", "two", "three"],
+                  "model_limits": [shared, other]}
+    entry = Entry.model_validate(row)
+    path = tmp_path / "registry.yaml"
+    save_registry(path, [entry])
+    assert path.read_text().count(limits["source"]) == 1
+    assert path.read_text().count("8192") == 1
+    assert load_registry(path) == [entry]
+    actual = entry.api.model_limits
+    assert actual["two"].context_tokens == 65536 and actual["one"].context_tokens == 32768
+    assert actual["three"].source == entry.probe.endpoint
+    for extra in (shared, {**other, "context_tokens": {}}, {**other, "context_tokens": {"other": 1}}):
+        row["api"]["model_limits"] = [shared, other, extra]
+        with pytest.raises(ValidationError):
+            Entry.model_validate(row)

@@ -426,6 +426,44 @@
         }
       }
     },
+    "vaaya": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Vaaya",
+      "options": {
+        "baseURL": "https://vaaya.ai/api/llm/v1",
+        "apiKey": "{env:VAAYA_API_KEY}"
+      },
+      "models": {
+        "openai/gpt-oss-120b:free": {
+          "name": "openai/gpt-oss-120b:free",
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        },
+        "deepseek/deepseek-v4-flash:free": {
+          "name": "deepseek/deepseek-v4-flash:free",
+          "limit": {
+            "context": 1048576,
+            "output": 8192
+          }
+        },
+        "google/gemma-4-26b-a4b-it:free": {
+          "name": "google/gemma-4-26b-a4b-it:free",
+          "limit": {
+            "context": 262144,
+            "output": 8192
+          }
+        },
+        "openai/gpt-oss-20b:free": {
+          "name": "openai/gpt-oss-20b:free",
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        }
+      }
+    },
     "alibaba-model-studio": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Alibaba Cloud Model Studio (DashScope, international)",

@@ -153,7 +153,7 @@ entries:
     source: https://openrouter.ai/terms
   probe:
     type: api-models
-    endpoint: https://openrouter.ai/api/v1/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: :free
     require_zero_price: true
@@ -679,7 +679,7 @@ entries:
       models.
     free_marker: ''
     require_zero_price: false
-    catalog: https://ollama.com/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-07-19'
   last_verified: '2026-12-17'
@@ -852,12 +852,10 @@ entries:
         quote: openrouter/free is a router that selects free models at random from
           the models available on OpenRouter.
     model_limits:
-      apodex/apodex-1.1-mini:free:
-        context_tokens: 262144
-        output_tokens: 235929
-      recursive/flint-v1.1:free:
-        context_tokens: 262144
-        output_tokens: 235929
+    - context_tokens:
+        apodex/apodex-1.1-mini:free: 262144
+        recursive/flint-v1.1:free: 262144
+      output_tokens: 235929
     ignored_ids:
     - nvidia/nemotron-3.5-content-safety:free
     - inclusionai/ling-3.1-flash-1019-free
@@ -890,7 +888,7 @@ entries:
     also_named: [UA, US, GE, RS, ZA]
   probe:
     type: api-models
-    endpoint: https://api.kilo.ai/api/gateway/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: ''
     require_zero_price: true
@@ -1597,7 +1595,7 @@ entries:
     read: codes
   probe:
     type: api-models
-    endpoint: https://integrate.api.nvidia.com/v1/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: ''
     require_zero_price: true
@@ -1680,7 +1678,7 @@ entries:
   category: api-free-tier
   url: https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/
   source_urls:
-  - https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models
+  - api.base_url/models
   - https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-getting-started
   - https://www.ovhcloud.com/en/public-cloud/ai-endpoints/
   - https://endpoints.ai.cloud.ovh.net/
@@ -1733,7 +1731,7 @@ entries:
     source: https://contract.eu.ovhapis.com/1.0/pdf/contrat_genServices-we.pdf
   probe:
     type: api-models
-    endpoint: https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: ''
     require_zero_price: false
@@ -2030,7 +2028,7 @@ entries:
     - $0.10, subject to change
     free_marker: ''
     require_zero_price: false
-    catalog: https://router.huggingface.co/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-07-19'
   last_verified: '2026-10-05'
@@ -2628,7 +2626,7 @@ entries:
     source: https://vercel.com/legal/ai-product-terms
   probe:
     type: api-models
-    endpoint: https://ai-gateway.vercel.sh/v1/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: ''
     require_zero_price: true
@@ -2760,7 +2758,7 @@ entries:
     source: https://bazaarlink.ai/en/terms
   probe:
     type: api-models
-    endpoint: https://api.bazaarlink.ai/v1/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: :free
     require_zero_price: true
@@ -2875,7 +2873,7 @@ entries:
     - '200000'
     free_marker: ''
     require_zero_price: false
-    catalog: https://api.sambanova.ai/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-08-05'
   last_verified: '2026-09-21'
@@ -2901,7 +2899,7 @@ entries:
   category: aggregator
   url: https://routeway.ai
   source_urls:
-  - https://api.routeway.ai/v1/models
+  - api.base_url/models
   - https://docs.routeway.ai/getting-started/rate-limits
   - https://docs.routeway.ai/getting-started/faq.md
   - https://docs.routeway.ai/getting-started/rate-limits.md
@@ -2966,7 +2964,7 @@ entries:
     source: https://routeway.ai/terms
   probe:
     type: api-models
-    endpoint: https://api.routeway.ai/v1/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: :free
     require_zero_price: true
@@ -2983,7 +2981,7 @@ entries:
   source_urls:
   - https://www.requesty.ai/pricing
   - https://docs.requesty.ai/quickstart
-  - https://router.requesty.ai/v1/models
+  - api.base_url/models
   - https://docs.requesty.ai/integrations/claude-code
   card_required: false
   offering: OpenAI-compatible router with free models beside a metered catalog, routing,
@@ -3036,7 +3034,7 @@ entries:
     source: https://www.requesty.ai/terms
   probe:
     type: api-models
-    endpoint: https://router.requesty.ai/v1/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: ''
     require_zero_price: true
@@ -3990,7 +3988,7 @@ entries:
     - no payment details required
     free_marker: ''
     require_zero_price: false
-    catalog: https://api.inceptionlabs.ai/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-08-14'
   last_verified: '2026-12-17'
@@ -4052,7 +4050,7 @@ entries:
     - 100 million tokens as a gift at signup
     free_marker: ''
     require_zero_price: false
-    catalog: https://inference.dahl.global/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-09-21'
   last_verified: '2026-12-17'
@@ -4303,7 +4301,7 @@ entries:
   source_urls:
   - https://uncloseai.com/
   - https://uncloseai.com/inference.html
-  - https://hermes.ai.unturf.com/v1/models
+  - api.base_url/models
   card_required: false
   offering: Keyless OpenAI-compatible chat endpoint — no signup, no key, no account
   limits: Hermes is the public text lane. qwen.ai.unturf.com requires a key and rejects
@@ -4340,7 +4338,7 @@ entries:
     source: https://uncloseai.com/terms-of-use.html
   probe:
     type: api-models
-    endpoint: https://hermes.ai.unturf.com/v1/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: ''
     require_zero_price: false
@@ -4365,7 +4363,7 @@ entries:
   category: trial
   url: https://regolo.ai/pricing/
   source_urls:
-  - https://api.regolo.ai/v1/models
+  - api.base_url/models
   - https://docs.regolo.ai/
   - https://regolo.ai/models-archive/brick-v1-beta/
   card_required: false
@@ -4446,7 +4444,7 @@ entries:
     - No credit card required, no commitment
     free_marker: ''
     require_zero_price: false
-    catalog: https://api.regolo.ai/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-08-30'
   last_verified: '2026-12-17'
@@ -4711,7 +4709,7 @@ entries:
   - https://docs.meganova.ai/free-model-quota
   - https://docs.meganova.ai/tiers/tier-1.md
   - https://docs.meganova.ai/legal-docs/terms-of-service.md
-  - https://api.meganova.ai/v1/models
+  - api.base_url/models
   - https://docs.meganova.ai/tiers/tier-2.md
   card_required: false
   offering: 'OpenAI-compatible gateway with daily free model quotas: no-card Tier
@@ -4897,7 +4895,7 @@ entries:
       are officially supported
   probe:
     type: api-models
-    endpoint: https://api.meganova.ai/v1/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: ''
     require_zero_price: true
@@ -4916,7 +4914,7 @@ entries:
   - https://llmtr.com/docs/en/billing/
   - https://llmtr.com/docs/en/gateway/poolside-laguna/
   - https://llmtr.com/privacy
-  - https://llmtr.com/v1/models
+  - api.base_url/models
   - https://llmtr.com/models/minimax/minimax-m3.1-flash-preview
   - https://llmtr.com/models/inclusionai/ling-3.1-flash
   - https://llmtr.com/models/motif/motif-3
@@ -5348,66 +5346,54 @@ entries:
       aleph-alpha/bienenelfe-1.1:
         until_time_quote: It is free until 15 December 2026 00:00 UTC
     model_limits:
-      qwen/qwen3.8-27b-free:
-        context_tokens: 131042
-        output_tokens: 16384
-      tesseracted/kolibri-1:
-        context_tokens: 32768
-        output_tokens: 16384
-      apodex/apodex-1.1-mini-free:
-        context_tokens: 262144
-        output_tokens: 32768
-      anthropic/claude-haiku-5.5-free:
-        context_tokens: 100000
-        output_tokens: 32768
-      deepseek/deepseek-v4.1-flash-free:
-        context_tokens: 1048576
-        output_tokens: 393216
-      heabsy/qwen3.8-27b-heabsy-free:
-        context_tokens: 262144
-        output_tokens: 32768
-      ifm/jais-3-mova-36b-a4b:
-        context_tokens: 524288
-        output_tokens: 524288
-      ifm/k2-horizon-375b-a23b:
-        context_tokens: 524288
-        output_tokens: 524288
-      minimax/minimax-m3.1-flash-free:
-        context_tokens: 1000000
-        output_tokens: 524288
-      internlm/intern-s2-free:
-        context_tokens: 262144
-        output_tokens: 262144
-      internlm/atria-dawn-free:
-        context_tokens: 524288
-        output_tokens: 524288
-      internlm/atria-dawn-preview-free:
-        context_tokens: 524288
-        output_tokens: 524288
-      internlm/agents-a1-free:
-        context_tokens: 262144
-        output_tokens: 262144
-      internlm/sage-a1.5-free:
-        context_tokens: 262144
-        output_tokens: 262144
-      parallel/parallel-free:
-        context_tokens: 20000
-        output_tokens: 20000
-      qwen/qwen3.8-max-free:
-        context_tokens: 262144
-        output_tokens: 262144
-      lgai/k-exaone-2.5:
-        context_tokens: 524288
-        output_tokens: 524288
-      baidu/ernie-5.5-flash-preview-free:
-        context_tokens: 1024000
-        output_tokens: 1024000
-      moonshot/kimi-k3.1-pro-free:
-        context_tokens: 1048576
-        output_tokens: 1048576
-      internlm/sage-s2.1-flash-free:
-        context_tokens: 524288
-        output_tokens: 524288
+    - context_tokens:
+        qwen/qwen3.8-27b-free: 131042
+        tesseracted/kolibri-1: 32768
+      output_tokens: 16384
+    - context_tokens:
+        apodex/apodex-1.1-mini-free: 262144
+        anthropic/claude-haiku-5.5-free: 100000
+      output_tokens: 32768
+    - context_tokens:
+        deepseek/deepseek-v4.1-flash-free: 1048576
+      output_tokens: 393216
+    - context_tokens:
+        heabsy/qwen3.8-27b-heabsy-free: 262144
+      output_tokens: 32768
+    - context_tokens:
+        ifm/jais-3-mova-36b-a4b: 524288
+        ifm/k2-horizon-375b-a23b: 524288
+        minimax/minimax-m3.1-flash-free: 1000000
+      output_tokens: 524288
+    - context_tokens:
+        internlm/intern-s2-free: 262144
+      output_tokens: 262144
+    - context_tokens:
+        internlm/atria-dawn-free: 524288
+        internlm/atria-dawn-preview-free: 524288
+      output_tokens: 524288
+    - context_tokens:
+        internlm/agents-a1-free: 262144
+        internlm/sage-a1.5-free: 262144
+      output_tokens: 262144
+    - context_tokens:
+        parallel/parallel-free: 20000
+      output_tokens: 20000
+    - context_tokens:
+        qwen/qwen3.8-max-free: 262144
+      output_tokens: 262144
+    - context_tokens:
+        lgai/k-exaone-2.5: 524288
+      output_tokens: 524288
+    - context_tokens:
+        baidu/ernie-5.5-flash-preview-free: 1024000
+      output_tokens: 1024000
+    - context_tokens:
+        moonshot/kimi-k3.1-pro-free: 1048576
+      output_tokens: 1048576
+    - context_tokens:
+        internlm/sage-s2.1-flash-free: 524288
+      output_tokens: 524288
     opencode_output_tokens:
       qwen/qwen3.8-max-free: 8192
       lgai/k-exaone-2.5: 8192
@@ -5504,7 +5490,7 @@ entries:
     source: https://llmtr.com/en/terms
   probe:
     type: api-models
-    endpoint: https://llmtr.com/v1/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: ''
     require_zero_price: true
@@ -5770,7 +5756,7 @@ entries:
   source_urls:
   - https://docs.opentyphoon.ai/en/faq/
   - https://docs.opentyphoon.ai/en/rate-limits/
-  - https://api.opentyphoon.ai/v1/models
+  - api.base_url/models
   card_required: false
   offering: Thai-tuned open models from SCB 10X, the venture arm of Siam Commercial
     Bank, behind an OpenAI-compatible API whose FAQ calls it a research showcase and
@@ -5857,7 +5843,7 @@ entries:
     - free to use
     free_marker: ''
     require_zero_price: false
-    catalog: https://api.opentyphoon.ai/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-09-05'
   last_verified: '2026-12-17'
@@ -6756,7 +6742,7 @@ entries:
   - https://portal.nousresearch.com/
   - https://portal.nousresearch.com/models
   - https://hermes-agent.nousresearch.com/docs/guides/run-nemotron-3-ultra-free
-  - https://inference-api.nousresearch.com/v1/models
+  - api.base_url/models
   - https://portal.nousresearch.com/terms
   - https://portal.nousresearch.com/privacy
   card_required: false
@@ -6802,7 +6788,7 @@ entries:
     source: https://portal.nousresearch.com/terms
   probe:
     type: api-models
-    endpoint: https://inference-api.nousresearch.com/v1/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: :free
     require_zero_price: true
@@ -6878,7 +6864,7 @@ entries:
   - https://docs.llm7.io/quickstart.md
   - https://github.com/chigwell/llm7.io/blob/main/TERMS.md
   - https://docs.llm7.io/guides/models-api.md
-  - https://api.llm7.io/v1/models
+  - api.base_url/models
   - https://docs.llm7.io/llms.txt
   card_required: false
   offering: OpenAI-compatible API with dashboard tokens; the free allowance is unconfirmed
@@ -6912,7 +6898,7 @@ entries:
     - provided at no charge
     free_marker: ''
     require_zero_price: false
-    catalog: https://api.llm7.io/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-09-16'
   last_verified: '2026-11-16'
@@ -7118,7 +7104,7 @@ entries:
     - Both work without a credit card.
     free_marker: ''
     require_zero_price: false
-    catalog: https://gateway.vlm.run/v1/openai/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-09-17'
   last_verified: '2026-12-17'
@@ -7456,7 +7442,7 @@ entries:
     - 每位用户每日拥有 100 次免费调用次数
     free_marker: ''
     require_zero_price: false
-    catalog: https://api.moark.com/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-09-17'
   last_verified: '2026-12-17'
@@ -7639,7 +7625,7 @@ entries:
     - Sign up with Google to get the welcome credit
     free_marker: ''
     require_zero_price: false
-    catalog: https://abliterator.ai/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-12-12'
   last_verified: '2026-12-17'
@@ -7777,7 +7763,7 @@ entries:
     - a $0.05 signup bonus
     free_marker: ''
     require_zero_price: false
-    catalog: https://api.impossibl.com/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-09-17'
   last_verified: '2026-12-17'
@@ -7861,7 +7847,7 @@ entries:
     - Make your first deposit to lift all daily request limits.
     free_marker: ''
     require_zero_price: false
-    catalog: https://api.thegrid.ai/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-09-17'
   last_verified: '2026-12-17'
@@ -8320,7 +8306,7 @@ entries:
     - 'New User Voucher: Available to first-time registered users'
     free_marker: ''
     require_zero_price: false
-    catalog: https://api.novita.ai/openai/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-07-19'
   last_verified: '2026-12-17'
@@ -8613,7 +8599,7 @@ entries:
   - https://llmtech.eu/agents/
   - https://llmtech.eu/security/
   - https://llmtech.eu/about/
-  - https://api.llmtech.eu/v1/models
+  - api.base_url/models
   - https://llmtech.eu/pricing/
   - https://llmtech.eu/changelog/
   card_required: false
@@ -8682,7 +8668,7 @@ entries:
     - 20M tokens per day per address
     free_marker: ''
     require_zero_price: false
-    catalog: https://api.llmtech.eu/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-09-18'
   last_verified: '2026-10-26'
@@ -8796,7 +8782,7 @@ entries:
   - https://modelscope.cn/docs/model-service/API-Inference/limits
   - https://modelscope.cn/docs/magicube/intro
   - https://modelscope.cn/docs/model-service/API-Inference/intro
-  - https://api-inference.modelscope.cn/v1/models
+  - api.base_url/models
   card_required: false
   offering: Alibaba model community with a free daily API inference allowance measured
     in credits, after Alibaba Cloud real-name verification
@@ -8885,7 +8871,7 @@ entries:
     - 旗舰模型（2 魔粒/次）
     free_marker: ''
     require_zero_price: false
-    catalog: https://api-inference.modelscope.cn/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
     follow:
       field: Data.TargetPrefix
@@ -9551,34 +9537,25 @@ entries:
   - https://www.aionlabs.ai/docs/
   - https://www.aionlabs.ai/docs/quickstart/
   - https://www.aionlabs.ai/docs/rate-limits/
-  - https://api.aionlabs.ai/v1/models
+  - api.base_url/models
   - https://www.aionlabs.ai/terms/
   - https://www.aionlabs.ai/privacy/
   card_required: true
-  offering: OpenAI-compatible text-model API with a daily credit allowance on its
-    $0 Free tier
-  limits: New accounts activate Free API and browser chat access by verifying a payment
-    card without a charge. Any credit top-up also activates the account. Aion says
-    “Accounts created before verification became mandatory keep working without a
-    card”. Verification is optional for those accounts. The credit reset time and
-    timezone are unpublished. Request and token ceilings apply separately from the
-    credit balance; completions are billed at each model's price. API requests require
-    an account and a key. The Terms call free use before purchase a courtesy that
-    may be changed or withdrawn. Deleting a Free account within its first 30 days
-    leaves signup IP, hashed email, email domain and signup date retained for the
-    rest of that period to prevent allowance abuse.
+  offering: OpenAI-compatible text generation with a daily token allowance shared
+    across the API and browser chat
+  limits: New accounts activate Free by verifying a card without a charge. One card
+    can activate one account. Aion says “Accounts created before verification became
+    mandatory keep working without a card”. At the daily limit, wait for renewal or
+    switch to prepaid billing. A first top-up also activates the account and switches
+    it to metered use without the daily cap. Aion logs request metadata including
+    IP addresses and token counts.
   quotas:
-  - unit: credits
-    period: day
-    scope: account
-    quote: A daily credit allowance to try agent jobs, the API, and browser chat.
-    reviewed_on: '2026-12-06'
-  - amount: 15.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: account
     source: https://www.aionlabs.ai/docs/rate-limits/
-    quote: Free 15
+    quote: Tier Requests Per Minute
     read: table
     table:
       headers:
@@ -9589,15 +9566,15 @@ entries:
       - Free
       row_column: 0
       where: {}
-      cell_part: ''
+      cell_part: '15'
       active_tab: ''
       active_class: ''
-  - amount: 20000.0
+  - amount_from_quote: true
     unit: tokens
     period: minute
     scope: account
     source: https://www.aionlabs.ai/docs/rate-limits/
-    quote: Free 20,000 20,000
+    quote: Tier Tokens Per Minute Daily Token Limit
     read: table
     table:
       headers:
@@ -9609,15 +9586,15 @@ entries:
       - Free
       row_column: 0
       where: {}
-      cell_part: ''
+      cell_part: 20,000
       active_tab: ''
       active_class: ''
-  - amount: 20000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: account
     source: https://www.aionlabs.ai/docs/rate-limits/
-    quote: Free 20,000 20,000
+    quote: Tier Tokens Per Minute Daily Token Limit
     read: table
     table:
       headers:
@@ -9629,7 +9606,7 @@ entries:
       - Free
       row_column: 0
       where: {}
-      cell_part: ''
+      cell_part: 20,000
       active_tab: ''
       active_class: ''
   free_part: sum
@@ -9654,18 +9631,19 @@ entries:
     url: https://www.aionlabs.ai/terms/
   border:
     left_out: []
-    'on': '2026-10-10'
+    'on': '2026-12-19'
     source: https://www.aionlabs.ai/terms/
     also_named: [PL]
   probe:
     type: page-keywords
     endpoint: https://www.aionlabs.ai/pricing/
     keywords:
-    - A daily credit allowance to try agent jobs, the API, and browser chat
-    - A payment card is verified to activate it
+    - Try the API and browser chat with 20,000 tokens a day. We verify your card without
+      charging it
+    - Your first top-up moves you to prepaid billing
     free_marker: ''
     require_zero_price: false
-    catalog: https://api.aionlabs.ai/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-10-10'
   last_verified: '2026-12-17'
@@ -9760,7 +9738,7 @@ entries:
     - one purchase of $10 of credit or more keeps them with no time limit
     free_marker: ''
     require_zero_price: false
-    catalog: https://api.inferbase.ai/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-10-14'
   last_verified: '2026-12-17'
@@ -9944,7 +9922,7 @@ entries:
     - Later top-ups cannot unlock or increase this allowance
     free_marker: ''
     require_zero_price: false
-    catalog: https://api.iteracompute.com/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-10-18'
   last_verified: '2026-12-17'
@@ -10049,7 +10027,7 @@ entries:
     source: https://aiapi-pro.com/terms.html
   probe:
     type: api-models
-    endpoint: https://aiapi-pro.com/v1/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: ''
     require_zero_price: true
@@ -10520,7 +10498,7 @@ entries:
   - https://infronai.gitbook.io/docs/llm-apis
   - https://infron.ai/terms-of-use
   - https://infron.ai/privacy-policy
-  - https://llm.onerouter.pro/v1/models
+  - api.base_url/models
   - https://infron.ai/models/qwen/qwen3.8-27b:free
   - https://infron.ai/models/qwen/qwen4-35b-a3b-uncensored:free
   - https://infron.ai/models/z-ai/glm-5.3-flash-abliterated:free
@@ -10578,7 +10556,7 @@ entries:
     read: none
   probe:
     type: api-models
-    endpoint: https://llm.onerouter.pro/v1/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: ''
     require_zero_price: true
@@ -10657,7 +10635,7 @@ entries:
     read: none
   probe:
     type: api-models
-    endpoint: https://api.kiosapi.id/v1/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: ''
     require_zero_price: true
@@ -11045,7 +11023,7 @@ entries:
     - A request to such a model costs nothing, and it needs no balance
     free_marker: ''
     require_zero_price: false
-    catalog: https://router.inference.ai.exchange/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-11-03'
   last_verified: '2026-12-17'
@@ -11062,7 +11040,7 @@ entries:
   - https://docs.llm.kiwi/limits.md
   - https://docs.llm.kiwi/models
   - https://docs.llm.kiwi/api-reference.md
-  - https://api.llm.kiwi/v1/models
+  - api.base_url/models
   - https://llm.kiwi/register
   - https://llm.kiwi/privacy-policy
   - https://llm.kiwi/terms-of-service
@@ -11111,7 +11089,7 @@ entries:
     - Free access does not mean unlimited capacity.
     free_marker: ''
     require_zero_price: false
-    catalog: https://api.llm.kiwi/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-11-03'
   last_verified: '2026-12-17'
@@ -11893,7 +11871,7 @@ entries:
     source: https://www.orcarouter.ai/terms.html
   probe:
     type: api-models
-    endpoint: https://api.orcarouter.ai/v1/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: -free
     require_zero_price: true
@@ -11911,7 +11889,7 @@ entries:
   - https://cheapllm.shop/docs
   - https://cheapllm.shop/integrations
   - https://cheapllm.shop/terms
-  - https://cheapllm.shop/v1/models
+  - api.base_url/models
   - https://cheapllm.shop/privacy
   card_required: false
   offering: Model API with free Chat Completions and Messages for personal use
@@ -11949,7 +11927,7 @@ entries:
     - qwen4-35b-a3b is free with no hourly limit and needs no credit
     free_marker: ''
     require_zero_price: false
-    catalog: https://cheapllm.shop/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-11-10'
   last_verified: '2026-12-14'
@@ -11963,7 +11941,7 @@ entries:
   source_urls:
   - https://logfare.ai/
   - https://logfare.ai/docs
-  - https://logfare.ai/v1/models
+  - api.base_url/models
   - https://logfare.ai/tos
   - https://logfare.ai/privacy
   - https://logfare.ai/register
@@ -12154,7 +12132,7 @@ entries:
     - New accounts use the new-account budget for their first 24 hours
     free_marker: ''
     require_zero_price: false
-    catalog: https://logfare.ai/v1/models
+    catalog: api.base_url/models
     catalog_requirements:
       access_tier: standard
       requires_training_optin: false
@@ -12501,7 +12479,7 @@ entries:
     source: https://blockrun.ai/terms
   probe:
     type: api-models
-    endpoint: https://blockrun.ai/api/v1/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: ''
     require_zero_price: true
@@ -12692,7 +12670,7 @@ entries:
   source_urls:
   - https://crowllm.com/models/minimax-m3.1-flash%3Afree
   - https://crowllm.com/pricing
-  - https://crowllm.com/v1/models
+  - api.base_url/models
   - https://crowllm.com/docs/authentication
   - https://crowllm.com/terms-of-service
   card_required: false
@@ -12739,7 +12717,7 @@ entries:
     read: none
   probe:
     type: api-models
-    endpoint: https://crowllm.com/v1/models
+    endpoint: api.base_url/models
     keywords: []
     free_marker: ''
     require_zero_price: true
@@ -13158,7 +13136,7 @@ entries:
     including cached input, share the daily account quota across all API keys. Calls
     stop when the quota is spent. The promotion has no paid overage.
   quotas:
-  - amount: 100000000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: account
@@ -13167,7 +13145,7 @@ entries:
     model_ids:
     - qiniu/conatus-free
     reviewed_on: '2026-11-30'
-  - amount: 1000000000.0
+  - amount_from_quote: true
     unit: tokens
     period: day
     scope: account
@@ -13190,8 +13168,7 @@ entries:
     - qiniu/conatus-free
     model_access:
       qiniu/conatus-free:
-        source: https://www.qiniu.com/ai/free-models/conatus-2026
-        until: '2026-12-31T23:59:00+08:00'
+        until_time_quote: 本期活动于 2026 年 12 月 31 日 23:59（北京时间）结束
     no_family_ids:
     - qiniu/conatus-free
     note: Conatus is an anonymous blend of models. Use its exact public API ID.
@@ -13209,7 +13186,7 @@ entries:
     - 届时停止调用服务
     free_marker: ''
     require_zero_price: false
-    catalog: https://api.qnaigc.com/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-11-30'
   last_verified: '2026-12-17'
@@ -13261,7 +13238,7 @@ entries:
     - New accounts receive a one-time
     free_marker: ''
     require_zero_price: false
-    catalog: https://uncensoredlabs.dev/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-12-04'
   last_verified: '2026-12-17'
@@ -13479,7 +13456,7 @@ entries:
     - claim daily free tokens
     free_marker: ''
     require_zero_price: false
-    catalog: https://api.aethercomputee.com/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-12-07'
   last_verified: '2026-12-17'
@@ -13607,7 +13584,7 @@ entries:
     - No payment details needed.
     free_marker: ''
     require_zero_price: false
-    catalog: https://inference.freepi.ai/v1/models
+    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-12-14'
   last_verified: '2026-12-14'
@@ -13690,3 +13667,87 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 44
+- id: vaaya
+  name: Vaaya
+  category: aggregator
+  url: https://vaaya.ai/free-llm-api
+  source_urls:
+  - https://vaaya.ai/free-llm-api
+  - https://vaaya.ai/terms
+  - https://vaaya.ai/privacy
+  - https://raw.githubusercontent.com/vaaya-ai/free-llm-api-examples/main/README.md
+  card_required: false
+  offering: OpenAI-compatible chat with a shared daily allowance for open models
+  limits: Connect a GitHub account at least 90 days old for a key without payment.
+    Each GitHub account can activate Free once. For a newer account, pay ₹99 by UPI
+    or $1 by card. The payment becomes prepaid credit. The daily allowance covers
+    all free chat models. At the cap, free calls return HTTP 429 until reset. Paid
+    models use separate credit. Vaaya logs metadata and a short, redacted prefix of
+    the first message. For accounts flagged for abuse it can retain full requests
+    for 7 days.
+  quotas:
+  - amount_from_quote: true
+    unit: tokens
+    period: day
+    scope: account
+    reset: Resets at midnight IST
+    source: https://vaaya.ai/free-llm-api
+    quote: 200,000 tokens a day
+  - amount_from_quote: true
+    unit: requests
+    period: minute
+    scope: account
+    source: https://vaaya.ai/free-llm-api
+    quote: 30 requests a minute per account
+  free_part: models
+  models: []
+  api:
+    base_url: https://vaaya.ai/api/llm/v1
+    key_url: https://vaaya.ai/free-llm-api/key
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - openai/gpt-oss-120b:free
+    - deepseek/deepseek-v4-flash:free
+    - google/gemma-4-26b-a4b-it:free
+    - openai/gpt-oss-20b:free
+    model_limits:
+    - context_tokens:
+        openai/gpt-oss-120b:free: 131072
+        deepseek/deepseek-v4-flash:free: 1048576
+        google/gemma-4-26b-a4b-it:free: 262144
+        openai/gpt-oss-20b:free: 131072
+      output_tokens: 8192
+      source: https://raw.githubusercontent.com/vaaya-ai/free-llm-api-examples/main/opencode/opencode.json
+      read: opencode-config
+      source_provider: vaaya
+    ignored_ids:
+    - vaaya/free
+    - hexgrad/kokoro-82m:free
+    - openai/whisper-large-v3-turbo:free
+    - qwen/qwen3-embedding-8b:free
+    note: Use Chat Completions and keep the `:free` suffix. Unsuffixed IDs can spend
+      prepaid credit on the same key.
+  data_use:
+    trains: 'no'
+    quote: Prompts are never used to train models, and the company that runs the free
+      models does not keep them.
+    url: https://vaaya.ai/free-llm-api
+  border:
+    left_out: [CN]
+    'on': '2026-12-19'
+    source: https://vaaya.ai/terms
+    quote: Free models are not available in mainland China
+    read: quote
+  probe:
+    type: api-models
+    endpoint: api.base_url/models
+    keywords: []
+    free_marker: :free
+    require_zero_price: true
+    machinery_keywords: []
+  first_seen: '2026-12-19'
+  last_verified: '2026-12-19'
+  probe_failures: 0
+  provisional: true
+  rank: 55

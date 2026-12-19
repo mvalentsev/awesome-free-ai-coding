@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Aion Labs free tier: limits, free models, verified 2026-12-17'
-description: OpenAI-compatible text-model API with a daily credit allowance on its $0 Free tier. New accounts activate Free API and browser chat access by verifying a payment card without a charge. Any credit top-up also activates the account. Aion says “Accounts created before verification became mandatory…
+description: OpenAI-compatible text generation with a daily token allowance shared across the API and browser chat. New accounts activate Free by verifying a card without a charge. One card can activate one account. Aion says “Accounts created before verification became mandatory keep working without a card”…
 permalink: /providers/aion-labs/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-19
 crumb: Aion Labs
 ---
 
@@ -15,7 +15,7 @@ crumb: Aion Labs
 
 ## What you get
 
-OpenAI-compatible text-model API with a daily credit allowance on its $0 Free tier
+OpenAI-compatible text generation with a daily token allowance shared across the API and browser chat
 
 ## Free models
 
@@ -23,13 +23,13 @@ The free offer is a budget for model usage across the catalog. See Limits for it
 
 ## Limits, in the vendor's words
 
-Daily credits allowance: amount not published; 15 requests/minute; 20,000 tokens/minute; 20,000 tokens/day per account
+15 requests/minute; 20,000 tokens/minute; 20,000 tokens/day per account
 
-New accounts activate Free API and browser chat access by verifying a payment card without a charge. Any credit top-up also activates the account. Aion says “Accounts created before verification became mandatory keep working without a card”. Verification is optional for those accounts. The credit reset time and timezone are unpublished. Request and token ceilings apply separately from the credit balance; completions are billed at each model's price. API requests require an account and a key. The Terms call free use before purchase a courtesy that may be changed or withdrawn. Deleting a Free account within its first 30 days leaves signup IP, hashed email, email domain and signup date retained for the rest of that period to prevent allowance abuse.
+New accounts activate Free by verifying a card without a charge. One card can activate one account. Aion says “Accounts created before verification became mandatory keep working without a card”. At the daily limit, wait for renewal or switch to prepaid billing. A first top-up also activates the account and switches it to metered use without the daily cap. Aion logs request metadata including IP addresses and token counts.
 
 ## Where it is offered
 
-The vendor names no country it keeps the offer from ([source](https://www.aionlabs.ai/terms/), read 2026-10-10).
+The vendor names no country it keeps the offer from ([source](https://www.aionlabs.ai/terms/), read 2026-12-19).
 
 ## What happens to what you send
 
@@ -53,7 +53,7 @@ curl -s https://api.aionlabs.ai/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://www.aionlabs.ai/pricing/>, anchored on `A daily credit allowance to try agent jobs, the API, and browser chat`, `A payment card is verified to activate it`; ids checked in <https://api.aionlabs.ai/v1/models>
+- Probe: the page at <https://www.aionlabs.ai/pricing/>, anchored on `Try the API and browser chat with 20,000 tokens a day. We verify your card without charging it`, `Your first top-up moves you to prepaid billing`; ids checked in <https://api.aionlabs.ai/v1/models>
 - Source: <https://www.aionlabs.ai/pricing/>
 - Source: <https://www.aionlabs.ai/docs/>
 - Source: <https://www.aionlabs.ai/docs/quickstart/>

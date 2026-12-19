@@ -464,6 +464,20 @@ class ModelCards(BaseModel):
         return self.url_prefix + quote(model_id, safe="")
 
 
+API_MODELS_PATH = "/models"
+API_CATALOG_REFERENCE = "api.base_url" + API_MODELS_PATH
+
+
+def api_catalog_url(base: str | None) -> str | None:
+    if isinstance(base, str) and valid_source_url(base) and "?" not in base and "#" not in base:
+        return base.rstrip("/") + API_MODELS_PATH
+    return None
+
+
+def catalog_field(kind: ProbeType | str) -> str:
+    return "endpoint" if kind == ProbeType.API_MODELS else "catalog"
+
+
 class Probe(BaseModel):
     type: ProbeType
     endpoint: str
@@ -1485,6 +1499,23 @@ class ApiInfo(BaseModel):
     # lane answers again.
     notice: Notice | None = None
 
+    @field_validator("model_limits", mode="before")
+    @classmethod
+    def _expand_shared_limits(cls, value):
+        if not isinstance(value, list):
+            return value
+        if not value:
+            raise ValueError("model_limits needs at least one group")
+        limits = {}
+        for group in value:
+            if not isinstance(group, dict) or not isinstance(contexts := group.get("context_tokens"), dict) or not contexts:
+                raise ValueError("a model_limits group needs context_tokens by ID")
+            for mid, context in contexts.items():
+                if mid in limits:
+                    raise ValueError(f"duplicate model_limits for {mid}")
+                limits[mid] = {**group, "context_tokens": context}
+        return limits
+
     @model_validator(mode="before")
     @classmethod
     def _codex_inherits_the_chat_base(cls, data):
@@ -1943,6 +1974,10 @@ def quoted_time_deadline(quote: str) -> datetime | None:
     text = " ".join(quote.split())
     if "…" in text or "..." in text:
         return None
+    beijing = re.fullmatch(r"本期活动于 ?([0-9]{4}) ?年 ?([0-9]{1,2}) ?月 ?([0-9]{1,2}) ?日 "
+                           r"([0-9]{2}):([0-9]{2})（北京时间）结束", text)
+    if beijing:
+        return datetime(*map(int, beijing.groups()), tzinfo=timezone(timedelta(hours=8)))
     clock = re.search(r"(?: at |,? )([0-9]{2}):([0-9]{2}) (?:\(([A-Z]+)\)|([A-Z]+))[.!]?$", text)
     if clock:
         day_text = text[:clock.start()]
@@ -2191,37 +2226,33 @@ class Entry(BaseModel):
         bound = {family: {**condition, "source": probe.endpoint} for family, condition in inherited.items()}
         return {**data, "probe": probe, "model_access": access | bound}
 
-    @model_validator(mode="before")
     @classmethod
     def _inherited_callable_deadline_sources(cls, data):
-        if not isinstance(data, dict) or 'probe' not in data:
+        if not isinstance(data, dict) or "probe" not in data:
             return data
-        for field in ('api', 'client_lane'):
+        for field in ("api", "client_lane"):
             lane = data.get(field)
-            if not isinstance(lane, dict) or not isinstance(access := lane.get('model_access'), dict):
+            if not isinstance(lane, dict) or not isinstance(access := lane.get("model_access"), dict):
                 continue
-            bindings = lane.get('model_bindings') or {}
             bound = {}
             for mid, condition in access.items():
-                if not isinstance(condition, dict) or 'source' in condition:
+                if not isinstance(condition, dict) or "source" in condition:
                     continue
-                binding = bindings.get(mid)
-                if condition.get('until_time_quote') and isinstance(binding, dict) and binding.get('source'):
-                    bound[mid] = {**condition, 'source': binding['source']}
+                timed = condition.get("until_time_quote")
+                if not (timed or condition.get("until_date_quote")):
+                    continue
+                binding = (lane.get("model_bindings") or {}).get(mid)
+                if timed and isinstance(binding, dict) and binding.get("source"):
+                    source = binding["source"]
+                elif mid in lane.get("model_ids", []):
+                    source = Probe.model_validate(data["probe"]).evidence_source("page")
+                    if not source:
+                        raise ValueError("a quoted deadline needs an explicit source or a directly probed page")
+                else:
+                    continue
+                bound[mid] = {**condition, "source": source}
             if bound:
-                access = access | bound
-                lane = {**lane, 'model_access': access}
-                data = {**data, field: lane}
-            to_bind = {mid: condition for mid, condition in access.items()
-                       if mid in lane.get('model_ids', []) and isinstance(condition, dict)
-                       and condition.get('until_date_quote') and 'source' not in condition}
-            if not to_bind:
-                continue
-            probe = Probe.model_validate(data['probe'])
-            if probe.type is not ProbeType.PAGE_KEYWORDS or probe.follow:
-                raise ValueError('a quoted deadline needs an explicit source or a directly probed page')
-            bound = {mid: {**condition, 'source': probe.endpoint} for mid, condition in to_bind.items()}
-            data = {**data, 'probe': probe, field: {**lane, 'model_access': access | bound}}
+                data = {**data, field: {**lane, "model_access": access | bound}}
         return data
 
     @model_validator(mode="before")
@@ -2265,7 +2296,6 @@ class Entry(BaseModel):
             data = {**data, field: {**lane, "free_since": dates}}
         return data
 
-    @model_validator(mode="before")
     @classmethod
     def _inherited_binding_sources(cls, data):
         if not isinstance(data, dict) or "probe" not in data:
@@ -2288,7 +2318,6 @@ class Entry(BaseModel):
                 data = {**data, "probe": probe, field: {**lane, "model_bindings": bindings | bound}}
         return data
 
-    @model_validator(mode="before")
     @classmethod
     def _inherited_remaining_free_probe(cls, data):
         if not isinstance(data, dict) or not isinstance(probe := data.get("probe"), dict):
@@ -2301,6 +2330,35 @@ class Entry(BaseModel):
             return data
         return {**data, "probe": continuing.offer_probe(probe.get("catalog")),
                 "limits": data.get("limits", continuing.limits_text)}
+
+    @classmethod
+    def expand_api_catalog(cls, data):
+        # Resolve this before any validator inherits a source from the probe.
+        if not isinstance(data, dict) or not isinstance(probe := data.get("probe"), dict):
+            return data
+        field = catalog_field(probe.get("type"))
+        sources = data.get("source_urls") or []
+        if probe.get(field) != API_CATALOG_REFERENCE:
+            if API_CATALOG_REFERENCE in sources or probe.get("endpoint") == API_CATALOG_REFERENCE:
+                raise ValueError(f"{API_CATALOG_REFERENCE} needs a matching catalog probe")
+            return data
+        api = data.get("api")
+        base = api.get("base_url") if isinstance(api, dict) else getattr(api, "base_url", None)
+        if not (url := api_catalog_url(base)):
+            raise ValueError(f"{API_CATALOG_REFERENCE} needs an HTTPS API base without a query or fragment")
+        resolved = {**data, "probe": {**probe, field: url}}
+        if API_CATALOG_REFERENCE in sources:
+            resolved["source_urls"] = [url if s == API_CATALOG_REFERENCE else s for s in sources]
+        return resolved
+
+    @model_validator(mode="before")
+    @classmethod
+    def resolve_lane_sources(cls, data):
+        """Use the same source precedence for today's rows and the historical age check."""
+        data = cls.expand_api_catalog(data)
+        data = cls._inherited_remaining_free_probe(data)
+        data = cls._inherited_binding_sources(data)
+        return cls._inherited_callable_deadline_sources(data)
 
     @model_validator(mode="after")
     def _quota_catalog_is_bound_to_the_lane(self) -> Entry:
@@ -3166,6 +3224,9 @@ def _row_payload(e: Entry) -> dict:
             row["probe"]["catalog"] = e.probe.catalog
         if e.limits == e.remaining_free.limits_text:
             row.pop("limits")
+    if e.api and e.probe.model_catalog and e.probe.model_catalog == api_catalog_url(e.api.base_url):
+        row["probe"][catalog_field(e.probe.type)] = API_CATALOG_REFERENCE
+        row["source_urls"] = [API_CATALOG_REFERENCE if u == e.probe.model_catalog else u for u in e.source_urls]
     for i, quota in enumerate(e.quotas):
         quota_payload = row["quotas"][i]
         if quota.amount_from_quote:
@@ -3184,9 +3245,18 @@ def _row_payload(e: Entry) -> dict:
         if family not in e.expired_models and condition.source == e.probe.endpoint:
             del row["model_access"][family]["source"]
     if e.api and e.api.model_limits:
-        for mid, limits in e.api.model_limits.items():
-            if limits.read == "catalog":
-                row["api"]["model_limits"][mid].pop("source", None)
+        limits = row["api"]["model_limits"]
+        for mid, cap in e.api.model_limits.items():
+            if cap.read == "catalog":
+                limits[mid].pop("source", None)
+
+        def shared_cap(mid):
+            return {k: v for k, v in limits[mid].items() if k != "context_tokens"}
+
+        groups = [{"context_tokens": {mid: limits[mid]["context_tokens"] for mid in ids}, **shared}
+                  for shared, ids in groupby(limits, shared_cap)]
+        if len(groups) < len(limits):
+            row["api"]["model_limits"] = groups
     if lane := e.api or e.client_lane:
         field = "api" if e.api else "client_lane"
         if lane.free_since:
@@ -3199,15 +3269,16 @@ def _row_payload(e: Entry) -> dict:
                     saved["source"] = source
                 dates.append(saved)
             row[field]["free_since"] = dates
-        if e.probe.type is ProbeType.PAGE_KEYWORDS and not e.probe.follow:
-            for mid, access in lane.model_access.items():
-                if mid in lane.model_ids and access.until_date_quote and access.source == e.probe.endpoint:
-                    del row[field]['model_access'][mid]['source']
+        page = e.probe.evidence_source("page")
+        for mid, access in lane.model_access.items():
+            inherited = page if mid in lane.model_ids else None
+            if access.until_time_quote and (binding := lane.model_bindings.get(mid)):
+                inherited = binding.source
+            if (access.until_date_quote or access.until_time_quote) and access.source == inherited:
+                del row[field]["model_access"][mid]["source"]
         for mid, binding in lane.model_bindings.items():
             if binding.source == e.probe.evidence_source(binding.read):
                 del row[field]["model_bindings"][mid]["source"]
-            if (access := lane.model_access.get(mid)) and access.until_time_quote and access.source == binding.source:
-                del row[field]['model_access'][mid]['source']
     if e.page_catalog:
         if e.models != e.page_catalog.published() or e.newcomers != e.page_catalog.waiting():
             raise ValueError("page_catalog derived models/newcomers diverged before saving")

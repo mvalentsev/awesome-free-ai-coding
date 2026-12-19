@@ -563,6 +563,34 @@ model_list:
     api_base: https://ai-gateway.vercel.sh/v1
     api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
     use_chat_completions_api: true
+- model_name: vaaya/openai/gpt-oss-120b:free
+  litellm_params:
+    model: openai/openai/gpt-oss-120b:free
+    api_base: https://vaaya.ai/api/llm/v1
+    api_key: os.environ/VAAYA_API_KEY
+    use_chat_completions_api: true
+    max_tokens: 8192
+- model_name: vaaya/deepseek/deepseek-v4-flash:free
+  litellm_params:
+    model: openai/deepseek/deepseek-v4-flash:free
+    api_base: https://vaaya.ai/api/llm/v1
+    api_key: os.environ/VAAYA_API_KEY
+    use_chat_completions_api: true
+    max_tokens: 8192
+- model_name: vaaya/google/gemma-4-26b-a4b-it:free
+  litellm_params:
+    model: openai/google/gemma-4-26b-a4b-it:free
+    api_base: https://vaaya.ai/api/llm/v1
+    api_key: os.environ/VAAYA_API_KEY
+    use_chat_completions_api: true
+    max_tokens: 8192
+- model_name: vaaya/openai/gpt-oss-20b:free
+  litellm_params:
+    model: openai/openai/gpt-oss-20b:free
+    api_base: https://vaaya.ai/api/llm/v1
+    api_key: os.environ/VAAYA_API_KEY
+    use_chat_completions_api: true
+    max_tokens: 8192
 - model_name: alibaba-model-studio/qwen3.8-max
   litellm_params:
     model: openai/qwen3.8-max

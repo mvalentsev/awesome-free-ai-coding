@@ -187,7 +187,8 @@
       "AetherComputee",
       "MySpec",
       "Freepi",
-      "ScoutCode"
+      "ScoutCode",
+      "Vaaya"
     ],
     "sections": [
       {
@@ -15964,25 +15965,16 @@
         "https://www.aionlabs.ai/privacy/"
       ],
       "card_required": true,
-      "offering": "OpenAI-compatible text-model API with a daily credit allowance on its $0 Free tier",
-      "limits": "Daily credits allowance: amount not published; 15 requests/minute; 20,000 tokens/minute; 20,000 tokens/day per account\n\nNew accounts activate Free API and browser chat access by verifying a payment card without a charge. Any credit top-up also activates the account. Aion says “Accounts created before verification became mandatory keep working without a card”. Verification is optional for those accounts. The credit reset time and timezone are unpublished. Request and token ceilings apply separately from the credit balance; completions are billed at each model's price. API requests require an account and a key. The Terms call free use before purchase a courtesy that may be changed or withdrawn. Deleting a Free account within its first 30 days leaves signup IP, hashed email, email domain and signup date retained for the rest of that period to prevent allowance abuse.",
+      "offering": "OpenAI-compatible text generation with a daily token allowance shared across the API and browser chat",
+      "limits": "15 requests/minute; 20,000 tokens/minute; 20,000 tokens/day per account\n\nNew accounts activate Free by verifying a card without a charge. One card can activate one account. Aion says “Accounts created before verification became mandatory keep working without a card”. At the daily limit, wait for renewal or switch to prepaid billing. A first top-up also activates the account and switches it to metered use without the daily cap. Aion logs request metadata including IP addresses and token counts.",
       "quotas": [
-        {
-          "unit": "credits",
-          "period": "day",
-          "scope": "account",
-          "source": "https://www.aionlabs.ai/pricing/",
-          "quote": "A daily credit allowance to try agent jobs, the API, and browser chat.",
-          "reviewed_on": "2026-12-06",
-          "amount": null
-        },
         {
           "amount": 15.0,
           "unit": "requests",
           "period": "minute",
           "scope": "account",
           "source": "https://www.aionlabs.ai/docs/rate-limits/",
-          "quote": "Free 15",
+          "quote": "Tier Requests Per Minute",
           "read": "table",
           "table": {
             "headers": [
@@ -15995,7 +15987,7 @@
             ],
             "row_column": 0,
             "where": {},
-            "cell_part": "",
+            "cell_part": "15",
             "active_tab": "",
             "active_class": ""
           }
@@ -16006,7 +15998,7 @@
           "period": "minute",
           "scope": "account",
           "source": "https://www.aionlabs.ai/docs/rate-limits/",
-          "quote": "Free 20,000 20,000",
+          "quote": "Tier Tokens Per Minute Daily Token Limit",
           "read": "table",
           "table": {
             "headers": [
@@ -16020,7 +16012,7 @@
             ],
             "row_column": 0,
             "where": {},
-            "cell_part": "",
+            "cell_part": "20,000",
             "active_tab": "",
             "active_class": ""
           }
@@ -16031,7 +16023,7 @@
           "period": "day",
           "scope": "account",
           "source": "https://www.aionlabs.ai/docs/rate-limits/",
-          "quote": "Free 20,000 20,000",
+          "quote": "Tier Tokens Per Minute Daily Token Limit",
           "read": "table",
           "table": {
             "headers": [
@@ -16045,7 +16037,7 @@
             ],
             "row_column": 0,
             "where": {},
-            "cell_part": "",
+            "cell_part": "20,000",
             "active_tab": "",
             "active_class": ""
           }
@@ -16075,7 +16067,7 @@
       },
       "border": {
         "left_out": [],
-        "on": "2026-10-10",
+        "on": "2026-12-19",
         "source": "https://www.aionlabs.ai/terms/",
         "quote": "",
         "read": "page",
@@ -16087,8 +16079,8 @@
         "type": "page-keywords",
         "endpoint": "https://www.aionlabs.ai/pricing/",
         "keywords": [
-          "A daily credit allowance to try agent jobs, the API, and browser chat",
-          "A payment card is verified to activate it"
+          "Try the API and browser chat with 20,000 tokens a day. We verify your card without charging it",
+          "Your first top-up moves you to prepaid billing"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -16113,8 +16105,8 @@
           "aion-labs/aion-2.0",
           "aion-labs/aion-rp-llama-3.1-8b"
         ],
-        "what": "OpenAI-compatible text-model API with a daily credit allowance on its $0 Free tier",
-        "limits": "Daily credits allowance: amount not published; 15 requests/minute; 20,000 tokens/minute; 20,000 tokens/day per account\n\nNew accounts activate Free API and browser chat access by verifying a payment card without a charge. Any credit top-up also activates the account. Aion says “Accounts created before verification became mandatory keep working without a card”. Verification is optional for those accounts. The credit reset time and timezone are unpublished. Request and token ceilings apply separately from the credit balance; completions are billed at each model's price. API requests require an account and a key. The Terms call free use before purchase a courtesy that may be changed or withdrawn. Deleting a Free account within its first 30 days leaves signup IP, hashed email, email domain and signup date retained for the rest of that period to prevent allowance abuse.",
+        "what": "OpenAI-compatible text generation with a daily token allowance shared across the API and browser chat",
+        "limits": "15 requests/minute; 20,000 tokens/minute; 20,000 tokens/day per account\n\nNew accounts activate Free by verifying a card without a charge. One card can activate one account. Aion says “Accounts created before verification became mandatory keep working without a card”. At the daily limit, wait for renewal or switch to prepaid billing. A first top-up also activates the account and switches it to metered use without the daily cap. Aion logs request metadata including IP addresses and token counts.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -21433,7 +21425,8 @@
         "model_access": {
           "qiniu/conatus-free": {
             "source": "https://www.qiniu.com/ai/free-models/conatus-2026",
-            "until": "2026-12-31T23:59:00+08:00"
+            "until": "2026-12-31T23:59:00+08:00",
+            "until_time_quote": "本期活动于 2026 年 12 月 31 日 23:59（北京时间）结束"
           }
         },
         "no_family_ids": [
@@ -22229,6 +22222,143 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/scoutcode/"
+    },
+    {
+      "id": "vaaya",
+      "name": "Vaaya",
+      "category": "aggregator",
+      "url": "https://vaaya.ai/free-llm-api",
+      "source_urls": [
+        "https://vaaya.ai/free-llm-api",
+        "https://vaaya.ai/terms",
+        "https://vaaya.ai/privacy",
+        "https://raw.githubusercontent.com/vaaya-ai/free-llm-api-examples/main/README.md"
+      ],
+      "card_required": false,
+      "offering": "OpenAI-compatible chat with a shared daily allowance for open models",
+      "limits": "200,000 tokens/day per account. Resets at midnight IST\n\n30 requests/minute per account\n\nConnect a GitHub account at least 90 days old for a key without payment. Each GitHub account can activate Free once. For a newer account, pay ₹99 by UPI or $1 by card. The payment becomes prepaid credit. The daily allowance covers all free chat models. At the cap, free calls return HTTP 429 until reset. Paid models use separate credit. Vaaya logs metadata and a short, redacted prefix of the first message. For accounts flagged for abuse it can retain full requests for 7 days.",
+      "quotas": [
+        {
+          "amount": 200000.0,
+          "unit": "tokens",
+          "period": "day",
+          "scope": "account",
+          "reset": "Resets at midnight IST",
+          "source": "https://vaaya.ai/free-llm-api",
+          "quote": "200,000 tokens a day"
+        },
+        {
+          "amount": 30.0,
+          "unit": "requests",
+          "period": "minute",
+          "scope": "account",
+          "source": "https://vaaya.ai/free-llm-api",
+          "quote": "30 requests a minute per account"
+        }
+      ],
+      "free_part": "models",
+      "models": [],
+      "api": {
+        "base_url": "https://vaaya.ai/api/llm/v1",
+        "key_url": "https://vaaya.ai/free-llm-api/key",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "openai/gpt-oss-120b:free",
+          "deepseek/deepseek-v4-flash:free",
+          "google/gemma-4-26b-a4b-it:free",
+          "openai/gpt-oss-20b:free"
+        ],
+        "model_limits": {
+          "openai/gpt-oss-120b:free": {
+            "context_tokens": 131072,
+            "output_tokens": 8192,
+            "source": "https://raw.githubusercontent.com/vaaya-ai/free-llm-api-examples/main/opencode/opencode.json",
+            "read": "opencode-config",
+            "source_provider": "vaaya"
+          },
+          "deepseek/deepseek-v4-flash:free": {
+            "context_tokens": 1048576,
+            "output_tokens": 8192,
+            "source": "https://raw.githubusercontent.com/vaaya-ai/free-llm-api-examples/main/opencode/opencode.json",
+            "read": "opencode-config",
+            "source_provider": "vaaya"
+          },
+          "google/gemma-4-26b-a4b-it:free": {
+            "context_tokens": 262144,
+            "output_tokens": 8192,
+            "source": "https://raw.githubusercontent.com/vaaya-ai/free-llm-api-examples/main/opencode/opencode.json",
+            "read": "opencode-config",
+            "source_provider": "vaaya"
+          },
+          "openai/gpt-oss-20b:free": {
+            "context_tokens": 131072,
+            "output_tokens": 8192,
+            "source": "https://raw.githubusercontent.com/vaaya-ai/free-llm-api-examples/main/opencode/opencode.json",
+            "read": "opencode-config",
+            "source_provider": "vaaya"
+          }
+        },
+        "ignored_ids": [
+          "vaaya/free",
+          "hexgrad/kokoro-82m:free",
+          "openai/whisper-large-v3-turbo:free",
+          "qwen/qwen3-embedding-8b:free"
+        ],
+        "note": "Use Chat Completions and keep the `:free` suffix. Unsuffixed IDs can spend prepaid credit on the same key."
+      },
+      "data_use": {
+        "trains": "no",
+        "quote": "Prompts are never used to train models, and the company that runs the free models does not keep them.",
+        "url": "https://vaaya.ai/free-llm-api"
+      },
+      "border": {
+        "left_out": [
+          "CN"
+        ],
+        "on": "2026-12-19",
+        "source": "https://vaaya.ai/terms",
+        "quote": "Free models are not available in mainland China",
+        "read": "quote",
+        "also_named": []
+      },
+      "probe": {
+        "type": "api-models",
+        "endpoint": "https://vaaya.ai/api/llm/v1/models",
+        "keywords": [],
+        "free_marker": ":free",
+        "require_zero_price": true,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-19",
+      "last_verified": "2026-12-19",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 55,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "Vaaya",
+        "models": [],
+        "ids": [
+          "openai/gpt-oss-120b:free",
+          "deepseek/deepseek-v4-flash:free",
+          "google/gemma-4-26b-a4b-it:free",
+          "openai/gpt-oss-20b:free"
+        ],
+        "what": "OpenAI-compatible chat with a shared daily allowance for open models",
+        "limits": "200,000 tokens/day per account. Resets at midnight IST\n\n30 requests/minute per account\n\nConnect a GitHub account at least 90 days old for a key without payment. Each GitHub account can activate Free once. For a newer account, pay ₹99 by UPI or $1 by card. The payment becomes prepaid credit. The daily allowance covers all free chat models. At the cap, free calls return HTTP 429 until reset. Paid models use separate credit. Vaaya logs metadata and a short, redacted prefix of the first message. For accounts flagged for abuse it can retain full requests for 7 days.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "aggregator"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/vaaya/"
     }
   ],
   "countries": [
@@ -23246,6 +23376,7 @@
       "cloudflare-workers-ai",
       "llmtr",
       "vercel-ai-gateway",
+      "vaaya",
       "alibaba-model-studio",
       "bazaarlink",
       "inferbase",
@@ -23325,6 +23456,7 @@
       "cloudflare-workers-ai",
       "llmtr",
       "vercel-ai-gateway",
+      "vaaya",
       "alibaba-model-studio",
       "bazaarlink",
       "inferbase",
@@ -23429,6 +23561,7 @@
       "cloudflare-workers-ai",
       "llmtr",
       "vercel-ai-gateway",
+      "vaaya",
       "alibaba-model-studio",
       "bazaarlink",
       "inferbase",
@@ -24815,6 +24948,16 @@
       "checked_on": "2026-11-30",
       "reason": "100milionseek documents a recurring no-card allowance for deepseek-v4.1-flash-free. Its public status reports one upstream key and leaves the model provider unnamed. The linked devseek service offers a separate pool that licenses prompt and response data. The source of inference for the free pool remains unconfirmed. Sources: https://100milionseek.top/docs, https://100milionseek.top/api/status and https://devseek.space/docs.",
       "reopen_if": "The operator documents its inference deployment or names a provider permitted to serve the free pool through this gateway. Recheck the model, allowance and onboarding on that pool's own sources.",
+      "current": true
+    },
+    {
+      "domains": [
+        "anyrouter.top"
+      ],
+      "name": "AnyRouter",
+      "checked_on": "2026-12-19",
+      "reason": "The operator describes a Claude Code relay at https://docs.anyrouter.top/ and advertises a limited signup bonus and rewards for invitations. The guide identifies no authorized upstream and gives no terms for the daily check-in credits reported by users. The registration page at https://anyrouter.top/register returned a browser challenge.",
+      "reopen_if": "The operator documents the source of model access and its authorization to provide it, with current enrollment and credit terms for the API.",
       "current": true
     },
     {

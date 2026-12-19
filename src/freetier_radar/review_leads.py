@@ -13,7 +13,7 @@ import yaml
 from markdown_it import MarkdownIt
 
 from . import git
-from .models import Source, Watched, is_covered, is_source_current, is_watch_current, site_of
+from .models import Entry, Source, Watched, is_covered, is_source_current, is_watch_current, site_of
 from .source_urls import source_url_key, valid_source_url
 
 _ASSET = re.compile(r'\.(?:png|jpe?g|gif|webp|svg|ico|woff2?|ttf|css|js|mjs|mp[34]|zip|gz)$', re.I)
@@ -169,6 +169,7 @@ def answered_sites(repo: Path, sha: str, today: date) -> set[str]:
             for row in value.get('entries', []) if isinstance(value, dict) else []:
                 if row.get('delisted'):
                     continue
+                row = Entry.expand_api_catalog(row)
                 urls = [row['url'], *row.get('source_urls', [])]
                 if row.get('api'):
                     urls.append(row['api']['base_url'])

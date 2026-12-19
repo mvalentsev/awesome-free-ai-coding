@@ -90,6 +90,21 @@ def test_age_restarts_when_the_advertised_lane_ends_or_changes(tmp_path):
     }
 
 
+def test_gap_after_a_quoted_cutoff_restarts_age_even_without_a_separate_until(tmp_path):
+    _git(tmp_path, "init", "-q")
+    access = {"day": {"until_date_quote": "Free until Aug 19, 2026 (UTC)"},
+              "time": {"until_time_quote": "Free until 20 August 2026, 11:59 UTC"},
+              "continuous": {"until_time_quote": "Free until 20 August 2026, 12:00 UTC"}}
+    ids = list(access)
+    _commit(tmp_path, {"gw": ids}, "2026-08-01", row_fields={"gw": {
+        "probe": {"type": "page-keywords", "endpoint": "https://x.ai/pricing"},
+        "api": {"model_ids": ids, "model_access": access}}})
+    _commit(tmp_path, {"gw": ids}, "2026-08-20")
+    assert arrivals(tmp_path) == {("gw", "day"): date(2026, 8, 20),
+                                  ("gw", "time"): date(2026, 8, 20),
+                                  ("gw", "continuous"): date(2026, 8, 1)}
+
+
 def test_merge_dates_only_the_free_models_that_reach_the_registry(tmp_path):
     _git(tmp_path, "init", "-q", "-b", "main")
     _commit(tmp_path, {"gw": ["continuous"]}, "2026-08-01")

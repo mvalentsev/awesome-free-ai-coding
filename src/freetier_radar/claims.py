@@ -482,6 +482,23 @@ def _catalog_observation_group(root: Path) -> tuple[str, ...]:
     return ('ids', 'inherits') if dates == direct == expected else ()
 
 
+def _standard_catalog(root: Path) -> tuple[str, ...]:
+    from .models import API_CATALOG_REFERENCE
+    raw = {"api": {"base_url": "https://example.org/api/v1/"}, "source_urls": [API_CATALOG_REFERENCE],
+           "probe": {"type": "page-keywords", "catalog": API_CATALOG_REFERENCE}}
+    resolved = Entry.resolve_lane_sources(raw)
+    catalog = resolved["probe"]["catalog"]
+    return (API_CATALOG_REFERENCE,) if (catalog == "https://example.org/api/v1/models"
+                                        and resolved["source_urls"] == [catalog]) else ()
+
+
+def _shared_output_cap(root: Path) -> tuple[str, ...]:
+    api = ApiInfo.model_validate({"model_ids": ["one", "two"], "model_limits": [
+        {"context_tokens": {"one": 64, "two": 128}, "output_tokens": 32}]})
+    pairs = [(m.context_tokens, m.output_tokens) for m in api.model_limits.values()]
+    return ("context_tokens", "output_tokens") if pairs == [(64, 32), (128, 32)] else ()
+
+
 def _catalog_names(root: Path) -> tuple[str, ...]:
     source = 'https://vendor.example/models'
     probe = Probe(type='page-keywords', endpoint='https://vendor.example', keywords=['Free'],
@@ -758,6 +775,16 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
               "until_time_quote": "This API will shut down on 10/6/2026 at 1:00 AM PDT (08:00 UTC).",
           }).until.isoformat() == "2026-10-06T08:00:00+00:00" else (),
           "models.quoted_shutdown_time; matched and contradictory clocks in tests/test_free_access.py"),
+    Claim("CONTRIBUTING.md", r'For a (Beijing) time cutoff, quote the entire end clause',
+          lambda root: ("Beijing",) if FreeAccess.model_validate({
+              "source": "https://example.org/end",
+              "until_time_quote": "本期活动于 2026 年 8 月 20 日 11:15（北京时间）结束",
+          }).ends_at.isoformat() == "2026-08-20T11:15:00+08:00" else (),
+          "models.quoted_time_deadline, bars.arrivals and the expiry and renewal tests"),
+    Claim("CONTRIBUTING.md", r'Use `(api\.base_url/models)` for a standard catalog', _standard_catalog,
+          "models.Entry and the catalog round trip in tests/test_models.py"),
+    Claim("CONTRIBUTING.md", r'Give each group a `(context_tokens)` map keyed by ID and\s+one `(output_tokens)`',
+          _shared_output_cap, "models.ApiInfo and the shared limit round trip in tests/test_models.py"),
     Claim("CONTRIBUTING.md", r"For a minimum account balance, use `(minimum_balance_usd)` with a `(balance_quote)`",
           lambda root: tuple(key for key in FreeAccess.model_fields
                              if key in ('minimum_balance_usd', 'balance_quote')),

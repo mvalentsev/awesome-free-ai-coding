@@ -57,9 +57,13 @@ def _published_lanes(rows: list, through: datetime) -> dict[tuple[str, str], str
         field = "api" if row.get("api") is not None else "client_lane"
         lane = row.get(field) or {}
         conditions = lane.get("model_access") or {}
+        if any("source" not in access for access in conditions.values()):
+            # Historical rows need only their deadline inputs, not today's full schema.
+            conditions = Entry.resolve_lane_sources(row)[field]["model_access"]
         for model_id in lane.get("model_ids") or []:
             access = conditions.get(model_id) or {}
-            if access.get("until") is not None and FreeAccess.model_validate(access).ends_at <= through:
+            cutoff = FreeAccess.model_validate(access).ends_at if access else None
+            if cutoff is not None and cutoff <= through:
                 continue
             lanes[(row["id"], model_id)] = field
     return lanes
