@@ -2730,10 +2730,10 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
+    - qwen/qwen3.7-flash:free
     - auto:free
     - nvidia/nemotron-3.5-lightning-free:free
     - stealth/glyph-cluster:free
-    - qwen/qwen3.7-flash:free
     - deepseek/deepseek-flash-free:free
     ignored_ids:
     - beam
@@ -2748,12 +2748,12 @@ entries:
     - auto:free
     - stealth/glyph-cluster:free
     - deepseek/deepseek-flash-free:free
-    note: The listed :free routes use the shared free allowance. auto:free uses its
-      own free routing pool and can use paid routing on a funded account "unless paid
-      fallback is disabled". Glyph Cluster is a stealth model with an undisclosed
-      identity. DeepSeek Flash Free can route to V4 Flash 0731 or V4.1 Flash 1017.
-      The separate Beam Contributor offer allows Reflection to use prompts and outputs
-      to improve its models.
+    note: The listed :free routes use the shared free allowance. To avoid charges
+      after the quota, "disable the paid-tier transition in key settings". auto:free
+      chooses a model from its own pool. Glyph Cluster is a stealth model with an
+      undisclosed identity. DeepSeek Flash Free can route to V4 Flash 0731 or V4.1
+      Flash 1017. The separate Beam Contributor offer allows Reflection to use prompts
+      and outputs to improve its models.
   border:
     left_out: []
     'on': '2026-09-26'

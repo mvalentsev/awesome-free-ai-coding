@@ -528,6 +528,9 @@
         "apiKey": "{env:BAZAARLINK_API_KEY}"
       },
       "models": {
+        "qwen/qwen3.7-flash:free": {
+          "name": "qwen/qwen3.7-flash:free"
+        },
         "auto:free": {
           "name": "auto:free"
         },
@@ -536,9 +539,6 @@
         },
         "stealth/glyph-cluster:free": {
           "name": "stealth/glyph-cluster:free"
-        },
-        "qwen/qwen3.7-flash:free": {
-          "name": "qwen/qwen3.7-flash:free"
         },
         "deepseek/deepseek-flash-free:free": {
           "name": "deepseek/deepseek-flash-free:free"

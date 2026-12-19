@@ -45,7 +45,7 @@ The vendor names no country it keeps the offer from ([source](https://bazaarlink
 - Base URL: `https://api.bazaarlink.ai/v1`
 - Key: `BAZAARLINK_API_KEY` — get one at <https://bazaarlink.ai/keys>
 - Callable ids: `nvidia/nemotron-3.5-lightning-free:free`, `qwen/qwen3.7-flash:free`, `auto:free`, `deepseek/deepseek-flash-free:free`, `stealth/glyph-cluster:free`
-- Note: The listed :free routes use the shared free allowance. auto:free uses its own free routing pool and can use paid routing on a funded account "unless paid fallback is disabled". Glyph Cluster is a stealth model with an undisclosed identity. DeepSeek Flash Free can route to V4 Flash 0731 or V4.1 Flash 1017. The separate Beam Contributor offer allows Reflection to use prompts and outputs to improve its models.
+- Note: The listed :free routes use the shared free allowance. To avoid charges after the quota, "disable the paid-tier transition in key settings". auto:free chooses a model from its own pool. Glyph Cluster is a stealth model with an undisclosed identity. DeepSeek Flash Free can route to V4 Flash 0731 or V4.1 Flash 1017. The separate Beam Contributor offer allows Reflection to use prompts and outputs to improve its models.
 
 Try it from your terminal with your key in `BAZAARLINK_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
@@ -53,7 +53,7 @@ Try it from your terminal with your key in `BAZAARLINK_API_KEY` — it goes from
 curl -s https://api.bazaarlink.ai/v1/chat/completions \
   -H "Authorization: Bearer $BAZAARLINK_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model":"auto:free","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+  -d '{"model":"qwen/qwen3.7-flash:free","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
 ```
 
 ## Evidence
