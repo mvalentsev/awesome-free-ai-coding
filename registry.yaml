@@ -108,10 +108,10 @@ entries:
     - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
     - google/gemma-4-31b-it:free
     - google/gemma-4-26b-a4b-it:free
-    - openrouter/free
+    - &openrouter-free-model-6 openrouter/free
     - nvidia/nemotron-3.5-super-vl:free
     - recursive/flint-v1.1:free
-    - liquid/lfm-3-1.7b:free
+    - &openrouter-free-model-9 liquid/lfm-3-1.7b:free
     - z-ai/glm-5.3:free
     model_bindings:
       nvidia/nemotron-3.5-super-vl:free:
@@ -131,8 +131,8 @@ entries:
     - ~z-ai/glm-latest:free
     - ~recursive/flint-latest:free
     no_family_ids:
-    - openrouter/free
-    - liquid/lfm-3-1.7b:free
+    - *openrouter-free-model-6
+    - *openrouter-free-model-9
     anthropic_base_url: https://openrouter.ai/api
     codex:
       source: https://openrouter.ai/docs/cookbook/coding-agents/codex-cli
@@ -631,23 +631,19 @@ entries:
   - &ollama-cloud-source-2 https://ollama.com/pricing
   - &ollama-cloud-source-3 https://ollama.com/blog/transparent-pricing
   - https://docs.ollama.com/cloud
+  - https://docs.ollama.com/api/balance
   card_required: false
-  offering: Cloud-hosted open models with a monthly starter allowance advertised in
-    the launch announcement; current pricing instead describes pay-as-you-go usage
-  limits: The August 31 announcement still advertises monthly starter usage for a
-    starter subset, but current pricing and download guidance describe paid cloud
-    usage and omit that allowance. Current Free eligibility, amount and model set
-    remain unresolved. The announcement describes signup-date monthly resets without
-    rollover. Confirm the allowance in your account before using a cloud model; per-token
-    prices do not establish starter eligibility. Local model execution is a separate,
-    free use of the software.
+  offering: Cloud models with per-token pricing. A free monthly allowance is unconfirmed.
+  limits: The launch announcement described monthly usage for selected models. Current
+    pricing says “Pay as you go accounts pay for each request with usage credits.”
+    It lists monthly credits for Pro, Max and Team. Running models locally is free.
   quotas:
   - unit: credits
     period: month
     scope: account
-    label: Advertised starter usage
+    state: disputed
     quote: 'Free: a starter amount each month for a set of starter models'
-    reviewed_on: '2026-11-12'
+    reviewed_on: '2026-12-20'
   free_part: unnamed
   models: []
   api:
@@ -656,10 +652,10 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids: []
-    no_ids: Current pricing and the starter-allowance announcement conflict; confirm
-      the allowance and eligible model IDs in your account.
-    note: An Ollama cloud API key is required. Confirm current free entitlement and
-      select an eligible model in your account before making requests.
+    no_ids: The catalog does not identify models covered by free usage.
+    note: Use your API key with `GET /api/balance` on ollama.com. Look for included
+      credits separately from purchased credits. Confirm the model is covered before
+      sending a request.
   data_use:
     trains: 'no'
     quote: Prompt or response data is never logged or trained on. … When Ollama partners
@@ -762,13 +758,13 @@ entries:
     machinery_keywords: []
     model_prices:
       headers:
-      - Model
-      - Input
-      - Output
-      name_column: Model
+      - &opencode-model_prices-1 Model
+      - &opencode-model_prices-2 Input
+      - &opencode-model_prices-3 Output
+      name_column: *opencode-model_prices-1
       price_columns:
-      - Input
-      - Output
+      - *opencode-model_prices-2
+      - *opencode-model_prices-3
       free_value: Free
     model_exclusions:
     - name: Jev 1.13 Free
@@ -832,11 +828,11 @@ entries:
     openai_compatible: true
     model_ids:
     - openrouter/free
-    - kilo-auto/free
+    - &kilo-code-model-2 kilo-auto/free
     - nvidia/nemotron-3-ultra-550b-a55b:free
     - nvidia/nemotron-3.5-lightning:free
     - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
-    - stealth/glyph-cluster
+    - &kilo-code-model-6 stealth/glyph-cluster
     - nvidia/nemotron-3.5-super-vl:free
     - recursive/flint-v1.1:free
     - upstage/solar-mini-4-5-free
@@ -867,8 +863,8 @@ entries:
     - scaledown/toolcall-fast:free
     - ~recursive/flint-latest:free
     no_family_ids:
-    - kilo-auto/free
-    - stealth/glyph-cluster
+    - *kilo-code-model-2
+    - *kilo-code-model-6
     refuses_bearer: true
     codex: {}
     note: Use free IDs without a key; metered IDs require sign-in. kilo-auto/free
@@ -1009,7 +1005,7 @@ entries:
   - &windsurf-source-7 https://docs.devin.ai/desktop/models.md
   card_required: false
   remaining_free:
-    source: https://devin.ai/pricing
+    source: *windsurf-source-1
     quote: The Free plan includes a light quota to code with agents, limited model
       availability, unlimited inline edits, and unlimited Tab completions.
     free_part: unnamed
@@ -2327,12 +2323,12 @@ entries:
   category: agent-cli
   url: https://qoder.com
   source_urls:
-  - https://docs.qoder.com/account/pricing
+  - &qoder-source-1 https://docs.qoder.com/account/pricing
   - &qoder-source-2 https://docs.qoder.com/events/100credits
   - https://docs.qoder.com/release-notes/lite-model-tier-retirement-notice
   card_required: false
   remaining_free:
-    source: https://docs.qoder.com/account/pricing
+    source: *qoder-source-1
     quote: If you choose to continue using the Free plan, don’t worry—we will continue
       to serve you with basic models, subject to daily and monthly limits.
     free_part: unnamed
@@ -2559,7 +2555,7 @@ entries:
     openai_compatible: true
     model_ids:
     - nvidia/nemotron-3.5-lightning-free
-    - stealth/glyph-cluster
+    - &vercel-ai-gateway-model-2 stealth/glyph-cluster
     - recursive/flint-v1.1
     - subquadratic/subq-savant-1.4
     model_bindings:
@@ -2596,7 +2592,7 @@ entries:
     - quiverai/arrow-2.5
     - langchain/raven-1
     no_family_ids:
-    - stealth/glyph-cluster
+    - *vercel-ai-gateway-model-2
     free_since:
     - id: subquadratic/subq-savant-1.4
       'on': '2026-12-11'
@@ -2723,10 +2719,10 @@ entries:
     openai_compatible: true
     model_ids:
     - qwen/qwen3.7-flash:free
-    - auto:free
+    - &bazaarlink-model-2 auto:free
     - nvidia/nemotron-3.5-lightning-free:free
-    - stealth/glyph-cluster:free
-    - deepseek/deepseek-flash-free:free
+    - &bazaarlink-model-4 stealth/glyph-cluster:free
+    - &bazaarlink-model-5 deepseek/deepseek-flash-free:free
     ignored_ids:
     - beam
     - beam-free
@@ -2737,9 +2733,9 @@ entries:
     - beam-contributor
     - reflection/beam-contributor:free
     no_family_ids:
-    - auto:free
-    - stealth/glyph-cluster:free
-    - deepseek/deepseek-flash-free:free
+    - *bazaarlink-model-2
+    - *bazaarlink-model-4
+    - *bazaarlink-model-5
     note: The listed :free routes use the shared free allowance. To avoid charges
       after the quota, "disable the paid-tier transition in key settings". auto:free
       chooses a model from its own pool. Glyph Cluster is a stealth model with an
@@ -3132,13 +3128,13 @@ entries:
     machinery_keywords: []
     model_plan:
       headers:
-      - Model
-      - Free & Google AI Plus
+      - &antigravity-model_plan-1 Model
+      - &antigravity-model_plan-2 Free & Google AI Plus
       - Google AI Pro
       - Google AI Ultra
       - Enterprise
-      name_column: Model
-      plan_column: Free & Google AI Plus
+      name_column: *antigravity-model_plan-1
+      plan_column: *antigravity-model_plan-2
       included_value: ✅
   first_seen: '2026-08-11'
   last_verified: '2026-12-17'
@@ -3175,11 +3171,11 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - aisingapore/Qwen-SEA-LION-v4.5-27B-IT
-    - aisingapore/Llama-SEA-LION-v3.5-70B-R
+    - &sea-lion-model-1 aisingapore/Qwen-SEA-LION-v4.5-27B-IT
+    - &sea-lion-model-2 aisingapore/Llama-SEA-LION-v3.5-70B-R
     no_family_ids:
-    - aisingapore/Qwen-SEA-LION-v4.5-27B-IT
-    - aisingapore/Llama-SEA-LION-v3.5-70B-R
+    - *sea-lion-model-1
+    - *sea-lion-model-2
     note: Create a Trial API Key. No expiry or credit balance is published; the documented
       ceiling is 10 calls/minute. /v1/models requires the key. The free-offer page
       does not identify which models it serves.
@@ -3833,8 +3829,8 @@ entries:
     - muse-image-2
     - muse-video-2
     no_family_ids:
-    - lfm-2.5-2.6b-free
-    - lfm-3-1.7b-free
+    - *aihubmix-model-21
+    - *aihubmix-model-33
     anthropic_base_url: https://aihubmix.com
     codex:
       source: https://docs.aihubmix.com/en/api/Codex-CLI
@@ -4320,9 +4316,9 @@ entries:
     auth: none
     openai_compatible: true
     model_ids:
-    - turboderp/Qwen3.8-27B-exl3
+    - &uncloseai-model-1 turboderp/Qwen3.8-27B-exl3
     no_family_ids:
-    - turboderp/Qwen3.8-27B-exl3
+    - *uncloseai-model-1
     codex: {}
     note: 'Send requests without an Authorization header. One model is served at a
       time and it rotates. Hostnames are routing labels: hermes serves a Qwen build.
@@ -4854,12 +4850,10 @@ entries:
     - *meganova-model-4
     - *meganova-model-5
     model_access:
-      zai-org/GLM-4.7-Flash:
+      zai-org/GLM-4.7-Flash: &meganova-api-access-1
         source: *meganova-source-5
         initial_payment_usd: 1.0
-      meganova-ai/manta-pro-1.0:
-        source: *meganova-source-5
-        initial_payment_usd: 1.0
+      meganova-ai/manta-pro-1.0: *meganova-api-access-1
     ignored_ids:
     - Systran/faster-whisper-large-v3
     - Qwen/Qwen3-Embedding-8B
@@ -4871,9 +4865,9 @@ entries:
     - Sao10K/L3-8B-Stheno-v3.2
     - MegaNova/Web-Search
     no_family_ids:
-    - meganova-ai/manta-mini-1.0
-    - meganova-ai/manta-flash-1.0
-    - meganova-ai/manta-pro-1.0
+    - *meganova-model-2
+    - *meganova-model-3
+    - *meganova-model-5
     note: Free quota is used first; paid continuation requires enabling the charge
       switch. Mistral tool execution failed in the tested OpenCode setup, and its
       LiteLLM-to-Responses path failed in Codex CLI. Manta routers may return tool
@@ -5337,18 +5331,12 @@ entries:
       baidu/ernie-5.5-flash-preview-free:
         source: https://llmtr.com/models/baidu/ernie-5.5-flash-preview-free
         until: '2026-11-18T00:00:00+03:00'
-      creekside/qwen3.8-27b-creekside-free:
+      creekside/qwen3.8-27b-creekside-free: &llmtr-api-access-22
         source: https://llmtr.com/docs/en/gateway/creekside/
         until: '2026-11-24T00:00:00+03:00'
-      creekside/qwen3.6-35b-a3b-creekside-free:
-        source: https://llmtr.com/docs/en/gateway/creekside/
-        until: '2026-11-24T00:00:00+03:00'
-      creekside/gemma-4-31b-it-creekside-free:
-        source: https://llmtr.com/docs/en/gateway/creekside/
-        until: '2026-11-24T00:00:00+03:00'
-      creekside/muse-glimmer-30b-creekside-free:
-        source: https://llmtr.com/docs/en/gateway/creekside/
-        until: '2026-11-24T00:00:00+03:00'
+      creekside/qwen3.6-35b-a3b-creekside-free: *llmtr-api-access-22
+      creekside/gemma-4-31b-it-creekside-free: *llmtr-api-access-22
+      creekside/muse-glimmer-30b-creekside-free: *llmtr-api-access-22
       saanora/mark-1x-27b-free:
         until_time_quote: Mark 1x-27B is free until 7 December 2026, 24:00 (TRT)
       moonshot/kimi-k3.1-pro-free:
@@ -5496,8 +5484,8 @@ entries:
     - meta/muse-ember-1.1-free
     - internlm/sage-s2.1-flash-free
     no_family_ids:
-    - liquid/lfm3-1.7b-free
-    - parallel/parallel-free
+    - *llmtr-model-4
+    - *llmtr-model-5
     note: 'New accounts have a lower free allowance for 24 hours. Nemotron3.5 VL:
       omit reasoning_effort; reasoning: false disables thinking.'
   data_use:
@@ -5586,7 +5574,7 @@ entries:
   - https://x.com/WorkBuddy_AI/status/2132724791874637946
   card_required: false
   remaining_free:
-    source: https://www.workbuddy.ai/docs/ide/Account/Subscription
+    source: *codebuddy-source-1
     quote: When a paid plan expires, your account moves to Free automatically, the
       100 Credits are granted monthly as usual, and check-in Credits follow the Free
       rates.
@@ -5754,14 +5742,14 @@ entries:
     machinery_keywords: []
     model_plan:
       headers:
-      - Model ID
-      - Access
+      - &freeinference-model_plan-1 Model ID
+      - &freeinference-model_plan-2 Access
       - Context
       - Max Output
       - Input
       - Highlights
-      name_column: Model ID
-      plan_column: Access
+      name_column: *freeinference-model_plan-1
+      plan_column: *freeinference-model_plan-2
       included_value: Free
   first_seen: '2026-09-05'
   last_verified: '2026-12-17'
@@ -5842,7 +5830,7 @@ entries:
     model_ids:
     - *opentyphoon-model-1
     no_family_ids:
-    - typhoon-v2.5-30b-a3b-instruct
+    - *opentyphoon-model-1
     note: Use typhoon-v2.5-30b-a3b-instruct for chat; it is a Thai fine-tune of Qwen3-30B-A3B.
       Other catalog routes handle OCR or speech.
   data_use:
@@ -6898,11 +6886,11 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - codestral-latest
-    - mistral-Nemo-Instruct-2407
+    - &llm7-model-1 codestral-latest
+    - &llm7-model-2 mistral-Nemo-Instruct-2407
     no_family_ids:
-    - codestral-latest
-    - mistral-Nemo-Instruct-2407
+    - *llm7-model-1
+    - *llm7-model-2
     note: The catalog publishes token prices for these models. The current documentation
       gives no free-token allowance.
   border:
@@ -7171,15 +7159,15 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - kimi-k3
-    - glm-5.3
-    - hy3
-    - minimax-m3
+    - &tencent-tokenhub-model-1 kimi-k3
+    - &tencent-tokenhub-model-2 glm-5.3
+    - &tencent-tokenhub-model-3 hy3
+    - &tencent-tokenhub-model-4 minimax-m3
     no_family_ids:
-    - kimi-k3
-    - glm-5.3
-    - hy3
-    - minimax-m3
+    - *tencent-tokenhub-model-1
+    - *tencent-tokenhub-model-2
+    - *tencent-tokenhub-model-3
+    - *tencent-tokenhub-model-4
     anthropic_base_url: https://tokenhub.tencentmaas.com
     note: Use the IDs in the models page's 调用参数 column; /v1/models requires a key.
       For Claude Code, set ANTHROPIC_BASE_URL=https://tokenhub.tencentmaas.com and
@@ -7434,9 +7422,9 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - deepseek-v4-flash-0731
+    - &moark-model-1 deepseek-v4-flash-0731
     no_family_ids:
-    - deepseek-v4-flash-0731
+    - *moark-model-1
     anthropic_base_url: https://moark.com/anthropic
     codex:
       base_url: https://moark.com/v1
@@ -9246,14 +9234,14 @@ entries:
   category: agent-cli
   url: https://qoder.cn
   source_urls:
-  - https://docs.qoder.cn/product-overview/billing-description
+  - &qoder-cn-source-1 https://docs.qoder.cn/product-overview/billing-description
   - https://docs.qoder.cn/product-overview/credits
   - &qoder-cn-source-3 https://docs.qoder.cn/events/100credits
   - &qoder-cn-source-4 https://docs.qoder.cn/product-overview/account-and-subscription
   - https://docs.qoder.com/product-series/quick-start
   card_required: false
   remaining_free:
-    source: https://docs.qoder.cn/product-overview/billing-description
+    source: *qoder-cn-source-1
     quote: 编码智能体对话 50 轮次/月 有限次数的补全
     free_part: unnamed
   offering: Alibaba Cloud's coding apps for China, formerly Tongyi Lingma, with limited
@@ -9738,9 +9726,9 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - auto
+    - &inferbase-model-1 auto
     no_family_ids:
-    - auto
+    - *inferbase-model-1
     anthropic_base_url: https://api.inferbase.ai
     note: Create an account and a gateway API key. The auto ID routes among models
       eligible under the key policy; the response names the model that served the
@@ -9919,9 +9907,9 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - Auto
+    - &iteracompute-model-1 Auto
     no_family_ids:
-    - Auto
+    - *iteracompute-model-1
     note: Auto selects from the currently listed models using demand, cost and spare
       capacity. Create a key that permits Auto and check your available tokens in
       Billing. The named Qwen3.8-27B route has retired.
@@ -10093,15 +10081,11 @@ entries:
     openai_compatible: true
     model_ids: []
     model_access:
-      z-ai/glm-5.3:
+      z-ai/glm-5.3: &haimaker-api-access-1
         source: https://haimaker.ai/free/
         until: '2026-11-01T14:00:00Z'
-      deepseek/deepseek-v4.1-flash:
-        source: https://haimaker.ai/free/
-        until: '2026-11-01T14:00:00Z'
-      minimax/minimax-m3:
-        source: https://haimaker.ai/free/
-        until: '2026-11-01T14:00:00Z'
+      deepseek/deepseek-v4.1-flash: *haimaker-api-access-1
+      minimax/minimax-m3: *haimaker-api-access-1
     ignored_ids:
     - zai/glm-5.3
     - respan/span-01-lite
@@ -11085,9 +11069,9 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - auto
+    - &llm-kiwi-model-1 auto
     no_family_ids:
-    - auto
+    - *llm-kiwi-model-1
     note: auto is the documented default and a router, with no fixed underlying model
       identity. Chat Completions and streaming are documented; function tools, Responses
       and a fixed context window are not established. Do not assume the account can
@@ -11268,7 +11252,7 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - toast-1
+    - &mixedbread-model-1 toast-1
     model_limits:
       toast-1:
         context_tokens: 131072
@@ -11277,7 +11261,7 @@ entries:
         read: opencode-config
         source_provider: mixedbread
     no_family_ids:
-    - toast-1
+    - *mixedbread-model-1
     note: toast-1 is a specialized model for knowledge questions and repository investigations.
       The vendor documents using it as a primary model or subagent in OpenCode. It
       consumes the Starter credit rather than providing an individually free model.
@@ -11355,13 +11339,13 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - charon-1.2
-    - charon-1.2-rp
-    - neptune-1.1
+    - &merkium-model-1 charon-1.2
+    - &merkium-model-2 charon-1.2-rp
+    - &merkium-model-3 neptune-1.1
     no_family_ids:
-    - charon-1.2
-    - charon-1.2-rp
-    - neptune-1.1
+    - *merkium-model-1
+    - *merkium-model-2
+    - *merkium-model-3
     free_since:
     - ids:
       - charon-1.2
@@ -11369,11 +11353,9 @@ entries:
       - neptune-1.1
       'on': '2026-12-20'
     note: Check `/models` with your key and select an ID marked `is_free` before using
-      `/chat/completions`. The public pricing page lists older IDs.
-    notice:
-      since: '2026-12-20'
-      text: The model catalog responds, but chat requests returned HTTP 500 on every
-        listed free model. Streaming returned an error event without a reply.
+      `/chat/completions`. The public pricing page lists older IDs. Requests for `charon-1.2-rp`
+      reported `charon-1.2` in the response. Check the returned model ID if you need
+      the RP variant.
   data_use:
     trains: 'no'
     quote: Your conversations are never used to train, fine-tune or evaluate Merkium
@@ -11394,13 +11376,13 @@ entries:
     machinery_keywords: []
     model_prices:
       headers:
-      - Model ID
-      - Input per 1M tokens
-      - Output per 1M tokens
-      name_column: Model ID
+      - &merkium-model_prices-1 Model ID
+      - &merkium-model_prices-2 Input per 1M tokens
+      - &merkium-model_prices-3 Output per 1M tokens
+      name_column: *merkium-model_prices-1
       price_columns:
-      - Input per 1M tokens
-      - Output per 1M tokens
+      - *merkium-model_prices-2
+      - *merkium-model_prices-3
       free_value: Free
   first_seen: '2026-11-05'
   last_verified: '2026-12-17'
@@ -11447,7 +11429,7 @@ entries:
         balance_quote: when your main balance is at least $10
         until_date_quote: Free until Jan 31, 2027 (UTC)
     no_family_ids:
-    - jzs-max-3.0
+    - *jzstoken-model-1
     note: Create a Dedicated key for this model; a Standard key excludes it. Use /chat/completions.
       The vendor does not certify streaming, tools, structured output or the Messages
       format separately for every model. All keys share the account balance. Standard
@@ -11664,7 +11646,7 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - miapi-grounded
+    - &miapi-model-1 miapi-grounded
     opencode_output_tokens:
       miapi-grounded: 2000
     opencode_output_sources:
@@ -11672,7 +11654,7 @@ entries:
         source: *miapi-evidence-3
         quote: max_tokens integer Optional 50-2000
     no_family_ids:
-    - miapi-grounded
+    - *miapi-model-1
     note: Use the grounded-answer alias with /chat/completions. The official OpenAI
       SDK example uses this endpoint. Set max_tokens between 50 and 2,000 and keep
       questions within the documented character limit. Streaming is documented; function-tool
@@ -12526,9 +12508,9 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - lite
+    - &iflytek-spark-model-1 lite
     no_family_ids:
-    - lite
+    - *iflytek-spark-model-1
     note: Use the APIPassword issued for your Spark app and the exact model ID lite.
   border:
     left_out: []
@@ -12654,19 +12636,19 @@ entries:
     model_prices:
       headers:
       - Organization
-      - Model name
+      - &together-ai-model_prices-2 Model name
       - API model string
       - Context length
-      - Input pricing (per 1M tokens)
+      - &together-ai-model_prices-5 Input pricing (per 1M tokens)
       - Cached input pricing (per 1M tokens)
-      - Output pricing (per 1M tokens)
+      - &together-ai-model_prices-7 Output pricing (per 1M tokens)
       - Quantization
       - Function calling
       - Structured outputs
-      name_column: Model name
+      name_column: *together-ai-model_prices-2
       price_columns:
-      - Input pricing (per 1M tokens)
-      - Output pricing (per 1M tokens)
+      - *together-ai-model_prices-5
+      - *together-ai-model_prices-7
       free_value: Free
   first_seen: '2026-11-19'
   last_verified: '2026-12-17'
@@ -13180,7 +13162,7 @@ entries:
       qiniu/conatus-free:
         until_time_quote: 本期活动于 2026 年 12 月 31 日 23:59（北京时间）结束
     no_family_ids:
-    - qiniu/conatus-free
+    - *qiniu-conatus-model-1
     note: Conatus is an anonymous blend of models. Use its exact public API ID.
   border:
     served: [CN]
@@ -13389,10 +13371,10 @@ entries:
     machinery_keywords: []
     model_plan:
       headers:
-      - Model
-      - Plan access
-      name_column: Model
-      plan_column: Plan access
+      - &thegitai-model_plan-1 Model
+      - &thegitai-model_plan-2 Plan access
+      name_column: *thegitai-model_plan-1
+      plan_column: *thegitai-model_plan-2
       included_value: All plans
       source: https://thegit.ai/models
   first_seen: '2026-12-07'

@@ -13,8 +13,6 @@ crumb: Merkium
 
 🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-17 · [merkium.nl](https://www.merkium.nl) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
-> ⚠️ **Does not work as published since 2026-12-20.** The model catalog responds, but chat requests returned HTTP 500 on every listed free model. Streaming returned an error event without a reply.
-
 ## What you get
 
 Free OpenAI-compatible API access to Merkium's own listed models
@@ -42,7 +40,7 @@ What you send is not used to train models. In the vendor's words: “Your conver
 - Base URL: `https://chat.merkium.nl/api/v1`
 - Key: `MERKIUM_API_KEY` — get one at <https://chat.merkium.nl>
 - Callable ids: `charon-1.2`, `charon-1.2-rp`, `neptune-1.1`
-- Note: Check `/models` with your key and select an ID marked `is_free` before using `/chat/completions`. The public pricing page lists older IDs.
+- Note: Check `/models` with your key and select an ID marked `is_free` before using `/chat/completions`. The public pricing page lists older IDs. Requests for `charon-1.2-rp` reported `charon-1.2` in the response. Check the returned model ID if you need the RP variant.
 
 Try it from your terminal with your key in `MERKIUM_API_KEY` — it goes from your machine to the vendor and nowhere else:
 

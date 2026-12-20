@@ -3213,10 +3213,28 @@ class _RegistryDumper(yaml.SafeDumper):
     def generate_anchor(self, node):
         if isinstance(node.value, _EvidenceText):
             return node.value.anchor
+        if isinstance(node, yaml.MappingNode) and node in self.access_names:
+            return self.access_names[node]
         return super().generate_anchor(node)
+
+    def represent_access(self, data):
+        node = self.represent_dict(data)
+        self.access_names[node] = data.anchor
+        return node
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.access_names = {}
+
+
+class _SharedAccess(dict):
+    def __init__(self, condition: dict, anchor: str):
+        super().__init__(condition)
+        self.anchor = anchor
 
 
 _RegistryDumper.add_representer(_EvidenceText, yaml.SafeDumper.represent_str)
+_RegistryDumper.add_representer(_SharedAccess, _RegistryDumper.represent_access)
 _RegistryDumper.add_representer(
     _FlowList, lambda d, data: d.represent_sequence("tag:yaml.org,2002:seq", data, flow_style=True))
 
@@ -3357,12 +3375,32 @@ def _link_evidence(row: dict) -> None:
 
     for field in ("endpoint", "catalog", "model_name_source"):
         reuse(row["probe"], field)
-    for fact in (*row.get("quotas", []), row.get("border"), row.get("access")):
+    for fact in (*row.get("quotas", []), row.get("border"), row.get("access"),
+                 row.get("remaining_free")):
         reuse(fact, "source")
-    ids = row.get("api", {}).get("model_ids", [])
+    probe = row["probe"]
+    for kind in ("model_prices", "model_plan"):
+        if not (table := probe.get(kind)):
+            continue
+        reuse(table, "source")
+        headers = [_EvidenceText(label, f"{row['id']}-{kind}-{i}")
+                   for i, label in enumerate(table["headers"], 1)]
+        table["headers"] = headers
+        columns = {str(label): label for label in headers}
+        table["name_column"] = columns[table["name_column"]]
+        if kind == "model_plan":
+            table["plan_column"] = columns[table["plan_column"]]
+        else:
+            table["price_columns"] = [columns[label] for label in table["price_columns"]]
+
+    lane = row.get("api") or row.get("client_lane") or {}
+    ids = lane.get("model_ids", [])
     active = {}
     for i, mid in enumerate(ids):
         ids[i] = active[mid] = _EvidenceText(mid, f"{row['id']}-model-{i + 1}")
+    for i, mid in enumerate(lane.get("no_family_ids", [])):
+        if mid in active:
+            lane["no_family_ids"][i] = active[mid]
 
     # The same page fragment may establish several caps. Separate model
     # records and followed documents can change independently.
@@ -3387,7 +3425,6 @@ def _link_evidence(row: dict) -> None:
         if quota.get("value_phrase") and quota["value_phrase"] == quota.get("quote"):
             quota["value_phrase"] = quota["quote"]
     # An omitted page source inherits the direct probe URL in _row_payload.
-    probe = row["probe"]
     if probe.get("type") == ProbeType.PAGE_KEYWORDS and not probe.get("follow"):
         provider_page = (None, (), ())
         for i, keyword in enumerate(probe.get("keywords", [])):
@@ -3405,6 +3442,16 @@ def _link_evidence(row: dict) -> None:
         for mid in lane.get("model_ids", []):
             for checks in ("model_bindings", "model_access", "opencode_output_sources"):
                 reuse(lane.get(checks, {}).get(mid), "source")
+        # Only complete, explicitly sourced conditions within the same lane
+        # and lifecycle share a record. An inherited source can vary by ID.
+        shared = {}
+        conditions = lane.get("model_access", {})
+        for i, (mid, condition) in enumerate(conditions.items(), 1):
+            if condition.get("source"):
+                key = (mid in active, tuple(sorted(condition.items())))
+                if key not in shared:
+                    shared[key] = _SharedAccess(condition, f"{row['id']}-{field}-access-{i}")
+                conditions[mid] = shared[key]
     if row.get("url") in links:
         row["url"] = links[row["url"]]
 

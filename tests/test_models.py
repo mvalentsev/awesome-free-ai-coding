@@ -1036,6 +1036,46 @@ def test_offer_page_tracks_its_sources_without_moving_the_key_url(tmp_path):
     assert edited.api.key_url == url
 
 
+def test_registry_links_current_ids_and_numeric_headers(tmp_path):
+    mid = "chat-1.2"
+    column = "Input per 1M"
+    row = {**sample_entry(), "models": [],
+           "probe": {"type": "page-keywords", "endpoint": "https://example.org/pricing",
+                     "keywords": ["Free chat for developers"],
+                     "model_prices": {"headers": ["Model", column, "Output"],
+                                      "name_column": "Model", "price_columns": [column, "Output"]}},
+           "api": {"model_ids": [mid], "no_family_ids": [mid]}}
+    path = tmp_path / "registry.yaml"
+    entry = Entry.model_validate(row)
+    save_registry(path, [entry])
+    assert load_registry(path) == [entry]
+    text = path.read_text()
+    assert text.count(mid) == text.count(column) == 1
+    path.write_text(text.replace(mid, "chat-1.3", 1).replace(column, "Input per 1K", 1))
+    edited, = load_registry(path)
+    assert edited.api.model_ids == edited.api.no_family_ids == ["chat-1.3"]
+    assert edited.probe.model_prices.price_columns == ["Input per 1K", "Output"]
+
+
+@pytest.mark.parametrize("field, value", [("until", "2027-02-12"), ("initial_payment_usd", 2.75)])
+def test_identical_access_records_stay_within_source_and_lifecycle(tmp_path, field, value):
+    source = "https://example.org/shared"
+    ids = ["first", "second", "other", "expired"]
+    conditions = {mid: {"source": source if mid != "other" else source + "-other",
+                        field: value} for mid in ids}
+    row = {**sample_entry(), "models": [],
+           "probe": {"type": "api-models", "endpoint": "https://example.org/models",
+                     "require_zero_price": True},
+           "api": {"model_ids": ids[:3], "ignored_ids": ids[3:], "model_access": conditions}}
+    entry = Entry.model_validate(row)
+    path = tmp_path / "registry.yaml"
+    save_registry(path, [entry])
+    assert path.read_text().count(f"{field}:") == 3
+    restored, = load_registry(path)
+    assert restored == entry
+    assert restored.api.model_access["first"] is not restored.api.model_access["second"]
+
+
 def test_current_model_sources_follow_edits_without_moving_expired_evidence(tmp_path):
     source = "https://example.org/offers"
     row = {**sample_entry(), "source_urls": [source], "models": [],

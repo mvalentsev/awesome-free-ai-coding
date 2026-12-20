@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Ollama Cloud free tier: limits, free models, verified 2026-12-17'
-description: Cloud-hosted open models with a monthly starter allowance advertised in the launch announcement; current pricing instead describes pay-as-you-go usage. The August 31 announcement still advertises monthly starter usage for a starter subset, but current pricing and download guidance describe paid…
+description: Cloud models with per-token pricing. A free monthly allowance is unconfirmed. The launch announcement described monthly usage for selected models. Current pricing says “Pay as you go accounts pay for each request with usage credits.” It lists monthly credits for Pro, Max and Team. Running models…
 permalink: /providers/ollama-cloud/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-20
 crumb: Ollama Cloud
 ---
 
@@ -15,7 +15,7 @@ crumb: Ollama Cloud
 
 ## What you get
 
-Cloud-hosted open models with a monthly starter allowance advertised in the launch announcement; current pricing instead describes pay-as-you-go usage
+Cloud models with per-token pricing. A free monthly allowance is unconfirmed.
 
 ## Free models
 
@@ -23,9 +23,9 @@ The vendor does not identify which models the free offer includes. See Limits fo
 
 ## Limits, in the vendor's words
 
-Advertised starter usage: Monthly credits allowance: amount not published per account
+Monthly credits allowance: published sources disagree per account
 
-The August 31 announcement still advertises monthly starter usage for a starter subset, but current pricing and download guidance describe paid cloud usage and omit that allowance. Current Free eligibility, amount and model set remain unresolved. The announcement describes signup-date monthly resets without rollover. Confirm the allowance in your account before using a cloud model; per-token prices do not establish starter eligibility. Local model execution is a separate, free use of the software.
+The launch announcement described monthly usage for selected models. Current pricing says “Pay as you go accounts pay for each request with usage credits.” It lists monthly credits for Pro, Max and Team. Running models locally is free.
 
 ## Where it is offered
 
@@ -39,8 +39,8 @@ What you send is not used to train models. In the vendor's words: “Prompt or r
 
 - Base URL: `https://ollama.com/v1`
 - Key: `OLLAMA_CLOUD_API_KEY` — get one at <https://ollama.com/settings/keys>
-- Callable ids: none listed — Current pricing and the starter-allowance announcement conflict; confirm the allowance and eligible model IDs in your account.
-- Note: An Ollama cloud API key is required. Confirm current free entitlement and select an eligible model in your account before making requests.
+- Callable ids: none listed — The catalog does not identify models covered by free usage.
+- Note: Use your API key with `GET /api/balance` on ollama.com. Look for included credits separately from purchased credits. Confirm the model is covered before sending a request.
 
 Check your key from your terminal — with it in `OLLAMA_CLOUD_API_KEY`, the vendor's catalog lists the models it can call:
 
@@ -56,6 +56,7 @@ curl -s https://ollama.com/v1/models \
 - Source: <https://ollama.com/pricing>
 - Source: <https://ollama.com/blog/transparent-pricing>
 - Source: <https://docs.ollama.com/cloud>
+- Source: <https://docs.ollama.com/api/balance>
 
 ## History
 

@@ -1463,20 +1463,21 @@
         "https://ollama.com/cloud",
         "https://ollama.com/pricing",
         "https://ollama.com/blog/transparent-pricing",
-        "https://docs.ollama.com/cloud"
+        "https://docs.ollama.com/cloud",
+        "https://docs.ollama.com/api/balance"
       ],
       "card_required": false,
-      "offering": "Cloud-hosted open models with a monthly starter allowance advertised in the launch announcement; current pricing instead describes pay-as-you-go usage",
-      "limits": "Advertised starter usage: Monthly credits allowance: amount not published per account\n\nThe August 31 announcement still advertises monthly starter usage for a starter subset, but current pricing and download guidance describe paid cloud usage and omit that allowance. Current Free eligibility, amount and model set remain unresolved. The announcement describes signup-date monthly resets without rollover. Confirm the allowance in your account before using a cloud model; per-token prices do not establish starter eligibility. Local model execution is a separate, free use of the software.",
+      "offering": "Cloud models with per-token pricing. A free monthly allowance is unconfirmed.",
+      "limits": "Monthly credits allowance: published sources disagree per account\n\nThe launch announcement described monthly usage for selected models. Current pricing says “Pay as you go accounts pay for each request with usage credits.” It lists monthly credits for Pro, Max and Team. Running models locally is free.",
       "quotas": [
         {
           "unit": "credits",
           "period": "month",
           "scope": "account",
-          "label": "Advertised starter usage",
+          "state": "disputed",
           "source": "https://ollama.com/blog/transparent-pricing",
           "quote": "Free: a starter amount each month for a set of starter models",
-          "reviewed_on": "2026-11-12",
+          "reviewed_on": "2026-12-20",
           "amount": null
         }
       ],
@@ -1488,8 +1489,8 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [],
-        "no_ids": "Current pricing and the starter-allowance announcement conflict; confirm the allowance and eligible model IDs in your account.",
-        "note": "An Ollama cloud API key is required. Confirm current free entitlement and select an eligible model in your account before making requests."
+        "no_ids": "The catalog does not identify models covered by free usage.",
+        "note": "Use your API key with `GET /api/balance` on ollama.com. Look for included credits separately from purchased credits. Confirm the model is covered before sending a request."
       },
       "data_use": {
         "trains": "no",
@@ -1526,8 +1527,8 @@
         "name": "Ollama Cloud",
         "models": [],
         "ids": [],
-        "what": "Cloud-hosted open models with a monthly starter allowance advertised in the launch announcement; current pricing instead describes pay-as-you-go usage",
-        "limits": "Advertised starter usage: Monthly credits allowance: amount not published per account\n\nThe August 31 announcement still advertises monthly starter usage for a starter subset, but current pricing and download guidance describe paid cloud usage and omit that allowance. Current Free eligibility, amount and model set remain unresolved. The announcement describes signup-date monthly resets without rollover. Confirm the allowance in your account before using a cloud model; per-token prices do not establish starter eligibility. Local model execution is a separate, free use of the software.",
+        "what": "Cloud models with per-token pricing. A free monthly allowance is unconfirmed.",
+        "limits": "Monthly credits allowance: published sources disagree per account\n\nThe launch announcement described monthly usage for selected models. Current pricing says “Pay as you go accounts pay for each request with usage credits.” It lists monthly credits for Pro, Max and Team. Running models locally is free.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -18617,11 +18618,7 @@
             "source": "https://www.merkium.nl/docs/models"
           }
         ],
-        "note": "Check `/models` with your key and select an ID marked `is_free` before using `/chat/completions`. The public pricing page lists older IDs.",
-        "notice": {
-          "since": "2026-12-20",
-          "text": "The model catalog responds, but chat requests returned HTTP 500 on every listed free model. Streaming returned an error event without a reply."
-        }
+        "note": "Check `/models` with your key and select an ID marked `is_free` before using `/chat/completions`. The public pricing page lists older IDs. Requests for `charon-1.2-rp` reported `charon-1.2` in the response. Check the returned model ID if you need the RP variant."
       },
       "data_use": {
         "trains": "no",
