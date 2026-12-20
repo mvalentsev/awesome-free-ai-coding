@@ -1022,6 +1022,20 @@ def test_shared_evidence_url_is_edited_once_per_provider(tmp_path, listed):
     assert before.endswith(path.read_text().removeprefix("entries:\n"))
 
 
+def test_offer_page_tracks_its_sources_without_moving_the_key_url(tmp_path):
+    url = "https://example.org/free"
+    row = {**sample_entry(), "url": url, "source_urls": [url], "models": [],
+           "probe": {"type": "page-keywords", "endpoint": url, "keywords": ["Free chat for developers"]},
+           "api": {"key_url": url, "model_ids": ["chat"]}}
+    path = tmp_path / "registry.yaml"
+    save_registry(path, [Entry.model_validate(row)])
+    new = url + "-plan"
+    path.write_text(path.read_text().replace(url, new, 1))
+    edited, = load_registry(path)
+    assert edited.url == edited.source_urls[0] == edited.probe.endpoint == new
+    assert edited.api.key_url == url
+
+
 def test_current_model_sources_follow_edits_without_moving_expired_evidence(tmp_path):
     source = "https://example.org/offers"
     row = {**sample_entry(), "source_urls": [source], "models": [],

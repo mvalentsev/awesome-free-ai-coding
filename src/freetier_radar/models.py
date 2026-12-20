@@ -3258,6 +3258,8 @@ def _row_payload(e: Entry) -> dict:
         quota_payload = row["quotas"][i]
         if quota.amount_from_quote:
             del quota_payload["amount"]
+            if quota.request_tier():
+                del quota_payload["condition_quote"], quota_payload["value_phrase"]
         if quota.window_from_quote:
             quota_payload.pop("window", None)
             if quota.request_interval() == (quota.value_phrase, quota.period_quote):
@@ -3369,6 +3371,10 @@ def _link_evidence(row: dict) -> None:
         for i, mid in enumerate(quota.get("model_ids", [])):
             if mid in active:
                 quota["model_ids"][i] = active[mid]
+        if table := quota.get("table"):
+            for i, label in enumerate(table["rows"]):
+                if label in active and label in quota.get("model_ids", []):
+                    table["rows"][i] = active[label]
         page = quota.get("read", "page") == "page" and not quota.get("follow")
         scope = (quota.get("source"), tuple(quota.get("model_ids", [])),
                  tuple(quota.get("families", []))) if page else number
@@ -3399,6 +3405,8 @@ def _link_evidence(row: dict) -> None:
         for mid in lane.get("model_ids", []):
             for checks in ("model_bindings", "model_access", "opencode_output_sources"):
                 reuse(lane.get(checks, {}).get(mid), "source")
+    if row.get("url") in links:
+        row["url"] = links[row["url"]]
 
 
 def save_registry(path: Path, entries: list[Entry]) -> None:

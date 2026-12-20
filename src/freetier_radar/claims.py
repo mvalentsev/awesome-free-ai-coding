@@ -486,7 +486,7 @@ def _shared_source(root: Path) -> tuple[str, ...]:
     from .models import _RegistryDumper, _link_evidence
     url = "https://example.org/policy"
     other = "https://example.org/terms"
-    row = {"id": "sample", "source_urls": [url], "probe": {"endpoint": url},
+    row = {"id": "sample", "url": url, "source_urls": [url], "probe": {"endpoint": url},
            "api": {"model_ids": ["one"], "model_access": {"one": {"source": url}}},
            "page_catalog": {"source": url, "budgets": [{"amount_source": url}]},
            "quotas": [{"source": url}], "access": {"source": url},
@@ -502,11 +502,21 @@ def _shared_quota_quote(root: Path) -> tuple[str, ...]:
     mid = "vendor/chat-v1"
     row = {"id": "sample", "source_urls": [], "api": {"model_ids": [mid]},
            "probe": {"type": "page-keywords", "keywords": [quote]},
-           "quotas": [{"quote": quote, "value_phrase": quote}, {"quote": quote}, {"model_ids": [mid]}]}
+           "quotas": [{"quote": quote, "value_phrase": quote}, {"quote": quote},
+                      {"model_ids": [mid], "table": {"rows": [mid]}}]}
     _link_evidence(row)
     text = yaml.dump(row, Dumper=_RegistryDumper, sort_keys=False)
     if text.count(quote) == text.count(mid) == 1 and yaml.safe_load(text) == row:
         return ("value_phrase", "quote", "probe.keywords", "model_ids", "api.model_ids")
+    return ()
+
+
+def _request_tier(root: Path) -> tuple[str, ...]:
+    quota = dict(source="https://example.org/limits", quote='"min_paid_usd":5,"rpm":20,"rpd":800}',
+                 amount_from_quote=True, condition="$5 lifetime spend", scope="account", unit="requests")
+    minute, day = (UsageQuota(**quota, period=period) for period in ("minute", "day"))
+    if (minute.amount, day.amount) == (20, 800) and minute.condition_quote == day.condition_quote == '"min_paid_usd":5,':
+        return ("rpm", "rpd", "min_paid_usd")
     return ()
 
 
@@ -817,6 +827,8 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
               "until_time_quote": "本期活动于 2026 年 8 月 20 日 11:15（北京时间）结束",
           }).ends_at.isoformat() == "2026-08-20T11:15:00+08:00" else (),
           "models.quoted_time_deadline, bars.arrivals and the expiry and renewal tests"),
+    Claim("CONTRIBUTING.md", r"selects `(rpm)` for minute quotas and `(rpd)` for day quotas\. Any number in the\s+condition must match `(min_paid_usd)`",
+          _request_tier, "quotas.UsageQuota.request_tier and payment threshold controls in tests/test_quotas.py"),
     Claim("CONTRIBUTING.md", r"Keep each shared evidence URL in `(source_urls)`", _shared_source,
           "models.save_registry, _link_evidence and the provider isolation test"),
     Claim("CONTRIBUTING.md", r"links an identical `(value_phrase)` to its `(quote)` with a YAML"

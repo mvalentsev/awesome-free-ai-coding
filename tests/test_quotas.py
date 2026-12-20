@@ -760,6 +760,43 @@ def test_ended_model_quota_retains_evidence_without_advertising_current_allowanc
     assert load_registry(path) == [e]
 
 
+def test_request_tier_keeps_the_payment_threshold_separate_from_both_caps(tmp_path):
+    from freetier_radar.models import load_registry, save_registry
+
+    tier = {**QUOTA, 'quote': '"min_paid_usd":5,"rpm":20,"rpd":800}',
+            'condition': '$5 lifetime spend', 'condition_quote': '"min_paid_usd":5,',
+            'amount': 20, 'period': 'minute', 'value_phrase': '"rpm":20'}
+    with pytest.raises(ValueError, match='condition'):
+        Entry.model_validate({**BASE, 'quotas': [{**tier, 'condition': '$20 lifetime spend'}]})
+    day = {**tier, 'period': 'day', 'amount': 800, 'value_phrase': '"rpd":800'}
+    entry = Entry.model_validate({**BASE, 'quotas': [tier, day]})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [entry])
+    saved = path.read_text()
+    assert saved.count('"rpm":20') == saved.count('"rpd":800') == saved.count('"min_paid_usd":5') == 1
+    assert load_registry(path) == [entry]
+    path.write_text(saved.replace('"rpm":20', '"rpm":30'))
+    minute, daily = load_registry(path)[0].quotas
+    assert minute.amount == 30 and daily.amount == 800
+    assert minute.condition == daily.condition == tier['condition']
+
+
+def test_quota_table_follows_the_active_model_but_keeps_vendor_labels(tmp_path):
+    from freetier_radar.models import load_registry, save_registry
+
+    model = 'chat-v1'
+    quota = {**QUOTA, 'read': 'table', 'model_ids': [model],
+             'table': {'headers': ['Model', 'RPH'], 'column': 'RPH', 'rows': [model]}}
+    other = {**quota, 'table': {**quota['table'], 'rows': ['Vendor Chat']}}
+    entry = Entry.model_validate({**BASE, 'api': {'model_ids': [model]}, 'quotas': [quota, other]})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [entry])
+    path.write_text(path.read_text().replace(model, 'chat-v2', 1))
+    edited, = load_registry(path)
+    assert edited.quotas[0].table.rows == edited.quotas[0].model_ids == edited.api.model_ids == ['chat-v2']
+    assert edited.quotas[1].table.rows == ['Vendor Chat']
+
+
 def test_quota_model_reference_tracks_the_active_api_id_only(tmp_path):
     from freetier_radar.models import load_registry, save_registry
 

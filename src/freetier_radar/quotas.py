@@ -295,6 +295,15 @@ def _numbers(text: str) -> set[float]:
 class UsageQuota(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
+    def request_tier(self) -> tuple[str, str] | None:
+        """Return exact selectors from a single quoted payment tier."""
+        if self.read != 'page' or self.unit != 'requests' or self.period not in ('minute', 'day'):
+            return None
+        tier = re.fullmatch(r'("min_paid_usd":(?:0|[1-9][0-9]*),)("rpm":[1-9][0-9]*),("rpd":[1-9][0-9]*)}', self.quote)
+        if tier:
+            return tier[1], tier[2 if self.period == 'minute' else 3]
+        return None
+
     def request_interval(self) -> tuple[str, str] | None:
         if self.amount_from_quote and self.window_from_quote and self.unit == 'requests':
             parts = re.fullmatch(r'(\w+ requests?) every (\w+ \w+)', self.quote, re.I)
@@ -376,6 +385,15 @@ class UsageQuota(BaseModel):
     def _evidence(self):
         if '…' in self.quote or '...' in self.quote:
             raise ValueError('quota.quote needs one complete source fragment')
+        if (self.amount_from_quote or self.amount is not None) and (tier := self.request_tier()):
+            threshold, rate = tier
+            if self.condition_quote and self.condition_quote != threshold:
+                raise ValueError('quota condition must match the quoted payment threshold')
+            if not _numbers(self.condition).issubset(_numbers(threshold)):
+                raise ValueError('quota condition numbers must match the quoted payment threshold')
+            if self.value_phrase and self.value_phrase != rate:
+                raise ValueError('quota value_phrase must match the rate for its period')
+            self.condition_quote, self.value_phrase = tier
         if self.window_from_quote:
             if not (self.value_phrase or self.period_quote) and (parts := self.request_interval()):
                 self.value_phrase, self.period_quote = parts

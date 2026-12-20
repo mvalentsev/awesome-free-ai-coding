@@ -334,12 +334,20 @@ an explicit amount to this form when the selected phrase gives that value alone.
 Leave the amount and the flag out for an unpublished cap. The probe checks the
 whole number in the phrase, so “200 requests” cannot match “1,200 requests”.
 The published quota still includes the numeric amount.
+For a page fragment of the form `"min_paid_usd":5,"rpm":20,"rpd":800}`,
+set `amount_from_quote: true` and describe the spending condition. The writer
+selects `rpm` for minute quotas and `rpd` for day quotas. Any number in the
+condition must match `min_paid_usd`. Keep separate fragments for different tiers.
 The registry writer links an identical `value_phrase` to its `quote` with a YAML
 alias. Quotas on the same direct page with the same model IDs and families
 share exact repeated source fragments. Edit the anchored text once to update all its uses.
 On the directly probed page, a provider-wide quota fragment also supplies an
 identical entry in `probe.keywords`. Quota `model_ids` refer to matching
-active IDs in `api.model_ids`. Check the model's terms before changing an ID
+active IDs in `api.model_ids`. A table row that names one of the quota's
+active IDs shares that ID. Keep vendor display names separate.
+When the offer URL doubles as a source, edit the shared URL once. Verify
+connection and key URLs separately when a provider moves.
+Check the model's terms before changing an ID
 and review its separate model bindings and dated observations.
 If the vendor splits a limit, replace the affected alias with the new quote
 and normalize the registry. Keep shorter selectors specific to their quota.
