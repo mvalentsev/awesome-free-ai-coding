@@ -334,6 +334,11 @@ an explicit amount to this form when the selected phrase gives that value alone.
 Leave the amount and the flag out for an unpublished cap. The probe checks the
 whole number in the phrase, so “200 requests” cannot match “1,200 requests”.
 The published quota still includes the numeric amount.
+The registry writer links an identical `value_phrase` to its `quote` with a YAML
+alias. Quotas on the same direct page for the same model IDs also share exact
+repeated source fragments. Edit the anchored text once to update all its uses.
+If the vendor splits a limit, replace the affected alias with the new quote
+and normalize the registry. Keep shorter selectors specific to their quota.
 For a table, set `amount_from_quote: true` with the full value
 in `table.cell_part`. The probe compares the entire selected cell, including
 the unit and interval printed there. For a cell in the form

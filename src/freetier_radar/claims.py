@@ -495,6 +495,16 @@ def _shared_source(root: Path) -> tuple[str, ...]:
     return ("source_urls",) if text.count(url) == 1 and yaml.safe_load(text) == row else ()
 
 
+def _shared_quota_quote(root: Path) -> tuple[str, ...]:
+    from .models import _RegistryDumper, _link_evidence
+    quote = "200 requests per hour"
+    row = {"id": "sample", "source_urls": [], "probe": {},
+           "quotas": [{"quote": quote, "value_phrase": quote}, {"quote": quote}]}
+    _link_evidence(row)
+    text = yaml.dump(row, Dumper=_RegistryDumper, sort_keys=False)
+    return ("value_phrase", "quote") if text.count(quote) == 1 and yaml.safe_load(text) == row else ()
+
+
 def _standard_catalog(root: Path) -> tuple[str, ...]:
     from .models import API_CATALOG_REFERENCE
     raw = {"api": {"base_url": "https://example.org/api/v1/"}, "source_urls": [API_CATALOG_REFERENCE],
@@ -804,6 +814,8 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           "models.quoted_time_deadline, bars.arrivals and the expiry and renewal tests"),
     Claim("CONTRIBUTING.md", r"Keep each shared evidence URL in `(source_urls)`", _shared_source,
           "models.save_registry, _link_evidence and the provider isolation test"),
+    Claim("CONTRIBUTING.md", r"links an identical `(value_phrase)` to its `(quote)` with a YAML",
+          _shared_quota_quote, "models._link_evidence and the quota source isolation test"),
     Claim("CONTRIBUTING.md", r'Use `(api\.base_url/models)` for a standard catalog', _standard_catalog,
           "models.Entry and the catalog round trip in tests/test_models.py"),
     Claim("CONTRIBUTING.md", r'Give each group a `(context_tokens)` map keyed by ID and\s+one `(output_tokens)`',

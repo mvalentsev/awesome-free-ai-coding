@@ -43,6 +43,28 @@ async def test_quota_amount_from_quote_round_trips_and_rechecks(published):
     assert result.status is (ProbeStatus.PASS if published == 200 else ProbeStatus.STALE_IDS)
 
 
+def test_quota_quotes_follow_one_edit_only_within_the_same_source(tmp_path):
+    from freetier_radar.models import load_registry, save_registry
+
+    quota = {**QUOTA, 'value_phrase': QUOTA['quote']}
+    pair = '10 requests per minute and 400 requests per day'
+    entry = Entry.model_validate({**BASE, 'quotas': [
+        quota, {**quota, 'source': 'https://vendor.example/other'},
+        {**QUOTA, 'amount': 10, 'period': 'minute', 'quote': pair, 'value_phrase': '10 requests per minute'},
+        {**QUOTA, 'amount': 400, 'period': 'day', 'quote': pair, 'value_phrase': '400 requests per day'},
+    ]})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [entry])
+    text = path.read_text()
+    assert text.count(QUOTA['quote']) == 2
+    assert text.count(pair) == 1
+    path.write_text(text.replace('200 requests', '300 requests', 1))
+    first, second, *shared = load_registry(path)[0].quotas
+    assert first.amount == 300 and first.value_phrase == first.quote
+    assert second == entry.quotas[1]
+    assert shared == entry.quotas[2:]
+
+
 def test_normalization_keeps_one_source_for_an_unambiguous_amount():
     from freetier_radar.models import _row_payload
     from freetier_radar.quotas import structured_quotas

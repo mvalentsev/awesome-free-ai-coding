@@ -3194,24 +3194,24 @@ class _FlowList(list):
     allow-list is 230 codes)."""
 
 
-class _SourceURL(str):
-    """One named URL in one provider's source list."""
+class _EvidenceText(str):
+    """One named URL or source fragment within a provider."""
     anchor: str
 
 
 class _RegistryDumper(yaml.SafeDumper):
     def ignore_aliases(self, data):
-        if isinstance(data, _SourceURL):
+        if isinstance(data, _EvidenceText):
             return False
         return super().ignore_aliases(data)
 
     def generate_anchor(self, node):
-        if isinstance(node.value, _SourceURL):
+        if isinstance(node.value, _EvidenceText):
             return node.value.anchor
         return super().generate_anchor(node)
 
 
-_RegistryDumper.add_representer(_SourceURL, yaml.SafeDumper.represent_str)
+_RegistryDumper.add_representer(_EvidenceText, yaml.SafeDumper.represent_str)
 _RegistryDumper.add_representer(
     _FlowList, lambda d, data: d.represent_sequence("tag:yaml.org,2002:seq", data, flow_style=True))
 
@@ -3334,11 +3334,11 @@ def _row_payload(e: Entry) -> dict:
 
 def _link_evidence(row: dict) -> None:
     # Let the YAML writer emit an anchor only for a source used again in this
-    # row. Keep connection targets, archived citations and literal quotes independent.
+    # row. Keep connection targets and archived citations independent.
     links = {}
     for number, url in enumerate(row["source_urls"], start=1):
         if url.startswith("https://"):
-            link = _SourceURL(url)
+            link = _EvidenceText(url)
             link.anchor = f"{row['id']}-source-{number}"
             row["source_urls"][number - 1] = links[url] = link
 
@@ -3350,6 +3350,22 @@ def _link_evidence(row: dict) -> None:
         reuse(row["probe"], field)
     for fact in (*row.get("quotas", []), row.get("border"), row.get("access")):
         reuse(fact, "source")
+    # The same page fragment may establish several caps. Separate model
+    # records and followed documents can change independently.
+    fragments = {}
+    for number, quota in enumerate(row.get("quotas", []), start=1):
+        page = quota.get("read", "page") == "page" and not quota.get("follow")
+        scope = (quota.get("source"), tuple(quota.get("model_ids", []))) if page else number
+        for field in ("quote", "condition_quote", "period_quote"):
+            if phrase := quota.get(field):
+                key = (scope, phrase)
+                if key not in fragments:
+                    fragment = _EvidenceText(phrase)
+                    fragment.anchor = f"{row['id']}-quota-{number}-{field}"
+                    fragments[key] = fragment
+                quota[field] = fragments[key]
+        if quota.get("value_phrase") and quota["value_phrase"] == quota.get("quote"):
+            quota["value_phrase"] = quota["quote"]
     reuse(row.get("data_use"), "url")
     if catalog := row.get("page_catalog"):
         reuse(catalog, "source")

@@ -584,10 +584,9 @@ entries:
     scope: account
     label: Free text generation
     source: *cloudflare-workers-ai-source-2
-    quote: Text Generation 300 requests per minute, unless the model requires the
-      Workers Paid plan
-    value_phrase: Text Generation 300 requests per minute, unless the model requires
-      the Workers Paid plan
+    quote: &cloudflare-workers-ai-quota-2-quote Text Generation 300 requests per minute,
+      unless the model requires the Workers Paid plan
+    value_phrase: *cloudflare-workers-ai-quota-2-quote
     reviewed_on: '2026-10-06'
   free_part: sum
   models: []
@@ -1026,20 +1025,19 @@ entries:
     scope: account
     label: Agent usage
     condition: metered models only
-    condition_quote: using a model that is free for your plan does not count against
-      your quota
+    condition_quote: &windsurf-quota-1-condition_quote using a model that is free
+      for your plan does not count against your quota
     source: *windsurf-source-2
-    quote: daily and weekly allowances
+    quote: &windsurf-quota-1-quote daily and weekly allowances
     reviewed_on: '2026-12-04'
   - unit: usage
     period: week
     scope: account
     label: Agent usage
     condition: metered models only
-    condition_quote: using a model that is free for your plan does not count against
-      your quota
+    condition_quote: *windsurf-quota-1-condition_quote
     source: *windsurf-source-2
-    quote: daily and weekly allowances
+    quote: *windsurf-quota-1-quote
     reviewed_on: '2026-12-04'
   - unit: completions
     scope: account
@@ -1149,8 +1147,9 @@ entries:
     period: month
     scope: account
     source: *github-copilot-free-source-2
-    quote: Copilot Free includes 2000 code completions per month
-    value_phrase: Copilot Free includes 2000 code completions per month
+    quote: &github-copilot-free-quota-1-quote Copilot Free includes 2000 code completions
+      per month
+    value_phrase: *github-copilot-free-quota-1-quote
     reviewed_on: '2026-10-29'
   - unit: credits
     period: month
@@ -1295,8 +1294,8 @@ entries:
     unit: credits
     period: month
     scope: account
-    quote: Kiro Free $0 per month 50 credits
-    value_phrase: Kiro Free $0 per month 50 credits
+    quote: &kiro-quota-1-quote Kiro Free $0 per month 50 credits
+    value_phrase: *kiro-quota-1-quote
     reviewed_on: '2026-10-06'
   free_part: models
   models:
@@ -1698,8 +1697,9 @@ entries:
     scope: disputed
     label: Anonymous lane
     source: *ovh-ai-endpoints-source-2
-    quote: 'Anonymous: 2 requests per minute, per IP and per model.'
-    value_phrase: 'Anonymous: 2 requests per minute, per IP and per model.'
+    quote: &ovh-ai-endpoints-quota-1-quote 'Anonymous: 2 requests per minute, per
+      IP and per model.'
+    value_phrase: *ovh-ai-endpoints-quota-1-quote
     reviewed_on: '2026-11-17'
   free_part: models
   models:
@@ -1995,10 +1995,9 @@ entries:
     period: month
     scope: account
     label: HF-routed usage
-    quote: monthly credits can be spent on extra usage (pay-as-you-go) free users
-      $0.10, subject to change
-    value_phrase: monthly credits can be spent on extra usage (pay-as-you-go) free
-      users $0.10, subject to change
+    quote: &huggingface-inference-quota-1-quote monthly credits can be spent on extra
+      usage (pay-as-you-go) free users $0.10, subject to change
+    value_phrase: *huggingface-inference-quota-1-quote
     reviewed_on: '2026-10-06'
   free_part: sum
   models: []
@@ -2349,9 +2348,9 @@ entries:
     scope: account
     label: Pro trial
     condition: Valid for 2 weeks
-    condition_quote: The 2-week Pro Trial includes 300 credits
-    quote: The 2-week Pro Trial includes 300 credits
-    value_phrase: The 2-week Pro Trial includes 300 credits
+    condition_quote: &qoder-quota-1-quote The 2-week Pro Trial includes 300 credits
+    quote: *qoder-quota-1-quote
+    value_phrase: *qoder-quota-1-quote
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: credits
@@ -2373,7 +2372,7 @@ entries:
     state: unmetered
     label: Pro trial completion and next edits
     condition: Valid for 2 weeks
-    condition_quote: The 2-week Pro Trial includes 300 credits
+    condition_quote: *qoder-quota-1-quote
     quote: Unlimited completions & next edits
     reviewed_on: '2026-12-04'
   - unit: requests
@@ -2454,10 +2453,9 @@ entries:
     period: month
     scope: account
     source: *charm-hyper-source-3
-    quote: Every new Hyper account starts on the free plan with 100 hypercredits that
-      refresh monthly.
-    value_phrase: Every new Hyper account starts on the free plan with 100 hypercredits
-      that refresh monthly.
+    quote: &charm-hyper-quota-1-quote Every new Hyper account starts on the free plan
+      with 100 hypercredits that refresh monthly.
+    value_phrase: *charm-hyper-quota-1-quote
     reviewed_on: '2026-10-06'
   free_part: sum
   models: []
@@ -2655,9 +2653,9 @@ entries:
     scope: account
     label: Without credit
     source: *bazaarlink-source-1
-    quote: 'No credit: 10 RPM'
-    value_phrase: 'No credit: 10 RPM'
-    period_quote: RPM uses a rolling 60-second window
+    quote: &bazaarlink-quota-1-quote 'No credit: 10 RPM'
+    value_phrase: *bazaarlink-quota-1-quote
+    period_quote: &bazaarlink-quota-1-period_quote RPM uses a rolling 60-second window
     reviewed_on: '2026-11-10'
   - amount_from_quote: true
     unit: weighted units
@@ -2665,8 +2663,8 @@ entries:
     scope: account
     label: Without credit
     source: *bazaarlink-source-1
-    quote: 60 weighted units/day
-    value_phrase: 60 weighted units/day
+    quote: &bazaarlink-quota-2-quote 60 weighted units/day
+    value_phrase: *bazaarlink-quota-2-quote
     reviewed_on: '2026-11-10'
   - amount_from_quote: true
     unit: requests
@@ -2675,9 +2673,9 @@ entries:
     scope: account
     label: With credit
     source: *bazaarlink-source-1
-    quote: 'With credit: 20 RPM'
-    value_phrase: 'With credit: 20 RPM'
-    period_quote: RPM uses a rolling 60-second window
+    quote: &bazaarlink-quota-3-quote 'With credit: 20 RPM'
+    value_phrase: *bazaarlink-quota-3-quote
+    period_quote: *bazaarlink-quota-1-period_quote
     reviewed_on: '2026-11-10'
   - amount_from_quote: true
     unit: weighted units
@@ -2685,8 +2683,8 @@ entries:
     scope: account
     label: With credit
     source: *bazaarlink-source-1
-    quote: 120 weighted units/day
-    value_phrase: 120 weighted units/day
+    quote: &bazaarlink-quota-4-quote 120 weighted units/day
+    value_phrase: *bazaarlink-quota-4-quote
     reviewed_on: '2026-11-10'
   - amount_from_quote: true
     unit: requests
@@ -2694,8 +2692,8 @@ entries:
     scope: account
     label: Free models
     source: *bazaarlink-source-1
-    quote: 'Concurrent free requests per account: 2'
-    value_phrase: 'Concurrent free requests per account: 2'
+    quote: &bazaarlink-quota-5-quote 'Concurrent free requests per account: 2'
+    value_phrase: *bazaarlink-quota-5-quote
     reviewed_on: '2026-11-10'
   - amount_from_quote: true
     unit: requests
@@ -2703,8 +2701,8 @@ entries:
     scope: endpoint
     label: Free models
     source: *bazaarlink-source-1
-    quote: 'Site-wide free cap: 20 RPM'
-    value_phrase: 'Site-wide free cap: 20 RPM'
+    quote: &bazaarlink-quota-6-quote 'Site-wide free cap: 20 RPM'
+    value_phrase: *bazaarlink-quota-6-quote
     reviewed_on: '2026-11-10'
   - unit: requests
     scope: ip
@@ -3166,8 +3164,8 @@ entries:
     period: minute
     scope: account
     source: *sea-lion-source-2
-    quote: 10 requests per minute per user
-    value_phrase: 10 requests per minute per user
+    quote: &sea-lion-quota-1-quote 10 requests per minute per user
+    value_phrase: *sea-lion-quota-1-quote
     reviewed_on: '2026-10-06'
   free_part: models
   models: []
@@ -3281,16 +3279,16 @@ entries:
     period: day
     scope: account
     label: Economy models
-    quote: 10 free AI interactions every day on Economy models
-    value_phrase: 10 free AI interactions every day on Economy models
+    quote: &codegpt-quota-1-quote 10 free AI interactions every day on Economy models
+    value_phrase: *codegpt-quota-1-quote
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: USD
     period: one-time
     scope: account
     label: Premium models
-    quote: $1.00 welcome credit for premium models
-    value_phrase: $1.00 welcome credit for premium models
+    quote: &codegpt-quota-2-quote $1.00 welcome credit for premium models
+    value_phrase: *codegpt-quota-2-quote
     reviewed_on: '2026-10-06'
   free_part: unnamed
   models: []
@@ -3882,9 +3880,9 @@ entries:
     period: one-time
     scope: account
     source: *inception-labs-source-2
-    quote: every new account includes a one-time credit of 100 million free tokens.
-    value_phrase: every new account includes a one-time credit of 100 million free
-      tokens.
+    quote: &inception-labs-quota-1-quote every new account includes a one-time credit
+      of 100 million free tokens.
+    value_phrase: *inception-labs-quota-1-quote
     reviewed_on: '2026-11-10'
   - amount: 1000.0
     unit: requests
@@ -4019,8 +4017,8 @@ entries:
     unit: tokens
     period: one-time
     scope: account
-    quote: 100 million tokens as a gift at signup.
-    value_phrase: 100 million tokens as a gift at signup.
+    quote: &dahl-inference-quota-1-quote 100 million tokens as a gift at signup.
+    value_phrase: *dahl-inference-quota-1-quote
     reviewed_on: '2026-10-06'
   free_part: sum
   models: []
@@ -4311,8 +4309,9 @@ entries:
     scope: ip
     label: Hermes public endpoint
     source: *uncloseai-source-2
-    quote: 'hermes.ai.unturf.com : public, 3 requests per second per IP'
-    value_phrase: 'hermes.ai.unturf.com : public, 3 requests per second per IP'
+    quote: &uncloseai-quota-1-quote 'hermes.ai.unturf.com : public, 3 requests per
+      second per IP'
+    value_phrase: *uncloseai-quota-1-quote
     reviewed_on: '2026-10-06'
   free_part: models
   models: []
@@ -4727,8 +4726,8 @@ entries:
     scope: account-model
     label: 'Tier 1: Manta Mini 1.0'
     source: *meganova-source-2
-    quote: 'Manta Mini 1.0: 50 RPD'
-    value_phrase: 'Manta Mini 1.0: 50 RPD'
+    quote: &meganova-quota-1-quote 'Manta Mini 1.0: 50 RPD'
+    value_phrase: *meganova-quota-1-quote
     model_ids:
     - meganova-ai/manta-mini-1.0
     reviewed_on: '2026-10-06'
@@ -4738,8 +4737,8 @@ entries:
     scope: account-model
     label: 'Tier 1: Manta Flash 1.0'
     source: *meganova-source-2
-    quote: 'Manta Flash 1.0: 50 RPD'
-    value_phrase: 'Manta Flash 1.0: 50 RPD'
+    quote: &meganova-quota-2-quote 'Manta Flash 1.0: 50 RPD'
+    value_phrase: *meganova-quota-2-quote
     model_ids:
     - meganova-ai/manta-flash-1.0
     reviewed_on: '2026-10-06'
@@ -4749,8 +4748,8 @@ entries:
     scope: account-model
     label: 'Tier 1: Mistral-Small-3.2-24B-Instruct-2506'
     source: *meganova-source-2
-    quote: 'Mistral-Small-3.2-24B-Instruct-2506: 50 RPD'
-    value_phrase: 'Mistral-Small-3.2-24B-Instruct-2506: 50 RPD'
+    quote: &meganova-quota-3-quote 'Mistral-Small-3.2-24B-Instruct-2506: 50 RPD'
+    value_phrase: *meganova-quota-3-quote
     model_ids:
     - mistralai/Mistral-Small-3.2-24B-Instruct-2506
     reviewed_on: '2026-10-06'
@@ -4762,8 +4761,8 @@ entries:
     condition: After a $1 deposit
     condition_quote: $1 deposit to unlock
     source: *meganova-source-5
-    quote: 'Manta Mini 1.0: 500 RPD'
-    value_phrase: 'Manta Mini 1.0: 500 RPD'
+    quote: &meganova-quota-4-quote 'Manta Mini 1.0: 500 RPD'
+    value_phrase: *meganova-quota-4-quote
     model_ids:
     - meganova-ai/manta-mini-1.0
     reviewed_on: '2026-10-06'
@@ -4775,8 +4774,8 @@ entries:
     condition: After a $1 deposit
     condition_quote: $1 deposit to unlock
     source: *meganova-source-5
-    quote: 'Manta Flash 1.0: 500 RPD'
-    value_phrase: 'Manta Flash 1.0: 500 RPD'
+    quote: &meganova-quota-5-quote 'Manta Flash 1.0: 500 RPD'
+    value_phrase: *meganova-quota-5-quote
     model_ids:
     - meganova-ai/manta-flash-1.0
     reviewed_on: '2026-10-06'
@@ -4788,8 +4787,8 @@ entries:
     condition: After a $1 deposit
     condition_quote: $1 deposit to unlock
     source: *meganova-source-5
-    quote: 'Mistral-Small-3.2-24B-Instruct-2506: 300 RPD'
-    value_phrase: 'Mistral-Small-3.2-24B-Instruct-2506: 300 RPD'
+    quote: &meganova-quota-6-quote 'Mistral-Small-3.2-24B-Instruct-2506: 300 RPD'
+    value_phrase: *meganova-quota-6-quote
     model_ids:
     - mistralai/Mistral-Small-3.2-24B-Instruct-2506
     reviewed_on: '2026-10-06'
@@ -4801,8 +4800,8 @@ entries:
     condition: After a $1 deposit
     condition_quote: $1 deposit to unlock
     source: *meganova-source-5
-    quote: 'Manta Pro 1.0: 50 RPD'
-    value_phrase: 'Manta Pro 1.0: 50 RPD'
+    quote: &meganova-quota-7-quote 'Manta Pro 1.0: 50 RPD'
+    value_phrase: *meganova-quota-7-quote
     model_ids:
     - meganova-ai/manta-pro-1.0
     reviewed_on: '2026-10-06'
@@ -4814,8 +4813,8 @@ entries:
     condition: After a $1 deposit
     condition_quote: $1 deposit to unlock
     source: *meganova-source-5
-    quote: 'GLM-4.7-Flash: 50 RPD'
-    value_phrase: 'GLM-4.7-Flash: 50 RPD'
+    quote: &meganova-quota-8-quote 'GLM-4.7-Flash: 50 RPD'
+    value_phrase: *meganova-quota-8-quote
     model_ids:
     - zai-org/GLM-4.7-Flash
     reviewed_on: '2026-10-06'
@@ -4825,8 +4824,8 @@ entries:
     scope: account
     label: Tier 1
     source: *meganova-source-2
-    quote: 60 requests per minute
-    value_phrase: 60 requests per minute
+    quote: &meganova-quota-9-quote 60 requests per minute
+    value_phrase: *meganova-quota-9-quote
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: tokens
@@ -4834,8 +4833,8 @@ entries:
     scope: account
     label: Tier 1
     source: *meganova-source-2
-    quote: 200,000 tokens per minute
-    value_phrase: 200,000 tokens per minute
+    quote: &meganova-quota-10-quote 200,000 tokens per minute
+    value_phrase: *meganova-quota-10-quote
     reviewed_on: '2026-10-06'
   free_part: models
   models:
@@ -5104,14 +5103,12 @@ entries:
     label: Shanghai AI Lab models
     condition: Per model; model pages say per person, the guide says per account.
       Input, output and reasoning count; new accounts have a lower first-day allowance.
-    condition_quote: Hak her hesap için ve her model için ayrı, günde 500.000 token'dır;
-      girdi ve çıktı birlikte sayılır, düşünme token'ları da dahildir ve yeni hesaplar
-      ilk gün daha düşük bir hakla başlar.
+    condition_quote: &llmtr-quota-12-quote Hak her hesap için ve her model için ayrı,
+      günde 500.000 token'dır; girdi ve çıktı birlikte sayılır, düşünme token'ları
+      da dahildir ve yeni hesaplar ilk gün daha düşük bir hakla başlar.
     reset: 00:00'da (TSİ)
     source: *llmtr-source-37
-    quote: Hak her hesap için ve her model için ayrı, günde 500.000 token'dır; girdi
-      ve çıktı birlikte sayılır, düşünme token'ları da dahildir ve yeni hesaplar ilk
-      gün daha düşük bir hakla başlar.
+    quote: *llmtr-quota-12-quote
     value_phrase: günde 500.000 token
     model_ids:
     - internlm/intern-s2-free
@@ -5165,9 +5162,9 @@ entries:
       cannot be disabled or adjusted
     condition_quote: Model her istekte düşünür; düşünme kapatılamaz ve seviyesi ayarlanamaz.
     source: *llmtr-source-50
-    quote: Ücretsiz kullanım bir token hakkı ve günlük istek hakkıyla sınırlıdır;
-      girdi, çıktı ve önbellekten okunan girdi birlikte sayılır, token hakkı dönem
-      içinde yenilenmez.
+    quote: &llmtr-quota-16-quote Ücretsiz kullanım bir token hakkı ve günlük istek
+      hakkıyla sınırlıdır; girdi, çıktı ve önbellekten okunan girdi birlikte sayılır,
+      token hakkı dönem içinde yenilenmez.
     model_ids:
     - baidu/ernie-5.5-flash-preview-free
     reviewed_on: '2026-11-13'
@@ -5176,9 +5173,7 @@ entries:
     scope: unspecified
     label: ERNIE 5.5 Flash promotion
     source: *llmtr-source-50
-    quote: Ücretsiz kullanım bir token hakkı ve günlük istek hakkıyla sınırlıdır;
-      girdi, çıktı ve önbellekten okunan girdi birlikte sayılır, token hakkı dönem
-      içinde yenilenmez.
+    quote: *llmtr-quota-16-quote
     model_ids:
     - baidu/ernie-5.5-flash-preview-free
     reviewed_on: '2026-11-13'
@@ -5554,10 +5549,9 @@ entries:
     scope: project
     label: Open Source program
     condition: Qualified projects; application required
-    condition_quote: Qualified open source projects can apply to the Qodo for Open
-      Source program for free access.
-    quote: Qualified open source projects can apply to the Qodo for Open Source program
-      for free access.
+    condition_quote: &qodo-quota-2-quote Qualified open source projects can apply
+      to the Qodo for Open Source program for free access.
+    quote: *qodo-quota-2-quote
     reviewed_on: '2026-11-23'
   free_part: unnamed
   models: []
@@ -5897,24 +5891,24 @@ entries:
     period: month
     scope: plan
     label: Lite
-    quote: 300,000 tokens per month
-    value_phrase: 300,000 tokens per month
+    quote: &ibm-watsonx-ai-quota-1-quote 300,000 tokens per month
+    value_phrase: *ibm-watsonx-ai-quota-1-quote
     reviewed_on: '2026-11-01'
   - amount_from_quote: true
     unit: CUH
     period: month
     scope: plan
     label: Lite compute
-    quote: 20 CUH per month
-    value_phrase: 20 CUH per month
+    quote: &ibm-watsonx-ai-quota-2-quote 20 CUH per month
+    value_phrase: *ibm-watsonx-ai-quota-2-quote
     reviewed_on: '2026-11-01'
   - amount_from_quote: true
     unit: requests
     period: second
     scope: plan
     label: Lite
-    quote: 2 inference requests per second
-    value_phrase: 2 inference requests per second
+    quote: &ibm-watsonx-ai-quota-3-quote 2 inference requests per second
+    value_phrase: *ibm-watsonx-ai-quota-3-quote
     reviewed_on: '2026-11-01'
   free_part: models
   models: []
@@ -6201,24 +6195,24 @@ entries:
     period: minute
     scope: account
     label: Trial traffic
-    quote: 10 requests per minute
-    value_phrase: 10 requests per minute
+    quote: &routerplex-quota-2-quote 10 requests per minute
+    value_phrase: *routerplex-quota-2-quote
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: tokens
     period: minute
     scope: account
     label: Trial traffic
-    quote: 250,000 tokens per minute
-    value_phrase: 250,000 tokens per minute
+    quote: &routerplex-quota-3-quote 250,000 tokens per minute
+    value_phrase: *routerplex-quota-3-quote
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: requests
     period: concurrent
     scope: account
     label: Trial traffic
-    quote: four concurrent requests
-    value_phrase: four concurrent requests
+    quote: &routerplex-quota-4-quote four concurrent requests
+    value_phrase: *routerplex-quota-4-quote
     reviewed_on: '2026-10-06'
   free_part: unnamed
   models: []
@@ -6418,8 +6412,8 @@ entries:
     period: week
     scope: account
     reset: Resets Monday at 00:00 UTC.
-    quote: 15 free requests a week.
-    value_phrase: 15 free requests a week.
+    quote: &yolo-auto-quota-1-quote 15 free requests a week.
+    value_phrase: *yolo-auto-quota-1-quote
     reviewed_on: '2026-10-06'
   free_part: models
   models:
@@ -6567,9 +6561,10 @@ entries:
     scope: account
     label: Shared Zed and Delta trial
     condition: Valid for 14 days
-    condition_quote: for 14 days from when you start the trial
-    quote: Trials include $5 of GPT-6 Luna usage
-    value_phrase: Trials include $5 of GPT-6 Luna usage
+    condition_quote: &zed-quota-1-condition_quote for 14 days from when you start
+      the trial
+    quote: &zed-quota-1-quote Trials include $5 of GPT-6 Luna usage
+    value_phrase: *zed-quota-1-quote
     reviewed_on: '2026-11-26'
   - unit: edit predictions
     period: one-time
@@ -6577,7 +6572,7 @@ entries:
     state: unmetered
     label: Shared Zed and Delta trial
     condition: Valid for 14 days
-    condition_quote: for 14 days from when you start the trial
+    condition_quote: *zed-quota-1-condition_quote
     quote: unlimited Edit Predictions for 14 days from when you start the trial
     reviewed_on: '2026-11-26'
   - amount_from_quote: true
@@ -6586,8 +6581,8 @@ entries:
     scope: account
     label: Verified student plan
     condition: Existing verified students for one year. New applications paused
-    condition_quote: The plan is free for one year for verified university students.
-      New applications are currently paused.
+    condition_quote: &zed-quota-3-condition_quote The plan is free for one year for
+      verified university students. New applications are currently paused.
     quote: $10/month in hosted AI credits for GPT Luna only
     value_phrase: $10/month in hosted AI credits
     reviewed_on: '2026-11-26'
@@ -6596,8 +6591,7 @@ entries:
     state: unmetered
     label: Verified student plan
     condition: Existing verified students for one year. New applications paused
-    condition_quote: The plan is free for one year for verified university students.
-      New applications are currently paused.
+    condition_quote: *zed-quota-3-condition_quote
     quote: The Zed Student Plan includes unlimited Edit Predictions
     reviewed_on: '2026-11-26'
   free_part: sum
@@ -6674,8 +6668,8 @@ entries:
     scope: account
     label: Free accounts
     source: *token-harbor-source-8
-    quote: 60 requests/minute and 1,800 requests/hour per account, shared across all
-      your API keys and all models.
+    quote: &token-harbor-quota-2-quote 60 requests/minute and 1,800 requests/hour
+      per account, shared across all your API keys and all models.
     value_phrase: 60 requests/minute
     reviewed_on: '2026-10-27'
   - amount_from_quote: true
@@ -6684,8 +6678,7 @@ entries:
     scope: account
     label: Free accounts
     source: *token-harbor-source-8
-    quote: 60 requests/minute and 1,800 requests/hour per account, shared across all
-      your API keys and all models.
+    quote: *token-harbor-quota-2-quote
     value_phrase: 1,800 requests/hour
     reviewed_on: '2026-10-27'
   - amount_from_quote: true
@@ -6694,7 +6687,8 @@ entries:
     scope: ip
     label: Free accounts
     source: *token-harbor-source-8
-    quote: 100 requests/minute and 3,000 requests/hour per IP address.
+    quote: &token-harbor-quota-4-quote 100 requests/minute and 3,000 requests/hour
+      per IP address.
     value_phrase: 100 requests/minute
     reviewed_on: '2026-10-27'
   - amount_from_quote: true
@@ -6703,7 +6697,7 @@ entries:
     scope: ip
     label: Free accounts
     source: *token-harbor-source-8
-    quote: 100 requests/minute and 3,000 requests/hour per IP address.
+    quote: *token-harbor-quota-4-quote
     value_phrase: 3,000 requests/hour
     reviewed_on: '2026-10-27'
   free_part: models
@@ -6956,16 +6950,16 @@ entries:
     scope: account
     state: disputed
     label: Documented credit; signup eligibility unverified
-    quote: $1 credit
-    value_phrase: $1 credit
+    quote: &fireworks-ai-quota-1-quote $1 credit
+    value_phrase: *fireworks-ai-quota-1-quote
     reviewed_on: '2026-11-17'
   - amount_from_quote: true
     unit: requests
     period: minute
     scope: account
     source: *fireworks-ai-source-3
-    quote: No payment method or no credits 10 RPM
-    value_phrase: No payment method or no credits 10 RPM
+    quote: &fireworks-ai-quota-2-quote No payment method or no credits 10 RPM
+    value_phrase: *fireworks-ai-quota-2-quote
     reviewed_on: '2026-10-29'
   free_part: sum
   models: []
@@ -7164,8 +7158,8 @@ entries:
     label: Claimed promotional package
     condition: Valid for 1 year
     condition_quote: 有效期 1 年
-    quote: 所有语言模型均提供 100 万 Tokens 的免费体验额度，有效期 1 年
-    value_phrase: 所有语言模型均提供 100 万 Tokens 的免费体验额度，有效期 1 年
+    quote: &tencent-tokenhub-quota-1-quote 所有语言模型均提供 100 万 Tokens 的免费体验额度，有效期 1 年
+    value_phrase: *tencent-tokenhub-quota-1-quote
     period_quote: 免费体验包每个账号每个模型仅可领取一次
     reviewed_on: '2026-10-06'
   free_part: models
@@ -7236,16 +7230,16 @@ entries:
     window: 4
     scope: account
     label: Open models up to 7B
-    quote: \$1 free credits, refreshed every 4 weeks
-    value_phrase: \$1 free credits, refreshed every 4 weeks
+    quote: &bytez-quota-1-quote \$1 free credits, refreshed every 4 weeks
+    value_phrase: *bytez-quota-1-quote
     reviewed_on: '2026-10-22'
   - amount_from_quote: true
     unit: requests
     period: concurrent
     scope: account
     label: Open models up to 7B
-    quote: 1 concurrent request (open models)
-    value_phrase: 1 concurrent request (open models)
+    quote: &bytez-quota-2-quote 1 concurrent request (open models)
+    value_phrase: *bytez-quota-2-quote
     reviewed_on: '2026-10-22'
   free_part: sum
   models: []
@@ -7428,8 +7422,8 @@ entries:
     unit: requests
     period: day
     scope: account
-    quote: 每位用户每日拥有 100 次免费调用次数
-    value_phrase: 每位用户每日拥有 100 次免费调用次数
+    quote: &moark-quota-1-quote 每位用户每日拥有 100 次免费调用次数
+    value_phrase: *moark-quota-1-quote
     reviewed_on: '2026-10-06'
   free_part: models
   models: []
@@ -7558,8 +7552,8 @@ entries:
     unit: USD
     period: one-time
     scope: account
-    quote: Every new account starts with a $5 welcome credit.
-    value_phrase: Every new account starts with a $5 welcome credit.
+    quote: &blue-claw-quota-1-quote Every new account starts with a $5 welcome credit.
+    value_phrase: *blue-claw-quota-1-quote
     reviewed_on: '2026-10-06'
   free_part: unnamed
   models: []
@@ -7748,8 +7742,8 @@ entries:
     unit: USD
     scope: account
     label: Signup credit
-    quote: an agent-created account has $0.05
-    value_phrase: an agent-created account has $0.05
+    quote: &impossibl-quota-1-quote an agent-created account has $0.05
+    value_phrase: *impossibl-quota-1-quote
     reviewed_on: '2026-11-12'
   - amount_from_quote: true
     unit: USD
@@ -7757,8 +7751,8 @@ entries:
     scope: account
     label: Email-claim grant
     source: *impossibl-source-2
-    quote: $1 in credits (granted once per human)
-    value_phrase: $1 in credits (granted once per human)
+    quote: &impossibl-quota-2-quote $1 in credits (granted once per human)
+    value_phrase: *impossibl-quota-2-quote
     reviewed_on: '2026-10-06'
   free_part: sum
   models: []
@@ -7824,9 +7818,10 @@ entries:
     label: Signup credit
     condition: current issuance and amount are unconfirmed; unused signup credits
       expire 14 days after signup
-    condition_quote: All unused signup credits and bonuses expire 14 days after signup.
+    condition_quote: &the-grid-quota-1-quote All unused signup credits and bonuses
+      expire 14 days after signup.
     source: https://thegrid.ai/terms-of-use
-    quote: All unused signup credits and bonuses expire 14 days after signup.
+    quote: *the-grid-quota-1-quote
     period_quote: signup credits
     reviewed_on: '2026-11-17'
   - amount_from_quote: true
@@ -7834,16 +7829,17 @@ entries:
     period: day
     scope: account
     label: Before first deposit
-    quote: Free accounts have a daily request limit of 100 requests.
-    value_phrase: Free accounts have a daily request limit of 100 requests.
+    quote: &the-grid-quota-2-quote Free accounts have a daily request limit of 100
+      requests.
+    value_phrase: *the-grid-quota-2-quote
     reviewed_on: '2026-11-12'
   - amount_from_quote: true
     unit: requests
     period: concurrent
     scope: account
     label: Before first deposit
-    quote: 3 concurrent requests
-    value_phrase: 3 concurrent requests
+    quote: &the-grid-quota-3-quote 3 concurrent requests
+    value_phrase: *the-grid-quota-3-quote
     reviewed_on: '2026-11-12'
   free_part: unnamed
   models: []
@@ -7903,9 +7899,9 @@ entries:
     period: one-time
     scope: account
     label: Standard signup grant
-    quote: '"yes! all users receive",["$","b",null,{"children":" $2 "}],"in free credits.'
-    value_phrase: '"yes! all users receive",["$","b",null,{"children":" $2 "}],"in
-      free credits.'
+    quote: &hpc-ai-quota-1-quote '"yes! all users receive",["$","b",null,{"children":"
+      $2 "}],"in free credits.'
+    value_phrase: *hpc-ai-quota-1-quote
     period_quote: welcome! you've got
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
@@ -7915,9 +7911,9 @@ entries:
     label: Signup grant with invite code
     condition: Use invite code HPCAI-MAPI
     condition_quote: HPCAI-MAPI
-    quote: '"automatically get",["$","b",null,{"children":" $4 "}],"to get started.'
-    value_phrase: '"automatically get",["$","b",null,{"children":" $4 "}],"to get
-      started.'
+    quote: &hpc-ai-quota-2-quote '"automatically get",["$","b",null,{"children":"
+      $4 "}],"to get started.'
+    value_phrase: *hpc-ai-quota-2-quote
     period_quote: new accounts using the invite code
     reviewed_on: '2026-10-06'
   - amount: 5.0
@@ -8644,8 +8640,8 @@ entries:
     period: day
     scope: ip
     reset: reset at 00:00 UTC
-    quote: 20M tokens per day per address
-    value_phrase: 20M tokens per day per address
+    quote: &llmtech-quota-1-quote 20M tokens per day per address
+    value_phrase: *llmtech-quota-1-quote
     reviewed_on: '2026-10-29'
   - unit: requests
     period: concurrent
@@ -8658,8 +8654,9 @@ entries:
     unit: requests
     period: concurrent
     scope: endpoint
-    quote: it shares the endpoint's 64 requests in flight with other keys
-    value_phrase: it shares the endpoint's 64 requests in flight with other keys
+    quote: &llmtech-quota-3-quote it shares the endpoint's 64 requests in flight with
+      other keys
+    value_phrase: *llmtech-quota-3-quote
     reviewed_on: '2026-10-29'
   free_part: models
   models:
@@ -8736,9 +8733,9 @@ entries:
     state: account-specific
     label: Verified free models
     condition: fixed limits unless dynamic rate limiting is enabled for the model
-    condition_quote: 未开启动态限流的免费模型，其 Rate Limits 固定
+    condition_quote: &siliconflow-cn-quota-1-quote 未开启动态限流的免费模型，其 Rate Limits 固定
     source: *siliconflow-cn-source-2
-    quote: 未开启动态限流的免费模型，其 Rate Limits 固定
+    quote: *siliconflow-cn-quota-1-quote
     reviewed_on: '2026-12-18'
   free_part: models
   models:
@@ -8826,8 +8823,8 @@ entries:
     condition: Valid for the day
     condition_quote: 当日有效
     source: https://www.modelscope.cn/api/v1/document/main_doc_CN_prod
-    quote: 200魔粒/日
-    value_phrase: 200魔粒/日
+    quote: &modelscope-quota-1-quote 200魔粒/日
+    value_phrase: *modelscope-quota-1-quote
     period_quote: 每日最多激励1次
     follow:
       field: Data.TargetPrefix
@@ -8841,8 +8838,8 @@ entries:
     condition: Alibaba Cloud account bound; valid for the day
     condition_quote: 绑定阿里云账号后，每日登录即可使用，当日有效
     source: https://www.modelscope.cn/api/v1/document/main_doc_CN_prod
-    quote: 50魔粒/日
-    value_phrase: 50魔粒/日
+    quote: &modelscope-quota-2-quote 50魔粒/日
+    value_phrase: *modelscope-quota-2-quote
     period_quote: 每日最多激励1次
     follow:
       field: Data.TargetPrefix
@@ -9050,7 +9047,7 @@ entries:
     scope: account-model
     label: BigModel Start Plan
     condition: First 5 days only
-    condition_quote: the trial lasts 5 days only
+    condition_quote: &zcode-quota-1-condition_quote the trial lasts 5 days only
     quote: GLM-5.4 3 million tokens / day
     value_phrase: 3 million tokens / day
     families:
@@ -9062,7 +9059,7 @@ entries:
     scope: account-model
     label: BigModel Start Plan
     condition: First 5 days only
-    condition_quote: the trial lasts 5 days only
+    condition_quote: *zcode-quota-1-condition_quote
     quote: GLM-5.3-Flash 5 million tokens / day
     value_phrase: 5 million tokens / day
     families:
@@ -9273,9 +9270,9 @@ entries:
     scope: account
     label: Pro trial
     condition: Valid for 2 weeks
-    condition_quote: 有限的体验额度，含为期 2 周的试用及 300 Credits
-    quote: 有限的体验额度，含为期 2 周的试用及 300 Credits
-    value_phrase: 有限的体验额度，含为期 2 周的试用及 300 Credits
+    condition_quote: &qoder-cn-quota-1-quote 有限的体验额度，含为期 2 周的试用及 300 Credits
+    quote: *qoder-cn-quota-1-quote
+    value_phrase: *qoder-cn-quota-1-quote
     reviewed_on: '2026-11-10'
   - amount_from_quote: true
     unit: credits
@@ -9350,9 +9347,9 @@ entries:
     period: one-time
     scope: account
     condition: Valid for 7 days
-    condition_quote: 赠7天有效期5000积分（首次）
-    quote: 赠7天有效期5000积分（首次）
-    value_phrase: 赠7天有效期5000积分（首次）
+    condition_quote: &baidu-comate-quota-1-quote 赠7天有效期5000积分（首次）
+    quote: *baidu-comate-quota-1-quote
+    value_phrase: *baidu-comate-quota-1-quote
     reviewed_on: '2026-10-06'
   - unit: completions
     scope: account
@@ -9817,7 +9814,7 @@ entries:
     state: account-specific
     label: Free models
     source: *simplellm-source-2
-    quote: free-model hourly/daily request and token counters
+    quote: &simplellm-quota-3-quote free-model hourly/daily request and token counters
     reviewed_on: '2026-11-17'
   - unit: requests
     period: day
@@ -9825,7 +9822,7 @@ entries:
     state: account-specific
     label: Free models
     source: *simplellm-source-2
-    quote: free-model hourly/daily request and token counters
+    quote: *simplellm-quota-3-quote
     reviewed_on: '2026-11-17'
   - unit: tokens
     period: hour
@@ -9833,7 +9830,7 @@ entries:
     state: account-specific
     label: Free models
     source: *simplellm-source-2
-    quote: free-model hourly/daily request and token counters
+    quote: *simplellm-quota-3-quote
     reviewed_on: '2026-11-17'
   - unit: tokens
     period: day
@@ -9841,7 +9838,7 @@ entries:
     state: account-specific
     label: Free models
     source: *simplellm-source-2
-    quote: free-model hourly/daily request and token counters
+    quote: *simplellm-quota-3-quote
     reviewed_on: '2026-11-17'
   free_part: models
   models:
@@ -9983,12 +9980,12 @@ entries:
     scope: account
     label: Shared free-model calls
     condition: before the first completed top-up
-    condition_quote: a one-time top-up removes the free-tier cap and removes NovAI's
-      request rate limits entirely
+    condition_quote: &novai-quota-1-condition_quote a one-time top-up removes the
+      free-tier cap and removes NovAI's request rate limits entirely
     reset: 00:00 UTC+8
     source: *novai-source-1
-    quote: 10 free-model calls per day and 5 requests per minute on the free tier,
-      resetting at 00:00 UTC+8.
+    quote: &novai-quota-1-quote 10 free-model calls per day and 5 requests per minute
+      on the free tier, resetting at 00:00 UTC+8.
     value_phrase: 10 free-model calls per day
     reviewed_on: '2026-11-10'
   - amount_from_quote: true
@@ -9996,11 +9993,9 @@ entries:
     period: minute
     scope: account
     condition: before the first completed top-up
-    condition_quote: a one-time top-up removes the free-tier cap and removes NovAI's
-      request rate limits entirely
+    condition_quote: *novai-quota-1-condition_quote
     source: *novai-source-1
-    quote: 10 free-model calls per day and 5 requests per minute on the free tier,
-      resetting at 00:00 UTC+8.
+    quote: *novai-quota-1-quote
     value_phrase: 5 requests per minute
     reviewed_on: '2026-11-10'
   - amount_from_quote: true
@@ -10275,10 +10270,9 @@ entries:
     label: Qualified open-source projects
     condition: qualified non-commercial project with an OSI-approved license; application
       required
-    condition_quote: Greptile is free for qualified non-commercial projects with an
-      OSI-approved license.
-    quote: Greptile is free for qualified non-commercial projects with an OSI-approved
-      license.
+    condition_quote: &greptile-quota-2-quote Greptile is free for qualified non-commercial
+      projects with an OSI-approved license.
+    quote: *greptile-quota-2-quote
     reviewed_on: '2026-11-17'
   - amount_from_quote: true
     unit: credits
@@ -10708,11 +10702,10 @@ entries:
     scope: person
     label: Compatible API
     condition: Shared across API keys
-    condition_quote: Generation shares the existing API limit of 60 requests/minute
-      per user across API keys.
+    condition_quote: &onemin-ai-quota-2-quote Generation shares the existing API limit
+      of 60 requests/minute per user across API keys.
     source: *onemin-ai-source-6
-    quote: Generation shares the existing API limit of 60 requests/minute per user
-      across API keys.
+    quote: *onemin-ai-quota-2-quote
     value_phrase: 60 requests/minute
   free_part: sum
   models: []
@@ -10774,12 +10767,11 @@ entries:
     scope: unspecified
     label: First-key trial
     condition: First key; expires after 7 days
-    condition_quote: Your first key comes with $0.50 of free credit, good for 7 days
-      — enough to integrate and test.
-    quote: Your first key comes with $0.50 of free credit, good for 7 days — enough
-      to integrate and test.
+    condition_quote: &notrack-ai-quota-1-quote Your first key comes with $0.50 of
+      free credit, good for 7 days — enough to integrate and test.
+    quote: *notrack-ai-quota-1-quote
     value_phrase: $0.50 of free credit
-    period_quote: Trial keys (before the first top-up)
+    period_quote: &notrack-ai-quota-1-period_quote Trial keys (before the first top-up)
     reviewed_on: '2026-11-16'
   - amount_from_quote: true
     unit: requests
@@ -10787,9 +10779,9 @@ entries:
     scope: key
     label: Trial API
     condition: Before first top-up
-    condition_quote: Trial keys (before the first top-up)
-    quote: 'Trial keys (before the first top-up): concurrent requests — 2, requests
-      per minute — 60.'
+    condition_quote: *notrack-ai-quota-1-period_quote
+    quote: &notrack-ai-quota-2-quote 'Trial keys (before the first top-up): concurrent
+      requests — 2, requests per minute — 60.'
     value_phrase: requests per minute — 60
   - amount_from_quote: true
     unit: requests
@@ -10797,9 +10789,8 @@ entries:
     scope: key
     label: Trial API
     condition: Before first top-up
-    condition_quote: Trial keys (before the first top-up)
-    quote: 'Trial keys (before the first top-up): concurrent requests — 2, requests
-      per minute — 60.'
+    condition_quote: *notrack-ai-quota-1-period_quote
+    quote: *notrack-ai-quota-2-quote
     value_phrase: concurrent requests — 2
   free_part: sum
   models: []
@@ -11647,15 +11638,14 @@ entries:
     unit: queries
     period: month
     scope: account
-    quote: Free $0 100 queries / month 1 API key 60 req/min All endpoints Refills
-      monthly
+    quote: &miapi-quota-1-quote Free $0 100 queries / month 1 API key 60 req/min All
+      endpoints Refills monthly
     value_phrase: 100 queries / month
   - amount_from_quote: true
     unit: requests
     period: minute
     scope: unspecified
-    quote: Free $0 100 queries / month 1 API key 60 req/min All endpoints Refills
-      monthly
+    quote: *miapi-quota-1-quote
     value_phrase: 60 req/min
     reviewed_on: '2026-11-17'
   free_part: sum
@@ -11718,10 +11708,9 @@ entries:
     period: minute
     scope: account
     condition: before the first top-up
-    condition_quote: Each account is limited to 1 successful request per minute before
-      the first top-up and up to 10 per minute after.
-    quote: Each account is limited to 1 successful request per minute before the first
-      top-up and up to 10 per minute after.
+    condition_quote: &beatapi-quota-1-quote Each account is limited to 1 successful
+      request per minute before the first top-up and up to 10 per minute after.
+    quote: *beatapi-quota-1-quote
     value_phrase: 1 successful request per minute
   - amount: 10.0
     unit: requests
@@ -11813,36 +11802,36 @@ entries:
     period: minute
     scope: workspace
     condition: before any top-up
-    condition_quote: '"min_paid_usd":0,'
+    condition_quote: &orcarouter-quota-1-condition_quote '"min_paid_usd":0,'
     source: *orcarouter-source-2
-    quote: '"min_paid_usd":0,"rpm":10,"rpd":50}'
+    quote: &orcarouter-quota-1-quote '"min_paid_usd":0,"rpm":10,"rpd":50}'
     value_phrase: '"rpm":10'
   - amount_from_quote: true
     unit: requests
     period: day
     scope: workspace
     condition: before any top-up
-    condition_quote: '"min_paid_usd":0,'
+    condition_quote: *orcarouter-quota-1-condition_quote
     source: *orcarouter-source-2
-    quote: '"min_paid_usd":0,"rpm":10,"rpd":50}'
+    quote: *orcarouter-quota-1-quote
     value_phrase: '"rpd":50'
   - amount_from_quote: true
     unit: requests
     period: minute
     scope: workspace
     condition: $20 lifetime spend
-    condition_quote: '"min_paid_usd":20,'
+    condition_quote: &orcarouter-quota-3-condition_quote '"min_paid_usd":20,'
     source: *orcarouter-source-2
-    quote: '"min_paid_usd":20,"rpm":20,"rpd":800}'
+    quote: &orcarouter-quota-3-quote '"min_paid_usd":20,"rpm":20,"rpd":800}'
     value_phrase: '"rpm":20'
   - amount_from_quote: true
     unit: requests
     period: day
     scope: workspace
     condition: $20 lifetime spend
-    condition_quote: '"min_paid_usd":20,'
+    condition_quote: *orcarouter-quota-3-condition_quote
     source: *orcarouter-source-2
-    quote: '"min_paid_usd":20,"rpm":20,"rpd":800}'
+    quote: *orcarouter-quota-3-quote
     value_phrase: '"rpd":800'
   - amount_from_quote: true
     unit: requests
@@ -11850,9 +11839,9 @@ entries:
     scope: workspace
     label: DeepSeek tier
     condition: $20 lifetime spend
-    condition_quote: '"min_paid_usd":20,'
+    condition_quote: &orcarouter-quota-5-condition_quote '"min_paid_usd":20,'
     source: *orcarouter-source-2
-    quote: '"min_paid_usd":20,"rpm":100,"rpd":500}'
+    quote: &orcarouter-quota-5-quote '"min_paid_usd":20,"rpm":100,"rpd":500}'
     value_phrase: '"rpm":100'
     model_ids:
     - deepseek/deepseek-v4.1-flash-1214-free
@@ -11862,9 +11851,9 @@ entries:
     scope: workspace
     label: DeepSeek tier
     condition: $20 lifetime spend
-    condition_quote: '"min_paid_usd":20,'
+    condition_quote: *orcarouter-quota-5-condition_quote
     source: *orcarouter-source-2
-    quote: '"min_paid_usd":20,"rpm":100,"rpd":500}'
+    quote: *orcarouter-quota-5-quote
     value_phrase: '"rpd":500'
     model_ids:
     - deepseek/deepseek-v4.1-flash-1214-free
@@ -13640,7 +13629,7 @@ entries:
     scope: person
     label: Guest
     source: *scoutcode-source-2
-    quote: Free without one 10 requests a minute, 200 a day
+    quote: &scoutcode-quota-1-quote Free without one 10 requests a minute, 200 a day
     value_phrase: 10 requests a minute
   - amount_from_quote: true
     unit: requests
@@ -13649,7 +13638,7 @@ entries:
     label: Guest
     reset: The limits reset at midnight UTC.
     source: *scoutcode-source-2
-    quote: Free without one 10 requests a minute, 200 a day
+    quote: *scoutcode-quota-1-quote
     value_phrase: 200 a day
   - amount_from_quote: true
     unit: requests
@@ -13657,7 +13646,8 @@ entries:
     scope: account
     label: Verified
     source: *scoutcode-source-2
-    quote: Free with an account 15 requests a minute, 400 a day
+    quote: &scoutcode-quota-3-quote Free with an account 15 requests a minute, 400
+      a day
     value_phrase: 15 requests a minute
   - amount_from_quote: true
     unit: requests
@@ -13666,7 +13656,7 @@ entries:
     label: Verified
     reset: The limits reset at midnight UTC.
     source: *scoutcode-source-2
-    quote: Free with an account 15 requests a minute, 400 a day
+    quote: *scoutcode-quota-3-quote
     value_phrase: 400 a day
   free_part: models
   models: []

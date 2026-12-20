@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -25005,9 +25005,9 @@
         "anyrouter.top"
       ],
       "name": "AnyRouter",
-      "checked_on": "2026-12-19",
-      "reason": "The operator describes a Claude Code relay at https://docs.anyrouter.top/ and advertises a limited signup bonus and rewards for invitations. The guide identifies no authorized upstream and gives no terms for the daily check-in credits reported by users. The registration page at https://anyrouter.top/register returned a browser challenge.",
-      "reopen_if": "The operator documents the source of model access and its authorization to provide it, with current enrollment and credit terms for the API.",
+      "checked_on": "2026-12-20",
+      "reason": "AnyRouter enables daily check-ins. Its July 2025 announcement raised the daily credit to $25. In October 2026 the operator described one Claude route as reverse engineered. The relay guide identifies no authorized upstream for a separate free route. Sources: https://anyrouter.top/api/status and https://docs.anyrouter.top/.",
+      "reopen_if": "The operator documents an authorized route covered by the credits, with current enrollment and API usage terms.",
       "current": true
     },
     {
