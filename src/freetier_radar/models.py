@@ -3195,8 +3195,13 @@ class _FlowList(list):
 
 
 class _EvidenceText(str):
-    """One named URL or source fragment within a provider."""
+    """One named URL, source fragment or callable ID within a provider."""
     anchor: str
+
+    def __new__(cls, value: str, anchor: str):
+        item = super().__new__(cls, value)
+        item.anchor = anchor
+        return item
 
 
 class _RegistryDumper(yaml.SafeDumper):
@@ -3338,34 +3343,50 @@ def _link_evidence(row: dict) -> None:
     links = {}
     for number, url in enumerate(row["source_urls"], start=1):
         if url.startswith("https://"):
-            link = _EvidenceText(url)
-            link.anchor = f"{row['id']}-source-{number}"
+            link = _EvidenceText(url, f"{row['id']}-source-{number}")
             row["source_urls"][number - 1] = links[url] = link
 
     def reuse(block, field):
-        if block and block.get(field) in links:
-            block[field] = links[block[field]]
+        url = block and block.get(field)
+        if url and url.startswith("https://"):
+            if url not in links:
+                links[url] = _EvidenceText(url, f"{row['id']}-evidence-{len(links) + 1}")
+            block[field] = links[url]
 
     for field in ("endpoint", "catalog", "model_name_source"):
         reuse(row["probe"], field)
     for fact in (*row.get("quotas", []), row.get("border"), row.get("access")):
         reuse(fact, "source")
+    ids = row.get("api", {}).get("model_ids", [])
+    active = {}
+    for i, mid in enumerate(ids):
+        ids[i] = active[mid] = _EvidenceText(mid, f"{row['id']}-model-{i + 1}")
+
     # The same page fragment may establish several caps. Separate model
     # records and followed documents can change independently.
     fragments = {}
     for number, quota in enumerate(row.get("quotas", []), start=1):
+        for i, mid in enumerate(quota.get("model_ids", [])):
+            if mid in active:
+                quota["model_ids"][i] = active[mid]
         page = quota.get("read", "page") == "page" and not quota.get("follow")
-        scope = (quota.get("source"), tuple(quota.get("model_ids", []))) if page else number
+        scope = (quota.get("source"), tuple(quota.get("model_ids", [])),
+                 tuple(quota.get("families", []))) if page else number
         for field in ("quote", "condition_quote", "period_quote"):
             if phrase := quota.get(field):
                 key = (scope, phrase)
                 if key not in fragments:
-                    fragment = _EvidenceText(phrase)
-                    fragment.anchor = f"{row['id']}-quota-{number}-{field}"
-                    fragments[key] = fragment
+                    fragments[key] = _EvidenceText(phrase, f"{row['id']}-quota-{number}-{field}")
                 quota[field] = fragments[key]
         if quota.get("value_phrase") and quota["value_phrase"] == quota.get("quote"):
             quota["value_phrase"] = quota["quote"]
+    # An omitted page source inherits the direct probe URL in _row_payload.
+    probe = row["probe"]
+    if probe.get("type") == ProbeType.PAGE_KEYWORDS and not probe.get("follow"):
+        provider_page = (None, (), ())
+        for i, keyword in enumerate(probe.get("keywords", [])):
+            if match := fragments.get((provider_page, keyword)):
+                probe["keywords"][i] = match
     reuse(row.get("data_use"), "url")
     if catalog := row.get("page_catalog"):
         reuse(catalog, "source")

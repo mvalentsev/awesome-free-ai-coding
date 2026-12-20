@@ -760,6 +760,25 @@ def test_ended_model_quota_retains_evidence_without_advertising_current_allowanc
     assert load_registry(path) == [e]
 
 
+def test_quota_model_reference_tracks_the_active_api_id_only(tmp_path):
+    from freetier_radar.models import load_registry, save_registry
+
+    entry = Entry.model_validate({**BASE,
+        'api': {'base_url': 'https://api.vendor.example/v1',
+                'model_ids': ['active-model'], 'ignored_ids': ['ended-model'],
+                'model_access': {'ended-model': {'source': QUOTA['source'], 'until': '2026-10-01'}}},
+        'probe': {'type': 'api-models', 'endpoint': QUOTA['source'], 'require_zero_price': True},
+        'quotas': [{**QUOTA, 'read': 'catalog', 'model_ids': [mid]}
+                   for mid in ('active-model', 'ended-model')]})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [entry])
+    path.write_text(path.read_text().replace('active-model', 'new-model', 1))
+    edited, = load_registry(path)
+    assert edited.api.model_ids == edited.quotas[0].model_ids == ['new-model']
+    assert edited.quotas[1] == entry.quotas[1]
+    assert edited.api.model_access == entry.api.model_access
+
+
 @pytest.mark.parametrize('unit, source_unit, amount, period', [
     ('AnyTokens', 'anyTokens', 100000, 'day'),
     ('queries', 'queries', 100, 'month'),
@@ -863,13 +882,19 @@ def test_page_quota_source_round_trip_keeps_independent_evidence(tmp_path):
     from freetier_radar.models import load_registry, save_registry
     from freetier_radar.yaml_data import load_yaml
     same_page = {**QUOTA, 'source': BASE['probe']['endpoint']}
-    entry = Entry.model_validate({**BASE, 'quotas': [same_page, QUOTA]})
+    entry = Entry.model_validate({**BASE, 'models': [{'family': 'glm-5.4'}],
+                                  'quotas': [same_page, QUOTA, {**same_page, 'families': ['glm-5.4']}],
+                                  'probe': {**BASE['probe'], 'keywords': [QUOTA['quote']]}})
     path = tmp_path / 'registry.yaml'
     save_registry(path, [entry])
-    same, external = load_yaml(path.read_text())['entries'][0]['quotas']
+    same, external, _ = load_yaml(path.read_text())['entries'][0]['quotas']
     assert 'source' not in same
     assert external['source'] == QUOTA['source']
     assert load_registry(path) == [entry]
+    path.write_text(path.read_text().replace('200 requests', '300 requests', 1))
+    edited, = load_registry(path)
+    assert edited.probe.keywords == [edited.quotas[0].quote] == ['300 requests per hour per IP']
+    assert edited.quotas[1:] == entry.quotas[1:]
 
 
 @pytest.mark.parametrize("amount, phrase", [

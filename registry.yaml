@@ -319,9 +319,9 @@ entries:
       active_tab: Free Plan Limits
       active_class: bg-black
     model_ids:
-    - openai/gpt-oss-120b
-    - openai/gpt-oss-20b
-    - qwen/qwen3.8-27b
+    - &groq-free-model-1 openai/gpt-oss-120b
+    - &groq-free-model-2 openai/gpt-oss-20b
+    - &groq-free-model-3 qwen/qwen3.8-27b
     reviewed_on: '2026-10-06'
   - amount: 100.0
     unit: requests
@@ -350,9 +350,9 @@ entries:
       active_tab: Free Plan Limits
       active_class: bg-black
     model_ids:
-    - openai/gpt-oss-120b
-    - openai/gpt-oss-20b
-    - qwen/qwen3.8-27b
+    - *groq-free-model-1
+    - *groq-free-model-2
+    - *groq-free-model-3
     reviewed_on: '2026-10-06'
   - amount: 8000.0
     unit: tokens
@@ -381,9 +381,9 @@ entries:
       active_tab: Free Plan Limits
       active_class: bg-black
     model_ids:
-    - openai/gpt-oss-120b
-    - openai/gpt-oss-20b
-    - qwen/qwen3.8-27b
+    - *groq-free-model-1
+    - *groq-free-model-2
+    - *groq-free-model-3
     reviewed_on: '2026-10-06'
   - amount: 200000.0
     unit: tokens
@@ -412,9 +412,9 @@ entries:
       active_tab: Free Plan Limits
       active_class: bg-black
     model_ids:
-    - openai/gpt-oss-120b
-    - openai/gpt-oss-20b
-    - qwen/qwen3.8-27b
+    - *groq-free-model-1
+    - *groq-free-model-2
+    - *groq-free-model-3
     reviewed_on: '2026-10-06'
   free_part: models
   models:
@@ -430,9 +430,9 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - openai/gpt-oss-120b
-    - openai/gpt-oss-20b
-    - qwen/qwen3.8-27b
+    - *groq-free-model-1
+    - *groq-free-model-2
+    - *groq-free-model-3
     note: the chat models Groq's own Free Plan Limits table names; its safeguard and
       prompt-guard classifiers, compound systems, whisper and orpheus rows are left
       out
@@ -441,11 +441,11 @@ entries:
     quote: For clarity, Groq is not permitted to use Inputs or Outputs for training
       or fine-tuning any AI Model Services or other models, unless explicitly granted
       permission or instructed by Customer.
-    url: https://console.groq.com/docs/legal/services-agreement
+    url: &groq-free-evidence-3 https://console.groq.com/docs/legal/services-agreement
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://console.groq.com/docs/legal/services-agreement
+    source: *groq-free-evidence-3
   probe:
     type: page-keywords
     endpoint: *groq-free-source-1
@@ -1068,11 +1068,11 @@ entries:
     trains: 'yes'
     quote: Cognition may use Customer Data for model training purposes … If you subscribe
       to a paid Service Tier, you may opt out of this use
-    url: https://cognition.com/legal/platform-terms-of-service
+    url: &windsurf-evidence-8 https://cognition.com/legal/platform-terms-of-service
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://cognition.com/legal/platform-terms-of-service
+    source: *windsurf-evidence-8
   probe:
     type: page-keywords
     endpoint: *windsurf-source-7
@@ -1649,11 +1649,11 @@ entries:
     quote: We will not train models on such User Content, except as necessary to prevent
       abuse, maintain the safety and security of the Services, improve our safety
       mechanisms, or address feedback and troubleshooting requests you submit.
-    url: https://docs.z.ai/legal-agreement/terms-of-use
+    url: &zai-glm-evidence-4 https://docs.z.ai/legal-agreement/terms-of-use
   border:
     left_out: [CU, IR, KP]
     'on': '2026-09-26'
-    source: https://docs.z.ai/legal-agreement/terms-of-use
+    source: *zai-glm-evidence-4
     quote: 'You confirm that you are not located in the following regions: Iran, North
       Korea, Cuba, Crimea, Donetsk, or Zaporizhzhia'
     also_named: [CN, SG, US]
@@ -1845,9 +1845,9 @@ entries:
       quotas already granted to existing users remain usable until they expire or
       are exhausted.
     model_ids:
-    - deepseek-v4-pro
-    - qwen3.7-flash
-    - qwen3.7-max
+    - &alibaba-model-studio-model-5 deepseek-v4-pro
+    - &alibaba-model-studio-model-12 qwen3.7-flash
+    - &alibaba-model-studio-model-10 qwen3.7-max
     reviewed_on: '2026-12-18'
   - amount_from_quote: true
     unit: requests
@@ -1920,14 +1920,14 @@ entries:
     - qwen3.8-flash
     - qwen3.8-2.4t-a95b
     - qwen3.8-27b
-    - deepseek-v4-pro
+    - *alibaba-model-studio-model-5
     - deepseek-v4-flash-0731
     - deepseek-v4.1-flash
     - glm-5.3
     - glm-5.2
-    - qwen3.7-max
+    - *alibaba-model-studio-model-10
     - qwen3.7-plus
-    - qwen3.7-flash
+    - *alibaba-model-studio-model-12
     - qwen3.6-plus
     - qwen3.6-flash
     - qwen3.6-35b-a3b
@@ -2171,11 +2171,11 @@ entries:
     trains: 'no'
     quote: The Company shall not use Member Input/Output Data for service improvement
       or for training artificial intelligence models.
-    url: https://www.upstage.ai/terms-of-service
+    url: &upstage-evidence-6 https://www.upstage.ai/terms-of-service
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://www.upstage.ai/terms-of-service
+    source: *upstage-evidence-6
   probe:
     type: page-keywords
     endpoint: *upstage-source-3
@@ -3304,7 +3304,7 @@ entries:
     endpoint: *codegpt-source-1
     keywords:
     - 10 free interactions every day on Economy models
-    - $1.00 welcome credit for premium models
+    - *codegpt-quota-2-quote
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -3356,17 +3356,17 @@ entries:
     quote: 5 requests per minute
     read: catalog
     model_ids:
-    - xiaomi-mimo-v2.6-pro-free
-    - coding-glm-5.3-flash-free
-    - coding-glm-5.3-free
-    - xiaomi-mimo-v2.6-flash-free
-    - coding-glm-5.2-free
-    - coding-glm-5.1-free
-    - coding-minimax-m2.7-free
-    - coding-glm-5-free
-    - coding-glm-5-turbo-free
-    - coding-minimax-m2.5-free
-    - coding-glm-5.4-free
+    - &aihubmix-model-26 xiaomi-mimo-v2.6-pro-free
+    - &aihubmix-model-10 coding-glm-5.3-flash-free
+    - &aihubmix-model-11 coding-glm-5.3-free
+    - &aihubmix-model-25 xiaomi-mimo-v2.6-flash-free
+    - &aihubmix-model-1 coding-glm-5.2-free
+    - &aihubmix-model-2 coding-glm-5.1-free
+    - &aihubmix-model-16 coding-minimax-m2.7-free
+    - &aihubmix-model-8 coding-glm-5-free
+    - &aihubmix-model-9 coding-glm-5-turbo-free
+    - &aihubmix-model-15 coding-minimax-m2.5-free
+    - &aihubmix-model-12 coding-glm-5.4-free
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: requests
@@ -3376,16 +3376,16 @@ entries:
     quote: 100 requests per day
     read: catalog
     model_ids:
-    - xiaomi-mimo-v2.6-pro-free
-    - coding-glm-5.3-flash-free
-    - coding-glm-5.3-free
-    - xiaomi-mimo-v2.6-flash-free
-    - coding-glm-5.2-free
-    - coding-glm-5.1-free
-    - coding-minimax-m2.7-free
-    - coding-glm-5-free
-    - coding-glm-5-turbo-free
-    - coding-glm-5.4-free
+    - *aihubmix-model-26
+    - *aihubmix-model-10
+    - *aihubmix-model-11
+    - *aihubmix-model-25
+    - *aihubmix-model-1
+    - *aihubmix-model-2
+    - *aihubmix-model-16
+    - *aihubmix-model-8
+    - *aihubmix-model-9
+    - *aihubmix-model-12
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: tokens
@@ -3395,10 +3395,10 @@ entries:
     quote: 1 million tokens per day
     read: catalog
     model_ids:
-    - xiaomi-mimo-v2.6-pro-free
-    - xiaomi-mimo-v2.6-flash-free
-    - coding-glm-5.1-free
-    - coding-minimax-m2.7-free
+    - *aihubmix-model-26
+    - *aihubmix-model-25
+    - *aihubmix-model-2
+    - *aihubmix-model-16
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: tokens
@@ -3408,11 +3408,11 @@ entries:
     quote: daily token allowance of 1 million
     read: catalog
     model_ids:
-    - coding-glm-5.3-flash-free
-    - coding-glm-5.3-free
-    - coding-glm-5-free
-    - coding-glm-5-turbo-free
-    - coding-glm-5.4-free
+    - *aihubmix-model-10
+    - *aihubmix-model-11
+    - *aihubmix-model-8
+    - *aihubmix-model-9
+    - *aihubmix-model-12
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: tokens
@@ -3422,7 +3422,7 @@ entries:
     quote: 1 million free tokens per day
     read: catalog
     model_ids:
-    - coding-glm-5.2-free
+    - *aihubmix-model-1
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: requests
@@ -3432,12 +3432,12 @@ entries:
     quote: 5 requests per minute
     read: catalog
     model_ids:
-    - coding-minimax-m3-free
-    - glm-4.7-flash-free
-    - coding-glm-4.7-free
-    - coding-minimax-m2.1-free
-    - coding-glm-4.6-free
-    - coding-minimax-m2-free
+    - &aihubmix-model-17 coding-minimax-m3-free
+    - &aihubmix-model-19 glm-4.7-flash-free
+    - &aihubmix-model-7 coding-glm-4.7-free
+    - &aihubmix-model-14 coding-minimax-m2.1-free
+    - &aihubmix-model-6 coding-glm-4.6-free
+    - &aihubmix-model-13 coding-minimax-m2-free
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: requests
@@ -3447,10 +3447,10 @@ entries:
     quote: 500 requests per day
     read: catalog
     model_ids:
-    - coding-minimax-m3-free
-    - glm-4.7-flash-free
-    - coding-glm-4.7-free
-    - coding-glm-4.6-free
+    - *aihubmix-model-17
+    - *aihubmix-model-19
+    - *aihubmix-model-7
+    - *aihubmix-model-6
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: tokens
@@ -3460,7 +3460,7 @@ entries:
     quote: 1 million tokens per day
     read: catalog
     model_ids:
-    - coding-minimax-m3-free
+    - *aihubmix-model-17
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: requests
@@ -3470,7 +3470,7 @@ entries:
     quote: 100 total requests per day
     read: catalog
     model_ids:
-    - coding-minimax-m2.5-free
+    - *aihubmix-model-15
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: tokens
@@ -3480,7 +3480,7 @@ entries:
     quote: daily quota of 1 million tokens
     read: catalog
     model_ids:
-    - coding-minimax-m2.5-free
+    - *aihubmix-model-15
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: tokens
@@ -3490,7 +3490,7 @@ entries:
     quote: daily usage quota of 1 million tokens
     read: catalog
     model_ids:
-    - glm-4.7-flash-free
+    - *aihubmix-model-19
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: tokens
@@ -3500,8 +3500,8 @@ entries:
     quote: daily token allowance of 1 million
     read: catalog
     model_ids:
-    - coding-glm-4.7-free
-    - coding-glm-4.6-free
+    - *aihubmix-model-7
+    - *aihubmix-model-6
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: requests
@@ -3511,8 +3511,8 @@ entries:
     quote: 500 total requests per day
     read: catalog
     model_ids:
-    - coding-minimax-m2.1-free
-    - coding-minimax-m2-free
+    - *aihubmix-model-14
+    - *aihubmix-model-13
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: tokens
@@ -3522,8 +3522,8 @@ entries:
     quote: daily quota of 1 million tokens
     read: catalog
     model_ids:
-    - coding-minimax-m2.1-free
-    - coding-minimax-m2-free
+    - *aihubmix-model-14
+    - *aihubmix-model-13
     reviewed_on: '2026-10-06'
   - unit: usage
     scope: unspecified
@@ -3539,7 +3539,7 @@ entries:
       agent workflows that require multi-step reasoning, planning, tool interaction,
       and sustained task execution.
     model_ids:
-    - agents-a1-free
+    - &aihubmix-model-5 agents-a1-free
     reviewed_on: '2026-12-17'
   - unit: usage
     scope: unspecified
@@ -3555,7 +3555,7 @@ entries:
       core scientific tasks with only 35B parameters, while retaining strong general
       reasoning and multimodal capabilities.
     model_ids:
-    - intern-s2-free
+    - &aihubmix-model-20 intern-s2-free
     reviewed_on: '2026-12-17'
   - unit: usage
     scope: unspecified
@@ -3567,7 +3567,7 @@ entries:
       an expansive context length of 512,000 tokens. This preview version provides
       an accessible way to experience the capabilities of the Dots 3 architecture.
     model_ids:
-    - dots-3-note-preview-free
+    - &aihubmix-model-18 dots-3-note-preview-free
     reviewed_on: '2026-12-17'
   - unit: usage
     scope: unspecified
@@ -3578,7 +3578,7 @@ entries:
       data extraction, retrieval-augmented generation (RAG), and long-context processing.
       However, the developer advises against using this model for agentic coding tasks.
     model_ids:
-    - lfm-2.5-2.6b-free
+    - &aihubmix-model-21 lfm-2.5-2.6b-free
     reviewed_on: '2026-12-17'
   - unit: usage
     scope: unspecified
@@ -3594,7 +3594,7 @@ entries:
       for fast, high-volume execution, while the larger models focus on complex planning
       and advanced reasoning.'
     model_ids:
-    - nemotron-3.5-lightning-free
+    - &aihubmix-model-24 nemotron-3.5-lightning-free
     reviewed_on: '2026-12-17'
   - unit: usage
     scope: unspecified
@@ -3606,7 +3606,7 @@ entries:
       and processes inputs across text, images, and video. This model provides powerful
       multimodal comprehension tailored for complex enterprise workflows.
     model_ids:
-    - nemotron-3-nano-omni-30b-a3b-reasoning-free
+    - &aihubmix-model-23 nemotron-3-nano-omni-30b-a3b-reasoning-free
     reviewed_on: '2026-12-17'
   - unit: usage
     scope: unspecified
@@ -3618,7 +3618,7 @@ entries:
       active parameters out of a total of 550B parameters. This advanced structure
       is designed to support sophisticated reasoning and complex task orchestration.
     model_ids:
-    - nemotron-3-ultra-550b-a55b-free
+    - &aihubmix-model-4 nemotron-3-ultra-550b-a55b-free
     reviewed_on: '2026-12-17'
   - unit: usage
     scope: unspecified
@@ -3630,7 +3630,7 @@ entries:
       for high performance. With an expansive context length of 256,000 tokens, it
       is well-suited for handling complex developer workflows and large codebases.
     model_ids:
-    - north-mini-code-free
+    - &aihubmix-model-3 north-mini-code-free
     reviewed_on: '2026-12-17'
   - unit: usage
     scope: unspecified
@@ -3645,7 +3645,7 @@ entries:
       MiMo-V2-Flash ranks #1 among open-source models globally, delivering performance
       comparable to Claude Sonnet 4.5 while costing only about 3.5% as much.'
     model_ids:
-    - mimo-v2-flash-free
+    - &aihubmix-model-22 mimo-v2-flash-free
     reviewed_on: '2026-12-17'
   - unit: usage
     scope: unspecified
@@ -3657,7 +3657,7 @@ entries:
       incredibly fast and cost-effective solution.
     read: catalog
     model_ids:
-    - gemma-4-26b-a4b-it-free
+    - &aihubmix-model-27 gemma-4-26b-a4b-it-free
     reviewed_on: '2026-12-17'
   - unit: usage
     scope: unspecified
@@ -3669,7 +3669,7 @@ entries:
       complex tasks.
     read: catalog
     model_ids:
-    - gemma-4-31b-it-free
+    - &aihubmix-model-28 gemma-4-31b-it-free
     reviewed_on: '2026-12-17'
   - unit: usage
     scope: unspecified
@@ -3678,7 +3678,7 @@ entries:
       post-trained on DeepSeek V4.1 Flash.
     read: catalog
     model_ids:
-    - particle-1-free
+    - &aihubmix-model-32 particle-1-free
     reviewed_on: '2026-12-17'
   - unit: usage
     scope: unspecified
@@ -3689,7 +3689,7 @@ entries:
     quote: Developed by Liquid, lfm-3-1.7b-free is a compact 1.7B-parameter text model
       featuring an expansive 256K-token context window.
     model_ids:
-    - lfm-3-1.7b-free
+    - &aihubmix-model-33 lfm-3-1.7b-free
     reviewed_on: '2026-12-17'
   free_part: models
   models:
@@ -3758,39 +3758,39 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - coding-glm-5.2-free
-    - coding-glm-5.1-free
-    - north-mini-code-free
-    - nemotron-3-ultra-550b-a55b-free
-    - agents-a1-free
-    - coding-glm-4.6-free
-    - coding-glm-4.7-free
-    - coding-glm-5-free
-    - coding-glm-5-turbo-free
-    - coding-glm-5.3-flash-free
-    - coding-glm-5.3-free
-    - coding-glm-5.4-free
-    - coding-minimax-m2-free
-    - coding-minimax-m2.1-free
-    - coding-minimax-m2.5-free
-    - coding-minimax-m2.7-free
-    - coding-minimax-m3-free
-    - dots-3-note-preview-free
-    - glm-4.7-flash-free
-    - intern-s2-free
-    - lfm-2.5-2.6b-free
-    - mimo-v2-flash-free
-    - nemotron-3-nano-omni-30b-a3b-reasoning-free
-    - nemotron-3.5-lightning-free
-    - xiaomi-mimo-v2.6-flash-free
-    - xiaomi-mimo-v2.6-pro-free
-    - gemma-4-26b-a4b-it-free
-    - gemma-4-31b-it-free
+    - *aihubmix-model-1
+    - *aihubmix-model-2
+    - *aihubmix-model-3
+    - *aihubmix-model-4
+    - *aihubmix-model-5
+    - *aihubmix-model-6
+    - *aihubmix-model-7
+    - *aihubmix-model-8
+    - *aihubmix-model-9
+    - *aihubmix-model-10
+    - *aihubmix-model-11
+    - *aihubmix-model-12
+    - *aihubmix-model-13
+    - *aihubmix-model-14
+    - *aihubmix-model-15
+    - *aihubmix-model-16
+    - *aihubmix-model-17
+    - *aihubmix-model-18
+    - *aihubmix-model-19
+    - *aihubmix-model-20
+    - *aihubmix-model-21
+    - *aihubmix-model-22
+    - *aihubmix-model-23
+    - *aihubmix-model-24
+    - *aihubmix-model-25
+    - *aihubmix-model-26
+    - *aihubmix-model-27
+    - *aihubmix-model-28
     - flint-v1.0-free
     - nemotron-3.5-super-vl-free
     - ernie-5.5-flash-preview-free
-    - particle-1-free
-    - lfm-3-1.7b-free
+    - *aihubmix-model-32
+    - *aihubmix-model-33
     - flint-v1.1-free
     - glm-5.3-free
     model_bindings:
@@ -3969,11 +3969,11 @@ entries:
       to use your User Submissions to train our models, you can opt-out by setting
       the ‘Improve the model for everyone’ option under User Settings in the API Platform
       to OFF.
-    url: https://www.inceptionlabs.ai/docs/terms-of-use
+    url: &inception-labs-evidence-5 https://www.inceptionlabs.ai/docs/terms-of-use
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://www.inceptionlabs.ai/docs/terms-of-use
+    source: *inception-labs-evidence-5
   probe:
     type: page-keywords
     endpoint: *inception-labs-source-1
@@ -4087,11 +4087,11 @@ entries:
       Products and other Poolside offerings, including training our models, unless
       you opt-out. … you may opt-out of Poolside using your Content for training by
       selecting the Training Opt-Out under User Settings
-    url: https://poolside.ai/legal/eula
+    url: &poolside-evidence-4 https://poolside.ai/legal/eula
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://poolside.ai/legal/eula
+    source: *poolside-evidence-4
   probe:
     type: page-keywords
     endpoint: *poolside-source-2
@@ -4729,7 +4729,7 @@ entries:
     quote: &meganova-quota-1-quote 'Manta Mini 1.0: 50 RPD'
     value_phrase: *meganova-quota-1-quote
     model_ids:
-    - meganova-ai/manta-mini-1.0
+    - &meganova-model-2 meganova-ai/manta-mini-1.0
     reviewed_on: '2026-10-06'
   - amount: 50.0
     unit: requests
@@ -4740,7 +4740,7 @@ entries:
     quote: &meganova-quota-2-quote 'Manta Flash 1.0: 50 RPD'
     value_phrase: *meganova-quota-2-quote
     model_ids:
-    - meganova-ai/manta-flash-1.0
+    - &meganova-model-3 meganova-ai/manta-flash-1.0
     reviewed_on: '2026-10-06'
   - amount: 50.0
     unit: requests
@@ -4751,7 +4751,7 @@ entries:
     quote: &meganova-quota-3-quote 'Mistral-Small-3.2-24B-Instruct-2506: 50 RPD'
     value_phrase: *meganova-quota-3-quote
     model_ids:
-    - mistralai/Mistral-Small-3.2-24B-Instruct-2506
+    - &meganova-model-1 mistralai/Mistral-Small-3.2-24B-Instruct-2506
     reviewed_on: '2026-10-06'
   - amount: 500.0
     unit: requests
@@ -4764,7 +4764,7 @@ entries:
     quote: &meganova-quota-4-quote 'Manta Mini 1.0: 500 RPD'
     value_phrase: *meganova-quota-4-quote
     model_ids:
-    - meganova-ai/manta-mini-1.0
+    - *meganova-model-2
     reviewed_on: '2026-10-06'
   - amount: 500.0
     unit: requests
@@ -4777,7 +4777,7 @@ entries:
     quote: &meganova-quota-5-quote 'Manta Flash 1.0: 500 RPD'
     value_phrase: *meganova-quota-5-quote
     model_ids:
-    - meganova-ai/manta-flash-1.0
+    - *meganova-model-3
     reviewed_on: '2026-10-06'
   - amount: 300.0
     unit: requests
@@ -4790,7 +4790,7 @@ entries:
     quote: &meganova-quota-6-quote 'Mistral-Small-3.2-24B-Instruct-2506: 300 RPD'
     value_phrase: *meganova-quota-6-quote
     model_ids:
-    - mistralai/Mistral-Small-3.2-24B-Instruct-2506
+    - *meganova-model-1
     reviewed_on: '2026-10-06'
   - amount: 50.0
     unit: requests
@@ -4803,7 +4803,7 @@ entries:
     quote: &meganova-quota-7-quote 'Manta Pro 1.0: 50 RPD'
     value_phrase: *meganova-quota-7-quote
     model_ids:
-    - meganova-ai/manta-pro-1.0
+    - &meganova-model-5 meganova-ai/manta-pro-1.0
     reviewed_on: '2026-10-06'
   - amount: 50.0
     unit: requests
@@ -4816,7 +4816,7 @@ entries:
     quote: &meganova-quota-8-quote 'GLM-4.7-Flash: 50 RPD'
     value_phrase: *meganova-quota-8-quote
     model_ids:
-    - zai-org/GLM-4.7-Flash
+    - &meganova-model-4 zai-org/GLM-4.7-Flash
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: requests
@@ -4848,11 +4848,11 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - mistralai/Mistral-Small-3.2-24B-Instruct-2506
-    - meganova-ai/manta-mini-1.0
-    - meganova-ai/manta-flash-1.0
-    - zai-org/GLM-4.7-Flash
-    - meganova-ai/manta-pro-1.0
+    - *meganova-model-1
+    - *meganova-model-2
+    - *meganova-model-3
+    - *meganova-model-4
+    - *meganova-model-5
     model_access:
       zai-org/GLM-4.7-Flash:
         source: *meganova-source-5
@@ -4982,8 +4982,8 @@ entries:
     quote: günlük kotayla ücretsiz
     read: catalog
     model_ids:
-    - nvidia/nemotron-3-ultra-550b-a55b
-    - qwen/qwen3.8-27b-free
+    - &llmtr-model-1 nvidia/nemotron-3-ultra-550b-a55b
+    - &llmtr-model-2 qwen/qwen3.8-27b-free
     reviewed_on: '2026-12-14'
   - unit: usage
     period: day
@@ -5031,7 +5031,7 @@ entries:
     source: *llmtr-source-23
     quote: free of charge with a daily quota
     model_ids:
-    - nvidia/nemotron-3.5-super-vl-free
+    - &llmtr-model-3 nvidia/nemotron-3.5-super-vl-free
     reviewed_on: '2026-12-19'
   - unit: usage
     period: day
@@ -5128,7 +5128,7 @@ entries:
     quote: Free use is limited by an allowance that counts input and output together
       and does not renew during the offer.
     model_ids:
-    - liquid/lfm3-1.7b-free
+    - &llmtr-model-4 liquid/lfm3-1.7b-free
     reviewed_on: '2026-12-19'
   - unit: usage
     scope: account
@@ -5141,7 +5141,7 @@ entries:
     source: *llmtr-source-57
     quote: Free use is limited per account, and the two models share one allowance.
     model_ids:
-    - parallel/parallel-free
+    - &llmtr-model-5 parallel/parallel-free
     reviewed_on: '2026-12-19'
   - amount_from_quote: true
     unit: tokens
@@ -5202,7 +5202,7 @@ entries:
     source: *llmtr-source-58
     quote: it may end earlier
     model_ids:
-    - prime-intellect/intellect-4-free
+    - &llmtr-model-7 prime-intellect/intellect-4-free
     reviewed_on: '2026-12-19'
   free_part: models
   models:
@@ -5222,13 +5222,13 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - nvidia/nemotron-3-ultra-550b-a55b
-    - qwen/qwen3.8-27b-free
-    - nvidia/nemotron-3.5-super-vl-free
-    - liquid/lfm3-1.7b-free
-    - parallel/parallel-free
+    - *llmtr-model-1
+    - *llmtr-model-2
+    - *llmtr-model-3
+    - *llmtr-model-4
+    - *llmtr-model-5
     - thinkingmachines/inkling-2-mini-free
-    - prime-intellect/intellect-4-free
+    - *llmtr-model-7
     model_bindings:
       internlm/intern-s2-free:
         family: intern-s2-397b
@@ -5543,7 +5543,7 @@ entries:
     label: Trial
     condition: Free for 14 days
     condition_quote: $0 for 14 days
-    quote: Unlimited reviews and credits
+    quote: &qodo-quota-1-quote Unlimited reviews and credits
     reviewed_on: '2026-11-23'
   - unit: usage
     scope: project
@@ -5563,7 +5563,7 @@ entries:
     type: page-keywords
     endpoint: *qodo-source-1
     keywords:
-    - Unlimited reviews and credits
+    - *qodo-quota-1-quote
     - No credit card required
     free_marker: ''
     require_zero_price: false
@@ -5807,7 +5807,7 @@ entries:
       active_tab: ''
       active_class: ''
     model_ids:
-    - typhoon-v2.5-30b-a3b-instruct
+    - &opentyphoon-model-1 typhoon-v2.5-30b-a3b-instruct
     reviewed_on: '2026-10-06'
   - amount: 200.0
     unit: requests
@@ -5830,7 +5830,7 @@ entries:
       active_tab: ''
       active_class: ''
     model_ids:
-    - typhoon-v2.5-30b-a3b-instruct
+    - *opentyphoon-model-1
     reviewed_on: '2026-10-06'
   free_part: models
   models: []
@@ -5840,7 +5840,7 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - typhoon-v2.5-30b-a3b-instruct
+    - *opentyphoon-model-1
     no_family_ids:
     - typhoon-v2.5-30b-a3b-instruct
     note: Use typhoon-v2.5-30b-a3b-instruct for chat; it is a Thai fine-tune of Qwen3-30B-A3B.
@@ -5973,7 +5973,8 @@ entries:
     unit: USD
     period: month
     scope: account
-    quote: $5/month in free credits when you attach a payment method
+    quote: &sail-research-quota-1-quote $5/month in free credits when you attach a
+      payment method
     reviewed_on: '2026-12-07'
   free_part: sum
   models: []
@@ -6009,7 +6010,7 @@ entries:
     type: page-keywords
     endpoint: *sail-research-source-2
     keywords:
-    - $5/month in free credits when you attach a payment method
+    - *sail-research-quota-1-quote
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -6060,7 +6061,7 @@ entries:
     quote: '| **Rate Limit** | 60 req/min | 200 req/min | 300 req/min |'
     value_phrase: 60 req/min
     model_ids:
-    - sarvam-105b
+    - &sarvam-model-1 sarvam-105b
     reviewed_on: '2026-11-10'
   free_part: sum
   models: []
@@ -6070,7 +6071,7 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - sarvam-105b
+    - *sarvam-model-1
     note: 'The vendor accepts api-subscription-key and Authorization: Bearer. This
       configuration uses /v1/chat/completions for sarvam-105b; the conversations variant
       is omitted. The separate /v2/chat/completions and /v2/responses routes are generally
@@ -6187,7 +6188,7 @@ entries:
     period: one-time
     scope: account
     label: Key-creation grant
-    quote: $1 free credit for eligible verified accounts
+    quote: &routerplex-quota-1-quote $1 free credit for eligible verified accounts
     period_quote: once during key creation, not immediately after signup
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
@@ -6240,7 +6241,7 @@ entries:
     type: page-keywords
     endpoint: *routerplex-source-1
     keywords:
-    - $1 free credit for eligible verified accounts
+    - *routerplex-quota-1-quote
     - Signup and guided setup have no payment step
     free_marker: ''
     require_zero_price: false
@@ -6491,7 +6492,7 @@ entries:
     condition: The window starts at first use of the AI licence.
     condition_quote: every 30 days from the date when you first used your JetBrains
       AI license
-    quote: AI Free Free 3 AI Credits per 30-days
+    quote: &jetbrains-ai-quota-1-quote AI Free Free 3 AI Credits per 30-days
     value_phrase: 3 AI Credits
     period_quote: per 30-days
     reviewed_on: '2026-12-07'
@@ -6528,7 +6529,7 @@ entries:
     type: page-keywords
     endpoint: *jetbrains-ai-source-1
     keywords:
-    - AI Free Free 3 AI Credits per 30-days
+    - *jetbrains-ai-quota-1-quote
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -6610,7 +6611,7 @@ entries:
     type: page-keywords
     endpoint: *zed-source-2
     keywords:
-    - Trials include $5 of GPT-6 Luna usage
+    - *zed-quota-1-quote
     - Trials automatically convert to Zed Free
     - New applications are currently paused
     free_marker: ''
@@ -7311,11 +7312,11 @@ entries:
       non-exclusive, royalty-free license to use, process, and transmit your inputs
       solely for the purpose of generating and returning a response to you, and only
       for the duration necessary to complete that request.
-    url: https://www.arliai.com/terms
+    url: &arli-ai-evidence-5 https://www.arliai.com/terms
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://www.arliai.com/terms
+    source: *arli-ai-evidence-5
   probe:
     type: page-keywords
     endpoint: *arli-ai-source-2
@@ -7447,18 +7448,18 @@ entries:
   data_use:
     trains: 'no'
     quote: 对于您在我们的网站上发布的内容或以其他方式提供的内容，…在此明确，未经您的允许，我们不会使用您的内容作为人工智能模型训练的输入。
-    url: https://moark.com/docs/appendix/terms
+    url: &moark-evidence-4 https://moark.com/docs/appendix/terms
   border:
     left_out: []
     'on': '2026-11-06'
-    source: https://moark.com/docs/appendix/terms
+    source: *moark-evidence-4
     quote: 因此，您只能在遵守中国和其他适用的出口管制和制裁法律法规的情况下访问、使用、或购买服务
     read: quote
   probe:
     type: page-keywords
     endpoint: *moark-source-1
     keywords:
-    - 每位用户每日拥有 100 次免费调用次数
+    - *moark-quota-1-quote
     free_marker: ''
     require_zero_price: false
     catalog: api.base_url/models
@@ -7632,11 +7633,11 @@ entries:
   data_use:
     trains: 'no'
     quote: We do not train models on your Input or Output.
-    url: https://abliterator.ai/terms
+    url: &abliterator-ai-evidence-6 https://abliterator.ai/terms
   border:
     left_out: []
     'on': '2026-12-12'
-    source: https://abliterator.ai/terms
+    source: *abliterator-ai-evidence-6
   probe:
     type: page-keywords
     endpoint: https://abliterator.ai/keys
@@ -7820,7 +7821,7 @@ entries:
       expire 14 days after signup
     condition_quote: &the-grid-quota-1-quote All unused signup credits and bonuses
       expire 14 days after signup.
-    source: https://thegrid.ai/terms-of-use
+    source: &the-grid-evidence-7 https://thegrid.ai/terms-of-use
     quote: *the-grid-quota-1-quote
     period_quote: signup credits
     reviewed_on: '2026-11-17'
@@ -7859,12 +7860,12 @@ entries:
   border:
     left_out: []
     'on': '2026-09-26'
-    source: https://thegrid.ai/terms-of-use
+    source: *the-grid-evidence-7
   probe:
     type: page-keywords
     endpoint: *the-grid-source-3
     keywords:
-    - Free accounts have a daily request limit of 100 requests.
+    - *the-grid-quota-2-quote
     - Make your first deposit to lift all daily request limits.
     free_marker: ''
     require_zero_price: false
@@ -7930,8 +7931,8 @@ entries:
         tier_id: L0
       field: rpm
     model_ids:
-    - zai-org/glm-5.3-flash
-    - moonshotai/kimi-k2.7-code
+    - &hpc-ai-model-1 zai-org/glm-5.3-flash
+    - &hpc-ai-model-2 moonshotai/kimi-k2.7-code
     - zai-org/glm-5.3
     - deepseek/deepseek-v4-flash
     - anthropic/claude-fable-5
@@ -7949,7 +7950,7 @@ entries:
     - xiaomi/mimo-v2.5
     - moonshotai/kimi-k2.6
     - nvidia/nemotron-3-ultra-550b-a55b
-    - minimax/minimax-m3
+    - &hpc-ai-model-3 minimax/minimax-m3
     - qwen/qwen-3.5-397b-a17b
     - qwen/qwen-3.5-35b-a3b
     - qwen/qwen-3.5-27b
@@ -7968,8 +7969,8 @@ entries:
         tier_id: L0
       field: tpm
     model_ids:
-    - zai-org/glm-5.3-flash
-    - moonshotai/kimi-k2.7-code
+    - *hpc-ai-model-1
+    - *hpc-ai-model-2
     - zai-org/glm-5.3
     - deepseek/deepseek-v4-flash
     - anthropic/claude-fable-5
@@ -7986,7 +7987,7 @@ entries:
     - xiaomi/mimo-v2.5
     - moonshotai/kimi-k2.6
     - nvidia/nemotron-3-ultra-550b-a55b
-    - minimax/minimax-m3
+    - *hpc-ai-model-3
     - qwen/qwen-3.5-397b-a17b
     - qwen/qwen-3.5-35b-a3b
     - qwen/qwen-3.5-27b
@@ -8015,9 +8016,9 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - zai-org/glm-5.3-flash
-    - moonshotai/kimi-k2.7-code
-    - minimax/minimax-m3
+    - *hpc-ai-model-1
+    - *hpc-ai-model-2
+    - *hpc-ai-model-3
     codex:
       source: https://www.hpc-ai.com/doc/docs/Model-APIs/Integration/Codex/
       quote: Codex CLI and the Codex IDE extension share the same config.toml layers
@@ -8687,7 +8688,7 @@ entries:
     type: page-keywords
     endpoint: *llmtech-source-1
     keywords:
-    - 20M tokens per day per address
+    - *llmtech-quota-1-quote
     free_marker: ''
     require_zero_price: false
     catalog: api.base_url/models
@@ -8822,7 +8823,7 @@ entries:
     label: Magicube daily login
     condition: Valid for the day
     condition_quote: 当日有效
-    source: https://www.modelscope.cn/api/v1/document/main_doc_CN_prod
+    source: &modelscope-evidence-4 https://www.modelscope.cn/api/v1/document/main_doc_CN_prod
     quote: &modelscope-quota-1-quote 200魔粒/日
     value_phrase: *modelscope-quota-1-quote
     period_quote: 每日最多激励1次
@@ -8837,7 +8838,7 @@ entries:
     label: Daily bound-account bonus
     condition: Alibaba Cloud account bound; valid for the day
     condition_quote: 绑定阿里云账号后，每日登录即可使用，当日有效
-    source: https://www.modelscope.cn/api/v1/document/main_doc_CN_prod
+    source: *modelscope-evidence-4
     quote: &modelscope-quota-2-quote 50魔粒/日
     value_phrase: *modelscope-quota-2-quote
     period_quote: 每日最多激励1次
@@ -8849,7 +8850,7 @@ entries:
     scope: account
     state: variable
     label: Additional community rewards
-    source: https://www.modelscope.cn/api/v1/document/main_doc_CN_prod
+    source: *modelscope-evidence-4
     quote: 社区活跃
     follow:
       field: Data.TargetPrefix
@@ -8887,7 +8888,7 @@ entries:
     read: quote
   probe:
     type: page-keywords
-    endpoint: https://www.modelscope.cn/api/v1/document/main_doc_CN_prod
+    endpoint: *modelscope-evidence-4
     keywords:
     - 轻量模型（0.5 魔粒/次）
     - 旗舰模型（2 魔粒/次）
@@ -8956,8 +8957,8 @@ entries:
       active_tab: ''
       active_class: ''
     model_ids:
-    - gemini-2.5-pro
-    - gemini-2.5-flash
+    - &vertex-ai-express-model-3 gemini-2.5-pro
+    - &vertex-ai-express-model-4 gemini-2.5-flash
     reviewed_on: '2026-11-10'
   - unit: requests
     period: minute
@@ -8967,8 +8968,8 @@ entries:
     quote: gemini-3.1-pro-preview Dynamic gemini-3-flash-preview Dynamic
     period_quote: Maximum requests per minute
     model_ids:
-    - gemini-3.1-pro-preview
-    - gemini-3-flash-preview
+    - &vertex-ai-express-model-1 gemini-3.1-pro-preview
+    - &vertex-ai-express-model-2 gemini-3-flash-preview
     reviewed_on: '2026-12-11'
   free_part: models
   models:
@@ -8985,10 +8986,10 @@ entries:
     auth: api-key
     openai_compatible: false
     model_ids:
-    - gemini-3.1-pro-preview
-    - gemini-3-flash-preview
-    - gemini-2.5-pro
-    - gemini-2.5-flash
+    - *vertex-ai-express-model-1
+    - *vertex-ai-express-model-2
+    - *vertex-ai-express-model-3
+    - *vertex-ai-express-model-4
     - gemini-2.5-flash-lite
     model_bindings:
       gemini-2.5-flash-lite:
@@ -9047,7 +9048,7 @@ entries:
     scope: account-model
     label: BigModel Start Plan
     condition: First 5 days only
-    condition_quote: &zcode-quota-1-condition_quote the trial lasts 5 days only
+    condition_quote: the trial lasts 5 days only
     quote: GLM-5.4 3 million tokens / day
     value_phrase: 3 million tokens / day
     families:
@@ -9059,7 +9060,7 @@ entries:
     scope: account-model
     label: BigModel Start Plan
     condition: First 5 days only
-    condition_quote: *zcode-quota-1-condition_quote
+    condition_quote: the trial lasts 5 days only
     quote: GLM-5.3-Flash 5 million tokens / day
     value_phrase: 5 million tokens / day
     families:
@@ -9367,7 +9368,7 @@ entries:
     endpoint: *baidu-comate-source-1
     keywords:
     - 个人标准版
-    - 赠7天有效期5000积分（首次）
+    - *baidu-comate-quota-1-quote
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -9453,8 +9454,8 @@ entries:
     period: day
     scope: account
     label: Daily check-in
-    quote: Log in daily to claim free credits and try programming, office work, content
-      creation, and other tasks.
+    quote: &minimax-code-quota-1-quote Log in daily to claim free credits and try
+      programming, office work, content creation, and other tasks.
     reviewed_on: '2026-12-11'
   free_part: sum
   models: []
@@ -9468,8 +9469,7 @@ entries:
     type: page-keywords
     endpoint: *minimax-code-source-2
     keywords:
-    - Log in daily to claim free credits and try programming, office work, content
-      creation, and other tasks.
+    - *minimax-code-quota-1-quote
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -10263,7 +10263,7 @@ entries:
     period: month
     scope: unspecified
     label: Starter
-    quote: 50 free credits per month
+    quote: &greptile-quota-1-quote 50 free credits per month
     reviewed_on: '2026-11-17'
   - unit: usage
     scope: unspecified
@@ -10303,7 +10303,7 @@ entries:
     endpoint: *greptile-source-1
     keywords:
     - Starter
-    - 50 free credits per month
+    - *greptile-quota-1-quote
     - 1 active developer
     free_marker: ''
     require_zero_price: false
@@ -10847,7 +10847,7 @@ entries:
   - unit: reviews
     scope: unspecified
     label: Hobby AI reviews
-    quote: Limited AI Reviews
+    quote: &graphite-quota-1-quote Limited AI Reviews
     reviewed_on: '2026-11-17'
   - unit: messages
     scope: unspecified
@@ -10871,7 +10871,7 @@ entries:
     keywords:
     - Hobby
     - Personal account repos support
-    - Limited AI Reviews
+    - *graphite-quota-1-quote
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -11075,7 +11075,7 @@ entries:
   - unit: usage
     scope: unspecified
     label: Free API allowance
-    quote: Free access does not mean unlimited capacity.
+    quote: &llm-kiwi-quota-1-quote Free access does not mean unlimited capacity.
     reviewed_on: '2026-11-17'
   free_part: unnamed
   models: []
@@ -11102,7 +11102,7 @@ entries:
     endpoint: *llm-kiwi-source-3
     keywords:
     - LLM.kiwi is currently free to use without a credit card.
-    - Free access does not mean unlimited capacity.
+    - *llm-kiwi-quota-1-quote
     free_marker: ''
     require_zero_price: false
     catalog: api.base_url/models
@@ -11140,7 +11140,8 @@ entries:
     period: one-time
     scope: account
     label: Hosted AI welcome credit
-    quote: $6 in one-time welcome credits for hosted AI
+    quote: &summer-engine-quota-1-quote $6 in one-time welcome credits for hosted
+      AI
     value_phrase: $6 in one-time welcome credits
     period_quote: one-time welcome credits
     reviewed_on: '2026-11-17'
@@ -11156,7 +11157,7 @@ entries:
     endpoint: *summer-engine-source-1
     keywords:
     - Free App
-    - $6 in one-time welcome credits for hosted AI
+    - *summer-engine-quota-1-quote
     - No credit card needed
     free_marker: ''
     require_zero_price: false
@@ -11195,7 +11196,7 @@ entries:
   - unit: reviews
     scope: unspecified
     label: Open-source AI Reviewer
-    quote: Free forever for open-source projects
+    quote: &codacy-quota-1-quote Free forever for open-source projects
     reviewed_on: '2026-11-17'
   free_part: unnamed
   models: []
@@ -11212,7 +11213,7 @@ entries:
     type: page-keywords
     endpoint: *codacy-source-1
     keywords:
-    - Free forever for open-source projects
+    - *codacy-quota-1-quote
     - AI Reviewer & Merge Gates for Pull Requests
     - No credit card required
     free_marker: ''
@@ -11424,7 +11425,7 @@ entries:
     scope: account-model
     quote: The first $5 of usage each day is free during the promotion
     model_ids:
-    - jzs-max-3.0
+    - &jzstoken-model-1 jzs-max-3.0
   free_part: models
   models: []
   api:
@@ -11433,7 +11434,7 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - jzs-max-3.0
+    - *jzstoken-model-1
     model_access:
       jzs-max-3.0:
         balance_quote: when your main balance is at least $10
@@ -11661,7 +11662,7 @@ entries:
       miapi-grounded: 2000
     opencode_output_sources:
       miapi-grounded:
-        source: https://miapi.uk
+        source: &miapi-evidence-3 https://miapi.uk
         quote: max_tokens integer Optional 50-2000
     no_family_ids:
     - miapi-grounded
@@ -11675,7 +11676,7 @@ entries:
     source: *miapi-source-2
   probe:
     type: page-keywords
-    endpoint: https://miapi.uk
+    endpoint: *miapi-evidence-3
     keywords:
     - 100 queries / month
     - miapi-grounded
@@ -11844,7 +11845,7 @@ entries:
     quote: &orcarouter-quota-5-quote '"min_paid_usd":20,"rpm":100,"rpd":500}'
     value_phrase: '"rpm":100'
     model_ids:
-    - deepseek/deepseek-v4.1-flash-1214-free
+    - &orcarouter-model-2 deepseek/deepseek-v4.1-flash-1214-free
   - amount_from_quote: true
     unit: requests
     period: day
@@ -11856,7 +11857,7 @@ entries:
     quote: *orcarouter-quota-5-quote
     value_phrase: '"rpd":500'
     model_ids:
-    - deepseek/deepseek-v4.1-flash-1214-free
+    - *orcarouter-model-2
   free_part: models
   models:
   - family: glm-5.3-flash
@@ -11868,7 +11869,7 @@ entries:
     openai_compatible: true
     model_ids:
     - z-ai/glm-5.3-flash-free
-    - deepseek/deepseek-v4.1-flash-1214-free
+    - *orcarouter-model-2
     ignored_ids:
     - orca/orcaverify-text1.0-free
     - tencent/hy3-free
@@ -12520,7 +12521,7 @@ entries:
   quotas:
   - unit: tokens
     scope: account-model
-    quote: 具有更高的响应速度,支持 免费使用
+    quote: &iflytek-spark-quota-1-quote 具有更高的响应速度,支持 免费使用
     reviewed_on: '2026-11-19'
   free_part: models
   models: []
@@ -12544,7 +12545,7 @@ entries:
     type: page-keywords
     endpoint: *iflytek-spark-source-1
     keywords:
-    - 具有更高的响应速度,支持 免费使用
+    - *iflytek-spark-quota-1-quote
     - lite指向Lite版本
     - https://spark-api-open.xf-yun.com/v1
     free_marker: ''
@@ -12762,7 +12763,7 @@ entries:
     period: concurrent
     scope: plan
     label: Free plan
-    source: https://nandai.org/terms
+    source: &destiny-evidence-4 https://nandai.org/terms
     quote: 1 concurrent task
   - unit: messages
     scope: plan
@@ -12782,7 +12783,7 @@ entries:
   border:
     left_out: []
     'on': '2026-11-30'
-    source: https://nandai.org/terms
+    source: *destiny-evidence-4
     quote: you are not located in, under the control of, or a resident of any embargoed
       jurisdiction
     read: quote
@@ -12908,11 +12909,11 @@ entries:
     quote: For Free Use, Krafton may pseudonymize inputs and outputs and use them
       for AI model research and development, training and improvement, service quality
       improvement, and new service development.
-    url: https://raon.krafton.ai/en/terms
+    url: &krafton-raon-evidence-5 https://raon.krafton.ai/en/terms
   border:
     left_out: []
     'on': '2026-11-30'
-    source: https://raon.krafton.ai/en/terms
+    source: *krafton-raon-evidence-5
   probe:
     type: page-keywords
     endpoint: https://raon.krafton.ai/en/docs
@@ -13112,7 +13113,7 @@ entries:
     label: Maximum welcome credit
     condition: Across three onboarding steps.
     condition_quote: across 3 onboarding steps
-    quote: Up to $3 welcome credit across 3 onboarding steps
+    quote: &vectoree-quota-1-quote Up to $3 welcome credit across 3 onboarding steps
     value_phrase: Up to $3 welcome credit
     period_quote: welcome credit
     reviewed_on: '2026-12-07'
@@ -13126,7 +13127,7 @@ entries:
     type: page-keywords
     endpoint: *vectoree-source-1
     keywords:
-    - Up to $3 welcome credit across 3 onboarding steps
+    - *vectoree-quota-1-quote
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -13157,7 +13158,7 @@ entries:
     reset: 免费额度于每日 00:00（北京时间）重置
     quote: 已认证用户默认为每日 1 亿 Token
     model_ids:
-    - qiniu/conatus-free
+    - &qiniu-conatus-model-1 qiniu/conatus-free
     reviewed_on: '2026-11-30'
   - amount_from_quote: true
     unit: tokens
@@ -13169,7 +13170,7 @@ entries:
     quote: 任意一笔大于 100 元且已到账的充值（多笔不累计）后提升至每日 10 亿 Token
     value_phrase: 每日 10 亿 Token
     model_ids:
-    - qiniu/conatus-free
+    - *qiniu-conatus-model-1
     reviewed_on: '2026-11-30'
   free_part: models
   models: []
@@ -13179,7 +13180,7 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - qiniu/conatus-free
+    - *qiniu-conatus-model-1
     model_access:
       qiniu/conatus-free:
         until_time_quote: 本期活动于 2026 年 12 月 31 日 23:59（北京时间）结束
@@ -13244,10 +13245,10 @@ entries:
   border:
     left_out: []
     'on': '2026-12-04'
-    source: https://uncensoredlabs.dev/terms
+    source: &uncensoredlabs-evidence-5 https://uncensoredlabs.dev/terms
   probe:
     type: page-keywords
-    endpoint: https://uncensoredlabs.dev/terms
+    endpoint: *uncensoredlabs-evidence-5
     keywords:
     - New accounts receive a one-time
     free_marker: ''
@@ -13424,7 +13425,7 @@ entries:
     unit: tokens
     period: month
     scope: account
-    source: https://aethercomputee.com/terms
+    source: &aethercomputee-evidence-4 https://aethercomputee.com/terms
     quote: 50M tokens/month capacity
   - amount_from_quote: true
     unit: tokens
@@ -13437,7 +13438,7 @@ entries:
     unit: requests
     period: minute
     scope: account
-    source: https://aethercomputee.com/terms
+    source: *aethercomputee-evidence-4
     quote: 30 RPM rate limit
   free_part: sum
   models: []
@@ -13457,14 +13458,14 @@ entries:
     trains: unknown
     quote: AetherComputee does not use your prompts, code snippets, or completions
       to train or fine-tune public foundation models.
-    url: https://aethercomputee.com/
+    url: &aethercomputee-evidence-3 https://aethercomputee.com/
   border:
     left_out: []
     'on': '2026-12-07'
-    source: https://aethercomputee.com/terms
+    source: *aethercomputee-evidence-4
   probe:
     type: page-keywords
-    endpoint: https://aethercomputee.com/
+    endpoint: *aethercomputee-evidence-3
     keywords:
     - with zero credit card required
     - claim daily free tokens
@@ -13549,7 +13550,7 @@ entries:
     label: CLI
     condition: Refill time shown in Eastern Time
     condition_quote: when your daily allowance refills (in Eastern Time)
-    source: https://freepi.ai/docs/models-and-limits
+    source: &freepi-evidence-5 https://freepi.ai/docs/models-and-limits
     quote: Each account gets a free allowance every day.
     reviewed_on: '2026-12-14'
   - amount_from_quote: true
@@ -13557,7 +13558,7 @@ entries:
     period: concurrent
     scope: account
     label: CLI and Handoff
-    source: https://freepi.ai/docs/models-and-limits
+    source: *freepi-evidence-5
     quote: Inside the free daily allowance, signed-in accounts can run up to 4 concurrent
       sessions across the CLI and Handoff combined.
   free_part: sum
@@ -13581,11 +13582,11 @@ entries:
     trains: 'yes'
     quote: Training and sharing are on by default and are part of the free, ad-supported
       bargain.
-    url: https://freepi.ai/terms
+    url: &freepi-evidence-6 https://freepi.ai/terms
   border:
     left_out: []
     'on': '2026-12-14'
-    source: https://freepi.ai/terms
+    source: *freepi-evidence-6
     quote: You may not use the Service from, or for anyone in, a country or region
       subject to a United States embargo or comprehensive sanctions
     read: quote

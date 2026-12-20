@@ -998,9 +998,10 @@ def test_shared_client_limits_keep_contexts_and_sources_separate(tmp_path):
             Entry.model_validate(row)
 
 
-def test_shared_evidence_url_is_edited_once_per_provider(tmp_path):
+@pytest.mark.parametrize("listed", [True, False])
+def test_shared_evidence_url_is_edited_once_per_provider(tmp_path, listed):
     source = "https://example.org/policies"
-    row = {**sample_entry(), "source_urls": [source], "models": [],
+    row = {**sample_entry(), "source_urls": [source] if listed else [], "models": [],
            "probe": {"type": "page-keywords", "endpoint": source, "keywords": ["Free chat for developers"]},
            "data_use": {"url": source, "trains": "no", "quote": "We do not train on your data."},
            "border": {"source": source, "left_out": [], "on": "2026-12-01"}}
@@ -1014,7 +1015,7 @@ def test_shared_evidence_url_is_edited_once_per_provider(tmp_path):
     updated = "https://example.org/new-policy"
     path.write_text(before.replace(source, updated, 1))
     first, second = load_registry(path)
-    assert first.source_urls == [updated]
+    assert first.source_urls == ([updated] if listed else [])
     assert first.probe.endpoint == first.data_use.url == first.border.source == updated
     assert second == entries[1]
     save_registry(path, [second])

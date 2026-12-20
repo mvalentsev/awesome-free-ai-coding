@@ -335,8 +335,12 @@ Leave the amount and the flag out for an unpublished cap. The probe checks the
 whole number in the phrase, so “200 requests” cannot match “1,200 requests”.
 The published quota still includes the numeric amount.
 The registry writer links an identical `value_phrase` to its `quote` with a YAML
-alias. Quotas on the same direct page for the same model IDs also share exact
-repeated source fragments. Edit the anchored text once to update all its uses.
+alias. Quotas on the same direct page with the same model IDs and families
+share exact repeated source fragments. Edit the anchored text once to update all its uses.
+On the directly probed page, a provider-wide quota fragment also supplies an
+identical entry in `probe.keywords`. Quota `model_ids` refer to matching
+active IDs in `api.model_ids`. Check the model's terms before changing an ID
+and review its separate model bindings and dated observations.
 If the vendor splits a limit, replace the affected alias with the new quote
 and normalize the registry. Keep shorter selectors specific to their quota.
 For a table, set `amount_from_quote: true` with the full value
@@ -370,7 +374,9 @@ evidence without advertising a current allowance.
 Keep each shared evidence URL in `source_urls`. The registry writer uses
 YAML anchors for matching probe, quota, payment, region and data-use links
 within a provider, including plan pages, current model IDs, their access
-conditions and output budgets. Edit the URL after `&` to move all its references together.
+conditions and output budgets. When a shared URL is absent from `source_urls`,
+the first evidence field that uses it holds the anchor.
+Edit the URL after `&` to move all its references together.
 To move just one check, replace its `*` reference with the new URL and add
 that source to the list. Run `freetier-check --normalize` to regenerate the
 names. Keep connection targets, historical citations and vendor quotes separate.

@@ -485,24 +485,29 @@ def _catalog_observation_group(root: Path) -> tuple[str, ...]:
 def _shared_source(root: Path) -> tuple[str, ...]:
     from .models import _RegistryDumper, _link_evidence
     url = "https://example.org/policy"
+    other = "https://example.org/terms"
     row = {"id": "sample", "source_urls": [url], "probe": {"endpoint": url},
            "api": {"model_ids": ["one"], "model_access": {"one": {"source": url}}},
            "page_catalog": {"source": url, "budgets": [{"amount_source": url}]},
            "quotas": [{"source": url}], "access": {"source": url},
-           "border": {"source": url}, "data_use": {"url": url}}
+           "border": {"source": other}, "data_use": {"url": other}}
     _link_evidence(row)
     text = yaml.dump(row, Dumper=_RegistryDumper, sort_keys=False)
-    return ("source_urls",) if text.count(url) == 1 and yaml.safe_load(text) == row else ()
+    return ("source_urls",) if text.count(url) == text.count(other) == 1 and yaml.safe_load(text) == row else ()
 
 
 def _shared_quota_quote(root: Path) -> tuple[str, ...]:
     from .models import _RegistryDumper, _link_evidence
     quote = "200 requests per hour"
-    row = {"id": "sample", "source_urls": [], "probe": {},
-           "quotas": [{"quote": quote, "value_phrase": quote}, {"quote": quote}]}
+    mid = "vendor/chat-v1"
+    row = {"id": "sample", "source_urls": [], "api": {"model_ids": [mid]},
+           "probe": {"type": "page-keywords", "keywords": [quote]},
+           "quotas": [{"quote": quote, "value_phrase": quote}, {"quote": quote}, {"model_ids": [mid]}]}
     _link_evidence(row)
     text = yaml.dump(row, Dumper=_RegistryDumper, sort_keys=False)
-    return ("value_phrase", "quote") if text.count(quote) == 1 and yaml.safe_load(text) == row else ()
+    if text.count(quote) == text.count(mid) == 1 and yaml.safe_load(text) == row:
+        return ("value_phrase", "quote", "probe.keywords", "model_ids", "api.model_ids")
+    return ()
 
 
 def _standard_catalog(root: Path) -> tuple[str, ...]:
@@ -814,7 +819,9 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           "models.quoted_time_deadline, bars.arrivals and the expiry and renewal tests"),
     Claim("CONTRIBUTING.md", r"Keep each shared evidence URL in `(source_urls)`", _shared_source,
           "models.save_registry, _link_evidence and the provider isolation test"),
-    Claim("CONTRIBUTING.md", r"links an identical `(value_phrase)` to its `(quote)` with a YAML",
+    Claim("CONTRIBUTING.md", r"links an identical `(value_phrase)` to its `(quote)` with a YAML"
+          r"[^#]*?identical entry in `(probe\.keywords)`\. Quota `(model_ids)` refer to matching\s+"
+          r"active IDs in `(api\.model_ids)`",
           _shared_quota_quote, "models._link_evidence and the quota source isolation test"),
     Claim("CONTRIBUTING.md", r'Use `(api\.base_url/models)` for a standard catalog', _standard_catalog,
           "models.Entry and the catalog round trip in tests/test_models.py"),
