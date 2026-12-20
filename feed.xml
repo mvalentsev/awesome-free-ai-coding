@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-19T19:58:59Z</updated>
+  <updated>2026-12-20T15:18:08Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/merkium/20261220T151808Z</id>
+    <title>Free models changed: Merkium</title>
+    <link rel="alternate" href="https://www.merkium.nl"/>
+    <updated>2026-12-20T15:18:08Z</updated>
+    <summary type="text">dropped ceres-1.0, ceres-1.0-pro, ganymede-1.1, pluto-1.1-flash, pluto-1.1-pro, pluto-1.2-flash, pluto-1.2-pro</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/llmtr/20261219T195859Z</id>
     <title>Free models changed: LLMTR</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://freebuff.com"/>
     <updated>2026-12-11T21:33:01Z</updated>
     <summary type="text">dropped solar-mini-4 · free models: solar-pro-4, mimo-v2.6-flash, deepseek-v4.1-flash-1017, beam-1.0, nemotron-3.5-lightning</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/kiosapi-id/20261211T213301Z</id>
-    <title>Free models changed: Kiosapi.id</title>
-    <link rel="alternate" href="https://kiosapi.id"/>
-    <updated>2026-12-11T21:33:01Z</updated>
-    <summary type="text">dropped llama-3.1-8b, qwen3-30b · free models: glm-4.7-flash, gemma-4-26b-a4b, sea-lion-27b</summary>
   </entry>
 </feed>

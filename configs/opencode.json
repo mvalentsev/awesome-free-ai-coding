@@ -1056,26 +1056,14 @@
         "apiKey": "{env:MERKIUM_API_KEY}"
       },
       "models": {
-        "ganymede-1.1": {
-          "name": "ganymede-1.1"
+        "charon-1.2": {
+          "name": "charon-1.2"
         },
-        "pluto-1.2-flash": {
-          "name": "pluto-1.2-flash"
+        "charon-1.2-rp": {
+          "name": "charon-1.2-rp"
         },
-        "pluto-1.2-pro": {
-          "name": "pluto-1.2-pro"
-        },
-        "ceres-1.0": {
-          "name": "ceres-1.0"
-        },
-        "ceres-1.0-pro": {
-          "name": "ceres-1.0-pro"
-        },
-        "pluto-1.1-flash": {
-          "name": "pluto-1.1-flash"
-        },
-        "pluto-1.1-pro": {
-          "name": "pluto-1.1-pro"
+        "neptune-1.1": {
+          "name": "neptune-1.1"
         }
       }
     },
