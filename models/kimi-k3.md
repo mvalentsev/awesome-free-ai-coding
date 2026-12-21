@@ -3,7 +3,7 @@ layout: default
 title: 'kimi-k3 free: no current listing, last listed 2026-12-17'
 description: No row currently lists kimi-k3 under Free models. The list carried it at AIHubMix (free models), NVIDIA NIM (build.nvidia.com), Sail Research and TokenRouter until 2026-12-17. Each row's page gives its current offer.
 permalink: /models/kimi-k3/
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-21
 crumb: kimi-k3
 ---
 
@@ -24,7 +24,7 @@ crumb: kimi-k3
 
 ## Related models
 
-- [`kimi-k3.1-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/) — free at NVIDIA NIM (build.nvidia.com)
+- [`kimi-k3.1-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/) — free at NVIDIA NIM (build.nvidia.com) and TheGitAI
 
 ---
 

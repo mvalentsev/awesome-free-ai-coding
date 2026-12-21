@@ -3,7 +3,7 @@ layout: default
 title: 'qwen3.8-27b free: 8 providers, limits and ids, provider probes 2026-12-17'
 description: qwen3.8-27b is served free by Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, AMD Radeon Cloud Token Factory, Destiny, OVHcloud AI Endpoints and AnyAPI. None asks for a card; OVHcloud AI Endpoints answers with no account at all. Each one's limits in the vendor's…
 permalink: /models/qwen3.8-27b/
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-21
 crumb: qwen3.8-27b
 ---
 
@@ -129,7 +129,7 @@ Native Apple Silicon coding workspace with bundled local models for chat and ref
 
 - Limits, in the vendor's words: Free plan: 1 task at once per service plan
 
-Requires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The Mac app also offers a separate "no-card 14-day trial". The starter model's license permits "royalty-free commercial use strictly below $10,000,000 USD combined annual revenue".
+Requires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in. Sign in for free to use local specialist models. For local Qwen4 the hardware guide specifies "24 GB–128 GB+ unlocks Qwen4-35B-A3B". Web runs have separate allowances. The Mac app also offers a separate "no-card 14-day trial". The starter model's license permits "royalty-free commercial use strictly below $10,000,000 USD combined annual revenue".
 
 </details>
 

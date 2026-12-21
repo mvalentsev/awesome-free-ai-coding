@@ -1036,12 +1036,44 @@ def test_offer_page_tracks_its_sources_without_moving_the_key_url(tmp_path):
     assert edited.api.key_url == url
 
 
+def test_free_api_list_round_trips_without_table_columns(tmp_path):
+    row = {**sample_entry(), "models": [],
+           "probe": {"type": "page-keywords", "endpoint": "https://example.org/pricing",
+                     "keywords": ["Free chat for developers"],
+                     "model_plan": {"list_after": "Available through the API at no charge."}}}
+    entry = Entry.model_validate(row)
+    path = tmp_path / "registry.yaml"
+    save_registry(path, [entry])
+    assert load_registry(path) == [entry]
+
+
+def test_current_limits_and_access_follow_one_model_id_edit(tmp_path):
+    mid = "chat-1.2"
+    row = {**sample_entry(), "models": [],
+           "probe": {"type": "api-models", "endpoint": "https://example.org/limits"},
+           "api": {"model_ids": [mid, "other"],
+                   "model_access": {mid: {"source": "https://example.org/free", "until": "2027-02-12"}},
+                   "model_limits": {name: {"context_tokens": 4096, "output_tokens": 512,
+                                           "source": "https://example.org/limits"}
+                                    for name in (mid, "other")}}}
+    entry = Entry.model_validate(row)
+    path = tmp_path / "registry.yaml"
+    save_registry(path, [entry])
+    assert load_registry(path) == [entry]
+    text = path.read_text()
+    assert text.count(mid) == 1
+    path.write_text(text.replace(mid, "chat-1.3", 1))
+    edited, = load_registry(path)
+    assert list(edited.api.model_access) == ["chat-1.3"]
+    assert list(edited.api.model_limits) == ["chat-1.3", "other"]
+
+
 def test_registry_links_current_ids_and_numeric_headers(tmp_path):
     mid = "chat-1.2"
     column = "Input per 1M"
     row = {**sample_entry(), "models": [],
            "probe": {"type": "page-keywords", "endpoint": "https://example.org/pricing",
-                     "keywords": ["Free chat for developers"],
+                     "keywords": ["Free chat for developers", mid],
                      "model_prices": {"headers": ["Model", column, "Output"],
                                       "name_column": "Model", "price_columns": [column, "Output"]}},
            "api": {"model_ids": [mid], "no_family_ids": [mid]}}
@@ -1054,6 +1086,7 @@ def test_registry_links_current_ids_and_numeric_headers(tmp_path):
     path.write_text(text.replace(mid, "chat-1.3", 1).replace(column, "Input per 1K", 1))
     edited, = load_registry(path)
     assert edited.api.model_ids == edited.api.no_family_ids == ["chat-1.3"]
+    assert edited.probe.keywords[-1] == "chat-1.3"
     assert edited.probe.model_prices.price_columns == ["Input per 1K", "Output"]
 
 

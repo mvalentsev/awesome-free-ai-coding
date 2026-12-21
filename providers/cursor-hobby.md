@@ -3,7 +3,7 @@ layout: default
 title: 'Grok Build (Free) free tier: limits, free models, verified 2026-12-17'
 description: 'A free coding plan for the desktop IDE formerly known as Cursor. Free models: composer-2.5, grok-4.5, grok-4.6, grok-4.7. The X Subscription Free and legacy Hobby include limited Agent, Chat and Tab use with first-party models. Third-party models require an eligible paid plan. Check your account…'
 permalink: /providers/cursor-hobby/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-21
 crumb: Grok Build (Free)
 model_sort: true
 ---
@@ -20,7 +20,7 @@ A free coding plan for the desktop IDE formerly known as Cursor
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="composer-2.5">`composer-2.5`</span>, <span data-model-family="grok-4.5">`grok-4.5`</span>, <span data-model-family="grok-4.6">`grok-4.6`</span>, <span data-model-family="grok-4.7">`grok-4.7`</span></span>
+<span data-model-sort-inline><span data-model-family="composer-2.5">`composer-2.5`</span>, <span data-model-family="grok-4.5">`grok-4.5`</span>, <span data-model-family="grok-4.6">`grok-4.6`</span>, <span data-model-family="grok-4.7">[`grok-4.7`](https://mvalentsev.github.io/awesome-free-ai-coding/models/grok-4.7/)</span></span>
 
 ## Limits, in the vendor's words
 

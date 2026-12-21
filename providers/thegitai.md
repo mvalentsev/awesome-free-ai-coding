@@ -1,10 +1,11 @@
 ---
 layout: default
 title: 'TheGitAI free tier: limits, free models, verified 2026-12-17'
-description: Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan. Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. “Usage resets on its 5-hour, weekly…
+description: 'Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan. Free models: claude-haiku-5.5, glm-5.3-flash, glm-5.4, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol and 4 more. Sign in through a browser and approve the device…'
 permalink: /providers/thegitai/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-21
 crumb: TheGitAI
+model_sort: true
 ---
 
 {% raw %}
@@ -19,7 +20,7 @@ Coding agent for existing repositories in a terminal and desktop app, with ongoi
 
 ## Free models
 
-No free model family is currently listed here; callable ids, where the row has them, are under Connect.
+<span data-model-sort-inline><span data-model-family="claude-haiku-5.5">[`claude-haiku-5.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-haiku-5.5/)</span>, <span data-model-family="glm-5.3-flash">[`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/)</span>, <span data-model-family="glm-5.4">[`glm-5.4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/)</span>, <span data-model-family="gpt-6-luna">[`gpt-6-luna`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-6-luna/)</span>, <span data-model-family="gpt-6.1-terra">`gpt-6.1-terra`</span>, <span data-model-family="gpt-6.2-sol">`gpt-6.2-sol`</span>, <span data-model-family="grok-4.7">[`grok-4.7`](https://mvalentsev.github.io/awesome-free-ai-coding/models/grok-4.7/)</span>, <span data-model-family="inkling-2-small">[`inkling-2-small`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-small/)</span>, <span data-model-family="kimi-k3.1-pro">[`kimi-k3.1-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/)</span>, <span data-model-family="minimax-m3.1-flash">[`minimax-m3.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m3.1-flash/)</span></span>
 
 ## Limits, in the vendor's words
 
@@ -36,7 +37,7 @@ What you send is not used to train models. In the vendor's words: “Very few pr
 ## Connect
 
 - No API endpoint to paste: this row is a tool you install or sign in to.
-- In TheGitAI's own model list: `GPT-6 Luna`, `GPT-6.1 Terra`, `GPT-6.2 Sol`, `Claude Haiku 5.5`, `Kimi K3.1 Pro`, `GLM 5.4`, `GLM 5.3 Flash`, `MiniMax M3.1 Flash`, `Inkling 2 Small`, `Grok 4.7`, `DeepSeek V4.1 Flash 1214`
+- In TheGitAI's own model list: `Claude Haiku 5.5`, `GLM 5.3 Flash`, `GLM 5.4`, `GPT-6 Luna`, `GPT-6.1 Terra`, `GPT-6.2 Sol`, `Grok 4.7`, `Inkling 2 Small`, `Kimi K3.1 Pro`, `MiniMax M3.1 Flash`, `DeepSeek V4.1 Flash 1214`
 
 ## Evidence
 
@@ -50,6 +51,7 @@ What you send is not used to train models. In the vendor's words: “Very few pr
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-21` — Free models changed: added claude-haiku-5.5, glm-5.3-flash, glm-5.4, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, grok-4.7, inkling-2-small, kimi-k3.1-pro, minimax-m3.1-flash
 - `2026-12-07` — Added: Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.
 
 ---

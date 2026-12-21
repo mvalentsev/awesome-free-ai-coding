@@ -863,6 +863,25 @@
         }
       }
     },
+    "freeai": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "FreeAI.com",
+      "options": {
+        "baseURL": "https://www.freeai.com/api/v1",
+        "apiKey": "{env:FREEAI_API_KEY}"
+      },
+      "models": {
+        "auto/coding:free": {
+          "name": "auto/coding:free"
+        },
+        "auto/chat:free": {
+          "name": "auto/chat:free"
+        },
+        "auto/reasoning:free": {
+          "name": "auto/reasoning:free"
+        }
+      }
+    },
     "meganova": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "MegaNova",

@@ -3,7 +3,7 @@ layout: default
 title: 'gpt-oss-120b free: 3 providers, limits and ids, provider probes 2026-12-17'
 description: gpt-oss-120b is served free by Groq, Regolo AI and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gpt-oss-120b/
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-21
 crumb: gpt-oss-120b
 ---
 
@@ -83,7 +83,7 @@ The documentation attributes the anonymous cap to IP and model. Tests on 2026-09
 
 ## Related models
 
-- [`gpt-6-luna`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-6-luna/) — free at Codex (ChatGPT Free)
+- [`gpt-6-luna`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-6-luna/) — free at Codex (ChatGPT Free) and TheGitAI
 - [`gpt-oss-20b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-20b/) — free at Groq and Regolo AI
 
 ---

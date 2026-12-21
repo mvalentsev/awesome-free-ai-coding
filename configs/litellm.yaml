@@ -1066,6 +1066,24 @@ model_list:
     api_base: https://cheapllm.shop/v1
     api_key: os.environ/CHEAPLLM_SHOP_API_KEY
     use_chat_completions_api: true
+- model_name: freeai/auto/coding:free
+  litellm_params:
+    model: openai/auto/coding:free
+    api_base: https://www.freeai.com/api/v1
+    api_key: os.environ/FREEAI_API_KEY
+    use_chat_completions_api: true
+- model_name: freeai/auto/chat:free
+  litellm_params:
+    model: openai/auto/chat:free
+    api_base: https://www.freeai.com/api/v1
+    api_key: os.environ/FREEAI_API_KEY
+    use_chat_completions_api: true
+- model_name: freeai/auto/reasoning:free
+  litellm_params:
+    model: openai/auto/reasoning:free
+    api_base: https://www.freeai.com/api/v1
+    api_key: os.environ/FREEAI_API_KEY
+    use_chat_completions_api: true
 - model_name: meganova/mistralai/Mistral-Small-3.2-24B-Instruct-2506
   litellm_params:
     model: openai/mistralai/Mistral-Small-3.2-24B-Instruct-2506

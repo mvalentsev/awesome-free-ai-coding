@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'gpt-6-luna free: 1 provider, limits and ids, provider probes 2026-12-17'
-description: gpt-6-luna is served free by Codex (ChatGPT Free). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'gpt-6-luna free: 2 providers, limits and ids, provider probes 2026-12-17'
+description: gpt-6-luna is served free by Codex (ChatGPT Free) and TheGitAI. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gpt-6-luna/
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-21
 crumb: gpt-6-luna
 ---
 
@@ -11,7 +11,7 @@ crumb: gpt-6-luna
 
 # Where gpt-6-luna is free
 
-**One row on the list serves `gpt-6-luna` free:** Codex (ChatGPT Free). It asks for no card. The provider's last scheduled probe was on 2026-12-17; its offer is rechecked twice a week.
+**2 rows on the list serve `gpt-6-luna` free:** Codex (ChatGPT Free) and TheGitAI. None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -29,6 +29,23 @@ One-time Codex student grant: $100 (period not published) per person (Verified s
 
 The Free card names GPT-6 Luna. The Plus card explicitly includes web, CLI, IDE extension and iOS access; those surfaces are not specified on the Free card. The plan cards publish no numerical Free allowance. The university offer requires SheerID verification and provides one grant per qualifying student.
 - No API endpoint to paste: this row is a tool you install or sign in to.
+
+### [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/)
+
+🤖 Coding agents & CLIs · no card · provisional since 2026-12-07 · last probe 2026-12-17 · listed since 2026-12-21
+
+Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. “Usage resets on its 5-hour, weekly and monthly windows, and the CLI, desktop app, and dashboard show when.” Use /usage in the CLI or Settings → Usage in the desktop app. Models marked Plus and Pro require a paid subscription.
+
+</details>
+
+- No API endpoint to paste: this row is a tool you install or sign in to.
+- In TheGitAI's own model list: `GPT-6 Luna`
+- What you send is not used to train models ([the vendor's words](https://thegit.ai/privacy)).
 
 ## Rows that listed it before
 

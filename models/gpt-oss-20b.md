@@ -3,7 +3,7 @@ layout: default
 title: 'gpt-oss-20b free: 2 providers, limits and ids, provider probes 2026-12-17'
 description: gpt-oss-20b is served free by Groq and Regolo AI. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gpt-oss-20b/
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-21
 crumb: gpt-oss-20b
 ---
 
@@ -64,7 +64,7 @@ EU (Italian) zero-retention inference; a month of full model access on a daily t
 
 ## Related models
 
-- [`gpt-6-luna`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-6-luna/) — free at Codex (ChatGPT Free)
+- [`gpt-6-luna`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-6-luna/) — free at Codex (ChatGPT Free) and TheGitAI
 - [`gpt-oss-120b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-120b/) — free at Groq, Regolo AI and OVHcloud AI Endpoints
 
 ---

@@ -3,7 +3,7 @@ layout: default
 title: 'inkling-2-mini free: 2 providers, limits and ids, provider probes 2026-12-17'
 description: inkling-2-mini is served free by LLMTR and Destiny. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/inkling-2-mini/
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-21
 crumb: inkling-2-mini
 ---
 
@@ -40,11 +40,15 @@ Native Apple Silicon coding workspace with bundled local models for chat and ref
 
 - Limits, in the vendor's words: Free plan: 1 task at once per service plan
 
-Requires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The Mac app also offers a separate "no-card 14-day trial". The starter model's license permits "royalty-free commercial use strictly below $10,000,000 USD combined annual revenue".
+Requires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in. Sign in for free to use local specialist models. For local Qwen4 the hardware guide specifies "24 GB–128 GB+ unlocks Qwen4-35B-A3B". Web runs have separate allowances. The Mac app also offers a separate "no-card 14-day trial". The starter model's license permits "royalty-free commercial use strictly below $10,000,000 USD combined annual revenue".
 
 </details>
 
 - No API endpoint to paste: this row is a tool you install or sign in to.
+
+## Related models
+
+- [`inkling-2-small`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-small/) — free at NVIDIA NIM (build.nvidia.com) and TheGitAI
 
 ---
 

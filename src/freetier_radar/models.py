@@ -3383,6 +3383,8 @@ def _link_evidence(row: dict) -> None:
         if not (table := probe.get(kind)):
             continue
         reuse(table, "source")
+        if "list_after" in table:
+            continue
         headers = [_EvidenceText(label, f"{row['id']}-{kind}-{i}")
                    for i, label in enumerate(table["headers"], 1)]
         table["headers"] = headers
@@ -3401,6 +3403,21 @@ def _link_evidence(row: dict) -> None:
     for i, mid in enumerate(lane.get("no_family_ids", [])):
         if mid in active:
             lane["no_family_ids"][i] = active[mid]
+
+    # Keep mapping keys bound to the callable ID. Historical observations
+    # and inactive IDs retain their own spelling.
+    def link_keys(block, field):
+        if field in block:
+            block[field] = {active.get(mid, mid): value for mid, value in block[field].items()}
+
+    for field in ("model_bindings", "model_access", "free_routers",
+                  "opencode_output_tokens", "opencode_output_sources"):
+        link_keys(lane, field)
+    if isinstance(limits := lane.get("model_limits"), list):
+        for group in limits:
+            link_keys(group, "context_tokens")
+    else:
+        link_keys(lane, "model_limits")
 
     # The same page fragment may establish several caps. Separate model
     # records and followed documents can change independently.
@@ -3430,6 +3447,8 @@ def _link_evidence(row: dict) -> None:
         for i, keyword in enumerate(probe.get("keywords", [])):
             if match := fragments.get((provider_page, keyword)):
                 probe["keywords"][i] = match
+            elif keyword in active:
+                probe["keywords"][i] = active[keyword]
     reuse(row.get("data_use"), "url")
     if catalog := row.get("page_catalog"):
         reuse(catalog, "source")
@@ -3440,7 +3459,7 @@ def _link_evidence(row: dict) -> None:
     for field in ("api", "client_lane"):
         lane = row.get(field, {})
         for mid in lane.get("model_ids", []):
-            for checks in ("model_bindings", "model_access", "opencode_output_sources"):
+            for checks in ("model_bindings", "model_access", "opencode_output_sources", "free_routers"):
                 reuse(lane.get(checks, {}).get(mid), "source")
         # Only complete, explicitly sourced conditions within the same lane
         # and lifecycle share a record. An inherited source can vary by ID.

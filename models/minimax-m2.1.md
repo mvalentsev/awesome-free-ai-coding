@@ -3,7 +3,7 @@ layout: default
 title: 'minimax-m2.1 free: 2 providers, limits and ids, provider probes 2026-12-17'
 description: minimax-m2.1 is served free by Kiro and AIHubMix (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/minimax-m2.1/
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-21
 crumb: minimax-m2.1
 ---
 
@@ -62,7 +62,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 - [`minimax-m2.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m2.5/) — free at Kiro and AIHubMix (free models)
 - [`minimax-m2.7`](https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m2.7/) — free at AIHubMix (free models)
 - [`minimax-m3`](https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m3/) — free at AIHubMix (free models)
-- [`minimax-m3.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m3.1-flash/) — free at NVIDIA NIM (build.nvidia.com)
+- [`minimax-m3.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m3.1-flash/) — free at NVIDIA NIM (build.nvidia.com) and TheGitAI
 
 ---
 

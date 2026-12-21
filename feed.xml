@@ -5,8 +5,29 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-20T15:18:08Z</updated>
+  <updated>2026-12-21T07:52:53Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/destiny/20261221T075253Z</id>
+    <title>Free models changed: Destiny</title>
+    <link rel="alternate" href="https://nandai.org/ai"/>
+    <updated>2026-12-21T07:52:53Z</updated>
+    <summary type="text">added qwen4-35b-a3b · free models: lfm2-8b-a1b, inkling-2-mini, qwen3.8-27b, qwen4-35b-a3b</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/freeai/20261221T075253Z</id>
+    <title>Added: FreeAI.com</title>
+    <link rel="alternate" href="https://www.freeai.com/"/>
+    <updated>2026-12-21T07:52:53Z</updated>
+    <summary type="text">OpenAI-compatible Chat Completions with automatic routing across available free models.</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/thegitai/20261221T075253Z</id>
+    <title>Free models changed: TheGitAI</title>
+    <link rel="alternate" href="https://thegit.ai"/>
+    <updated>2026-12-21T07:52:53Z</updated>
+    <summary type="text">added claude-haiku-5.5, glm-5.3-flash, glm-5.4, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, grok-4.7, inkling-2-small, kimi-k3.1-pro, minimax-m3.1-flash · free models: gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, claude-haiku-5.5, kimi-k3.1-pro, glm-5.4, glm-5.3-flash, minimax-m3.1-flash, inkling-2-small, grok-4.7</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/merkium/20261220T151808Z</id>
     <title>Free models changed: Merkium</title>
@@ -335,26 +356,5 @@
     <link rel="alternate" href="https://openrouter.ai"/>
     <updated>2026-12-12T09:56:33Z</updated>
     <summary type="text">dropped particle-1 · free models: nemotron-3-ultra, gemma-4-31b, gemma-4-26b-a4b, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/vercel-ai-gateway/20261212T095633Z</id>
-    <title>Free models changed: Vercel AI Gateway</title>
-    <link rel="alternate" href="https://vercel.com/ai-gateway"/>
-    <updated>2026-12-12T09:56:33Z</updated>
-    <summary type="text">added muse-ember-1.1 · free models: laguna-s-2.1, nemotron-3.5-lightning, beam-1.0, muse-ember-1.1</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/logfare/20261211T225659Z</id>
-    <title>Free models changed: Logfare (Standard models)</title>
-    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/logfare/"/>
-    <updated>2026-12-11T22:56:59Z</updated>
-    <summary type="text">added deepseek-v4.1-flash · free models: deepseek-v4.1-flash</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/freebuff/20261211T213301Z</id>
-    <title>Free models changed: Freebuff</title>
-    <link rel="alternate" href="https://freebuff.com"/>
-    <updated>2026-12-11T21:33:01Z</updated>
-    <summary type="text">dropped solar-mini-4 · free models: solar-pro-4, mimo-v2.6-flash, deepseek-v4.1-flash-1017, beam-1.0, nemotron-3.5-lightning</summary>
   </entry>
 </feed>

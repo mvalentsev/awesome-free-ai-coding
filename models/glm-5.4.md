@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'glm-5.4 free: 2 providers, limits and ids, provider probes 2026-12-17'
-description: glm-5.4 is served free by AIHubMix (free models) and ZCode (Z.ai). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'glm-5.4 free: 3 providers, limits and ids, provider probes 2026-12-17'
+description: glm-5.4 is served free by AIHubMix (free models), TheGitAI and ZCode (Z.ai). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-5.4/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-21
 crumb: glm-5.4
 ---
 
@@ -11,7 +11,7 @@ crumb: glm-5.4
 
 # Where glm-5.4 is free
 
-**2 rows on the list serve `glm-5.4` free:** AIHubMix (free models) and ZCode (Z.ai). None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week. It measures **strong**: within 25 points of the top of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/glm-5-4).
+**3 rows on the list serve `glm-5.4` free:** AIHubMix (free models), TheGitAI and ZCode (Z.ai). None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week. It measures **strong**: within 25 points of the top of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/glm-5-4).
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -38,6 +38,23 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 - Codex CLI: [`configs/codex/aihubmix.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/aihubmix.config.toml) — copy it to `~/.codex/`, then `codex -p aihubmix -m coding-glm-5.4-free`; set up on the lane by the vendor's own page, <https://docs.aihubmix.com/en/api/Codex-CLI>: "Connect AIHubMix in Codex (CLI and desktop app)"
 - Callable ids: `coding-glm-5.4-free`
 
+### [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/)
+
+🤖 Coding agents & CLIs · no card · provisional since 2026-12-07 · last probe 2026-12-17 · listed since 2026-12-21
+
+Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. “Usage resets on its 5-hour, weekly and monthly windows, and the CLI, desktop app, and dashboard show when.” Use /usage in the CLI or Settings → Usage in the desktop app. Models marked Plus and Pro require a paid subscription.
+
+</details>
+
+- No API endpoint to paste: this row is a tool you install or sign in to.
+- In TheGitAI's own model list: `GLM 5.4`
+- What you send is not used to train models ([the vendor's words](https://thegit.ai/privacy)).
+
 ### [ZCode (Z.ai)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zcode/)
 
 🎁 Trials (no card when possible) · no card · last probe 2026-12-17 · listed since 2026-12-10
@@ -58,7 +75,7 @@ A desktop coding agent with a no-cost Start Plan that new users can claim after 
 
 ## Related models
 
-- [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/) — free at NVIDIA NIM (build.nvidia.com), AIHubMix (free models), AMD Radeon Cloud Token Factory, ZCode (Z.ai), FreeInference (Harvard SEAS), OrcaRouter (free models) and BeatAPI (free models)
+- [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/) — free at NVIDIA NIM (build.nvidia.com), AIHubMix (free models), TheGitAI, AMD Radeon Cloud Token Factory, ZCode (Z.ai), FreeInference (Harvard SEAS), OrcaRouter (free models) and BeatAPI (free models)
 - [`glm-4.6`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.6/) — free at AIHubMix (free models)
 - [`glm-4.6v-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.6v-flash/) — free at Z.ai (Zhipu GLM) and NovAI
 - [`glm-4.7`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.7/) — free at AIHubMix (free models)

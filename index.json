@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20",
+  "generated": "2026-12-21",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -188,7 +188,8 @@
       "MySpec",
       "Freepi",
       "ScoutCode",
-      "Vaaya"
+      "Vaaya",
+      "FreeAI.com"
     ],
     "sections": [
       {
@@ -20749,7 +20750,7 @@
       ],
       "card_required": false,
       "offering": "Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.",
-      "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan; for `lfm2-8b-a1b`\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The Mac app also offers a separate \"no-card 14-day trial\". The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
+      "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan; for `lfm2-8b-a1b`\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in. Sign in for free to use local specialist models. For local Qwen4 the hardware guide specifies \"24 GB–128 GB+ unlocks Qwen4-35B-A3B\". Web runs have separate allowances. The Mac app also offers a separate \"no-card 14-day trial\". The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
       "quotas": [
         {
           "amount": 1.0,
@@ -20787,6 +20788,10 @@
         {
           "family": "qwen3.8-27b",
           "aa_auto": false
+        },
+        {
+          "family": "qwen4-35b-a3b",
+          "aa_auto": false
         }
       ],
       "border": {
@@ -20802,7 +20807,7 @@
         "endpoint": "https://nandai.org/ai",
         "keywords": [
           "Free ($0 Starter) runs",
-          "Signing in with a free Destiny account unlocks"
+          "Signing in with a free Destiny account unlocks Qwen4-35B-A3B"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -20820,17 +20825,19 @@
         "models": [
           "lfm2-8b-a1b",
           "inkling-2-mini",
-          "qwen3.8-27b"
+          "qwen3.8-27b",
+          "qwen4-35b-a3b"
         ],
         "ids": [],
         "what": "Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.",
-        "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan; for `lfm2-8b-a1b`\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in; a Free account unlocks the specialist models. The Mac app also offers a separate \"no-card 14-day trial\". The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
+        "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan; for `lfm2-8b-a1b`\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in. Sign in for free to use local specialist models. For local Qwen4 the hardware guide specifies \"24 GB–128 GB+ unlocks Qwen4-35B-A3B\". Web runs have separate allowances. The Mac app also offers a separate \"no-card 14-day trial\". The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
         "why": "",
         "access": "",
         "modelAccess": {
           "lfm2-8b-a1b": "",
           "inkling-2-mini": "",
-          "qwen3.8-27b": ""
+          "qwen3.8-27b": "",
+          "qwen4-35b-a3b": ""
         },
         "section": {
           "id": "agent-cli"
@@ -21716,68 +21723,59 @@
       "offering": "Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.",
       "limits": "Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. “Usage resets on its 5-hour, weekly and monthly windows, and the CLI, desktop app, and dashboard show when.” Use /usage in the CLI or Settings → Usage in the desktop app. Models marked Plus and Pro require a paid subscription.",
       "free_part": "models",
-      "models": [],
-      "newcomers": [
-        {
-          "family": "gpt-6-luna",
-          "on": "2026-12-07",
-          "source": "https://thegit.ai/models",
-          "table_name": "GPT-6 Luna"
-        },
-        {
-          "family": "gpt-6.1-terra",
-          "on": "2026-12-07",
-          "source": "https://thegit.ai/models",
-          "table_name": "GPT-6.1 Terra"
-        },
-        {
-          "family": "gpt-6.2-sol",
-          "on": "2026-12-07",
-          "source": "https://thegit.ai/models",
-          "table_name": "GPT-6.2 Sol"
-        },
+      "models": [
         {
           "family": "claude-haiku-5.5",
-          "on": "2026-12-07",
-          "source": "https://thegit.ai/models",
-          "table_name": "Claude Haiku 5.5"
-        },
-        {
-          "family": "kimi-k3.1-pro",
-          "on": "2026-12-07",
-          "source": "https://thegit.ai/models",
-          "table_name": "Kimi K3.1 Pro"
-        },
-        {
-          "family": "glm-5.4",
-          "on": "2026-12-07",
-          "source": "https://thegit.ai/models",
-          "table_name": "GLM 5.4"
+          "table_name": "Claude Haiku 5.5",
+          "aa_auto": false
         },
         {
           "family": "glm-5.3-flash",
-          "on": "2026-12-07",
-          "source": "https://thegit.ai/models",
-          "table_name": "GLM 5.3 Flash"
+          "table_name": "GLM 5.3 Flash",
+          "aa_auto": false
         },
         {
-          "family": "minimax-m3.1-flash",
-          "on": "2026-12-07",
-          "source": "https://thegit.ai/models",
-          "table_name": "MiniMax M3.1 Flash"
+          "family": "glm-5.4",
+          "table_name": "GLM 5.4",
+          "aa_auto": false
         },
         {
-          "family": "inkling-2-small",
-          "on": "2026-12-07",
-          "source": "https://thegit.ai/models",
-          "table_name": "Inkling 2 Small"
+          "family": "gpt-6-luna",
+          "table_name": "GPT-6 Luna",
+          "aa_auto": false
+        },
+        {
+          "family": "gpt-6.1-terra",
+          "table_name": "GPT-6.1 Terra",
+          "aa_auto": false
+        },
+        {
+          "family": "gpt-6.2-sol",
+          "table_name": "GPT-6.2 Sol",
+          "aa_auto": false
         },
         {
           "family": "grok-4.7",
-          "on": "2026-12-07",
-          "source": "https://thegit.ai/models",
-          "table_name": "Grok 4.7"
+          "table_name": "Grok 4.7",
+          "aa_auto": false
         },
+        {
+          "family": "inkling-2-small",
+          "table_name": "Inkling 2 Small",
+          "aa_auto": false
+        },
+        {
+          "family": "kimi-k3.1-pro",
+          "table_name": "Kimi K3.1 Pro",
+          "aa_auto": false
+        },
+        {
+          "family": "minimax-m3.1-flash",
+          "table_name": "MiniMax M3.1 Flash",
+          "aa_auto": false
+        }
+      ],
+      "newcomers": [
         {
           "family": "deepseek-v4.1-flash-1214",
           "on": "2026-12-17",
@@ -21828,13 +21826,35 @@
       "archived": false,
       "search": {
         "name": "TheGitAI",
-        "models": [],
+        "models": [
+          "gpt-6-luna",
+          "gpt-6.1-terra",
+          "gpt-6.2-sol",
+          "claude-haiku-5.5",
+          "kimi-k3.1-pro",
+          "glm-5.4",
+          "glm-5.3-flash",
+          "minimax-m3.1-flash",
+          "inkling-2-small",
+          "grok-4.7"
+        ],
         "ids": [],
         "what": "Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.",
         "limits": "Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. “Usage resets on its 5-hour, weekly and monthly windows, and the CLI, desktop app, and dashboard show when.” Use /usage in the CLI or Settings → Usage in the desktop app. Models marked Plus and Pro require a paid subscription.",
         "why": "",
         "access": "",
-        "modelAccess": {},
+        "modelAccess": {
+          "gpt-6-luna": "",
+          "gpt-6.1-terra": "",
+          "gpt-6.2-sol": "",
+          "claude-haiku-5.5": "",
+          "kimi-k3.1-pro": "",
+          "glm-5.4": "",
+          "glm-5.3-flash": "",
+          "minimax-m3.1-flash": "",
+          "inkling-2-small": "",
+          "grok-4.7": ""
+        },
         "section": {
           "id": "agent-cli"
         },
@@ -22384,6 +22404,93 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/vaaya/"
+    },
+    {
+      "id": "freeai",
+      "name": "FreeAI.com",
+      "category": "aggregator",
+      "url": "https://www.freeai.com/",
+      "source_urls": [
+        "https://www.freeai.com/free-ai-api",
+        "https://www.freeai.com/integrations/opencode",
+        "https://www.freeai.com/models"
+      ],
+      "card_required": false,
+      "offering": "OpenAI-compatible Chat Completions with automatic routing across available free models.",
+      "limits": "Sign in with a Cheaper Inference account and create a FreeAI token. \"You can create a FreeAI token without adding a card or making a deposit.\" \"FreeAI has no per-minute or daily request limits.\" Capacity varies. Follow Retry-After on HTTP 429. The anonymous sample accepts only fixed questions and has a separate daily cap.",
+      "free_part": "models",
+      "models": [],
+      "api": {
+        "base_url": "https://www.freeai.com/api/v1",
+        "key_url": "https://www.freeai.com/settings/api",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "auto/coding:free",
+          "auto/chat:free",
+          "auto/reasoning:free"
+        ],
+        "no_family_ids": [
+          "auto/coding:free",
+          "auto/chat:free",
+          "auto/reasoning:free"
+        ],
+        "note": "Use Chat Completions. Each request can reach a different model, even with a named ID. Check `model` in the response. A forced tool call needs a compatible model."
+      },
+      "data_use": {
+        "trains": "yes",
+        "quote": "Some free providers may train on what they receive, and the models page says which.",
+        "url": "https://www.freeai.com/privacy"
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-21",
+        "source": "https://www.freeai.com/privacy",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://www.freeai.com/docs",
+        "keywords": [
+          "FreeAI.com charges $0 for input and $0 for output on all three Auto routes.",
+          "auto/coding:free",
+          "auto/chat:free",
+          "auto/reasoning:free"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-21",
+      "last_verified": "2026-12-21",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 85,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "FreeAI.com",
+        "models": [],
+        "ids": [
+          "auto/coding:free",
+          "auto/chat:free",
+          "auto/reasoning:free"
+        ],
+        "what": "OpenAI-compatible Chat Completions with automatic routing across available free models.",
+        "limits": "Sign in with a Cheaper Inference account and create a FreeAI token. \"You can create a FreeAI token without adding a card or making a deposit.\" \"FreeAI has no per-minute or daily request limits.\" Capacity varies. Follow Retry-After on HTTP 429. The anonymous sample accepts only fixed questions and has a separate daily cap.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "aggregator"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeai/"
     }
   ],
   "countries": [
@@ -23418,6 +23525,7 @@
       "opper",
       "blockrun",
       "cheapllm-shop",
+      "freeai",
       "meganova",
       "sea-lion",
       "opentyphoon",
@@ -23497,6 +23605,7 @@
       "opper",
       "blockrun",
       "cheapllm-shop",
+      "freeai",
       "meganova",
       "sea-lion",
       "opentyphoon",
@@ -23602,6 +23711,7 @@
       "opper",
       "blockrun",
       "cheapllm-shop",
+      "freeai",
       "meganova",
       "sea-lion",
       "opentyphoon",
@@ -23670,6 +23780,7 @@
       "family": "glm-5.4",
       "rows": [
         "aihubmix",
+        "thegitai",
         "zcode"
       ],
       "tier": "strong",
@@ -23687,6 +23798,7 @@
       "rows": [
         "nvidia-nim",
         "aihubmix",
+        "thegitai",
         "amd-token-factory",
         "zcode",
         "freeinference",
@@ -23698,7 +23810,8 @@
     {
       "family": "gpt-6-luna",
       "rows": [
-        "openai-codex-cli"
+        "openai-codex-cli",
+        "thegitai"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-6-luna/"
     },
@@ -23778,6 +23891,13 @@
       "rows": [
         "opencode"
       ]
+    },
+    {
+      "family": "claude-haiku-5.5",
+      "rows": [
+        "thegitai"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-haiku-5.5/"
     },
     {
       "family": "claude-sonnet-4",
@@ -24134,6 +24254,18 @@
       ]
     },
     {
+      "family": "gpt-6.1-terra",
+      "rows": [
+        "thegitai"
+      ]
+    },
+    {
+      "family": "gpt-6.2-sol",
+      "rows": [
+        "thegitai"
+      ]
+    },
+    {
       "family": "gpt-oss-20b",
       "rows": [
         "groq-free",
@@ -24165,8 +24297,10 @@
     {
       "family": "grok-4.7",
       "rows": [
-        "cursor-hobby"
-      ]
+        "cursor-hobby",
+        "thegitai"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/grok-4.7/"
     },
     {
       "family": "hy4-flash",
@@ -24180,8 +24314,10 @@
     {
       "family": "inkling-2-small",
       "rows": [
-        "nvidia-nim"
-      ]
+        "nvidia-nim",
+        "thegitai"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-small/"
     },
     {
       "family": "intellect-4",
@@ -24205,7 +24341,8 @@
     {
       "family": "kimi-k3.1-pro",
       "rows": [
-        "nvidia-nim"
+        "nvidia-nim",
+        "thegitai"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/"
     },
@@ -24318,7 +24455,8 @@
     {
       "family": "minimax-m3.1-flash",
       "rows": [
-        "nvidia-nim"
+        "nvidia-nim",
+        "thegitai"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m3.1-flash/"
     },
@@ -24593,6 +24731,12 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-max/"
     },
     {
+      "family": "qwen4-35b-a3b",
+      "rows": [
+        "destiny"
+      ]
+    },
+    {
       "family": "qwen4-35b-a3b-uncensored",
       "rows": [
         "infron"
@@ -24706,11 +24850,6 @@
       "family": "bienenelfe-1.1",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/bienenelfe-1.1/"
-    },
-    {
-      "family": "claude-haiku-5.5",
-      "rows": [],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-haiku-5.5/"
     },
     {
       "family": "claude-opus-4.6",
@@ -27038,7 +27177,7 @@
       "checked_on": "2026-09-21",
       "reason": "A pay-as-you-go coding gateway (GLM-5.3, DeepSeek V4 Pro) whose home page FAQ says \"Top up credit from $2\" and names no free tier. The only statement of one is a July blog post, \"CloudCode.ONE now has a free tier\", published with its figures never filled in — \"[X tokens / $Y worth of credit] per [day/month]\" and \"[The quota resets every day/month.]\" — so the offer has no quota a reader could plan against. OmniRoute's config calls two GLM Flash ids there \"published free model aliases\".",
       "reopen_if": "A CloudCode.ONE page states what the free tier gives, in numbers.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27048,7 +27187,7 @@
       "checked_on": "2026-09-21",
       "reason": "The free lane is one router id, dgridai/free, which \"aggregates multiple sources of free inference capacity behind a single routing layer\"; the model behind it \"can change from request to request\" and no page names it or its sources. 10 requests a minute and 100 a day per account, 20 and 1,000 after $5 of top-ups.",
       "reopen_if": "Verify the current dgridai/free endpoint, no-top-up entitlement and published allowance. Check whether the offer applies to coding use.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27059,7 +27198,7 @@
       "checked_on": "2026-09-21",
       "reason": "A New API relay run by 新疆幻城网安科技有限责任公司 — its own FAQ opens with \"中转站如何使用？\" (how do I use the relay station?). On 2026-09-06 the operator warned that the free group's glm-5.3 \"是第三方低价服务商非官方服务商 模型真实度有待考证\": it comes from a third-party low-price, unofficial provider, and whether it is the real model is unverified. The signup balance and invite rewards used that group.",
       "reopen_if": "Verify an official developer-facing Free offer and reconcile the reported unofficial route if it is still part of the offer.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27069,7 +27208,7 @@
       "checked_on": "2026-09-21",
       "reason": "A subscription gateway run by Eqlyx, LLC whose $0 Basic plan gives \"∞ requests/day for most of free models\" — \"a rate limit of up to 100 requests per hour applies to free models\", its FAQ adds — and 50 premium requests a day. The free models are about forty ':free' variants of other vendors' models (DeepSeek, GLM-5.2 and GLM-5.3-Flash, Kimi, MiniMax, Mistral Large 3, Gemma 4, gpt-oss).",
       "reopen_if": "Recheck the current Basic plan, exact zero-priced callable IDs and the separate terms for premium requests.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27079,7 +27218,7 @@
       "checked_on": "2026-09-21",
       "reason": "A crypto-funded gateway whose pages disagree about the free offer. The home page grants \"$10 free credit on signup\" — \"$2.000000 instant, another $8.000000 released on request\" by support — and greets a visitor with \"Your 0 daily claim is waiting\", while the about page promises \"1M free Claude Opus 5 tokens claimed daily\" and the terms \"the 1M daily Claude Opus 5 claim\". No page names the operator: the contacts are a WhatsApp number and a Telegram handle, and the privacy page says only that \"we route requests to upstream providers\".",
       "reopen_if": "A named operator, and one statement of what a new account gets that all of its pages agree on.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27100,7 +27239,7 @@
       "checked_on": "2026-09-21",
       "reason": "The product page still sells \"Gemini Code Assist for individuals at no cost\" with last year's copy — \"the power of Gemini 2.5 to your IDE at no cost (with Gemini 3 coming soon)\" — but Google's developers blog of 2026-05-19 ended it: \"On June 18, 2026, Gemini CLI and Gemini Code Assist IDE extensions will stop serving requests for Google AI Pro and Ultra, as well as those using it free of charge using Gemini Code Assist for individuals.\" The free individual plan moved to Antigravity, which is a row.",
       "reopen_if": "Google's docs or blog say the Code Assist IDE extensions serve individual free users again.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27110,7 +27249,7 @@
       "checked_on": "2026-09-21",
       "reason": "Plans start at Starter, \"$19 /month 4M credits/month\", and the home page, read whole from a GitHub runner, never says \"free\".",
       "reopen_if": "A free plan or no-card trial credit on cosine.sh/pricing.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27120,7 +27259,7 @@
       "checked_on": "2026-09-21",
       "reason": "Bring-your-own-key now. refact.ai/pricing is a 404, the main repository (smallcloudai/refact) was archived after 2026-05-30, and docs.refact.ai redirects to a fork's wiki whose setup page says \"Refact is designed around BYOK rather than bundled cloud accounts\".",
       "reopen_if": "Refact bundles model usage again — a plan with included credits.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27130,7 +27269,7 @@
       "checked_on": "2026-09-21",
       "reason": "\"Start for free — no credit card required\", but what the free Starter plan spends its AI on is Replit's own hosted workspace — the case CONTRIBUTING excludes, \"hosted app builders whose free tokens are only spendable inside their own workspace\".",
       "reopen_if": "Free model access usable from a client or an endpoint outside Replit's workspace.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27141,7 +27280,7 @@
       "checked_on": "2026-09-21",
       "reason": "The $0 Discover plan carries \"250 AI Credits\", each \"approximately $0.01 of model usage\", spent inside \"an AI creation platform to build websites, AI apps, dashboards, internal tools, and mobile apps\" — an app builder, in the cloud or as its desktop app, not model access a developer can aim at code they already have.",
       "reopen_if": "The credits become usable from other clients, or Workshop Desktop works as a coding agent on an existing project.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27151,7 +27290,7 @@
       "checked_on": "2026-09-21",
       "reason": "A gateway run by the French association Skyclouds whose Free plan gives \"€20 Monthly usage credits\", \"Renewed every month · No credit card required\". Its catalog serves most models twice: \"distribué par l'endpoint Anthropic T2+ configuré par ACLIDE\" at list price, and \"est disponible via l'API unifiée ACLIDE\" below it — and the second route carries all 36 zero-priced ids, Mistral's whole line, MiniMax M2.x, DeepSeek V4 and Qwen ':free' ids. The Free allowance and independently free IDs need separate checks.",
       "reopen_if": "Verify which coding API and IDs the current recurring wallet can reach, and whether the unified API has independently free IDs.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27161,7 +27300,7 @@
       "checked_on": "2026-09-21",
       "reason": "The site advertised a Free plan for free-eligible models. The pricing page redirected to a login and did not confirm the developer entitlement or which IDs the Free plan could reach.",
       "reopen_if": "Find current first-party Free eligibility and a callable coding API or model router covered by the plan.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27171,7 +27310,7 @@
       "checked_on": "2026-09-21",
       "reason": "Unreadable: every page answers a bot challenge (\"enable javascript and cookies to continue\"), read directly and from a GitHub runner alike. The only statement of the offer is a router's label for it, \"daily free-model quota\".",
       "reopen_if": "A page readable without a browser challenge that states the free quota.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27181,7 +27320,7 @@
       "checked_on": "2026-09-21",
       "reason": "The site advertised 100 automatically replenished daily requests and a broad catalog. The comparison did not establish the specific coding API and models that Free requests could reach. Documentation did not resolve at the time.",
       "reopen_if": "Confirm the current developer endpoint and the coding access covered by the published Free allowance.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27191,7 +27330,7 @@
       "checked_on": "2026-09-21",
       "reason": "Unreadable: blazeapi.org renders 30 characters without JavaScript and docs.blazeapi.org does not resolve. What is known of the offer is a router's label for it, \"daily free tokens; Discord verification\".",
       "reopen_if": "Docs or a pricing page readable without JavaScript that state the free tokens.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27201,7 +27340,7 @@
       "checked_on": "2026-09-21",
       "reason": "A roleplay-first API advertising a daily Free tier: \"Composite runs a free daily tier of open-weight models, including Llama 3.3 70B, DeepSeek V4 Flash, GLM 5.2, Kimi K2.6\", and \"For non LucidityAI models, OpenRouter is the upstream provider\". The same page says both that \"connecting a Discord account unlocks the free tier\" and that \"No Discord account, credit card, or invite is needed\".",
       "reopen_if": "Reconcile Free activation and confirm which developer endpoint, models and usage terms are available for coding through the daily allowance.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27211,7 +27350,7 @@
       "checked_on": "2026-09-21",
       "reason": "Says what it is: \"One free key routes across the free tiers of many providers with automatic failover\" — \"Free tiers first, trial credits next, keyless ch.at as the always-on last resort\", over Groq, Mistral, NVIDIA NIM, Cohere, Google AI Studio, OpenRouter and Cloudflare.",
       "reopen_if": "Recheck any separately documented eligible developer offer, or primary terms explaining how the reported cross-service pooling works.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27221,7 +27360,7 @@
       "checked_on": "2026-09-21",
       "reason": "The operator described an LLM router that tries free models before cheap and premium models. The earlier review inferred the access mechanism from that order. The description established routing preference and did not establish how the Free plan is granted.",
       "reopen_if": "Verify whether the operator publishes a Free coding API entitlement and which callable routes it covers.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27231,7 +27370,7 @@
       "checked_on": "2026-09-21",
       "reason": "The site required JavaScript to read the offer and the only available description of shared weekly credits came from a third-party directory. That description did not establish coding API eligibility or how Discord membership affects activation.",
       "reopen_if": "Find current first-party documentation of the shared credits, developer endpoint and activation conditions.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27242,7 +27381,7 @@
       "checked_on": "2026-09-21",
       "reason": "\"Token Plan is an AI model subscription service offered by Alibaba Cloud Model Studio\", $6 to $68 a month; models.dev lists its rows at cost 0 because the usage is the subscription's. The free quota Model Studio does give is a row of its own.",
       "reopen_if": "A Token Plan tier priced at zero.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -27252,7 +27391,7 @@
       "checked_on": "2026-09-21",
       "reason": "The Token Plan is a subscription — \"Token Plan 通过订阅 Key 提供套餐内 Token Plan 用量额度\" (the plan's quota, through a subscription key), bought as a personal subscription or credits — so its zero-cost rows on models.dev are included usage, not a free tier.",
       "reopen_if": "A free quota on MiniMax's China platform that needs no subscription.",
-      "current": true
+      "current": false
     },
     {
       "domains": [

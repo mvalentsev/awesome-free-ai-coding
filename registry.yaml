@@ -109,17 +109,17 @@ entries:
     - google/gemma-4-31b-it:free
     - google/gemma-4-26b-a4b-it:free
     - &openrouter-free-model-6 openrouter/free
-    - nvidia/nemotron-3.5-super-vl:free
+    - &openrouter-free-model-7 nvidia/nemotron-3.5-super-vl:free
     - recursive/flint-v1.1:free
     - &openrouter-free-model-9 liquid/lfm-3-1.7b:free
     - z-ai/glm-5.3:free
     model_bindings:
-      nvidia/nemotron-3.5-super-vl:free:
+      *openrouter-free-model-7:
         family: nemotron-3.5-super-vl-120b-a12b
         source: https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/modelcard
         quote: NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4
     model_limits:
-      liquid/lfm-3-1.7b:free:
+      *openrouter-free-model-9:
         context_tokens: 262144
         output_tokens: 8192
     ignored_ids:
@@ -221,17 +221,17 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - gemini-3.8-flash
+    - &google-ai-studio-model-1 gemini-3.8-flash
     - gemini-3.6-flash
     - gemini-3.5-flash-lite
     - gemini-3.1-flash-lite
     - gemini-3-flash-preview
     - gemma-4-31b-it
     - gemma-4-26b-a4b-it
-    - gemini-2.5-flash-lite
+    - &google-ai-studio-model-8 gemini-2.5-flash-lite
     - gemini-4-hydrogen
     model_bindings:
-      gemini-2.5-flash-lite:
+      *google-ai-studio-model-8:
         family: gemini-2.5-flash-lite
         quote: gemini-2.5-flash-lite
     note: Pass the key as Bearer. Use current model IDs directly. Requests to deprecated
@@ -266,7 +266,7 @@ entries:
     type: page-keywords
     endpoint: *google-ai-studio-source-1
     keywords:
-    - gemini-3.8-flash
+    - *google-ai-studio-model-1
     - free of charge
     free_marker: ''
     require_zero_price: false
@@ -451,7 +451,7 @@ entries:
     endpoint: *groq-free-source-1
     keywords:
     - free plan limits
-    - qwen/qwen3.8-27b
+    - *groq-free-model-3
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -827,29 +827,29 @@ entries:
     auth: none
     openai_compatible: true
     model_ids:
-    - openrouter/free
+    - &kilo-code-model-1 openrouter/free
     - &kilo-code-model-2 kilo-auto/free
     - nvidia/nemotron-3-ultra-550b-a55b:free
     - nvidia/nemotron-3.5-lightning:free
     - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
     - &kilo-code-model-6 stealth/glyph-cluster
-    - nvidia/nemotron-3.5-super-vl:free
-    - recursive/flint-v1.1:free
+    - &kilo-code-model-7 nvidia/nemotron-3.5-super-vl:free
+    - &kilo-code-model-8 recursive/flint-v1.1:free
     - upstage/solar-mini-4-5-free
     model_bindings:
-      nvidia/nemotron-3.5-super-vl:free:
+      *kilo-code-model-7:
         family: nemotron-3.5-super-vl-120b-a12b
         source: https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/modelcard
         quote: NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4
     free_routers:
-      openrouter/free:
+      *kilo-code-model-1:
         source: https://openrouter.ai/api/v1/models
         quote: openrouter/free is a router that selects free models at random from
           the models available on OpenRouter.
     model_limits:
     - context_tokens:
         apodex/apodex-1.1-mini:free: 262144
-        recursive/flint-v1.1:free: 262144
+        *kilo-code-model-8: 262144
       output_tokens: 235929
     ignored_ids:
     - nvidia/nemotron-3.5-content-safety:free
@@ -1536,14 +1536,14 @@ entries:
     - nvidia/nemotron-3.5-lightning-30b-a3b
     - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
     - nvidia/nemotron-3.5-super-vl-120b-a12b
-    - stepfun-ai/step-5-preview
+    - &nvidia-nim-model-7 stepfun-ai/step-5-preview
     - minimaxai/minimax-m3.1-flash
     - nvidia/nemotron-3.5-bolt-e4b
     - moonshotai/kimi-k3.1-pro
     - thinkingmachines/inkling-2-mini
     - thinkingmachines/inkling-2-small
     model_bindings:
-      stepfun-ai/step-5-preview:
+      *nvidia-nim-model-7:
         family: step-5-preview-600b-a27b
         source: https://build.nvidia.com/stepfun-ai/step-5-preview
         quote: 'Preview of StepFun''s Step 5: ~600B-total / 27B-active multimodal
@@ -1758,9 +1758,9 @@ entries:
     auth: none
     openai_compatible: true
     model_ids:
-    - openai-fast
+    - &pollinations-model-1 openai-fast
     model_bindings:
-      openai-fast:
+      *pollinations-model-1:
         family: gpt-6-luna
         quote: '"description":"GPT-6 Luna, no reasoning (Azure)"'
     opencode_unavailable:
@@ -2158,9 +2158,9 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - solar-pro4
+    - &upstage-model-1 solar-pro4
     model_access:
-      solar-pro4:
+      *upstage-model-1:
         until_time_quote: March 31, 2027 11:00 PM (KST)
     note: ''
   data_use:
@@ -2843,7 +2843,7 @@ entries:
     openai_compatible: true
     model_ids:
     - DeepSeek-V3.1
-    - Meta-Llama-3.3-70B-Instruct
+    - &sambanova-cloud-model-2 Meta-Llama-3.3-70B-Instruct
     - gpt-oss-120b
     - DeepSeek-V3.2
     - gemma-4-31B-it
@@ -2859,7 +2859,7 @@ entries:
     endpoint: *sambanova-cloud-source-1
     keywords:
     - no payment method linked with your account
-    - Meta-Llama-3.3-70B-Instruct
+    - *sambanova-cloud-model-2
     - '200000'
     free_marker: ''
     require_zero_price: false
@@ -3783,19 +3783,19 @@ entries:
     - *aihubmix-model-27
     - *aihubmix-model-28
     - flint-v1.0-free
-    - nemotron-3.5-super-vl-free
+    - &aihubmix-model-30 nemotron-3.5-super-vl-free
     - ernie-5.5-flash-preview-free
     - *aihubmix-model-32
     - *aihubmix-model-33
     - flint-v1.1-free
     - glm-5.3-free
     model_bindings:
-      intern-s2-free:
+      *aihubmix-model-20:
         family: intern-s2-preview-35b
         quote: Intern-S2-Preview is InternLM’s 35B scientific multimodal foundation
           model
         read: catalog
-      nemotron-3.5-super-vl-free:
+      *aihubmix-model-30:
         family: nemotron-3.5-super-vl-120b-a12b
         quote: NVIDIA Nemotron 3.5 Super VL is an open, multimodal mixture-of-experts
           model developed by NVIDIA that features 12 billion active parameters out
@@ -4141,7 +4141,7 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - sensenova-6.8-flash-lite
+    - &sensenova-model-1 sensenova-6.8-flash-lite
     note: The API guide uses this exact Flash Lite preview ID. It does not give callable
       IDs for the two models named on the current plan card.
   border:
@@ -4154,7 +4154,7 @@ entries:
     endpoint: *sensenova-source-3
     keywords:
     - free token plan available
-    - sensenova-6.8-flash-lite
+    - *sensenova-model-1
     - registration plus identity verification
     free_marker: ''
     require_zero_price: false
@@ -4850,10 +4850,10 @@ entries:
     - *meganova-model-4
     - *meganova-model-5
     model_access:
-      zai-org/GLM-4.7-Flash: &meganova-api-access-1
+      *meganova-model-4: &meganova-api-access-1
         source: *meganova-source-5
         initial_payment_usd: 1.0
-      meganova-ai/manta-pro-1.0: *meganova-api-access-1
+      *meganova-model-5: *meganova-api-access-1
     ignored_ids:
     - Systran/faster-whisper-large-v3
     - Qwen/Qwen3-Embedding-8B
@@ -5221,7 +5221,7 @@ entries:
     - *llmtr-model-3
     - *llmtr-model-4
     - *llmtr-model-5
-    - thinkingmachines/inkling-2-mini-free
+    - &llmtr-model-6 thinkingmachines/inkling-2-mini-free
     - *llmtr-model-7
     model_bindings:
       internlm/intern-s2-free:
@@ -5229,7 +5229,7 @@ entries:
         source: https://llmtr.com/blog/shanghai-ai-lab-modelleri-intern-s2-atria-dawn-agents-a1-sage
         quote: internlm/intern-s2-free
         target: https://huggingface.co/internlm/Intern-S2-397B
-      nvidia/nemotron-3.5-super-vl-free:
+      *llmtr-model-3:
         family: nemotron-3.5-super-vl-120b-a12b
         source: https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/modelcard
         quote: NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4
@@ -5257,11 +5257,11 @@ entries:
         family: bienenelfe-1.1
         source: https://llmtr.com/en/models/aleph-alpha/bienenelfe-1.1
         quote: Canonical ID aleph-alpha/bienenelfe-1.1
-      thinkingmachines/inkling-2-mini-free:
+      *llmtr-model-6:
         family: inkling-2-mini
         source: https://llmtr.com/en/models/thinkingmachines/inkling-2-mini-free
         quote: Canonical ID thinkingmachines/inkling-2-mini-free
-      prime-intellect/intellect-4-free:
+      *llmtr-model-7:
         family: intellect-4
         source: *llmtr-source-58
         quote: prime-intellect/intellect-4-free is the same model
@@ -5319,10 +5319,10 @@ entries:
       internlm/sage-a1.5-free:
         source: https://llmtr.com/models/internlm/sage-a1.5-free
         until: '2026-10-31T23:59:00+03:00'
-      liquid/lfm3-1.7b-free:
+      *llmtr-model-4:
         source: *llmtr-source-56
         until_time_quote: is free until 30 December 2026, 23:59 (TRT)
-      parallel/parallel-free:
+      *llmtr-model-5:
         source: *llmtr-source-57
         until_time_quote: are free until 4 January 2027, 23:59 (TRT)
       qwen/qwen3.8-max-free:
@@ -5351,11 +5351,11 @@ entries:
           23:59 (TRT)
       aleph-alpha/bienenelfe-1.1:
         until_time_quote: It is free until 15 December 2026 00:00 UTC
-      prime-intellect/intellect-4-free:
+      *llmtr-model-7:
         until_time_quote: free until 22 December 2026, 23:59 (TRT)
     model_limits:
     - context_tokens:
-        qwen/qwen3.8-27b-free: 131042
+        *llmtr-model-2: 131042
         tesseracted/kolibri-1: 32768
       output_tokens: 16384
     - context_tokens:
@@ -5385,7 +5385,7 @@ entries:
         internlm/sage-a1.5-free: 262144
       output_tokens: 262144
     - context_tokens:
-        parallel/parallel-free: 20000
+        *llmtr-model-5: 20000
       output_tokens: 20000
     - context_tokens:
         qwen/qwen3.8-max-free: 262144
@@ -5711,17 +5711,17 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - glm-5.3-flash
-    - deepseek-v4-flash
-    - qwen3.6-35b
+    - &freeinference-model-1 glm-5.3-flash
+    - &freeinference-model-2 deepseek-v4-flash
+    - &freeinference-model-3 qwen3.6-35b
     model_bindings:
-      glm-5.3-flash:
+      *freeinference-model-1:
         family: glm-5.3-flash
         quote: glm-5.3-flash
-      deepseek-v4-flash:
+      *freeinference-model-2:
         family: deepseek-v4-flash
         quote: deepseek-v4-flash
-      qwen3.6-35b:
+      *freeinference-model-3:
         family: qwen3.6
         quote: qwen3.6-35b
     anthropic_base_url: https://freeinference.org/anthropic
@@ -6274,10 +6274,10 @@ entries:
   - family: nemotron-3.5-lightning
   client_lane:
     model_ids:
-    - cline-free/nemotron-3.5-super-vl
+    - &cline-model-1 cline-free/nemotron-3.5-super-vl
     - nvidia/nemotron-3.5-lightning-free
     model_bindings:
-      cline-free/nemotron-3.5-super-vl:
+      *cline-model-1:
         family: nemotron-3.5-super-vl-120b-a12b
         source: https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/modelcard
         quote: NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4
@@ -6343,7 +6343,7 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - agnes-3.0-flash
+    - &agnes-ai-model-1 agnes-3.0-flash
     - agnes-2.5-flash
     note: the quickstart sends its chat completion to apihub.agnes-ai.com/v1/chat/completions
       with a Bearer key from the Agnes AI Platform dashboard; free and Token Plan
@@ -6366,7 +6366,7 @@ entries:
     endpoint: *agnes-ai-source-1
     keywords:
     - Cached input, input tokens, and output tokens are currently free for
-    - agnes-3.0-flash
+    - *agnes-ai-model-1
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -6776,9 +6776,9 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - upstage/solar-mini-4-5:free
+    - &nous-portal-model-1 upstage/solar-mini-4-5:free
     model_limits:
-      upstage/solar-mini-4-5:free:
+      *nous-portal-model-1:
         context_tokens: 524288
         output_tokens: 131072
     note: For saved configurations using upstage/solar-mini4:free, the API returned
@@ -7094,7 +7094,7 @@ entries:
     auth: none
     openai_compatible: true
     model_ids:
-    - qwen/qwen3.5-0.8b
+    - &vlm-run-gateway-model-1 qwen/qwen3.5-0.8b
     refuses_bearer: true
     note: Omit Authorization. Use this model for ordinary chat. It does not advertise
       tool support. Qwen3.8 and DiffusionGemma currently require an organization with
@@ -7108,7 +7108,7 @@ entries:
     type: page-keywords
     endpoint: *vlm-run-gateway-source-4
     keywords:
-    - qwen/qwen3.5-0.8b
+    - *vlm-run-gateway-model-1
     - Both work without a credit card.
     free_marker: ''
     require_zero_price: false
@@ -8200,14 +8200,14 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - deepseek-chat
+    - &deepseek-model-1 deepseek-chat
     - deepseek-reasoner
     note: ''
   probe:
     type: page-keywords
     endpoint: *deepseek-source-1
     keywords:
-    - deepseek-chat
+    - *deepseek-model-1
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -8345,7 +8345,7 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - LongCat-2.0
+    - &longcat-model-1 LongCat-2.0
     note: Anthropic-compatible sibling at /anthropic/v1/messages; docs include a Claude
       Code setup guide (cc-switch)
   probe:
@@ -8353,7 +8353,7 @@ entries:
     endpoint: *longcat-source-1
     keywords:
     - /openai/v1/chat/completions
-    - LongCat-2.0
+    - *longcat-model-1
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -8978,9 +8978,9 @@ entries:
     - *vertex-ai-express-model-2
     - *vertex-ai-express-model-3
     - *vertex-ai-express-model-4
-    - gemini-2.5-flash-lite
+    - &vertex-ai-express-model-5 gemini-2.5-flash-lite
     model_bindings:
-      gemini-2.5-flash-lite:
+      *vertex-ai-express-model-5:
         family: gemini-2.5-flash-lite
         quote: gemini-2.5-flash-lite
     note: 'Use the "global endpoint without a project ID or location", with your API
@@ -10452,9 +10452,9 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - deepseek-v4.1-flash
+    - &zro-model-1 deepseek-v4.1-flash
     model_bindings:
-      deepseek-v4.1-flash:
+      *zro-model-1:
         family: deepseek-v4.1-flash-0910
         source: *zro-source-7
         quote: deepseek-ai/DeepSeek-V4.1-Flash
@@ -10621,10 +10621,10 @@ entries:
     openai_compatible: true
     model_ids:
     - zai/glm-4.7-flash
-    - google/gemma-4-26b
+    - &kiosapi-id-model-2 google/gemma-4-26b
     - aisingapore/sea-lion-27b
     model_bindings:
-      google/gemma-4-26b:
+      *kiosapi-id-model-2:
         family: gemma-4-26b-a4b
         source: *kiosapi-id-source-6
         quote: '@cf/google/gemma-4-26b-a4b-it'
@@ -11254,7 +11254,7 @@ entries:
     model_ids:
     - &mixedbread-model-1 toast-1
     model_limits:
-      toast-1:
+      *mixedbread-model-1:
         context_tokens: 131072
         output_tokens: 4096
         source: https://www.mixedbread.com/docs/agent/integrations/opencode
@@ -11425,7 +11425,7 @@ entries:
     model_ids:
     - *jzstoken-model-1
     model_access:
-      jzs-max-3.0:
+      *jzstoken-model-1:
         balance_quote: when your main balance is at least $10
         until_date_quote: Free until Jan 31, 2027 (UTC)
     no_family_ids:
@@ -11442,7 +11442,7 @@ entries:
     type: page-keywords
     endpoint: https://jzstoken.com/model-pricing/jzs-max-3.0
     keywords:
-    - jzs-max-3.0
+    - *jzstoken-model-1
     - usage each day is free during the promotion
     free_marker: ''
     require_zero_price: false
@@ -11495,21 +11495,21 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - qwen/qwen3.8-27b:free
-    - inclusionai/ling-3.0-flash-fin:free
-    - inclusionai/ling-3.0-flash-sante:free
+    - &anyapi-model-1 qwen/qwen3.8-27b:free
+    - &anyapi-model-2 inclusionai/ling-3.0-flash-fin:free
+    - &anyapi-model-3 inclusionai/ling-3.0-flash-sante:free
     model_bindings:
-      qwen/qwen3.8-27b:free:
+      *anyapi-model-1:
         family: qwen3.8-27b
         source: *anyapi-source-6
         quote: 'Input price 0 Anytoken Output price 0 Anytoken Qwen3.8 27B: Agentic
           Coding at Local Scale, Free to Deploy'
-      inclusionai/ling-3.0-flash-fin:free:
+      *anyapi-model-2:
         family: ling-3.0-flash-fin
         source: *anyapi-source-7
         quote: 'Input price 0 Anytoken Output price 0 Anytoken Ling 3.0 Flash Fin:
           A Finance-Specialized MoE for Source-Grounded Investment Workflows'
-      inclusionai/ling-3.0-flash-sante:free:
+      *anyapi-model-3:
         family: ling-3.0-flash-sante
         source: *anyapi-source-8
         quote: Input price 0 Anytoken Output price 0 Anytoken A Medical-Domain Fine-Tune
@@ -11571,14 +11571,14 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - plamo-3.1-prime
-    - plamo-3.0-prime
+    - &plamo-model-1 plamo-3.1-prime
+    - &plamo-model-2 plamo-3.0-prime
     model_bindings:
-      plamo-3.1-prime:
+      *plamo-model-1:
         family: plamo-3.1-prime
         source: *plamo-source-3
         quote: plamo-3.1-prime 262,144 tokens 20,480 tokens Yes
-      plamo-3.0-prime:
+      *plamo-model-2:
         family: plamo-3.0-prime
         source: *plamo-source-3
         quote: plamo-3.0-prime 262,144 tokens 20,480 tokens Yes
@@ -11648,9 +11648,9 @@ entries:
     model_ids:
     - &miapi-model-1 miapi-grounded
     opencode_output_tokens:
-      miapi-grounded: 2000
+      *miapi-model-1: 2000
     opencode_output_sources:
-      miapi-grounded:
+      *miapi-model-1:
         source: *miapi-evidence-3
         quote: max_tokens integer Optional 50-2000
     no_family_ids:
@@ -11668,7 +11668,7 @@ entries:
     endpoint: *miapi-evidence-3
     keywords:
     - 100 queries / month
-    - miapi-grounded
+    - *miapi-model-1
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -11737,9 +11737,9 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - glm-5.3-flash-free
-    - deepseek-v4.1-flash-free
-    - hy4-flash-free
+    - &beatapi-model-1 glm-5.3-flash-free
+    - &beatapi-model-2 deepseek-v4.1-flash-free
+    - &beatapi-model-3 hy4-flash-free
     note: Use a key in the default auto group and the exact -free ID. A zero balance
       is allowed. All three listed Free IDs support Chat Completions; the Free catalog
       does not promise Responses. Reasoning consumes the output budget; the Free guide
@@ -11753,9 +11753,9 @@ entries:
     endpoint: *beatapi-source-3
     keywords:
     - A zero balance is fine, and so is an account that has never topped up
-    - glm-5.3-flash-free
-    - deepseek-v4.1-flash-free
-    - hy4-flash-free
+    - *beatapi-model-1
+    - *beatapi-model-2
+    - *beatapi-model-3
     free_marker: ''
     require_zero_price: false
     catalog: https://api.beatapi.io/v1/text/models
@@ -12349,8 +12349,8 @@ entries:
     openai_compatible: true
     model_ids:
     - MiMo-V2.6-Flash
-    - DeepSeek-V4.1-Flash
-    - DeepSeek-V4-Flash
+    - &amd-token-factory-model-2 DeepSeek-V4.1-Flash
+    - &amd-token-factory-model-3 DeepSeek-V4-Flash
     - GLM-5.3-Flash
     - Qwen3.8-27B
     - Gemma-4-31B-IT
@@ -12361,11 +12361,11 @@ entries:
     - Qwen4-35B-A3B
     - Qwen3.8-Flash-Next
     model_bindings:
-      DeepSeek-V4.1-Flash:
+      *amd-token-factory-model-2:
         family: deepseek-v4.1-flash-1214
         source: https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3ADeepSeek-V4.1-Flash
         quote: DeepSeek-V4.1-Flash-1214 served by the AMD GPU Cloud
-      DeepSeek-V4-Flash:
+      *amd-token-factory-model-3:
         family: deepseek-v4-flash-0731
         source: https://amd-aim.github.io/radeon-cloud-docs/models/deepseek-v4-flash/
         quote: The weights served here are DeepSeek-V4-Flash-0731
@@ -12614,9 +12614,9 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - Prism-ML/Ternary-Bonsai-27B
+    - &together-ai-model-1 Prism-ML/Ternary-Bonsai-27B
     model_bindings:
-      Prism-ML/Ternary-Bonsai-27B:
+      *together-ai-model-1:
         family: ternary-bonsai-27b
         quote: Ternary Bonsai 27B Prism-ML/Ternary-Bonsai-27B
     note: Use the serverless ID as printed. The named variant is based on Qwen3.6
@@ -12629,7 +12629,7 @@ entries:
     type: page-keywords
     endpoint: *together-ai-source-3
     keywords:
-    - Prism-ML/Ternary-Bonsai-27B
+    - *together-ai-model-1
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -12731,9 +12731,11 @@ entries:
   offering: Native Apple Silicon coding workspace with bundled local models for chat
     and refactoring existing repositories.
   limits: Requires Apple Silicon and macOS 15.0 or later. The starter model works
-    without sign-in; a Free account unlocks the specialist models. The Mac app also
-    offers a separate "no-card 14-day trial". The starter model's license permits
-    "royalty-free commercial use strictly below $10,000,000 USD combined annual revenue".
+    without sign-in. Sign in for free to use local specialist models. For local Qwen4
+    the hardware guide specifies "24 GB–128 GB+ unlocks Qwen4-35B-A3B". Web runs have
+    separate allowances. The Mac app also offers a separate "no-card 14-day trial".
+    The starter model's license permits "royalty-free commercial use strictly below
+    $10,000,000 USD combined annual revenue".
   quotas:
   - amount_from_quote: true
     unit: tasks
@@ -12757,6 +12759,8 @@ entries:
     aa_model: inkling-2-mini
   - family: qwen3.8-27b
     aa_auto: false
+  - family: qwen4-35b-a3b
+    aa_auto: false
   border:
     left_out: []
     'on': '2026-11-30'
@@ -12769,7 +12773,7 @@ entries:
     endpoint: *destiny-evidence-3
     keywords:
     - Free ($0 Starter) runs
-    - Signing in with a free Destiny account unlocks
+    - Signing in with a free Destiny account unlocks Qwen4-35B-A3B
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -12869,7 +12873,7 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - raon-1-mini
+    - &krafton-raon-model-1 raon-1-mini
     anthropic_base_url: https://raon-api.krafton.ai
     codex:
       source: https://raon.krafton.ai/en/docs/codex
@@ -12896,7 +12900,7 @@ entries:
     endpoint: https://raon.krafton.ai/en/docs
     keywords:
     - The model is free for a limited time
-    - raon-1-mini
+    - *krafton-raon-model-1
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -12937,9 +12941,9 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - k-exaone
+    - &lg-exaone-model-1 k-exaone
     model_bindings:
-      k-exaone:
+      *lg-exaone-model-1:
         family: k-exaone-2.5
         source: *lg-exaone-source-2
         quote: model string k-exaone mandatory
@@ -13159,7 +13163,7 @@ entries:
     model_ids:
     - *qiniu-conatus-model-1
     model_access:
-      qiniu/conatus-free:
+      *qiniu-conatus-model-1:
         until_time_quote: 本期活动于 2026 年 12 月 31 日 23:59（北京时间）结束
     no_family_ids:
     - *qiniu-conatus-model-1
@@ -13174,7 +13178,7 @@ entries:
     type: page-keywords
     endpoint: *qiniu-conatus-source-1
     keywords:
-    - qiniu/conatus-free
+    - *qiniu-conatus-model-1
     - 届时停止调用服务
     free_marker: ''
     require_zero_price: false
@@ -13322,31 +13326,38 @@ entries:
     in the CLI or Settings → Usage in the desktop app. Models marked Plus and Pro
     require a paid subscription.
   free_part: models
-  models: []
+  models:
+  - family: gpt-6-luna
+    table_name: GPT-6 Luna
+    aa_auto: false
+  - family: gpt-6.1-terra
+    table_name: GPT-6.1 Terra
+    aa_auto: false
+  - family: gpt-6.2-sol
+    table_name: GPT-6.2 Sol
+    aa_auto: false
+  - family: claude-haiku-5.5
+    table_name: Claude Haiku 5.5
+    aa_auto: false
+  - family: kimi-k3.1-pro
+    table_name: Kimi K3.1 Pro
+    aa_auto: false
+  - family: glm-5.4
+    table_name: GLM 5.4
+    aa_auto: false
+  - family: glm-5.3-flash
+    table_name: GLM 5.3 Flash
+    aa_auto: false
+  - family: minimax-m3.1-flash
+    table_name: MiniMax M3.1 Flash
+    aa_auto: false
+  - family: inkling-2-small
+    table_name: Inkling 2 Small
+    aa_auto: false
+  - family: grok-4.7
+    table_name: Grok 4.7
+    aa_auto: false
   newcomers:
-  - 'on': '2026-12-07'
-    source: https://thegit.ai/models
-    models:
-    - family: gpt-6-luna
-      table_name: GPT-6 Luna
-    - family: gpt-6.1-terra
-      table_name: GPT-6.1 Terra
-    - family: gpt-6.2-sol
-      table_name: GPT-6.2 Sol
-    - family: claude-haiku-5.5
-      table_name: Claude Haiku 5.5
-    - family: kimi-k3.1-pro
-      table_name: Kimi K3.1 Pro
-    - family: glm-5.4
-      table_name: GLM 5.4
-    - family: glm-5.3-flash
-      table_name: GLM 5.3 Flash
-    - family: minimax-m3.1-flash
-      table_name: MiniMax M3.1 Flash
-    - family: inkling-2-small
-      table_name: Inkling 2 Small
-    - family: grok-4.7
-      table_name: Grok 4.7
   - family: deepseek-v4.1-flash-1214
     'on': '2026-12-17'
     source: https://thegit.ai/models
@@ -13700,16 +13711,16 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - openai/gpt-oss-120b:free
-    - deepseek/deepseek-v4-flash:free
-    - google/gemma-4-26b-a4b-it:free
-    - openai/gpt-oss-20b:free
+    - &vaaya-model-1 openai/gpt-oss-120b:free
+    - &vaaya-model-2 deepseek/deepseek-v4-flash:free
+    - &vaaya-model-3 google/gemma-4-26b-a4b-it:free
+    - &vaaya-model-4 openai/gpt-oss-20b:free
     model_limits:
     - context_tokens:
-        openai/gpt-oss-120b:free: 131072
-        deepseek/deepseek-v4-flash:free: 1048576
-        google/gemma-4-26b-a4b-it:free: 262144
-        openai/gpt-oss-20b:free: 131072
+        *vaaya-model-1: 131072
+        *vaaya-model-2: 1048576
+        *vaaya-model-3: 262144
+        *vaaya-model-4: 131072
       output_tokens: 8192
       source: https://raw.githubusercontent.com/vaaya-ai/free-llm-api-examples/main/opencode/opencode.json
       read: opencode-config
@@ -13744,3 +13755,62 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 55
+- id: freeai
+  name: FreeAI.com
+  category: aggregator
+  url: https://www.freeai.com/
+  source_urls:
+  - https://www.freeai.com/free-ai-api
+  - https://www.freeai.com/integrations/opencode
+  - https://www.freeai.com/models
+  card_required: false
+  offering: OpenAI-compatible Chat Completions with automatic routing across available
+    free models.
+  limits: Sign in with a Cheaper Inference account and create a FreeAI token. "You
+    can create a FreeAI token without adding a card or making a deposit." "FreeAI
+    has no per-minute or daily request limits." Capacity varies. Follow Retry-After
+    on HTTP 429. The anonymous sample accepts only fixed questions and has a separate
+    daily cap.
+  free_part: models
+  models: []
+  api:
+    base_url: https://www.freeai.com/api/v1
+    key_url: https://www.freeai.com/settings/api
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - &freeai-model-1 auto/coding:free
+    - &freeai-model-2 auto/chat:free
+    - &freeai-model-3 auto/reasoning:free
+    no_family_ids:
+    - *freeai-model-1
+    - *freeai-model-2
+    - *freeai-model-3
+    note: Use Chat Completions. Each request can reach a different model, even with
+      a named ID. Check `model` in the response. A forced tool call needs a compatible
+      model.
+  data_use:
+    trains: 'yes'
+    quote: Some free providers may train on what they receive, and the models page
+      says which.
+    url: &freeai-evidence-5 https://www.freeai.com/privacy
+  border:
+    left_out: []
+    'on': '2026-12-21'
+    source: *freeai-evidence-5
+  probe:
+    type: page-keywords
+    endpoint: https://www.freeai.com/docs
+    keywords:
+    - FreeAI.com charges $0 for input and $0 for output on all three Auto routes.
+    - *freeai-model-1
+    - *freeai-model-2
+    - *freeai-model-3
+    free_marker: ''
+    require_zero_price: false
+    machinery_keywords: []
+  first_seen: '2026-12-21'
+  last_verified: '2026-12-21'
+  probe_failures: 0
+  provisional: true
+  rank: 85

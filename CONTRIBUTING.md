@@ -345,9 +345,13 @@ On the directly probed page, a provider-wide quota fragment also supplies an
 identical entry in `probe.keywords`. Quota `model_ids` refer to matching
 active IDs in `api.model_ids`. A table row that names one of the quota's
 active IDs shares that ID. Keep vendor display names separate.
-The writer also links active IDs in `no_family_ids` and column selectors
-in `model_prices` and `model_plan` to their headers. Edit the header once
-when the vendor renames a column.
+On a directly probed page, a keyword equal to a full active ID can also
+reuse that ID. The writer links IDs in `no_family_ids` and the keys for model
+bindings, access, router evidence, model limits and OpenCode output caps.
+Edit the ID once in `model_ids` to correct a spelling across those references.
+When the provider replaces a model, review its identity, prices, limits and
+first observation before reusing any conditions. The column selectors in
+`model_prices` and `model_plan` share their table headers.
 Identical API or client model access records with an explicit source share
 a YAML anchor within a lane. Active and ignored models stay separate.
 If a provider extends just one model or changes its deposit, replace that

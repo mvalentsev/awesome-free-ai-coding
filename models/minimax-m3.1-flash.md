@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'minimax-m3.1-flash free: 1 provider, limits and ids, provider probes 2026-12-17'
-description: minimax-m3.1-flash is served free by NVIDIA NIM (build.nvidia.com). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'minimax-m3.1-flash free: 2 providers, limits and ids, provider probes 2026-12-17'
+description: minimax-m3.1-flash is served free by NVIDIA NIM (build.nvidia.com) and TheGitAI. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/minimax-m3.1-flash/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-21
 crumb: minimax-m3.1-flash
 ---
 
@@ -11,7 +11,7 @@ crumb: minimax-m3.1-flash
 
 # Where minimax-m3.1-flash is free
 
-**One row on the list serves `minimax-m3.1-flash` free:** NVIDIA NIM (build.nvidia.com). It asks for no card. The provider's last scheduled probe was on 2026-12-17; its offer is rechecked twice a week.
+**2 rows on the list serve `minimax-m3.1-flash` free:** NVIDIA NIM (build.nvidia.com) and TheGitAI. None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -36,6 +36,23 @@ No card, but an API key requires an NVIDIA Developer Program account and phone v
 - Key: `NVIDIA_NIM_API_KEY` — get one at <https://build.nvidia.com>
 - Callable ids: `minimaxai/minimax-m3.1-flash`
 - What you send may be used to train or improve models ([the vendor's words](https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b)).
+
+### [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/)
+
+🤖 Coding agents & CLIs · no card · provisional since 2026-12-07 · last probe 2026-12-17 · listed since 2026-12-21
+
+Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. “Usage resets on its 5-hour, weekly and monthly windows, and the CLI, desktop app, and dashboard show when.” Use /usage in the CLI or Settings → Usage in the desktop app. Models marked Plus and Pro require a paid subscription.
+
+</details>
+
+- No API endpoint to paste: this row is a tool you install or sign in to.
+- In TheGitAI's own model list: `MiniMax M3.1 Flash`
+- What you send is not used to train models ([the vendor's words](https://thegit.ai/privacy)).
 
 ## Rows that listed it before
 

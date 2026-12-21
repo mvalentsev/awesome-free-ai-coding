@@ -3,7 +3,7 @@ layout: default
 title: 'claude-opus-4.6 free: no current listing, last listed 2026-12-01'
 description: No row currently lists claude-opus-4.6 under Free models. The list carried it at Google Antigravity until 2026-12-01. Each row's page gives its current offer.
 permalink: /models/claude-opus-4.6/
-last_modified_at: 2026-12-01
+last_modified_at: 2026-12-21
 crumb: claude-opus-4.6
 ---
 
@@ -21,6 +21,7 @@ crumb: claude-opus-4.6
 
 ## Related models
 
+- [`claude-haiku-5.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-haiku-5.5/) — free at TheGitAI
 - [`claude-sonnet-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-sonnet-4/) — free at Kiro
 - [`claude-sonnet-4.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-sonnet-4.5/) — free at Kiro
 
