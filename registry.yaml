@@ -10250,7 +10250,7 @@ entries:
     condition_quote: &greptile-quota-2-quote Greptile is free for qualified non-commercial
       projects with an OSI-approved license.
     quote: *greptile-quota-2-quote
-    reviewed_on: '2026-11-17'
+    reviewed_on: '2026-12-21'
   - amount_from_quote: true
     unit: credits
     period: month
@@ -10263,7 +10263,7 @@ entries:
     quote: 500 free credits a month for 6 months
     value_phrase: 500 free credits
     period_quote: a month
-    reviewed_on: '2026-11-17'
+    reviewed_on: '2026-12-21'
   free_part: unnamed
   models: []
   data_use:
