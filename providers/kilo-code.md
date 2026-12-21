@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Kilo Code free tier: limits, free models, verified 2026-12-21'
-description: 'Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models. Free models: nemotron-3.5-super-vl-120b-a12b, flint-v1.1, nemotron-3-nano-omni, nemotron-3-ultra, nemotron-3.5-lightning. The free-model lineup rotates. Auto Free routes over…'
+description: 'Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models. Free models: nemotron-3.5-super-vl-120b-a12b, flint-v1.1, nemotron-3-nano-omni, nemotron-3-ultra, nemotron-3.5-lightning. Free models share a request allowance. If the gateway…'
 permalink: /providers/kilo-code/
 last_modified_at: 2026-12-21
 crumb: Kilo Code
@@ -24,9 +24,11 @@ Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible 
 
 ## Limits, in the vendor's words
 
-100 requests/hour per IP
+Anonymous: Requests allowance: amount not published (period not published) per IP
 
-The free-model lineup rotates. Auto Free routes over the free models in the catalog's autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.
+Signed in: Requests allowance: amount not published (period not published) per account
+
+Free models share a request allowance. If the gateway returns HTTP 429 with `x-should-retry: false`, wait before retrying. Auto Free chooses from the rotating autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.
 
 ## Where it is offered
 
@@ -58,6 +60,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - Probe: the models catalog at <https://api.kilo.ai/api/gateway/models>, each listed family checked for a zero price
 - Source: <https://kilo.ai/pricing>
 - Source: <https://kilo.ai/docs/gateway/authentication>
+- Source: <https://kilo.ai/docs/gateway/usage-and-billing>
 - Source: <https://kilocode.ai>
 - Source: <https://openrouter.ai/docs/cookbook/get-started/free-models-router-playground>
 

@@ -41,7 +41,7 @@ Training policy not established. In the vendor's words: “We never use Your Con
 
 ## Evidence
 
-- Probe: the page at <https://myspec.dev/>, anchored on `An AI Senior Architect that uncovers edge cases and drafts the 4-file spec bundle`, `START ON FREE - NO CREDIT CARD REQUIRED`
+- Probe: the page at <https://myspec.dev/>, anchored on `An AI Senior Architect that uncovers edge cases and drafts the 4-file spec bundle`, `Free during Open Beta`, `No credit card`
 - Source: <https://docs.myspec.dev/guides/usage-and-limits/>
 - Source: <https://docs.myspec.dev/mcp/local-server/>
 

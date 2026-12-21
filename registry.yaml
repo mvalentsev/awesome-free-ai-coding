@@ -742,24 +742,30 @@ entries:
   url: https://kilo.ai
   source_urls:
   - https://kilo.ai/pricing
-  - &kilo-code-source-2 https://kilo.ai/docs/gateway/authentication
+  - https://kilo.ai/docs/gateway/authentication
+  - &kilo-code-source-3 https://kilo.ai/docs/gateway/usage-and-billing
   - https://kilocode.ai
   - https://openrouter.ai/docs/cookbook/get-started/free-models-router-playground
   card_required: false
   offering: Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible
     gateway, alongside BYOK and local models
-  limits: The free-model lineup rotates. Auto Free routes over the free models in
-    the catalog's autoRouting list. Other models use pay-as-you-go credits or a Kilo
-    Pass subscription.
+  limits: 'Free models share a request allowance. If the gateway returns HTTP 429
+    with `x-should-retry: false`, wait before retrying. Auto Free chooses from the
+    rotating autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass
+    subscription.'
   quotas:
-  - amount_from_quote: true
-    unit: requests
-    period: hour
+  - unit: requests
     scope: ip
-    source: *kilo-code-source-2
-    quote: The gateway allows unauthenticated access for free models only. Anonymous
-      requests are identified by IP address and are subject to rate limiting (100
-      requests per hour per IP)
+    label: Anonymous
+    source: *kilo-code-source-3
+    quote: 'Anonymous callers: The limit applies per IP address.'
+    reviewed_on: '2026-12-21'
+  - unit: requests
+    scope: account
+    label: Signed in
+    source: *kilo-code-source-3
+    quote: 'Signed-in callers: The limit applies per account.'
+    reviewed_on: '2026-12-21'
   free_part: models
   models:
   - family: nemotron-3-ultra
@@ -812,6 +818,9 @@ entries:
     - scaledown/toolcall:free
     - scaledown/toolcall-fast:free
     - ~recursive/flint-latest:free
+    - liquid/lfm-3-1.7b:free
+    - prime-intellect/intellect-4:free
+    - reflection/beam-contributor
     no_family_ids:
     - *kilo-code-model-2
     - *kilo-code-model-6
@@ -5875,11 +5884,10 @@ entries:
     unit: INR
     period: one-time
     scope: account
-    source: *sarvam-source-3
     quote: Sarvam offers ₹100 worth of free credits for every verified user on signup.
     value_phrase: ₹100 worth of free credits
     period_quote: on signup
-    reviewed_on: '2026-11-10'
+    reviewed_on: '2026-12-21'
   - amount_from_quote: true
     unit: requests
     period: minute
@@ -13211,7 +13219,8 @@ entries:
     endpoint: *myspec-evidence-3
     keywords:
     - An AI Senior Architect that uncovers edge cases and drafts the 4-file spec bundle
-    - START ON FREE - NO CREDIT CARD REQUIRED
+    - Free during Open Beta
+    - No credit card
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []

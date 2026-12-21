@@ -1736,20 +1736,33 @@
       "source_urls": [
         "https://kilo.ai/pricing",
         "https://kilo.ai/docs/gateway/authentication",
+        "https://kilo.ai/docs/gateway/usage-and-billing",
         "https://kilocode.ai",
         "https://openrouter.ai/docs/cookbook/get-started/free-models-router-playground"
       ],
       "card_required": false,
       "offering": "Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models",
-      "limits": "100 requests/hour per IP\n\nThe free-model lineup rotates. Auto Free routes over the free models in the catalog's autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.",
+      "limits": "Anonymous: Requests allowance: amount not published (period not published) per IP\n\nSigned in: Requests allowance: amount not published (period not published) per account\n\nFree models share a request allowance. If the gateway returns HTTP 429 with `x-should-retry: false`, wait before retrying. Auto Free chooses from the rotating autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.",
       "quotas": [
         {
-          "amount": 100.0,
           "unit": "requests",
-          "period": "hour",
           "scope": "ip",
-          "source": "https://kilo.ai/docs/gateway/authentication",
-          "quote": "The gateway allows unauthenticated access for free models only. Anonymous requests are identified by IP address and are subject to rate limiting (100 requests per hour per IP)"
+          "label": "Anonymous",
+          "source": "https://kilo.ai/docs/gateway/usage-and-billing",
+          "quote": "Anonymous callers: The limit applies per IP address.",
+          "reviewed_on": "2026-12-21",
+          "amount": null,
+          "period": null
+        },
+        {
+          "unit": "requests",
+          "scope": "account",
+          "label": "Signed in",
+          "source": "https://kilo.ai/docs/gateway/usage-and-billing",
+          "quote": "Signed-in callers: The limit applies per account.",
+          "reviewed_on": "2026-12-21",
+          "amount": null,
+          "period": null
         }
       ],
       "free_part": "models",
@@ -1825,7 +1838,10 @@
           "apodex/apodex-1.1-mini:free",
           "scaledown/toolcall:free",
           "scaledown/toolcall-fast:free",
-          "~recursive/flint-latest:free"
+          "~recursive/flint-latest:free",
+          "liquid/lfm-3-1.7b:free",
+          "prime-intellect/intellect-4:free",
+          "reflection/beam-contributor"
         ],
         "no_family_ids": [
           "kilo-auto/free",
@@ -1897,7 +1913,7 @@
           "upstage/solar-mini-4-5-free"
         ],
         "what": "Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models",
-        "limits": "100 requests/hour per IP\n\nThe free-model lineup rotates. Auto Free routes over the free models in the catalog's autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.",
+        "limits": "Anonymous: Requests allowance: amount not published (period not published) per IP\n\nSigned in: Requests allowance: amount not published (period not published) per account\n\nFree models share a request allowance. If the gateway returns HTTP 429 with `x-should-retry: false`, wait before retrying. Auto Free chooses from the rotating autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -10490,11 +10506,11 @@
           "unit": "INR",
           "period": "one-time",
           "scope": "account",
-          "source": "https://docs.sarvam.ai/api/getting-started/ratelimits.md",
+          "source": "https://docs.sarvam.ai/api/getting-started/pricing.md",
           "quote": "Sarvam offers ₹100 worth of free credits for every verified user on signup.",
           "value_phrase": "₹100 worth of free credits",
           "period_quote": "on signup",
-          "reviewed_on": "2026-11-10"
+          "reviewed_on": "2026-12-21"
         },
         {
           "amount": 60.0,
@@ -21993,7 +22009,8 @@
         "endpoint": "https://myspec.dev/",
         "keywords": [
           "An AI Senior Architect that uncovers edge cases and drafts the 4-file spec bundle",
-          "START ON FREE - NO CREDIT CARD REQUIRED"
+          "Free during Open Beta",
+          "No credit card"
         ],
         "free_marker": "",
         "require_zero_price": false,

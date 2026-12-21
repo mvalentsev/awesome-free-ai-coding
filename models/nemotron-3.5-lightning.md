@@ -66,9 +66,17 @@ OpenRouter's FAQ says its free models "have low rate limits" and "are usually no
 
 Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models
 
-- Limits, in the vendor's words: 100 requests/hour per IP
+<details markdown="block">
+<summary>Provider-wide limits</summary>
 
-The free-model lineup rotates. Auto Free routes over the free models in the catalog's autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.
+- Limits, in the vendor's words: Anonymous: Requests allowance: amount not published (period not published) per IP
+
+Signed in: Requests allowance: amount not published (period not published) per account
+
+Free models share a request allowance. If the gateway returns HTTP 429 with `x-should-retry: false`, wait before retrying. Auto Free chooses from the rotating autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.
+
+</details>
+
 - Base URL: `https://api.kilo.ai/api/gateway`
 - Key: none — the lane is anonymous
 - Codex CLI: [`configs/codex/kilo-code.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/kilo-code.config.toml) — copy it to `~/.codex/`, then `codex -p kilo-code -m nvidia/nemotron-3.5-lightning:free`
