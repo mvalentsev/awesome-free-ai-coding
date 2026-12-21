@@ -21196,18 +21196,22 @@
       },
       "first_seen": "2026-11-30",
       "last_verified": "2026-12-17",
+      "delisted": {
+        "on": "2026-12-21",
+        "reason": "the terms now list only your own keys or local models and paid access through Evot Premium"
+      },
       "probe_failures": 1,
       "provisional": false,
       "rank": 95,
       "no_account": false,
-      "archived": false,
+      "archived": true,
       "search": {
         "name": "Evot",
         "models": [],
         "ids": [],
         "what": "Terminal coding agent with hosted inference",
         "limits": "Requests allowance: amount not published (period not published) per account\n\nSign in with GitHub or Google for hosted inference. The provider sets rate and concurrency limits and can rotate the catalog. It has not published the free model list or numeric limits.",
-        "why": "",
+        "why": "delisted on 2026-12-21: the terms now list only your own keys or local models and paid access through Evot Premium",
         "access": "",
         "modelAccess": {},
         "section": {
@@ -21217,6 +21221,7 @@
           "nocard"
         ]
       },
+      "archived_because": "delisted on 2026-12-21: the terms now list only your own keys or local models and paid access through Evot Premium",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/evot/"
     },
     {
@@ -27803,6 +27808,16 @@
       "checked_on": "2026-12-18",
       "reason": "Starter still includes a one-time credit without a card. The billing guide and both generation API references now restrict Toast 1 to Scale and Enterprise. Starter organizations receive a payment error on Chat Completions and Responses. The OpenCode integration has the same plan requirement. Search and document processing alone do not provide a coding model. The archived registry entry links the five sources.",
       "reopen_if": "The billing guide and an API reference confirm generation on Starter or another plan without a recurring subscription. Verify the exact callable model and its credit eligibility before restoring access.",
+      "current": true
+    },
+    {
+      "domains": [
+        "evot.ai"
+      ],
+      "name": "Evot",
+      "checked_on": "2026-12-21",
+      "reason": "The cloud terms list two ways to run the terminal agent. Users can supply their own keys or local endpoints, or pay for Evot Premium. The former shared free pool is absent. Signing in without an API key does not establish that hosted inference is free.",
+      "reopen_if": "Evot documents bundled free inference or an eligible no-card trial for the terminal agent. Verify the allowance and activation terms.",
       "current": true
     }
   ]

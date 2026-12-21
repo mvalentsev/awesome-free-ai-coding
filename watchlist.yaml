@@ -3940,3 +3940,15 @@ watched:
       The billing guide and an API reference confirm generation on Starter
       or another plan without a recurring subscription. Verify the exact
       callable model and its credit eligibility before restoring access.
+
+  - domains: [evot.ai]
+    name: Evot
+    checked_on: '2026-12-21'
+    reason: >-
+      The cloud terms list two ways to run the terminal agent. Users can
+      supply their own keys or local endpoints, or pay for Evot Premium.
+      The former shared free pool is absent. Signing in without an API key
+      does not establish that hosted inference is free.
+    reopen_if: >-
+      Evot documents bundled free inference or an eligible no-card trial
+      for the terminal agent. Verify the allowance and activation terms.

@@ -47,7 +47,6 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [Sourcery](https://mvalentsev.github.io/awesome-free-ai-coding/providers/sourcery/) — verified 2026-12-21
 - [Codacy](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codacy/) — verified 2026-12-21
 - [MySpec](https://mvalentsev.github.io/awesome-free-ai-coding/providers/myspec/) — verified 2026-12-17
-- [Evot](https://mvalentsev.github.io/awesome-free-ai-coding/providers/evot/) — verified 2026-12-17
 - [Freepi](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freepi/) — verified 2026-12-21
 - [CodeAnt AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codeant/) — verified 2026-12-21
 
@@ -155,6 +154,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 
 ## Archived
 
+- [Evot](https://mvalentsev.github.io/awesome-free-ai-coding/providers/evot/) — delisted on 2026-12-21: the terms now list only your own keys or local models and paid access through Evot Premium
 - [Mixedbread](https://mvalentsev.github.io/awesome-free-ai-coding/providers/mixedbread/) — delisted on 2026-12-18: Starter credits do not cover Toast 1 because Chat Completions and Responses require Scale or Enterprise
 - [Logfare (Standard models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/logfare/) — vendor-announced shutdown on 2026-12-17
 - [Hetzner Inference API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/hetzner-inference/) — vendor-announced shutdown on 2026-12-08
