@@ -2607,8 +2607,9 @@ entries:
   data_use:
     trains: opt-out
     quote: By default, AI Gateway does not route based on the training data policy
-      of providers. If we do not know a provider's training data stance or have not
-      yet established an agreement with them, we assume that they train on your data.
+      of providers. … If we do not know a provider's training data stance or have
+      not yet established an agreement with them, we assume that they train on your
+      data.
     url: https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training
   border:
     left_out: []
