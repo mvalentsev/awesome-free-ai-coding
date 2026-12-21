@@ -120,6 +120,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Evot](https://evot.ai/)** — Terminal coding agent with hosted inference<br><sub>[verified 2026-12-17](https://mvalentsev.github.io/awesome-free-ai-coding/providers/evot/)</sub>
 - **[Freepi](https://freepi.ai)** 👁 🧪 — Terminal coding agent with an ad-funded daily allowance and a personal inference API.<br><sub>[verified 2026-12-21](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freepi/) · [🔑 key](https://freepi.ai/dashboard/api)</sub>
 - **[CodeAnt AI](https://codeant.ai)** — CodeAnt Free includes AI pull-request reviews for existing repositories and access through the CLI and IDE, without a card.<br><sub>[verified 2026-12-21](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codeant/)</sub>
+- **[ReMynd](https://remyndai.com)** - Desktop app that gives your computer local photographic memory for you and your AI agents. Works with Claude Code, Codex, or any MCP agent on the free plan; stored on your computer by default.
 
 ### 🔌 LLM APIs with free tier
 <sub>**40** live · **37** of them ask for no card · sorted by how much work you can get done for free</sub>
