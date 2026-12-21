@@ -348,6 +348,8 @@ active IDs shares that ID. Keep vendor display names separate.
 On a directly probed page, a keyword equal to a full active ID can also
 reuse that ID. The writer links IDs in `no_family_ids` and the keys for model
 bindings, access, router evidence, model limits and OpenCode output caps.
+Model limits also reuse identical source URLs within the provider, including
+when multiple groups read different limits from the same OpenCode configuration.
 Edit the ID once in `model_ids` to correct a spelling across those references.
 When the provider replaces a model, review its identity, prices, limits and
 first observation before reusing any conditions. The column selectors in

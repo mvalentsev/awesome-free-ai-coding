@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'glm-5.2 free: 4 providers, limits and ids, provider probes 2026-12-21'
-description: glm-5.2 is served free by AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international), Regolo AI and AtomCode. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'glm-5.2 free: 3 providers, limits and ids, provider probes 2026-12-21'
+description: glm-5.2 is served free by AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international) and AtomCode. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-5.2/
 last_modified_at: 2026-12-21
 crumb: glm-5.2
@@ -11,7 +11,7 @@ crumb: glm-5.2
 
 # Where glm-5.2 is free
 
-**4 rows on the list serve `glm-5.2` free:** AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international), Regolo AI and AtomCode. None asks for a card. The providers' last scheduled probes were on 2026-12-21; their offers are rechecked twice a week.
+**3 rows on the list serve `glm-5.2` free:** AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international) and AtomCode. None asks for a card. The providers' last scheduled probes were on 2026-12-21; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -60,26 +60,6 @@ Free token grants apply in Singapore (international), independently per model an
 - Callable ids: `glm-5.2`
 - What you send is not used to train models ([the vendor's words](https://www.alibabacloud.com/help/en/model-studio/privacy-notice)).
 
-### [Regolo AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/regolo/)
-
-🎁 Trials (no card when possible) · no card · last probe 2026-12-21 · listed since 2026-09-22
-
-EU (Italian) zero-retention inference; a month of full model access on a daily token allowance, no card
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: 30-day trial: 1,000,000 tokens/day per account
-
-"Start your 30-day free trial ... No credit card required, no commitment": the trial card names "1 month duration" ("Full access for 30 days, then choose a plan"), and "Stricter rate limits" with "Fair usage throttling applies", against "All Core Models", which on the same page is every chat model in the library table (each marked Included under Core). Nothing survives the 30 days — the page names no grant after it, only paid plans — and the daily figure is the only number the trial publishes. Brick v1 Beta is a lightweight prompt-complexity classifier for LLM routing pipelines and is excluded from coding configs.
-
-</details>
-
-- Base URL: `https://api.regolo.ai/v1`
-- Key: `REGOLO_API_KEY` — get one at <https://dashboard.regolo.ai>
-- Callable ids: `glm5.2`
-- What you send is not used to train models ([the vendor's words](https://regolo.ai/faq/)).
-
 ### [AtomCode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/atomcode/)
 
 🎁 Trials (no card when possible) · no card · last probe 2026-12-21 · listed since 2026-10-12
@@ -99,6 +79,7 @@ Claimed Lite lasts 30 days; claims have a platform-wide pool of 1,000 slots per 
 
 ## Rows that listed it before
 
+- [Regolo AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/regolo/) — listed 2026-09-22 to 2026-12-21
 - [Scaleway Generative APIs](https://mvalentsev.github.io/awesome-free-ai-coding/providers/scaleway-generative/) — listed 2026-07-19 to 2026-08-14; the row itself is archived
 
 ## Related models

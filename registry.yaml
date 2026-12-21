@@ -113,6 +113,7 @@ entries:
     - recursive/flint-v1.1:free
     - &openrouter-free-model-9 liquid/lfm-3-1.7b:free
     - z-ai/glm-5.3:free
+    - &openrouter-free-model-11 prime-intellect/intellect-4:free
     model_bindings:
       *openrouter-free-model-7:
         family: nemotron-3.5-super-vl-120b-a12b
@@ -122,6 +123,9 @@ entries:
       *openrouter-free-model-9:
         context_tokens: 262144
         output_tokens: 8192
+      *openrouter-free-model-11:
+        context_tokens: 1048576
+        output_tokens: 131072
     ignored_ids:
     - nvidia/nemotron-3.5-content-safety:free
     - google/lyria-3-pro-preview
@@ -2557,7 +2561,6 @@ entries:
     - nvidia/nemotron-3.5-lightning-free
     - &vercel-ai-gateway-model-2 stealth/glyph-cluster
     - recursive/flint-v1.1
-    - subquadratic/subq-savant-1.4
     model_bindings:
       reflection/beam-contributor:
         family: beam-1.0
@@ -2593,9 +2596,6 @@ entries:
     - langchain/raven-1
     no_family_ids:
     - *vercel-ai-gateway-model-2
-    free_since:
-    - id: subquadratic/subq-savant-1.4
-      'on': '2026-12-11'
     anthropic_base_url: https://ai-gateway.vercel.sh
     codex:
       base_url: https://ai-gateway.vercel.sh/codex/v1
@@ -2782,8 +2782,6 @@ entries:
   models:
   - family: nemotron-3-nano-omni
     aa_model: nemotron-3-nano-omni-30b-a3b
-  - family: deepseek-v4.1-flash-1017
-    aa_model: deepseek-v4-1-flash-1017
   api:
     base_url: https://api.tokenrouter.com/v1
     key_url: https://www.tokenrouter.com/console/token
@@ -2792,12 +2790,8 @@ entries:
     model_ids:
     - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
     - deepseek/deepseek-v4.1-flash-1214-free
-    - deepseek/deepseek-v4.1-flash-1017-free
-    - z-ai/glm-5.3-flash-free
     free_since:
-    - ids:
-      - deepseek/deepseek-v4.1-flash-1214-free
-      - z-ai/glm-5.3-flash-free
+    - id: deepseek/deepseek-v4.1-flash-1214-free
       'on': '2026-12-17'
     note: Create a key at tokenrouter.com and select a listed free ID. Similar names
       on other domains refer to separate services.
@@ -3789,6 +3783,7 @@ entries:
     - *aihubmix-model-33
     - flint-v1.1-free
     - glm-5.3-free
+    - intellect-4-free
     model_bindings:
       *aihubmix-model-20:
         family: intern-s2-preview-35b
@@ -4360,14 +4355,9 @@ entries:
   card_required: false
   offering: EU (Italian) zero-retention inference; a month of full model access on
     a daily token allowance, no card
-  limits: '"Start your 30-day free trial ... No credit card required, no commitment":
-    the trial card names "1 month duration" ("Full access for 30 days, then choose
-    a plan"), and "Stricter rate limits" with "Fair usage throttling applies", against
-    "All Core Models", which on the same page is every chat model in the library table
-    (each marked Included under Core). Nothing survives the 30 days — the page names
-    no grant after it, only paid plans — and the daily figure is the only number the
-    trial publishes. Brick v1 Beta is a lightweight prompt-complexity classifier for
-    LLM routing pipelines and is excluded from coding configs.'
+  limits: The trial covers "All Core Models" and requires no card. "Full access for
+    30 days, then choose a plan". "Fair usage throttling applies". The daily token
+    allowance ends with the trial.
   quotas:
   - amount_from_quote: true
     unit: tokens
@@ -4380,8 +4370,6 @@ entries:
     reviewed_on: '2026-11-10'
   free_part: models
   models:
-  - family: glm-5.2
-    aa_model: glm-5-2
   - family: gpt-oss-120b
     aa_model: gpt-oss-120b
   - family: qwen3.8-27b
@@ -4404,7 +4392,7 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - glm5.2
+    - glm5.3
     - gpt-oss-120b
     - qwen3.8-27b
     - apertus-70b
@@ -11218,7 +11206,7 @@ entries:
   - https://www.mixedbread.com/docs/agent/chat-completions
   - https://www.mixedbread.com/docs/agent/responses
   - https://www.mixedbread.com/docs/agent/models
-  - https://www.mixedbread.com/docs/agent/integrations/opencode
+  - &mixedbread-source-6 https://www.mixedbread.com/docs/agent/integrations/opencode
   - https://www.mixedbread.com/docs/platform/api-keys
   - https://www.mixedbread.com/docs/production/security
   - &mixedbread-source-9 https://www.mixedbread.com/pages/terms
@@ -11257,7 +11245,7 @@ entries:
       *mixedbread-model-1:
         context_tokens: 131072
         output_tokens: 4096
-        source: https://www.mixedbread.com/docs/agent/integrations/opencode
+        source: *mixedbread-source-6
         read: opencode-config
         source_provider: mixedbread
     no_family_ids:
@@ -12681,10 +12669,8 @@ entries:
     - minimax-m3.1-flash:free
     - glm-4.6v-flash:free
     - jais-3-mova-36b-a4b:free
-    - k2-horizon-375b-a23b-uncensored:free
     - k2-horizon-375b-a23b:free
     - laguna-xs-2.1:free
-    - muse-ember-1-1:free
     - nemotron-3-ultra-550b-a55b-uncensored:free
     - nemotron-3-ultra-550b-a55b:free
     - nemotron-3.5-bolt-e4b:free
@@ -12697,6 +12683,7 @@ entries:
     - solar-mini4:free
     - step-5-preview:free
     - typhoon-v2.5-30b-a3b-instruct
+    - glm-5.3-flash:free
     ignored_ids:
     - crow-roleplay:free
     note: Create a Free account and API key. Use the exact ID with Chat Completions.
@@ -13439,7 +13426,6 @@ entries:
     - deepseek-v4.1-flash
     - glm-5.3-flash
     - mimo-2.6-flash
-    - gpt-6-luna
     note: Use a console API key for Chat Completions. Check your Free balance in the
       console before use.
   data_use:
@@ -13712,7 +13698,7 @@ entries:
     openai_compatible: true
     model_ids:
     - &vaaya-model-1 openai/gpt-oss-120b:free
-    - &vaaya-model-2 deepseek/deepseek-v4-flash:free
+    - &vaaya-model-2 deepseek/deepseek-v4.1-flash:free
     - &vaaya-model-3 google/gemma-4-26b-a4b-it:free
     - &vaaya-model-4 openai/gpt-oss-20b:free
     model_limits:

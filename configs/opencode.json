@@ -79,6 +79,13 @@
         },
         "z-ai/glm-5.3:free": {
           "name": "z-ai/glm-5.3:free"
+        },
+        "prime-intellect/intellect-4:free": {
+          "name": "prime-intellect/intellect-4:free",
+          "limit": {
+            "context": 1048576,
+            "output": 131072
+          }
         }
       }
     },
@@ -321,6 +328,9 @@
         },
         "glm-5.3-free": {
           "name": "glm-5.3-free"
+        },
+        "intellect-4-free": {
+          "name": "intellect-4-free"
         }
       }
     },
@@ -423,9 +433,6 @@
         },
         "recursive/flint-v1.1": {
           "name": "recursive/flint-v1.1"
-        },
-        "subquadratic/subq-savant-1.4": {
-          "name": "subquadratic/subq-savant-1.4"
         }
       }
     },
@@ -444,8 +451,8 @@
             "output": 8192
           }
         },
-        "deepseek/deepseek-v4-flash:free": {
-          "name": "deepseek/deepseek-v4-flash:free",
+        "deepseek/deepseek-v4.1-flash:free": {
+          "name": "deepseek/deepseek-v4.1-flash:free",
           "limit": {
             "context": 1048576,
             "output": 8192
@@ -663,8 +670,8 @@
         "apiKey": "{env:REGOLO_API_KEY}"
       },
       "models": {
-        "glm5.2": {
-          "name": "glm5.2"
+        "glm5.3": {
+          "name": "glm5.3"
         },
         "gpt-oss-120b": {
           "name": "gpt-oss-120b"
@@ -721,12 +728,6 @@
         },
         "deepseek/deepseek-v4.1-flash-1214-free": {
           "name": "deepseek/deepseek-v4.1-flash-1214-free"
-        },
-        "deepseek/deepseek-v4.1-flash-1017-free": {
-          "name": "deepseek/deepseek-v4.1-flash-1017-free"
-        },
-        "z-ai/glm-5.3-flash-free": {
-          "name": "z-ai/glm-5.3-flash-free"
         }
       }
     },
@@ -1396,9 +1397,6 @@
         },
         "mimo-2.6-flash": {
           "name": "mimo-2.6-flash"
-        },
-        "gpt-6-luna": {
-          "name": "gpt-6-luna"
         }
       }
     },
@@ -1639,17 +1637,11 @@
         "jais-3-mova-36b-a4b:free": {
           "name": "jais-3-mova-36b-a4b:free"
         },
-        "k2-horizon-375b-a23b-uncensored:free": {
-          "name": "k2-horizon-375b-a23b-uncensored:free"
-        },
         "k2-horizon-375b-a23b:free": {
           "name": "k2-horizon-375b-a23b:free"
         },
         "laguna-xs-2.1:free": {
           "name": "laguna-xs-2.1:free"
-        },
-        "muse-ember-1-1:free": {
-          "name": "muse-ember-1-1:free"
         },
         "nemotron-3-ultra-550b-a55b-uncensored:free": {
           "name": "nemotron-3-ultra-550b-a55b-uncensored:free"
@@ -1686,6 +1678,9 @@
         },
         "typhoon-v2.5-30b-a3b-instruct": {
           "name": "typhoon-v2.5-30b-a3b-instruct"
+        },
+        "glm-5.3-flash:free": {
+          "name": "glm-5.3-flash:free"
         }
       }
     },

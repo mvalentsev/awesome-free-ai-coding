@@ -41,7 +41,7 @@ What you send is not used to train models. In the vendor's words: “Prompts are
 
 - Base URL: `https://vaaya.ai/api/llm/v1`
 - Key: `VAAYA_API_KEY` — get one at <https://vaaya.ai/free-llm-api/key>
-- Callable ids: `deepseek/deepseek-v4-flash:free`, `google/gemma-4-26b-a4b-it:free`, `openai/gpt-oss-120b:free`, `openai/gpt-oss-20b:free`
+- Callable ids: `deepseek/deepseek-v4.1-flash:free`, `google/gemma-4-26b-a4b-it:free`, `openai/gpt-oss-120b:free`, `openai/gpt-oss-20b:free`
 - Note: Use Chat Completions and keep the `:free` suffix. Unsuffixed IDs can spend prepaid credit on the same key.
 
 Try it from your terminal with your key in `VAAYA_API_KEY` — it goes from your machine to the vendor and nowhere else:

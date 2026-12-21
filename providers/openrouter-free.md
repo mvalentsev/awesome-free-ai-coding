@@ -44,7 +44,7 @@ What you send may be used to train or improve models unless you turn that off. I
 - Key: `OPENROUTER_API_KEY` — get one at <https://openrouter.ai/settings/keys>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://openrouter.ai/api`
 - Codex CLI: [`configs/codex/openrouter-free.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/openrouter-free.config.toml) — copy it to `~/.codex/`, then `codex -p openrouter-free`; set up on the lane by the vendor's own page, <https://openrouter.ai/docs/cookbook/coding-agents/codex-cli>: "Configure Codex for OpenRouter"
-- Callable ids: `nvidia/nemotron-3.5-super-vl:free`, `recursive/flint-v1.1:free`, `google/gemma-4-26b-a4b-it:free`, `google/gemma-4-31b-it:free`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, `nvidia/nemotron-3-ultra-550b-a55b:free`, `nvidia/nemotron-3.5-lightning:free`, `liquid/lfm-3-1.7b:free`, `openrouter/free`, `z-ai/glm-5.3:free`
+- Callable ids: `nvidia/nemotron-3.5-super-vl:free`, `recursive/flint-v1.1:free`, `google/gemma-4-26b-a4b-it:free`, `google/gemma-4-31b-it:free`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, `nvidia/nemotron-3-ultra-550b-a55b:free`, `nvidia/nemotron-3.5-lightning:free`, `liquid/lfm-3-1.7b:free`, `openrouter/free`, `prime-intellect/intellect-4:free`, `z-ai/glm-5.3:free`
 - Note: Use IDs with the :free suffix; their input and output prices are zero. openrouter/free chooses a free model automatically. LiquidAI advises against agentic coding with the listed LFM models. For Claude Code, leave ANTHROPIC_API_KEY empty and use a :free ID as ANTHROPIC_MODEL.
 
 Try it from your terminal with your key in `OPENROUTER_API_KEY` — it goes from your machine to the vendor and nowhere else:

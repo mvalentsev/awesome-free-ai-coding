@@ -3413,11 +3413,14 @@ def _link_evidence(row: dict) -> None:
     for field in ("model_bindings", "model_access", "free_routers",
                   "opencode_output_tokens", "opencode_output_sources"):
         link_keys(lane, field)
-    if isinstance(limits := lane.get("model_limits"), list):
+    limits = lane.get("model_limits", {})
+    if isinstance(limits, list):
         for group in limits:
             link_keys(group, "context_tokens")
     else:
         link_keys(lane, "model_limits")
+    for cap in limits if isinstance(limits, list) else limits.values():
+        reuse(cap, "source")
 
     # The same page fragment may establish several caps. Separate model
     # records and followed documents can change independently.

@@ -979,6 +979,7 @@ def test_shared_client_limits_keep_contexts_and_sources_separate(tmp_path):
     row = sample_entry()
     limits = {"read": "opencode-config", "source_provider": "vendor",
               "source": "https://example.org/config.json", "output_tokens": 8192}
+    row["source_urls"] = [limits["source"]]
     shared = {**limits, "context_tokens": {"one": 32768, "two": 65536}}
     other = {"context_tokens": {"three": 65536}, "output_tokens": 4096}
     row["api"] = {"base_url": "https://example.org/v1", "model_ids": ["one", "two", "three"],

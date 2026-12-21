@@ -417,7 +417,8 @@
           "nvidia/nemotron-3.5-super-vl:free",
           "recursive/flint-v1.1:free",
           "liquid/lfm-3-1.7b:free",
-          "z-ai/glm-5.3:free"
+          "z-ai/glm-5.3:free",
+          "prime-intellect/intellect-4:free"
         ],
         "model_bindings": {
           "nvidia/nemotron-3.5-super-vl:free": {
@@ -430,6 +431,11 @@
           "liquid/lfm-3-1.7b:free": {
             "context_tokens": 262144,
             "output_tokens": 8192,
+            "source": "https://openrouter.ai/api/v1/models"
+          },
+          "prime-intellect/intellect-4:free": {
+            "context_tokens": 1048576,
+            "output_tokens": 131072,
             "source": "https://openrouter.ai/api/v1/models"
           }
         },
@@ -503,7 +509,8 @@
           "nvidia/nemotron-3.5-super-vl:free",
           "recursive/flint-v1.1:free",
           "liquid/lfm-3-1.7b:free",
-          "z-ai/glm-5.3:free"
+          "z-ai/glm-5.3:free",
+          "prime-intellect/intellect-4:free"
         ],
         "what": "One API key for a rotating set of :free model variants, open-weight and stealth models among them",
         "limits": "50 requests/day; 20 requests/minute per account\n\n1,000 requests/day per account (with at least 9 credits purchased all-time)\n\nOpenRouter's FAQ says its free models \"have low rate limits\" and \"are usually not suitable for production use\", and its limits page warns that a negative credit balance can produce errors \"including for free models\" and that a 429 can come from the upstream provider rather than the platform (read 2026-09-27). The docs define the daily counter as \"Free-model requests recorded so far in the current UTC day\".",
@@ -5040,8 +5047,7 @@
         "model_ids": [
           "nvidia/nemotron-3.5-lightning-free",
           "stealth/glyph-cluster",
-          "recursive/flint-v1.1",
-          "subquadratic/subq-savant-1.4"
+          "recursive/flint-v1.1"
         ],
         "model_bindings": {
           "reflection/beam-contributor": {
@@ -5086,13 +5092,6 @@
         ],
         "no_family_ids": [
           "stealth/glyph-cluster"
-        ],
-        "free_since": [
-          {
-            "id": "subquadratic/subq-savant-1.4",
-            "on": "2026-12-11",
-            "source": "https://ai-gateway.vercel.sh/v1/models"
-          }
         ],
         "anthropic_base_url": "https://ai-gateway.vercel.sh",
         "codex": {
@@ -5140,8 +5139,7 @@
         "ids": [
           "nvidia/nemotron-3.5-lightning-free",
           "stealth/glyph-cluster",
-          "recursive/flint-v1.1",
-          "subquadratic/subq-savant-1.4"
+          "recursive/flint-v1.1"
         ],
         "what": "OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes",
         "limits": "Gateway credit: $5/month per team\n\nFree credit rate limits: Requests allowance: amount not published (period not published); scope not published (Limits apply per model.)\n\nA team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Credit spends at provider list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, \"Every request needs one, including BYOK requests.\" The Beam launch offer has ended. Vercel lists a separate zero-priced Beam Contributor route under terms that say “Reflection may use prompts and outputs to improve its models.”",
@@ -5169,8 +5167,7 @@
         "ids": {
           "nvidia/nemotron-3.5-lightning-free": "",
           "stealth/glyph-cluster": "",
-          "recursive/flint-v1.1": "",
-          "subquadratic/subq-savant-1.4": ""
+          "recursive/flint-v1.1": ""
         }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/"
@@ -5390,10 +5387,6 @@
       "free_part": "models",
       "models": [
         {
-          "family": "deepseek-v4.1-flash-1017",
-          "aa_model": "deepseek-v4-1-flash-1017"
-        },
-        {
           "family": "nemotron-3-nano-omni",
           "aa_model": "nemotron-3-nano-omni-30b-a3b"
         }
@@ -5405,18 +5398,11 @@
         "openai_compatible": true,
         "model_ids": [
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-          "deepseek/deepseek-v4.1-flash-1214-free",
-          "deepseek/deepseek-v4.1-flash-1017-free",
-          "z-ai/glm-5.3-flash-free"
+          "deepseek/deepseek-v4.1-flash-1214-free"
         ],
         "free_since": [
           {
             "id": "deepseek/deepseek-v4.1-flash-1214-free",
-            "on": "2026-12-17",
-            "source": "https://api.tokenrouter.com/api/pricing"
-          },
-          {
-            "id": "z-ai/glm-5.3-flash-free",
             "on": "2026-12-17",
             "source": "https://api.tokenrouter.com/api/pricing"
           }
@@ -5466,22 +5452,18 @@
       "search": {
         "name": "TokenRouter",
         "models": [
-          "nemotron-3-nano-omni",
-          "deepseek-v4.1-flash-1017"
+          "nemotron-3-nano-omni"
         ],
         "ids": [
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-          "deepseek/deepseek-v4.1-flash-1214-free",
-          "deepseek/deepseek-v4.1-flash-1017-free",
-          "z-ai/glm-5.3-flash-free"
+          "deepseek/deepseek-v4.1-flash-1214-free"
         ],
         "what": "OpenAI-compatible gateway with zero-priced models in the default group alongside metered models",
         "limits": "Free routes: Usage allowance: amount not published (period not published) per account\n\nUse the exact free IDs. Concurrency depends on account balance. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”",
         "why": "",
         "access": "",
         "modelAccess": {
-          "nemotron-3-nano-omni": "",
-          "deepseek-v4.1-flash-1017": ""
+          "nemotron-3-nano-omni": ""
         },
         "section": {
           "id": "aggregator"
@@ -7074,7 +7056,8 @@
           "particle-1-free",
           "lfm-3-1.7b-free",
           "flint-v1.1-free",
-          "glm-5.3-free"
+          "glm-5.3-free",
+          "intellect-4-free"
         ],
         "model_bindings": {
           "intern-s2-free": {
@@ -7227,7 +7210,8 @@
           "particle-1-free",
           "lfm-3-1.7b-free",
           "flint-v1.1-free",
-          "glm-5.3-free"
+          "glm-5.3-free",
+          "intellect-4-free"
         ],
         "what": "OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients",
         "limits": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-minimax-m2.1-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `dots-3-note-preview-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply to their named model IDs; the remaining routes have no numerical budget published. Request limits and campaign durations apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI advises against agentic coding with the listed LFM models.",
@@ -8024,7 +8008,7 @@
       ],
       "card_required": false,
       "offering": "EU (Italian) zero-retention inference; a month of full model access on a daily token allowance, no card",
-      "limits": "30-day trial: 1,000,000 tokens/day per account\n\n\"Start your 30-day free trial ... No credit card required, no commitment\": the trial card names \"1 month duration\" (\"Full access for 30 days, then choose a plan\"), and \"Stricter rate limits\" with \"Fair usage throttling applies\", against \"All Core Models\", which on the same page is every chat model in the library table (each marked Included under Core). Nothing survives the 30 days — the page names no grant after it, only paid plans — and the daily figure is the only number the trial publishes. Brick v1 Beta is a lightweight prompt-complexity classifier for LLM routing pipelines and is excluded from coding configs.",
+      "limits": "30-day trial: 1,000,000 tokens/day per account\n\nThe trial covers \"All Core Models\" and requires no card. \"Full access for 30 days, then choose a plan\". \"Fair usage throttling applies\". The daily token allowance ends with the trial.",
       "quotas": [
         {
           "amount": 1000000.0,
@@ -8047,10 +8031,6 @@
         {
           "family": "gemma-4-31b",
           "aa_model": "gemma-4-31b"
-        },
-        {
-          "family": "glm-5.2",
-          "aa_model": "glm-5-2"
         },
         {
           "family": "gpt-oss-20b",
@@ -8083,7 +8063,7 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "glm5.2",
+          "glm5.3",
           "gpt-oss-120b",
           "qwen3.8-27b",
           "apertus-70b",
@@ -8130,7 +8110,6 @@
       "search": {
         "name": "Regolo AI",
         "models": [
-          "glm-5.2",
           "gpt-oss-120b",
           "qwen3.8-27b",
           "apertus-70b",
@@ -8141,7 +8120,7 @@
           "qwen3.5-122b-a10b"
         ],
         "ids": [
-          "glm5.2",
+          "glm5.3",
           "gpt-oss-120b",
           "qwen3.8-27b",
           "apertus-70b",
@@ -8152,11 +8131,10 @@
           "qwen3.5-9b"
         ],
         "what": "EU (Italian) zero-retention inference; a month of full model access on a daily token allowance, no card",
-        "limits": "30-day trial: 1,000,000 tokens/day per account\n\n\"Start your 30-day free trial ... No credit card required, no commitment\": the trial card names \"1 month duration\" (\"Full access for 30 days, then choose a plan\"), and \"Stricter rate limits\" with \"Fair usage throttling applies\", against \"All Core Models\", which on the same page is every chat model in the library table (each marked Included under Core). Nothing survives the 30 days — the page names no grant after it, only paid plans — and the daily figure is the only number the trial publishes. Brick v1 Beta is a lightweight prompt-complexity classifier for LLM routing pipelines and is excluded from coding configs.",
+        "limits": "30-day trial: 1,000,000 tokens/day per account\n\nThe trial covers \"All Core Models\" and requires no card. \"Full access for 30 days, then choose a plan\". \"Fair usage throttling applies\". The daily token allowance ends with the trial.",
         "why": "",
         "access": "",
         "modelAccess": {
-          "glm-5.2": "",
           "gpt-oss-120b": "",
           "qwen3.8-27b": "",
           "apertus-70b": "",
@@ -20655,10 +20633,8 @@
           "minimax-m3.1-flash:free",
           "glm-4.6v-flash:free",
           "jais-3-mova-36b-a4b:free",
-          "k2-horizon-375b-a23b-uncensored:free",
           "k2-horizon-375b-a23b:free",
           "laguna-xs-2.1:free",
-          "muse-ember-1-1:free",
           "nemotron-3-ultra-550b-a55b-uncensored:free",
           "nemotron-3-ultra-550b-a55b:free",
           "nemotron-3.5-bolt-e4b:free",
@@ -20670,7 +20646,8 @@
           "particle-1:free",
           "solar-mini4:free",
           "step-5-preview:free",
-          "typhoon-v2.5-30b-a3b-instruct"
+          "typhoon-v2.5-30b-a3b-instruct",
+          "glm-5.3-flash:free"
         ],
         "ignored_ids": [
           "crow-roleplay:free"
@@ -20708,10 +20685,8 @@
           "minimax-m3.1-flash:free",
           "glm-4.6v-flash:free",
           "jais-3-mova-36b-a4b:free",
-          "k2-horizon-375b-a23b-uncensored:free",
           "k2-horizon-375b-a23b:free",
           "laguna-xs-2.1:free",
-          "muse-ember-1-1:free",
           "nemotron-3-ultra-550b-a55b-uncensored:free",
           "nemotron-3-ultra-550b-a55b:free",
           "nemotron-3.5-bolt-e4b:free",
@@ -20723,7 +20698,8 @@
           "particle-1:free",
           "solar-mini4:free",
           "step-5-preview:free",
-          "typhoon-v2.5-30b-a3b-instruct"
+          "typhoon-v2.5-30b-a3b-instruct",
+          "glm-5.3-flash:free"
         ],
         "what": "Free OpenAI-compatible Chat Completions with an account API key",
         "limits": "The Free account queues requests with a low request ceiling and no burst headroom. The free model cards specify no credit card and no trial timer. Other models in the same account group may be metered.",
@@ -21913,8 +21889,7 @@
         "model_ids": [
           "deepseek-v4.1-flash",
           "glm-5.3-flash",
-          "mimo-2.6-flash",
-          "gpt-6-luna"
+          "mimo-2.6-flash"
         ],
         "note": "Use a console API key for Chat Completions. Check your Free balance in the console before use."
       },
@@ -21956,8 +21931,7 @@
         "ids": [
           "deepseek-v4.1-flash",
           "glm-5.3-flash",
-          "mimo-2.6-flash",
-          "gpt-6-luna"
+          "mimo-2.6-flash"
         ],
         "what": "OpenAI-compatible gateway with a recurring Free token pool for the models included in its base plan.",
         "limits": "50,000,000 tokens/month; 30 requests/minute per account\n\nManual claim: 5,000,000 tokens/day per account\n\nSign in, create a key and claim the daily allocation in the console. Calls draw from the shared pool, subject to its monthly cap. The catalog publishes separate metered rates. The terms say request payloads and completions are retained \"for a rolling 30-day window\". The site lists both a Fable-specific request cap and a shared frontier pool. Check your console before using frontier models.",
@@ -22310,7 +22284,7 @@
         "openai_compatible": true,
         "model_ids": [
           "openai/gpt-oss-120b:free",
-          "deepseek/deepseek-v4-flash:free",
+          "deepseek/deepseek-v4.1-flash:free",
           "google/gemma-4-26b-a4b-it:free",
           "openai/gpt-oss-20b:free"
         ],
@@ -22322,7 +22296,7 @@
             "read": "opencode-config",
             "source_provider": "vaaya"
           },
-          "deepseek/deepseek-v4-flash:free": {
+          "deepseek/deepseek-v4.1-flash:free": {
             "context_tokens": 1048576,
             "output_tokens": 8192,
             "source": "https://raw.githubusercontent.com/vaaya-ai/free-llm-api-examples/main/opencode/opencode.json",
@@ -22387,7 +22361,7 @@
         "models": [],
         "ids": [
           "openai/gpt-oss-120b:free",
-          "deepseek/deepseek-v4-flash:free",
+          "deepseek/deepseek-v4.1-flash:free",
           "google/gemma-4-26b-a4b-it:free",
           "openai/gpt-oss-20b:free"
         ],
@@ -24006,13 +23980,6 @@
       ]
     },
     {
-      "family": "deepseek-v4.1-flash-1017",
-      "rows": [
-        "tokenrouter"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1017/"
-    },
-    {
       "family": "dots-3-note",
       "rows": [
         "aihubmix"
@@ -24233,7 +24200,6 @@
       "rows": [
         "aihubmix",
         "alibaba-model-studio",
-        "regolo",
         "atomcode"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.2/"
@@ -24860,6 +24826,11 @@
       "family": "claude-sonnet-4.6",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-sonnet-4.6/"
+    },
+    {
+      "family": "deepseek-v4.1-flash-1017",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1017/"
     },
     {
       "family": "diffusiongemma",

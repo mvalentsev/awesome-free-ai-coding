@@ -1,11 +1,10 @@
 ---
 layout: default
 title: 'TokenRouter free tier: limits, free models, verified 2026-12-21'
-description: 'OpenAI-compatible gateway with zero-priced models in the default group alongside metered models. Free models: deepseek-v4.1-flash-1017, nemotron-3-nano-omni. Use the exact free IDs. Concurrency depends on account balance. “TokenRouter API Keys are not permanent and have a maximum validity period…'
+description: 'OpenAI-compatible gateway with zero-priced models in the default group alongside metered models. Free models: nemotron-3-nano-omni. Use the exact free IDs. Concurrency depends on account balance. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”'
 permalink: /providers/tokenrouter/
 last_modified_at: 2026-12-21
 crumb: TokenRouter
-model_sort: true
 ---
 
 {% raw %}
@@ -20,7 +19,7 @@ OpenAI-compatible gateway with zero-priced models in the default group alongside
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="deepseek-v4.1-flash-1017">[`deepseek-v4.1-flash-1017`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1017/)</span>, <span data-model-family="nemotron-3-nano-omni">[`nemotron-3-nano-omni`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-nano-omni/)</span></span>
+[`nemotron-3-nano-omni`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-nano-omni/)
 
 ## Limits, in the vendor's words
 
@@ -36,7 +35,7 @@ Not offered in Russia, Iran, Belarus, Syria, Cuba and North Korea ([source](http
 
 - Base URL: `https://api.tokenrouter.com/v1`
 - Key: `TOKENROUTER_API_KEY` — get one at <https://www.tokenrouter.com/console/token>
-- Callable ids: `deepseek/deepseek-v4.1-flash-1017-free`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, `deepseek/deepseek-v4.1-flash-1214-free`, `z-ai/glm-5.3-flash-free`
+- Callable ids: `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, `deepseek/deepseek-v4.1-flash-1214-free`
 - Note: Create a key at tokenrouter.com and select a listed free ID. Similar names on other domains refer to separate services.
 
 Try it from your terminal with your key in `TOKENROUTER_API_KEY` — it goes from your machine to the vendor and nowhere else:
@@ -59,6 +58,7 @@ curl -s https://api.tokenrouter.com/v1/chat/completions \
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-21` — Free models changed: dropped deepseek-v4.1-flash-1017
 - `2026-12-18` — Free models changed: added deepseek-v4.1-flash-1017
 - `2026-08-14` — Free models changed: dropped kimi-k3
 - `2026-08-05` — Added: Zero-priced Kimi K3 on the gateway's own deployment, plus a free Nemotron lane, inside a 121-model paid catalog

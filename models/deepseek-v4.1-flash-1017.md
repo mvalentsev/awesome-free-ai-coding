@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'deepseek-v4.1-flash-1017 free: 1 provider, limits and ids, provider probes 2026-12-21'
-description: deepseek-v4.1-flash-1017 is served free by TokenRouter. It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'deepseek-v4.1-flash-1017 free: no current listing, last listed 2026-12-21'
+description: No row currently lists deepseek-v4.1-flash-1017 under Free models. The list carried it at TokenRouter, Freebuff, AMD Radeon Cloud Token Factory and cheapllm.shop until 2026-12-21. Each row's page gives its current offer.
 permalink: /models/deepseek-v4.1-flash-1017/
 last_modified_at: 2026-12-21
 crumb: deepseek-v4.1-flash-1017
@@ -9,29 +9,15 @@ crumb: deepseek-v4.1-flash-1017
 
 {% raw %}
 
-# Where deepseek-v4.1-flash-1017 is free
+# deepseek-v4.1-flash-1017: no current free listing
 
-**One row on the list serves `deepseek-v4.1-flash-1017` free:** TokenRouter. It asks for no card. The provider's last scheduled probe was on 2026-12-21; its offer is rechecked twice a week.
+**No row currently lists `deepseek-v4.1-flash-1017` under Free models.** The list carried it at TokenRouter, Freebuff, AMD Radeon Cloud Token Factory and cheapllm.shop until 2026-12-21. Each row's page says what it offers now.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
-## Who serves it free
+## Rows that listed it
 
-### [TokenRouter](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/)
-
-🧭 Aggregators (one key, many providers) · no card · not offered in Russia, Iran, Belarus and 3 more places · last probe 2026-12-21 · listed since 2026-12-18
-
-OpenAI-compatible gateway with zero-priced models in the default group alongside metered models
-
-- Limits, in the vendor's words: Free routes: Usage allowance: amount not published (period not published) per account
-
-Use the exact free IDs. Concurrency depends on account balance. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”
-- Base URL: `https://api.tokenrouter.com/v1`
-- Key: `TOKENROUTER_API_KEY` — get one at <https://www.tokenrouter.com/console/token>
-- Callable ids: `deepseek/deepseek-v4.1-flash-1017-free`
-
-## Rows that listed it before
-
+- [TokenRouter](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/) — listed 2026-12-18 to 2026-12-21
 - [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/) — listed 2026-11-08 to 2026-12-18
 - [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/) — listed 2026-12-02 to 2026-12-18
 - [cheapllm.shop](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/) — listed 2026-11-24 to 2026-12-17

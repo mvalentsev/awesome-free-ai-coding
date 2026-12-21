@@ -41,7 +41,7 @@ Training policy not established. In the vendor's words: “AetherComputee does n
 
 - Base URL: `https://api.aethercomputee.com/v1`
 - Key: `AETHERCOMPUTEE_API_KEY` — get one at <https://aethercomputee.com/>
-- Callable ids: `deepseek-v4.1-flash`, `glm-5.3-flash`, `gpt-6-luna`, `mimo-2.6-flash`
+- Callable ids: `deepseek-v4.1-flash`, `glm-5.3-flash`, `mimo-2.6-flash`
 - Note: Use a console API key for Chat Completions. Check your Free balance in the console before use.
 
 Try it from your terminal with your key in `AETHERCOMPUTEE_API_KEY` — it goes from your machine to the vendor and nowhere else:

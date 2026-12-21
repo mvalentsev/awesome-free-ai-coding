@@ -5,8 +5,22 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-21T07:52:53Z</updated>
+  <updated>2026-12-21T15:15:18Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/regolo/20261221T151518Z</id>
+    <title>Free models changed: Regolo AI</title>
+    <link rel="alternate" href="https://regolo.ai/pricing/"/>
+    <updated>2026-12-21T15:15:18Z</updated>
+    <summary type="text">dropped glm-5.2 · free models: gpt-oss-120b, qwen3.8-27b, apertus-70b, gemma-4-31b, gpt-oss-20b, mistral-small-4, qwen3.5-9b, qwen3.5-122b-a10b</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/tokenrouter/20261221T151518Z</id>
+    <title>Free models changed: TokenRouter</title>
+    <link rel="alternate" href="https://www.tokenrouter.com"/>
+    <updated>2026-12-21T15:15:18Z</updated>
+    <summary type="text">dropped deepseek-v4.1-flash-1017 · free models: nemotron-3-nano-omni</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/destiny/20261221T075253Z</id>
     <title>Free models changed: Destiny</title>
@@ -342,19 +356,5 @@
     <link rel="alternate" href="https://abliterator.ai"/>
     <updated>2026-12-12T09:56:33Z</updated>
     <summary type="text">One-time inference credit for eligible new Google sign-ups, with Chat Completions and Messages endpoints.</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/kilo-code/20261212T095633Z</id>
-    <title>Free models changed: Kilo Code</title>
-    <link rel="alternate" href="https://kilo.ai"/>
-    <updated>2026-12-12T09:56:33Z</updated>
-    <summary type="text">dropped ernie-5.5-flash-preview, particle-1 · free models: nemotron-3-ultra, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, beam-1.0</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/openrouter-free/20261212T095633Z</id>
-    <title>Free models changed: OpenRouter (free models)</title>
-    <link rel="alternate" href="https://openrouter.ai"/>
-    <updated>2026-12-12T09:56:33Z</updated>
-    <summary type="text">dropped particle-1 · free models: nemotron-3-ultra, gemma-4-31b, gemma-4-26b-a4b, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b</summary>
   </entry>
 </feed>

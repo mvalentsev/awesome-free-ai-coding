@@ -141,6 +141,13 @@ model_list:
     api_base: https://openrouter.ai/api/v1
     api_key: os.environ/OPENROUTER_API_KEY
     use_chat_completions_api: true
+- model_name: openrouter-free/prime-intellect/intellect-4:free
+  litellm_params:
+    model: openai/prime-intellect/intellect-4:free
+    api_base: https://openrouter.ai/api/v1
+    api_key: os.environ/OPENROUTER_API_KEY
+    use_chat_completions_api: true
+    max_tokens: 131072
 - model_name: groq-free/openai/gpt-oss-120b
   litellm_params:
     model: openai/openai/gpt-oss-120b
@@ -465,6 +472,12 @@ model_list:
     api_base: https://aihubmix.com/v1
     api_key: os.environ/AIHUBMIX_API_KEY
     use_chat_completions_api: true
+- model_name: aihubmix/intellect-4-free
+  litellm_params:
+    model: openai/intellect-4-free
+    api_base: https://aihubmix.com/v1
+    api_key: os.environ/AIHUBMIX_API_KEY
+    use_chat_completions_api: true
 - model_name: zai-glm/glm-4.7-flash
   litellm_params:
     model: openai/glm-4.7-flash
@@ -566,12 +579,6 @@ model_list:
     api_base: https://ai-gateway.vercel.sh/v1
     api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
     use_chat_completions_api: true
-- model_name: vercel-ai-gateway/subquadratic/subq-savant-1.4
-  litellm_params:
-    model: openai/subquadratic/subq-savant-1.4
-    api_base: https://ai-gateway.vercel.sh/v1
-    api_key: os.environ/VERCEL_AI_GATEWAY_API_KEY
-    use_chat_completions_api: true
 - model_name: vaaya/openai/gpt-oss-120b:free
   litellm_params:
     model: openai/openai/gpt-oss-120b:free
@@ -579,9 +586,9 @@ model_list:
     api_key: os.environ/VAAYA_API_KEY
     use_chat_completions_api: true
     max_tokens: 8192
-- model_name: vaaya/deepseek/deepseek-v4-flash:free
+- model_name: vaaya/deepseek/deepseek-v4.1-flash:free
   litellm_params:
-    model: openai/deepseek/deepseek-v4-flash:free
+    model: openai/deepseek/deepseek-v4.1-flash:free
     api_base: https://vaaya.ai/api/llm/v1
     api_key: os.environ/VAAYA_API_KEY
     use_chat_completions_api: true
@@ -832,9 +839,9 @@ model_list:
   model_info:
     access: requires a qualifying prior top-up
     source: https://iteracompute.com/free-tier-terms/
-- model_name: regolo/glm5.2
+- model_name: regolo/glm5.3
   litellm_params:
-    model: openai/glm5.2
+    model: openai/glm5.3
     api_base: https://api.regolo.ai/v1
     api_key: os.environ/REGOLO_API_KEY
     use_chat_completions_api: true
@@ -907,18 +914,6 @@ model_list:
 - model_name: tokenrouter/deepseek/deepseek-v4.1-flash-1214-free
   litellm_params:
     model: openai/deepseek/deepseek-v4.1-flash-1214-free
-    api_base: https://api.tokenrouter.com/v1
-    api_key: os.environ/TOKENROUTER_API_KEY
-    use_chat_completions_api: true
-- model_name: tokenrouter/deepseek/deepseek-v4.1-flash-1017-free
-  litellm_params:
-    model: openai/deepseek/deepseek-v4.1-flash-1017-free
-    api_base: https://api.tokenrouter.com/v1
-    api_key: os.environ/TOKENROUTER_API_KEY
-    use_chat_completions_api: true
-- model_name: tokenrouter/z-ai/glm-5.3-flash-free
-  litellm_params:
-    model: openai/z-ai/glm-5.3-flash-free
     api_base: https://api.tokenrouter.com/v1
     api_key: os.environ/TOKENROUTER_API_KEY
     use_chat_completions_api: true
@@ -1525,12 +1520,6 @@ model_list:
     api_base: https://api.aethercomputee.com/v1
     api_key: os.environ/AETHERCOMPUTEE_API_KEY
     use_chat_completions_api: true
-- model_name: aethercomputee/gpt-6-luna
-  litellm_params:
-    model: openai/gpt-6-luna
-    api_base: https://api.aethercomputee.com/v1
-    api_key: os.environ/AETHERCOMPUTEE_API_KEY
-    use_chat_completions_api: true
 - model_name: anyapi/qwen/qwen3.8-27b:free
   litellm_params:
     model: openai/qwen/qwen3.8-27b:free
@@ -1718,12 +1707,6 @@ model_list:
     api_base: https://crowllm.com/v1
     api_key: os.environ/CROWLLM_API_KEY
     use_chat_completions_api: true
-- model_name: crowllm/k2-horizon-375b-a23b-uncensored:free
-  litellm_params:
-    model: openai/k2-horizon-375b-a23b-uncensored:free
-    api_base: https://crowllm.com/v1
-    api_key: os.environ/CROWLLM_API_KEY
-    use_chat_completions_api: true
 - model_name: crowllm/k2-horizon-375b-a23b:free
   litellm_params:
     model: openai/k2-horizon-375b-a23b:free
@@ -1733,12 +1716,6 @@ model_list:
 - model_name: crowllm/laguna-xs-2.1:free
   litellm_params:
     model: openai/laguna-xs-2.1:free
-    api_base: https://crowllm.com/v1
-    api_key: os.environ/CROWLLM_API_KEY
-    use_chat_completions_api: true
-- model_name: crowllm/muse-ember-1-1:free
-  litellm_params:
-    model: openai/muse-ember-1-1:free
     api_base: https://crowllm.com/v1
     api_key: os.environ/CROWLLM_API_KEY
     use_chat_completions_api: true
@@ -1811,6 +1788,12 @@ model_list:
 - model_name: crowllm/typhoon-v2.5-30b-a3b-instruct
   litellm_params:
     model: openai/typhoon-v2.5-30b-a3b-instruct
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/glm-5.3-flash:free
+  litellm_params:
+    model: openai/glm-5.3-flash:free
     api_base: https://crowllm.com/v1
     api_key: os.environ/CROWLLM_API_KEY
     use_chat_completions_api: true
