@@ -10224,20 +10224,24 @@ entries:
   - &greptile-source-4 https://www.greptile.com/terms-of-service
   - https://www.greptile.com/security/privacy
   card_required: false
-  offering: AI pull-request reviews on existing repositories with recurring Starter
-    credits; installed CLI reviews use a separate no-card trial or a paid plan
-  limits: Starter permits one active developer and unlimited repositories. Its credits
-    do not cover CLI reviews; new CLI organizations receive a separate "14-day free
-    trial" with no payment method required. De-identified customer data can be used
-    for AI training; organization admins can turn this off in Data & Privacy.
+  offering: AI pull-request reviews for qualifying open-source projects and a no-card
+    trial for new organizations using the CLI
+  limits: Pro switches to pay-as-you-go pricing after the initial credits. Core is
+    a monthly subscription for one developer. New organizations using the CLI start
+    a "14-day free trial" with no payment method required. CLI reviews require an
+    active trial or a paid plan. Greptile can use de-identified customer data for
+    AI training. Organization admins can turn this off in Data & Privacy.
   quotas:
   - amount_from_quote: true
     unit: credits
-    period: month
     scope: unspecified
-    label: Starter
-    quote: &greptile-quota-1-quote 50 free credits per month
-    reviewed_on: '2026-11-17'
+    label: Pro and Core initial credits
+    condition: valid for 2 weeks
+    condition_quote: valid for 2 weeks
+    quote: &greptile-quota-1-quote Pro and Core both start with 100 free credits,
+      valid for 2 weeks.
+    value_phrase: 100 free credits
+    reviewed_on: '2026-12-21'
   - unit: usage
     scope: unspecified
     label: Qualified open-source projects
@@ -10275,9 +10279,8 @@ entries:
     type: page-keywords
     endpoint: *greptile-source-1
     keywords:
-    - Starter
     - *greptile-quota-1-quote
-    - 1 active developer
+    - *greptile-quota-2-quote
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []

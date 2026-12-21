@@ -16961,18 +16961,21 @@
         "https://www.greptile.com/security/privacy"
       ],
       "card_required": false,
-      "offering": "AI pull-request reviews on existing repositories with recurring Starter credits; installed CLI reviews use a separate no-card trial or a paid plan",
-      "limits": "Starter: 50 credits/month; scope not published\n\nQualified open-source projects: Usage allowance: amount not published (period not published); scope not published (qualified non-commercial project with an OSI-approved license; application required)\n\nStartup program: 500 credits/month; scope not published (for 6 months; pre-Series A, at most 20 employees and under $2M revenue in the past 12 months; application required)\n\nStarter permits one active developer and unlimited repositories. Its credits do not cover CLI reviews; new CLI organizations receive a separate \"14-day free trial\" with no payment method required. De-identified customer data can be used for AI training; organization admins can turn this off in Data & Privacy.",
+      "offering": "AI pull-request reviews for qualifying open-source projects and a no-card trial for new organizations using the CLI",
+      "limits": "Pro and Core initial credits: 100 credits (period not published); scope not published (valid for 2 weeks)\n\nQualified open-source projects: Usage allowance: amount not published (period not published); scope not published (qualified non-commercial project with an OSI-approved license; application required)\n\nStartup program: 500 credits/month; scope not published (for 6 months; pre-Series A, at most 20 employees and under $2M revenue in the past 12 months; application required)\n\nPro switches to pay-as-you-go pricing after the initial credits. Core is a monthly subscription for one developer. New organizations using the CLI start a \"14-day free trial\" with no payment method required. CLI reviews require an active trial or a paid plan. Greptile can use de-identified customer data for AI training. Organization admins can turn this off in Data & Privacy.",
       "quotas": [
         {
-          "amount": 50.0,
+          "amount": 100.0,
           "unit": "credits",
-          "period": "month",
           "scope": "unspecified",
-          "label": "Starter",
+          "label": "Pro and Core initial credits",
+          "condition": "valid for 2 weeks",
+          "condition_quote": "valid for 2 weeks",
           "source": "https://www.greptile.com/pricing",
-          "quote": "50 free credits per month",
-          "reviewed_on": "2026-11-17"
+          "quote": "Pro and Core both start with 100 free credits, valid for 2 weeks.",
+          "value_phrase": "100 free credits",
+          "reviewed_on": "2026-12-21",
+          "period": null
         },
         {
           "unit": "usage",
@@ -17020,9 +17023,8 @@
         "type": "page-keywords",
         "endpoint": "https://www.greptile.com/pricing",
         "keywords": [
-          "Starter",
-          "50 free credits per month",
-          "1 active developer"
+          "Pro and Core both start with 100 free credits, valid for 2 weeks.",
+          "Greptile is free for qualified non-commercial projects with an OSI-approved license."
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -17039,8 +17041,8 @@
         "name": "Greptile",
         "models": [],
         "ids": [],
-        "what": "AI pull-request reviews on existing repositories with recurring Starter credits; installed CLI reviews use a separate no-card trial or a paid plan",
-        "limits": "Starter: 50 credits/month; scope not published\n\nQualified open-source projects: Usage allowance: amount not published (period not published); scope not published (qualified non-commercial project with an OSI-approved license; application required)\n\nStartup program: 500 credits/month; scope not published (for 6 months; pre-Series A, at most 20 employees and under $2M revenue in the past 12 months; application required)\n\nStarter permits one active developer and unlimited repositories. Its credits do not cover CLI reviews; new CLI organizations receive a separate \"14-day free trial\" with no payment method required. De-identified customer data can be used for AI training; organization admins can turn this off in Data & Privacy.",
+        "what": "AI pull-request reviews for qualifying open-source projects and a no-card trial for new organizations using the CLI",
+        "limits": "Pro and Core initial credits: 100 credits (period not published); scope not published (valid for 2 weeks)\n\nQualified open-source projects: Usage allowance: amount not published (period not published); scope not published (qualified non-commercial project with an OSI-approved license; application required)\n\nStartup program: 500 credits/month; scope not published (for 6 months; pre-Series A, at most 20 employees and under $2M revenue in the past 12 months; application required)\n\nPro switches to pay-as-you-go pricing after the initial credits. Core is a monthly subscription for one developer. New organizations using the CLI start a \"14-day free trial\" with no payment method required. CLI reviews require an active trial or a paid plan. Greptile can use de-identified customer data for AI training. Organization admins can turn this off in Data & Privacy.",
         "why": "",
         "access": "",
         "modelAccess": {},
