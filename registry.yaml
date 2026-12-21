@@ -1356,7 +1356,7 @@ entries:
     label: IDE allowance
     source: https://docs.grok.com/build/agents-window/help/account-and-billing/pricing
     quote: Free gives you access to Grok Build's core features with limited usage.
-    reviewed_on: '2026-12-04'
+    reviewed_on: '2026-12-21'
   free_part: models
   models:
   - family: grok-4.7
@@ -12751,7 +12751,7 @@ entries:
     quote: Unlimited local Destiny Swift chat without login
     families:
     - lfm2-8b-a1b
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-21'
   free_part: models
   models:
   - family: lfm2-8b-a1b
