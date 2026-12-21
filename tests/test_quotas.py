@@ -915,6 +915,31 @@ async def test_expired_catalog_quota_is_not_reported_as_a_current_missing_claim(
     assert e.quotas[0].model_ids==['ended-model']
 
 
+def test_table_edits_follow_the_same_source_and_column(tmp_path):
+    from freetier_radar.models import load_registry, save_registry
+
+    def quota(column, source):
+        return {**QUOTA, 'source': source, 'quote': 'Free requests per hour', 'read': 'table',
+                'table': {'headers': ['Tier', 'Hourly', 'Daily'], 'column': column,
+                          'rows': ['Below 10'], 'where': {'Tier': 'Below 10'}}}
+
+    first = BASE['probe']['endpoint']
+    entry = Entry.model_validate({**BASE, 'quotas': [
+        quota('Hourly', first), quota('Daily', first), quota('Hourly', QUOTA['source'])]})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [entry])
+    assert load_registry(path) == [entry]
+    text = path.read_text().replace('Hourly', 'Per hour', 1).replace('Tier', 'Plan', 1)
+    path.write_text(text.replace('Below 10', 'Below 20', 1))
+    edited, = load_registry(path)
+    assert edited.quotas[0].table.column == 'Per hour'
+    for q in edited.quotas[:2]:
+        assert q.table.headers == ['Plan', 'Per hour', 'Daily']
+        assert q.table.rows == ['Below 20']
+        assert q.table.where == {'Plan': 'Below 20'}
+    assert edited.quotas[2] == entry.quotas[2]
+
+
 def test_page_quota_source_round_trip_keeps_independent_evidence(tmp_path):
     from freetier_radar.models import load_registry, save_registry
     from freetier_radar.yaml_data import load_yaml

@@ -3213,18 +3213,24 @@ class _RegistryDumper(yaml.SafeDumper):
     def generate_anchor(self, node):
         if isinstance(node.value, _EvidenceText):
             return node.value.anchor
-        if isinstance(node, yaml.MappingNode) and node in self.access_names:
-            return self.access_names[node]
+        if node in self.names:
+            return self.names[node]
         return super().generate_anchor(node)
 
-    def represent_access(self, data):
-        node = self.represent_dict(data)
-        self.access_names[node] = data.anchor
+    def represent_shared(self, data):
+        node = self.represent_dict(data) if isinstance(data, dict) else self.represent_list(data)
+        self.names[node] = data.anchor
         return node
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.access_names = {}
+        self.names = {}
+
+
+class _SharedHeaders(list):
+    def __init__(self, headers, anchor: str):
+        super().__init__(headers)
+        self.anchor = anchor
 
 
 class _SharedAccess(dict):
@@ -3234,7 +3240,8 @@ class _SharedAccess(dict):
 
 
 _RegistryDumper.add_representer(_EvidenceText, yaml.SafeDumper.represent_str)
-_RegistryDumper.add_representer(_SharedAccess, _RegistryDumper.represent_access)
+_RegistryDumper.add_representer(_SharedAccess, _RegistryDumper.represent_shared)
+_RegistryDumper.add_representer(_SharedHeaders, _RegistryDumper.represent_shared)
 _RegistryDumper.add_representer(
     _FlowList, lambda d, data: d.represent_sequence("tag:yaml.org,2002:seq", data, flow_style=True))
 
@@ -3274,6 +3281,8 @@ def _row_payload(e: Entry) -> dict:
         row["source_urls"] = [API_CATALOG_REFERENCE if u == e.probe.model_catalog else u for u in e.source_urls]
     for i, quota in enumerate(e.quotas):
         quota_payload = row["quotas"][i]
+        if quota.table:
+            quota_payload["table"] = quota.table.model_dump(mode="json", exclude_defaults=True)
         if quota.amount_from_quote:
             del quota_payload["amount"]
             if quota.request_tier():
@@ -3357,6 +3366,35 @@ def _row_payload(e: Entry) -> dict:
     return row
 
 
+def _link_table(table: dict, anchor: str, tables: dict, source) -> dict:
+    """Link selectors only within one document, selected tab and header layout."""
+    key = (source, table.get("active_tab"), table.get("active_class"), tuple(table["headers"]))
+    if key not in tables:
+        headers = [_EvidenceText(label, f"{anchor}-{i}")
+                   for i, label in enumerate(table["headers"], 1)]
+        tables[key] = _SharedHeaders(headers, f"{anchor}-headers"), {}
+    headers, cells = tables[key]
+    table["headers"] = headers
+    columns = {str(label): label for label in headers}
+    for field in ("column", "name_column", "plan_column"):
+        if field in table:
+            table[field] = columns[table[field]]
+    if "price_columns" in table:
+        table["price_columns"] = [columns[label] for label in table["price_columns"]]
+
+    def cell(column, value):
+        if isinstance(value, _EvidenceText):
+            return value
+        return cells.setdefault((column, value), _EvidenceText(value, f"{anchor}-cell-{len(cells) + 1}"))
+
+    if "rows" in table:
+        column = headers[table.get("row_column", 0)]
+        table["rows"] = [cell(column, label) for label in table["rows"]]
+    if "where" in table:
+        table["where"] = {columns[k]: cell(k, v) for k, v in table["where"].items()}
+    return columns
+
+
 def _link_evidence(row: dict) -> None:
     # Let the YAML writer emit an anchor only for a source used again in this
     # row. Keep connection targets and archived citations independent.
@@ -3385,15 +3423,7 @@ def _link_evidence(row: dict) -> None:
         reuse(table, "source")
         if "list_after" in table:
             continue
-        headers = [_EvidenceText(label, f"{row['id']}-{kind}-{i}")
-                   for i, label in enumerate(table["headers"], 1)]
-        table["headers"] = headers
-        columns = {str(label): label for label in headers}
-        table["name_column"] = columns[table["name_column"]]
-        if kind == "model_plan":
-            table["plan_column"] = columns[table["plan_column"]]
-        else:
-            table["price_columns"] = [columns[label] for label in table["price_columns"]]
+        _link_table(table, f"{row['id']}-{kind}", {}, table.get("source"))
 
     lane = row.get("api") or row.get("client_lane") or {}
     ids = lane.get("model_ids", [])
@@ -3425,6 +3455,7 @@ def _link_evidence(row: dict) -> None:
     # The same page fragment may establish several caps. Separate model
     # records and followed documents can change independently.
     fragments = {}
+    tables = {}
     for number, quota in enumerate(row.get("quotas", []), start=1):
         for i, mid in enumerate(quota.get("model_ids", [])):
             if mid in active:
@@ -3433,11 +3464,18 @@ def _link_evidence(row: dict) -> None:
             for i, label in enumerate(table["rows"]):
                 if label in active and label in quota.get("model_ids", []):
                     table["rows"][i] = active[label]
+            source = number if quota.get("follow") else quota.get("source")
+            columns = _link_table(table, f"{row['id']}-table-{number}", tables, source)
+            labels = {str(label): label for label in table["rows"]}
+            labels[table["column"]] = columns[table["column"]]
+            for field in ("quote", "condition_quote", "period_quote"):
+                if quota.get(field) in labels:
+                    quota[field] = labels[quota[field]]
         page = quota.get("read", "page") == "page" and not quota.get("follow")
         scope = (quota.get("source"), tuple(quota.get("model_ids", [])),
                  tuple(quota.get("families", []))) if page else number
         for field in ("quote", "condition_quote", "period_quote"):
-            if phrase := quota.get(field):
+            if (phrase := quota.get(field)) and not isinstance(phrase, _EvidenceText):
                 key = (scope, phrase)
                 if key not in fragments:
                     fragments[key] = _EvidenceText(phrase, f"{row['id']}-quota-{number}-{field}")

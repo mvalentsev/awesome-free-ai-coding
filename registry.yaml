@@ -26,18 +26,13 @@ entries:
     quote: Credits purchased (all time) Requests per minute Requests per day
     read: table
     table:
-      headers:
+      headers: &openrouter-free-table-1-headers
       - Credits purchased (all time)
-      - Requests per minute
-      - Requests per day
-      column: Requests per day
+      - &openrouter-free-table-1-2 Requests per minute
+      - &openrouter-free-table-1-3 Requests per day
+      column: *openrouter-free-table-1-3
       rows:
-      - Less than 10
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
+      - &openrouter-free-table-1-cell-1 Less than 10
   - amount: 20.0
     unit: requests
     period: minute
@@ -46,19 +41,11 @@ entries:
     quote: Credits purchased (all time) Requests per minute Requests per day
     read: table
     table:
-      headers:
-      - Credits purchased (all time)
-      - Requests per minute
-      - Requests per day
-      column: Requests per minute
+      headers: *openrouter-free-table-1-headers
+      column: *openrouter-free-table-1-2
       rows:
-      - Less than 10
-      - At least 10
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
+      - *openrouter-free-table-1-cell-1
+      - &openrouter-free-table-2-cell-2 At least 10
   - amount: 1000.0
     unit: requests
     period: day
@@ -70,18 +57,10 @@ entries:
     quote: Credits purchased (all time) Requests per minute Requests per day
     read: table
     table:
-      headers:
-      - Credits purchased (all time)
-      - Requests per minute
-      - Requests per day
-      column: Requests per day
+      headers: *openrouter-free-table-1-headers
+      column: *openrouter-free-table-1-3
       rows:
-      - At least 10
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
+      - *openrouter-free-table-2-cell-2
   free_part: models
   models:
   - family: nemotron-3-ultra
@@ -304,22 +283,19 @@ entries:
     quote: Free Plan Limits
     read: table
     table:
-      headers:
+      headers: &groq-free-table-1-headers
       - MODEL ID
-      - RPM
-      - RPD
-      - TPM
-      - TPD
+      - &groq-free-table-1-2 RPM
+      - &groq-free-table-1-3 RPD
+      - &groq-free-table-1-4 TPM
+      - &groq-free-table-1-5 TPD
       - ASH
       - ASD
-      column: RPM
+      column: *groq-free-table-1-2
       rows:
       - &groq-free-model-1 openai/gpt-oss-120b
       - &groq-free-model-2 openai/gpt-oss-20b
       - &groq-free-model-3 qwen/qwen3.8-27b
-      row_column: 0
-      where: {}
-      cell_part: ''
       active_tab: Free Plan Limits
       active_class: bg-black
     model_ids:
@@ -335,22 +311,12 @@ entries:
     quote: Free Plan Limits
     read: table
     table:
-      headers:
-      - MODEL ID
-      - RPM
-      - RPD
-      - TPM
-      - TPD
-      - ASH
-      - ASD
-      column: RPD
+      headers: *groq-free-table-1-headers
+      column: *groq-free-table-1-3
       rows:
       - *groq-free-model-1
       - *groq-free-model-2
       - *groq-free-model-3
-      row_column: 0
-      where: {}
-      cell_part: ''
       active_tab: Free Plan Limits
       active_class: bg-black
     model_ids:
@@ -366,22 +332,12 @@ entries:
     quote: Free Plan Limits
     read: table
     table:
-      headers:
-      - MODEL ID
-      - RPM
-      - RPD
-      - TPM
-      - TPD
-      - ASH
-      - ASD
-      column: TPM
+      headers: *groq-free-table-1-headers
+      column: *groq-free-table-1-4
       rows:
       - *groq-free-model-1
       - *groq-free-model-2
       - *groq-free-model-3
-      row_column: 0
-      where: {}
-      cell_part: ''
       active_tab: Free Plan Limits
       active_class: bg-black
     model_ids:
@@ -397,22 +353,12 @@ entries:
     quote: Free Plan Limits
     read: table
     table:
-      headers:
-      - MODEL ID
-      - RPM
-      - RPD
-      - TPM
-      - TPD
-      - ASH
-      - ASD
-      column: TPD
+      headers: *groq-free-table-1-headers
+      column: *groq-free-table-1-5
       rows:
       - *groq-free-model-1
       - *groq-free-model-2
       - *groq-free-model-3
-      row_column: 0
-      where: {}
-      cell_part: ''
       active_tab: Free Plan Limits
       active_class: bg-black
     model_ids:
@@ -1212,19 +1158,14 @@ entries:
     quote: Daily tasks (rolling 24 hours)
     read: table
     table:
-      headers:
+      headers: &google-jules-table-1-headers
       - Plan
-      - Jules
+      - &google-jules-table-1-2 Jules
       - Jules in Pro
       - Jules in Ultra
-      column: Jules
+      column: *google-jules-table-1-2
       rows:
       - Daily Tasks (rolling 24 hours)
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-10-06'
   - amount: 3.0
     unit: tasks
@@ -1233,19 +1174,10 @@ entries:
     quote: Concurrent tasks
     read: table
     table:
-      headers:
-      - Plan
-      - Jules
-      - Jules in Pro
-      - Jules in Ultra
-      column: Jules
+      headers: *google-jules-table-1-headers
+      column: *google-jules-table-1-2
       rows:
       - Concurrent Tasks
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-10-06'
   free_part: models
   models:
@@ -2221,14 +2153,14 @@ entries:
     period: minute
     scope: key-model
     label: Trial Chat models
-    quote: Trial rate limit
+    quote: &cohere-table-2-2 Trial rate limit
     read: table
     table:
-      headers:
+      headers: &cohere-table-2-headers
       - Model
-      - Trial rate limit
-      - Production and evaluation rate limit
-      column: Trial rate limit
+      - *cohere-table-2-2
+      - &cohere-table-2-3 Production and evaluation rate limit
+      column: *cohere-table-2-2
       rows:
       - Command A+
       - Command A Reasoning
@@ -2238,33 +2170,22 @@ entries:
       - Command R+
       - Command R
       - Command R7B
-      - North Mini Code
-      row_column: 0
-      where: {}
+      - &cohere-table-2-cell-9 North Mini Code
       cell_part: 20 req / min
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-12-18'
   - amount_from_quote: true
     unit: requests
     period: minute
     scope: key-model
     label: North Mini Code on production and evaluation keys
-    quote: Production and evaluation rate limit
+    quote: *cohere-table-2-3
     read: table
     table:
-      headers:
-      - Model
-      - Trial rate limit
-      - Production and evaluation rate limit
-      column: Production and evaluation rate limit
+      headers: *cohere-table-2-headers
+      column: *cohere-table-2-3
       rows:
-      - North Mini Code
-      row_column: 0
-      where: {}
+      - *cohere-table-2-cell-9
       cell_part: 500 req / min
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-12-18'
   free_part: models
   models:
@@ -3884,19 +3805,14 @@ entries:
     quote: Limits per minute Free Tier Pay As You Go Tier Enterprise Tier API Requests
     read: table
     table:
-      headers:
+      headers: &inception-labs-table-2-headers
       - ''
-      - Free Tier
+      - &inception-labs-table-2-2 Free Tier
       - Pay As You Go Tier
       - Enterprise Tier
-      column: Free Tier
+      column: *inception-labs-table-2-2
       rows:
       - API Requests
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-11-10'
   - amount: 1000000.0
     unit: input tokens
@@ -3906,19 +3822,10 @@ entries:
     quote: Limits per minute Free Tier Pay As You Go Tier Enterprise Tier API Requests
     read: table
     table:
-      headers:
-      - ''
-      - Free Tier
-      - Pay As You Go Tier
-      - Enterprise Tier
-      column: Free Tier
+      headers: *inception-labs-table-2-headers
+      column: *inception-labs-table-2-2
       rows:
       - Input Tokens
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-11-10'
   - amount: 100000.0
     unit: output tokens
@@ -3928,19 +3835,10 @@ entries:
     quote: Limits per minute Free Tier Pay As You Go Tier Enterprise Tier API Requests
     read: table
     table:
-      headers:
-      - ''
-      - Free Tier
-      - Pay As You Go Tier
-      - Enterprise Tier
-      column: Free Tier
+      headers: *inception-labs-table-2-headers
+      column: *inception-labs-table-2-2
       rows:
       - Output Tokens
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-11-10'
   free_part: sum
   models: []
@@ -4185,18 +4083,13 @@ entries:
     quote: Timeframe Input Tokens Output Tokens 60s
     read: table
     table:
-      headers:
+      headers: &hetzner-inference-table-1-headers
       - Timeframe
-      - Input Tokens
-      - Output Tokens
-      column: Input Tokens
+      - &hetzner-inference-table-1-2 Input Tokens
+      - &hetzner-inference-table-1-3 Output Tokens
+      column: *hetzner-inference-table-1-2
       rows:
-      - 60s
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
+      - &hetzner-inference-table-1-cell-1 60s
     reviewed_on: '2026-10-06'
   - amount: 100000.0
     unit: output tokens
@@ -4206,18 +4099,10 @@ entries:
     quote: Timeframe Input Tokens Output Tokens 60s
     read: table
     table:
-      headers:
-      - Timeframe
-      - Input Tokens
-      - Output Tokens
-      column: Output Tokens
+      headers: *hetzner-inference-table-1-headers
+      column: *hetzner-inference-table-1-3
       rows:
-      - 60s
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
+      - *hetzner-inference-table-1-cell-1
     reviewed_on: '2026-10-06'
   - amount: 10.0
     unit: requests
@@ -4229,15 +4114,10 @@ entries:
     table:
       headers:
       - Timeframe
-      - Requests
-      column: Requests
+      - &hetzner-inference-table-3-2 Requests
+      column: *hetzner-inference-table-3-2
       rows:
       - 60s
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-10-06'
   free_part: models
   models:
@@ -5584,46 +5464,33 @@ entries:
     reset: Plan Credits (Base and Bonus) reset at the start of each plan cycle and
       do not roll over.
     source: *codebuddy-source-4
-    quote: Base Credits per month
+    quote: &codebuddy-table-1-cell-1 Base Credits per month
     read: table
     table:
-      headers:
+      headers: &codebuddy-table-1-headers
       - Plan
-      - Free
+      - &codebuddy-table-1-2 Free
       - Pro
       - Pro+
       - Ultra
-      column: Free
+      column: *codebuddy-table-1-2
       rows:
-      - Base Credits per month
-      row_column: 0
-      where: {}
+      - *codebuddy-table-1-cell-1
       cell_part: '100'
-      active_tab: ''
-      active_class: ''
   - amount_from_quote: true
     unit: credits
     period: day
     scope: account
     label: Desktop check-in
     source: *codebuddy-source-4
-    quote: Daily check-in
+    quote: &codebuddy-table-2-cell-2 Daily check-in
     read: table
     table:
-      headers:
-      - Plan
-      - Free
-      - Pro
-      - Pro+
-      - Ultra
-      column: Free
+      headers: *codebuddy-table-1-headers
+      column: *codebuddy-table-1-2
       rows:
-      - Daily check-in
-      row_column: 0
-      where: {}
+      - *codebuddy-table-2-cell-2
       cell_part: 25 Credits / day
-      active_tab: ''
-      active_class: ''
   - amount_from_quote: true
     unit: credits
     period: one-time
@@ -5771,18 +5638,13 @@ entries:
     quote: Model Requests per Second Requests per Minute
     read: table
     table:
-      headers:
+      headers: &opentyphoon-table-1-headers
       - Model
-      - Requests per Second
-      - Requests per Minute
-      column: Requests per Second
+      - &opentyphoon-table-1-2 Requests per Second
+      - &opentyphoon-table-1-3 Requests per Minute
+      column: *opentyphoon-table-1-2
       rows:
       - &opentyphoon-model-1 typhoon-v2.5-30b-a3b-instruct
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
     model_ids:
     - *opentyphoon-model-1
     reviewed_on: '2026-10-06'
@@ -5794,18 +5656,10 @@ entries:
     quote: Model Requests per Second Requests per Minute
     read: table
     table:
-      headers:
-      - Model
-      - Requests per Second
-      - Requests per Minute
-      column: Requests per Minute
+      headers: *opentyphoon-table-1-headers
+      column: *opentyphoon-table-1-3
       rows:
       - *opentyphoon-model-1
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
     model_ids:
     - *opentyphoon-model-1
     reviewed_on: '2026-10-06'
@@ -7005,19 +6859,15 @@ entries:
     period_quote: 10/min
     read: table
     table:
-      headers:
+      headers: &vlm-run-gateway-table-1-headers
       - Tier
       - How it is identified
-      - Rate limit
+      - &vlm-run-gateway-table-1-3 Rate limit
       - Bucket key
-      column: Rate limit
+      column: *vlm-run-gateway-table-1-3
       rows:
-      - Anonymous
-      row_column: 0
-      where: {}
+      - &vlm-run-gateway-table-1-cell-1 Anonymous
       cell_part: 10/min
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-10-06'
   - amount: 30.0
     unit: requests
@@ -7029,19 +6879,11 @@ entries:
     period_quote: 30/hr
     read: table
     table:
-      headers:
-      - Tier
-      - How it is identified
-      - Rate limit
-      - Bucket key
-      column: Rate limit
+      headers: *vlm-run-gateway-table-1-headers
+      column: *vlm-run-gateway-table-1-3
       rows:
-      - Anonymous
-      row_column: 0
-      where: {}
+      - *vlm-run-gateway-table-1-cell-1
       cell_part: 30/hr
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-10-06'
   - amount: 100.0
     unit: requests
@@ -7053,19 +6895,11 @@ entries:
     period_quote: 100/day
     read: table
     table:
-      headers:
-      - Tier
-      - How it is identified
-      - Rate limit
-      - Bucket key
-      column: Rate limit
+      headers: *vlm-run-gateway-table-1-headers
+      column: *vlm-run-gateway-table-1-3
       rows:
-      - Anonymous
-      row_column: 0
-      where: {}
+      - *vlm-run-gateway-table-1-cell-1
       cell_part: 100/day
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-10-06'
   - amount_from_quote: true
     unit: USD
@@ -8917,22 +8751,18 @@ entries:
     period: minute
     scope: project-model
     label: Stable Gemini models
-    quote: Maximum requests per minute
+    quote: &vertex-ai-express-table-2-3 Maximum requests per minute
     read: table
     table:
       headers:
       - Model category
       - Available models
-      - Maximum requests per minute
-      column: Maximum requests per minute
+      - *vertex-ai-express-table-2-3
+      column: *vertex-ai-express-table-2-3
       rows:
       - &vertex-ai-express-model-3 gemini-2.5-pro
       - &vertex-ai-express-model-4 gemini-2.5-flash
       row_column: 1
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
     model_ids:
     - *vertex-ai-express-model-3
     - *vertex-ai-express-model-4
@@ -9108,17 +8938,12 @@ entries:
     quote: 15 credits per rolling 5-hour window, up to 100 each month.
     read: table
     table:
-      headers:
+      headers: &autohand-code-table-1-headers
       - Limit
-      - Value
-      column: Value
+      - &autohand-code-table-1-2 Value
+      column: *autohand-code-table-1-2
       rows:
       - Credits / rolling 5 hours
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-11-06'
   - amount: 100.0
     unit: credits
@@ -9127,74 +8952,46 @@ entries:
     quote: Free includes 100 credits per month, subject to its shorter-window limits.
     read: table
     table:
-      headers:
-      - Limit
-      - Value
-      column: Value
+      headers: *autohand-code-table-1-headers
+      column: *autohand-code-table-1-2
       rows:
       - Long-window credits
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-11-06'
   - amount: 10.0
     unit: requests
     period: minute
     scope: account
-    quote: Requests / minute
+    quote: &autohand-code-table-3-cell-3 Requests / minute
     read: table
     table:
-      headers:
-      - Limit
-      - Value
-      column: Value
+      headers: *autohand-code-table-1-headers
+      column: *autohand-code-table-1-2
       rows:
-      - Requests / minute
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
+      - *autohand-code-table-3-cell-3
     reviewed_on: '2026-11-06'
   - amount: 500000.0
     unit: input tokens
     period: minute
     scope: account
-    quote: Input tokens / minute
+    quote: &autohand-code-table-4-cell-4 Input tokens / minute
     read: table
     table:
-      headers:
-      - Limit
-      - Value
-      column: Value
+      headers: *autohand-code-table-1-headers
+      column: *autohand-code-table-1-2
       rows:
-      - Input tokens / minute
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
+      - *autohand-code-table-4-cell-4
     reviewed_on: '2026-11-06'
   - amount: 40000.0
     unit: output tokens
     period: minute
     scope: account
-    quote: Output tokens / minute
+    quote: &autohand-code-table-5-cell-5 Output tokens / minute
     read: table
     table:
-      headers:
-      - Limit
-      - Value
-      column: Value
+      headers: *autohand-code-table-1-headers
+      column: *autohand-code-table-1-2
       rows:
-      - Output tokens / minute
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
+      - *autohand-code-table-5-cell-5
     reviewed_on: '2026-11-06'
   free_part: models
   models:
@@ -9559,15 +9356,11 @@ entries:
     table:
       headers:
       - Tier
-      - Requests Per Minute
-      column: Requests Per Minute
+      - &aion-labs-table-1-2 Requests Per Minute
+      column: *aion-labs-table-1-2
       rows:
       - Free
-      row_column: 0
-      where: {}
       cell_part: '15'
-      active_tab: ''
-      active_class: ''
   - amount_from_quote: true
     unit: tokens
     period: minute
@@ -9576,18 +9369,14 @@ entries:
     quote: Tier Tokens Per Minute Daily Token Limit
     read: table
     table:
-      headers:
+      headers: &aion-labs-table-2-headers
       - Tier
-      - Tokens Per Minute
-      - Daily Token Limit
-      column: Tokens Per Minute
+      - &aion-labs-table-2-2 Tokens Per Minute
+      - &aion-labs-table-2-3 Daily Token Limit
+      column: *aion-labs-table-2-2
       rows:
-      - Free
-      row_column: 0
-      where: {}
+      - &aion-labs-table-2-cell-1 Free
       cell_part: 20,000
-      active_tab: ''
-      active_class: ''
   - amount_from_quote: true
     unit: tokens
     period: day
@@ -9596,18 +9385,11 @@ entries:
     quote: Tier Tokens Per Minute Daily Token Limit
     read: table
     table:
-      headers:
-      - Tier
-      - Tokens Per Minute
-      - Daily Token Limit
-      column: Daily Token Limit
+      headers: *aion-labs-table-2-headers
+      column: *aion-labs-table-2-3
       rows:
-      - Free
-      row_column: 0
-      where: {}
+      - *aion-labs-table-2-cell-1
       cell_part: 20,000
-      active_tab: ''
-      active_class: ''
   free_part: sum
   models: []
   api:
@@ -10144,21 +9926,16 @@ entries:
       per developer, per hour, as rolling allowances rather than one-time quotas.
     read: table
     table:
-      headers:
+      headers: &coderabbit-table-1-headers
       - Plan
       - PR
-      - IDE
-      - CLI
+      - &coderabbit-table-1-3 IDE
+      - &coderabbit-table-1-4 CLI
       - Files/review
       - Chat
-      column: CLI
+      column: *coderabbit-table-1-4
       rows:
-      - Free
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
+      - &coderabbit-table-1-cell-1 Free
     reviewed_on: '2026-11-10'
   - amount: 3.0
     unit: reviews
@@ -10171,21 +9948,10 @@ entries:
       per developer, per hour, as rolling allowances rather than one-time quotas.
     read: table
     table:
-      headers:
-      - Plan
-      - PR
-      - IDE
-      - CLI
-      - Files/review
-      - Chat
-      column: IDE
+      headers: *coderabbit-table-1-headers
+      column: *coderabbit-table-1-3
       rows:
-      - Free
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
+      - *coderabbit-table-1-cell-1
     reviewed_on: '2026-11-10'
   free_part: unnamed
   models: []
@@ -11706,15 +11472,10 @@ entries:
     table:
       headers:
       - Account state
-      - Successful requests per minute
-      column: Successful requests per minute
+      - &beatapi-table-2-2 Successful requests per minute
+      column: *beatapi-table-2-2
       rows:
       - After any top-up
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
   free_part: models
   models:
   - family: glm-5.3-flash
@@ -11962,18 +11723,13 @@ entries:
       per day 3
     read: table
     table:
-      headers:
+      headers: &logfare-table-2-headers
       - Scope
       - Request budget
-      - Concurrent requests
-      column: Concurrent requests
+      - &logfare-table-2-3 Concurrent requests
+      column: *logfare-table-2-3
       rows:
       - Regular account
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-11-24'
   - amount_from_quote: true
     unit: requests
@@ -11993,18 +11749,10 @@ entries:
       per day 6
     read: table
     table:
-      headers:
-      - Scope
-      - Request budget
-      - Concurrent requests
-      column: Concurrent requests
+      headers: *logfare-table-2-headers
+      column: *logfare-table-2-3
       rows:
       - Premium account
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-11-24'
   - amount_from_quote: true
     unit: requests
@@ -12024,18 +11772,10 @@ entries:
       per day 12
     read: table
     table:
-      headers:
-      - Scope
-      - Request budget
-      - Concurrent requests
-      column: Concurrent requests
+      headers: *logfare-table-2-headers
+      column: *logfare-table-2-3
       rows:
       - Pro account
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-11-24'
   - amount_from_quote: true
     unit: requests
@@ -12055,18 +11795,10 @@ entries:
       day 1
     read: table
     table:
-      headers:
-      - Scope
-      - Request budget
-      - Concurrent requests
-      column: Concurrent requests
+      headers: *logfare-table-2-headers
+      column: *logfare-table-2-3
       rows:
       - New account
-      row_column: 0
-      where: {}
-      cell_part: ''
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-11-24'
   - amount_from_quote: true
     unit: requests
@@ -12241,24 +11973,21 @@ entries:
     scope: account
     label: Typical gateway limit
     condition: typical; current limits are returned in response headers
-    condition_quote: Typical value
+    condition_quote: &amd-token-factory-table-2-3 Typical value
     source: *amd-token-factory-source-1
-    quote: Requests per minute
+    quote: &amd-token-factory-table-2-cell-1 Requests per minute
     read: table
     table:
-      headers:
+      headers: &amd-token-factory-table-2-headers
       - Limit
-      - Scope
-      - Typical value
-      column: Typical value
+      - &amd-token-factory-table-2-2 Scope
+      - *amd-token-factory-table-2-3
+      column: *amd-token-factory-table-2-3
       rows:
-      - Requests per minute
-      row_column: 0
+      - *amd-token-factory-table-2-cell-1
       where:
-        Scope: Per account
+        *amd-token-factory-table-2-2: Per account
       cell_part: 20, on a 60-second sliding window
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-12-15'
   - amount_from_quote: true
     unit: requests
@@ -12266,24 +11995,18 @@ entries:
     scope: key
     label: Typical platform limit
     condition: typical; current limits are returned in response headers
-    condition_quote: Typical value
+    condition_quote: *amd-token-factory-table-2-3
     source: *amd-token-factory-source-1
-    quote: Requests per minute
+    quote: *amd-token-factory-table-2-cell-1
     read: table
     table:
-      headers:
-      - Limit
-      - Scope
-      - Typical value
-      column: Typical value
+      headers: *amd-token-factory-table-2-headers
+      column: *amd-token-factory-table-2-3
       rows:
-      - Requests per minute
-      row_column: 0
+      - *amd-token-factory-table-2-cell-1
       where:
-        Scope: Per API key
+        *amd-token-factory-table-2-2: &amd-token-factory-table-3-cell-3 Per API key
       cell_part: '30'
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-12-15'
   - amount_from_quote: true
     unit: requests
@@ -12291,24 +12014,18 @@ entries:
     scope: key
     label: Typical platform limit
     condition: typical; current limits are returned in response headers
-    condition_quote: Typical value
+    condition_quote: *amd-token-factory-table-2-3
     source: *amd-token-factory-source-1
-    quote: Concurrent requests
+    quote: &amd-token-factory-table-4-cell-4 Concurrent requests
     read: table
     table:
-      headers:
-      - Limit
-      - Scope
-      - Typical value
-      column: Typical value
+      headers: *amd-token-factory-table-2-headers
+      column: *amd-token-factory-table-2-3
       rows:
-      - Concurrent requests
-      row_column: 0
+      - *amd-token-factory-table-4-cell-4
       where:
-        Scope: Per API key
+        *amd-token-factory-table-2-2: *amd-token-factory-table-3-cell-3
       cell_part: '8'
-      active_tab: ''
-      active_class: ''
     reviewed_on: '2026-12-15'
   free_part: models
   models:

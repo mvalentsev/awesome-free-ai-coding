@@ -354,6 +354,12 @@ Edit the ID once in `model_ids` to correct a spelling across those references.
 When the provider replaces a model, review its identity, prices, limits and
 first observation before reusing any conditions. The column selectors in
 `model_prices` and `model_plan` share their table headers.
+Quota tables on the same direct source and tab share an identical ordered
+header list. Edit the header once to rename its column and filter keys.
+Repeated row and filter values share a reference within their column.
+An exact quote of the selected column or row follows that label. Keep a
+longer vendor passage intact. To split a table, give it its own headers
+and selectors before changing them. Review each amount and date separately.
 Identical API or client model access records with an explicit source share
 a YAML anchor within a lane. Active and ignored models stay separate.
 If a provider extends just one model or changes its deposit, replace that

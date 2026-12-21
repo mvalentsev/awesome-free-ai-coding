@@ -503,11 +503,13 @@ def _shared_quota_quote(root: Path) -> tuple[str, ...]:
     row = {"id": "sample", "source_urls": [], "api": {"model_ids": [mid]},
            "probe": {"type": "page-keywords", "keywords": [quote]},
            "quotas": [{"quote": quote, "value_phrase": quote}, {"quote": quote},
-                      {"model_ids": [mid], "table": {"rows": [mid]}}]}
+                      *[{"model_ids": [mid], "read": "table", "quote": column,
+                         "table": {"headers": ["Model", "RPM", "RPD"],
+                                   "column": column, "rows": [mid]}} for column in ("RPM", "RPD")]]}
     _link_evidence(row)
     text = yaml.dump(row, Dumper=_RegistryDumper, sort_keys=False)
-    if text.count(quote) == text.count(mid) == 1 and yaml.safe_load(text) == row:
-        return ("value_phrase", "quote", "probe.keywords", "model_ids", "api.model_ids")
+    if all(text.count(x) == 1 for x in (quote, mid, "Model", "RPM", "RPD")) and yaml.safe_load(text) == row:
+        return ("value_phrase", "quote", "probe.keywords", "model_ids", "api.model_ids", "header list")
     return ()
 
 
@@ -833,7 +835,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           "models.save_registry, _link_evidence and the provider isolation test"),
     Claim("CONTRIBUTING.md", r"links an identical `(value_phrase)` to its `(quote)` with a YAML"
           r"[^#]*?identical entry in `(probe\.keywords)`\. Quota `(model_ids)` refer to matching\s+"
-          r"active IDs in `(api\.model_ids)`",
+          r"active IDs in `(api\.model_ids)`[^#]*?same direct source and tab share an identical ordered\s+(header list)",
           _shared_quota_quote, "models._link_evidence and the quota source isolation test"),
     Claim("CONTRIBUTING.md", r'Use `(api\.base_url/models)` for a standard catalog', _standard_catalog,
           "models.Entry and the catalog round trip in tests/test_models.py"),
