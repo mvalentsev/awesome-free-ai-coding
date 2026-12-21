@@ -10429,8 +10429,9 @@ entries:
     period: day
     scope: unspecified
     label: Free plan
-    quote: Free daily usage on DeepSeek V4.1 Flash. Resets every day.
-    reviewed_on: '2026-12-18'
+    quote: &zro-quota-1-quote Free daily usage on DeepSeek V4.1 Flash, with 256K tokens
+      of context. Resets every day.
+    reviewed_on: '2026-12-21'
   free_part: models
   models:
   - family: deepseek-v4.1-flash-0910
@@ -10466,8 +10467,7 @@ entries:
     type: page-keywords
     endpoint: https://zro.moonmath.ai/pricing
     keywords:
-    - Free daily usage on DeepSeek V4.1 Flash.
-    - Resets every day.
+    - *zro-quota-1-quote
     - OpenAI-compatible API
     - Requests using the daily allowance may be retained.
     free_marker: ''

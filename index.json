@@ -17246,8 +17246,8 @@
           "scope": "unspecified",
           "label": "Free plan",
           "source": "https://zro.moonmath.ai/pricing",
-          "quote": "Free daily usage on DeepSeek V4.1 Flash. Resets every day.",
-          "reviewed_on": "2026-12-18",
+          "quote": "Free daily usage on DeepSeek V4.1 Flash, with 256K tokens of context. Resets every day.",
+          "reviewed_on": "2026-12-21",
           "amount": null
         }
       ],
@@ -17293,8 +17293,7 @@
         "type": "page-keywords",
         "endpoint": "https://zro.moonmath.ai/pricing",
         "keywords": [
-          "Free daily usage on DeepSeek V4.1 Flash.",
-          "Resets every day.",
+          "Free daily usage on DeepSeek V4.1 Flash, with 256K tokens of context. Resets every day.",
           "OpenAI-compatible API",
           "Requests using the daily allowance may be retained."
         ],

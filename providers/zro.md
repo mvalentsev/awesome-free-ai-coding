@@ -53,7 +53,7 @@ curl -s https://zro.moonmath.ai/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://zro.moonmath.ai/pricing>, anchored on `Free daily usage on DeepSeek V4.1 Flash.`, `Resets every day.`, `OpenAI-compatible API`, `Requests using the daily allowance may be retained.`; model names checked in <https://zro.moonmath.ai/docs/models/deepseek-v4.1-flash>
+- Probe: the page at <https://zro.moonmath.ai/pricing>, anchored on `Free daily usage on DeepSeek V4.1 Flash, with 256K tokens of context. Resets every day.`, `OpenAI-compatible API`, `Requests using the daily allowance may be retained.`; model names checked in <https://zro.moonmath.ai/docs/models/deepseek-v4.1-flash>
 - Source: <https://zro.moonmath.ai/docs/models>
 - Source: <https://zro.moonmath.ai/docs/models/retired>
 - Source: <https://zro.moonmath.ai/docs/quickstart>
