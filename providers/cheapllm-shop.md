@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'cheapllm.shop free tier: limits, free models, verified 2026-12-14'
+title: 'cheapllm.shop free tier: limits, free models, verified 2026-12-21'
 description: Model API with free Chat Completions and Messages for personal use. Register by email and create an API key. Free requests need no credit. Do not resell or proxy free access. The operator retains request metadata and signed-in chat history.
 permalink: /providers/cheapllm-shop/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-21
 crumb: cheapllm.shop
 ---
 
@@ -11,7 +11,7 @@ crumb: cheapllm.shop
 
 # cheapllm.shop free tier
 
-🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-14; the probe since has not found that evidence, and 3 misses in a row archive the row · [cheapllm.shop](https://cheapllm.shop) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-21 · [cheapllm.shop](https://cheapllm.shop) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

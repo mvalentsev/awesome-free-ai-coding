@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'VLM Run Gateway free tier: limits, free models, verified 2026-12-17'
+title: 'VLM Run Gateway free tier: limits, free models, verified 2026-12-21'
 description: 'OpenAI-compatible gateway with anonymous text and image chat in beta. Free models: qwen3.5-0.8b. Anonymous access is for evaluation. Callers behind the same NAT or proxy share the request and spending limits. The spending window starts with the first charge. The request that crosses the cap…'
 permalink: /providers/vlm-run-gateway/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-21
 crumb: VLM Run Gateway
 ---
 
@@ -11,7 +11,7 @@ crumb: VLM Run Gateway
 
 # VLM Run Gateway free tier
 
-🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-17 · [vlm.run](https://vlm.run) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-21 · [vlm.run](https://vlm.run) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

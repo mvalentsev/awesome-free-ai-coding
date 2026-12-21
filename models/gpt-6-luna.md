@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'gpt-6-luna free: 2 providers, limits and ids, provider probes 2026-12-17'
+title: 'gpt-6-luna free: 2 providers, limits and ids, provider probes 2026-12-21'
 description: gpt-6-luna is served free by Codex (ChatGPT Free) and TheGitAI. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gpt-6-luna/
 last_modified_at: 2026-12-21
@@ -11,7 +11,7 @@ crumb: gpt-6-luna
 
 # Where gpt-6-luna is free
 
-**2 rows on the list serve `gpt-6-luna` free:** Codex (ChatGPT Free) and TheGitAI. None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
+**2 rows on the list serve `gpt-6-luna` free:** Codex (ChatGPT Free) and TheGitAI. None asks for a card. The providers' last scheduled probes were on 2026-12-21; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: gpt-6-luna
 
 ### [Codex (ChatGPT Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openai-codex-cli/)
 
-🤖 Coding agents & CLIs · no card · not offered in mainland China, Russia, Hong Kong and 24 more places · last probe 2026-12-17 · listed since 2026-10-21
+🤖 Coding agents & CLIs · no card · not offered in mainland China, Russia, Hong Kong and 24 more places · last probe 2026-12-21 · listed since 2026-10-21
 
 Codex desktop access on a $0 ChatGPT Free plan, subject to rollout
 
@@ -32,7 +32,7 @@ The Free card names GPT-6 Luna. The Plus card explicitly includes web, CLI, IDE 
 
 ### [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/)
 
-🤖 Coding agents & CLIs · no card · provisional since 2026-12-07 · last probe 2026-12-17 · listed since 2026-12-21
+🤖 Coding agents & CLIs · no card · last probe 2026-12-21 · listed since 2026-12-21
 
 Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.
 

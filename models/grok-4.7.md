@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'grok-4.7 free: 2 providers, limits and ids, provider probes 2026-12-17'
+title: 'grok-4.7 free: 2 providers, limits and ids, provider probes 2026-12-21'
 description: grok-4.7 is served free by Grok Build (Free) and TheGitAI. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/grok-4.7/
 last_modified_at: 2026-12-21
@@ -11,7 +11,7 @@ crumb: grok-4.7
 
 # Where grok-4.7 is free
 
-**2 rows on the list serve `grok-4.7` free:** Grok Build (Free) and TheGitAI. None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
+**2 rows on the list serve `grok-4.7` free:** Grok Build (Free) and TheGitAI. None asks for a card. The providers' last scheduled probes were on 2026-12-21; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: grok-4.7
 
 ### [Grok Build (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-17 · listed since 2026-11-03
+🤖 Coding agents & CLIs · no card · last probe 2026-12-21 · listed since 2026-11-03
 
 A free coding plan for the desktop IDE formerly known as Cursor
 
@@ -37,7 +37,7 @@ The X Subscription Free and legacy Hobby include limited Agent, Chat and Tab use
 
 ### [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/)
 
-🤖 Coding agents & CLIs · no card · provisional since 2026-12-07 · last probe 2026-12-17 · listed since 2026-12-21
+🤖 Coding agents & CLIs · no card · last probe 2026-12-21 · listed since 2026-12-21
 
 Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.
 

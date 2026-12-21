@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Liquid Inference (Architect) free tier: limits, free models, verified 2026-12-17'
+title: 'Liquid Inference (Architect) free tier: limits, free models, verified 2026-12-21'
 description: Inference exchange with a daily allowance for models offered at zero price. Create a workspace API key to use it without a balance or card. The daily allowance covers requests to Free models. Provider offers and prices change. Paid requests reserve a price cap and settle the actual usage and fee…
 permalink: /providers/liquid-inference/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-21
 crumb: Liquid Inference (Architect)
 ---
 
@@ -11,7 +11,7 @@ crumb: Liquid Inference (Architect)
 
 # Liquid Inference (Architect) free tier
 
-🧭 Aggregators (one key, many providers) · no card · not offered in mainland China, Russia, Iran and 3 more places · **live** — last verified by a probe on 2026-12-17 · [inference.ai.exchange](https://inference.ai.exchange) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · not offered in mainland China, Russia, Iran and 3 more places · **live** — last verified by a probe on 2026-12-21 · [inference.ai.exchange](https://inference.ai.exchange) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

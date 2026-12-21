@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'deepseek-v4.1-flash-1214 free: 4 providers, limits and ids, provider probes 2026-12-17'
+title: 'deepseek-v4.1-flash-1214 free: 4 providers, limits and ids, provider probes 2026-12-17 or later'
 description: deepseek-v4.1-flash-1214 is served free by opencode, Freebuff, AMD Radeon Cloud Token Factory and WorkBuddy (Tencent). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4.1-flash-1214/
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-21
 crumb: deepseek-v4.1-flash-1214
 ---
 
@@ -11,7 +11,7 @@ crumb: deepseek-v4.1-flash-1214
 
 # Where deepseek-v4.1-flash-1214 is free
 
-**4 rows on the list serve `deepseek-v4.1-flash-1214` free:** opencode, Freebuff, AMD Radeon Cloud Token Factory and WorkBuddy (Tencent). None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week. It measures **strong**: within 25 points of the top of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/deepseek-v4-1-flash).
+**4 rows on the list serve `deepseek-v4.1-flash-1214` free:** opencode, Freebuff, AMD Radeon Cloud Token Factory and WorkBuddy (Tencent). None asks for a card. The providers' last scheduled probes were on 2026-12-17 or later; their offers are rechecked twice a week. It measures **strong**: within 25 points of the top of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/deepseek-v4-1-flash).
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: deepseek-v4.1-flash-1214
 
 ### [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-17 · listed since 2026-12-18
+🤖 Coding agents & CLIs · no card · last probe 2026-12-21 · listed since 2026-12-18
 
 Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK
 
@@ -38,7 +38,7 @@ Use `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA off
 
 ### [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-17 · listed since 2026-12-18
+🤖 Coding agents & CLIs · no card · last probe 2026-12-21 · listed since 2026-12-18
 
 Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.
 
@@ -62,7 +62,7 @@ DeepSeek V4.1 Flash Fast is the default at full access. At limited access the de
 
 ### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-17 · listed since 2026-12-18
+🔌 LLM APIs with free tier · no card · last probe 2026-12-21 · listed since 2026-12-18
 
 Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance
 

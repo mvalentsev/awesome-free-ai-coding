@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Regolo AI free tier: limits, free models, verified 2026-12-17'
+title: 'Regolo AI free tier: limits, free models, verified 2026-12-21'
 description: 'EU (Italian) zero-retention inference; a month of full model access on a daily token allowance, no card. Free models: apertus-70b, gemma-4-31b, glm-5.2, gpt-oss-20b, gpt-oss-120b, mistral-small-4 and 3 more. "Start your 30-day free trial ... No credit card required, no commitment": the trial card…'
 permalink: /providers/regolo/
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-21
 crumb: Regolo AI
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # Regolo AI free tier
 
-🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-17 · [regolo.ai](https://regolo.ai/pricing/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-21 · [regolo.ai](https://regolo.ai/pricing/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

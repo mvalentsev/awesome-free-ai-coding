@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'inkling-2-small free: 2 providers, limits and ids, provider probes 2026-12-17'
+title: 'inkling-2-small free: 2 providers, limits and ids, provider probes 2026-12-21'
 description: inkling-2-small is served free by NVIDIA NIM (build.nvidia.com) and TheGitAI. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/inkling-2-small/
 last_modified_at: 2026-12-21
@@ -11,7 +11,7 @@ crumb: inkling-2-small
 
 # Where inkling-2-small is free
 
-**2 rows on the list serve `inkling-2-small` free:** NVIDIA NIM (build.nvidia.com) and TheGitAI. None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
+**2 rows on the list serve `inkling-2-small` free:** NVIDIA NIM (build.nvidia.com) and TheGitAI. None asks for a card. The providers' last scheduled probes were on 2026-12-21; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: inkling-2-small
 
 ### [NVIDIA NIM (build.nvidia.com)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/)
 
-🔌 LLM APIs with free tier · no card · not offered in Russia, Pakistan, Bangladesh and 11 more places · last probe 2026-12-17 · listed since 2026-12-18
+🔌 LLM APIs with free tier · no card · not offered in Russia, Pakistan, Bangladesh and 11 more places · last probe 2026-12-21 · listed since 2026-12-18
 
 Free endpoints for the models build.nvidia.com marks "Free Endpoint", open-weight models from several labs among them, called with a free NVIDIA Developer Program key at integrate.api.nvidia.com/v1 (OpenAI-compatible)
 
@@ -39,7 +39,7 @@ No card, but an API key requires an NVIDIA Developer Program account and phone v
 
 ### [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/)
 
-🤖 Coding agents & CLIs · no card · provisional since 2026-12-07 · last probe 2026-12-17 · listed since 2026-12-21
+🤖 Coding agents & CLIs · no card · last probe 2026-12-21 · listed since 2026-12-21
 
 Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.
 

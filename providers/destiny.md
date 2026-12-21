@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'Destiny free tier: limits, free models, verified 2026-12-17'
+title: 'Destiny free tier: limits, free models, verified 2026-12-21'
 description: 'Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories. Free models: inkling-2-mini, lfm2-8b-a1b, qwen3.8-27b, qwen4-35b-a3b. Requires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in. Sign in for free to use…'
 permalink: /providers/destiny/
 last_modified_at: 2026-12-21
@@ -12,7 +12,7 @@ model_sort: true
 
 # Destiny free tier
 
-🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-17 · [nandai.org](https://nandai.org/ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-21 · [nandai.org](https://nandai.org/ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

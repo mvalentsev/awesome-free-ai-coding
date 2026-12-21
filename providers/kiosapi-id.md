@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Kiosapi.id free tier: limits, free models, verified 2026-12-17'
+title: 'Kiosapi.id free tier: limits, free models, verified 2026-12-21'
 description: 'Indonesian OpenAI-compatible gateway from PT Mura Teras Kreatif with a daily free allowance on selected open models, independent of its prepaid models. Free models: gemma-4-26b-a4b, glm-4.7-flash, sea-lion-27b. A verified email is required. Free requests do not spend prepaid credit and need no…'
 permalink: /providers/kiosapi-id/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-21
 crumb: Kiosapi.id
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # Kiosapi.id free tier
 
-🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-17 · [kiosapi.id](https://kiosapi.id) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-21 · [kiosapi.id](https://kiosapi.id) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

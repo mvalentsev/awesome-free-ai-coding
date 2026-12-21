@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'CrowLLM (free models) free tier: limits, free models, verified 2026-12-17'
+title: 'CrowLLM (free models) free tier: limits, free models, verified 2026-12-21'
 description: Free OpenAI-compatible Chat Completions with an account API key. The Free account queues requests with a low request ceiling and no burst headroom. The free model cards specify no credit card and no trial timer. Other models in the same account group may be metered.
 permalink: /providers/crowllm/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-21
 crumb: CrowLLM (free models)
 ---
 
@@ -11,7 +11,7 @@ crumb: CrowLLM (free models)
 
 # CrowLLM (free models) free tier
 
-🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-17 · [crowllm.com](https://crowllm.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-21 · [crowllm.com](https://crowllm.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

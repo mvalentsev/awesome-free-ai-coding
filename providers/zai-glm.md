@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Z.ai (Zhipu GLM) free tier: limits, free models, verified 2026-12-17'
+title: 'Z.ai (Zhipu GLM) free tier: limits, free models, verified 2026-12-21'
 description: 'Free text and vision models on the OpenAI-compatible GLM Flash API. Free models: glm-4.5-flash, glm-4.6v-flash, glm-4.7-flash. Input and output are free for the listed models. Free cached storage alone does not cover inference on the flagship models. No numerical usage allowance is published. API…'
 permalink: /providers/zai-glm/
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-21
 crumb: Z.ai (Zhipu GLM)
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # Z.ai (Zhipu GLM) free tier
 
-🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-17 · [z.ai](https://z.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-21 · [z.ai](https://z.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

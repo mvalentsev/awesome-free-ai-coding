@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'beam-1.0 free: 2 providers, limits and ids, provider probes 2026-12-17'
+title: 'beam-1.0 free: 2 providers, limits and ids, provider probes 2026-12-21'
 description: beam-1.0 is served free by Freebuff and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/beam-1.0/
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-21
 crumb: beam-1.0
 ---
 
@@ -11,7 +11,7 @@ crumb: beam-1.0
 
 # Where beam-1.0 is free
 
-**2 rows on the list serve `beam-1.0` free:** Freebuff and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
+**2 rows on the list serve `beam-1.0` free:** Freebuff and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none. The providers' last scheduled probes were on 2026-12-21; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: beam-1.0
 
 ### [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/)
 
-🤖 Coding agents & CLIs · no card · Unmetered offer · last probe 2026-12-17 · listed since 2026-11-28
+🤖 Coding agents & CLIs · no card · Unmetered offer · last probe 2026-12-21 · listed since 2026-11-28
 
 Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.
 
@@ -43,7 +43,7 @@ DeepSeek V4.1 Flash Fast is the default at full access. At limited access the de
 
 ### [Vercel AI Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/)
 
-🧭 Aggregators (one key, many providers) · card required · last probe 2026-12-17 · listed since 2026-10-30
+🧭 Aggregators (one key, many providers) · card required · last probe 2026-12-21 · listed since 2026-10-30
 
 OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes
 

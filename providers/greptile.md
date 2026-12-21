@@ -3,7 +3,7 @@ layout: default
 title: 'Greptile free tier: limits, free models, verified 2026-12-17'
 description: AI pull-request reviews on existing repositories with recurring Starter credits; installed CLI reviews use a separate no-card trial or a paid plan. Starter permits one active developer and unlimited repositories. Its credits do not cover CLI reviews; new CLI organizations receive a separate…
 permalink: /providers/greptile/
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-21
 crumb: Greptile
 ---
 
@@ -11,7 +11,7 @@ crumb: Greptile
 
 # Greptile free tier
 
-🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-17 · [greptile.com](https://www.greptile.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-17; the probe since has not found that evidence, and 3 misses in a row archive the row · [greptile.com](https://www.greptile.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

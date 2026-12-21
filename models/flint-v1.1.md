@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'flint-v1.1 free: 4 providers, limits and ids, provider probes 2026-12-17'
+title: 'flint-v1.1 free: 4 providers, limits and ids, provider probes 2026-12-21'
 description: flint-v1.1 is served free by OpenRouter (free models), Kilo Code, AIHubMix (free models) and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last…
 permalink: /models/flint-v1.1/
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-21
 crumb: flint-v1.1
 ---
 
@@ -11,7 +11,7 @@ crumb: flint-v1.1
 
 # Where flint-v1.1 is free
 
-**4 rows on the list serve `flint-v1.1` free:** OpenRouter (free models), Kilo Code, AIHubMix (free models) and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
+**4 rows on the list serve `flint-v1.1` free:** OpenRouter (free models), Kilo Code, AIHubMix (free models) and Vercel AI Gateway. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-21; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: flint-v1.1
 
 ### [OpenRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-17 · listed since 2026-12-17
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-21 · listed since 2026-12-17
 
 One API key for a rotating set of :free model variants, open-weight and stealth models among them
 
@@ -43,7 +43,7 @@ OpenRouter's FAQ says its free models "have low rate limits" and "are usually no
 
 ### [Kilo Code](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/)
 
-🤖 Coding agents & CLIs · no card · not offered in Iran, Syria, Cuba and 1 more place · last probe 2026-12-17 · listed since 2026-12-17
+🤖 Coding agents & CLIs · no card · not offered in Iran, Syria, Cuba and 1 more place · last probe 2026-12-21 · listed since 2026-12-17
 
 Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models
 
@@ -58,7 +58,7 @@ The free-model lineup rotates. Auto Free routes over the free models in the cata
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-17 · listed since 2026-12-17
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-21 · listed since 2026-12-17
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
@@ -77,7 +77,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 ### [Vercel AI Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/)
 
-🧭 Aggregators (one key, many providers) · card required · last probe 2026-12-17 · listed since 2026-12-17
+🧭 Aggregators (one key, many providers) · card required · last probe 2026-12-21 · listed since 2026-12-17
 
 OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes
 

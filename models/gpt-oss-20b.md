@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'gpt-oss-20b free: 2 providers, limits and ids, provider probes 2026-12-17'
+title: 'gpt-oss-20b free: 2 providers, limits and ids, provider probes 2026-12-21'
 description: gpt-oss-20b is served free by Groq and Regolo AI. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gpt-oss-20b/
 last_modified_at: 2026-12-21
@@ -11,7 +11,7 @@ crumb: gpt-oss-20b
 
 # Where gpt-oss-20b is free
 
-**2 rows on the list serve `gpt-oss-20b` free:** Groq and Regolo AI. None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
+**2 rows on the list serve `gpt-oss-20b` free:** Groq and Regolo AI. None asks for a card. The providers' last scheduled probes were on 2026-12-21; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: gpt-oss-20b
 
 ### [Groq](https://mvalentsev.github.io/awesome-free-ai-coding/providers/groq-free/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-17 · listed since 2026-09-25
+🔌 LLM APIs with free tier · no card · last probe 2026-12-21 · listed since 2026-09-25
 
 Fast inference against a free plan Groq publishes as a per-model rate table
 
@@ -39,7 +39,7 @@ Fast inference against a free plan Groq publishes as a per-model rate table
 
 ### [Regolo AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/regolo/)
 
-🎁 Trials (no card when possible) · no card · last probe 2026-12-17 · listed since 2026-09-27
+🎁 Trials (no card when possible) · no card · last probe 2026-12-21 · listed since 2026-09-27
 
 EU (Italian) zero-retention inference; a month of full model access on a daily token allowance, no card
 

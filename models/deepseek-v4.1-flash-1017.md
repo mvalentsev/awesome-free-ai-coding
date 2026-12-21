@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'deepseek-v4.1-flash-1017 free: 1 provider, limits and ids, provider probes 2026-12-17'
+title: 'deepseek-v4.1-flash-1017 free: 1 provider, limits and ids, provider probes 2026-12-21'
 description: deepseek-v4.1-flash-1017 is served free by TokenRouter. It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4.1-flash-1017/
-last_modified_at: 2026-12-19
+last_modified_at: 2026-12-21
 crumb: deepseek-v4.1-flash-1017
 ---
 
@@ -11,7 +11,7 @@ crumb: deepseek-v4.1-flash-1017
 
 # Where deepseek-v4.1-flash-1017 is free
 
-**One row on the list serves `deepseek-v4.1-flash-1017` free:** TokenRouter. It asks for no card. The provider's last scheduled probe was on 2026-12-17; its offer is rechecked twice a week.
+**One row on the list serves `deepseek-v4.1-flash-1017` free:** TokenRouter. It asks for no card. The provider's last scheduled probe was on 2026-12-21; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: deepseek-v4.1-flash-1017
 
 ### [TokenRouter](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/)
 
-🧭 Aggregators (one key, many providers) · no card · not offered in Russia, Iran, Belarus and 3 more places · last probe 2026-12-17 · listed since 2026-12-18
+🧭 Aggregators (one key, many providers) · no card · not offered in Russia, Iran, Belarus and 3 more places · last probe 2026-12-21 · listed since 2026-12-18
 
 OpenAI-compatible gateway with zero-priced models in the default group alongside metered models
 

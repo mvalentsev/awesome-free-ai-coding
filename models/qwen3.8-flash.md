@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'qwen3.8-flash free: 2 providers, limits and ids, provider probes 2026-12-17'
+title: 'qwen3.8-flash free: 2 providers, limits and ids, provider probes 2026-12-21'
 description: qwen3.8-flash is served free by Alibaba Cloud Model Studio (DashScope, international) and AMD Radeon Cloud Token Factory. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/qwen3.8-flash/
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-21
 crumb: qwen3.8-flash
 ---
 
@@ -11,7 +11,7 @@ crumb: qwen3.8-flash
 
 # Where qwen3.8-flash is free
 
-**2 rows on the list serve `qwen3.8-flash` free:** Alibaba Cloud Model Studio (DashScope, international) and AMD Radeon Cloud Token Factory. None asks for a card. The providers' last scheduled probes were on 2026-12-17; their offers are rechecked twice a week.
+**2 rows on the list serve `qwen3.8-flash` free:** Alibaba Cloud Model Studio (DashScope, international) and AMD Radeon Cloud Token Factory. None asks for a card. The providers' last scheduled probes were on 2026-12-21; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: qwen3.8-flash
 
 ### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
 
-🔌 LLM APIs with free tier · no card · not offered in mainland China · last probe 2026-12-17 · listed since 2026-09-25
+🔌 LLM APIs with free tier · no card · not offered in mainland China · last probe 2026-12-21 · listed since 2026-09-25
 
 Model-specific token grants in Singapore on an OpenAI-compatible API. Some models retain only previously issued allowances.
 
@@ -41,7 +41,7 @@ Free token grants apply in Singapore (international), independently per model an
 
 ### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-17 · listed since 2026-12-16
+🔌 LLM APIs with free tier · no card · last probe 2026-12-21 · listed since 2026-12-16
 
 Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance
 
