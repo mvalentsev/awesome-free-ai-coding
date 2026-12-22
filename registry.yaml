@@ -720,12 +720,12 @@ entries:
       quote: It does not generate text, write code, or hold a conversation.
       reviewed_on: '2026-12-22'
     - name: Iceman Free
-      source: https://opencode.ai/v2/docs/console/models/
+      source: *opencode-source-1
       quote: Iceman Free is a stealth model that's free on OpenCode for a limited
         time.
       reviewed_on: '2026-12-22'
     - name: Tidepool Alpha Free
-      source: https://opencode.ai/v2/docs/console/models/
+      source: *opencode-source-1
       quote: Tidepool Alpha Free is a stealth model that's free on OpenCode for a
         limited time.
       reviewed_on: '2026-12-22'
@@ -11707,7 +11707,6 @@ entries:
     label: Regular account
     quote: Regular account 20 requests per minute 500 requests per hour 2,500 requests
       per day 3
-    value_phrase: 2,500 requests per day
     reviewed_on: '2026-11-24'
   - amount: 3.0
     unit: requests
@@ -11733,7 +11732,6 @@ entries:
     label: Premium account
     quote: Premium account 40 requests per minute 1,000 requests per hour 5,000 requests
       per day 6
-    value_phrase: 5,000 requests per day
     reviewed_on: '2026-11-24'
   - amount: 6.0
     unit: requests
@@ -11756,7 +11754,6 @@ entries:
     label: Pro account
     quote: Pro account 80 requests per minute 2,000 requests per hour 10,000 requests
       per day 12
-    value_phrase: 10,000 requests per day
     reviewed_on: '2026-11-24'
   - amount: 12.0
     unit: requests
@@ -11779,7 +11776,6 @@ entries:
     label: New account
     quote: New account 10 requests per minute 200 requests per hour 500 requests per
       day 1
-    value_phrase: 500 requests per day
     reviewed_on: '2026-11-24'
   - amount: 1.0
     unit: requests
@@ -11807,7 +11803,6 @@ entries:
       instead, and your requests don't use up the network's count for that window.
     quote: Shared network / IP 320 requests per minute 8,000 requests per hour 40,000
       requests per day
-    value_phrase: 40,000 requests per day
     reviewed_on: '2026-11-17'
   free_part: models
   models:

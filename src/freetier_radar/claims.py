@@ -486,7 +486,8 @@ def _shared_source(root: Path) -> tuple[str, ...]:
     from .models import _RegistryDumper, _link_evidence
     url = "https://example.org/policy"
     other = "https://example.org/terms"
-    row = {"id": "sample", "url": url, "source_urls": [url], "probe": {"endpoint": url},
+    row = {"id": "sample", "url": url, "source_urls": [url],
+           "probe": {"endpoint": url, "model_exclusions": [{"source": url}]},
            "api": {"model_ids": ["one"], "model_access": {"one": {"source": url}}},
            "page_catalog": {"source": url, "budgets": [{"amount_source": url}]},
            "quotas": [{"source": url}], "access": {"source": url},
@@ -522,13 +523,15 @@ def _request_tier(root: Path) -> tuple[str, ...]:
     return ()
 
 
-def _paired_rates(root: Path) -> tuple[str, ...]:
-    examples = ("N requests/minute and M requests/hour", "N requests a minute, M a day")
-    for example, longer in zip(examples, ("hour", "day")):
-        quote = example.replace("N", "12").replace("M", "350")
+def _request_rates(root: Path) -> tuple[str, ...]:
+    examples = ("N requests/minute and M requests/hour", "N requests a minute, M a day",
+                "N requests per minute M requests per hour D requests per day")
+    periods = (("minute", "hour"), ("minute", "day"), ("minute", "hour", "day"))
+    for example, selected in zip(examples, periods, strict=True):
+        quote = example.replace("N", "12").replace("M", "350").replace("D", "2,500")
         rates = [UsageQuota(source="https://example.org/limits", quote=quote, period=p, unit="requests",
-                            scope="account", amount_from_quote=True) for p in ("minute", longer)]
-        if [q.amount for q in rates] != [12, 350]:
+                            scope="account", amount_from_quote=True) for p in selected]
+        if [q.amount for q in rates] != [12, 350, 2500][:len(selected)]:
             return ()
     return ("value_phrase", *examples)
 
@@ -842,9 +845,9 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           "models.quoted_time_deadline, bars.arrivals and the expiry and renewal tests"),
     Claim("CONTRIBUTING.md", r"selects `(rpm)` for minute quotas and `(rpd)` for day quotas\. Any number in the\s+condition must match `(min_paid_usd)`",
           _request_tier, "quotas.UsageQuota.request_tier and payment threshold controls in tests/test_quotas.py"),
-    Claim("CONTRIBUTING.md", r"The writer derives `(value_phrase)` from the period\s+for `([^`]+)` and `([^`]+)`\.",
-          _paired_rates, "quotas.UsageQuota.paired_rate and period isolation tests in tests/test_quotas.py"),
-    Claim("CONTRIBUTING.md", r"Keep each shared evidence URL in `(source_urls)`", _shared_source,
+    Claim("CONTRIBUTING.md", r"The writer derives `(value_phrase)` from the period\s+for `([^`]+)`, `([^`]+)`\s+and `([^`]+)`\.",
+          _request_rates, "quotas.UsageQuota.request_rate and period isolation tests in tests/test_quotas.py"),
+    Claim("CONTRIBUTING.md", r"Keep each shared evidence URL in `(source_urls)`\.[^#]*?output budgets and model exclusions", _shared_source,
           "models.save_registry, _link_evidence and the provider isolation test"),
     Claim("CONTRIBUTING.md", r"links an identical `(value_phrase)` to its `(quote)` with a YAML"
           r"[^#]*?identical entry in `(probe\.keywords)`\. Quota `(model_ids)` refer to matching\s+"

@@ -3287,7 +3287,7 @@ def _row_payload(e: Entry) -> dict:
             del quota_payload["amount"]
             if quota.request_tier():
                 del quota_payload["condition_quote"], quota_payload["value_phrase"]
-            elif quota.paired_rate():
+            elif quota.request_rate():
                 del quota_payload["value_phrase"]
         if quota.window_from_quote:
             quota_payload.pop("window", None)
@@ -3415,6 +3415,8 @@ def _link_evidence(row: dict) -> None:
 
     for field in ("endpoint", "catalog", "model_name_source"):
         reuse(row["probe"], field)
+    for exclusion in row["probe"].get("model_exclusions", []):
+        reuse(exclusion, "source")
     for fact in (*row.get("quotas", []), row.get("border"), row.get("access"),
                  row.get("remaining_free")):
         reuse(fact, "source")

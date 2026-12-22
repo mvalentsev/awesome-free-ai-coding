@@ -339,9 +339,11 @@ set `amount_from_quote: true` and describe the spending condition. The writer
 selects `rpm` for minute quotas and `rpd` for day quotas. Any number in the
 condition must match `min_paid_usd`. Keep separate fragments for different tiers.
 
-For paired rates on a page, use the same quote for both quotas and set
+For multiple rates on a page, reuse the same quote for each quota and set
 `amount_from_quote: true`. The writer derives `value_phrase` from the period
-for `N requests/minute and M requests/hour` and `N requests a minute, M a day`.
+for `N requests/minute and M requests/hour`, `N requests a minute, M a day`
+and `N requests per minute M requests per hour D requests per day`.
+Check a separate concurrency column with its own table selector.
 Keep any account or IP qualifier in the quote. Give each quota its own scope.
 
 The registry writer links an identical `value_phrase` to its `quote` with a YAML
@@ -408,7 +410,7 @@ evidence without advertising a current allowance.
 Keep each shared evidence URL in `source_urls`. The registry writer uses
 YAML anchors for matching probe, quota, payment, region and data-use links
 within a provider, including plan pages, current model IDs, their access
-conditions and output budgets. When a shared URL is absent from `source_urls`,
+conditions, output budgets and model exclusions. When a shared URL is absent from `source_urls`,
 the first evidence field that uses it holds the anchor.
 Edit the URL after `&` to move all its references together.
 To move just one check, replace its `*` reference with the new URL and add

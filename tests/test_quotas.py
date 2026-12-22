@@ -781,6 +781,14 @@ def test_request_tier_keeps_the_payment_threshold_separate_from_both_caps(tmp_pa
     assert minute.condition == daily.condition == tier['condition']
 
 
+def test_request_budget_cannot_assign_an_hourly_cap_to_a_day():
+    quote = 'Regular account 20 requests per minute 500 requests per hour 2,500 requests per day 3'
+    rate = {**QUOTA, 'quote': quote, 'period': 'day', 'amount': 500,
+            'value_phrase': '500 requests per hour', 'period_quote': 'per day'}
+    with pytest.raises(ValueError, match='rate for its period'):
+        quota_text(rate)
+
+
 def test_paired_request_rates_reject_a_neighboring_period():
     rate = {**QUOTA, 'quote': '60 requests/minute and 1,800 requests/hour per IP address.',
             'period': 'minute', 'amount': 1800, 'value_phrase': '1,800 requests/hour',
