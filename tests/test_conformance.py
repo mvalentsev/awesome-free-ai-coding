@@ -169,8 +169,8 @@ def _copied(tmp_path: Path) -> Path:
 def test_a_reworded_sentence_is_reported(tmp_path):
     root = _copied(tmp_path)
     profile = root / "configs/codex/litellm.config.toml"
-    profile.write_text(profile.read_text().replace("since every Codex turn offers them",
-                                                   "since Codex offers them"))
+    profile.write_text(profile.read_text().replace("since every Codex",
+                                                   "since Codex"))
     assert missing_sentences(root) == ["tools"]
 
 
@@ -316,7 +316,7 @@ def test_bridge_requests_an_existing_pool_when_no_strong_pool_is_generated(tmp_p
             body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             requests.append(body["model"])
             ok = body["model"] in {lane.name for lane in got}
-            self.send_response(200 if ok else 404)
+            self.send_response(served.status.get(1, 200) if ok else 404)
             self.send_header("Content-Type", "text/event-stream" if ok else "application/json")
             self.end_headers()
             if ok:
@@ -342,8 +342,9 @@ def test_bridge_requests_an_existing_pool_when_no_strong_pool_is_generated(tmp_p
     run = conformance._Run(tmp_path, tmp_path, {}, {})
     with _serve(Proxy) as server:
         monkeypatch.setattr(conformance, "PROXY_PORT", server.server_port)
-        conformance._check_bridge(run, "test", Served(), got)
-        conformance._check_fallback(run, "test", Served(), got)
+        served = Served()
+        conformance._check_bridge(run, "test", served, got)
+        conformance._check_fallback(run, "test", served, got)
         assert all(f.verdict == "ok" for f in run.findings)
         assert requests == ["named", "free/nokey", "free/nokey"]
 

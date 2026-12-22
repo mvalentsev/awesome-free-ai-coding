@@ -799,6 +799,23 @@ once. The reader extracts the two phrases and checks the interval unit.
 
 ### Client compatibility
 
+An offer's verified date records a successful offer probe. A model catalog
+can still disagree with a completion, and a chat reply alone does not establish
+that an agent can use tools. Check the requested and returned model IDs and
+test a complete tool turn before claiming client compatibility.
+
+Use `api.notice` for a known route outage. Keep the offer and the notice
+visible for diagnosis. Omit the route from generated client setups and
+quickstarts until a fresh request to the published endpoint succeeds.
+For a single substituted model, withdraw just that ID from `api.model_ids`
+and review the exclusion against the catalog and a fresh control request.
+
+The proxy profile pins a named deployment, preferring one that needs no
+account and excluding mandatory initial payments. Check the named provider's
+data policy before sending code. A group opts in to all its listed providers.
+The generated router has no fallback between groups. Existing local copies
+keep their previous routing until replaced.
+
 **A key the reader has not set never becomes another of theirs.** The proxy
 command clears `OPENAI_API_KEY` so a missing provider key cannot fall back to
 the reader's own key. `render.litellm_command` supplies the complete loopback

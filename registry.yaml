@@ -12152,9 +12152,9 @@ entries:
     auth: none
     openai_compatible: true
     model_ids:
-    - nvidia/nemotron-3.5-bolt
     - poolside/laguna-xs-2.1
     ignored_ids:
+    - nvidia/nemotron-3.5-bolt
     - nvidia/muse-glimmer-30b
     - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
     - nvidia/nemotron-3-super-120b

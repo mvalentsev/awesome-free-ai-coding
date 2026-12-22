@@ -760,11 +760,9 @@ def test_litellm_config_names_every_free_model_of_every_connectable_entry():
     ]
 
 
-def test_litellm_pools_every_lane_of_a_tier_under_one_name_that_falls_back():
-    """One model name keeps answering when a free tier runs out: free/frontier
-    and free/strong hold every id whose family the registry measured at that
-    tier, free/nokey every lane that needs no account, and a call falls back in
-    that order. A group deployment benches itself after its first failure — a
+def test_litellm_pools_each_tier_without_cross_group_fallback():
+    """Measured groups and keyless routes are independent choices.
+    A group deployment benches itself after its first failure — a
     key the reader never set fails before any request leaves, a 429 is the
     quota spent — while a model asked for by name keeps LiteLLM's defaults. A
     keyless lane that refuses any bearer token is in none of it, because
@@ -810,9 +808,7 @@ def test_litellm_pools_every_lane_of_a_tier_under_one_name_that_falls_back():
     }
     assert not [d for d in cfg["model_list"] if "bare.example" in d["litellm_params"]["api_base"]]
     assert cfg["router_settings"] == {
-        "routing_strategy": "simple-shuffle", "num_retries": 3,
-        "fallbacks": [{"free/frontier": ["free/strong", "free/nokey"]},
-                      {"free/strong": ["free/nokey"]}]}
+        "routing_strategy": "simple-shuffle", "num_retries": 3}
     # One dict per deployment: PyYAML writes a shared one as an &anchor, and
     # LiteLLM then hands every deployment the same model_info and the same id,
     # so one cooldown benches them all.
@@ -1086,7 +1082,6 @@ def test_quickstart_is_a_registry_entry_not_a_typed_snippet():
                           # with the snippet: the reader meets it on this call
                           "note": "2 requests per minute, per IP and per model",
                           "asks": [],
-                          "notice": None,
                           # written once, for the README's code block and the
                           # site's <pre> and copy button alike
                           "curl": "curl -s https://b.example/v1/chat/completions \\\n"
@@ -1654,7 +1649,8 @@ def test_the_start_blocks_are_lists_like_the_rows(tmp_path: Path):
                         make(id="api", name="Api")])
     text = render_readme(reg, Path("templates"), tmp_path / "README.md", today=TODAY)
     start = text.split("## 🚀 Start here")[1].split("## 📋 The list")[0]
-    assert "\n- **[Ag](https://x.ai)** — `m-1`\u00a0· `m-2`\n" in start
+    assert ("\n- **[Ag](https://x.ai)** — `m-1`\u00a0· `m-2`"
+            "<br><sub>Training policy not established.</sub>\n") in start
     assert "\n- **Free API access** — [Api](https://x.ai)\n" in start
     assert "| Agent |" not in start and "| I want… |" not in start
 
@@ -2139,26 +2135,13 @@ def _noticed(**api) -> Entry:
         "note": "rate-limited per IP", "notice": NOTICE, **api})
 
 
-def test_a_notice_on_the_quickstart_lane_is_a_warning_right_under_the_curl(tmp_path: Path):
-    """The README's first command is where a reader finds out a lane stopped
-    working. When the list knows, the page says so in a callout directly under
-    the command, dated and linked, above the lane's usual caveat; a lane with no
-    notice renders no callout."""
-    from freetier_radar.models import save_registry
-    reg = tmp_path / "registry.yaml"
-    save_registry(reg, [_noticed()])
-    text = render_readme(reg, Path("templates"), tmp_path / "README.md", today=TODAY)
-    quickstart = text.split("**Try without an account:**")[1].split("## 📋 The list")[0]
-    after_curl = quickstart.split("```bash\n")[1].split("```\n", 1)[1]
-    assert after_curl.startswith(
-        "> [!WARNING]\n"
-        "> **This command does not work right now** — [since 2026-07-18]"
-        "(https://github.com/zen/zen/issues/1). The vendor refuses every client but its own.\n")
-    assert after_curl.index("[!WARNING]") < after_curl.index("rate-limited per IP")
-
-    save_registry(reg, [_noticed(notice=None)])
-    plain = render_readme(reg, Path("templates"), tmp_path / "README2.md", today=TODAY)
-    assert "[!WARNING]" not in plain
+def test_broken_routes_stay_out_of_setup_and_pools():
+    from freetier_radar.render import build_litellm_config, build_opencode_config, _site_client_configs
+    row = _noticed(anthropic_base_url="https://zen.example")
+    assert not build_context([row], TODAY)["quickstart"]
+    assert not build_litellm_config([row], TODAY)["model_list"]
+    assert not build_opencode_config([row], TODAY)["provider"]
+    assert not any(_site_client_configs([row], TODAY).values())
 
 
 def test_a_notice_reaches_every_place_that_tells_a_reader_how_to_connect(tmp_path: Path):
@@ -2184,11 +2167,11 @@ def test_a_notice_reaches_every_place_that_tells_a_reader_how_to_connect(tmp_pat
             "The vendor refuses every client but its own") in line
 
 
-def test_the_quickstart_context_carries_its_notice():
-    quickstart = build_context([_noticed()], TODAY)["quickstart"]
-    assert quickstart["notice"] == {"since": "2026-07-18",
-                                    "text": "The vendor refuses every client but its own.",
-                                    "url": "https://github.com/zen/zen/issues/1"}
+def test_quickstart_skips_broken_route_and_recovers_after_review():
+    other = make(id="other", rank=2, api={"base_url": "https://other.example", "auth": "none",
+                                          "model_ids": ["ok"]})
+    assert build_context([_noticed(), other], TODAY)["quickstart"]["model_id"] == "ok"
+    assert build_context([_noticed(notice=None), other], TODAY)["quickstart"]["model_id"] == "free-a"
 
 
 def _own_ua(**api) -> Entry:

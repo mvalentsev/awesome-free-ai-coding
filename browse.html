@@ -427,6 +427,9 @@ footer ul { margin: 6px 0 0; padding-left: 18px; }
     tr.appendChild(cat);
 
     var offer = cell("offer", "Free offer");
+    if (!e.archived && e.api && e.api.notice) {
+      offer.appendChild(el("p", "warn", "Connection unavailable since " + e.api.notice.since + "."));
+    }
     offer.appendChild(text(e.offering));
     if (e.access_labels && e.access_labels.offer) offer.appendChild(el("p", "warn", e.access_labels.offer));
     offer.appendChild(el("br"));
@@ -461,6 +464,8 @@ footer ul { margin: 6px 0 0; padding-left: 18px; }
     var connect = cell("connect", "Connect");
     if (e.archived) {
       connect.appendChild(el("span", "muted", "archived — nothing to connect to"));
+    } else if (e.api && e.api.notice) {
+      connect.appendChild(link(e.page, "See connection issue", "warn"));
     } else if (e.api && e.api.base_url) {
       connect.appendChild(address(e.api.base_url));
       if (e.api.anthropic_base_url) {

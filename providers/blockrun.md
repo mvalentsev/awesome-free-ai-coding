@@ -3,7 +3,7 @@ layout: default
 title: 'BlockRun (free models) free tier: limits, free models, verified 2026-12-21'
 description: Keyless OpenAI-compatible chat and tools. Both IP limits apply across the free lane. The gateway can substitute another free model when an upstream is unavailable. Check the response model even when X-Fallback-Model is absent. Paid models use a separate x402 payment flow.
 permalink: /providers/blockrun/
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 crumb: BlockRun (free models)
 ---
 
@@ -39,7 +39,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 - Base URL: `https://blockrun.ai/api/v1`
 - Key: none — the lane is anonymous
-- Callable ids: `nvidia/nemotron-3.5-bolt`, `poolside/laguna-xs-2.1`
+- Callable ids: `poolside/laguna-xs-2.1`
 - Note: Use the listed IDs against the BlockRun base URL. The response names the model that handled the request. A 429 can signal an IP limit or exhausted upstream capacity. Follow Retry-After.
 
 Try it from your terminal — the lane takes no key:
@@ -47,7 +47,7 @@ Try it from your terminal — the lane takes no key:
 ```sh
 curl -s https://blockrun.ai/api/v1/chat/completions \
   -H 'Content-Type: application/json' \
-  -d '{"model":"nvidia/nemotron-3.5-bolt","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+  -d '{"model":"poolside/laguna-xs-2.1","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
 ```
 
 ## Evidence

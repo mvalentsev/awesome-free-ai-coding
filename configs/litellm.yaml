@@ -18,10 +18,10 @@
 # chat completions; codex/litellm.config.toml is Codex's profile for this
 # file.
 #
-# Or ask for a group instead of a model: free/strong or free/nokey pool every
-# lane of that tier, and a call falls back down that order when a lane runs
-# out of quota or has no key set here — set only the keys you have, and a lane
-# without one is skipped.
+# Optional groups: free/strong or free/nokey. A group can send your code to
+# any provider in it. Quota errors stay within the selected group. Choose a
+# named deployment to pin the provider.
+# Left out: Pollinations.AI — the published route is unavailable.
 # Left out: Kilo Code — its keyless lane answers only a call with no Authorization header, and LiteLLM sends one on every call.
 # Left out: VLM Run Gateway — its keyless lane answers only a call with no Authorization header, and LiteLLM sends one on every call.
 # Left out: OVHcloud AI Endpoints — its keyless lane answers only a call with no Authorization header, and LiteLLM sends one on every call.
@@ -1043,12 +1043,6 @@ model_list:
     api_base: https://api.opper.ai/v3/compat
     api_key: os.environ/OPPER_API_KEY
     use_chat_completions_api: true
-- model_name: blockrun/nvidia/nemotron-3.5-bolt
-  litellm_params:
-    model: openai/nvidia/nemotron-3.5-bolt
-    api_base: https://blockrun.ai/api/v1
-    api_key: none
-    use_chat_completions_api: true
 - model_name: blockrun/poolside/laguna-xs-2.1
   litellm_params:
     model: openai/poolside/laguna-xs-2.1
@@ -1616,12 +1610,6 @@ model_list:
     api_base: https://inference.freepi.ai/v1
     api_key: os.environ/FREEPI_API_KEY
     use_chat_completions_api: true
-- model_name: pollinations/openai-fast
-  litellm_params:
-    model: openai/openai-fast
-    api_base: https://text.pollinations.ai/openai
-    api_key: none
-    use_chat_completions_api: true
 - model_name: bytez/Qwen/Qwen3-4B
   litellm_params:
     model: openai/Qwen/Qwen3-4B
@@ -1981,30 +1969,8 @@ model_list:
       RateLimitErrorAllowedFails: 0
 - model_name: free/nokey
   litellm_params:
-    model: openai/nvidia/nemotron-3.5-bolt
-    api_base: https://blockrun.ai/api/v1
-    api_key: none
-    use_chat_completions_api: true
-  model_info:
-    allowed_fails_policy:
-      AuthenticationErrorAllowedFails: 0
-      InternalServerErrorAllowedFails: 0
-      RateLimitErrorAllowedFails: 0
-- model_name: free/nokey
-  litellm_params:
     model: openai/poolside/laguna-xs-2.1
     api_base: https://blockrun.ai/api/v1
-    api_key: none
-    use_chat_completions_api: true
-  model_info:
-    allowed_fails_policy:
-      AuthenticationErrorAllowedFails: 0
-      InternalServerErrorAllowedFails: 0
-      RateLimitErrorAllowedFails: 0
-- model_name: free/nokey
-  litellm_params:
-    model: openai/openai-fast
-    api_base: https://text.pollinations.ai/openai
     api_key: none
     use_chat_completions_api: true
   model_info:
@@ -2015,6 +1981,3 @@ model_list:
 router_settings:
   routing_strategy: simple-shuffle
   num_retries: 3
-  fallbacks:
-  - free/strong:
-    - free/nokey

@@ -362,6 +362,10 @@ DATA_USE_WORDS = {
 }
 
 
+def _data_use(e: Entry) -> str:
+    return DATA_USE_WORDS[e.data_use.trains if e.data_use else "unknown"]
+
+
 def _trains(e: Entry) -> bool:
     """Whether, by the vendor's account, what a reader sends may be used to train
     models — its own or an upstream provider's behind a gateway — by default, so
@@ -470,7 +474,7 @@ def _row(e: Entry, models: str) -> dict[str, str]:
         # Whole, never folded: freetier-check holds it to 300 characters, and the
         # README's row is this sentence, the models and the date. The quota is on
         # the row's page, one click from the date.
-        "offering": e.offering,
+        "offering": ("**Connection unavailable.** " if e.api and e.api.notice else "") + e.offering,
         # A mark beside the name: the card is the exception, easier to see there
         # than in a column of agreement, and the section headings count it in
         # words.
@@ -597,6 +601,8 @@ ASK_CONFIG: dict[str, str | None] = {
 
 def _static_blockers(e: Entry) -> list[str]:
     """Why a config written once cannot call the row's lane; none where it can."""
+    if e.api.notice:
+        return ["the published route is unavailable"]
     return [ASK_CONFIG[name].format(value) for name, value in e.api.asks() if ASK_CONFIG[name]]
 
 
@@ -851,7 +857,7 @@ def _starters(active: list[Entry], scores: dict | None = None) -> list[dict]:
     """
     rows = [e for e in active
             if e.category is Category.AGENT_CLI and not e.card_required
-            and not requires_payment(e) and live_families(e)]
+            and not requires_payment(e) and live_families(e) and not (e.api and e.api.notice)]
     return [_starter(e, scores) for e in sorted(rows, key=_by_rank)[:README_STARTERS]]
 
 
@@ -862,6 +868,7 @@ _TIER_FIRST = {tier: position for position, tier in enumerate(_TIER_ORDER)}
 def _starter(e: Entry, scores: dict | None = None) -> dict:
     families = [m.family for m in _ordered_models(e, scores) if not requires_payment(e, m.family)]
     return {"name": e.name, "url": e.url, "families": families[:README_STARTER_MODELS],
+            "privacy": _data_use(e),
             "access_labels": {f: _access_description(e, f) for f in families[:README_STARTER_MODELS]},
             "more": max(0, len(families) - README_STARTER_MODELS),
             "page": provider_page_url(e.id)}
@@ -893,7 +900,8 @@ def _picks(active: list[Entry], connectable: list[Entry]) -> dict[str, list[dict
     card rows not taken out: "no account" is a property of the endpoint, the
     same one the quickstart is chosen by.
     """
-    ranked = [e for e in sorted(active, key=_by_rank) if not e.card_required and not requires_payment(e)]
+    ranked = [e for e in sorted(active, key=_by_rank) if not e.card_required and not requires_payment(e)
+              and not (e.api and e.api.notice)]
 
     def top(category: Category) -> list[dict]:
         return [_pick(e) for e in ranked if e.category is category][:README_PICKS]
@@ -910,7 +918,8 @@ def _picks(active: list[Entry], connectable: list[Entry]) -> dict[str, list[dict
         "frontier": [row[3] for row in frontier[:README_PICKS]],
         "apis": top(Category.API_FREE_TIER),
         "aggregators": top(Category.AGGREGATOR),
-        "keyless": [_pick(e) for e in connectable if needs_no_account(e)][:README_PICKS],
+        "keyless": [_pick(e) for e in connectable if needs_no_account(e)
+                    and not e.api.notice and e.api.model_ids][:README_PICKS],
         "trials": top(Category.TRIAL),
         # A gateway whose vendor documents an Anthropic-format route, across
         # sections, in rank order.
@@ -938,17 +947,12 @@ def _quickstart(connectable: list[Entry]) -> dict | None:
     the README's first command is where a reader meets that limit.
     """
     for e in connectable:
-        if e.api.key_kind == "none" and e.api.model_ids:
-            notice = e.api.notice
+        if e.api.key_kind == "none" and e.api.model_ids and not e.api.notice:
             start = {"name": e.name, "url": e.url,
                      "base_url": e.api.base_url.rstrip("/"),
                      "model_id": preferred_ids(e)[0],
                      "note": e.api.note,
-                     "asks": e.api.asks(),
-                     # The command stays on the page while the list waits for the
-                     # vendor, so the page says, right under it, that it does not
-                     # work and since when.
-                     "notice": _notice_data(notice)}
+                     "asks": e.api.asks()}
             return {**start, "curl": _quickstart_curl(start)}
     return None
 
@@ -1207,6 +1211,7 @@ def _shared_facts(entries: list[Entry], today: date,
         # Codex's profile over litellm.yaml: its path from the repository's root
         # and from configs/, the name `codex -p` takes, and the versions it needs.
         "codex": {"path": CODEX_LITELLM_PATH,
+                  "default": _proxy_default(entries, today)[1],
                   "here": CODEX_LITELLM_PATH.removeprefix("configs/"),
                   "name": CODEX_LITELLM_PROFILE, "since": CODEX_SINCE,
                   "litellm_since": LITELLM_BRIDGE_SINCE},
@@ -1578,18 +1583,18 @@ def _site_client_configs(entries: list[Entry], today: date) -> dict[str, list[di
     anthropic = {e.id for e in _anthropic_ready(entries, today)}
     clients = {name: [] for name in ("opencode", "codex", "claude", "litellm")}
     for e in _connectable(entries, today):
-        if not e.api.model_ids:
+        if not e.api.model_ids or e.api.notice:
             continue
         preferred = preferred_ids(e)
         proxied = [i for i in preferred if f"{e.id}/{i}" in deployments]
         common = {
             "id": e.id, "name": e.name, "page": provider_page_url(e.id),
+            "privacy": _data_use(e),
             "key_url": e.api.key_url or "", "env_var": env_var(e.id),
             "keyless": e.api.key_kind == "none", "public_key": e.api.public_key or "",
             "card": _card_words(e),
             "limits": " ".join(filter(None, (quota_summary(e), e.limits, availability_words(e)))),
             "note": e.api.note,
-            "notice": e.api.notice.text if e.api.notice else "",
         }
         if e.id in opencode:
             clients["opencode"].append({**common, "files": ["configs/opencode.json"],
@@ -1873,7 +1878,7 @@ def build_llms_txt(entries: list[Entry], today: date, pages: set[str] | None = N
         "function per gateway that serves the Anthropic Messages format, for Claude Code",
         f"- [configs/litellm.yaml]({REPO_URL}/blob/main/configs/litellm.yaml): LiteLLM proxy "
         "config over the same rows"
-        + (f", with one-name fallback groups ({', '.join(groups)})" if groups else ""),
+        + (f", with optional model groups ({', '.join(groups)})" if groups else ""),
         f"- [{CODEX_LITELLM_PATH}]({REPO_URL}/blob/main/{CODEX_LITELLM_PATH}): Codex CLI "
         "profile over litellm.yaml — Codex speaks only the Responses API, which the proxy "
         "answers from each lane's chat completions",
@@ -1916,14 +1921,9 @@ def build_opencode_config(entries: list[Entry], today: date) -> dict:
     return {"$schema": "https://opencode.ai/config.json", "provider": providers}
 
 
-# One name over every lane of a kind, in the order a caller falls back through
-# them: the strongest models first, then any strong one, then the lanes that
-# need no account at all.
+# Groups are independent choices. A caller must opt in to each group.
 MEASURED_POOLS = {tier: f"free/{tier.value}" for tier in (Tier.FRONTIER, Tier.STRONG)}
 FREE_GROUPS = (*MEASURED_POOLS.values(), "free/nokey")
-# What a group pools, in the words the Codex profile explains its model with.
-GROUP_WORDS = {**{name: f"every {tier.value} lane" for tier, name in MEASURED_POOLS.items()},
-               "free/nokey": "the lanes that need no account"}
 
 # Codex CLI on the free lanes. Codex speaks only the OpenAI Responses API (a
 # provider given `wire_api = "chat"` is a config error, its discussion #7782),
@@ -1996,7 +1996,7 @@ def build_litellm_config(entries: list[Entry], today: date) -> dict:
 
     Then the groups (FREE_GROUPS): the same deployments again under one name
     each, so a caller asks for `free/strong` and LiteLLM shuffles across every
-    lane of that tier and falls back down the list when they run out. A group
+    eligible lane of that tier. Requests stay in the selected group. A group
     deployment benches itself after its first failure: a key the reader never
     set fails before any request leaves, and a 429 means that quota is spent. A
     model asked for by name keeps LiteLLM's defaults, because under the same
@@ -2041,16 +2041,14 @@ def build_litellm_config(entries: list[Entry], today: date) -> dict:
                         "RateLimitErrorAllowedFails": 0}},
                 })
     present = [name for name in FREE_GROUPS if groups[name]]
-    fallbacks = [{name: present[i + 1:]} for i, name in enumerate(present[:-1])]
     config: dict = {"model_list": models + [d for name in present for d in groups[name]]}
     if present:
-        config["router_settings"] = {"routing_strategy": "simple-shuffle", "num_retries": 3,
-                                     **({"fallbacks": fallbacks} if fallbacks else {})}
+        config["router_settings"] = {"routing_strategy": "simple-shuffle", "num_retries": 3}
     return config
 
 
 def litellm_groups(entries: list[Entry], today: date) -> list[str]:
-    """The groups litellm.yaml defines today, in the order a call falls back.
+    """The groups litellm.yaml defines today, in display order.
 
     A group is there only while some lane is measured at its tier, so every page
     that names a group reads it from here: a group the config lacks is a name
@@ -2063,11 +2061,9 @@ def _litellm_groups_note(groups: list[str]) -> str:
     """The header's paragraph on the groups, for the ones the file defines."""
     if not groups:
         return ""
-    how = (" pools its eligible lanes" if len(groups) == 1 else
-           " pool every lane of that tier, and a call falls back down that order when a "
-           "lane runs out of quota or has no key set here")
-    sentence = (f"Or ask for a group instead of a model: {series(groups, 'or')}{how} — set only "
-                "the keys you have, and a lane without one is skipped.")
+    sentence = (f"Optional groups: {series(groups, 'or')}. A group can send your code to any "
+                "provider in it. Quota errors stay within the selected group. "
+                "Choose a named deployment to pin the provider.")
     return "#\n" + "".join(f"{line}\n" for line in _comment(sentence))
 
 
@@ -2090,6 +2086,18 @@ def _access_comments(e: Entry) -> list[str]:
     return out
 
 
+def _proxy_default(entries: list[Entry], today: date) -> tuple[str | None, str]:
+    """Use one provider and disclose it before the first command."""
+    choices = ((e, mid) for e in _litellm_lanes(entries, today) for mid in preferred_ids(e)
+               if not ((access := id_access(e, mid)) and access.payment_required))
+    choice = min(choices, key=lambda pair: not needs_no_account(pair[0]), default=None)
+    if not choice:
+        return None, "No eligible default. Select a named deployment with -m after checking its terms."
+    e, mid = choice
+    model = f"{e.id}/{mid}"
+    return model, f"The default sends your code to {e.name} via {model}. {_data_use(e)}"
+
+
 def build_codex_litellm_profile(entries: list[Entry], today: date) -> str:
     """Codex CLI's profile over litellm.yaml: the file a reader copies into
     ~/.codex, after which `codex -p litellm` works on every lane the proxy
@@ -2100,26 +2108,12 @@ def build_codex_litellm_profile(entries: list[Entry], today: date) -> str:
     needs (`_codex_settings`). The provider names no key: the proxy runs without
     a master key, as its header says.
 
-    The model is the first group the file defines, from which a call falls back
-    down the rest to the lanes that need no account, so the profile answers
-    before the reader has set a single key. A file without a group names the
-    first model the proxy serves; one without a lane names none."""
-    groups = litellm_groups(entries, today)
-    served = [d["model_name"] for d in build_litellm_config(entries, today)["model_list"]]
-    model = groups[0] if groups else (served[0] if served else None)
-    if groups:
-        falls = f" and falls back to {series(groups[1:])}" if groups[1:] else ""
-        about = (f"The model is {model}: LiteLLM spreads the calls over "
-                 f"{GROUP_WORDS[model]}{falls}. A lane whose key is not set is skipped"
-                 + (", and free/nokey needs none, so the profile answers before you set any."
-                    if "free/nokey" in groups else "."))
-    elif model:
-        about = f"The model is {model}, the first one litellm.yaml serves."
-    else:
-        about = "litellm.yaml serves no model today: name one with -m once it does."
+    Pin one named provider. Prefer a keyless route and exclude required payments."""
+    model, about = _proxy_default(entries, today)
     lines = [
         "# Codex CLI on the free lanes of litellm.yaml — generated from registry.yaml,",
         "# do not edit by hand.",
+        *_comment(about),
         *_comment("Codex speaks only the OpenAI Responses API, and the LiteLLM proxy "
                   "answers it for every lane in litellm.yaml by calling "
                   f"the lane's chat completions. Needs Codex CLI {CODEX_SINCE} or later and "
@@ -2131,7 +2125,7 @@ def build_codex_litellm_profile(entries: list[Entry], today: date) -> str:
         f"#   cp {CODEX_LITELLM_PATH} ~/.codex/",
         f"#   codex -p {CODEX_LITELLM_PROFILE}",
         "#",
-        *_comment(f"{about} Any model_name in litellm.yaml works too — codex -p "
+        *_comment("Choose a model_name from litellm.yaml with codex -p "
                   f"{CODEX_LITELLM_PROFILE} -m <model_name> — as long as the model calls "
                   "tools, since every Codex turn offers them. Codex warns that it has no "
                   "metadata for the name, as it does for any model outside OpenAI's."),
@@ -2271,6 +2265,8 @@ def build_env_example(entries: list[Entry], today: date) -> str:
         "",
     ]
     for e in _connectable(entries, today):
+        if e.api.notice:
+            continue
         if e.api.key_kind == "none":
             lines.append(f"# ── {e.name} — no key needed · base: {e.api.base_url}")
         elif e.api.key_kind == "public":
@@ -2537,7 +2533,7 @@ def _try_it(e: Entry) -> list[str]:
     checker whatever its code does, and OpenAI's API reference says not to
     "expose it in any client-side code"."""
     api = e.api
-    if not (api and api.base_url and api.openai_compatible and (api.model_ids or api.no_ids)):
+    if not (api and not api.notice and api.base_url and api.openai_compatible and (api.model_ids or api.no_ids)):
         return []
     key = (None if api.key_kind == "none" else api.public_key if api.key_kind == "public"
            else f"${env_var(e.id)}")

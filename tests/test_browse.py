@@ -36,6 +36,7 @@ def test_browse_page_reads_only_fields_index_json_publishes():
                         {"family": "old", "superseded_by": "a"}],
                 api={"base_url": "https://x.ai/v1", "auth": "api-key", "openai_compatible": True,
                      "key_url": "https://x.ai/keys", "model_ids": ["a"],
+                     "notice": {"since": TODAY, "text": "Chat currently fails."},
                      "anthropic_base_url": "https://x.ai", "note": "n", "public_key": "k"},
                 data_use={"trains": "no", "quote": "We never train on your prompts",
                           "url": "https://x.ai/privacy"},

@@ -20270,10 +20270,10 @@
         "auth": "none",
         "openai_compatible": true,
         "model_ids": [
-          "nvidia/nemotron-3.5-bolt",
           "poolside/laguna-xs-2.1"
         ],
         "ignored_ids": [
+          "nvidia/nemotron-3.5-bolt",
           "nvidia/muse-glimmer-30b",
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
           "nvidia/nemotron-3-super-120b",
@@ -20318,7 +20318,6 @@
         "name": "BlockRun (free models)",
         "models": [],
         "ids": [
-          "nvidia/nemotron-3.5-bolt",
           "poolside/laguna-xs-2.1"
         ],
         "what": "Keyless OpenAI-compatible chat and tools",
@@ -23639,7 +23638,6 @@
       "sail-research",
       "plamo",
       "freepi",
-      "pollinations",
       "bytez",
       "mixlayer",
       "upstage",
@@ -23745,7 +23743,6 @@
       "sail-research",
       "plamo",
       "freepi",
-      "pollinations",
       "bytez",
       "mixlayer",
       "upstage",

@@ -103,9 +103,7 @@ SENTENCES: dict[str, Sentence] = {
                                      + re.escape(LITELLM_BRIDGE_SINCE) + r" on\."),
     "bridge": Sentence(LITELLM_YAML, r"The flag makes the proxy's /v1/responses — the only API "
                                      r"Codex CLI speaks — call each lane's chat completions"),
-    "groups": Sentence(LITELLM_YAML, r"(?:a call falls back down that order when a lane runs out of "
-                                     r"quota or has no key set here|pools its eligible lanes) — set only the keys you "
-                                     r"have, and a lane without one is skipped\."),
+    "groups": Sentence(LITELLM_YAML, r"Quota errors stay within the selected group\."),
     "authorization": Sentence(LITELLM_YAML, r"its keyless lane answers only a call with no "
                                             r"Authorization header, and LiteLLM sends one on "
                                             r"every call\."),
@@ -120,9 +118,7 @@ SENTENCES: dict[str, Sentence] = {
     "opencode-availability": Sentence(CONTRIBUTING,
                                       r"The lane stays out of the OpenCode configuration and selector\."),
     "router-pools": Sentence(LITELLM_YAML, r"Automatic routers are excluded from measured model pools\."),
-    "no-keys": Sentence(LITELLM_PROFILE, r"A lane whose key is not set is skipped, and "
-                                         r"free/nokey needs none, so the profile answers before "
-                                         r"you set any\."),
+    "no-keys": Sentence(LITELLM_PROFILE, r"The default sends your code to .+ via "),
     "tools": Sentence(LITELLM_PROFILE, r"as long as the model calls tools, since every Codex "
                                        r"turn offers them\."),
     "metadata": Sentence(LITELLM_PROFILE, r"Codex warns that it has no metadata for the name, as "
@@ -890,7 +886,7 @@ def _check_bridge(run: _Run, v: str, served: _Lanes, lanes_: list[Lane]) -> None
 
 
 def _check_fallback(run: _Run, v: str, served: _Lanes, lanes_: list[Lane]) -> None:
-    """Exercise an existing fallback edge, or the sole pool when there is one."""
+    """Check that exhausting a group never forwards a request outside it."""
     groups = _groups(lanes_)
     if not groups:
         claimed = re.search(SENTENCES["groups"].pattern,
@@ -898,22 +894,17 @@ def _check_fallback(run: _Run, v: str, served: _Lanes, lanes_: list[Lane]) -> No
         run.note("groups", "violation" if claimed else "not-applicable", v,
                  "the config defines no group" + (" but still claims one" if claimed else " or group claim"))
         return
-    source, target = (groups[-2], groups[-1]) if len(groups) > 1 else (groups[0], groups[0])
-    if source != target:
-        served.failing({lane.index: 429 for lane in lanes_ if lane.name == source})
+    source = groups[0]
+    served.failing({lane.index: 429 for lane in lanes_ if lane.name == source})
     mark = served.mark()
     try:
         resp = _chat(source)
-        answered_by = [lanes_[int(r.lane)].name for r in served.since(mark)
-                       if r.lane.isdigit() and served.status.get(int(r.lane), 200) == 200]
+        contacted = {lanes_[int(r.lane)].name for r in served.since(mark) if r.lane.isdigit()}
     finally:
         served.failing({})
-    ok = resp.status_code == 200 and answered_by and set(answered_by) == {target}
-    situation = (f"every {source} lane answering 429" if source != target else
-                 f"the sole pool {source}, with no fallback group configured")
+    ok = resp.status_code >= 400 and contacted == {source}
     run.note("groups", "ok" if ok else "violation", v,
-             f"{situation}: the call answered {resp.status_code}, "
-             f"from {sorted(set(answered_by)) or 'no lane'}")
+             f"every {source} lane answering 429: HTTP {resp.status_code}, contacted {sorted(contacted)}")
 
 
 # LiteLLM's router on the file's model_list and router_settings, as the proxy
@@ -1007,8 +998,8 @@ def _check_no_keys(run: _Run, version: str, binary: str, config: Path, lanes_: l
     home.mkdir(parents=True, exist_ok=True)
     env = {**_base_env(home), **_key_env(lanes_, keys=False)}
     mark = served.mark()
-    group = _group_for_check(lanes_)
-    if group is None or not any(lane.name == "free/nokey" for lane in lanes_):
+    group = "free/nokey"
+    if group not in _groups(lanes_):
         run.note("no-keys", "not-applicable", v,
                  "the config has no anonymous pool for a turn with no keys set")
         return

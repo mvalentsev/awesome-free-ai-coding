@@ -69,7 +69,8 @@ def test_the_codex_profile_points_codex_at_the_proxy_with_the_settings_the_lanes
     since the proxy runs without a master key, and carries only the three settings
     that keep lanes from refusing the call (see render._codex_settings)."""
     text, profile = _profile(_rendered(tmp_path, _strong_and_keyless()))
-    assert profile["model"] == render.litellm_groups(_strong_and_keyless(), TODAY)[0]
+    assert profile["model"] == "open/gpt-oss-20b"
+    assert "Training policy not established." in " ".join(text.replace("#", "").split())
     provider = profile["model_providers"][profile["model_provider"]]
     assert set(provider) == {"name", "base_url", "wire_api"}
     assert provider["wire_api"] == "responses"
@@ -86,6 +87,13 @@ def test_the_codex_profile_points_codex_at_the_proxy_with_the_settings_the_lanes
     assert f"codex -p {render.CODEX_LITELLM_PROFILE}" in text
     assert f"Codex CLI {render.CODEX_SINCE}" in text
     assert f"LiteLLM {render.LITELLM_BRIDGE_SINCE}" in text
+
+
+def test_a_required_deposit_cannot_be_the_implicit_proxy_default(tmp_path):
+    paid = make(id="deposit", access={"initial_payment_usd": 5, "source": "https://example.org"},
+                api={"base_url": "https://example.org/v1", "auth": "api-key", "model_ids": ["a"]})
+    _, profile = _profile(_rendered(tmp_path, [paid]))
+    assert "model" not in profile
 
 
 def test_without_a_group_the_codex_profile_names_the_first_model_the_proxy_serves(tmp_path):

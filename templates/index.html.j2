@@ -409,6 +409,7 @@ tr.flash { animation: flash 1.6s ease-out; }
       <div class="card">
         <h3>Agent · no card</h3>
         <div class="who"><a href="{{ s.url }}">{{ s.name }}</a></div>
+        <p class="sub">{{ s.privacy }}</p>
         <div class="chips">
           {% for f in s.families %}{{ recommendation_chip(f, s.access_labels[f]) }}{% endfor %}{% if s.more %}<a class="chip" href="{{ s.page }}">+{{ s.more }} more</a>{% endif %}
         </div>
@@ -486,7 +487,9 @@ tr.flash { animation: flash 1.6s ease-out; }
       <div class="card">
         <h3>Codex CLI on a free lane</h3>
         <ul>{% for p in picks.codex %}<li><span class="who"><a href="{{ p.url }}">{{ p.name }}</a></span> <code style="white-space:nowrap">{{ p.command }}</code></li>{% endfor %}
-          <li><span class="who"><a href="{{ repo_url }}/blob/main/{{ codex.path }}">Any lane of the LiteLLM config</a></span> <code style="white-space:nowrap">codex -p {{ codex.name }}</code></li></ul>
+          <li><span class="who"><a href="{{ repo_url }}/blob/main/{{ codex.path }}">LiteLLM profile</a></span>
+            <p class="sub">{{ codex.default | e }}</p>
+            <code style="white-space:nowrap">codex -p {{ codex.name }}</code></li></ul>
       </div>
     </div>
     <p class="sub" style="margin-top:12px">{% if picks.frontier %}“Frontier” is a tier measured on the
@@ -507,11 +510,6 @@ tr.flash { animation: flash 1.6s ease-out; }
       <button class="copy" type="button" data-copy="{{ quickstart.curl }}" hidden>Copy</button>
       <pre>{{ quickstart.curl }}</pre>
     </div>
-    {% if quickstart.notice %}
-    <div class="callout"><b>⚠️ This command does not work right now</b> —
-      {% if quickstart.notice.url %}<a href="{{ quickstart.notice.url }}">since {{ quickstart.notice.since }}</a>{% else %}since {{ quickstart.notice.since }}{% endif %}.
-      {{ quickstart.notice.text }}</div>
-    {% endif %}
     {% if quickstart.note %}
     <p class="sub" style="margin-top:10px">{{ quickstart.note }}</p>
     {% endif %}
@@ -718,13 +716,13 @@ tr.flash { animation: flash 1.6s ease-out; }
     <table class="files">
       <tbody>
         <tr><th scope="row"><a href="{{ repo_url }}/blob/main/configs/opencode.json">configs/opencode.json</a></th>
-          <td>Drop-in <a href="{{ client_docs.opencode }}">opencode</a> config with every provider wired up — keys via <code>{env:…}</code>, keyless endpoints work immediately.</td></tr>
+          <td>Drop-in <a href="{{ client_docs.opencode }}">opencode</a> config for supported routes — keys via <code>{env:…}</code>, anonymous routes need no key.</td></tr>
         <tr><th scope="row"><a href="{{ repo_url }}/blob/main/configs/free-llm.env.example">configs/free-llm.env.example</a></th>
           <td>Commented env exports for any OpenAI-compatible tool.</td></tr>
         <tr><th scope="row"><a href="{{ repo_url }}/blob/main/configs/claude-code.sh">configs/claude-code.sh</a></th>
           <td>One shell function per gateway that serves the Anthropic Messages format — <code>source</code> it and {% if claude_example %}<code>{{ claude_example }}</code> runs <a href="{{ client_docs.claude_code }}">Claude Code</a> on that lane{% else %}run the function named after a row to start <a href="{{ client_docs.claude_code }}">Claude Code</a> on its lane{% endif %}.</td></tr>
         <tr><th scope="row"><a href="{{ repo_url }}/blob/main/configs/litellm.yaml">configs/litellm.yaml</a></th>
-          <td><a href="{{ client_docs.litellm }}">LiteLLM</a> proxy for compatible free models{% if litellm_groups %}; {% for g in litellm_groups %}<code>{{ g }}</code>{{ ', ' if loop.revindex > 2 else (' or ' if loop.revindex == 2 else '') }}{% endfor %} switch lanes when one runs out{% endif %}. In a virtual environment, run <code>{{ litellm_install | e }}</code>. Start with <code>{{ litellm_command }}</code> to bind to loopback and prevent fallback to your <code>OPENAI_API_KEY</code>. No proxy master key is configured.</td></tr>
+          <td><a href="{{ client_docs.litellm }}">LiteLLM</a> proxy for compatible free models{% if litellm_groups %}; {% for g in litellm_groups %}<code>{{ g }}</code>{{ ', ' if loop.revindex > 2 else (' or ' if loop.revindex == 2 else '') }}{% endfor %} can send code to any provider in the selected group. Choose a named model to pin the provider{% endif %}. In a virtual environment, run <code>{{ litellm_install | e }}</code>. Start with <code>{{ litellm_command }}</code> to bind to loopback and prevent fallback to your <code>OPENAI_API_KEY</code>. No proxy master key is configured.</td></tr>
         <tr><th scope="row"><a href="{{ repo_url }}/blob/main/{{ codex.path }}">{{ codex.path }}</a></th>
           <td><a href="{{ client_docs.codex }}">Codex CLI</a> profile: LiteLLM converts chat completions to the Responses API required by Codex. Run the proxy, copy the file to <code>~/.codex/</code>, then <code>codex -p {{ codex.name }}</code> (Codex CLI {{ codex.since }} and LiteLLM {{ codex.litellm_since }} or later).</td></tr>
         <tr><th scope="row"><a href="llms.txt">llms.txt</a></th>
@@ -928,6 +926,9 @@ if (typeof FreeTierModelSort !== "undefined") FreeTierModelSort.mount(JSON.parse
       configLink(path, {{ repo_url | tojson }} + "/blob/main/" + path, files);
     });
     configResult.appendChild(files);
+    configLine("", row.privacy);
+    if (row.card) { configLine("", row.card); }
+    if (row.access) { configLine("Access: ", row.access); }
     configLine("", row.setup);
     if (client.value === "litellm" || row.proxy_command) {
       configLine("Install in a virtual environment: ", {{ litellm_install | tojson }}, true, "Copy install command");
@@ -942,9 +943,6 @@ if (typeof FreeTierModelSort !== "undefined") FreeTierModelSort.mount(JSON.parse
       if (row.key_url) { configLink(row.public_key ? "Vendor's public key" : "Get a key", row.key_url, key); }
       configResult.appendChild(key);
     }
-    if (row.card) { configLine("", row.card); }
-    if (row.access) { configLine("Access: ", row.access); }
-    if (row.notice) { configLine("Does not work as published: ", row.notice); }
     var details = document.createElement("details");
     var summary = document.createElement("summary"); summary.textContent = "Limits and connection notes";
     details.appendChild(summary);

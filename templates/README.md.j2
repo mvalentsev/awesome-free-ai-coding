@@ -18,7 +18,7 @@
 
 </div>
 
-> Live probes check every row against the vendor's API or pricing page {{ schedule }}. Ended offers move to the [Archive](#-archive); verified dates link to the evidence.
+> Verified dates cover the offer. A listed model can still fail in your client. Live probes check every row against the vendor's API or pricing page {{ schedule }}. Ended offers move to the [Archive](#-archive); verified dates link to the evidence.
 {% if new_rows %}
 
 🆕 **New this week:** {% for r in new_rows %}[{{ r.name }}]({{ r.page }}){{ dot if not loop.last }}{% endfor %}{{ '' }}
@@ -29,7 +29,7 @@
 {% if starters %}
 **Free is not the same as weak.** Coding agents on a $0 plan, no card required:
 
-{% for s in starters %}- **[{{ s.name }}]({{ s.url }})** — {% for f in s.families %}`{{ f }}`{% if s.access_labels[f] %} ({{ s.access_labels[f] }}){% endif %}{% if not loop.last %}{{ dot }}{% endif %}{% endfor %}{% if s.more %}{{ dot }}[+{{ s.more }}&nbsp;more]({{ s.page }}){% endif %}{{ '' }}
+{% for s in starters %}- **[{{ s.name }}]({{ s.url }})** — {% for f in s.families %}`{{ f }}`{% if s.access_labels[f] %} ({{ s.access_labels[f] }}){% endif %}{% if not loop.last %}{{ dot }}{% endif %}{% endfor %}{% if s.more %}{{ dot }}[+{{ s.more }}&nbsp;more]({{ s.page }}){% endif %}<br><sub>{{ s.privacy }}</sub>{{ '' }}
 {% endfor %}
 
 {% endif %}
@@ -68,7 +68,7 @@
 {% endif %}{% if picks.keyless %}- **No account at all** — {% for p in picks.keyless %}[{{ p.name }}]({{ p.url }}){% if not loop.last %}{{ dot }}{% endif %}{% endfor %}{{ '' }}
 {% endif %}{% if picks.trials %}- **A trial that asks for no card** — {% for p in picks.trials %}[{{ p.name }}]({{ p.url }}){% if not loop.last %}{{ dot }}{% endif %}{% endfor %}{{ '' }}
 {% endif %}{% if picks.claude_code %}- **Claude Code on a free lane** — {% for p in picks.claude_code %}[{{ p.name }}]({{ p.url }}){% if not loop.last %}{{ dot }}{% endif %}{% endfor %}{{ '' }}
-{% endif %}- **Codex CLI on a free lane** — {% for p in picks.codex %}[{{ p.name }}]({{ p.url }}) `{{ p.command }}`{{ dot }}{% endfor %}[any lane of the LiteLLM config]({{ codex.path }}) `codex -p {{ codex.name }}`{{ '' }}
+{% endif %}- **Codex CLI on a free lane** — {% for p in picks.codex %}[{{ p.name }}]({{ p.url }}) `{{ p.command }}`{{ dot }}{% endfor %}[LiteLLM profile]({{ codex.path }}) {{ codex.default }} `codex -p {{ codex.name }}`{{ '' }}
 
 
 <sub>Picks follow the [list order](CONTRIBUTING.md#how-rows-are-ordered){% if picks.frontier %}; frontier means within {{ frontier_within }} points of the [index leader]({{ leaderboard_url }}){% endif %}{% if picks.claude_code %}. Claude Code routes have [`shell functions`](configs/claude-code.sh){% endif %}. Direct Codex routes have [`profiles`](configs/codex/); probes recheck keyless requests or the vendor's setup instructions.</sub>
@@ -80,11 +80,6 @@
 ```bash
 {{ quickstart.curl }}
 ```
-{% if quickstart.notice %}
-> [!WARNING]
-> **This command does not work right now** — {% if quickstart.notice.url %}[since {{ quickstart.notice.since }}]({{ quickstart.notice.url }}){% else %}since {{ quickstart.notice.since }}{% endif %}. {{ quickstart.notice.text }}
-
-{% endif %}
 {% if quickstart.note %}
 {{ quickstart.note | fold_note }}
 {% endif %}
@@ -154,10 +149,10 @@ _Empty — the radar is clean._
 
 **[Connection table](configs/README.md)** — base URLs, keys and client notes for {{ endpoint_count }} live OpenAI-compatible APIs, plus available Claude Code routes and direct Codex profiles. [Copy buttons on the website]({{ pages_url }}/#connections). These configs are regenerated on every update:
 
-- [`configs/opencode.json`](configs/opencode.json) — [opencode]({{ client_docs.opencode }}) providers: keys via `{env:...}`, keyless endpoints ready to use
-- [`configs/litellm.yaml`](configs/litellm.yaml) — [LiteLLM]({{ client_docs.litellm }}): install with `{{ litellm_install }}` in a virtual environment. `{{ litellm_command }}` serves the listed models locally{% if litellm_groups %}; {{ litellm_groups | either_code }} falls back between free lanes{% endif %}. Set each lane's own key: otherwise LiteLLM forwards `OPENAI_API_KEY`{{ '' }}
+- [`configs/opencode.json`](configs/opencode.json) — [opencode]({{ client_docs.opencode }}) providers: keys via `{env:...}`, no key needed on anonymous routes
+- [`configs/litellm.yaml`](configs/litellm.yaml) — [LiteLLM]({{ client_docs.litellm }}): install with `{{ litellm_install }}` in a virtual environment. `{{ litellm_command }}` serves the listed models locally{% if litellm_groups %}; {{ litellm_groups | either_code }} can send code to any provider in the selected group. Choose a named model to pin the provider{% endif %}. Set each lane's own key: otherwise LiteLLM forwards `OPENAI_API_KEY`{{ '' }}
 - [`configs/claude-code.sh`](configs/claude-code.sh) — `source` it for [Claude Code]({{ client_docs.claude_code }}) functions with the listed keys and models
-- [`{{ codex.path }}`]({{ codex.path }}) — Copy to `~/.codex/`; run `codex -p {{ codex.name }}`. [Codex CLI]({{ client_docs.codex }}) uses Responses; LiteLLM translates to chat completions (Codex CLI {{ codex.since }}, LiteLLM {{ codex.litellm_since }} or later)
+- [`{{ codex.path }}`]({{ codex.path }}) — {{ codex.default }} Copy to `~/.codex/`; run `codex -p {{ codex.name }}`. [Codex CLI]({{ client_docs.codex }}) uses Responses; LiteLLM translates to chat completions (Codex CLI {{ codex.since }}, LiteLLM {{ codex.litellm_since }} or later)
 - [`configs/free-llm.env.example`](configs/free-llm.env.example) — Commented env exports for any OpenAI-compatible tool
 - [`llms.txt`](llms.txt){{ dot }}[`index.json`](index.json){{ dot }}[feed]({{ feed_url }}) — Text for agents, the JSON registry and the Atom changelog
 - [`browse.html`]({{ browse_url }}){{ dot }}[provider pages]({{ pages_url }}/providers/) — Filterable list, full offers, connections, evidence and history

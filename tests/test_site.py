@@ -388,7 +388,8 @@ def test_an_agent_in_the_start_block_names_the_same_families_on_both_pages(tmp_p
     assert f"`{last}`" in start and f"`{first_left}`" not in start
     readme_more = more.replace(" ", "&nbsp;")
     assert f"[{readme_more}](https://mvalentsev.github.io/awesome-free-ai-coding/providers/ag/)" in start
-    card = pages[SITE_PAGE].split("Agent · no card")[1].split('<p class="sub"')[0]
+    card = pages[SITE_PAGE].split("Agent · no card")[1].split('<p class="sub" style=')[0]
+    assert "Training policy not established." in card
     assert f">{last}<" in card and f">{first_left}<" not in card
     assert f'href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/ag/">{more}<' in card
 
