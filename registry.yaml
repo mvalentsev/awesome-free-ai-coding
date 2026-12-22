@@ -8741,26 +8741,19 @@ entries:
     while its Cloud model card gives a retirement date of "October 20, 2026". The
     documents give conflicting information about its current availability in Express.
   quotas:
-  - unit: requests
-    period: minute
-    scope: project-model
-    state: variable
-    label: Preview models
-    quote: gemini-3.1-pro-preview Dynamic
-    reviewed_on: '2026-12-11'
   - amount: 10.0
     unit: requests
     period: minute
     scope: project-model
     label: Stable Gemini models
-    quote: &vertex-ai-express-table-2-3 Maximum requests per minute
+    quote: &vertex-ai-express-table-1-3 Maximum requests per minute
     read: table
     table:
       headers:
       - Model category
       - Available models
-      - *vertex-ai-express-table-2-3
-      column: *vertex-ai-express-table-2-3
+      - *vertex-ai-express-table-1-3
+      column: *vertex-ai-express-table-1-3
       rows:
       - &vertex-ai-express-model-3 gemini-2.5-pro
       - &vertex-ai-express-model-4 gemini-2.5-flash
@@ -8779,7 +8772,7 @@ entries:
     model_ids:
     - &vertex-ai-express-model-1 gemini-3.1-pro-preview
     - &vertex-ai-express-model-2 gemini-3-flash-preview
-    reviewed_on: '2026-12-11'
+    reviewed_on: '2026-12-22'
   free_part: models
   models:
   - family: gemini-3.1-pro
@@ -8823,8 +8816,8 @@ entries:
     type: page-keywords
     endpoint: *vertex-ai-express-source-1
     keywords:
-    - try the Gemini platform for free for up to 90 days
-    - need to provide billing information to sign up in the free tier
+    - try Gemini at no cost for up to 90 days, within the specified quotas
+    - You can sign up without providing billing information
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []

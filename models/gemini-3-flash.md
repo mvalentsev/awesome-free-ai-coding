@@ -3,7 +3,7 @@ layout: default
 title: 'gemini-3-flash free: 2 providers, limits and ids, provider probes 2026-12-14 or later'
 description: gemini-3-flash is served free by Google AI Studio (Gemini API) and Gemini Enterprise Agent Platform express mode (formerly Vertex AI). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemini-3-flash/
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 crumb: gemini-3-flash
 ---
 
@@ -48,9 +48,7 @@ Google Cloud's express mode: an API key and 90 days of Gemini models within the 
 <details markdown="block">
 <summary>Provider-wide limits</summary>
 
-- Limits, in the vendor's words: Preview models: Per-minute requests allowance: amount varies per project per model
-
-The free express trial is for new Google Cloud users and requires no billing information. Stable and Preview model rate policies differ; enabling billing is necessary after the trial. Existing Google Cloud accounts do not get this offer. The separate $300 Cloud Free Trial needs a payment method. Express is Preview and may not process personal data. The Express model list still names gemini-2.5-flash-lite, while its Cloud model card gives a retirement date of "October 20, 2026". The documents give conflicting information about its current availability in Express.
+- Limits, in the vendor's words: The free express trial is for new Google Cloud users and requires no billing information. Stable and Preview model rate policies differ; enabling billing is necessary after the trial. Existing Google Cloud accounts do not get this offer. The separate $300 Cloud Free Trial needs a payment method. Express is Preview and may not process personal data. The Express model list still names gemini-2.5-flash-lite, while its Cloud model card gives a retirement date of "October 20, 2026". The documents give conflicting information about its current availability in Express.
 
 </details>
 
