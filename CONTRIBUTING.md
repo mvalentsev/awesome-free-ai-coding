@@ -338,6 +338,12 @@ For a page fragment of the form `"min_paid_usd":5,"rpm":20,"rpd":800}`,
 set `amount_from_quote: true` and describe the spending condition. The writer
 selects `rpm` for minute quotas and `rpd` for day quotas. Any number in the
 condition must match `min_paid_usd`. Keep separate fragments for different tiers.
+
+For paired rates on a page, use the same quote for both quotas and set
+`amount_from_quote: true`. The writer derives `value_phrase` from the period
+for `N requests/minute and M requests/hour` and `N requests a minute, M a day`.
+Keep any account or IP qualifier in the quote. Give each quota its own scope.
+
 The registry writer links an identical `value_phrase` to its `quote` with a YAML
 alias. Quotas on the same direct page with the same model IDs and families
 share exact repeated source fragments. Edit the anchored text once to update all its uses.

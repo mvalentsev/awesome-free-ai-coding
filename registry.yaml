@@ -6508,7 +6508,6 @@ entries:
     source: *token-harbor-source-8
     quote: &token-harbor-quota-2-quote 60 requests/minute and 1,800 requests/hour
       per account, shared across all your API keys and all models.
-    value_phrase: 60 requests/minute
     reviewed_on: '2026-10-27'
   - amount_from_quote: true
     unit: requests
@@ -6517,7 +6516,6 @@ entries:
     label: Free accounts
     source: *token-harbor-source-8
     quote: *token-harbor-quota-2-quote
-    value_phrase: 1,800 requests/hour
     reviewed_on: '2026-10-27'
   - amount_from_quote: true
     unit: requests
@@ -6527,7 +6525,6 @@ entries:
     source: *token-harbor-source-8
     quote: &token-harbor-quota-4-quote 100 requests/minute and 3,000 requests/hour
       per IP address.
-    value_phrase: 100 requests/minute
     reviewed_on: '2026-10-27'
   - amount_from_quote: true
     unit: requests
@@ -6536,7 +6533,6 @@ entries:
     label: Free accounts
     source: *token-harbor-source-8
     quote: *token-harbor-quota-4-quote
-    value_phrase: 3,000 requests/hour
     reviewed_on: '2026-10-27'
   free_part: models
   models:
@@ -13337,7 +13333,6 @@ entries:
     label: Guest
     source: *scoutcode-source-2
     quote: &scoutcode-quota-1-quote Free without one 10 requests a minute, 200 a day
-    value_phrase: 10 requests a minute
   - amount_from_quote: true
     unit: requests
     period: day
@@ -13346,7 +13341,6 @@ entries:
     reset: The limits reset at midnight UTC.
     source: *scoutcode-source-2
     quote: *scoutcode-quota-1-quote
-    value_phrase: 200 a day
   - amount_from_quote: true
     unit: requests
     period: minute
@@ -13355,7 +13349,6 @@ entries:
     source: *scoutcode-source-2
     quote: &scoutcode-quota-3-quote Free with an account 15 requests a minute, 400
       a day
-    value_phrase: 15 requests a minute
   - amount_from_quote: true
     unit: requests
     period: day
@@ -13364,7 +13357,6 @@ entries:
     reset: The limits reset at midnight UTC.
     source: *scoutcode-source-2
     quote: *scoutcode-quota-3-quote
-    value_phrase: 400 a day
   free_part: models
   models: []
   data_use:

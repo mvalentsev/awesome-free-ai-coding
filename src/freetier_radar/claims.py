@@ -522,6 +522,17 @@ def _request_tier(root: Path) -> tuple[str, ...]:
     return ()
 
 
+def _paired_rates(root: Path) -> tuple[str, ...]:
+    examples = ("N requests/minute and M requests/hour", "N requests a minute, M a day")
+    for example, longer in zip(examples, ("hour", "day")):
+        quote = example.replace("N", "12").replace("M", "350")
+        rates = [UsageQuota(source="https://example.org/limits", quote=quote, period=p, unit="requests",
+                            scope="account", amount_from_quote=True) for p in ("minute", longer)]
+        if [q.amount for q in rates] != [12, 350]:
+            return ()
+    return ("value_phrase", *examples)
+
+
 def _standard_catalog(root: Path) -> tuple[str, ...]:
     from .models import API_CATALOG_REFERENCE
     raw = {"api": {"base_url": "https://example.org/api/v1/"}, "source_urls": [API_CATALOG_REFERENCE],
@@ -831,6 +842,8 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           "models.quoted_time_deadline, bars.arrivals and the expiry and renewal tests"),
     Claim("CONTRIBUTING.md", r"selects `(rpm)` for minute quotas and `(rpd)` for day quotas\. Any number in the\s+condition must match `(min_paid_usd)`",
           _request_tier, "quotas.UsageQuota.request_tier and payment threshold controls in tests/test_quotas.py"),
+    Claim("CONTRIBUTING.md", r"The writer derives `(value_phrase)` from the period\s+for `([^`]+)` and `([^`]+)`\.",
+          _paired_rates, "quotas.UsageQuota.paired_rate and period isolation tests in tests/test_quotas.py"),
     Claim("CONTRIBUTING.md", r"Keep each shared evidence URL in `(source_urls)`", _shared_source,
           "models.save_registry, _link_evidence and the provider isolation test"),
     Claim("CONTRIBUTING.md", r"links an identical `(value_phrase)` to its `(quote)` with a YAML"

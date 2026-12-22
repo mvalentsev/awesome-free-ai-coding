@@ -311,6 +311,25 @@ class UsageQuota(BaseModel):
                 return parts[1], parts[2]
         return None
 
+    def paired_rate(self) -> str | None:
+        """Select one rate only when the complete pair has unambiguous periods."""
+        if self.read != 'page' or self.unit != 'requests':
+            return None
+        count = r'(?:[1-9][0-9]{0,2}(?:,[0-9]{3})+|[1-9][0-9]*)'
+        pair = re.fullmatch(
+            rf'({count} requests/minute) and ({count} requests/hour)(?: per [^0-9./]+)?\.?',
+            self.quote, re.I)
+        longer = 'hour'
+        if not pair:
+            pair = re.fullmatch(
+                rf'(?:[A-Za-z ]+ )?({count} requests a minute), ({count} a day)\.?', self.quote, re.I)
+            longer = 'day'
+        if not pair:
+            return None
+        if self.period not in ('minute', longer) or self.window != 1:
+            raise ValueError('quota period must match a rate in the quoted pair')
+        return pair[1 if self.period == 'minute' else 2]
+
     amount: float | None = Field(default=None, gt=0, allow_inf_nan=False)
     amount_from_quote: bool = Field(default=False, strict=True, exclude_if=lambda v: not v)
     unit: Literal['requests','queries','tokens','neurons','credits','USD','tasks','one-hour sessions','list-price value','usage',
@@ -385,6 +404,11 @@ class UsageQuota(BaseModel):
     def _evidence(self):
         if '…' in self.quote or '...' in self.quote:
             raise ValueError('quota.quote needs one complete source fragment')
+        paired = self.paired_rate() if self.amount_from_quote or self.amount is not None else None
+        if paired:
+            if self.value_phrase and self.value_phrase != paired:
+                raise ValueError('quota value_phrase must match the rate for its period')
+            self.value_phrase = paired
         if (self.amount_from_quote or self.amount is not None) and (tier := self.request_tier()):
             threshold, rate = tier
             if self.condition_quote and self.condition_quote != threshold:
@@ -476,10 +500,7 @@ class UsageQuota(BaseModel):
             ) and phrase.casefold().endswith(' input'):
                 # In "N input and M output tokens", both counts share the noun.
                 unit_phrase += ' tokens'
-            # ScoutCode model cards, 2026-12-18: "15 requests a minute, 400 a day".
-            if (self.unit == 'requests' and self.period == 'day'
-                    and re.fullmatch(r'[\d,]+ a day', phrase, re.I)
-                    and re.search(r'\b[\d,]+ requests a minute, ' + re.escape(phrase) + r'\b', self.quote, re.I)):
+            if paired and self.period == 'day':
                 unit_phrase += ' requests'
             if not re.search(units, unit_phrase, re.I) or (periods and not re.search(periods, period_evidence, re.I)):
                 raise ValueError('quota unit and period need evidence in their source quote')

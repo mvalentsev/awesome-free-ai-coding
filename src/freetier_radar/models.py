@@ -3287,6 +3287,8 @@ def _row_payload(e: Entry) -> dict:
             del quota_payload["amount"]
             if quota.request_tier():
                 del quota_payload["condition_quote"], quota_payload["value_phrase"]
+            elif quota.paired_rate():
+                del quota_payload["value_phrase"]
         if quota.window_from_quote:
             quota_payload.pop("window", None)
             if quota.request_interval() == (quota.value_phrase, quota.period_quote):

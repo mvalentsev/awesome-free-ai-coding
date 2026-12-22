@@ -781,6 +781,36 @@ def test_request_tier_keeps_the_payment_threshold_separate_from_both_caps(tmp_pa
     assert minute.condition == daily.condition == tier['condition']
 
 
+def test_paired_request_rates_reject_a_neighboring_period():
+    rate = {**QUOTA, 'quote': '60 requests/minute and 1,800 requests/hour per IP address.',
+            'period': 'minute', 'amount': 1800, 'value_phrase': '1,800 requests/hour',
+            'period_quote': 'requests/minute'}
+    with pytest.raises(ValueError, match='rate for its period'):
+        quota_text(rate)
+
+
+@pytest.mark.parametrize('quote, period, amount', [
+    ('60 requests/minute and 1,800 requests/hour per IP address.', 'hour', 1800),
+    ('Free without one 60 requests a minute, 400 a day', 'day', 400),
+])
+def test_paired_request_rates_follow_one_quote(tmp_path, quote, period, amount):
+    from freetier_radar.models import load_registry, save_registry
+
+    rate = dict(unit='requests', scope='ip', amount_from_quote=True, source=QUOTA['source'], quote=quote)
+    entry = Entry.model_validate({**BASE, 'quotas': [dict(rate, period=p) for p in ('minute', period)]})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [entry])
+    saved = path.read_text()
+    assert 'value_phrase:' not in saved and saved.count('60 requests') == 1
+    assert load_registry(path) == [entry]
+    path.write_text(saved.replace('60 requests', '65 requests'))
+    assert [q.amount for q in load_registry(path)[0].quotas] == [65, amount]
+    with pytest.raises(ValueError):
+        quota_text(dict(rate, period=period, quote=quote + ' and 500 requests/hour'))
+    with pytest.raises(ValueError):
+        quota_text(dict(rate, period='minute', quote=quote.replace('60', '-60')))
+
+
 def test_quota_table_follows_the_active_model_but_keeps_vendor_labels(tmp_path):
     from freetier_radar.models import load_registry, save_registry
 
