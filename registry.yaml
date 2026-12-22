@@ -679,15 +679,13 @@ entries:
   - family: subq-savant-1.4
     table_name: SubQ Savant 1.4 Free
     aa_auto: false
+  - family: muse-ember-1.1
+    table_name: Muse Ember 1.1 Free
   newcomers:
   - family: flint-v1.1
     'on': '2026-12-02'
     source: https://opencode.ai/inference/v1/models
     table_name: Flint 1.1 Free
-  - family: muse-ember-1.1
-    'on': '2026-12-08'
-    source: https://opencode.ai/inference/v1/models
-    table_name: Muse Ember 1.1 Free
   data_use:
     trains: 'yes'
     quote: During its free period, collected data may be used to improve the model.

@@ -3,7 +3,7 @@ layout: default
 title: 'muse-glimmer-30b free: no current listing, last listed 2026-12-13'
 description: No row currently lists muse-glimmer-30b under Free models. The list carried it at NVIDIA NIM (build.nvidia.com), Routeway, Requesty and LLMTR until 2026-12-13. Each row's page gives its current offer.
 permalink: /models/muse-glimmer-30b/
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-22
 crumb: muse-glimmer-30b
 ---
 
@@ -21,6 +21,10 @@ crumb: muse-glimmer-30b
 - [Routeway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/routeway/) — listed 2026-09-14 to 2026-12-11
 - [Requesty](https://mvalentsev.github.io/awesome-free-ai-coding/providers/requesty/) — listed 2026-09-17 to 2026-12-11
 - [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) — listed 2026-11-17 to 2026-11-23
+
+## Related models
+
+- [`muse-ember-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/) — free at opencode
 
 ---
 

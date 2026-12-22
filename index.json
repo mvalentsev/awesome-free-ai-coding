@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21",
+  "generated": "2026-12-22",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -1604,6 +1604,10 @@
           "aa_model": "mimo-v2-6-flash"
         },
         {
+          "family": "muse-ember-1.1",
+          "table_name": "Muse Ember 1.1 Free"
+        },
+        {
           "family": "nemotron-3.5-lightning",
           "table_name": "Nemotron 3.5 Lightning Free",
           "aa_model": "nemotron-3-5-lightning"
@@ -1620,12 +1624,6 @@
           "on": "2026-12-02",
           "source": "https://opencode.ai/inference/v1/models",
           "table_name": "Flint 1.1 Free"
-        },
-        {
-          "family": "muse-ember-1.1",
-          "on": "2026-12-08",
-          "source": "https://opencode.ai/inference/v1/models",
-          "table_name": "Muse Ember 1.1 Free"
         }
       ],
       "data_use": {
@@ -1702,7 +1700,8 @@
           "deepseek-v4.1-flash-1214",
           "nemotron-3.5-super-vl-120b-a12b",
           "hy4-flash",
-          "subq-savant-1.4"
+          "subq-savant-1.4",
+          "muse-ember-1.1"
         ],
         "ids": [],
         "what": "Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK",
@@ -1716,7 +1715,8 @@
           "deepseek-v4.1-flash-1214": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
           "hy4-flash": "",
-          "subq-savant-1.4": ""
+          "subq-savant-1.4": "",
+          "muse-ember-1.1": ""
         },
         "section": {
           "id": "agent-cli"
@@ -24462,6 +24462,13 @@
       ]
     },
     {
+      "family": "muse-ember-1.1",
+      "rows": [
+        "opencode"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/"
+    },
+    {
       "family": "nemotron-3-nano-omni",
       "rows": [
         "openrouter-free",
@@ -24989,11 +24996,6 @@
       "family": "motif-3",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/motif-3/"
-    },
-    {
-      "family": "muse-ember-1.1",
-      "rows": [],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/"
     },
     {
       "family": "muse-glimmer-30b",
@@ -27396,7 +27398,7 @@
       "checked_on": "2026-09-22",
       "reason": "The Turkish Presidency of Defence Industries' AI platform serves open models through an OpenAI-compatible API on H200s in Turkey, and its requests pass \"kota ve kredi kontrollerinden\" (through quota and credit checks), the credits earned by labelling data or spent on inference. The site has one way in, \"e-Devlet ile Giriş Yap\" (sign in with e-Devlet), through SSB's identity server on its EDEVLET realm — Turkey's state portal, which takes a Turkish identity number: a national identity wall. LLMTR's evren/* ids run on the caller's own EVREN key and are ignored on that row for the same reason.",
       "reopen_if": "EVREN takes sign-ins that need no e-Devlet account.",
-      "current": true
+      "current": false
     },
     {
       "domains": [

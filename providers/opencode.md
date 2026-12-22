@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'opencode free tier: limits, free models, verified 2026-12-21'
-description: 'Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK. Free models: deepseek-v4.1-flash-1214, nemotron-3.5-super-vl-120b-a12b, big-pickle, hy4-flash, mimo-v2.6-flash, nemotron-3.5-lightning and 1 more…'
+description: 'Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK. Free models: deepseek-v4.1-flash-1214, nemotron-3.5-super-vl-120b-a12b, big-pickle, hy4-flash, mimo-v2.6-flash, muse-ember-1.1 and 2 more. Use…'
 permalink: /providers/opencode/
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 crumb: opencode
 model_sort: true
 ---
@@ -20,7 +20,7 @@ Open-source coding agent whose opencode Zen gateway prices a rotating set of mod
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="deepseek-v4.1-flash-1214">[`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/)</span>, <span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="big-pickle">`big-pickle`</span>, <span data-model-family="hy4-flash">[`hy4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/)</span>, <span data-model-family="mimo-v2.6-flash">[`mimo-v2.6-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-flash/)</span>, <span data-model-family="nemotron-3.5-lightning">[`nemotron-3.5-lightning`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-lightning/)</span>, <span data-model-family="subq-savant-1.4">`subq-savant-1.4`</span></span>
+<span data-model-sort-inline><span data-model-family="deepseek-v4.1-flash-1214">[`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/)</span>, <span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="big-pickle">`big-pickle`</span>, <span data-model-family="hy4-flash">[`hy4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/)</span>, <span data-model-family="mimo-v2.6-flash">[`mimo-v2.6-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-flash/)</span>, <span data-model-family="muse-ember-1.1">[`muse-ember-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/)</span>, <span data-model-family="nemotron-3.5-lightning">[`nemotron-3.5-lightning`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-lightning/)</span>, <span data-model-family="subq-savant-1.4">`subq-savant-1.4`</span></span>
 
 ## Limits, in the vendor's words
 
@@ -39,7 +39,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 ## Connect
 
 - No API endpoint to paste: this row is a tool you install or sign in to.
-- In opencode's own model list: `DeepSeek V4.1 Flash 1214 Free`, `Nemotron 3.5 Super VL Free`, `Big Pickle`, `Hy4 flash Free`, `Nemotron 3.5 Lightning Free`, `SubQ Savant 1.4 Free`, `Flint 1.1 Free`, `Muse Ember 1.1 Free`
+- In opencode's own model list: `DeepSeek V4.1 Flash 1214 Free`, `Nemotron 3.5 Super VL Free`, `Big Pickle`, `Hy4 flash Free`, `Muse Ember 1.1 Free`, `Nemotron 3.5 Lightning Free`, `SubQ Savant 1.4 Free`, `Flint 1.1 Free`
 
 ## Evidence
 
@@ -55,6 +55,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-22` — Free models changed: added muse-ember-1.1
 - `2026-12-18` — Free models changed: added deepseek-v4.1-flash-1214; dropped deepseek-v4.1-flash
 - `2026-12-18` — Free models changed: added subq-savant-1.4
 - `2026-12-15` — Free models changed: dropped flint-v1.0

@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-21T23:27:42Z</updated>
+  <updated>2026-12-22T00:02:24Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/opencode/20261222T000224Z</id>
+    <title>Free models changed: opencode</title>
+    <link rel="alternate" href="https://opencode.ai"/>
+    <updated>2026-12-22T00:02:24Z</updated>
+    <summary type="text">added muse-ember-1.1 · free models: big-pickle, nemotron-3.5-lightning, mimo-v2.6-flash, deepseek-v4.1-flash-1214, nemotron-3.5-super-vl-120b-a12b, hy4-flash, subq-savant-1.4, muse-ember-1.1</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/evot/20261221T232742Z</id>
     <title>Archived: Evot</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://build.nvidia.com"/>
     <updated>2026-12-13T14:05:51Z</updated>
     <summary type="text">dropped deepseek-v4.1-flash, diffusiongemma, gemma-4-31b, gpt-oss-20b, llama-3.2-11b-vision, muse-glimmer-30b · free models: glm-5.3-flash, nemotron-3-ultra, laguna-xs-2.1, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, step-5-preview-600b-a27b, minimax-m3.1-flash, nemotron-3.5-bolt-e4b</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/nvidia-nim/20261212T211046Z</id>
-    <title>Free models changed: NVIDIA NIM (build.nvidia.com)</title>
-    <link rel="alternate" href="https://build.nvidia.com"/>
-    <updated>2026-12-12T21:10:46Z</updated>
-    <summary type="text">dropped llama-3.2-90b-vision · free models: glm-5.3-flash, nemotron-3-ultra, laguna-xs-2.1, muse-glimmer-30b, nemotron-3.5-lightning, gemma-4-31b, gpt-oss-20b, nemotron-3-nano-omni, diffusiongemma, llama-3.2-11b-vision, deepseek-v4.1-flash, nemotron-3.5-super-vl-120b-a12b, step-5-preview-600b-a27b, minimax-m3.1-flash, nemotron-3.5-bolt-e4b</summary>
   </entry>
 </feed>

@@ -3,7 +3,7 @@ layout: default
 title: 'muse-spark-1.3-contributor free: no current listing, last listed 2026-10-21'
 description: No row currently lists muse-spark-1.3-contributor under Free models. The list carried it at Cline and opencode until 2026-10-21. Each row's page gives its current offer.
 permalink: /models/muse-spark-1.3-contributor/
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-22
 crumb: muse-spark-1.3-contributor
 ---
 
@@ -19,6 +19,10 @@ crumb: muse-spark-1.3-contributor
 
 - [Cline](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cline/) — listed 2026-09-24 to 2026-10-21
 - [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) — listed 2026-09-16 to 2026-10-19
+
+## Related models
+
+- [`muse-ember-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/) — free at opencode
 
 ---
 
