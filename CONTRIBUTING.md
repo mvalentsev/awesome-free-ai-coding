@@ -997,6 +997,14 @@ outgrows its prompt budget, the `scout-discovery` artifact keeps the omitted
 public links and the run reports incomplete coverage. Split a growing source
 at its headings and compare the resulting sections with the original scope.
 
+The Update workflow reports verification and Scout as separate jobs.
+For a failed Scout job, rerun that job to reuse the original findings and
+commit. The first job transfers the public probe findings and, for a dry
+run with unpublished changes, an incremental Git bundle. Scout checks the
+commit before discovery. If the base has moved when proposal checks start,
+run Update again. A targeted run skips Scout. A failed Scout still
+fails the combined workflow even when verification succeeded.
+
 If the combined proposal fails the checks, the workflow checks the additions
 alone against the verification commit. It may open a pull request from that
 tree once the same checks pass. The combined failure remains visible in the

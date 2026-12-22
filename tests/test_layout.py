@@ -177,7 +177,7 @@ def test_the_run_checks_what_ci_would_before_it_commits():
 @pytest.mark.parametrize("failed", [False, True])
 def test_scout_branch_check_reports_failure_and_returns_its_status(tmp_path, failed):
     workflow = yaml.safe_load((ROOT / ".github/workflows/update.yml").read_text())
-    steps = workflow["jobs"]["update"]["steps"]
+    steps = workflow["jobs"]["scout"]["steps"]
     check = next(s for s in steps if s.get("name") == "Check the scout's branch")
     report = tmp_path / "scout-pr.md"
     report.write_text("## Scout proposals\n")

@@ -45,14 +45,13 @@ concurrency:
 
 jobs:
   update:
+    name: Verify and publish offers
+    outputs:
+      checkout: ${{ steps.handoff.outputs.checkout }}
+      head: ${{ steps.handoff.outputs.head }}
+      artifact: ${{ steps.transfer.outputs.artifact-id }}
     runs-on: ${{ fromJSON(vars.RUNNER || '"ubuntu-latest"') }}
-    # The scout keeps its own wall-clock budget (SCOUT_DEADLINE_SECONDS); this is
-    # the backstop for everything else, so a hung run cannot sit on the runner
-    # for the default six hours.
     timeout-minutes: 60
-    env:
-      SCOUT_PROPOSAL_DIR: failures/scout-proposal
-      SCOUT_CANDIDATE_DIR: failures/scout-candidates
     steps:
       # The whole history: freetier-bars dates every id a free lane lists
       # from the commits that added it to registry.yaml. The branch as it is
@@ -60,12 +59,14 @@ jobs:
       # that waited for another, or a rerun, builds on what was pushed since,
       # where that commit would be one its own push is refused on top of.
       - uses: actions/checkout@v7
+        id: start
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
 
       # Exact by necessity — see the note in ci.yml.
-      - uses: astral-sh/setup-uv@v10.4.0
+      - &setup-uv
+        uses: astral-sh/setup-uv@v10.4.0
         with:
           python-version: "3.12"
 
@@ -229,6 +230,93 @@ jobs:
           git diff --staged --quiet || git commit -m "chore: announcements $(date -u +%F)"
           git push
 
+      - name: Require selected providers to verify
+        if: ${{ always() && inputs.provider_ids }}
+        env:
+          PROBE_OUTCOME: ${{ steps.probe.outcome }}
+        run: test "$PROBE_OUTCOME" = success
+
+      - name: Preserve public page recovery evidence
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: public-page-reads
+          path: failures/page-reads/
+          if-no-files-found: ignore
+
+      - name: Preserve archived-offer review evidence
+        uses: actions/upload-artifact@v7
+        if: ${{ always() && !inputs.provider_ids }}
+        with:
+          name: archive-review
+          path: failures/archive-review/
+          if-no-files-found: error
+
+      - name: Prepare Scout input
+        id: handoff
+        if: ${{ !inputs.provider_ids }}
+        env:
+          START: ${{ steps.start.outputs.commit }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          test -s failures/failures.json
+          head=$(git rev-parse HEAD)
+          checkout=$head
+          if [ "$DRY_RUN" = true ] && [ "$head" != "$START" ]; then
+            checkout=$START
+            git bundle create failures/verification.bundle "$START..HEAD"
+          fi
+          echo "checkout=$checkout" >> "$GITHUB_OUTPUT"
+          echo "head=$head" >> "$GITHUB_OUTPUT"
+
+      - name: Save Scout input
+        id: transfer
+        if: ${{ !inputs.provider_ids }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: scout-input-${{ github.run_attempt }}
+          path: |
+            failures/failures.json
+            failures/verification.bundle
+          if-no-files-found: error
+
+  scout:
+    name: Scout and check proposals
+    needs: update
+    if: ${{ !inputs.provider_ids }}
+    runs-on: ${{ fromJSON(vars.RUNNER || '"ubuntu-latest"') }}
+    timeout-minutes: 60
+    env:
+      SCOUT_PROPOSAL_DIR: failures/scout-proposal
+      SCOUT_CANDIDATE_DIR: failures/scout-candidates
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.update.outputs.checkout }}
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.update.outputs.artifact }}
+          merge-multiple: true
+          path: failures
+
+      - name: Restore the exact verification commit
+        id: restore
+        env:
+          EXPECTED: ${{ needs.update.outputs.head }}
+        run: |
+          test -s failures/failures.json
+          if [ -f failures/verification.bundle ]; then
+            git fetch failures/verification.bundle HEAD
+            git switch --detach FETCH_HEAD
+          fi
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+
+      - *setup-uv
+
+      - run: uv sync
+
       - name: Scout (web discovery + LLM proposals)
         id: scout
         if: ${{ !inputs.provider_ids }}
@@ -262,7 +350,16 @@ jobs:
       - name: Check the scout's branch
         id: scout_checks
         if: steps.scout.outputs.changed == 'true'
+        env:
+          PUBLISH: ${{ !inputs.dry_run }}
         run: |
+          if [ "$PUBLISH" = true ]; then
+            remote=$(git ls-remote --exit-code origin "$GITHUB_REF")
+            if [ "${remote%%[[:space:]]*}" != "$(git rev-parse HEAD)" ]; then
+              echo "::error::The base moved since verification. Run Update again."
+              exit 1
+            fi
+          fi
           check_proposal() {
             local failed=0 cmd out
             {
@@ -335,6 +432,7 @@ jobs:
         if: ${{ !cancelled() && !inputs.dry_run && !inputs.provider_ids && (steps.scout_checks.outcome == 'success' || steps.scout_checks.outputs.candidates_ready == 'true') }}
         uses: peter-evans/create-pull-request@v8
         with:
+          base: ${{ github.ref_name }}
           branch: scout/weekly
           delete-branch: true
           title: "scout: registry proposals"
@@ -371,28 +469,6 @@ jobs:
           sys.exit(1 if aborted or outages or status.get("discovery_skipped")
                    or status.get("discovery_incomplete") else 0)
           PY
-
-      - name: Require selected providers to verify
-        if: ${{ always() && inputs.provider_ids }}
-        env:
-          PROBE_OUTCOME: ${{ steps.probe.outcome }}
-        run: test "$PROBE_OUTCOME" = success
-
-      - name: Preserve public page recovery evidence
-        uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: public-page-reads
-          path: failures/page-reads/
-          if-no-files-found: ignore
-
-      - name: Preserve archived-offer review evidence
-        uses: actions/upload-artifact@v7
-        if: ${{ always() && !inputs.provider_ids }}
-        with:
-          name: archive-review
-          path: failures/archive-review/
-          if-no-files-found: error
 
       - name: Preserve Scout discovery coverage
         uses: actions/upload-artifact@v7

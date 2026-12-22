@@ -238,12 +238,12 @@ def _indexnow_delivery(root: Path) -> tuple[str, str, str]:
     return (PAGES_ENVIRONMENT, DELIVERY_REF, f"{PAGES_REPAIR_GRACE:g}")
 
 
-def _update_steps(root: Path) -> list[dict]:
-    return yaml.safe_load((root / '.github/workflows/update.yml').read_text())['jobs']['update']['steps']
+def _scout_steps(root: Path) -> list[dict]:
+    return yaml.safe_load((root / '.github/workflows/update.yml').read_text())['jobs']['scout']['steps']
 
 
 def _scout_proposal_artifact(root: Path) -> tuple[str, ...]:
-    return tuple(step['with']['name'] for step in _update_steps(root)
+    return tuple(step['with']['name'] for step in _scout_steps(root)
                  if step.get('with', {}).get('path') == '${{ env.SCOUT_PROPOSAL_DIR }}')
 
 
@@ -255,7 +255,7 @@ def _scout_order(root: Path) -> tuple[str, ...]:
 
 
 def _scout_candidate_checks(root: Path) -> tuple[str, ...]:
-    check = next(s for s in _update_steps(root) if s.get('id') == 'scout_checks')['run']
+    check = next(s for s in _scout_steps(root) if s.get('id') == 'scout_checks')['run']
     if all(text in check for text in ('SCOUT_CANDIDATE_DIR', 'git restore --source=HEAD',
                                       'freetier-render && check_proposal', 'candidates_ready=true')):
         return ('additions',)

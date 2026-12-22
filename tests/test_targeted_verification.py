@@ -60,7 +60,9 @@ def test_workflow_passes_exact_provider_ids_as_arguments(tmp_path, selection, ex
 
 def test_targeted_workflow_does_not_start_unrelated_mutations_or_outreach():
     data = yaml.safe_load(Path('.github/workflows/update.yml').read_text())
-    steps = data['jobs']['update']['steps']
+    task = data['jobs']['scout']
+    assert task['needs'] == 'update' and '!inputs.provider_ids' in task['if']
+    steps = data['jobs']['update']['steps'] + task['steps']
     scout = next(step for step in steps if step.get('id') == 'scout')
     report_check = next(step for step in steps if step.get('id') == 'scout_checks')
     assert '!inputs.provider_ids' in scout['if']
@@ -81,8 +83,47 @@ def test_targeted_workflow_does_not_start_unrelated_mutations_or_outreach():
             assert '!inputs.provider_ids' in str(step.get('if', '')), name
 
 
+@pytest.mark.parametrize('dry,changed', [(False, True), (True, True), (True, False)])
+def test_scout_receives_exact_verified_tree_and_findings(tmp_path, dry, changed):
+    jobs = yaml.safe_load(Path('.github/workflows/update.yml').read_text())['jobs']
+    prepare = next(s for s in jobs['update']['steps'] if s.get('id') == 'handoff')
+    restore = next(s for s in jobs['scout']['steps'] if s.get('id') == 'restore')
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=tmp_path, text=True).strip()
+    git('init', '-q')
+    def commit(label):
+        (tmp_path/'registry.yaml').write_text(label)
+        git('add', 'registry.yaml')
+        git('-c', 'user.name=Test', '-c', 'user.email=test@example.org', 'commit', '-qm', label)
+        return git('rev-parse', 'HEAD')
+    base = commit('base')
+    head = commit('verified') if changed else base
+    (tmp_path/'failures').mkdir()
+    (tmp_path/'failures/failures.json').write_text('[{"id":"example","status":"fail"}]')
+    env = dict(os.environ, START=base, DRY_RUN=str(dry).lower(), GITHUB_OUTPUT=str(tmp_path/'receipt'))
+    subprocess.run(['bash','-e','-c', prepare['run']], cwd=tmp_path, env=env, check=True)
+    values = dict(line.split('=', 1) for line in (tmp_path/'receipt').read_text().splitlines())
+    assert values['checkout'] == (base if dry else head)
+    git('switch', '-q', '--detach', values['checkout'])
+    def replay(expected):
+        return subprocess.run(['bash','-e','-c', restore['run']], cwd=tmp_path,
+                              env=dict(env, EXPECTED=expected)).returncode
+    assert replay(head) == 0 and git('rev-parse', 'HEAD') == head
+    if not dry:
+        git('remote', 'add', 'origin', str(tmp_path))
+        git('branch', 'moved', base)
+        check = next(s for s in jobs['scout']['steps'] if s.get('id') == 'scout_checks')
+        result = subprocess.run(['bash', '-e', '-c', check['run']], cwd=tmp_path,
+                                env=dict(env, PUBLISH='true', GITHUB_REF='refs/heads/moved'),
+                                capture_output=True, text=True)
+        assert result.returncode == 1 and 'base moved' in result.stdout
+    assert replay('0' * 40) != 0
+    (tmp_path/'failures/failures.json').unlink()
+    assert replay(head) != 0
+
+
 def test_failed_scout_keeps_a_replayable_patch_separate_from_verification(tmp_path):
-    job = yaml.safe_load(Path('.github/workflows/update.yml').read_text())['jobs']['update']
+    job = yaml.safe_load(Path('.github/workflows/update.yml').read_text())['jobs']['scout']
     steps = job['steps']
     archive = next(step for step in steps if step.get('id') == 'scout_proposal')
     upload = next(step for step in steps if step.get('with', {}).get('name') == 'scout-proposal')
@@ -116,7 +157,7 @@ def test_failed_scout_keeps_a_replayable_patch_separate_from_verification(tmp_pa
 
 @pytest.mark.parametrize('candidate_fails', [False, True])
 def test_scout_rechecks_candidates_alone_when_a_repair_breaks_the_branch(tmp_path, candidate_fails):
-    job = yaml.safe_load(Path('.github/workflows/update.yml').read_text())['jobs']['update']
+    job = yaml.safe_load(Path('.github/workflows/update.yml').read_text())['jobs']['scout']
     check = next(step for step in job['steps'] if step.get('id') == 'scout_checks')
     (tmp_path / 'registry.yaml').write_text('verified row\n')
     (tmp_path / 'history.jsonl').write_text('verified history\n')
@@ -160,7 +201,7 @@ uv() {{
 
 @pytest.mark.parametrize('partial', ['discovery_skipped', 'discovery_incomplete', None])
 def test_scout_workflow_marks_incomplete_discovery_as_failed(tmp_path, partial):
-    steps = yaml.safe_load(Path('.github/workflows/update.yml').read_text())['jobs']['update']['steps']
+    steps = yaml.safe_load(Path('.github/workflows/update.yml').read_text())['jobs']['scout']['steps']
     check = next(step for step in steps if step.get('name') == 'Check the scout actually had a backend')
     status = {'llm_outages': [], 'aborted': None, 'feed_warnings': []}
     if partial:

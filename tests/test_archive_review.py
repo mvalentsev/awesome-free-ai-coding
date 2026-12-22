@@ -188,7 +188,8 @@ def test_scheduled_collection_runs_before_any_writer_or_backend_and_preserves_ev
     step=steps[position]
     assert '!inputs.provider_ids' in step['if']
     assert position < next(i for i,s in enumerate(steps) if s.get('id')=='commit')
-    assert position < next(i for i,s in enumerate(steps) if s.get('name','').startswith('Scout ('))
+    assert workflow['jobs']['scout']['needs'] == 'update'
+    assert any(s.get('id') == 'scout' for s in workflow['jobs']['scout']['steps'])
     upload=next(s for s in steps if s.get('name')=='Preserve archived-offer review evidence')
     assert 'always()' in upload['if'] and '!inputs.provider_ids' in upload['if']
     assert upload['with']['path']=='failures/archive-review/'

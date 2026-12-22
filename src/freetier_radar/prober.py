@@ -2778,7 +2778,7 @@ async def _amain(registry_path: Path, failures_dir: Path, dry_run: bool = False,
     ]
     (failures_dir / "failures.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False))
     print(f"probed {len(probed)} entries, {len(flagged)} need attention")
-    # failures.json never leaves the runner, so each flagged row is printed: a
+    # The Scout input and verification log must carry the same findings. A
     # probe that fails from CI and passes from a laptop cannot be reproduced
     # locally.
     for row in payload:
