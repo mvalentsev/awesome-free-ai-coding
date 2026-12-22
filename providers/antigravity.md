@@ -3,7 +3,7 @@ layout: default
 title: 'Google Antigravity free tier: limits, free models, verified 2026-12-21'
 description: 'Google''s agent-first app, IDE and CLI with a $0 Individual plan. Free models: gemini-4-hydrogen. Follow the Free & Google AI Plus column of the model table. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity.'
 permalink: /providers/antigravity/
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 crumb: Google Antigravity
 ---
 
@@ -40,7 +40,7 @@ What you send may be used to train or improve models unless you turn that off. I
 ## Connect
 
 - No API endpoint to paste: this row is a tool you install or sign in to.
-- In Google Antigravity's own model list: `Gemini 4 Hydrogen`
+- In Google Antigravity's own model list: `Gemini Hydrogen`, `Gemini Helium`
 
 ## Evidence
 

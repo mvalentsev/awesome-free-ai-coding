@@ -2978,18 +2978,18 @@ entries:
     label: Agent allowance
     source: *antigravity-source-2
     quote: A meaningful quota, refreshed weekly
-    reviewed_on: '2026-12-04'
+    reviewed_on: '2026-12-22'
   - unit: completions
     scope: account
     state: unmetered
     label: Tab
     source: *antigravity-source-2
     quote: Unlimited Tab completions
-    reviewed_on: '2026-12-04'
+    reviewed_on: '2026-12-22'
   free_part: models
   models:
   - family: gemini-4-hydrogen
-    table_name: Gemini 4 Hydrogen
+    table_name: Gemini Hydrogen
     aa_auto: false
   model_access:
     gemini-3.8-flash:
@@ -3017,6 +3017,11 @@ entries:
   - claude-sonnet-4.6
   - gemini-3.8-flash
   - gpt-oss-120b
+  newcomers:
+  - family: gemini-helium
+    'on': '2026-12-18'
+    source: https://antigravity.google/docs/changelog
+    table_name: Gemini Helium
   data_use:
     trains: opt-out
     quote: We use Interactions to evaluate, develop, and improve Google and Alphabet

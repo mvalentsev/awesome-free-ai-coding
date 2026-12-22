@@ -5852,7 +5852,7 @@
           "label": "Agent allowance",
           "source": "https://antigravity.google/docs/plans",
           "quote": "A meaningful quota, refreshed weekly",
-          "reviewed_on": "2026-12-04",
+          "reviewed_on": "2026-12-22",
           "amount": null
         },
         {
@@ -5862,7 +5862,7 @@
           "label": "Tab",
           "source": "https://antigravity.google/docs/plans",
           "quote": "Unlimited Tab completions",
-          "reviewed_on": "2026-12-04",
+          "reviewed_on": "2026-12-22",
           "amount": null,
           "period": null
         }
@@ -5871,7 +5871,7 @@
       "models": [
         {
           "family": "gemini-4-hydrogen",
-          "table_name": "Gemini 4 Hydrogen",
+          "table_name": "Gemini Hydrogen",
           "aa_auto": false
         }
       ],
@@ -5906,6 +5906,14 @@
         "claude-sonnet-4.6",
         "gemini-3.8-flash",
         "gpt-oss-120b"
+      ],
+      "newcomers": [
+        {
+          "family": "gemini-helium",
+          "on": "2026-12-18",
+          "source": "https://antigravity.google/docs/changelog",
+          "table_name": "Gemini Helium"
+        }
       ],
       "data_use": {
         "trains": "opt-out",

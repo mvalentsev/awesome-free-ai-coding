@@ -3,7 +3,7 @@ layout: default
 title: 'gemini-4-hydrogen free: 2 providers, limits and ids, provider probes 2026-12-21'
 description: gemini-4-hydrogen is served free by Google AI Studio (Gemini API) and Google Antigravity. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemini-4-hydrogen/
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 crumb: gemini-4-hydrogen
 ---
 
@@ -49,7 +49,7 @@ Tab: Unmetered completions per account
 
 Follow the Free & Google AI Plus column of the model table. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity.
 - No API endpoint to paste: this row is a tool you install or sign in to.
-- In Google Antigravity's own model list: `Gemini 4 Hydrogen`
+- In Google Antigravity's own model list: `Gemini Hydrogen`
 - What you send may be used to train or improve models unless you turn that off ([the vendor's words](https://antigravity.google/terms)).
 
 ## Related models
