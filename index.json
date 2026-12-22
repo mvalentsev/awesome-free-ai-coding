@@ -1572,7 +1572,7 @@
           "label": "Free model usage",
           "source": "https://opencode.ai/v2/docs/console/models/",
           "quote": "Big Pickle",
-          "reviewed_on": "2026-12-15",
+          "reviewed_on": "2026-12-22",
           "amount": null,
           "period": null
         }
@@ -1668,19 +1668,19 @@
             "name": "Jev 1.13 Free",
             "source": "https://docs.typesafe.ai/introduction/coding-agents",
             "quote": "It does not generate text, write code, or hold a conversation.",
-            "reviewed_on": "2026-12-15"
+            "reviewed_on": "2026-12-22"
           },
           {
             "name": "Iceman Free",
             "source": "https://opencode.ai/v2/docs/console/models/",
             "quote": "Iceman Free is a stealth model that's free on OpenCode for a limited time.",
-            "reviewed_on": "2026-12-15"
+            "reviewed_on": "2026-12-22"
           },
           {
             "name": "Tidepool Alpha Free",
             "source": "https://opencode.ai/v2/docs/console/models/",
             "quote": "Tidepool Alpha Free is a stealth model that's free on OpenCode for a limited time.",
-            "reviewed_on": "2026-12-15"
+            "reviewed_on": "2026-12-22"
           }
         ]
       },
