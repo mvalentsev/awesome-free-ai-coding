@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from .prober import SourceReader
 
 UNKNOWN_RECHECK_DAYS = 7
+_COUNT = r'(?:[1-9][0-9]{0,2}(?:,[0-9]{3})+|[1-9][0-9]*)'
 # Shared model tables can have columns beyond the selected binding. Keep their
 # expansion bounded too; exact quota tables use their smaller bound width.
 MAX_TABLE_COLUMNS = 1000
@@ -315,7 +316,7 @@ class UsageQuota(BaseModel):
         """Select one request count from a complete set of named periods."""
         if self.read != 'page' or self.unit != 'requests':
             return None
-        count = r'(?:[1-9][0-9]{0,2}(?:,[0-9]{3})+|[1-9][0-9]*)'
+        count = _COUNT
         for pattern in (
             rf'(?P<minute>{count} requests/minute) and (?P<hour>{count} requests/hour)(?: per [^0-9./]+)?\.?',
             rf'(?:[A-Za-z ]+ )?(?P<minute>{count} requests a minute), (?P<day>{count} a day)\.?',
@@ -372,6 +373,11 @@ class UsageQuota(BaseModel):
         return self.model_ids or self.families
 
     @property
+    def needs_review(self) -> bool:
+        return (self.read == 'script-field' or self.amount is None or self.period is None
+                or self.state is not None or self.scope in ('unspecified', 'disputed'))
+
+    @property
     def is_catalog(self) -> bool:
         return self.read in ('catalog', 'catalog-field')
 
@@ -402,12 +408,24 @@ class UsageQuota(BaseModel):
     def _evidence(self):
         if '…' in self.quote or '...' in self.quote:
             raise ValueError('quota.quote needs one complete source fragment')
-        selected = self.request_rate() if self.amount_from_quote or self.amount is not None else None
+        fixed = self.amount_from_quote or self.amount is not None
+        # Keep the complete label for source checks but exclude its version from the cap.
+        labeled = re.fullmatch(rf'[^:\n]+: ({_COUNT}) ([A-Za-z]+)', self.quote) if fixed and self.read == 'page' else None
+        selected_amount = None
+        if labeled and (units := RATE_UNITS.get(labeled[2].upper())):
+            if units != (self.unit, self.period) or self.window != 1:
+                raise ValueError('quota unit and period must match the labeled rate')
+            if self.value_phrase and self.value_phrase not in (self.quote, self.quote[labeled.start(1):]):
+                raise ValueError('quota value_phrase must include the labeled rate')
+            self.value_phrase = self.value_phrase or self.quote
+            self.amount_from_quote = True
+            selected_amount = labeled[1]
+        selected = self.request_rate() if fixed else None
         if selected:
             if self.value_phrase and self.value_phrase != selected:
                 raise ValueError('quota value_phrase must match the rate for its period')
             self.value_phrase = selected
-        if (self.amount_from_quote or self.amount is not None) and (tier := self.request_tier()):
+        if fixed and (tier := self.request_tier()):
             threshold, rate = tier
             if self.condition_quote and self.condition_quote != threshold:
                 raise ValueError('quota condition must match the quoted payment threshold')
@@ -442,7 +460,7 @@ class UsageQuota(BaseModel):
                         raise ValueError('quota period must match the sliding window in its cell')
                     phrase = rate[1]
             elif self.read in ('page', 'catalog'):
-                phrase = self.value_phrase or self.quote
+                phrase = selected_amount or self.value_phrase or self.quote
             else:
                 raise ValueError('quota.amount_from_quote needs a page or catalog quote or an exact table cell')
             values = _numbers(phrase)
@@ -502,7 +520,9 @@ class UsageQuota(BaseModel):
                 unit_phrase += ' requests'
             if not re.search(units, unit_phrase, re.I) or (periods and not re.search(periods, period_evidence, re.I)):
                 raise ValueError('quota unit and period need evidence in their source quote')
-        if (self.amount is None or self.period is None or self.state or self.scope in ('unspecified','disputed')) and self.reviewed_on is None:
+        if self.needs_review and self.reviewed_on is None:
+            if self.read == 'script-field':
+                raise ValueError('script fields need a dated unit/period review')
             raise ValueError('an unresolved quota needs a dated review')
         if self.state in ('variable','unmetered','account-specific') and self.amount is not None:
             raise ValueError('a variable, unmetered or account-specific allowance has no fixed amount')
@@ -548,8 +568,8 @@ class UsageQuota(BaseModel):
         elif self.catalog_field is not None:
             raise ValueError('quota.catalog_field requires read=catalog-field')
         if self.read == 'script-field':
-            if self.script_field is None or self.amount is None or self.reviewed_on is None:
-                raise ValueError('script fields need a numeric amount, plan selector and dated unit/period review')
+            if self.script_field is None or self.amount is None:
+                raise ValueError('script fields need a numeric amount and plan selector')
         elif self.script_field is not None:
             raise ValueError('quota.script_field requires read=script-field')
         if self.period in ('one-time','concurrent',None) and (self.window != 1 or self.rolling):
@@ -625,10 +645,7 @@ def quota_changes(body: str, quota: UsageQuota) -> list[str]:
 
 def quota_review_changes(quota: UsageQuota, today: date) -> list[str]:
     """A matching source cannot renew a manual unit, scope or allowance review."""
-    unresolved = (quota.read == 'script-field' or quota.amount is None
-                  or quota.period is None or quota.state
-                  or quota.scope in ('unspecified', 'disputed'))
-    if quota.reviewed_on and unresolved and review_due(quota.reviewed_on, today):
+    if quota.reviewed_on and quota.needs_review and review_due(quota.reviewed_on, today):
         return ['unresolved quota needs a fresh dated review']
     return []
 

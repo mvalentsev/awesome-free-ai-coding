@@ -781,20 +781,35 @@ def test_request_tier_keeps_the_payment_threshold_separate_from_both_caps(tmp_pa
     assert minute.condition == daily.condition == tier['condition']
 
 
-def test_request_budget_cannot_assign_an_hourly_cap_to_a_day():
-    quote = 'Regular account 20 requests per minute 500 requests per hour 2,500 requests per day 3'
-    rate = {**QUOTA, 'quote': quote, 'period': 'day', 'amount': 500,
-            'value_phrase': '500 requests per hour', 'period_quote': 'per day'}
+@pytest.mark.parametrize('quote, period, amount, phrase, evidence', [
+    ('Regular account 20 requests per minute 500 requests per hour 2,500 requests per day 3',
+     'day', 500, '500 requests per hour', 'per day'),
+    ('60 requests/minute and 1,800 requests/hour per IP address.',
+     'minute', 1800, '1,800 requests/hour', 'requests/minute'),
+])
+def test_request_rates_reject_a_neighboring_period(quote, period, amount, phrase, evidence):
+    rate = {**QUOTA, 'quote': quote, 'period': period, 'amount': amount,
+            'value_phrase': phrase, 'period_quote': evidence}
     with pytest.raises(ValueError, match='rate for its period'):
         quota_text(rate)
 
 
-def test_paired_request_rates_reject_a_neighboring_period():
-    rate = {**QUOTA, 'quote': '60 requests/minute and 1,800 requests/hour per IP address.',
-            'period': 'minute', 'amount': 1800, 'value_phrase': '1,800 requests/hour',
-            'period_quote': 'requests/minute'}
-    with pytest.raises(ValueError, match='rate for its period'):
-        quota_text(rate)
+def test_daily_requests_exclude_the_model_version(tmp_path):
+    from freetier_radar.models import load_registry, save_registry
+
+    quote = 'Manta Mini 1.0: 50 RPD'
+    rate = {**QUOTA, 'period': 'day', 'quote': quote, 'value_phrase': quote}
+    with pytest.raises(ValueError):
+        quota_text(dict(rate, amount=1))
+    with pytest.raises(ValueError, match='labeled rate'):
+        quota_text(dict(rate, amount=50, period='minute', period_quote='per minute'))
+    entry = Entry.model_validate({**BASE, 'quotas': [dict(rate, amount=50)]})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [entry])
+    saved = path.read_text()
+    assert 'amount:' not in saved and saved.count(quote) == 1
+    path.write_text(saved.replace('50 RPD', '1,500 RPD'))
+    assert load_registry(path)[0].quotas[0].amount == 1500
 
 
 @pytest.mark.parametrize('quote, period, amount', [

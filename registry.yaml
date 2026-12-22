@@ -4597,7 +4597,7 @@ entries:
     interactive use, not production or unattended batches. The operator is Nebula
     Nova Inc. Audio and embedding quotas do not establish coding-model allowances.
   quotas:
-  - amount: 50.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account-model
@@ -4608,7 +4608,7 @@ entries:
     model_ids:
     - &meganova-model-2 meganova-ai/manta-mini-1.0
     reviewed_on: '2026-10-06'
-  - amount: 50.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account-model
@@ -4619,7 +4619,7 @@ entries:
     model_ids:
     - &meganova-model-3 meganova-ai/manta-flash-1.0
     reviewed_on: '2026-10-06'
-  - amount: 50.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account-model
@@ -4630,7 +4630,7 @@ entries:
     model_ids:
     - &meganova-model-1 mistralai/Mistral-Small-3.2-24B-Instruct-2506
     reviewed_on: '2026-10-06'
-  - amount: 500.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account-model
@@ -4643,7 +4643,7 @@ entries:
     model_ids:
     - *meganova-model-2
     reviewed_on: '2026-10-06'
-  - amount: 500.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account-model
@@ -4656,7 +4656,7 @@ entries:
     model_ids:
     - *meganova-model-3
     reviewed_on: '2026-10-06'
-  - amount: 300.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account-model
@@ -4669,7 +4669,7 @@ entries:
     model_ids:
     - *meganova-model-1
     reviewed_on: '2026-10-06'
-  - amount: 50.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account-model
@@ -4682,7 +4682,7 @@ entries:
     model_ids:
     - &meganova-model-5 meganova-ai/manta-pro-1.0
     reviewed_on: '2026-10-06'
-  - amount: 50.0
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: account-model
@@ -4745,6 +4745,8 @@ entries:
     - Sao10K/L3-70B-Euryale-v2.1
     - Sao10K/L3-8B-Stheno-v3.2
     - MegaNova/Web-Search
+    - TheDrummer/Artemis-31B-v1.2
+    - TheDrummer/Skyfall-31B-v4.2
     no_family_ids:
     - *meganova-model-2
     - *meganova-model-3

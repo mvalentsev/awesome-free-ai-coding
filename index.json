@@ -8810,7 +8810,9 @@
           "Steelskull/L3.3-MS-Nevoria-70b",
           "Sao10K/L3-70B-Euryale-v2.1",
           "Sao10K/L3-8B-Stheno-v3.2",
-          "MegaNova/Web-Search"
+          "MegaNova/Web-Search",
+          "TheDrummer/Artemis-31B-v1.2",
+          "TheDrummer/Skyfall-31B-v4.2"
         ],
         "no_family_ids": [
           "meganova-ai/manta-mini-1.0",
