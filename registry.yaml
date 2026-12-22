@@ -9214,31 +9214,32 @@ entries:
   - *minimax-code-source-2
   - https://agent.minimax.io/docs/changelog
   - https://github.com/MiniMax-AI/minimax-code
-  - &minimax-code-source-5 https://agent.minimax.io/doc/en/terms-of-service.html
+  - https://github.com/MiniMax-AI/minimax-code/issues/690
+  - &minimax-code-source-6 https://agent.minimax.io/doc/en/terms-of-service.html
   - https://agent.minimax.cn/docs/code/account/usage
   - https://agent.minimaxi.com/docs/cli/quick-start
   card_required: false
-  offering: Daily check-in credits for MiniMax Code tasks, including programming.
-  limits: Sign in to claim daily credits. The desktop app shows your credit balance
-    and usage in Settings. In the terminal, /checkin shows the reward and expiry.
-    The current usage guide directs users to their account for billing rules. It gives
-    no fixed point-to-token rate. The CLI also supports a separate account plan and
-    BYOK. Global and mainland accounts use separate sites. Users must be at least
-    16.
+  offering: Daily coding credits via check-in. Eligibility for free accounts is disputed.
+  limits: Global users report failed check-ins on free accounts. Before starting a
+    task, confirm the credit balance in desktop Settings or check the reward and expiry
+    with /checkin in the terminal. The usage guide gives no fixed point-to-token rate.
+    The CLI also supports a separate account plan and BYOK. Global and mainland accounts
+    use separate sites. Users must be at least 16.
   quotas:
   - unit: points
     period: day
     scope: account
-    label: Daily check-in
+    state: disputed
+    label: Check-in
     quote: &minimax-code-quota-1-quote Log in daily to claim free credits and try
       programming, office work, content creation, and other tasks.
-    reviewed_on: '2026-12-11'
+    reviewed_on: '2026-12-22'
   free_part: sum
   models: []
   border:
     left_out: []
     'on': '2026-09-29'
-    source: *minimax-code-source-5
+    source: *minimax-code-source-6
     quote: We make no representation that the Services or its content is accessible
       or appropriate for use in all jurisdictions
   probe:

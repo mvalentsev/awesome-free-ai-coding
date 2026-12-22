@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'MiniMax Code free tier: limits, free models, verified 2026-12-21'
-description: Daily check-in credits for MiniMax Code tasks, including programming. Sign in to claim daily credits. The desktop app shows your credit balance and usage in Settings. In the terminal, /checkin shows the reward and expiry. The current usage guide directs users to their account for billing rules. It…
+description: Daily coding credits via check-in. Eligibility for free accounts is disputed. Global users report failed check-ins on free accounts. Before starting a task, confirm the credit balance in desktop Settings or check the reward and expiry with /checkin in the terminal. The usage guide gives no fixed…
 permalink: /providers/minimax-code/
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-22
 crumb: MiniMax Code
 ---
 
@@ -15,7 +15,7 @@ crumb: MiniMax Code
 
 ## What you get
 
-Daily check-in credits for MiniMax Code tasks, including programming.
+Daily coding credits via check-in. Eligibility for free accounts is disputed.
 
 ## Free models
 
@@ -23,9 +23,9 @@ The free offer is a budget for model usage across the catalog. See Limits for it
 
 ## Limits, in the vendor's words
 
-Daily check-in: Daily points allowance: amount not published per account
+Check-in: Daily points allowance: published sources disagree per account
 
-Sign in to claim daily credits. The desktop app shows your credit balance and usage in Settings. In the terminal, /checkin shows the reward and expiry. The current usage guide directs users to their account for billing rules. It gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.
+Global users report failed check-ins on free accounts. Before starting a task, confirm the credit balance in desktop Settings or check the reward and expiry with /checkin in the terminal. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.
 
 ## Where it is offered
 
@@ -42,6 +42,7 @@ The vendor names no country it keeps the offer from ([source](https://agent.mini
 - Source: <https://code.minimax.io/about>
 - Source: <https://agent.minimax.io/docs/changelog>
 - Source: <https://github.com/MiniMax-AI/minimax-code>
+- Source: <https://github.com/MiniMax-AI/minimax-code/issues/690>
 - Source: <https://agent.minimax.io/doc/en/terms-of-service.html>
 - Source: <https://agent.minimax.cn/docs/code/account/usage>
 - Source: <https://agent.minimaxi.com/docs/cli/quick-start>
