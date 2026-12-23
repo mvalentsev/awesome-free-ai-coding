@@ -23,7 +23,7 @@ The free offer is a budget for model usage across the catalog. See Limits for it
 
 ## Limits, in the vendor's words
 
-$2/5 hours; $5/week; $10/month; 4 requests at once per account
+$2/5 hours; $5/week; $5/month; 4 requests at once per account
 
 Link a GitHub account to activate Free. Credits are shared across eligible models at their token prices. The Free allowance works in CCode. The API reference says "Other tools need a paid plan."
 

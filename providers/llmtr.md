@@ -20,17 +20,21 @@ Turkish OpenAI-compatible gateway with free models on a zero balance and dated p
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="inkling-2-mini">[`inkling-2-mini`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-mini/)</span>, <span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="nemotron-3-ultra">[`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/)</span>, <span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)</span></span>
+<span data-model-sort-inline><span data-model-family="inkling-2-mini">[`inkling-2-mini`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-mini/)</span>, <span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="nemotron-3-ultra">[`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/)</span>, <span data-model-family="qwen3.8-27b">[`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/) (until 2026-12-30)</span></span>
 
 ## Limits, in the vendor's words
 
-Nemotron Ultra and Qwen3.8 27B: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`
+Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`
+
+Heabsy Qwen3.8 27B: Daily usage allowance: amount not published per account (Text only. Allow data transfer to Heabsy in Settings. Omit reasoning_effort.); for `heabsy/qwen3.8-27b-heabsy-free`
 
 Nemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`
 
 LFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`
 
 Parallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`
+
+North Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`
 
 Some free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.
 
@@ -46,10 +50,11 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 - Base URL: `https://llmtr.com/v1`
 - Key: `LLMTR_API_KEY` — get one at <https://llmtr.com/dashboard/api-keys>
-- Callable ids: `thinkingmachines/inkling-2-mini-free`, `nvidia/nemotron-3.5-super-vl-free`, `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`, `liquid/lfm3-1.7b-free`, `parallel/parallel-free`
+- Callable ids: `thinkingmachines/inkling-2-mini-free`, `nvidia/nemotron-3.5-super-vl-free`, `nvidia/nemotron-3-ultra-550b-a55b`, `heabsy/qwen3.8-27b-heabsy-free`, `liquid/lfm3-1.7b-free`, `parallel/parallel-free`, `sybil/north-alpha-1`
+- `heabsy/qwen3.8-27b-heabsy-free`: free until 2026-12-30 07:31+03:00 ([conditions](https://llmtr.com/docs/en/gateway/heabsy/))
 - `liquid/lfm3-1.7b-free`: free until 2026-12-30 23:59+03:00 ([conditions](https://llmtr.com/docs/en/gateway/liquid/))
 - `parallel/parallel-free`: free until 2027-01-04 23:59+03:00 ([conditions](https://llmtr.com/docs/en/gateway/parallel/))
-- Note: New accounts have a lower free allowance for 24 hours. Nemotron3.5 VL: omit reasoning_effort; reasoning: false disables thinking.
+- Note: On Nemotron3.5 VL, omit reasoning_effort and use reasoning: false to disable thinking. Tool calling is unreliable on North Alpha.
 
 Try it from your terminal with your key in `LLMTR_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
@@ -121,6 +126,8 @@ curl -s https://llmtr.com/v1/chat/completions \
 - Source: <https://llmtr.com/docs/en/gateway/liquid/>
 - Source: <https://llmtr.com/docs/en/gateway/parallel/>
 - Source: <https://llmtr.com/docs/en/gateway/prime-intellect/>
+- Source: <https://llmtr.com/en/models/heabsy/qwen3.8-27b-heabsy-free>
+- Source: <https://llmtr.com/docs/en/gateway/sybil/>
 
 ## History
 

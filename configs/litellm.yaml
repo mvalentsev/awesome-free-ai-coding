@@ -521,13 +521,6 @@ model_list:
     api_base: https://llmtr.com/v1
     api_key: os.environ/LLMTR_API_KEY
     use_chat_completions_api: true
-- model_name: llmtr/qwen/qwen3.8-27b-free
-  litellm_params:
-    model: openai/qwen/qwen3.8-27b-free
-    api_base: https://llmtr.com/v1
-    api_key: os.environ/LLMTR_API_KEY
-    use_chat_completions_api: true
-    max_tokens: 16384
 - model_name: llmtr/nvidia/nemotron-3.5-super-vl-free
   litellm_params:
     model: openai/nvidia/nemotron-3.5-super-vl-free
@@ -556,6 +549,21 @@ model_list:
 - model_name: llmtr/thinkingmachines/inkling-2-mini-free
   litellm_params:
     model: openai/thinkingmachines/inkling-2-mini-free
+    api_base: https://llmtr.com/v1
+    api_key: os.environ/LLMTR_API_KEY
+    use_chat_completions_api: true
+- model_name: llmtr/heabsy/qwen3.8-27b-heabsy-free
+  litellm_params:
+    model: openai/heabsy/qwen3.8-27b-heabsy-free
+    api_base: https://llmtr.com/v1
+    api_key: os.environ/LLMTR_API_KEY
+    use_chat_completions_api: true
+  model_info:
+    access: free until 2026-12-30 07:31+03:00
+    source: https://llmtr.com/docs/en/gateway/heabsy/
+- model_name: llmtr/sybil/north-alpha-1
+  litellm_params:
+    model: openai/sybil/north-alpha-1
     api_base: https://llmtr.com/v1
     api_key: os.environ/LLMTR_API_KEY
     use_chat_completions_api: true
@@ -635,144 +643,216 @@ model_list:
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/deepseek-v4-flash-0731
   litellm_params:
     model: openai/deepseek-v4-flash-0731
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/deepseek-v4.1-flash
   litellm_params:
     model: openai/deepseek-v4.1-flash
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/model-pricing
 - model_name: alibaba-model-studio/glm-5.3
   litellm_params:
     model: openai/glm-5.3
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/glm-5.2
   litellm_params:
     model: openai/glm-5.2
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen3.7-max
   litellm_params:
     model: openai/qwen3.7-max
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen3.7-plus
   litellm_params:
     model: openai/qwen3.7-plus
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen3.7-flash
   litellm_params:
     model: openai/qwen3.7-flash
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen3.6-plus
   litellm_params:
     model: openai/qwen3.6-plus
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen3.6-flash
   litellm_params:
     model: openai/qwen3.6-flash
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen3.6-35b-a3b
   litellm_params:
     model: openai/qwen3.6-35b-a3b
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen3.6-27b
   litellm_params:
     model: openai/qwen3.6-27b
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen3.5-plus
   litellm_params:
     model: openai/qwen3.5-plus
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen3.5-flash
   litellm_params:
     model: openai/qwen3.5-flash
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen3.5-397b-a17b
   litellm_params:
     model: openai/qwen3.5-397b-a17b
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen3.5-122b-a10b
   litellm_params:
     model: openai/qwen3.5-122b-a10b
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen3.5-35b-a3b
   litellm_params:
     model: openai/qwen3.5-35b-a3b
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen3.5-27b
   litellm_params:
     model: openai/qwen3.5-27b
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen3-coder-flash
   litellm_params:
     model: openai/qwen3-coder-flash
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen-max
   litellm_params:
     model: openai/qwen-max
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen-plus
   litellm_params:
     model: openai/qwen-plus
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen-flash
   litellm_params:
     model: openai/qwen-flash
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/qwen3-vl-plus
   litellm_params:
     model: openai/qwen3-vl-plus
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: alibaba-model-studio/glm-5.1
   litellm_params:
     model: openai/glm-5.1
     api_base: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
     api_key: os.environ/ALIBABA_MODEL_STUDIO_API_KEY
     use_chat_completions_api: true
+  model_info:
+    access: existing quota only
+    source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
 - model_name: bazaarlink/qwen/qwen3.7-flash:free
   litellm_params:
     model: openai/qwen/qwen3.7-flash:free
@@ -1446,6 +1526,18 @@ model_list:
     api_base: https://api.abliteration.ai/v1
     api_key: os.environ/ABLITERATION_AI_API_KEY
     use_chat_completions_api: true
+- model_name: abliteration-ai/arlen-1
+  litellm_params:
+    model: openai/arlen-1
+    api_base: https://api.abliteration.ai/v1
+    api_key: os.environ/ABLITERATION_AI_API_KEY
+    use_chat_completions_api: true
+- model_name: abliteration-ai/abliterated-model-large-flash-v2
+  litellm_params:
+    model: openai/abliterated-model-large-flash-v2
+    api_base: https://api.abliteration.ai/v1
+    api_key: os.environ/ABLITERATION_AI_API_KEY
+    use_chat_completions_api: true
 - model_name: impossibl/zai/glm-5.3-flash
   litellm_params:
     model: openai/zai/glm-5.3-flash
@@ -1623,7 +1715,7 @@ model_list:
 - model_name: mixlayer/qwen/qwen3.5-4b-free
   litellm_params:
     model: openai/qwen/qwen3.5-4b-free
-    api_base: https://models.mixlayer.ai/v1
+    api_base: https://mixlayer.ai/v1
     api_key: os.environ/MIXLAYER_API_KEY
     use_chat_completions_api: true
 - model_name: upstage/solar-pro4
@@ -1786,6 +1878,12 @@ model_list:
 - model_name: crowllm/glm-5.3-flash:free
   litellm_params:
     model: openai/glm-5.3-flash:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/deepseek-v4-flash-0731:free
+  litellm_params:
+    model: openai/deepseek-v4-flash-0731:free
     api_base: https://crowllm.com/v1
     api_key: os.environ/CROWLLM_API_KEY
     use_chat_completions_api: true

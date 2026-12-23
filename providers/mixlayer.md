@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Mixlayer free tier: limits, free models, verified 2026-12-23'
-description: 'Serverless open models priced per token, one of them at $0 and callable without prepaid credit. Free models: qwen3.5-4b. The free route can be used without prepaid credit. Paid models require a funded balance. The zero-priced Qwen route is separate from metered models. Rate limits are set per…'
+description: 'Serverless open models priced per token, one of them at $0 and callable without prepaid credit. Free models: qwen3.5-4b. Create an API key in the console. Check your organization’s rate limits for the selected model. Paid models are billed separately.'
 permalink: /providers/mixlayer/
 last_modified_at: 2026-12-23
 crumb: Mixlayer
@@ -25,7 +25,7 @@ Serverless open models priced per token, one of them at $0 and callable without 
 
 Usage allowance: see your account for values (period not published) per organization per model
 
-The free route can be used without prepaid credit. Paid models require a funded balance. The zero-priced Qwen route is separate from metered models. Rate limits are set per organization and model, with actual values unpublished. The operator is Mixlayer Labs Inc.
+Create an API key in the console. Check your organization’s rate limits for the selected model. Paid models are billed separately.
 
 ## Where it is offered
 
@@ -37,15 +37,15 @@ What you send is not used to train models. In the vendor's words: “By default,
 
 ## Connect
 
-- Base URL: `https://models.mixlayer.ai/v1`
+- Base URL: `https://mixlayer.ai/v1`
 - Key: `MIXLAYER_API_KEY` — get one at <https://console.mixlayer.com/app/api-keys>
-- Codex CLI: [`configs/codex/mixlayer.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/mixlayer.config.toml) — copy it to `~/.codex/`, then `codex -p mixlayer`; set up on the lane by the vendor's own page, <https://docs.mixlayer.com/codex-cli>: "A separate profile keeps Mixlayer isolated from your default Codex configuration"
+- Codex CLI: [`configs/codex/mixlayer.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/mixlayer.config.toml) — copy it to `~/.codex/`, then `codex -p mixlayer`; set up on the lane by the vendor's own page, <https://docs.mixlayer.com/codex-cli>: "Codex supports custom model providers through the Responses API. Configure Mixlayer as a provider to use any model available to your API key."
 - Callable ids: `qwen/qwen3.5-4b-free`
 
 Try it from your terminal with your key in `MIXLAYER_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
 ```sh
-curl -s https://models.mixlayer.ai/v1/chat/completions \
+curl -s https://mixlayer.ai/v1/chat/completions \
   -H "Authorization: Bearer $MIXLAYER_API_KEY" \
   -H 'Content-Type: application/json' \
   -d '{"model":"qwen/qwen3.5-4b-free","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
@@ -57,6 +57,7 @@ curl -s https://models.mixlayer.ai/v1/chat/completions \
 - Source: <https://www.mixlayer.com/pricing>
 - Source: <https://docs.mixlayer.com/credits-and-limits.md>
 - Source: <https://docs.mixlayer.com/introduction.md>
+- Source: <https://docs.mixlayer.com/quickstart.md>
 
 ## History
 

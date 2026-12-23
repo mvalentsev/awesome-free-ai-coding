@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'deepseek-v4-flash free: 3 providers, limits and ids, provider probes 2026-12-23'
-description: deepseek-v4-flash is served free by Alibaba Cloud Model Studio (DashScope, international), AtomCode and FreeInference (Harvard SEAS). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+description: deepseek-v4-flash is served free by AtomCode, FreeInference (Harvard SEAS) and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4-flash/
 last_modified_at: 2026-12-23
 crumb: deepseek-v4-flash
@@ -11,33 +11,11 @@ crumb: deepseek-v4-flash
 
 # Where deepseek-v4-flash is free
 
-**3 rows on the list serve `deepseek-v4-flash` free:** Alibaba Cloud Model Studio (DashScope, international), AtomCode and FreeInference (Harvard SEAS). None asks for a card. The providers' last scheduled probes were on 2026-12-23; their offers are rechecked twice a week.
+**3 rows on the list serve `deepseek-v4-flash` free:** AtomCode, FreeInference (Harvard SEAS) and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. The providers' last scheduled probes were on 2026-12-23; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## Who serves it free
-
-### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
-
-🔌 LLM APIs with free tier · no card · not offered in mainland China · last probe 2026-12-23 · listed since 2026-09-25
-
-Model-specific token grants in Singapore on an OpenAI-compatible API. Some models retain only previously issued allowances.
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Typical model token grant: 1,000,000 tokens once per account per model (Where granted; valid for 90 days from activation, model release or approval, whichever is later)
-
-Separate OAuth allowance: 2,000 requests/day; scope not published (separate from API-key token grants)
-
-Free token grants apply in Singapore (international), independently per model and dated snapshot. Current pricing tables decide new-grant eligibility. A dated snapshot can lose its grant independently of the undated model. Check the console for each model's remaining quota. Kimi and glm-5.2-fast-preview have no API-key grant. Account information must be completed before activation. After the grant, usage is automatically billed pay-as-you-go unless Free Quota Only is enabled separately for the model; that switch is disabled by default. OAuth has a separate allowance; its eligible models and reset time are not established here.
-
-</details>
-
-- Base URL: `https://dashscope-intl.aliyuncs.com/compatible-mode/v1`
-- Key: `ALIBABA_MODEL_STUDIO_API_KEY` — get one at <https://modelstudio.console.alibabacloud.com>
-- Callable ids: `deepseek-v4-flash-0731`
-- What you send is not used to train models ([the vendor's words](https://www.alibabacloud.com/help/en/model-studio/privacy-notice)).
 
 ### [AtomCode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/atomcode/)
 
@@ -65,9 +43,9 @@ Harvard SEAS's MadSys Lab serving open models free to every account behind both 
 <details markdown="block">
 <summary>Provider-wide limits</summary>
 
-- Limits, in the vendor's words: Usage allowance: amount varies (period not published) per account (Renews daily at 00:00 UTC.)
+- Limits, in the vendor's words: Daily usage allowance: amount varies per account. Renews at 00:00 UTC.
 
-No card. This is an experimental research service with capacity-dependent limits. Prompts and responses may be logged for research; sanitized content, usage statistics and routing metrics may be published or open-sourced.
+For adults with a free account. No card required. Capacity and usage determine the daily allowance. Key and project restrictions can narrow the model list. All prompts and responses are logged for research. Anonymized data may be published.
 
 </details>
 
@@ -75,6 +53,29 @@ No card. This is an experimental research service with capacity-dependent limits
 - Key: `FREEINFERENCE_API_KEY` — get one at <https://freeinference.org>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://freeinference.org/anthropic`
 - Callable ids: `deepseek-v4-flash`
+
+### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
+
+🔌 LLM APIs with free tier · not offered in mainland China · last probe 2026-12-23 · listed since 2026-09-25
+
+Singapore API token grants for individual models. Check the exact model ID before using a key.
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: Typical model token grant: 1,000,000 tokens once per account per model (Where granted; valid for 90 days from activation, model release or approval, whichever is later)
+
+Separate OAuth allowance: 2,000 requests/day; scope not published (separate from API-key token grants)
+
+Complete your account information before activation. Model snapshots have separate quotas. Existing grants last until exhausted or expired. Check the remaining quota in the console. Enable Free Quota Only for each model and wait for it to take effect before calling. Otherwise, usage beyond the grant is billed automatically. The switch is off by default. OAuth has a separate allowance.
+
+</details>
+
+- Base URL: `https://dashscope-intl.aliyuncs.com/compatible-mode/v1`
+- Key: `ALIBABA_MODEL_STUDIO_API_KEY` — get one at <https://modelstudio.console.alibabacloud.com>
+- Callable ids: `deepseek-v4-flash-0731`
+- `deepseek-v4-flash-0731`: existing quota only ([conditions](https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas))
+- What you send is not used to train models ([the vendor's words](https://www.alibabacloud.com/help/en/model-studio/privacy-notice)).
 
 ## Rows that listed it before
 
@@ -92,8 +93,8 @@ No card. This is an experimental research service with capacity-dependent limits
 
 - [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) — free at opencode, Freebuff, AMD Radeon Cloud Token Factory and WorkBuddy (Tencent) (until 2026-12-31)
 - [`deepseek-v3.2`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v3.2/) — free at Kiro
-- [`deepseek-v4-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/) — free at Alibaba Cloud Model Studio (DashScope, international)
-- [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) — free at Alibaba Cloud Model Studio (DashScope, international), Token Harbor and BeatAPI (free models)
+- [`deepseek-v4-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/) — free at Alibaba Cloud Model Studio (DashScope, international) (existing quota only)
+- [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) — free at Token Harbor, BeatAPI (free models) and Alibaba Cloud Model Studio (DashScope, international) (existing quota only)
 
 ---
 

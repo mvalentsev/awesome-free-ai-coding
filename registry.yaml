@@ -796,6 +796,7 @@ entries:
     - &kilo-code-model-7 nvidia/nemotron-3.5-super-vl:free
     - &kilo-code-model-8 recursive/flint-v1.1:free
     - upstage/solar-mini-4-5-free
+    - particle-ai/particle-1:free
     model_bindings:
       *kilo-code-model-7:
         family: nemotron-3.5-super-vl-120b-a12b
@@ -1750,17 +1751,13 @@ entries:
   - &alibaba-model-studio-source-1 https://www.alibabacloud.com/help/en/model-studio/model-pricing
   - &alibaba-model-studio-source-2 https://www.alibabacloud.com/help/en/model-studio/new-free-quota
   card_required: false
-  offering: Model-specific token grants in Singapore on an OpenAI-compatible API.
-    Some models retain only previously issued allowances.
-  limits: Free token grants apply in Singapore (international), independently per
-    model and dated snapshot. Current pricing tables decide new-grant eligibility.
-    A dated snapshot can lose its grant independently of the undated model. Check
-    the console for each model's remaining quota. Kimi and glm-5.2-fast-preview have
-    no API-key grant. Account information must be completed before activation. After
-    the grant, usage is automatically billed pay-as-you-go unless Free Quota Only
-    is enabled separately for the model; that switch is disabled by default. OAuth
-    has a separate allowance; its eligible models and reset time are not established
-    here.
+  offering: Singapore API token grants for individual models. Check the exact model
+    ID before using a key.
+  limits: Complete your account information before activation. Model snapshots have
+    separate quotas. Existing grants last until exhausted or expired. Check the remaining
+    quota in the console. Enable Free Quota Only for each model and wait for it to
+    take effect before calling. Otherwise, usage beyond the grant is billed automatically.
+    The switch is off by default. OAuth has a separate allowance.
   quotas:
   - amount_from_quote: true
     unit: tokens
@@ -1777,22 +1774,6 @@ entries:
     period_quote: The first time you activate Alibaba Cloud Model Studio, the system
       automatically grants your free quota
     reviewed_on: '2026-10-29'
-  - unit: usage
-    scope: account-model
-    state: account-specific
-    label: Removed model-grant campaigns
-    condition: only previously issued quotas, until expiry or exhaustion
-    condition_quote: qwen3.7-flash qwen3.7-max 2026-11-15 deepseek-v4.1-flash-1017
-      qwen3.8-max-0902 deepseek-v4-pro kimi-k3
-    source: *alibaba-model-studio-source-2
-    quote: After removal, new users no longer receive the free quota for these models;
-      quotas already granted to existing users remain usable until they expire or
-      are exhausted.
-    model_ids:
-    - &alibaba-model-studio-model-5 deepseek-v4-pro
-    - &alibaba-model-studio-model-12 qwen3.7-flash
-    - &alibaba-model-studio-model-10 qwen3.7-max
-    reviewed_on: '2026-12-18'
   - amount_from_quote: true
     unit: requests
     period: day
@@ -1804,7 +1785,7 @@ entries:
     source: *alibaba-model-studio-source-2
     quote: OAuth authentication provides an independent free quota (2,000 calls per
       day)
-    reviewed_on: '2026-12-18'
+    reviewed_on: '2026-12-23'
   free_part: models
   models:
   - family: qwen3.8-max
@@ -1864,36 +1845,67 @@ entries:
     - qwen3.8-flash
     - qwen3.8-2.4t-a95b
     - qwen3.8-27b
-    - *alibaba-model-studio-model-5
-    - deepseek-v4-flash-0731
-    - deepseek-v4.1-flash
-    - glm-5.3
-    - glm-5.2
-    - *alibaba-model-studio-model-10
-    - qwen3.7-plus
-    - *alibaba-model-studio-model-12
-    - qwen3.6-plus
-    - qwen3.6-flash
-    - qwen3.6-35b-a3b
-    - qwen3.6-27b
-    - qwen3.5-plus
-    - qwen3.5-flash
-    - qwen3.5-397b-a17b
-    - qwen3.5-122b-a10b
-    - qwen3.5-35b-a3b
-    - qwen3.5-27b
-    - qwen3-coder-flash
-    - qwen-max
-    - qwen-plus
-    - qwen-flash
-    - qwen3-vl-plus
-    - glm-5.1
-    note: Singapore (international) endpoint; use a region-specific general-purpose
-      pay-as-you-go key, not a Token Plan or Coding Plan key. Call the exact IDs listed
-      here. Enable Free Quota Only per model and wait for the setting to take effect
-      before calling. Check each ID's remaining free token quota before use; removed
-      grants survive only for existing recipients. These API-key profiles do not use
-      the separate OAuth allowance.
+    - &alibaba-model-studio-model-5 deepseek-v4-pro
+    - &alibaba-model-studio-model-6 deepseek-v4-flash-0731
+    - &alibaba-model-studio-model-7 deepseek-v4.1-flash
+    - &alibaba-model-studio-model-8 glm-5.3
+    - &alibaba-model-studio-model-9 glm-5.2
+    - &alibaba-model-studio-model-10 qwen3.7-max
+    - &alibaba-model-studio-model-11 qwen3.7-plus
+    - &alibaba-model-studio-model-12 qwen3.7-flash
+    - &alibaba-model-studio-model-13 qwen3.6-plus
+    - &alibaba-model-studio-model-14 qwen3.6-flash
+    - &alibaba-model-studio-model-15 qwen3.6-35b-a3b
+    - &alibaba-model-studio-model-16 qwen3.6-27b
+    - &alibaba-model-studio-model-17 qwen3.5-plus
+    - &alibaba-model-studio-model-18 qwen3.5-flash
+    - &alibaba-model-studio-model-19 qwen3.5-397b-a17b
+    - &alibaba-model-studio-model-20 qwen3.5-122b-a10b
+    - &alibaba-model-studio-model-21 qwen3.5-35b-a3b
+    - &alibaba-model-studio-model-22 qwen3.5-27b
+    - &alibaba-model-studio-model-23 qwen3-coder-flash
+    - &alibaba-model-studio-model-24 qwen-max
+    - &alibaba-model-studio-model-25 qwen-plus
+    - &alibaba-model-studio-model-26 qwen-flash
+    - &alibaba-model-studio-model-27 qwen3-vl-plus
+    - &alibaba-model-studio-model-28 glm-5.1
+    model_access:
+      *alibaba-model-studio-model-5: &alibaba-model-studio-api-access-1
+        source: https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas
+        prior_grant_quote: If you activate Model Studio after a model’s free quota
+          is removed, you won’t receive a free quota for that model. If you already
+          have a free quota for the model, you can continue to use it until it runs
+          out or expires.
+        prior_grant_list: true
+      *alibaba-model-studio-model-6: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-7:
+        source: *alibaba-model-studio-source-1
+        prior_grant_quote: deepseek-v4.1-flash Context cache enjoys discounts International
+          Peak $0.3 Off-peak $0.15 Peak $1.2 Off-peak $0.6 None
+      *alibaba-model-studio-model-8: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-9: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-10: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-11: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-12: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-13: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-14: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-15: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-16: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-17: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-18: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-19: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-20: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-21: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-22: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-23: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-24: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-25: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-26: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-27: *alibaba-model-studio-api-access-1
+      *alibaba-model-studio-model-28: *alibaba-model-studio-api-access-1
+    note: Use a Singapore pay-as-you-go API key. Token Plan, Coding Plan and OAuth
+      allowances do not apply to these profiles. Use IDs marked existing quota only
+      if your console confirms a remaining grant for that exact ID.
   data_use:
     trains: 'no'
     quote: Alibaba Cloud strictly protects your data privacy and will never use your
@@ -4850,6 +4862,8 @@ entries:
   - &llmtr-source-56 https://llmtr.com/docs/en/gateway/liquid/
   - &llmtr-source-57 https://llmtr.com/docs/en/gateway/parallel/
   - &llmtr-source-58 https://llmtr.com/docs/en/gateway/prime-intellect/
+  - https://llmtr.com/en/models/heabsy/qwen3.8-27b-heabsy-free
+  - &llmtr-source-60 https://llmtr.com/docs/en/gateway/sybil/
   card_required: false
   offering: Turkish OpenAI-compatible gateway with free models on a zero balance and
     dated previews; some previews require a previous top-up
@@ -4860,13 +4874,12 @@ entries:
   - unit: usage
     period: day
     scope: unspecified
-    label: Nemotron Ultra and Qwen3.8 27B
+    label: Nemotron Ultra
     quote: günlük kotayla ücretsiz
     read: catalog
     model_ids:
     - &llmtr-model-1 nvidia/nemotron-3-ultra-550b-a55b
-    - &llmtr-model-2 qwen/qwen3.8-27b-free
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-23'
   - unit: usage
     period: day
     scope: account-model
@@ -4898,11 +4911,13 @@ entries:
     period: day
     scope: account
     label: Heabsy Qwen3.8 27B
+    condition: Text only. Allow data transfer to Heabsy in Settings. Omit reasoning_effort.
+    condition_quote: The data-transfer consent is required for this row too.
     source: *llmtr-source-18
-    quote: with a daily usage limit per account
+    quote: Use is limited per account per day
     model_ids:
-    - heabsy/qwen3.8-27b-heabsy-free
-    reviewed_on: '2026-10-29'
+    - &llmtr-model-6 heabsy/qwen3.8-27b-heabsy-free
+    reviewed_on: '2026-12-23'
   - unit: usage
     period: day
     scope: unspecified
@@ -4913,7 +4928,7 @@ entries:
     source: *llmtr-source-23
     quote: free of charge with a daily quota
     model_ids:
-    - &llmtr-model-3 nvidia/nemotron-3.5-super-vl-free
+    - &llmtr-model-2 nvidia/nemotron-3.5-super-vl-free
     reviewed_on: '2026-12-19'
   - unit: usage
     period: day
@@ -5010,7 +5025,7 @@ entries:
     quote: Free use is limited by an allowance that counts input and output together
       and does not renew during the offer.
     model_ids:
-    - &llmtr-model-4 liquid/lfm3-1.7b-free
+    - &llmtr-model-3 liquid/lfm3-1.7b-free
     reviewed_on: '2026-12-19'
   - unit: usage
     scope: account
@@ -5023,7 +5038,7 @@ entries:
     source: *llmtr-source-57
     quote: Free use is limited per account, and the two models share one allowance.
     model_ids:
-    - &llmtr-model-5 parallel/parallel-free
+    - &llmtr-model-4 parallel/parallel-free
     reviewed_on: '2026-12-19'
   - amount_from_quote: true
     unit: tokens
@@ -5086,6 +5101,17 @@ entries:
     model_ids:
     - prime-intellect/intellect-4-free
     reviewed_on: '2026-12-19'
+  - unit: usage
+    scope: unspecified
+    label: North Alpha preview
+    condition: The provider may store prompts and responses for training.
+    condition_quote: Prompts and responses may be stored by the provider and used
+      to train models.
+    source: *llmtr-source-60
+    quote: is free while Sybil's free preview lasts
+    model_ids:
+    - &llmtr-model-7 sybil/north-alpha-1
+    reviewed_on: '2026-12-23'
   free_part: models
   models:
   - family: nemotron-3-ultra
@@ -5106,15 +5132,16 @@ entries:
     - *llmtr-model-2
     - *llmtr-model-3
     - *llmtr-model-4
-    - *llmtr-model-5
-    - &llmtr-model-6 thinkingmachines/inkling-2-mini-free
+    - &llmtr-model-5 thinkingmachines/inkling-2-mini-free
+    - *llmtr-model-6
+    - *llmtr-model-7
     model_bindings:
       internlm/intern-s2-free:
         family: intern-s2-397b
         source: https://llmtr.com/blog/shanghai-ai-lab-modelleri-intern-s2-atria-dawn-agents-a1-sage
         quote: internlm/intern-s2-free
         target: https://huggingface.co/internlm/Intern-S2-397B
-      *llmtr-model-3:
+      *llmtr-model-2:
         family: nemotron-3.5-super-vl-120b-a12b
         source: https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/modelcard
         quote: NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4
@@ -5142,7 +5169,7 @@ entries:
         family: bienenelfe-1.1
         source: https://llmtr.com/en/models/aleph-alpha/bienenelfe-1.1
         quote: Canonical ID aleph-alpha/bienenelfe-1.1
-      *llmtr-model-6:
+      *llmtr-model-5:
         family: inkling-2-mini
         source: https://llmtr.com/en/models/thinkingmachines/inkling-2-mini-free
         quote: Canonical ID thinkingmachines/inkling-2-mini-free
@@ -5171,9 +5198,9 @@ entries:
       deepseek/deepseek-v4.1-flash-free:
         source: https://llmtr.com/models/deepseek/deepseek-v4.1-flash-free
         until: '2026-10-16T23:59:00+03:00'
-      heabsy/qwen3.8-27b-heabsy-free:
-        source: https://llmtr.com/models/heabsy/qwen3.8-27b-heabsy-free
-        until: '2026-11-02T00:00:00+03:00'
+      *llmtr-model-6:
+        source: *llmtr-source-18
+        until_time_quote: is free until 30 December 2026, 07:31 (TRT)
       reflection/beam-1.0-501b-a23b:
         source: https://llmtr.com/models/reflection/beam-1.0-501b-a23b
         until: '2026-10-22T23:59:00+03:00'
@@ -5204,10 +5231,10 @@ entries:
       internlm/sage-a1.5-free:
         source: https://llmtr.com/models/internlm/sage-a1.5-free
         until: '2026-10-31T23:59:00+03:00'
-      *llmtr-model-4:
+      *llmtr-model-3:
         source: *llmtr-source-56
         until_time_quote: is free until 30 December 2026, 23:59 (TRT)
-      *llmtr-model-5:
+      *llmtr-model-4:
         source: *llmtr-source-57
         until_time_quote: are free until 4 January 2027, 23:59 (TRT)
       qwen/qwen3.8-max-free:
@@ -5240,7 +5267,6 @@ entries:
         until_time_quote: free until 22 December 2026, 23:59 (TRT)
     model_limits:
     - context_tokens:
-        *llmtr-model-2: 131042
         tesseracted/kolibri-1: 32768
       output_tokens: 16384
     - context_tokens:
@@ -5250,9 +5276,6 @@ entries:
     - context_tokens:
         deepseek/deepseek-v4.1-flash-free: 1048576
       output_tokens: 393216
-    - context_tokens:
-        heabsy/qwen3.8-27b-heabsy-free: 262144
-      output_tokens: 32768
     - context_tokens:
         ifm/jais-3-mova-36b-a4b: 524288
         ifm/k2-horizon-375b-a23b: 524288
@@ -5270,7 +5293,7 @@ entries:
         internlm/sage-a1.5-free: 262144
       output_tokens: 262144
     - context_tokens:
-        *llmtr-model-5: 20000
+        *llmtr-model-4: 20000
       output_tokens: 20000
     - context_tokens:
         qwen/qwen3.8-max-free: 262144
@@ -5295,6 +5318,7 @@ entries:
       creekside/gemma-4-31b-it-creekside-free: 32768
       creekside/muse-glimmer-30b-creekside-free: 32768
       saanora/mark-1x-27b-free: 65536
+      *llmtr-model-6: 32768
     opencode_output_sources:
       creekside/qwen3.8-27b-creekside-free:
         source: https://llmtr.com/docs/en/gateway/creekside/
@@ -5348,7 +5372,6 @@ entries:
     - internlm/atria-dawn-preview-free
     - internlm/intern-s2-free
     - internlm/sage-a1.5-free
-    - heabsy/qwen3.8-27b-heabsy-free
     - minimax/minimax-m3.1-flash-free
     - ifm/jais-3-mova-36b-a4b
     - ifm/k2-horizon-375b-a23b
@@ -5370,10 +5393,10 @@ entries:
     - internlm/sage-s2.1-flash-free
     - prime-intellect/intellect-4-free
     no_family_ids:
+    - *llmtr-model-3
     - *llmtr-model-4
-    - *llmtr-model-5
-    note: 'New accounts have a lower free allowance for 24 hours. Nemotron3.5 VL:
-      omit reasoning_effort; reasoning: false disables thinking.'
+    note: 'On Nemotron3.5 VL, omit reasoning_effort and use reasoning: false to disable
+      thinking. Tool calling is unreliable on North Alpha.'
   data_use:
     trains: 'yes'
     quote: Training is decided per model, not per gateway
@@ -5559,18 +5582,17 @@ entries:
   offering: Harvard SEAS's MadSys Lab serving open models free to every account behind
     both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude
     Code setup
-  limits: No card. This is an experimental research service with capacity-dependent
-    limits. Prompts and responses may be logged for research; sanitized content, usage
-    statistics and routing metrics may be published or open-sourced.
+  limits: For adults with a free account. No card required. Capacity and usage determine
+    the daily allowance. Key and project restrictions can narrow the model list. All
+    prompts and responses are logged for research. Anonymized data may be published.
   quotas:
   - unit: usage
+    period: day
     scope: account
     state: variable
-    condition: Renews daily at 00:00 UTC.
-    condition_quote: When the daily quota runs out, requests get 429 until it renews
-      at 00:00 UTC.
+    reset: Renews at 00:00 UTC.
     quote: Your quota will automatically adjust based on usage and system load.
-    reviewed_on: '2026-12-07'
+    reviewed_on: '2026-12-23'
   free_part: models
   models:
   - family: deepseek-v4-flash
@@ -6324,31 +6346,32 @@ entries:
   - https://www.jetbrains.com/help/ai-assistant/jetbrains-ai-subscription.html
   - &jetbrains-ai-source-4 https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-territory/
   card_required: false
-  offering: AI Free in eligible JetBrains IDEs, with code completion and a recurring
-    cloud AI allowance.
-  limits: Activation depends on the IDE and licence. The AI Free tier excludes Android
-    Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs
-    without their respective Ultimate or Pro subscriptions.
+  offering: Code completion and a limited cloud AI allowance in eligible JetBrains
+    IDEs.
+  limits: Check the AI widget before counting on a refill. The AI Assistant guide
+    describes a recurring allowance. An older licensing page calls it a “one-time,
+    non-renewable limited quota for cloud LLM usage.” AI Free excludes Android Studio,
+    Community editions of IntelliJ IDEA and PyCharm, free PyCharm Unified and licenses
+    from License Server. A separate trial may require a card.
   quotas:
   - amount_from_quote: true
     unit: credits
     period: day
     window_from_quote: true
     scope: account
+    state: disputed
     label: AI Free
     condition: The window starts at first use of the AI licence.
     condition_quote: every 30 days from the date when you first used your JetBrains
       AI license
     quote: &jetbrains-ai-quota-1-quote AI Free Free 3 AI Credits per 30-days
-    value_phrase: 3 AI Credits
-    period_quote: per 30-days
-    reviewed_on: '2026-12-07'
+    reviewed_on: '2026-12-23'
   - unit: completions
     scope: account
     state: unmetered
     source: *jetbrains-ai-source-2
     quote: Unlimited local and cloud code completion
-    reviewed_on: '2026-12-14'
+    reviewed_on: '2026-12-23'
   free_part: models
   models:
   - family: mellum
@@ -7300,13 +7323,12 @@ entries:
   - &mixlayer-source-1 https://www.mixlayer.com/pricing
   - &mixlayer-source-2 https://docs.mixlayer.com/credits-and-limits.md
   - https://docs.mixlayer.com/introduction.md
+  - https://docs.mixlayer.com/quickstart.md
   card_required: false
   offering: Serverless open models priced per token, one of them at $0 and callable
     without prepaid credit
-  limits: The free route can be used without prepaid credit. Paid models require a
-    funded balance. The zero-priced Qwen route is separate from metered models. Rate
-    limits are set per organization and model, with actual values unpublished. The
-    operator is Mixlayer Labs Inc.
+  limits: Create an API key in the console. Check your organization’s rate limits
+    for the selected model. Paid models are billed separately.
   quotas:
   - unit: usage
     scope: organization-model
@@ -7314,13 +7336,13 @@ entries:
     source: *mixlayer-source-2
     quote: Mixlayer does not publish fixed limit values because limits can differ
       by organization and model
-    reviewed_on: '2026-12-11'
+    reviewed_on: '2026-12-23'
   free_part: models
   models:
   - family: qwen3.5-4b
     aa_model: qwen3-5-4b
   api:
-    base_url: https://models.mixlayer.ai/v1
+    base_url: https://mixlayer.ai/v1
     key_url: https://console.mixlayer.com/app/api-keys
     auth: api-key
     openai_compatible: true
@@ -7328,7 +7350,8 @@ entries:
     - qwen/qwen3.5-4b-free
     codex:
       source: https://docs.mixlayer.com/codex-cli
-      quote: A separate profile keeps Mixlayer isolated from your default Codex configuration
+      quote: Codex supports custom model providers through the Responses API. Configure
+        Mixlayer as a provider to use any model available to your API key.
     note: ''
   data_use:
     trains: 'no'
@@ -7432,15 +7455,16 @@ entries:
   offering: One-time inference credit for eligible new Google sign-ups, with Chat
     Completions and Messages endpoints.
   limits: The credit “expires 24 hours after it is granted.” The provider issues “a
-    limited number each day.” Email-code registration creates an account without the
-    credit. Confirm the credit in Account before using the API. Requests use the model’s
-    listed token prices.
+    limited number each day.” Use a verified Google email. Email-code registration
+    creates an account without the credit. Confirm your balance before calling either
+    model at its listed price.
   quotas:
   - amount_from_quote: true
     unit: USD
     period: one-time
     scope: person
-    quote: Sign up with Google and get $5 of free credit
+    quote: Sign up with Google and get $2 of free credit
+    reviewed_on: '2026-12-23'
   free_part: sum
   models: []
   api:
@@ -7499,7 +7523,7 @@ entries:
     label: Introductory promotional credit
     quote: Eligible new accounts may receive introductory promotional credit to try
       the playground or API.
-    reviewed_on: '2026-11-20'
+    reviewed_on: '2026-12-23'
   free_part: sum
   models: []
   api:
@@ -7512,14 +7536,16 @@ entries:
     - abliterated-model-large-v2
     - abliterated-model
     - abliterated-model-large
+    - arlen-1
+    - abliterated-model-large-flash-v2
     anthropic_base_url: https://api.abliteration.ai
     codex:
       source: https://docs.abliteration.ai/integrations/codex
-      quote: To use Codex with Abliteration
-    note: Abliterated Large Flash and abliterated-model support image inputs; Large
-      v2 and the deprecated Large model are text-only. The deprecated abliterated-model-large
-      remains documented as available for existing integrations. All listed models
-      support Chat Completions, Responses and Messages.
+      quote: Connect the Codex CLI to Abliteration and use arlen-1 for coding tasks.
+    note: Use a Global project key for arlen-1 and both Flash versions. Use the model
+      list for your project to check availability and output limits. The Large models
+      without Flash are text-only. The original Large model is deprecated. Chat Completions,
+      Responses and Messages are supported.
   data_use:
     trains: 'no'
     quote: Prompts, completions, and images are processed in memory and never stored
@@ -11967,7 +11993,7 @@ entries:
     reset: 00:00 Beijing time
     source: *amd-token-factory-source-2
     quote: Limits differ between accounts
-    reviewed_on: '2026-12-15'
+    reviewed_on: '2026-12-23'
   - amount_from_quote: true
     unit: requests
     period: minute
@@ -12074,7 +12100,7 @@ entries:
       *amd-token-factory-model-2:
         family: deepseek-v4.1-flash-1214
         source: https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3ADeepSeek-V4.1-Flash
-        quote: DeepSeek-V4.1-Flash-1214 served by the AMD GPU Cloud
+        quote: DeepSeek-V4.1-Flash (build 1214) served by the AMD GPU Cloud
       *amd-token-factory-model-3:
         family: deepseek-v4-flash-0731
         source: https://amd-aim.github.io/radeon-cloud-docs/models/deepseek-v4-flash/
@@ -12375,6 +12401,7 @@ entries:
   - api.base_url/models
   - https://crowllm.com/docs/authentication
   - &crowllm-source-5 https://crowllm.com/terms-of-service
+  - https://crowllm.com/models/deepseek-v4-flash-0731%3Afree
   card_required: false
   offering: Free OpenAI-compatible Chat Completions with an account API key
   limits: The Free account queues requests with a low request ceiling and no burst
@@ -12406,6 +12433,7 @@ entries:
     - step-5-preview:free
     - typhoon-v2.5-30b-a3b-instruct
     - glm-5.3-flash:free
+    - deepseek-v4-flash-0731:free
     ignored_ids:
     - crow-roleplay:free
     note: Create a Free account and API key. Use the exact ID with Chat Completions.
@@ -12512,8 +12540,6 @@ entries:
     window_from_quote: true
     scope: account
     quote: Every 5 hours $2
-    value_phrase: $2
-    period_quote: Every 5 hours
     reviewed_on: '2026-11-30'
   - amount_from_quote: true
     unit: USD
@@ -12525,8 +12551,8 @@ entries:
     unit: USD
     period: month
     scope: account
-    quote: The Free plan includes $10 of credits a month
-    reviewed_on: '2026-11-30'
+    quote: The Free plan includes $5 of credits a month
+    reviewed_on: '2026-12-23'
   - amount_from_quote: true
     unit: requests
     period: concurrent

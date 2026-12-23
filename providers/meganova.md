@@ -53,8 +53,7 @@ Offered in the 187 countries and territories its list names, not in Hong Kong, V
 - Base URL: `https://api.meganova.ai/v1`
 - Key: `MEGANOVA_API_KEY` — get one at <https://www.meganova.ai/api-keys>
 - Callable ids: `zai-org/GLM-4.7-Flash`, `mistralai/Mistral-Small-3.2-24B-Instruct-2506`, `meganova-ai/manta-flash-1.0`, `meganova-ai/manta-mini-1.0`, `meganova-ai/manta-pro-1.0`
-- `zai-org/GLM-4.7-Flash`: requires $1 one-time top-up ([conditions](https://docs.meganova.ai/tiers/tier-2.md))
-- `meganova-ai/manta-pro-1.0`: requires $1 one-time top-up ([conditions](https://docs.meganova.ai/tiers/tier-2.md))
+- `zai-org/GLM-4.7-Flash`, `meganova-ai/manta-pro-1.0`: requires $1 one-time top-up ([conditions](https://docs.meganova.ai/tiers/tier-2.md))
 - Note: Free quota is used first; paid continuation requires enabling the charge switch. Mistral tool execution failed in the tested OpenCode setup, and its LiteLLM-to-Responses path failed in Codex CLI. Manta routers may return tool requests as plain text.
 
 Try it from your terminal with your key in `MEGANOVA_API_KEY` — it goes from your machine to the vendor and nowhere else:

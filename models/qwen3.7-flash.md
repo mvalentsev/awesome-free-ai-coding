@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'qwen3.7-flash free: 2 providers, limits and ids, provider probes 2026-12-23'
-description: qwen3.7-flash is served free by Alibaba Cloud Model Studio (DashScope, international) and BazaarLink. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+description: qwen3.7-flash is served free by BazaarLink and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/qwen3.7-flash/
 last_modified_at: 2026-12-23
 crumb: qwen3.7-flash
@@ -11,35 +11,11 @@ crumb: qwen3.7-flash
 
 # Where qwen3.7-flash is free
 
-**2 rows on the list serve `qwen3.7-flash` free:** Alibaba Cloud Model Studio (DashScope, international) and BazaarLink. None asks for a card. The providers' last scheduled probes were on 2026-12-23; their offers are rechecked twice a week.
+**2 rows on the list serve `qwen3.7-flash` free:** BazaarLink and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. The providers' last scheduled probes were on 2026-12-23; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## Who serves it free
-
-### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
-
-🔌 LLM APIs with free tier · no card · not offered in mainland China · last probe 2026-12-23 · listed since 2026-09-25
-
-Model-specific token grants in Singapore on an OpenAI-compatible API. Some models retain only previously issued allowances.
-
-- Limits, in the vendor's words: Removed model-grant campaigns: Usage allowance: see your account for values (period not published) per account per model (only previously issued quotas, until expiry or exhaustion); for `qwen3.7-flash`
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Typical model token grant: 1,000,000 tokens once per account per model (Where granted; valid for 90 days from activation, model release or approval, whichever is later)
-
-Separate OAuth allowance: 2,000 requests/day; scope not published (separate from API-key token grants)
-
-Free token grants apply in Singapore (international), independently per model and dated snapshot. Current pricing tables decide new-grant eligibility. A dated snapshot can lose its grant independently of the undated model. Check the console for each model's remaining quota. Kimi and glm-5.2-fast-preview have no API-key grant. Account information must be completed before activation. After the grant, usage is automatically billed pay-as-you-go unless Free Quota Only is enabled separately for the model; that switch is disabled by default. OAuth has a separate allowance; its eligible models and reset time are not established here.
-
-</details>
-
-- Base URL: `https://dashscope-intl.aliyuncs.com/compatible-mode/v1`
-- Key: `ALIBABA_MODEL_STUDIO_API_KEY` — get one at <https://modelstudio.console.alibabacloud.com>
-- Callable ids: `qwen3.7-flash`
-- What you send is not used to train models ([the vendor's words](https://www.alibabacloud.com/help/en/model-studio/privacy-notice)).
 
 ### [BazaarLink](https://mvalentsev.github.io/awesome-free-ai-coding/providers/bazaarlink/)
 
@@ -68,10 +44,33 @@ The free models share each account's daily weighted allowance, reset at 00:00 UT
 - Key: `BAZAARLINK_API_KEY` — get one at <https://bazaarlink.ai/keys>
 - Callable ids: `qwen/qwen3.7-flash:free`
 
+### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
+
+🔌 LLM APIs with free tier · not offered in mainland China · last probe 2026-12-23 · listed since 2026-09-25
+
+Singapore API token grants for individual models. Check the exact model ID before using a key.
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: Typical model token grant: 1,000,000 tokens once per account per model (Where granted; valid for 90 days from activation, model release or approval, whichever is later)
+
+Separate OAuth allowance: 2,000 requests/day; scope not published (separate from API-key token grants)
+
+Complete your account information before activation. Model snapshots have separate quotas. Existing grants last until exhausted or expired. Check the remaining quota in the console. Enable Free Quota Only for each model and wait for it to take effect before calling. Otherwise, usage beyond the grant is billed automatically. The switch is off by default. OAuth has a separate allowance.
+
+</details>
+
+- Base URL: `https://dashscope-intl.aliyuncs.com/compatible-mode/v1`
+- Key: `ALIBABA_MODEL_STUDIO_API_KEY` — get one at <https://modelstudio.console.alibabacloud.com>
+- Callable ids: `qwen3.7-flash`
+- `qwen3.7-flash`: existing quota only ([conditions](https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas))
+- What you send is not used to train models ([the vendor's words](https://www.alibabacloud.com/help/en/model-studio/privacy-notice)).
+
 ## Related models
 
-- [`qwen3.7-max`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.7-max/) — free at Alibaba Cloud Model Studio (DashScope, international)
-- [`qwen3.7-plus`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.7-plus/) — free at Alibaba Cloud Model Studio (DashScope, international)
+- [`qwen3.7-max`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.7-max/) — free at Alibaba Cloud Model Studio (DashScope, international) (existing quota only)
+- [`qwen3.7-plus`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.7-plus/) — free at Alibaba Cloud Model Studio (DashScope, international) (existing quota only)
 
 ---
 

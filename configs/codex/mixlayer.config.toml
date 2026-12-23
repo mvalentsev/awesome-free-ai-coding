@@ -36,6 +36,6 @@ multi_agent = false
 
 [model_providers.mixlayer]
 name = "Mixlayer"
-base_url = "https://models.mixlayer.ai/v1"
+base_url = "https://mixlayer.ai/v1"
 wire_api = "responses"
 env_key = "MIXLAYER_API_KEY"

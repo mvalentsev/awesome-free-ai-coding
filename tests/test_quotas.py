@@ -1040,3 +1040,22 @@ def test_daily_rate_can_share_the_unit_of_a_paired_minute_rate():
     assert '400 requests/day' in quota_text(rate)
     with pytest.raises(ValueError, match='unit and period'):
         quota_text({**rate, 'quote': '15 tokens a minute, 400 a day'})
+
+
+def test_amount_and_interval_follow_one_edit_in_either_order():
+    from freetier_radar.models import _row_payload
+    from freetier_radar.quotas import quota_summary
+
+    for quote, unit, period, updated, expected in [
+        ('Every 5 hours $2', 'USD', 'hour', 'Every 3 hours $1.50', '$1.5/3 hours'),
+        ('AI Free 3 AI Credits per 30-days', 'credits', 'day',
+         'AI Free 4 AI Credits per 14-days', '4 credits/14 days'),
+    ]:
+        row = Entry.model_validate({**BASE, 'quotas': [{
+            'source': QUOTA['source'], 'scope': 'account', 'unit': unit, 'period': period,
+            'quote': quote, 'amount_from_quote': True, 'window_from_quote': True,
+        }]})
+        saved = _row_payload(row)
+        assert set(saved['quotas'][0]).isdisjoint({'amount', 'window', 'value_phrase', 'period_quote'})
+        saved['quotas'][0]['quote'] = updated
+        assert expected in quota_summary(Entry.model_validate(saved))

@@ -152,6 +152,9 @@
         },
         "upstage/solar-mini-4-5-free": {
           "name": "upstage/solar-mini-4-5-free"
+        },
+        "particle-ai/particle-1:free": {
+          "name": "particle-ai/particle-1:free"
         }
       }
     },
@@ -396,13 +399,6 @@
         "nvidia/nemotron-3-ultra-550b-a55b": {
           "name": "nvidia/nemotron-3-ultra-550b-a55b"
         },
-        "qwen/qwen3.8-27b-free": {
-          "name": "qwen/qwen3.8-27b-free",
-          "limit": {
-            "context": 131042,
-            "output": 16384
-          }
-        },
         "nvidia/nemotron-3.5-super-vl-free": {
           "name": "nvidia/nemotron-3.5-super-vl-free"
         },
@@ -418,6 +414,16 @@
         },
         "thinkingmachines/inkling-2-mini-free": {
           "name": "thinkingmachines/inkling-2-mini-free"
+        },
+        "heabsy/qwen3.8-27b-heabsy-free": {
+          "name": "heabsy/qwen3.8-27b-heabsy-free (until 2026-12-30)",
+          "options": {
+            "max_completion_tokens": 32768,
+            "max_tokens": 32768
+          }
+        },
+        "sybil/north-alpha-1": {
+          "name": "sybil/north-alpha-1"
         }
       }
     },
@@ -499,76 +505,76 @@
           "name": "qwen3.8-27b"
         },
         "deepseek-v4-pro": {
-          "name": "deepseek-v4-pro"
+          "name": "deepseek-v4-pro (existing quota only)"
         },
         "deepseek-v4-flash-0731": {
-          "name": "deepseek-v4-flash-0731"
+          "name": "deepseek-v4-flash-0731 (existing quota only)"
         },
         "deepseek-v4.1-flash": {
-          "name": "deepseek-v4.1-flash"
+          "name": "deepseek-v4.1-flash (existing quota only)"
         },
         "glm-5.3": {
-          "name": "glm-5.3"
+          "name": "glm-5.3 (existing quota only)"
         },
         "glm-5.2": {
-          "name": "glm-5.2"
+          "name": "glm-5.2 (existing quota only)"
         },
         "qwen3.7-max": {
-          "name": "qwen3.7-max"
+          "name": "qwen3.7-max (existing quota only)"
         },
         "qwen3.7-plus": {
-          "name": "qwen3.7-plus"
+          "name": "qwen3.7-plus (existing quota only)"
         },
         "qwen3.7-flash": {
-          "name": "qwen3.7-flash"
+          "name": "qwen3.7-flash (existing quota only)"
         },
         "qwen3.6-plus": {
-          "name": "qwen3.6-plus"
+          "name": "qwen3.6-plus (existing quota only)"
         },
         "qwen3.6-flash": {
-          "name": "qwen3.6-flash"
+          "name": "qwen3.6-flash (existing quota only)"
         },
         "qwen3.6-35b-a3b": {
-          "name": "qwen3.6-35b-a3b"
+          "name": "qwen3.6-35b-a3b (existing quota only)"
         },
         "qwen3.6-27b": {
-          "name": "qwen3.6-27b"
+          "name": "qwen3.6-27b (existing quota only)"
         },
         "qwen3.5-plus": {
-          "name": "qwen3.5-plus"
+          "name": "qwen3.5-plus (existing quota only)"
         },
         "qwen3.5-flash": {
-          "name": "qwen3.5-flash"
+          "name": "qwen3.5-flash (existing quota only)"
         },
         "qwen3.5-397b-a17b": {
-          "name": "qwen3.5-397b-a17b"
+          "name": "qwen3.5-397b-a17b (existing quota only)"
         },
         "qwen3.5-122b-a10b": {
-          "name": "qwen3.5-122b-a10b"
+          "name": "qwen3.5-122b-a10b (existing quota only)"
         },
         "qwen3.5-35b-a3b": {
-          "name": "qwen3.5-35b-a3b"
+          "name": "qwen3.5-35b-a3b (existing quota only)"
         },
         "qwen3.5-27b": {
-          "name": "qwen3.5-27b"
+          "name": "qwen3.5-27b (existing quota only)"
         },
         "qwen3-coder-flash": {
-          "name": "qwen3-coder-flash"
+          "name": "qwen3-coder-flash (existing quota only)"
         },
         "qwen-max": {
-          "name": "qwen-max"
+          "name": "qwen-max (existing quota only)"
         },
         "qwen-plus": {
-          "name": "qwen-plus"
+          "name": "qwen-plus (existing quota only)"
         },
         "qwen-flash": {
-          "name": "qwen-flash"
+          "name": "qwen-flash (existing quota only)"
         },
         "qwen3-vl-plus": {
-          "name": "qwen3-vl-plus"
+          "name": "qwen3-vl-plus (existing quota only)"
         },
         "glm-5.1": {
-          "name": "glm-5.1"
+          "name": "glm-5.1 (existing quota only)"
         }
       }
     },
@@ -1297,6 +1303,12 @@
         },
         "abliterated-model-large": {
           "name": "abliterated-model-large"
+        },
+        "arlen-1": {
+          "name": "arlen-1"
+        },
+        "abliterated-model-large-flash-v2": {
+          "name": "abliterated-model-large-flash-v2"
         }
       }
     },
@@ -1571,7 +1583,7 @@
       "npm": "@ai-sdk/openai-compatible",
       "name": "Mixlayer",
       "options": {
-        "baseURL": "https://models.mixlayer.ai/v1",
+        "baseURL": "https://mixlayer.ai/v1",
         "apiKey": "{env:MIXLAYER_API_KEY}"
       },
       "models": {
@@ -1695,6 +1707,9 @@
         },
         "glm-5.3-flash:free": {
           "name": "glm-5.3-flash:free"
+        },
+        "deepseek-v4-flash-0731:free": {
+          "name": "deepseek-v4-flash-0731:free"
         }
       }
     },

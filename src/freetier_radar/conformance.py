@@ -1263,14 +1263,23 @@ def _check_keyed(run: _Run, served: _Lanes, base: str, codex_versions: list[str]
 
 
 def routed_pool_violations(entries: list[Entry], config: dict) -> list[str]:
-    """A router's possible member cannot assign a measured pool to its requests."""
+    """Check generated deployments independently of the selection logic."""
     routers = {(entry.api.base_url.rstrip('/'), f'openai/{mid}')
                for entry in entries if entry.api for mid in entry.api.free_routers}
     measured = set(MEASURED_POOLS.values())
-    return [f"{item['model_name']}: an automatic router is not a measured deployment"
-            for item in config.get('model_list', []) if item.get('model_name') in measured
-            and (str((params := item.get('litellm_params', {})).get('api_base', '')).rstrip('/'),
-                 params.get('model')) in routers]
+    retained = {(entry.api.base_url.rstrip('/'), f'openai/{mid}')
+                for entry in entries if entry.api and entry.api.base_url
+                for mid, access in entry.api.model_access.items() if access.prior_grant_quote}
+    violations = []
+    for item in config.get('model_list', []):
+        group = item.get('model_name')
+        params = item.get('litellm_params', {})
+        target = (str(params.get('api_base', '')).rstrip('/'), params.get('model'))
+        if group in measured and target in routers:
+            violations.append(f"{group}: an automatic router is not a measured deployment")
+        if group in FREE_GROUPS and target in retained:
+            violations.append(f"{group}: {target[1]} requires an existing quota")
+    return violations
 
 
 def run_checks(root: Path, litellm: dict[str, str], codex: dict[str, str],

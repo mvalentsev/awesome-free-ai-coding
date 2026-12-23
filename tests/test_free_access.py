@@ -783,3 +783,48 @@ async def test_exact_promotion_quote_drives_the_catalog_probe_and_expiry(tmp_pat
     assert (await probe(ended, '')).status is ProbeStatus.PASS
     save_registry(registry, [ended])
     assert load_registry(registry)[0].api.model_access['preview'].until == cutoff
+
+
+@pytest.mark.asyncio
+async def test_retained_grants_track_the_exact_ids_and_stay_out_of_automatic_selection(tmp_path):
+    from freetier_radar.conformance import routed_pool_violations
+    from freetier_radar.models import preferred_ids
+    from freetier_radar.prober import ProbeStatus, probe_entry
+
+    source = 'https://vendor.example/removed'
+    terms = 'Previously issued grants remain valid until exhausted.'
+    restricted = {'source': source, 'prior_grant_quote': terms, 'prior_grant_list': True}
+    ids = ['preview', 'preview-2', 'steady']
+    row = entry(models=[{'family': mid, 'tier': 'strong', 'aa_model': mid} for mid in ids],
+                api={'base_url': 'https://vendor.example/v1', 'model_ids': ids,
+                     'model_access': dict.fromkeys(ids[:2], restricted)},
+                probe={'type': 'page-keywords', 'endpoint': 'https://vendor.example/plans',
+                       'keywords': ['All plans include free requests']})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [row])
+    assert path.read_text().count(terms) == 1
+    [row] = load_registry(path)
+    assert preferred_ids(row)[0] == 'steady'
+    configs = build_litellm_config([row], DAY)['model_list']
+    assert [m['litellm_params']['model'] for m in configs if m['model_name'] == 'free/strong'] == ['openai/steady']
+    assert 'existing quota' in configs[0]['model_info']['access']
+    assert build_provider_page(row, [], DAY).count(f'([conditions]({source}))') == 1
+    wrong = {**configs[0], 'model_name': 'free/strong'}
+    assert routed_pool_violations([row], {'model_list': [*configs, wrong]}) == [
+        'free/strong: openai/preview requires an existing quota']
+    assert 'existing quota' in build_opencode_config([row], DAY)['provider']['gateway']['models']['preview']['name']
+
+    async def probe(items):
+        def serve(request):
+            if str(request.url) == source:
+                return httpx.Response(200, text=f'<p>{terms}</p>{items}<script>preview steady</script>')
+            return httpx.Response(200, text='All plans include free requests for preview, preview-2 and steady.')
+        async with httpx.AsyncClient(transport=httpx.MockTransport(serve)) as client:
+            return await probe_entry(client, row, attempts=1, backoff=0, today=DAY)
+
+    valid = '<span>preview</span><span>preview-2</span>'
+    assert (await probe(valid)).status is ProbeStatus.PASS
+    for items in ('<span>preview-2</span><i hidden>preview</i>', valid + '<span>steady</span>'):
+        result = await probe(items)
+        assert result.status is ProbeStatus.STALE_IDS
+        assert 'grant' in result.detail

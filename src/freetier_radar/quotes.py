@@ -27,6 +27,7 @@ from pathlib import Path
 import httpx
 
 from .page_reader import page_evidence, recover_page
+from .html_actions import visible_words
 from .words import contains_phrase
 from .models import ProbeType, Entry, FreeAccess, RemainingFree, is_archived, load_registry, utc_today
 from .prober import CONCURRENCY, TAG, UA, _plain_spaces, _rendered, dead_marker_hit, page_response_ok, probe_document, read_indices
@@ -125,6 +126,7 @@ def current_accesses(entry: Entry) -> dict[str, FreeAccess]:
 
 
 ACCESS_QUOTE_LABELS = {
+    'prior_grant_quote': 'existing grant',
     'initial_payment_quote': 'initial payment',
     'balance_quote': 'minimum balance',
     'until_date_quote': 'deadline',
@@ -141,12 +143,15 @@ def access_quotes(entry: Entry):
 
 def access_quote_changes(checks, bodies: dict[str, str]) -> list[str]:
     notes = []
+    rendered = {}
     for field, attribute, source, quote in checks:
         body = bodies.get(source)
+        if body is not None and source not in rendered:
+            rendered[source] = page_texts(body)[:1]
         label = ACCESS_QUOTE_LABELS[attribute]
         if body is None:
             notes.append(f'{field}: {label} source unreadable')
-        elif not quote_found(quote, page_texts(body)[:1]):
+        elif not quote_found(quote, rendered[source]):
             notes.append(f'{field}: {label} source quote missing or changed')
     return notes
 
@@ -271,6 +276,17 @@ def model_binding_changes(entry: Entry, bodies: dict[str, str]) -> list[str]:
                 self.hrefs.append(href)
 
     notes = _model_card_changes(entry, bodies)
+    if entry.api:
+        # A dedicated removal list must match in both directions. Check whole
+        # identifiers, preserving punctuation and case even for dated snapshots.
+        lists = {}
+        for mid, access in entry.api.model_access.items():
+            if access.prior_grant_list and mid in entry.api.model_ids:
+                lists.setdefault(access.source, set()).add(mid)
+        for source, expected in lists.items():
+            listed = visible_words(bodies.get(source, "")).intersection(entry.api.model_ids)
+            if changed := listed ^ expected:
+                notes.append("api.model_access.prior_grant_list: changed or unreadable: " + ", ".join(sorted(changed)))
     lane = entry.api or entry.client_lane
     for mid, binding in lane.model_bindings.items() if lane else []:
         if mid not in lane.model_ids:

@@ -1810,7 +1810,8 @@
           "stealth/glyph-cluster",
           "nvidia/nemotron-3.5-super-vl:free",
           "recursive/flint-v1.1:free",
-          "upstage/solar-mini-4-5-free"
+          "upstage/solar-mini-4-5-free",
+          "particle-ai/particle-1:free"
         ],
         "model_bindings": {
           "nvidia/nemotron-3.5-super-vl:free": {
@@ -1919,7 +1920,8 @@
           "stealth/glyph-cluster",
           "nvidia/nemotron-3.5-super-vl:free",
           "recursive/flint-v1.1:free",
-          "upstage/solar-mini-4-5-free"
+          "upstage/solar-mini-4-5-free",
+          "particle-ai/particle-1:free"
         ],
         "what": "Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models",
         "limits": "Anonymous: Requests allowance: amount not published (period not published) per IP\n\nSigned in: Requests allowance: amount not published (period not published) per account\n\nFree models share a request allowance. If the gateway returns HTTP 429 with `x-should-retry: false`, wait before retrying. Auto Free chooses from the rotating autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.",
@@ -3876,8 +3878,8 @@
         "https://www.alibabacloud.com/help/en/model-studio/new-free-quota"
       ],
       "card_required": false,
-      "offering": "Model-specific token grants in Singapore on an OpenAI-compatible API. Some models retain only previously issued allowances.",
-      "limits": "Typical model token grant: 1,000,000 tokens once per account per model (Where granted; valid for 90 days from activation, model release or approval, whichever is later)\n\nRemoved model-grant campaigns: Usage allowance: see your account for values (period not published) per account per model (only previously issued quotas, until expiry or exhaustion); for `deepseek-v4-pro`, `qwen3.7-flash`, `qwen3.7-max`\n\nSeparate OAuth allowance: 2,000 requests/day; scope not published (separate from API-key token grants)\n\nFree token grants apply in Singapore (international), independently per model and dated snapshot. Current pricing tables decide new-grant eligibility. A dated snapshot can lose its grant independently of the undated model. Check the console for each model's remaining quota. Kimi and glm-5.2-fast-preview have no API-key grant. Account information must be completed before activation. After the grant, usage is automatically billed pay-as-you-go unless Free Quota Only is enabled separately for the model; that switch is disabled by default. OAuth has a separate allowance; its eligible models and reset time are not established here.",
+      "offering": "Singapore API token grants for individual models. Check the exact model ID before using a key.",
+      "limits": "Typical model token grant: 1,000,000 tokens once per account per model (Where granted; valid for 90 days from activation, model release or approval, whichever is later)\n\nSeparate OAuth allowance: 2,000 requests/day; scope not published (separate from API-key token grants)\n\nComplete your account information before activation. Model snapshots have separate quotas. Existing grants last until exhausted or expired. Check the remaining quota in the console. Enable Free Quota Only for each model and wait for it to take effect before calling. Otherwise, usage beyond the grant is billed automatically. The switch is off by default. OAuth has a separate allowance.",
       "quotas": [
         {
           "amount": 1000000.0,
@@ -3893,24 +3895,6 @@
           "reviewed_on": "2026-10-29"
         },
         {
-          "unit": "usage",
-          "scope": "account-model",
-          "state": "account-specific",
-          "label": "Removed model-grant campaigns",
-          "condition": "only previously issued quotas, until expiry or exhaustion",
-          "condition_quote": "qwen3.7-flash qwen3.7-max 2026-11-15 deepseek-v4.1-flash-1017 qwen3.8-max-0902 deepseek-v4-pro kimi-k3",
-          "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
-          "quote": "After removal, new users no longer receive the free quota for these models; quotas already granted to existing users remain usable until they expire or are exhausted.",
-          "model_ids": [
-            "deepseek-v4-pro",
-            "qwen3.7-flash",
-            "qwen3.7-max"
-          ],
-          "reviewed_on": "2026-12-18",
-          "amount": null,
-          "period": null
-        },
-        {
           "amount": 2000.0,
           "unit": "requests",
           "period": "day",
@@ -3920,7 +3904,7 @@
           "condition_quote": "which is separate from the API Key free quota system in the Model Studio console",
           "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
           "quote": "OAuth authentication provides an independent free quota (2,000 calls per day)",
-          "reviewed_on": "2026-12-18"
+          "reviewed_on": "2026-12-23"
         }
       ],
       "free_part": "models",
@@ -4064,7 +4048,128 @@
           "qwen3-vl-plus",
           "glm-5.1"
         ],
-        "note": "Singapore (international) endpoint; use a region-specific general-purpose pay-as-you-go key, not a Token Plan or Coding Plan key. Call the exact IDs listed here. Enable Free Quota Only per model and wait for the setting to take effect before calling. Check each ID's remaining free token quota before use; removed grants survive only for existing recipients. These API-key profiles do not use the separate OAuth allowance."
+        "model_access": {
+          "deepseek-v4-pro": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "deepseek-v4-flash-0731": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "deepseek-v4.1-flash": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+            "prior_grant_quote": "deepseek-v4.1-flash Context cache enjoys discounts International Peak $0.3 Off-peak $0.15 Peak $1.2 Off-peak $0.6 None"
+          },
+          "glm-5.3": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "glm-5.2": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen3.7-max": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen3.7-plus": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen3.7-flash": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen3.6-plus": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen3.6-flash": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen3.6-35b-a3b": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen3.6-27b": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen3.5-plus": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen3.5-flash": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen3.5-397b-a17b": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen3.5-122b-a10b": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen3.5-35b-a3b": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen3.5-27b": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen3-coder-flash": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen-max": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen-plus": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen-flash": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "qwen3-vl-plus": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          },
+          "glm-5.1": {
+            "source": "https://www.alibabacloud.com/help/en/model-studio/removed-free-quotas",
+            "prior_grant_quote": "If you activate Model Studio after a model’s free quota is removed, you won’t receive a free quota for that model. If you already have a free quota for the model, you can continue to use it until it runs out or expires.",
+            "prior_grant_list": true
+          }
+        },
+        "note": "Use a Singapore pay-as-you-go API key. Token Plan, Coding Plan and OAuth allowances do not apply to these profiles. Use IDs marked existing quota only if your console confirms a remaining grant for that exact ID."
       },
       "data_use": {
         "trains": "no",
@@ -4164,8 +4269,8 @@
           "qwen3-vl-plus",
           "glm-5.1"
         ],
-        "what": "Model-specific token grants in Singapore on an OpenAI-compatible API. Some models retain only previously issued allowances.",
-        "limits": "Typical model token grant: 1,000,000 tokens once per account per model (Where granted; valid for 90 days from activation, model release or approval, whichever is later)\n\nRemoved model-grant campaigns: Usage allowance: see your account for values (period not published) per account per model (only previously issued quotas, until expiry or exhaustion); for `deepseek-v4-pro`, `qwen3.7-flash`, `qwen3.7-max`\n\nSeparate OAuth allowance: 2,000 requests/day; scope not published (separate from API-key token grants)\n\nFree token grants apply in Singapore (international), independently per model and dated snapshot. Current pricing tables decide new-grant eligibility. A dated snapshot can lose its grant independently of the undated model. Check the console for each model's remaining quota. Kimi and glm-5.2-fast-preview have no API-key grant. Account information must be completed before activation. After the grant, usage is automatically billed pay-as-you-go unless Free Quota Only is enabled separately for the model; that switch is disabled by default. OAuth has a separate allowance; its eligible models and reset time are not established here.",
+        "what": "Singapore API token grants for individual models. Check the exact model ID before using a key.",
+        "limits": "Typical model token grant: 1,000,000 tokens once per account per model (Where granted; valid for 90 days from activation, model release or approval, whichever is later)\n\nSeparate OAuth allowance: 2,000 requests/day; scope not published (separate from API-key token grants)\n\nComplete your account information before activation. Model snapshots have separate quotas. Existing grants last until exhausted or expired. Check the remaining quota in the console. Enable Free Quota Only for each model and wait for it to take effect before calling. Otherwise, usage beyond the grant is billed automatically. The switch is off by default. OAuth has a separate allowance.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -4173,30 +4278,30 @@
           "qwen3.8-flash": "",
           "qwen3.8-2.4t-a95b": "",
           "qwen3.8-27b": "",
-          "deepseek-v4-pro": "",
-          "deepseek-v4-flash": "",
-          "deepseek-v4.1-flash": "",
-          "glm-5.3": "",
-          "glm-5.2": "",
-          "qwen3.7-max": "",
-          "qwen3.7-plus": "",
-          "qwen3.7-flash": "",
-          "qwen3.6-plus": "",
-          "qwen3.6-flash": "",
-          "qwen3.6-35b-a3b": "",
-          "qwen3.6-27b": "",
-          "qwen3.5-plus": "",
-          "qwen3.5-flash": "",
-          "qwen3.5-397b-a17b": "",
-          "qwen3.5-122b-a10b": "",
-          "qwen3.5-35b-a3b": "",
-          "qwen3.5-27b": "",
-          "qwen3-coder-flash": "",
-          "qwen-max": "",
-          "qwen-plus": "",
-          "qwen-flash": "",
-          "qwen3-vl-plus": "",
-          "glm-5.1": ""
+          "deepseek-v4-pro": "existing quota only",
+          "deepseek-v4-flash": "existing quota only",
+          "deepseek-v4.1-flash": "existing quota only",
+          "glm-5.3": "existing quota only",
+          "glm-5.2": "existing quota only",
+          "qwen3.7-max": "existing quota only",
+          "qwen3.7-plus": "existing quota only",
+          "qwen3.7-flash": "existing quota only",
+          "qwen3.6-plus": "existing quota only",
+          "qwen3.6-flash": "existing quota only",
+          "qwen3.6-35b-a3b": "existing quota only",
+          "qwen3.6-27b": "existing quota only",
+          "qwen3.5-plus": "existing quota only",
+          "qwen3.5-flash": "existing quota only",
+          "qwen3.5-397b-a17b": "existing quota only",
+          "qwen3.5-122b-a10b": "existing quota only",
+          "qwen3.5-35b-a3b": "existing quota only",
+          "qwen3.5-27b": "existing quota only",
+          "qwen3-coder-flash": "existing quota only",
+          "qwen-max": "existing quota only",
+          "qwen-plus": "existing quota only",
+          "qwen-flash": "existing quota only",
+          "qwen3-vl-plus": "existing quota only",
+          "glm-5.1": "existing quota only"
         },
         "section": {
           "id": "api-free-tier"
@@ -4204,6 +4309,69 @@
         "flags": [
           "nocard"
         ]
+      },
+      "access_labels": {
+        "offer": "",
+        "models": {
+          "qwen3.8-max": "",
+          "qwen3.8-flash": "",
+          "qwen3.8-2.4t-a95b": "",
+          "qwen3.8-27b": "",
+          "deepseek-v4-pro": "existing quota only",
+          "deepseek-v4-flash": "existing quota only",
+          "deepseek-v4.1-flash": "existing quota only",
+          "glm-5.3": "existing quota only",
+          "glm-5.2": "existing quota only",
+          "qwen3.7-max": "existing quota only",
+          "qwen3.7-plus": "existing quota only",
+          "qwen3.7-flash": "existing quota only",
+          "qwen3.6-plus": "existing quota only",
+          "qwen3.6-flash": "existing quota only",
+          "qwen3.6-35b-a3b": "existing quota only",
+          "qwen3.6-27b": "existing quota only",
+          "qwen3.5-plus": "existing quota only",
+          "qwen3.5-flash": "existing quota only",
+          "qwen3.5-397b-a17b": "existing quota only",
+          "qwen3.5-122b-a10b": "existing quota only",
+          "qwen3.5-35b-a3b": "existing quota only",
+          "qwen3.5-27b": "existing quota only",
+          "qwen3-coder-flash": "existing quota only",
+          "qwen-max": "existing quota only",
+          "qwen-plus": "existing quota only",
+          "qwen-flash": "existing quota only",
+          "qwen3-vl-plus": "existing quota only",
+          "glm-5.1": "existing quota only"
+        },
+        "ids": {
+          "qwen3.8-max": "",
+          "qwen3.8-flash": "",
+          "qwen3.8-2.4t-a95b": "",
+          "qwen3.8-27b": "",
+          "deepseek-v4-pro": "existing quota only",
+          "deepseek-v4-flash-0731": "existing quota only",
+          "deepseek-v4.1-flash": "existing quota only",
+          "glm-5.3": "existing quota only",
+          "glm-5.2": "existing quota only",
+          "qwen3.7-max": "existing quota only",
+          "qwen3.7-plus": "existing quota only",
+          "qwen3.7-flash": "existing quota only",
+          "qwen3.6-plus": "existing quota only",
+          "qwen3.6-flash": "existing quota only",
+          "qwen3.6-35b-a3b": "existing quota only",
+          "qwen3.6-27b": "existing quota only",
+          "qwen3.5-plus": "existing quota only",
+          "qwen3.5-flash": "existing quota only",
+          "qwen3.5-397b-a17b": "existing quota only",
+          "qwen3.5-122b-a10b": "existing quota only",
+          "qwen3.5-35b-a3b": "existing quota only",
+          "qwen3.5-27b": "existing quota only",
+          "qwen3-coder-flash": "existing quota only",
+          "qwen-max": "existing quota only",
+          "qwen-plus": "existing quota only",
+          "qwen-flash": "existing quota only",
+          "qwen3-vl-plus": "existing quota only",
+          "glm-5.1": "existing quota only"
+        }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/"
     },
@@ -9149,25 +9317,41 @@
         "https://llmtr.com/models/creekside/muse-glimmer-30b-creekside-free",
         "https://llmtr.com/docs/en/gateway/liquid/",
         "https://llmtr.com/docs/en/gateway/parallel/",
-        "https://llmtr.com/docs/en/gateway/prime-intellect/"
+        "https://llmtr.com/docs/en/gateway/prime-intellect/",
+        "https://llmtr.com/en/models/heabsy/qwen3.8-27b-heabsy-free",
+        "https://llmtr.com/docs/en/gateway/sybil/"
       ],
       "card_required": false,
       "offering": "Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up",
-      "limits": "Nemotron Ultra and Qwen3.8 27B: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
+      "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nHeabsy Qwen3.8 27B: Daily usage allowance: amount not published per account (Text only. Allow data transfer to Heabsy in Settings. Omit reasoning_effort.); for `heabsy/qwen3.8-27b-heabsy-free`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
       "quotas": [
         {
           "unit": "usage",
           "period": "day",
           "scope": "unspecified",
-          "label": "Nemotron Ultra and Qwen3.8 27B",
+          "label": "Nemotron Ultra",
           "source": "https://llmtr.com/v1/models",
           "quote": "günlük kotayla ücretsiz",
           "read": "catalog",
           "model_ids": [
-            "nvidia/nemotron-3-ultra-550b-a55b",
-            "qwen/qwen3.8-27b-free"
+            "nvidia/nemotron-3-ultra-550b-a55b"
           ],
-          "reviewed_on": "2026-12-14",
+          "reviewed_on": "2026-12-23",
+          "amount": null
+        },
+        {
+          "unit": "usage",
+          "period": "day",
+          "scope": "account",
+          "label": "Heabsy Qwen3.8 27B",
+          "condition": "Text only. Allow data transfer to Heabsy in Settings. Omit reasoning_effort.",
+          "condition_quote": "The data-transfer consent is required for this row too.",
+          "source": "https://llmtr.com/docs/en/gateway/heabsy/",
+          "quote": "Use is limited per account per day",
+          "model_ids": [
+            "heabsy/qwen3.8-27b-heabsy-free"
+          ],
+          "reviewed_on": "2026-12-23",
           "amount": null
         },
         {
@@ -9214,6 +9398,21 @@
           "reviewed_on": "2026-12-19",
           "amount": null,
           "period": null
+        },
+        {
+          "unit": "usage",
+          "scope": "unspecified",
+          "label": "North Alpha preview",
+          "condition": "The provider may store prompts and responses for training.",
+          "condition_quote": "Prompts and responses may be stored by the provider and used to train models.",
+          "source": "https://llmtr.com/docs/en/gateway/sybil/",
+          "quote": "is free while Sybil's free preview lasts",
+          "model_ids": [
+            "sybil/north-alpha-1"
+          ],
+          "reviewed_on": "2026-12-23",
+          "amount": null,
+          "period": null
         }
       ],
       "free_part": "models",
@@ -9242,11 +9441,12 @@
         "openai_compatible": true,
         "model_ids": [
           "nvidia/nemotron-3-ultra-550b-a55b",
-          "qwen/qwen3.8-27b-free",
           "nvidia/nemotron-3.5-super-vl-free",
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
-          "thinkingmachines/inkling-2-mini-free"
+          "thinkingmachines/inkling-2-mini-free",
+          "heabsy/qwen3.8-27b-heabsy-free",
+          "sybil/north-alpha-1"
         ],
         "model_bindings": {
           "internlm/intern-s2-free": {
@@ -9329,8 +9529,9 @@
             "until": "2026-10-16T23:59:00+03:00"
           },
           "heabsy/qwen3.8-27b-heabsy-free": {
-            "source": "https://llmtr.com/models/heabsy/qwen3.8-27b-heabsy-free",
-            "until": "2026-11-02T00:00:00+03:00"
+            "source": "https://llmtr.com/docs/en/gateway/heabsy/",
+            "until": "2026-12-30T07:31:00+03:00",
+            "until_time_quote": "is free until 30 December 2026, 07:31 (TRT)"
           },
           "reflection/beam-1.0-501b-a23b": {
             "source": "https://llmtr.com/models/reflection/beam-1.0-501b-a23b",
@@ -9443,11 +9644,6 @@
           }
         },
         "model_limits": {
-          "qwen/qwen3.8-27b-free": {
-            "context_tokens": 131042,
-            "output_tokens": 16384,
-            "source": "https://llmtr.com/v1/models"
-          },
           "tesseracted/kolibri-1": {
             "context_tokens": 32768,
             "output_tokens": 16384,
@@ -9466,11 +9662,6 @@
           "deepseek/deepseek-v4.1-flash-free": {
             "context_tokens": 1048576,
             "output_tokens": 393216,
-            "source": "https://llmtr.com/v1/models"
-          },
-          "heabsy/qwen3.8-27b-heabsy-free": {
-            "context_tokens": 262144,
-            "output_tokens": 32768,
             "source": "https://llmtr.com/v1/models"
           },
           "ifm/jais-3-mova-36b-a4b": {
@@ -9551,7 +9742,8 @@
           "creekside/qwen3.6-35b-a3b-creekside-free": 32768,
           "creekside/gemma-4-31b-it-creekside-free": 32768,
           "creekside/muse-glimmer-30b-creekside-free": 32768,
-          "saanora/mark-1x-27b-free": 65536
+          "saanora/mark-1x-27b-free": 65536,
+          "heabsy/qwen3.8-27b-heabsy-free": 32768
         },
         "opencode_output_sources": {
           "creekside/qwen3.8-27b-creekside-free": {
@@ -9607,7 +9799,6 @@
           "internlm/atria-dawn-preview-free",
           "internlm/intern-s2-free",
           "internlm/sage-a1.5-free",
-          "heabsy/qwen3.8-27b-heabsy-free",
           "minimax/minimax-m3.1-flash-free",
           "ifm/jais-3-mova-36b-a4b",
           "ifm/k2-horizon-375b-a23b",
@@ -9633,7 +9824,7 @@
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free"
         ],
-        "note": "New accounts have a lower free allowance for 24 hours. Nemotron3.5 VL: omit reasoning_effort; reasoning: false disables thinking."
+        "note": "On Nemotron3.5 VL, omit reasoning_effort and use reasoning: false to disable thinking. Tool calling is unreliable on North Alpha."
       },
       "data_use": {
         "trains": "yes",
@@ -9673,19 +9864,20 @@
         ],
         "ids": [
           "nvidia/nemotron-3-ultra-550b-a55b",
-          "qwen/qwen3.8-27b-free",
           "nvidia/nemotron-3.5-super-vl-free",
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
-          "thinkingmachines/inkling-2-mini-free"
+          "thinkingmachines/inkling-2-mini-free",
+          "heabsy/qwen3.8-27b-heabsy-free",
+          "sybil/north-alpha-1"
         ],
         "what": "Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up",
-        "limits": "Nemotron Ultra and Qwen3.8 27B: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`, `qwen/qwen3.8-27b-free`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
+        "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nHeabsy Qwen3.8 27B: Daily usage allowance: amount not published per account (Text only. Allow data transfer to Heabsy in Settings. Omit reasoning_effort.); for `heabsy/qwen3.8-27b-heabsy-free`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
         "why": "",
         "access": "",
         "modelAccess": {
           "nemotron-3-ultra": "",
-          "qwen3.8-27b": "",
+          "qwen3.8-27b": "until 2026-12-30",
           "nemotron-3.5-super-vl-120b-a12b": "",
           "inkling-2-mini": ""
         },
@@ -9700,17 +9892,18 @@
         "offer": "",
         "models": {
           "nemotron-3-ultra": "",
-          "qwen3.8-27b": "",
+          "qwen3.8-27b": "until 2026-12-30",
           "nemotron-3.5-super-vl-120b-a12b": "",
           "inkling-2-mini": ""
         },
         "ids": {
           "nvidia/nemotron-3-ultra-550b-a55b": "",
-          "qwen/qwen3.8-27b-free": "",
           "nvidia/nemotron-3.5-super-vl-free": "",
           "liquid/lfm3-1.7b-free": "free until 2026-12-30 23:59+03:00",
           "parallel/parallel-free": "free until 2027-01-04 23:59+03:00",
-          "thinkingmachines/inkling-2-mini-free": ""
+          "thinkingmachines/inkling-2-mini-free": "",
+          "heabsy/qwen3.8-27b-heabsy-free": "free until 2026-12-30 07:31+03:00",
+          "sybil/north-alpha-1": ""
         }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/"
@@ -9976,19 +10169,18 @@
       ],
       "card_required": false,
       "offering": "Harvard SEAS's MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup",
-      "limits": "Usage allowance: amount varies (period not published) per account (Renews daily at 00:00 UTC.)\n\nNo card. This is an experimental research service with capacity-dependent limits. Prompts and responses may be logged for research; sanitized content, usage statistics and routing metrics may be published or open-sourced.",
+      "limits": "Daily usage allowance: amount varies per account. Renews at 00:00 UTC.\n\nFor adults with a free account. No card required. Capacity and usage determine the daily allowance. Key and project restrictions can narrow the model list. All prompts and responses are logged for research. Anonymized data may be published.",
       "quotas": [
         {
           "unit": "usage",
+          "period": "day",
           "scope": "account",
           "state": "variable",
-          "condition": "Renews daily at 00:00 UTC.",
-          "condition_quote": "When the daily quota runs out, requests get 429 until it renews at 00:00 UTC.",
+          "reset": "Renews at 00:00 UTC.",
           "source": "https://doc.freeinference.org/models",
           "quote": "Your quota will automatically adjust based on usage and system load.",
-          "reviewed_on": "2026-12-07",
-          "amount": null,
-          "period": null
+          "reviewed_on": "2026-12-23",
+          "amount": null
         }
       ],
       "free_part": "models",
@@ -10087,7 +10279,7 @@
           "qwen3.6-35b"
         ],
         "what": "Harvard SEAS's MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup",
-        "limits": "Usage allowance: amount varies (period not published) per account (Renews daily at 00:00 UTC.)\n\nNo card. This is an experimental research service with capacity-dependent limits. Prompts and responses may be logged for research; sanitized content, usage statistics and routing metrics may be published or open-sourced.",
+        "limits": "Daily usage allowance: amount varies per account. Renews at 00:00 UTC.\n\nFor adults with a free account. No card required. Capacity and usage determine the daily allowance. Key and project restrictions can narrow the model list. All prompts and responses are logged for research. Anonymized data may be published.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -11161,8 +11353,8 @@
         "https://www.jetbrains.com/legal/docs/terms/jetbrains-ai/service-territory/"
       ],
       "card_required": false,
-      "offering": "AI Free in eligible JetBrains IDEs, with code completion and a recurring cloud AI allowance.",
-      "limits": "AI Free: 3 credits/30 days per account (The window starts at first use of the AI licence.)\n\nUnmetered completions per account\n\nActivation depends on the IDE and licence. The AI Free tier excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs without their respective Ultimate or Pro subscriptions.",
+      "offering": "Code completion and a limited cloud AI allowance in eligible JetBrains IDEs.",
+      "limits": "AI Free: 3 credits/30 days (published sources disagree) per account (The window starts at first use of the AI licence.)\n\nUnmetered completions per account\n\nCheck the AI widget before counting on a refill. The AI Assistant guide describes a recurring allowance. An older licensing page calls it a “one-time, non-renewable limited quota for cloud LLM usage.” AI Free excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, free PyCharm Unified and licenses from License Server. A separate trial may require a card.",
       "quotas": [
         {
           "amount": 3.0,
@@ -11170,6 +11362,7 @@
           "period": "day",
           "window": 30,
           "scope": "account",
+          "state": "disputed",
           "label": "AI Free",
           "condition": "The window starts at first use of the AI licence.",
           "condition_quote": "every 30 days from the date when you first used your JetBrains AI license",
@@ -11177,7 +11370,7 @@
           "quote": "AI Free Free 3 AI Credits per 30-days",
           "value_phrase": "3 AI Credits",
           "period_quote": "per 30-days",
-          "reviewed_on": "2026-12-07"
+          "reviewed_on": "2026-12-23"
         },
         {
           "unit": "completions",
@@ -11185,7 +11378,7 @@
           "state": "unmetered",
           "source": "https://www.jetbrains.com/help/ai/ai-service-license.html",
           "quote": "Unlimited local and cloud code completion",
-          "reviewed_on": "2026-12-14",
+          "reviewed_on": "2026-12-23",
           "amount": null,
           "period": null
         }
@@ -11436,8 +11629,8 @@
           "mellum"
         ],
         "ids": [],
-        "what": "AI Free in eligible JetBrains IDEs, with code completion and a recurring cloud AI allowance.",
-        "limits": "AI Free: 3 credits/30 days per account (The window starts at first use of the AI licence.)\n\nUnmetered completions per account\n\nActivation depends on the IDE and licence. The AI Free tier excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs without their respective Ultimate or Pro subscriptions.",
+        "what": "Code completion and a limited cloud AI allowance in eligible JetBrains IDEs.",
+        "limits": "AI Free: 3 credits/30 days (published sources disagree) per account (The window starts at first use of the AI licence.)\n\nUnmetered completions per account\n\nCheck the AI widget before counting on a refill. The AI Assistant guide describes a recurring allowance. An older licensing page calls it a “one-time, non-renewable limited quota for cloud LLM usage.” AI Free excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, free PyCharm Unified and licenses from License Server. A separate trial may require a card.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -12817,11 +13010,12 @@
       "source_urls": [
         "https://www.mixlayer.com/pricing",
         "https://docs.mixlayer.com/credits-and-limits.md",
-        "https://docs.mixlayer.com/introduction.md"
+        "https://docs.mixlayer.com/introduction.md",
+        "https://docs.mixlayer.com/quickstart.md"
       ],
       "card_required": false,
       "offering": "Serverless open models priced per token, one of them at $0 and callable without prepaid credit",
-      "limits": "Usage allowance: see your account for values (period not published) per organization per model\n\nThe free route can be used without prepaid credit. Paid models require a funded balance. The zero-priced Qwen route is separate from metered models. Rate limits are set per organization and model, with actual values unpublished. The operator is Mixlayer Labs Inc.",
+      "limits": "Usage allowance: see your account for values (period not published) per organization per model\n\nCreate an API key in the console. Check your organization’s rate limits for the selected model. Paid models are billed separately.",
       "quotas": [
         {
           "unit": "usage",
@@ -12829,7 +13023,7 @@
           "state": "account-specific",
           "source": "https://docs.mixlayer.com/credits-and-limits.md",
           "quote": "Mixlayer does not publish fixed limit values because limits can differ by organization and model",
-          "reviewed_on": "2026-12-11",
+          "reviewed_on": "2026-12-23",
           "amount": null,
           "period": null
         }
@@ -12842,7 +13036,7 @@
         }
       ],
       "api": {
-        "base_url": "https://models.mixlayer.ai/v1",
+        "base_url": "https://mixlayer.ai/v1",
         "key_url": "https://console.mixlayer.com/app/api-keys",
         "auth": "api-key",
         "openai_compatible": true,
@@ -12850,9 +13044,9 @@
           "qwen/qwen3.5-4b-free"
         ],
         "codex": {
-          "base_url": "https://models.mixlayer.ai/v1",
+          "base_url": "https://mixlayer.ai/v1",
           "source": "https://docs.mixlayer.com/codex-cli",
-          "quote": "A separate profile keeps Mixlayer isolated from your default Codex configuration"
+          "quote": "Codex supports custom model providers through the Responses API. Configure Mixlayer as a provider to use any model available to your API key."
         },
         "note": ""
       },
@@ -12896,7 +13090,7 @@
           "qwen/qwen3.5-4b-free"
         ],
         "what": "Serverless open models priced per token, one of them at $0 and callable without prepaid credit",
-        "limits": "Usage allowance: see your account for values (period not published) per organization per model\n\nThe free route can be used without prepaid credit. Paid models require a funded balance. The zero-priced Qwen route is separate from metered models. Rate limits are set per organization and model, with actual values unpublished. The operator is Mixlayer Labs Inc.",
+        "limits": "Usage allowance: see your account for values (period not published) per organization per model\n\nCreate an API key in the console. Check your organization’s rate limits for the selected model. Paid models are billed separately.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -13022,15 +13216,16 @@
       ],
       "card_required": false,
       "offering": "One-time inference credit for eligible new Google sign-ups, with Chat Completions and Messages endpoints.",
-      "limits": "$5 once per person\n\nThe credit “expires 24 hours after it is granted.” The provider issues “a limited number each day.” Email-code registration creates an account without the credit. Confirm the credit in Account before using the API. Requests use the model’s listed token prices.",
+      "limits": "$2 once per person\n\nThe credit “expires 24 hours after it is granted.” The provider issues “a limited number each day.” Use a verified Google email. Email-code registration creates an account without the credit. Confirm your balance before calling either model at its listed price.",
       "quotas": [
         {
-          "amount": 5.0,
+          "amount": 2.0,
           "unit": "USD",
           "period": "one-time",
           "scope": "person",
           "source": "https://abliterator.ai/keys",
-          "quote": "Sign up with Google and get $5 of free credit"
+          "quote": "Sign up with Google and get $2 of free credit",
+          "reviewed_on": "2026-12-23"
         }
       ],
       "free_part": "sum",
@@ -13086,7 +13281,7 @@
           "kimi-k3.1-pro-abliterated"
         ],
         "what": "One-time inference credit for eligible new Google sign-ups, with Chat Completions and Messages endpoints.",
-        "limits": "$5 once per person\n\nThe credit “expires 24 hours after it is granted.” The provider issues “a limited number each day.” Email-code registration creates an account without the credit. Confirm the credit in Account before using the API. Requests use the model’s listed token prices.",
+        "limits": "$2 once per person\n\nThe credit “expires 24 hours after it is granted.” The provider issues “a limited number each day.” Use a verified Google email. Email-code registration creates an account without the credit. Confirm your balance before calling either model at its listed price.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -13123,7 +13318,7 @@
           "label": "Introductory promotional credit",
           "source": "https://abliteration.ai/pricing",
           "quote": "Eligible new accounts may receive introductory promotional credit to try the playground or API.",
-          "reviewed_on": "2026-11-20",
+          "reviewed_on": "2026-12-23",
           "amount": null
         }
       ],
@@ -13138,15 +13333,17 @@
           "abliterated-model-large-flash",
           "abliterated-model-large-v2",
           "abliterated-model",
-          "abliterated-model-large"
+          "abliterated-model-large",
+          "arlen-1",
+          "abliterated-model-large-flash-v2"
         ],
         "anthropic_base_url": "https://api.abliteration.ai",
         "codex": {
           "base_url": "https://api.abliteration.ai/v1",
           "source": "https://docs.abliteration.ai/integrations/codex",
-          "quote": "To use Codex with Abliteration"
+          "quote": "Connect the Codex CLI to Abliteration and use arlen-1 for coding tasks."
         },
-        "note": "Abliterated Large Flash and abliterated-model support image inputs; Large v2 and the deprecated Large model are text-only. The deprecated abliterated-model-large remains documented as available for existing integrations. All listed models support Chat Completions, Responses and Messages."
+        "note": "Use a Global project key for arlen-1 and both Flash versions. Use the model list for your project to check availability and output limits. The Large models without Flash are text-only. The original Large model is deprecated. Chat Completions, Responses and Messages are supported."
       },
       "data_use": {
         "trains": "no",
@@ -13185,7 +13382,9 @@
           "abliterated-model-large-flash",
           "abliterated-model-large-v2",
           "abliterated-model",
-          "abliterated-model-large"
+          "abliterated-model-large",
+          "arlen-1",
+          "abliterated-model-large-flash-v2"
         ],
         "what": "OpenAI- and Anthropic-compatible API for uncensored reasoning models, with possible promotional credit for eligible new accounts",
         "limits": "Introductory promotional credit: One-time credits allowance: amount not published per account\n\nA free account can explore the console without a card. The vendor gives no public eligibility criteria for promotional credit. API usage outside the credit requires a prepaid balance or plan. The models stream, call tools and think before answering by default.",
@@ -19933,7 +20132,7 @@
           "reset": "00:00 Beijing time",
           "source": "https://amd-aim.github.io/radeon-cloud-docs/api/usage/",
           "quote": "Limits differ between accounts",
-          "reviewed_on": "2026-12-15",
+          "reviewed_on": "2026-12-23",
           "amount": null
         },
         {
@@ -20100,7 +20299,7 @@
           "DeepSeek-V4.1-Flash": {
             "family": "deepseek-v4.1-flash-1214",
             "source": "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3ADeepSeek-V4.1-Flash",
-            "quote": "DeepSeek-V4.1-Flash-1214 served by the AMD GPU Cloud"
+            "quote": "DeepSeek-V4.1-Flash (build 1214) served by the AMD GPU Cloud"
           },
           "DeepSeek-V4-Flash": {
             "family": "deepseek-v4-flash-0731",
@@ -20619,7 +20818,8 @@
         "https://crowllm.com/pricing",
         "https://crowllm.com/v1/models",
         "https://crowllm.com/docs/authentication",
-        "https://crowllm.com/terms-of-service"
+        "https://crowllm.com/terms-of-service",
+        "https://crowllm.com/models/deepseek-v4-flash-0731%3Afree"
       ],
       "card_required": false,
       "offering": "Free OpenAI-compatible Chat Completions with an account API key",
@@ -20649,7 +20849,8 @@
           "solar-mini4:free",
           "step-5-preview:free",
           "typhoon-v2.5-30b-a3b-instruct",
-          "glm-5.3-flash:free"
+          "glm-5.3-flash:free",
+          "deepseek-v4-flash-0731:free"
         ],
         "ignored_ids": [
           "crow-roleplay:free"
@@ -20701,7 +20902,8 @@
           "solar-mini4:free",
           "step-5-preview:free",
           "typhoon-v2.5-30b-a3b-instruct",
-          "glm-5.3-flash:free"
+          "glm-5.3-flash:free",
+          "deepseek-v4-flash-0731:free"
         ],
         "what": "Free OpenAI-compatible Chat Completions with an account API key",
         "limits": "The Free account queues requests with a low request ceiling and no burst headroom. The free model cards specify no credit card and no trial timer. Other models in the same account group may be metered.",
@@ -20838,7 +21040,7 @@
       ],
       "card_required": false,
       "offering": "Terminal coding agent with hosted model credits that renew on the Free plan.",
-      "limits": "$2/5 hours; $5/week; $10/month; 4 requests at once per account\n\nLink a GitHub account to activate Free. Credits are shared across eligible models at their token prices. The Free allowance works in CCode. The API reference says \"Other tools need a paid plan.\"",
+      "limits": "$2/5 hours; $5/week; $5/month; 4 requests at once per account\n\nLink a GitHub account to activate Free. Credits are shared across eligible models at their token prices. The Free allowance works in CCode. The API reference says \"Other tools need a paid plan.\"",
       "quotas": [
         {
           "amount": 2.0,
@@ -20862,13 +21064,13 @@
           "reviewed_on": "2026-11-30"
         },
         {
-          "amount": 10.0,
+          "amount": 5.0,
           "unit": "USD",
           "period": "month",
           "scope": "account",
           "source": "https://ccode.si/docs/plans/free-plan",
-          "quote": "The Free plan includes $10 of credits a month",
-          "reviewed_on": "2026-11-30"
+          "quote": "The Free plan includes $5 of credits a month",
+          "reviewed_on": "2026-12-23"
         },
         {
           "amount": 4.0,
@@ -20914,7 +21116,7 @@
         "models": [],
         "ids": [],
         "what": "Terminal coding agent with hosted model credits that renew on the Free plan.",
-        "limits": "$2/5 hours; $5/week; $10/month; 4 requests at once per account\n\nLink a GitHub account to activate Free. Credits are shared across eligible models at their token prices. The Free allowance works in CCode. The API reference says \"Other tools need a paid plan.\"",
+        "limits": "$2/5 hours; $5/week; $5/month; 4 requests at once per account\n\nLink a GitHub account to activate Free. Credits are shared across eligible models at their token prices. The Free allowance works in CCode. The API reference says \"Other tools need a paid plan.\"",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -24059,9 +24261,9 @@
     {
       "family": "deepseek-v4-flash",
       "rows": [
-        "alibaba-model-studio",
         "atomcode",
-        "freeinference"
+        "freeinference",
+        "alibaba-model-studio"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/"
     },
@@ -24081,9 +24283,9 @@
     {
       "family": "deepseek-v4.1-flash",
       "rows": [
-        "alibaba-model-studio",
         "token-harbor",
-        "beatapi"
+        "beatapi",
+        "alibaba-model-studio"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/"
     },
@@ -24313,8 +24515,8 @@
       "family": "glm-5.2",
       "rows": [
         "aihubmix",
-        "alibaba-model-studio",
-        "atomcode"
+        "atomcode",
+        "alibaba-model-studio"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.2/"
     },
@@ -24322,8 +24524,8 @@
       "family": "glm-5.3",
       "rows": [
         "aihubmix",
-        "alibaba-model-studio",
-        "zcode"
+        "zcode",
+        "alibaba-model-studio"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3/"
     },
@@ -24686,8 +24888,8 @@
     {
       "family": "qwen3.5-122b-a10b",
       "rows": [
-        "alibaba-model-studio",
-        "regolo"
+        "regolo",
+        "alibaba-model-studio"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.5-122b-a10b/"
     },
@@ -24748,8 +24950,8 @@
     {
       "family": "qwen3.7-flash",
       "rows": [
-        "alibaba-model-studio",
-        "bazaarlink"
+        "bazaarlink",
+        "alibaba-model-studio"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.7-flash/"
     },

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Abliterator.ai free tier: limits, free models, verified 2026-12-23'
-description: One-time inference credit for eligible new Google sign-ups, with Chat Completions and Messages endpoints. The credit “expires 24 hours after it is granted.” The provider issues “a limited number each day.” Email-code registration creates an account without the credit. Confirm the credit in Account…
+description: One-time inference credit for eligible new Google sign-ups, with Chat Completions and Messages endpoints. The credit “expires 24 hours after it is granted.” The provider issues “a limited number each day.” Use a verified Google email. Email-code registration creates an account without the credit…
 permalink: /providers/abliterator-ai/
 last_modified_at: 2026-12-23
 crumb: Abliterator.ai
@@ -23,9 +23,9 @@ The free offer is a budget for model usage across the catalog. See Limits for it
 
 ## Limits, in the vendor's words
 
-$5 once per person
+$2 once per person
 
-The credit “expires 24 hours after it is granted.” The provider issues “a limited number each day.” Email-code registration creates an account without the credit. Confirm the credit in Account before using the API. Requests use the model’s listed token prices.
+The credit “expires 24 hours after it is granted.” The provider issues “a limited number each day.” Use a verified Google email. Email-code registration creates an account without the credit. Confirm your balance before calling either model at its listed price.
 
 ## Where it is offered
 

@@ -3,7 +3,7 @@ layout: default
 title: 'deepseek-v4.1-flash-1017 free: no current listing, last listed 2026-12-21'
 description: No row currently lists deepseek-v4.1-flash-1017 under Free models. The list carried it at TokenRouter, Freebuff, AMD Radeon Cloud Token Factory and cheapllm.shop until 2026-12-21. Each row's page gives its current offer.
 permalink: /models/deepseek-v4.1-flash-1017/
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-23
 crumb: deepseek-v4.1-flash-1017
 ---
 
@@ -26,9 +26,9 @@ crumb: deepseek-v4.1-flash-1017
 
 - [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) — free at opencode, Freebuff, AMD Radeon Cloud Token Factory and WorkBuddy (Tencent) (until 2026-12-31)
 - [`deepseek-v3.2`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v3.2/) — free at Kiro
-- [`deepseek-v4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/) — free at Alibaba Cloud Model Studio (DashScope, international), AtomCode and FreeInference (Harvard SEAS)
-- [`deepseek-v4-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/) — free at Alibaba Cloud Model Studio (DashScope, international)
-- [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) — free at Alibaba Cloud Model Studio (DashScope, international), Token Harbor and BeatAPI (free models)
+- [`deepseek-v4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/) — free at AtomCode, FreeInference (Harvard SEAS) and Alibaba Cloud Model Studio (DashScope, international) (existing quota only)
+- [`deepseek-v4-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/) — free at Alibaba Cloud Model Studio (DashScope, international) (existing quota only)
+- [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) — free at Token Harbor, BeatAPI (free models) and Alibaba Cloud Model Studio (DashScope, international) (existing quota only)
 
 ---
 

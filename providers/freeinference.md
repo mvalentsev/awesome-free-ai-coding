@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'FreeInference (Harvard SEAS) free tier: limits, free models, verified 2026-12-23'
-description: 'Harvard SEAS''s MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup. Free models: glm-5.3-flash, deepseek-v4-flash, qwen3.6. No card. This is an experimental research service with capacity-dependent…'
+description: 'Harvard SEAS''s MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup. Free models: glm-5.3-flash, deepseek-v4-flash, qwen3.6. For adults with a free account. No card required. Capacity and usage…'
 permalink: /providers/freeinference/
 last_modified_at: 2026-12-23
 crumb: FreeInference (Harvard SEAS)
@@ -24,9 +24,9 @@ Harvard SEAS's MadSys Lab serving open models free to every account behind both 
 
 ## Limits, in the vendor's words
 
-Usage allowance: amount varies (period not published) per account (Renews daily at 00:00 UTC.)
+Daily usage allowance: amount varies per account. Renews at 00:00 UTC.
 
-No card. This is an experimental research service with capacity-dependent limits. Prompts and responses may be logged for research; sanitized content, usage statistics and routing metrics may be published or open-sourced.
+For adults with a free account. No card required. Capacity and usage determine the daily allowance. Key and project restrictions can narrow the model list. All prompts and responses are logged for research. Anonymized data may be published.
 
 ## Where it is offered
 

@@ -305,11 +305,17 @@ class UsageQuota(BaseModel):
             return tier[1], tier[2 if self.period == 'minute' else 3]
         return None
 
-    def request_interval(self) -> tuple[str, str] | None:
-        if self.amount_from_quote and self.window_from_quote and self.unit == 'requests':
-            parts = re.fullmatch(r'(\w+ requests?) every (\w+ \w+)', self.quote, re.I)
-            if parts:
-                return parts[1], parts[2]
+    def quoted_interval(self) -> tuple[str, str] | None:
+        """Select the value and window together, so neither needs a second copy."""
+        if not (self.amount_from_quote and self.window_from_quote):
+            return None
+        pattern = {
+            'requests': r'(?P<value>\w+ requests?) every (?P<period>\w+ \w+)',
+            'USD': rf'(?P<period>every [1-9]\d* [a-z]+) (?P<value>[$]{_COUNT}(?:\.\d+)?)',
+            'credits': rf'(?:[a-z ]+ )?(?P<value>{_COUNT} (?:AI )?credits?) (?P<period>per [1-9]\d*[ -][a-z]+)',
+        }.get(self.unit)
+        if pattern and (parts := re.fullmatch(pattern, self.quote, re.I)):
+            return parts['value'], parts['period']
         return None
 
     def request_rate(self) -> str | None:
@@ -435,7 +441,7 @@ class UsageQuota(BaseModel):
                 raise ValueError('quota value_phrase must match the rate for its period')
             self.condition_quote, self.value_phrase = tier
         if self.window_from_quote:
-            if not (self.value_phrase or self.period_quote) and (parts := self.request_interval()):
+            if not (self.value_phrase or self.period_quote) and (parts := self.quoted_interval()):
                 self.value_phrase, self.period_quote = parts
             phrase = ' '.join(self.period_quote.casefold().split())
             interval = re.fullmatch(r'(?:(?:per|every) )?([1-9][0-9]*|[a-z]+(?=[ -]))[ -]?(s|seconds?|minutes?|hours?|days?|weeks?|months?)',
@@ -730,7 +736,7 @@ def quota_value(q: UsageQuota) -> str:
         value += ' once'
     elif q.period is None:
         value += ' (period not published)'
-    elif q.period != 'one-time':
+    else:
         value += (' per ' if q.unit == 'one-hour sessions' else '/') + periods
     if q.state == 'disputed':
         value += ' (published sources disagree)'

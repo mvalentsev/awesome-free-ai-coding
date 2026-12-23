@@ -45,6 +45,14 @@ templates or add exceptions for a particular vendor.
 Set `prior_topup_required` when a retained allowance depends on funding an
 account before enrollment closed. Include the amount only if the source specifies it.
 
+Use `prior_grant_quote` in `api.model_access` when only existing quota can
+cover an ID. Cite the current terms or the exact pricing row. Named client
+entries show the condition and automatic pools exclude these IDs. On a
+dedicated list of withdrawn grants, set `prior_grant_list` to true for each
+affected ID. The probe checks every listed API ID against the visible list
+in both directions. Use this option only when the page lists exact IDs as
+separate words. Check the prices of other snapshots independently.
+
 `payment_kind` accepts `top-up`, `card verification`, or `charge`; `top-up` is
 the default. Use `charge` when the vendor requires a settled payment without
 describing it as a credit top-up or card verification. `initial_payment_quote`
@@ -392,7 +400,11 @@ the unit and interval printed there. For a cell in the form
 period and window must span S seconds.
 Set `window_from_quote: true` when `period_quote` selects one
 whole interval in the quota quote, such as “2 seconds” or “every 5 hours.” The
-writer derives `window` from that phrase in the recorded unit. The scheduled
+writer derives `window` from that phrase in the recorded unit. With
+`amount_from_quote` and `window_from_quote` together, the writer can also
+derive both selectors for quotes such as “Every 5 hours $2” and
+“3 AI Credits per 30-days”. Keep the full quote and omit the duplicate
+selectors. The scheduled
 probe flags changed or unreadable quotas beside a
 still-live offer. Catalog checks bind the quote to each named model ID; constant
 checks compare the numeric JavaScript value. Read modes are `page`, `catalog`, `constant`, `table`, `catalog-field`, and `script-field`. Table bindings identify

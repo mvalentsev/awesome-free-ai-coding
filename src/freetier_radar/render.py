@@ -29,7 +29,7 @@ from .models import (utc_today, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAILURES, CHEC
                      folded_into, entry_id_family, is_archived,
                      is_archived_for_good, is_blocked, is_watch_current, lane_ids, live_families,
                      load_blocklist, load_registry, load_watchlist, probe_frequency,
-                     access_words, expire_entries, family_access, id_access, requires_payment,
+                     access_words, expire_entries, family_access, id_access, restricted_access,
                      save_registry, preferred_ids)
 # The promotion day is the probe's, and the pages say how far off it is.
 from .prober import PROVISIONAL_PROMOTE_DAYS
@@ -199,7 +199,7 @@ def _by_rank(e: Entry) -> tuple[int, bool, str]:
     them: `rank`, then a row that asks for no card before one that does
     (CONTRIBUTING: a row that needs a card never leads the no-card rows it ties
     with), then the name."""
-    return e.rank, e.card_required or requires_payment(e), e.name.lower()
+    return e.rank, e.card_required or restricted_access(e), e.name.lower()
 
 
 def _ordered(active: list[Entry], category: Category) -> list[Entry]:
@@ -673,7 +673,7 @@ def _rows_by_family(active: list[Entry], scores: dict | None = None) -> dict[str
     def key(item):
         family, rows = item
         return _model_order(_family_model(family, rows), scores)
-    return {family: sorted(rows, key=lambda e: (requires_payment(e, family), *_by_rank(e)))
+    return {family: sorted(rows, key=lambda e: (restricted_access(e, family), *_by_rank(e)))
             for family, rows in sorted(by_family.items(), key=key)}
 
 
@@ -857,7 +857,7 @@ def _starters(active: list[Entry], scores: dict | None = None) -> list[dict]:
     """
     rows = [e for e in active
             if e.category is Category.AGENT_CLI and not e.card_required
-            and not requires_payment(e) and live_families(e) and not (e.api and e.api.notice)]
+            and not restricted_access(e) and live_families(e) and not (e.api and e.api.notice)]
     return [_starter(e, scores) for e in sorted(rows, key=_by_rank)[:README_STARTERS]]
 
 
@@ -866,7 +866,7 @@ _TIER_FIRST = {tier: position for position, tier in enumerate(_TIER_ORDER)}
 
 
 def _starter(e: Entry, scores: dict | None = None) -> dict:
-    families = [m.family for m in _ordered_models(e, scores) if not requires_payment(e, m.family)]
+    families = [m.family for m in _ordered_models(e, scores) if not restricted_access(e, m.family)]
     return {"name": e.name, "url": e.url, "families": families[:README_STARTER_MODELS],
             "privacy": _data_use(e),
             "access_labels": {f: _access_description(e, f) for f in families[:README_STARTER_MODELS]},
@@ -900,7 +900,7 @@ def _picks(active: list[Entry], connectable: list[Entry]) -> dict[str, list[dict
     card rows not taken out: "no account" is a property of the endpoint, the
     same one the quickstart is chosen by.
     """
-    ranked = [e for e in sorted(active, key=_by_rank) if not e.card_required and not requires_payment(e)
+    ranked = [e for e in sorted(active, key=_by_rank) if not e.card_required and not restricted_access(e)
               and not (e.api and e.api.notice)]
 
     def top(category: Category) -> list[dict]:
@@ -910,7 +910,7 @@ def _picks(active: list[Entry], connectable: list[Entry]) -> dict[str, list[dict
     for e in ranked:
         families = [m.family for m in e.models
                     if m.superseded_by is None and m.tier is Tier.FRONTIER
-                    and not requires_payment(e, m.family)]
+                    and not restricted_access(e, m.family)]
         if families:
             frontier.append((len(families), e.rank, e.name.lower(), _pick(e, families)))
     frontier.sort(key=lambda row: (-row[0], row[1], row[2]))
@@ -2029,7 +2029,7 @@ def build_litellm_config(entries: list[Entry], today: date) -> dict:
             tier = _tier_of_id(e, model_id)
             names = ([MEASURED_POOLS[tier]] if tier in MEASURED_POOLS else []) + (
                 ["free/nokey"] if needs_no_account(e) else [])
-            if access and access.payment_required:
+            if access and access.restricted:
                 names = []
             for name in names:
                 groups[name].append({
@@ -2074,22 +2074,30 @@ def _comment(text: str) -> list[str]:
                                                   break_on_hyphens=False)]
 
 
+def _access_groups(e: Entry, ids: list[str], *, inherited: bool = False):
+    """Group only the selected IDs with the same terms and supporting page."""
+    groups = {}
+    for mid in ids:
+        access = id_access(e, mid) if inherited else e.api.model_access.get(mid)
+        if access and access != e.access:
+            groups.setdefault((access_words(access), access.source), []).append(mid)
+    return groups.items()
+
+
 def _access_comments(e: Entry) -> list[str]:
     """The same access labels and sources beside every generated client setup."""
     out = _comment(f"Access: {access_words(e.access)}; {e.access.source}") if e.access else []
     lane = e.api or e.client_lane
     if lane:
-        for model_id in lane.model_ids:
-            access = id_access(e, model_id)
-            if access and access != e.access:
-                out += _comment(f"{model_id}: {access_words(access)}; {access.source}")
+        for (words, source), ids in _access_groups(e, lane.model_ids, inherited=True):
+            out += _comment(f"{', '.join(ids)}: {words}; {source}")
     return out
 
 
 def _proxy_default(entries: list[Entry], today: date) -> tuple[str | None, str]:
     """Use one provider and disclose it before the first command."""
     choices = ((e, mid) for e in _litellm_lanes(entries, today) for mid in preferred_ids(e)
-               if not ((access := id_access(e, mid)) and access.payment_required))
+               if not ((access := id_access(e, mid)) and access.restricted))
     choice = min(choices, key=lambda pair: not needs_no_account(pair[0]), default=None)
     if not choice:
         return None, "No eligible default. Select a named deployment with -m after checking its terms."
@@ -2456,7 +2464,7 @@ def _connect_lines(e: Entry, ids: list[str], *, include_waiting: bool = False,
         model = bindings.get(family) or ModelFamily(family="unclassified")
         access = id_access(e, mid)
         return (family is None, *_model_order(model, scores),
-                bool(access and access.payment_required), mid.casefold())
+                bool(access and access.restricted), mid.casefold())
     ids = sorted(ids, key=key)
     api = e.api
     if not (api and api.base_url):
@@ -2505,8 +2513,9 @@ def _connect_lines(e: Entry, ids: list[str], *, include_waiting: bool = False,
         out.append(line)
     if ids:
         out.append("- Callable ids: " + ", ".join(f"`{i}`" for i in ids))
-        out += [f"- `{i}`: {words} ([conditions]({api.model_access[i].source}))"
-                for i in ids if (words := access_words(api.model_access.get(i)))]
+        for (words, source), group in _access_groups(e, ids):
+            names = ", ".join(f"`{mid}`" for mid in group)
+            out.append(f"- {names}: {words} ([conditions]({source}))")
         out += [f"- `{mid}`: the router chooses the model ([conditions]({api.free_routers[mid].source}))"
                 for mid in ids if mid in api.free_routers]
     elif api.no_ids:
@@ -2910,7 +2919,7 @@ def _model_row(e: Entry, family: str, events: list[Event]) -> list[str]:
     ids += [model.router.id for model in e.models if model.family == family and model.router
             and model.router.id not in ids]
     flags = [CATEGORY_TITLES[e.category]]
-    if not requires_payment(e, family):
+    if not restricted_access(e, family):
         flags.append(_card_words(e))
     if not (e.api and e.api.base_url and ids) and (words := _access_description(e, family, compact=False)):
         flags.append(words)
@@ -2993,7 +3002,7 @@ def build_model_page(family: str, entries: list[Entry], events: list[Event], tod
         n, names = len(rows), [e.name for e in rows]
         floor = _floor(rows, today)
         card = [e.name for e in rows if e.card_required]
-        if any(requires_payment(e, family) for e in rows):
+        if any(restricted_access(e, family) for e in rows):
             asks = "Free usage is subject to the access conditions below"
         elif not card:
             asks = "It asks for no card" if n == 1 else "None asks for a card"

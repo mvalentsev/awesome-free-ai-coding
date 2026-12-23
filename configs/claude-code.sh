@@ -266,7 +266,7 @@ claude-routerplex() {
 
 # ── abliteration.ai · get a key: https://abliteration.ai/console
 #    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/abliteration-ai/
-#    callable ids: abliterated-model-large-flash, abliterated-model-large-v2, abliterated-model, abliterated-model-large
+#    callable ids: abliterated-model-large-flash, abliterated-model-large-v2, abliterated-model, abliterated-model-large, arlen-1, abliterated-model-large-flash-v2
 claude-abliteration-ai() {
   if [ -z "${ABLITERATION_AI_API_KEY:-}" ]; then
     echo "claude-abliteration-ai: set ABLITERATION_AI_API_KEY first (configs/free-llm.env.example)" >&2

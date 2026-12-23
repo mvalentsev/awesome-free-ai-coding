@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'JetBrains AI (AI Free) free tier: limits, free models, verified 2026-12-23'
-description: 'AI Free in eligible JetBrains IDEs, with code completion and a recurring cloud AI allowance. Free models: mellum. Activation depends on the IDE and licence. The AI Free tier excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs without their respective…'
+description: 'Code completion and a limited cloud AI allowance in eligible JetBrains IDEs. Free models: mellum. Check the AI widget before counting on a refill. The AI Assistant guide describes a recurring allowance. An older licensing page calls it a “one-time, non-renewable limited quota for cloud LLM usage.”…'
 permalink: /providers/jetbrains-ai/
 last_modified_at: 2026-12-23
 crumb: JetBrains AI (AI Free)
@@ -15,7 +15,7 @@ crumb: JetBrains AI (AI Free)
 
 ## What you get
 
-AI Free in eligible JetBrains IDEs, with code completion and a recurring cloud AI allowance.
+Code completion and a limited cloud AI allowance in eligible JetBrains IDEs.
 
 ## Free models
 
@@ -23,11 +23,11 @@ AI Free in eligible JetBrains IDEs, with code completion and a recurring cloud A
 
 ## Limits, in the vendor's words
 
-AI Free: 3 credits/30 days per account (The window starts at first use of the AI licence.)
+AI Free: 3 credits/30 days (published sources disagree) per account (The window starts at first use of the AI licence.)
 
 Unmetered completions per account
 
-Activation depends on the IDE and licence. The AI Free tier excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, and the unified IDEs without their respective Ultimate or Pro subscriptions.
+Check the AI widget before counting on a refill. The AI Assistant guide describes a recurring allowance. An older licensing page calls it a “one-time, non-renewable limited quota for cloud LLM usage.” AI Free excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, free PyCharm Unified and licenses from License Server. A separate trial may require a card.
 
 ## Where it is offered
 

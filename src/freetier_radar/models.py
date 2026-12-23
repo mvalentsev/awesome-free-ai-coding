@@ -847,6 +847,8 @@ class FreeAccess(BaseModel):
     initial_payment_quote: str = Field(default="", max_length=SOURCE_TEXT_LIMIT,
                                        exclude_if=lambda v: not v)
     prior_topup_required: bool = Field(default=False, exclude_if=lambda v: not v)
+    prior_grant_quote: str = Field(default="", max_length=SOURCE_TEXT_LIMIT, exclude_if=lambda v: not v)
+    prior_grant_list: bool = Field(default=False, strict=True, exclude_if=lambda v: not v)
     payment_kind: Literal["top-up", "card verification", "charge"] = Field(
         default="top-up", exclude_if=lambda v: v == "top-up")
     topup_fee_percent: float = Field(default=0, ge=0, allow_inf_nan=False,
@@ -897,6 +899,10 @@ class FreeAccess(BaseModel):
     def payment_required(self) -> bool:
         return self.initial_payment_required or self.minimum_balance_usd is not None
 
+    @property
+    def restricted(self) -> bool:
+        return self.payment_required or bool(self.prior_grant_quote)
+
     def _quoted_deadline(self) -> tuple[str, datetime | date] | None:
         if self.until_date_quote and self.until_time_quote:
             raise ValueError("a free deadline needs one source quote")
@@ -935,8 +941,12 @@ class FreeAccess(BaseModel):
             self.until = deadline
         if self.minimum_balance_usd is None and self.balance_quote:
             self.minimum_balance_usd = quoted_usd_amount(self.balance_quote)
-        if not self.payment_required and self.until is None:
-            raise ValueError("access needs a payment condition or a free-until deadline")
+        if self.prior_grant_list or self.prior_grant_quote:
+            if (len(self.prior_grant_quote.split()) < ANCHOR_PHRASE_WORDS
+                    or '...' in self.prior_grant_quote or '…' in self.prior_grant_quote):
+                raise ValueError("prior grants need a complete source statement")
+        if not self.restricted and self.until is None:
+            raise ValueError("access needs a payment condition, existing quota or a free-until deadline")
         if bool(self.minimum_balance_usd) != bool(self.balance_quote) or (
                 self.balance_quote and self.minimum_balance_usd not in _numbers(self.balance_quote)):
             raise ValueError("minimum_balance_usd needs a source quote naming that amount")
@@ -2394,6 +2404,10 @@ class Entry(BaseModel):
             raise ValueError("whole-offer expiry uses retired_on; access.until belongs to model_access")
         lane = self.api or self.client_lane or self.page_catalog
         scoped_access = lane.model_access if lane else self.model_access
+        if ((self.access and self.access.prior_grant_quote)
+                or (self.remaining_free and self.remaining_free.access and self.remaining_free.access.prior_grant_quote)
+                or (not self.api and any(a.prior_grant_quote for a in scoped_access.values()))):
+            raise ValueError("prior grants must name API model IDs in api.model_access")
         if self.access:
             if self.access.initial_payment_required and any(
                     a.initial_payment_required for a in scoped_access.values()):
@@ -2714,7 +2728,7 @@ def family_access(entry: Entry, family: str) -> FreeAccess | None:
         ids = [family]
     conditions = [id_access(entry, i) for i in ids] or [entry.access]
     return min(conditions, key=lambda a: (
-        bool(a and a.prior_topup_required),
+        bool(a and a.prior_grant_quote), bool(a and a.prior_topup_required),
         max((a.initial_payment_usd or 0) * (1 + a.topup_fee_percent / 100),
             a.minimum_balance_usd or 0) if a else 0,
         -(a.ends_at.timestamp() if a and a.until else float("inf"))))
@@ -2724,6 +2738,8 @@ def access_words(access: FreeAccess | None, *, compact: bool = False) -> str:
     if access is None:
         return ""
     words = []
+    if access.prior_grant_quote:
+        words.append("existing quota only")
     if access.initial_payment_required:
         amount = f"${access.initial_payment_usd:g} " if access.initial_payment_usd else ""
         if access.prior_topup_required:
@@ -2746,21 +2762,29 @@ def access_words(access: FreeAccess | None, *, compact: bool = False) -> str:
     return "; ".join(words)
 
 
-def requires_payment(entry: Entry, family: str | None = None) -> bool:
+def restricted_access(entry: Entry, family: str | None = None, *, payment_only: bool = False) -> bool:
+    """A family or offer is restricted only when every route has a prerequisite."""
+    def restricted(access):
+        return bool(access and (access.payment_required if payment_only else access.restricted))
+
     if family:
-        access = family_access(entry, family)
-        return bool(access and access.payment_required)
+        return restricted(family_access(entry, family))
     lane = lane_ids(entry)
     if lane and lane.model_ids:
-        return all((a := id_access(entry, i)) and a.payment_required for i in lane.model_ids)
-    return bool(entry.access and entry.access.payment_required)
+        return all(restricted(id_access(entry, mid)) for mid in lane.model_ids)
+    return restricted(entry.access)
+
+
+def requires_payment(entry: Entry, family: str | None = None) -> bool:
+    return restricted_access(entry, family, payment_only=True)
 
 
 def preferred_ids(entry: Entry) -> list[str]:
     """Default to unfunded, undated access; retain the registry order on ties."""
     lane = lane_ids(entry)
     return sorted(lane.model_ids, key=lambda i: (
-        bool((a := id_access(entry, i)) and a.payment_required), bool(a and a.prior_topup_required),
+        bool((a := id_access(entry, i)) and a.prior_grant_quote),
+        bool(a and a.payment_required), bool(a and a.prior_topup_required),
         (a.minimum_balance_usd or 0) if a else 0,
         bool(a and a.until))) if lane else []
 
@@ -3291,7 +3315,7 @@ def _row_payload(e: Entry) -> dict:
                 del quota_payload["value_phrase"]
         if quota.window_from_quote:
             quota_payload.pop("window", None)
-            if quota.request_interval() == (quota.value_phrase, quota.period_quote):
+            if quota.quoted_interval() == (quota.value_phrase, quota.period_quote):
                 del quota_payload["value_phrase"], quota_payload["period_quote"]
         if quota.follow is None and quota.source == e.probe.evidence_source(quota.read):
             del quota_payload["source"]
