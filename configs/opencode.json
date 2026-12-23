@@ -86,6 +86,13 @@
             "context": 1048576,
             "output": 131072
           }
+        },
+        "particle-ai/particle-1:free": {
+          "name": "particle-ai/particle-1:free",
+          "limit": {
+            "context": 1048576,
+            "output": 943718
+          }
         }
       }
     },
@@ -643,6 +650,19 @@
       "models": {
         "raon-1-mini": {
           "name": "raon-1-mini"
+        }
+      }
+    },
+    "dl-new": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "dl.new",
+      "options": {
+        "baseURL": "https://api.dl.new/v1",
+        "apiKey": "{env:DL_NEW_API_KEY}"
+      },
+      "models": {
+        "deepseek/deepseek-v4.1-flash-1214": {
+          "name": "deepseek/deepseek-v4.1-flash-1214"
         }
       }
     },

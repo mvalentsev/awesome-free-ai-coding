@@ -111,12 +111,18 @@ def test_scout_receives_exact_verified_tree_and_findings(tmp_path, dry, changed)
     assert replay(head) == 0 and git('rev-parse', 'HEAD') == head
     if not dry:
         git('remote', 'add', 'origin', str(tmp_path))
-        git('branch', 'moved', base)
-        check = next(s for s in jobs['scout']['steps'] if s.get('id') == 'scout_checks')
-        result = subprocess.run(['bash', '-e', '-c', check['run']], cwd=tmp_path,
-                                env=dict(env, PUBLISH='true', GITHUB_REF='refs/heads/moved'),
-                                capture_output=True, text=True)
-        assert result.returncode == 1 and 'base moved' in result.stdout
+        steps = jobs['scout']['steps']
+        guard = next(s for s in steps if s.get('id') == 'proposal_base')
+        checks = next(s for s in steps if s.get('id') == 'scout_checks')
+        assert steps.index(guard) < steps.index(checks)
+        assert guard['if'] == "${{ !inputs.dry_run && steps.scout.outputs.changed == 'true' }}"
+        for ref, sha in [('current', head), ('moved', base)]:
+            git('branch', ref, sha)
+            result = subprocess.run(['bash', '-e', '-c', guard['run']], cwd=tmp_path,
+                                    env=dict(env, GITHUB_REF=f'refs/heads/{ref}'),
+                                    capture_output=True, text=True)
+            assert result.returncode == int(sha != head)
+            assert ('base moved' in result.stdout) == (sha != head)
     assert replay('0' * 40) != 0
     (tmp_path/'failures/failures.json').unlink()
     assert replay(head) != 0

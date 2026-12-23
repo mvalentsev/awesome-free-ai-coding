@@ -996,20 +996,29 @@ def test_table_edits_follow_the_same_source_and_column(tmp_path):
 def test_page_quota_source_round_trip_keeps_independent_evidence(tmp_path):
     from freetier_radar.models import load_registry, save_registry
     from freetier_radar.yaml_data import load_yaml
-    same_page = {**QUOTA, 'source': BASE['probe']['endpoint']}
+    condition = 'with caching enabled'
+    same_page = {**QUOTA, 'source': BASE['probe']['endpoint'],
+                 'condition': condition, 'condition_quote': condition,
+                 'reset': 'Resets at midnight UTC.'}
     entry = Entry.model_validate({**BASE, 'models': [{'family': 'glm-5.4'}],
-                                  'quotas': [same_page, QUOTA, {**same_page, 'families': ['glm-5.4']}],
+                                  'quotas': [same_page, {**same_page, 'scope': 'account'},
+                                             {**same_page, 'source': QUOTA['source']},
+                                             {**same_page, 'families': ['glm-5.4']}],
                                   'probe': {**BASE['probe'], 'keywords': [QUOTA['quote']]}})
     path = tmp_path / 'registry.yaml'
     save_registry(path, [entry])
-    same, external, _ = load_yaml(path.read_text())['entries'][0]['quotas']
+    same, _, external, _ = load_yaml(path.read_text())['entries'][0]['quotas']
     assert 'source' not in same
     assert external['source'] == QUOTA['source']
     assert load_registry(path) == [entry]
-    path.write_text(path.read_text().replace('200 requests', '300 requests', 1))
+    path.write_text(path.read_text().replace('200 requests', '300 requests', 1)
+                    .replace('midnight', 'noon', 1).replace(condition, 'with caching off', 1))
     edited, = load_registry(path)
     assert edited.probe.keywords == [edited.quotas[0].quote] == ['300 requests per hour per IP']
-    assert edited.quotas[1:] == entry.quotas[1:]
+    for q in edited.quotas[:2]:
+        assert q.reset == 'Resets at noon UTC.'
+        assert q.condition == q.condition_quote == 'with caching off'
+    assert edited.quotas[2:] == entry.quotas[2:]
 
 
 @pytest.mark.parametrize("amount, phrase", [

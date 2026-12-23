@@ -501,16 +501,20 @@ def _shared_quota_quote(root: Path) -> tuple[str, ...]:
     from .models import _RegistryDumper, _link_evidence
     quote = "200 requests per hour"
     mid = "vendor/chat-v1"
+    reset, condition = "Resets at noon", "with caching"
     row = {"id": "sample", "source_urls": [], "api": {"model_ids": [mid]},
            "probe": {"type": "page-keywords", "keywords": [quote]},
-           "quotas": [{"quote": quote, "value_phrase": quote}, {"quote": quote},
+           "quotas": [{"quote": quote, "value_phrase": quote, "reset": reset,
+                       "condition": condition, "condition_quote": condition},
+                      {"quote": quote, "reset": reset},
                       *[{"model_ids": [mid], "read": "table", "quote": column,
                          "table": {"headers": ["Model", "RPM", "RPD"],
                                    "column": column, "rows": [mid]}} for column in ("RPM", "RPD")]]}
     _link_evidence(row)
     text = yaml.dump(row, Dumper=_RegistryDumper, sort_keys=False)
-    if all(text.count(x) == 1 for x in (quote, mid, "Model", "RPM", "RPD")) and yaml.safe_load(text) == row:
-        return ("value_phrase", "quote", "probe.keywords", "model_ids", "api.model_ids", "header list")
+    if all(text.count(x) == 1 for x in (quote, reset, condition, mid, "Model", "RPM", "RPD")) and yaml.safe_load(text) == row:
+        return ("value_phrase", "quote", "reset", "condition_quote", "probe.keywords",
+                "model_ids", "api.model_ids", "header list")
     return ()
 
 
@@ -850,6 +854,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r"Keep each shared evidence URL in `(source_urls)`\.[^#]*?output budgets and model exclusions", _shared_source,
           "models.save_registry, _link_evidence and the provider isolation test"),
     Claim("CONTRIBUTING.md", r"links an identical `(value_phrase)` to its `(quote)` with a YAML"
+          r"[^#]*?including (reset) wording[^#]*?shares its text with `(condition_quote)`"
           r"[^#]*?identical entry in `(probe\.keywords)`\. Quota `(model_ids)` refer to matching\s+"
           r"active IDs in `(api\.model_ids)`[^#]*?same direct source and tab share an identical ordered\s+(header list)",
           _shared_quota_quote, "models._link_evidence and the quota source isolation test"),

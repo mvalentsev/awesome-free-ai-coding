@@ -222,11 +222,13 @@ def test_a_dry_run_posts_nothing_and_records_nothing(tmp_path: Path, capsys):
 
 
 def test_channels_need_both_halves_of_their_credentials():
-    assert [c.name for c in channels_from_env({"BLUESKY_HANDLE": "h", "BLUESKY_APP_PASSWORD": "p"})] == ["bluesky"]
+    credentials = {"BLUESKY_HANDLE": "h", "BLUESKY_APP_PASSWORD": "p"}
+    assert channels_from_env(credentials) == [Bluesky("h", "p")]
+    assert channels_from_env(dict(credentials, BLUESKY_PDS="")) == [Bluesky("h", "p")]
+    server = "https://pds.example"
+    assert channels_from_env(dict(credentials, BLUESKY_PDS=server)) == [Bluesky("h", "p", server)]
     assert channels_from_env({"BLUESKY_HANDLE": "h"}) == []
-    assert [c.name for c in channels_from_env({"MASTODON_BASE_URL": "https://m.example", "MASTODON_ACCESS_TOKEN": "t"})] == ["mastodon"]
-    assert isinstance(channels_from_env({"BLUESKY_HANDLE": "h", "BLUESKY_APP_PASSWORD": "p"})[0], Bluesky)
-    assert isinstance(channels_from_env({"MASTODON_BASE_URL": "https://m.example", "MASTODON_ACCESS_TOKEN": "t"})[0], Mastodon)
+    assert channels_from_env({"MASTODON_BASE_URL": server, "MASTODON_ACCESS_TOKEN": "t"}) == [Mastodon(server, "t")]
 
 
 def test_the_digest_lists_the_rows_in_the_order_every_page_does():

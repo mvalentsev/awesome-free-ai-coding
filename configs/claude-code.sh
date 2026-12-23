@@ -8,7 +8,7 @@
 # gateway the next credential it holds, your own sign-in included.
 
 # ── OpenRouter (free models) · get a key: https://openrouter.ai/settings/keys
-#    callable ids: nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3.5-lightning:free, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, google/gemma-4-31b-it:free, google/gemma-4-26b-a4b-it:free, openrouter/free, nvidia/nemotron-3.5-super-vl:free, recursive/flint-v1.1:free, liquid/lfm-3-1.7b:free, z-ai/glm-5.3:free, prime-intellect/intellect-4:free
+#    callable ids: nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3.5-lightning:free, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, google/gemma-4-31b-it:free, google/gemma-4-26b-a4b-it:free, openrouter/free, nvidia/nemotron-3.5-super-vl:free, recursive/flint-v1.1:free, liquid/lfm-3-1.7b:free, z-ai/glm-5.3:free, prime-intellect/intellect-4:free, particle-ai/particle-1:free
 claude-openrouter-free() {
   if [ -z "${OPENROUTER_API_KEY:-}" ]; then
     echo "claude-openrouter-free: set OPENROUTER_API_KEY first (configs/free-llm.env.example)" >&2
@@ -103,6 +103,20 @@ claude-krafton-raon() {
   ANTHROPIC_AUTH_TOKEN="$KRAFTON_RAON_API_KEY" \
   ANTHROPIC_API_KEY="" \
   ANTHROPIC_MODEL="raon-1-mini" \
+  claude "$@"
+}
+
+# ── dl.new · get a key: https://dl.new/keys
+#    callable ids: deepseek/deepseek-v4.1-flash-1214
+claude-dl-new() {
+  if [ -z "${DL_NEW_API_KEY:-}" ]; then
+    echo "claude-dl-new: set DL_NEW_API_KEY first (configs/free-llm.env.example)" >&2
+    return 1
+  fi
+  ANTHROPIC_BASE_URL="https://api.dl.new/anthropic" \
+  ANTHROPIC_AUTH_TOKEN="$DL_NEW_API_KEY" \
+  ANTHROPIC_API_KEY="" \
+  ANTHROPIC_MODEL="deepseek/deepseek-v4.1-flash-1214" \
   claude "$@"
 }
 

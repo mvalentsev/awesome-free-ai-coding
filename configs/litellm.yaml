@@ -148,6 +148,13 @@ model_list:
     api_key: os.environ/OPENROUTER_API_KEY
     use_chat_completions_api: true
     max_tokens: 131072
+- model_name: openrouter-free/particle-ai/particle-1:free
+  litellm_params:
+    model: openai/particle-ai/particle-1:free
+    api_base: https://openrouter.ai/api/v1
+    api_key: os.environ/OPENROUTER_API_KEY
+    use_chat_completions_api: true
+    max_tokens: 943718
 - model_name: groq-free/openai/gpt-oss-120b
   litellm_params:
     model: openai/openai/gpt-oss-120b
@@ -820,6 +827,12 @@ model_list:
     model: openai/raon-1-mini
     api_base: https://raon-api.krafton.ai/v1
     api_key: os.environ/KRAFTON_RAON_API_KEY
+    use_chat_completions_api: true
+- model_name: dl-new/deepseek/deepseek-v4.1-flash-1214
+  litellm_params:
+    model: openai/deepseek/deepseek-v4.1-flash-1214
+    api_base: https://api.dl.new/v1
+    api_key: os.environ/DL_NEW_API_KEY
     use_chat_completions_api: true
 - model_name: iteracompute/Auto
   litellm_params:

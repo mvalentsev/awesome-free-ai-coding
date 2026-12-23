@@ -5,8 +5,22 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-23T00:23:41Z</updated>
+  <updated>2026-12-23T10:00:01Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/dl-new/20261223T100001Z</id>
+    <title>Added: dl.new</title>
+    <link rel="alternate" href="https://dl.new/free"/>
+    <updated>2026-12-23T10:00:01Z</updated>
+    <summary type="text">DeepSeek coding API with a shared weekly allowance for Chat Completions and Messages</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/nvidia-nim/20261223T100001Z</id>
+    <title>Free models changed: NVIDIA NIM (build.nvidia.com)</title>
+    <link rel="alternate" href="https://build.nvidia.com"/>
+    <updated>2026-12-23T10:00:01Z</updated>
+    <summary type="text">added inkling-2-mini · free models: glm-5.3-flash, nemotron-3-ultra, laguna-xs-2.1, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, step-5-preview-600b-a27b, minimax-m3.1-flash, nemotron-3.5-bolt-e4b, kimi-k3.1-pro, inkling-2-small, inkling-2-mini</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/llmtr/20261223T002341Z</id>
     <title>Free models changed: LLMTR</title>
@@ -342,19 +356,5 @@
     <link rel="alternate" href="https://llmtr.com"/>
     <updated>2026-12-14T16:00:20Z</updated>
     <summary type="text">added bienenelfe-1.1, deepseek-v4.1-flash, muse-ember-1.1 · free models: nemotron-3-ultra, qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b, kimi-k3.1-pro, sage-s2.1-flash, muse-ember-1.1, deepseek-v4.1-flash, bienenelfe-1.1</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/destiny/20261214T084415Z</id>
-    <title>Free models changed: Destiny</title>
-    <link rel="alternate" href="https://nandai.org/ai"/>
-    <updated>2026-12-14T08:44:15Z</updated>
-    <summary type="text">added inkling-2-mini, lfm2-8b-a1b, qwen3.8-27b · free models: lfm2-8b-a1b, inkling-2-mini, qwen3.8-27b</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/krafton-raon/20261214T084415Z</id>
-    <title>Free models changed: KRAFTON Raon</title>
-    <link rel="alternate" href="https://raon.krafton.ai/en/"/>
-    <updated>2026-12-14T08:44:15Z</updated>
-    <summary type="text">added raon-1-mini · free models: raon-1-mini</summary>
   </entry>
 </feed>

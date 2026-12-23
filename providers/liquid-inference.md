@@ -47,7 +47,7 @@ curl -s https://router.inference.ai.exchange/v1/models \
 
 ## Evidence
 
-- Probe: the page at <https://architect.co/inference/pricing/>, anchored on `Every account starts on Free`, `A request to such a model costs nothing, and it needs no balance`; ids checked in <https://router.inference.ai.exchange/v1/models>
+- Probe: the page at <https://architect.co/inference/pricing/>, anchored on `Every account starts on Free`, `A request to such a model costs nothing and needs no balance`; ids checked in <https://router.inference.ai.exchange/v1/models>
 - Source: <https://inference.ai.exchange/docs/quickstart.md>
 - Source: <https://inference.ai.exchange/docs/fees.md>
 - Source: <https://inference.ai.exchange/docs/data-handling.md>

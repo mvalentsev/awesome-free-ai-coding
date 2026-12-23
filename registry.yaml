@@ -93,6 +93,7 @@ entries:
     - &openrouter-free-model-9 liquid/lfm-3-1.7b:free
     - z-ai/glm-5.3:free
     - &openrouter-free-model-11 prime-intellect/intellect-4:free
+    - &openrouter-free-model-12 particle-ai/particle-1:free
     model_bindings:
       *openrouter-free-model-7:
         family: nemotron-3.5-super-vl-120b-a12b
@@ -105,6 +106,9 @@ entries:
       *openrouter-free-model-11:
         context_tokens: 1048576
         output_tokens: 131072
+      *openrouter-free-model-12:
+        context_tokens: 1048576
+        output_tokens: 943718
     ignored_ids:
     - nvidia/nemotron-3.5-content-safety:free
     - google/lyria-3-pro-preview
@@ -1428,8 +1432,8 @@ entries:
     phone verification in a supported country. Published ceilings can vary by model
     and traffic can cause throttling. Vendor forum reports describe new personal keys
     that can list models but receive 404 on chat calls; an issued key alone does not
-    establish working inference. Model pages identify available and deprecated endpoints;
-    copy current IDs from the catalog.
+    establish working inference. NVIDIA labels Inkling 2 Mini and Small as free, but
+    its catalog also flags both as unavailable. Check access before relying on them.
   quotas:
   - amount_from_quote: true
     unit: requests
@@ -1468,6 +1472,8 @@ entries:
   - family: kimi-k3.1-pro
     aa_auto: false
   - family: inkling-2-small
+    aa_auto: false
+  - family: inkling-2-mini
     aa_auto: false
   api:
     base_url: https://integrate.api.nvidia.com/v1
@@ -1691,11 +1697,11 @@ entries:
   - https://raw.githubusercontent.com/pollinations/pollinations/HEAD/gen.pollinations.ai/src/docs/authentication.md
   card_required: false
   offering: Classic OpenAI-compatible text API with an anonymous, rate-limited route.
-  limits: Classic lists gpt-oss-20b as an alias of openai-fast (GPT-6 Luna). Its API
-    reports one reply per network every 45 seconds and a 16,000-character prompt limit
-    including messages and tool definitions. Follow Retry-After. The separate generation
-    API requires a key. Even models with the Free badge "still require a positive
-    eligible balance".
+  limits: Classic routes openai-fast and its gpt-oss-20b alias to Nemotron 3.5 Lightning.
+    The model behind the alias can change. The API reports one reply per network every
+    45 seconds and a 16,000-character prompt limit including messages and tool definitions.
+    Follow Retry-After. The separate generation API requires a key. Even models with
+    the Free badge "still require a positive eligible balance".
   free_part: models
   models: []
   api:
@@ -1706,21 +1712,18 @@ entries:
     - &pollinations-model-1 openai-fast
     model_bindings:
       *pollinations-model-1:
-        family: gpt-6-luna
-        quote: '"description":"GPT-6 Luna, no reasoning (Azure)"'
+        family: nemotron-3.5-lightning
+        quote: '"description":"Nemotron 3.5 Lightning, no reasoning (Azure)"'
     opencode_unavailable:
       since: '2026-12-07'
       text: A standard agent turn exceeds the Classic prompt limit.
-    free_since:
-    - id: openai-fast
-      'on': '2026-11-29'
+    no_family_ids:
+    - *pollinations-model-1
     note: ''
     notice:
-      since: '2026-12-18'
-      text: Classic chat requests fail with `Invalid model or alias` for `openai/gpt-6-luna:classic`,
-        even on short prompts. Switching to the gpt-oss-20b alias returns the same
-        error.
-      url: https://github.com/pollinations/pollinations/issues/23417
+      since: '2026-12-23'
+      text: Short chat requests work. Agent requests that exceed the Classic prompt
+        limit return HTTP 413. Tool definitions count toward that limit.
   border:
     left_out: []
     'on': '2026-09-26'
@@ -10005,8 +10008,8 @@ entries:
     unit: credits
     scope: unspecified
     label: Pro and Core initial credits
-    condition: valid for 2 weeks
-    condition_quote: valid for 2 weeks
+    condition: &greptile-quota-1-condition_quote valid for 2 weeks
+    condition_quote: *greptile-quota-1-condition_quote
     quote: &greptile-quota-1-quote Pro and Core both start with 100 free credits,
       valid for 2 weeks.
     value_phrase: 100 free credits
@@ -10781,7 +10784,7 @@ entries:
     endpoint: https://architect.co/inference/pricing/
     keywords:
     - Every account starts on Free
-    - A request to such a model costs nothing, and it needs no balance
+    - A request to such a model costs nothing and needs no balance
     free_marker: ''
     require_zero_price: false
     catalog: api.base_url/models
@@ -12846,7 +12849,7 @@ entries:
     unit: tokens
     period: day
     scope: account
-    reset: 免费额度于每日 00:00（北京时间）重置
+    reset: &qiniu-conatus-quota-1-reset 免费额度于每日 00:00（北京时间）重置
     quote: 已认证用户默认为每日 1 亿 Token
     model_ids:
     - &qiniu-conatus-model-1 qiniu/conatus-free
@@ -12857,7 +12860,7 @@ entries:
     scope: account
     condition: After a single settled top-up above CNY 100
     condition_quote: 任意一笔大于 100 元且已到账的充值（多笔不累计）
-    reset: 免费额度于每日 00:00（北京时间）重置
+    reset: *qiniu-conatus-quota-1-reset
     quote: 任意一笔大于 100 元且已到账的充值（多笔不累计）后提升至每日 10 亿 Token
     value_phrase: 每日 10 亿 Token
     model_ids:
@@ -13334,7 +13337,7 @@ entries:
     period: day
     scope: person
     label: Guest
-    reset: The limits reset at midnight UTC.
+    reset: &scoutcode-quota-2-reset The limits reset at midnight UTC.
     source: *scoutcode-source-2
     quote: *scoutcode-quota-1-quote
   - amount_from_quote: true
@@ -13350,7 +13353,7 @@ entries:
     period: day
     scope: account
     label: Verified
-    reset: The limits reset at midnight UTC.
+    reset: *scoutcode-quota-2-reset
     source: *scoutcode-source-2
     quote: *scoutcode-quota-3-quote
   free_part: models
@@ -13520,3 +13523,66 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 85
+- id: dl-new
+  name: dl.new
+  category: aggregator
+  url: &dl-new-evidence-4 https://dl.new/free
+  source_urls:
+  - &dl-new-source-1 https://dl.new/trust
+  - https://dl.new/privacy
+  - &dl-new-source-3 https://dl.new/terms
+  card_required: false
+  offering: DeepSeek coding API with a shared weekly allowance for Chat Completions
+    and Messages
+  limits: Sign in with GitHub. New or flagged accounts may be declined. One Free account
+    per person. Cached input counts at 2% and other tokens count in full. Fewer cache
+    hits reduce the number of tokens you can use. Requests pause at the limit without
+    overage charges. Independent providers process requests. Moderation can inspect
+    parts of prompts and retain a short safety summary for 90 days.
+  quotas:
+  - amount_from_quote: true
+    unit: tokens
+    period: week
+    scope: account
+    label: Vendor estimate
+    condition: &dl-new-quota-1-condition_quote 95.5% caching applied
+    condition_quote: *dl-new-quota-1-condition_quote
+    reset: Your Free tokens reset every Monday at 00:00 UTC.
+    source: *dl-new-source-3
+    quote: &dl-new-quota-1-quote 10M DeepSeek V4.1 Flash tokens a week
+    value_phrase: *dl-new-quota-1-quote
+  free_part: models
+  models: []
+  api:
+    base_url: https://api.dl.new/v1
+    key_url: https://dl.new/keys
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - &dl-new-model-1 deepseek/deepseek-v4.1-flash-1214
+    anthropic_base_url: https://api.dl.new/anthropic
+    note: Use an inference key. Management keys cannot run models.
+  data_use:
+    trains: unknown
+    quote: We buy model access from independent inference providers.
+    url: *dl-new-source-1
+  border:
+    left_out: []
+    'on': '2026-12-23'
+    source: *dl-new-source-3
+  probe:
+    type: page-keywords
+    endpoint: *dl-new-evidence-4
+    keywords:
+    - A Free account can make an API key
+    - cached tokens count at 2% and fresh input and output count in full
+    - Anyone with a GitHub account, no card
+    - *dl-new-model-1
+    free_marker: ''
+    require_zero_price: false
+    machinery_keywords: []
+  first_seen: '2026-12-23'
+  last_verified: '2026-12-23'
+  probe_failures: 0
+  provisional: true
+  rank: 70

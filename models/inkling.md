@@ -3,7 +3,7 @@ layout: default
 title: 'inkling free: no current listing, last listed 2026-11-10'
 description: No row currently lists inkling under Free models. The list carried it at OpenRouter (free models) until 2026-11-10. Each row's page gives its current offer.
 permalink: /models/inkling/
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-23
 crumb: inkling
 ---
 
@@ -21,7 +21,7 @@ crumb: inkling
 
 ## Related models
 
-- [`inkling-2-mini`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-mini/) — free at LLMTR and Destiny
+- [`inkling-2-mini`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-mini/) — free at NVIDIA NIM (build.nvidia.com), LLMTR and Destiny
 - [`inkling-2-small`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-small/) — free at NVIDIA NIM (build.nvidia.com) and TheGitAI
 
 ---

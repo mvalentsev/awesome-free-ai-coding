@@ -189,7 +189,8 @@
       "Freepi",
       "ScoutCode",
       "Vaaya",
-      "FreeAI.com"
+      "FreeAI.com",
+      "dl.new"
     ],
     "sections": [
       {
@@ -418,7 +419,8 @@
           "recursive/flint-v1.1:free",
           "liquid/lfm-3-1.7b:free",
           "z-ai/glm-5.3:free",
-          "prime-intellect/intellect-4:free"
+          "prime-intellect/intellect-4:free",
+          "particle-ai/particle-1:free"
         ],
         "model_bindings": {
           "nvidia/nemotron-3.5-super-vl:free": {
@@ -436,6 +438,11 @@
           "prime-intellect/intellect-4:free": {
             "context_tokens": 1048576,
             "output_tokens": 131072,
+            "source": "https://openrouter.ai/api/v1/models"
+          },
+          "particle-ai/particle-1:free": {
+            "context_tokens": 1048576,
+            "output_tokens": 943718,
             "source": "https://openrouter.ai/api/v1/models"
           }
         },
@@ -510,7 +517,8 @@
           "recursive/flint-v1.1:free",
           "liquid/lfm-3-1.7b:free",
           "z-ai/glm-5.3:free",
-          "prime-intellect/intellect-4:free"
+          "prime-intellect/intellect-4:free",
+          "particle-ai/particle-1:free"
         ],
         "what": "One API key for a rotating set of :free model variants, open-weight and stealth models among them",
         "limits": "50 requests/day; 20 requests/minute per account\n\n1,000 requests/day per account (with at least 9 credits purchased all-time)\n\nOpenRouter's FAQ says its free models \"have low rate limits\" and \"are usually not suitable for production use\", and its limits page warns that a negative credit balance can produce errors \"including for free models\" and that a 429 can come from the upstream provider rather than the platform (read 2026-09-27). The docs define the daily counter as \"Free-model requests recorded so far in the current UTC day\".",
@@ -3275,7 +3283,7 @@
       ],
       "card_required": false,
       "offering": "Free endpoints for the models build.nvidia.com marks \"Free Endpoint\", open-weight models from several labs among them, called with a free NVIDIA Developer Program key at integrate.api.nvidia.com/v1 (OpenAI-compatible)",
-      "limits": "Published ceiling: 40 requests/minute; 10,000 requests/day per account\n\nNo card, but an API key requires an NVIDIA Developer Program account and phone verification in a supported country. Published ceilings can vary by model and traffic can cause throttling. Vendor forum reports describe new personal keys that can list models but receive 404 on chat calls; an issued key alone does not establish working inference. Model pages identify available and deprecated endpoints; copy current IDs from the catalog.",
+      "limits": "Published ceiling: 40 requests/minute; 10,000 requests/day per account\n\nNo card, but an API key requires an NVIDIA Developer Program account and phone verification in a supported country. Published ceilings can vary by model and traffic can cause throttling. Vendor forum reports describe new personal keys that can list models but receive 404 on chat calls; an issued key alone does not establish working inference. NVIDIA labels Inkling 2 Mini and Small as free, but its catalog also flags both as unavailable. Check access before relying on them.",
       "quotas": [
         {
           "amount": 40.0,
@@ -3307,6 +3315,10 @@
         {
           "family": "nemotron-3.5-super-vl-120b-a12b",
           "aa_model": "nemotron-3-5-super-vl"
+        },
+        {
+          "family": "inkling-2-mini",
+          "aa_auto": false
         },
         {
           "family": "inkling-2-small",
@@ -3457,7 +3469,8 @@
           "minimax-m3.1-flash",
           "nemotron-3.5-bolt-e4b",
           "kimi-k3.1-pro",
-          "inkling-2-small"
+          "inkling-2-small",
+          "inkling-2-mini"
         ],
         "ids": [
           "z-ai/glm-5.3-flash",
@@ -3474,7 +3487,7 @@
           "thinkingmachines/inkling-2-small"
         ],
         "what": "Free endpoints for the models build.nvidia.com marks \"Free Endpoint\", open-weight models from several labs among them, called with a free NVIDIA Developer Program key at integrate.api.nvidia.com/v1 (OpenAI-compatible)",
-        "limits": "Published ceiling: 40 requests/minute; 10,000 requests/day per account\n\nNo card, but an API key requires an NVIDIA Developer Program account and phone verification in a supported country. Published ceilings can vary by model and traffic can cause throttling. Vendor forum reports describe new personal keys that can list models but receive 404 on chat calls; an issued key alone does not establish working inference. Model pages identify available and deprecated endpoints; copy current IDs from the catalog.",
+        "limits": "Published ceiling: 40 requests/minute; 10,000 requests/day per account\n\nNo card, but an API key requires an NVIDIA Developer Program account and phone verification in a supported country. Published ceilings can vary by model and traffic can cause throttling. Vendor forum reports describe new personal keys that can list models but receive 404 on chat calls; an issued key alone does not establish working inference. NVIDIA labels Inkling 2 Mini and Small as free, but its catalog also flags both as unavailable. Check access before relying on them.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -3488,7 +3501,8 @@
           "minimax-m3.1-flash": "",
           "nemotron-3.5-bolt-e4b": "",
           "kimi-k3.1-pro": "",
-          "inkling-2-small": ""
+          "inkling-2-small": "",
+          "inkling-2-mini": ""
         },
         "section": {
           "id": "api-free-tier"
@@ -3510,7 +3524,8 @@
           "minimax-m3.1-flash": "",
           "nemotron-3.5-bolt-e4b": "",
           "kimi-k3.1-pro": "",
-          "inkling-2-small": ""
+          "inkling-2-small": "",
+          "inkling-2-mini": ""
         },
         "ids": {
           "z-ai/glm-5.3-flash": "",
@@ -3774,7 +3789,7 @@
       ],
       "card_required": false,
       "offering": "Classic OpenAI-compatible text API with an anonymous, rate-limited route.",
-      "limits": "Classic lists gpt-oss-20b as an alias of openai-fast (GPT-6 Luna). Its API reports one reply per network every 45 seconds and a 16,000-character prompt limit including messages and tool definitions. Follow Retry-After. The separate generation API requires a key. Even models with the Free badge \"still require a positive eligible balance\".",
+      "limits": "Classic routes openai-fast and its gpt-oss-20b alias to Nemotron 3.5 Lightning. The model behind the alias can change. The API reports one reply per network every 45 seconds and a 16,000-character prompt limit including messages and tool definitions. Follow Retry-After. The separate generation API requires a key. Even models with the Free badge \"still require a positive eligible balance\".",
       "free_part": "models",
       "models": [],
       "api": {
@@ -3786,27 +3801,22 @@
         ],
         "model_bindings": {
           "openai-fast": {
-            "family": "gpt-6-luna",
+            "family": "nemotron-3.5-lightning",
             "source": "https://text.pollinations.ai/models",
-            "quote": "\"description\":\"GPT-6 Luna, no reasoning (Azure)\""
+            "quote": "\"description\":\"Nemotron 3.5 Lightning, no reasoning (Azure)\""
           }
         },
         "opencode_unavailable": {
           "since": "2026-12-07",
           "text": "A standard agent turn exceeds the Classic prompt limit."
         },
-        "free_since": [
-          {
-            "id": "openai-fast",
-            "on": "2026-11-29",
-            "source": "https://text.pollinations.ai/models"
-          }
+        "no_family_ids": [
+          "openai-fast"
         ],
         "note": "",
         "notice": {
-          "since": "2026-12-18",
-          "text": "Classic chat requests fail with `Invalid model or alias` for `openai/gpt-6-luna:classic`, even on short prompts. Switching to the gpt-oss-20b alias returns the same error.",
-          "url": "https://github.com/pollinations/pollinations/issues/23417"
+          "since": "2026-12-23",
+          "text": "Short chat requests work. Agent requests that exceed the Classic prompt limit return HTTP 413. Tool definitions count toward that limit."
         }
       },
       "border": {
@@ -3842,7 +3852,7 @@
           "openai-fast"
         ],
         "what": "Classic OpenAI-compatible text API with an anonymous, rate-limited route.",
-        "limits": "Classic lists gpt-oss-20b as an alias of openai-fast (GPT-6 Luna). Its API reports one reply per network every 45 seconds and a 16,000-character prompt limit including messages and tool definitions. Follow Retry-After. The separate generation API requires a key. Even models with the Free badge \"still require a positive eligible balance\".",
+        "limits": "Classic routes openai-fast and its gpt-oss-20b alias to Nemotron 3.5 Lightning. The model behind the alias can change. The API reports one reply per network every 45 seconds and a 16,000-character prompt limit including messages and tool definitions. Follow Retry-After. The separate generation API requires a key. Even models with the Free badge \"still require a positive eligible balance\".",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -18110,7 +18120,7 @@
         "endpoint": "https://architect.co/inference/pricing/",
         "keywords": [
           "Every account starts on Free",
-          "A request to such a model costs nothing, and it needs no balance"
+          "A request to such a model costs nothing and needs no balance"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -22463,6 +22473,101 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeai/"
+    },
+    {
+      "id": "dl-new",
+      "name": "dl.new",
+      "category": "aggregator",
+      "url": "https://dl.new/free",
+      "source_urls": [
+        "https://dl.new/trust",
+        "https://dl.new/privacy",
+        "https://dl.new/terms"
+      ],
+      "card_required": false,
+      "offering": "DeepSeek coding API with a shared weekly allowance for Chat Completions and Messages",
+      "limits": "Vendor estimate: 10,000,000 tokens/week per account (95.5% caching applied). Your Free tokens reset every Monday at 00:00 UTC.\n\nSign in with GitHub. New or flagged accounts may be declined. One Free account per person. Cached input counts at 2% and other tokens count in full. Fewer cache hits reduce the number of tokens you can use. Requests pause at the limit without overage charges. Independent providers process requests. Moderation can inspect parts of prompts and retain a short safety summary for 90 days.",
+      "quotas": [
+        {
+          "amount": 10000000.0,
+          "unit": "tokens",
+          "period": "week",
+          "scope": "account",
+          "label": "Vendor estimate",
+          "condition": "95.5% caching applied",
+          "condition_quote": "95.5% caching applied",
+          "reset": "Your Free tokens reset every Monday at 00:00 UTC.",
+          "source": "https://dl.new/terms",
+          "quote": "10M DeepSeek V4.1 Flash tokens a week",
+          "value_phrase": "10M DeepSeek V4.1 Flash tokens a week"
+        }
+      ],
+      "free_part": "models",
+      "models": [],
+      "api": {
+        "base_url": "https://api.dl.new/v1",
+        "key_url": "https://dl.new/keys",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "deepseek/deepseek-v4.1-flash-1214"
+        ],
+        "anthropic_base_url": "https://api.dl.new/anthropic",
+        "note": "Use an inference key. Management keys cannot run models."
+      },
+      "data_use": {
+        "trains": "unknown",
+        "quote": "We buy model access from independent inference providers.",
+        "url": "https://dl.new/trust"
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-23",
+        "source": "https://dl.new/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://dl.new/free",
+        "keywords": [
+          "A Free account can make an API key",
+          "cached tokens count at 2% and fresh input and output count in full",
+          "Anyone with a GitHub account, no card",
+          "deepseek/deepseek-v4.1-flash-1214"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-23",
+      "last_verified": "2026-12-23",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 70,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "dl.new",
+        "models": [],
+        "ids": [
+          "deepseek/deepseek-v4.1-flash-1214"
+        ],
+        "what": "DeepSeek coding API with a shared weekly allowance for Chat Completions and Messages",
+        "limits": "Vendor estimate: 10,000,000 tokens/week per account (95.5% caching applied). Your Free tokens reset every Monday at 00:00 UTC.\n\nSign in with GitHub. New or flagged accounts may be declined. One Free account per person. Cached input counts at 2% and other tokens count in full. Fewer cache hits reduce the number of tokens you can use. Requests pause at the limit without overage charges. Independent providers process requests. Moderation can inspect parts of prompts and retain a short safety summary for 90 days.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "aggregator"
+        },
+        "flags": [
+          "nocard",
+          "claude"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/dl-new/"
     }
   ],
   "countries": [
@@ -23487,6 +23592,7 @@
       "lg-exaone",
       "nous-portal",
       "krafton-raon",
+      "dl-new",
       "iteracompute",
       "regolo",
       "token-harbor",
@@ -23568,6 +23674,7 @@
       "lg-exaone",
       "nous-portal",
       "krafton-raon",
+      "dl-new",
       "iteracompute",
       "regolo",
       "token-harbor",
@@ -23636,6 +23743,7 @@
       "vercel-ai-gateway",
       "inferbase",
       "krafton-raon",
+      "dl-new",
       "token-harbor",
       "amd-token-factory",
       "opper",
@@ -23673,6 +23781,7 @@
       "lg-exaone",
       "nous-portal",
       "krafton-raon",
+      "dl-new",
       "iteracompute",
       "regolo",
       "token-harbor",
@@ -23796,6 +23905,7 @@
     {
       "family": "inkling-2-mini",
       "rows": [
+        "nvidia-nim",
         "llmtr",
         "destiny"
       ],

@@ -352,7 +352,9 @@ Keep any account or IP qualifier in the quote. Give each quota its own scope.
 
 The registry writer links an identical `value_phrase` to its `quote` with a YAML
 alias. Quotas on the same direct page with the same model IDs and families
-share exact repeated source fragments. Edit the anchored text once to update all its uses.
+share exact repeated source fragments, including reset wording. A condition
+that quotes the source verbatim shares its text with `condition_quote`.
+Edit the anchored text once to update all its uses.
 On the directly probed page, a provider-wide quota fragment also supplies an
 identical entry in `probe.keywords`. Quota `model_ids` refer to matching
 active IDs in `api.model_ids`. A table row that names one of the quota's

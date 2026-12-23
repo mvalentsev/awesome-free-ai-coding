@@ -33,7 +33,7 @@ from .render import (EVENT_WORDS, REPO_URL, _access_flag, event_detail, picks, p
                      providers_index_url, sections)
 from .words import clip
 
-__all__ = ["MAX_AGE_DAYS", "POSTS_PER_RUN", "POST_LIMIT", "Bluesky", "Mastodon", "DevTo",
+__all__ = ["MAX_AGE_DAYS", "POSTS_PER_RUN", "POST_LIMIT", "BLUESKY_PDS", "Bluesky", "Mastodon", "DevTo",
            "CREDENTIALS", "channels_from_env", "half_configured", "devto_from_env", "compose",
            "event_key", "link_facets", "load_ledger", "append_ledger", "select", "build_digest",
            "digest_key", "run", "main"]
@@ -48,6 +48,7 @@ POSTS_PER_RUN = 5
 POST_LIMIT = 300
 TIMEOUT = 20.0
 UA = {"User-Agent": "freetier-radar/0.2 (announcer; +" + REPO_URL + ")"}
+BLUESKY_PDS = "https://bsky.social"
 
 _URL = re.compile(r"https?://[^\s<>()]+")
 
@@ -126,7 +127,7 @@ def link_facets(text: str) -> list[dict]:
 class Bluesky:
     handle: str
     app_password: str
-    pds: str = "https://bsky.social"
+    pds: str = BLUESKY_PDS
     name: str = "bluesky"
     _session: dict | None = field(default=None, repr=False)
 
@@ -279,7 +280,7 @@ def channels_from_env(env: dict) -> list:
     channels: list = []
     if all(env.get(name) for name in CREDENTIALS["bluesky"]):
         channels.append(Bluesky(env["BLUESKY_HANDLE"], env["BLUESKY_APP_PASSWORD"],
-                                env.get("BLUESKY_PDS") or "https://bsky.social"))
+                                env.get("BLUESKY_PDS") or BLUESKY_PDS))
     if all(env.get(name) for name in CREDENTIALS["mastodon"]):
         channels.append(Mastodon(env["MASTODON_BASE_URL"], env["MASTODON_ACCESS_TOKEN"]))
     return channels

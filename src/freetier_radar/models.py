@@ -3478,14 +3478,15 @@ def _link_evidence(row: dict) -> None:
         page = quota.get("read", "page") == "page" and not quota.get("follow")
         scope = (quota.get("source"), tuple(quota.get("model_ids", [])),
                  tuple(quota.get("families", []))) if page else number
-        for field in ("quote", "condition_quote", "period_quote"):
+        for field in ("quote", "condition_quote", "period_quote", "reset"):
             if (phrase := quota.get(field)) and not isinstance(phrase, _EvidenceText):
                 key = (scope, phrase)
                 if key not in fragments:
                     fragments[key] = _EvidenceText(phrase, f"{row['id']}-quota-{number}-{field}")
                 quota[field] = fragments[key]
-        if quota.get("value_phrase") and quota["value_phrase"] == quota.get("quote"):
-            quota["value_phrase"] = quota["quote"]
+        for field, evidence in (("value_phrase", "quote"), ("condition", "condition_quote")):
+            if quota.get(field) and quota[field] == quota.get(evidence):
+                quota[field] = quota[evidence]
     # An omitted page source inherits the direct probe URL in _row_payload.
     if probe.get("type") == ProbeType.PAGE_KEYWORDS and not probe.get("follow"):
         provider_page = (None, (), ())

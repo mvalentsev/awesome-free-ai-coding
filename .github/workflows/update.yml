@@ -343,6 +343,16 @@ jobs:
         if: steps.scout.outputs.changed == 'true'
         run: uv run freetier-render
 
+      - name: Check the proposal base before publishing
+        id: proposal_base
+        if: ${{ !inputs.dry_run && steps.scout.outputs.changed == 'true' }}
+        run: |
+          remote=$(git ls-remote --exit-code origin "$GITHUB_REF")
+          if [ "${remote%%[[:space:]]*}" != "$(git rev-parse HEAD)" ]; then
+            echo "::error::The base moved since verification. Run Update again."
+            exit 1
+          fi
+
       # CI runs on a pull request this workflow opens only once someone with
       # write access approves them (GITHUB_TOKEN), so the checks run here on the
       # changed tree. If a repair breaks the combined proposal, preserve it and
@@ -350,16 +360,7 @@ jobs:
       - name: Check the scout's branch
         id: scout_checks
         if: steps.scout.outputs.changed == 'true'
-        env:
-          PUBLISH: ${{ !inputs.dry_run }}
         run: |
-          if [ "$PUBLISH" = true ]; then
-            remote=$(git ls-remote --exit-code origin "$GITHUB_REF")
-            if [ "${remote%%[[:space:]]*}" != "$(git rev-parse HEAD)" ]; then
-              echo "::error::The base moved since verification. Run Update again."
-              exit 1
-            fi
-          fi
           check_proposal() {
             local failed=0 cmd out
             {
