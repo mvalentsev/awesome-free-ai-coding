@@ -81,6 +81,7 @@ curl -s https://aihubmix.com/v1/chat/completions \
 - Source: <https://aihubmix.com/models/lfm-3-1.7b-free>
 - Source: <https://huggingface.co/LiquidAI/LFM3-1.7B>
 - Source: <https://aihubmix.com/models/crouton-alpha-free>
+- Source: <https://aihubmix.com/models/toolcall-free>
 
 ## History
 

@@ -190,7 +190,8 @@
       "ScoutCode",
       "Vaaya",
       "FreeAI.com",
-      "dl.new"
+      "dl.new",
+      "OakLM"
     ],
     "sections": [
       {
@@ -6679,7 +6680,8 @@
         "https://aihubmix.com/models/particle-1-free",
         "https://aihubmix.com/models/lfm-3-1.7b-free",
         "https://huggingface.co/LiquidAI/LFM3-1.7B",
-        "https://aihubmix.com/models/crouton-alpha-free"
+        "https://aihubmix.com/models/crouton-alpha-free",
+        "https://aihubmix.com/models/toolcall-free"
       ],
       "card_required": false,
       "offering": "OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients",
@@ -6927,7 +6929,7 @@
           "model_ids": [
             "agents-a1-free"
           ],
-          "reviewed_on": "2026-12-17",
+          "reviewed_on": "2026-12-23",
           "amount": null,
           "period": null
         },
@@ -6940,7 +6942,7 @@
           "model_ids": [
             "intern-s2-free"
           ],
-          "reviewed_on": "2026-12-17",
+          "reviewed_on": "2026-12-23",
           "amount": null,
           "period": null
         },
@@ -6953,7 +6955,7 @@
           "model_ids": [
             "dots-3-note-preview-free"
           ],
-          "reviewed_on": "2026-12-17",
+          "reviewed_on": "2026-12-23",
           "amount": null,
           "period": null
         },
@@ -6966,7 +6968,7 @@
           "model_ids": [
             "lfm-2.5-2.6b-free"
           ],
-          "reviewed_on": "2026-12-17",
+          "reviewed_on": "2026-12-23",
           "amount": null,
           "period": null
         },
@@ -6979,7 +6981,7 @@
           "model_ids": [
             "nemotron-3.5-lightning-free"
           ],
-          "reviewed_on": "2026-12-17",
+          "reviewed_on": "2026-12-23",
           "amount": null,
           "period": null
         },
@@ -6992,7 +6994,7 @@
           "model_ids": [
             "nemotron-3-nano-omni-30b-a3b-reasoning-free"
           ],
-          "reviewed_on": "2026-12-17",
+          "reviewed_on": "2026-12-23",
           "amount": null,
           "period": null
         },
@@ -7005,7 +7007,7 @@
           "model_ids": [
             "nemotron-3-ultra-550b-a55b-free"
           ],
-          "reviewed_on": "2026-12-17",
+          "reviewed_on": "2026-12-23",
           "amount": null,
           "period": null
         },
@@ -7018,7 +7020,7 @@
           "model_ids": [
             "north-mini-code-free"
           ],
-          "reviewed_on": "2026-12-17",
+          "reviewed_on": "2026-12-23",
           "amount": null,
           "period": null
         },
@@ -7031,7 +7033,7 @@
           "model_ids": [
             "mimo-v2-flash-free"
           ],
-          "reviewed_on": "2026-12-17",
+          "reviewed_on": "2026-12-23",
           "amount": null,
           "period": null
         },
@@ -7045,7 +7047,7 @@
           "model_ids": [
             "gemma-4-26b-a4b-it-free"
           ],
-          "reviewed_on": "2026-12-17",
+          "reviewed_on": "2026-12-23",
           "amount": null,
           "period": null
         },
@@ -7059,7 +7061,7 @@
           "model_ids": [
             "gemma-4-31b-it-free"
           ],
-          "reviewed_on": "2026-12-17",
+          "reviewed_on": "2026-12-23",
           "amount": null,
           "period": null
         },
@@ -7073,7 +7075,7 @@
           "model_ids": [
             "particle-1-free"
           ],
-          "reviewed_on": "2026-12-17",
+          "reviewed_on": "2026-12-23",
           "amount": null,
           "period": null
         },
@@ -7088,7 +7090,7 @@
           "model_ids": [
             "lfm-3-1.7b-free"
           ],
-          "reviewed_on": "2026-12-17",
+          "reviewed_on": "2026-12-23",
           "amount": null,
           "period": null
         }
@@ -7305,7 +7307,8 @@
           "xing4.0-29b-a4b-free",
           "crouton-alpha-free",
           "muse-image-2",
-          "muse-video-2"
+          "muse-video-2",
+          "toolcall-free"
         ],
         "no_family_ids": [
           "lfm-2.5-2.6b-free",
@@ -22176,7 +22179,7 @@
           "label": "Open beta",
           "source": "https://myspec.dev/",
           "quote": "OPEN BETA - UNLIMITED AI",
-          "reviewed_on": "2026-12-17",
+          "reviewed_on": "2026-12-23",
           "amount": null,
           "period": null
         }
@@ -22770,6 +22773,109 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/dl-new/"
+    },
+    {
+      "id": "oaklm",
+      "name": "OakLM",
+      "category": "trial",
+      "url": "https://oaklm.com",
+      "source_urls": [
+        "https://oaklm.com/pricing",
+        "https://oaklm.com/docs",
+        "https://oaklm.com/models",
+        "https://oaklm.com/faq",
+        "https://oaklm.com/terms",
+        "https://oaklm.com/privacy"
+      ],
+      "card_required": false,
+      "offering": "One-time API credit for eligible new accounts. Check the prepaid balance before sending a request.",
+      "limits": "Signup credit: $0.25 once per account (Subject to a daily cap on new grants and about one grant per network per month)\n\nOakLM reserves the estimated input at the uncached rate and the maximum output cost before each request. Reasoning counts as output. A request can fail if the balance cannot cover the reservation. OakLM keeps request metadata.",
+      "quotas": [
+        {
+          "amount": 0.25,
+          "unit": "USD",
+          "period": "one-time",
+          "scope": "account",
+          "label": "Signup credit",
+          "condition": "Subject to a daily cap on new grants and about one grant per network per month",
+          "condition_quote": "We give each network one free credit about once a month and only a limited number each day, so an account can start without it.",
+          "source": "https://oaklm.com/pricing",
+          "quote": "New accounts can start with $0.25 of free credit."
+        }
+      ],
+      "free_part": "sum",
+      "models": [],
+      "api": {
+        "base_url": "https://api.oaklm.com/v1",
+        "key_url": "https://oaklm.com/#login",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "deepseek-v4.1-flash-1214",
+          "glm-5.3",
+          "nemotron-3-super-120b",
+          "deepseek-flash-4.1-cyber",
+          "glm-5.3-flash-cyber"
+        ],
+        "anthropic_base_url": "https://api.oaklm.com",
+        "note": "Save the sign-in code when you create the account. It has no email reset. Generate a separate API key in the console. Chat Completions, Responses and Messages accept text and tool calls. Send the full conversation with each request."
+      },
+      "data_use": {
+        "trains": "unknown",
+        "quote": "Our zero retention commitment covers OakLM only. The provider may process or retain content under its own policies.",
+        "url": "https://oaklm.com/privacy"
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-23",
+        "source": "https://oaklm.com/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://oaklm.com/pricing",
+        "keywords": [
+          "New accounts can start with $0.25 of free credit.",
+          "No card needed",
+          "We give each network one free credit about once a month and only a limited number each day, so an account can start without it."
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-23",
+      "last_verified": "2026-12-23",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 115,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "OakLM",
+        "models": [],
+        "ids": [
+          "deepseek-v4.1-flash-1214",
+          "glm-5.3",
+          "nemotron-3-super-120b",
+          "deepseek-flash-4.1-cyber",
+          "glm-5.3-flash-cyber"
+        ],
+        "what": "One-time API credit for eligible new accounts. Check the prepaid balance before sending a request.",
+        "limits": "Signup credit: $0.25 once per account (Subject to a daily cap on new grants and about one grant per network per month)\n\nOakLM reserves the estimated input at the uncached rate and the maximum output cost before each request. Reasoning counts as output. A request can fail if the balance cannot cover the reservation. OakLM keeps request metadata.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "trial"
+        },
+        "flags": [
+          "nocard",
+          "claude"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/"
     }
   ],
   "countries": [
@@ -23853,6 +23959,7 @@
       "tencent-tokenhub",
       "siliconflow-cn",
       "abliterator-ai",
+      "oaklm",
       "uncensoredlabs",
       "iflytek-spark",
       "together-ai"
@@ -23933,6 +24040,7 @@
       "tencent-tokenhub",
       "siliconflow-cn",
       "abliterator-ai",
+      "oaklm",
       "uncensoredlabs",
       "iflytek-spark",
       "together-ai"
@@ -23963,7 +24071,8 @@
       "modelscope",
       "tencent-tokenhub",
       "siliconflow-cn",
-      "abliterator-ai"
+      "abliterator-ai",
+      "oaklm"
     ],
     "litellm": [
       "google-ai-studio",
@@ -24040,6 +24149,7 @@
       "tencent-tokenhub",
       "siliconflow-cn",
       "abliterator-ai",
+      "oaklm",
       "uncensoredlabs",
       "iflytek-spark",
       "together-ai"

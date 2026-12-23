@@ -1847,6 +1847,31 @@
         }
       }
     },
+    "oaklm": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "OakLM",
+      "options": {
+        "baseURL": "https://api.oaklm.com/v1",
+        "apiKey": "{env:OAKLM_API_KEY}"
+      },
+      "models": {
+        "deepseek-v4.1-flash-1214": {
+          "name": "deepseek-v4.1-flash-1214"
+        },
+        "glm-5.3": {
+          "name": "glm-5.3"
+        },
+        "nemotron-3-super-120b": {
+          "name": "nemotron-3-super-120b"
+        },
+        "deepseek-flash-4.1-cyber": {
+          "name": "deepseek-flash-4.1-cyber"
+        },
+        "glm-5.3-flash-cyber": {
+          "name": "glm-5.3-flash-cyber"
+        }
+      }
+    },
     "uncensoredlabs": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "UncensoredLabs",

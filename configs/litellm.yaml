@@ -2037,6 +2037,36 @@ model_list:
     api_base: https://abliterator.ai/v1
     api_key: os.environ/ABLITERATOR_AI_API_KEY
     use_chat_completions_api: true
+- model_name: oaklm/deepseek-v4.1-flash-1214
+  litellm_params:
+    model: openai/deepseek-v4.1-flash-1214
+    api_base: https://api.oaklm.com/v1
+    api_key: os.environ/OAKLM_API_KEY
+    use_chat_completions_api: true
+- model_name: oaklm/glm-5.3
+  litellm_params:
+    model: openai/glm-5.3
+    api_base: https://api.oaklm.com/v1
+    api_key: os.environ/OAKLM_API_KEY
+    use_chat_completions_api: true
+- model_name: oaklm/nemotron-3-super-120b
+  litellm_params:
+    model: openai/nemotron-3-super-120b
+    api_base: https://api.oaklm.com/v1
+    api_key: os.environ/OAKLM_API_KEY
+    use_chat_completions_api: true
+- model_name: oaklm/deepseek-flash-4.1-cyber
+  litellm_params:
+    model: openai/deepseek-flash-4.1-cyber
+    api_base: https://api.oaklm.com/v1
+    api_key: os.environ/OAKLM_API_KEY
+    use_chat_completions_api: true
+- model_name: oaklm/glm-5.3-flash-cyber
+  litellm_params:
+    model: openai/glm-5.3-flash-cyber
+    api_base: https://api.oaklm.com/v1
+    api_key: os.environ/OAKLM_API_KEY
+    use_chat_completions_api: true
 - model_name: uncensoredlabs/deepseek-v4.1-flash-1214
   litellm_params:
     model: openai/deepseek-v4.1-flash-1214

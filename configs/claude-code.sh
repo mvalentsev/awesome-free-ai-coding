@@ -382,3 +382,18 @@ claude-abliterator-ai() {
   claude "$@"
 }
 
+# ── OakLM · get a key: https://oaklm.com/#login
+#    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/
+#    callable ids: deepseek-v4.1-flash-1214, glm-5.3, nemotron-3-super-120b, deepseek-flash-4.1-cyber, glm-5.3-flash-cyber
+claude-oaklm() {
+  if [ -z "${OAKLM_API_KEY:-}" ]; then
+    echo "claude-oaklm: set OAKLM_API_KEY first (configs/free-llm.env.example)" >&2
+    return 1
+  fi
+  ANTHROPIC_BASE_URL="https://api.oaklm.com" \
+  ANTHROPIC_AUTH_TOKEN="$OAKLM_API_KEY" \
+  ANTHROPIC_API_KEY="" \
+  ANTHROPIC_MODEL="deepseek-v4.1-flash-1214" \
+  claude "$@"
+}
+

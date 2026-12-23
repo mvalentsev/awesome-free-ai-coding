@@ -120,6 +120,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [DeepSource](https://mvalentsev.github.io/awesome-free-ai-coding/providers/deepsource/) — verified 2026-12-23
 - [Vectoree](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vectoree/) — verified 2026-12-23
 - [Abliterator.ai](https://mvalentsev.github.io/awesome-free-ai-coding/providers/abliterator-ai/) — verified 2026-12-23
+- [OakLM](https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/) — verified 2026-12-23
 - [UncensoredLabs](https://mvalentsev.github.io/awesome-free-ai-coding/providers/uncensoredlabs/) — verified 2026-12-23
 - [Volcengine Ark (new-user inference trial)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/volcengine-ark/) — verified 2026-12-23
 

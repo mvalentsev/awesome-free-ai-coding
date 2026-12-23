@@ -3279,6 +3279,7 @@ entries:
   - &aihubmix-source-18 https://aihubmix.com/models/lfm-3-1.7b-free
   - https://huggingface.co/LiquidAI/LFM3-1.7B
   - https://aihubmix.com/models/crouton-alpha-free
+  - https://aihubmix.com/models/toolcall-free
   card_required: false
   offering: OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format
     endpoint for coding clients
@@ -3481,7 +3482,7 @@ entries:
       and sustained task execution.
     model_ids:
     - &aihubmix-model-5 agents-a1-free
-    reviewed_on: '2026-12-17'
+    reviewed_on: '2026-12-23'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3497,7 +3498,7 @@ entries:
       reasoning and multimodal capabilities.
     model_ids:
     - &aihubmix-model-20 intern-s2-free
-    reviewed_on: '2026-12-17'
+    reviewed_on: '2026-12-23'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3509,7 +3510,7 @@ entries:
       an accessible way to experience the capabilities of the Dots 3 architecture.
     model_ids:
     - &aihubmix-model-18 dots-3-note-preview-free
-    reviewed_on: '2026-12-17'
+    reviewed_on: '2026-12-23'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3520,7 +3521,7 @@ entries:
       However, the developer advises against using this model for agentic coding tasks.
     model_ids:
     - &aihubmix-model-21 lfm-2.5-2.6b-free
-    reviewed_on: '2026-12-17'
+    reviewed_on: '2026-12-23'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3536,7 +3537,7 @@ entries:
       and advanced reasoning.'
     model_ids:
     - &aihubmix-model-24 nemotron-3.5-lightning-free
-    reviewed_on: '2026-12-17'
+    reviewed_on: '2026-12-23'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3548,7 +3549,7 @@ entries:
       multimodal comprehension tailored for complex enterprise workflows.
     model_ids:
     - &aihubmix-model-23 nemotron-3-nano-omni-30b-a3b-reasoning-free
-    reviewed_on: '2026-12-17'
+    reviewed_on: '2026-12-23'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3560,7 +3561,7 @@ entries:
       is designed to support sophisticated reasoning and complex task orchestration.
     model_ids:
     - &aihubmix-model-4 nemotron-3-ultra-550b-a55b-free
-    reviewed_on: '2026-12-17'
+    reviewed_on: '2026-12-23'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3572,7 +3573,7 @@ entries:
       is well-suited for handling complex developer workflows and large codebases.
     model_ids:
     - &aihubmix-model-3 north-mini-code-free
-    reviewed_on: '2026-12-17'
+    reviewed_on: '2026-12-23'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3587,7 +3588,7 @@ entries:
       comparable to Claude Sonnet 4.5 while costing only about 3.5% as much.'
     model_ids:
     - &aihubmix-model-22 mimo-v2-flash-free
-    reviewed_on: '2026-12-17'
+    reviewed_on: '2026-12-23'
   - unit: usage
     scope: unspecified
     label: Gemma 4 free routes
@@ -3599,7 +3600,7 @@ entries:
     read: catalog
     model_ids:
     - &aihubmix-model-27 gemma-4-26b-a4b-it-free
-    reviewed_on: '2026-12-17'
+    reviewed_on: '2026-12-23'
   - unit: usage
     scope: unspecified
     label: Gemma 4 free routes
@@ -3611,7 +3612,7 @@ entries:
     read: catalog
     model_ids:
     - &aihubmix-model-28 gemma-4-31b-it-free
-    reviewed_on: '2026-12-17'
+    reviewed_on: '2026-12-23'
   - unit: usage
     scope: unspecified
     label: Other free routes
@@ -3620,7 +3621,7 @@ entries:
     read: catalog
     model_ids:
     - &aihubmix-model-32 particle-1-free
-    reviewed_on: '2026-12-17'
+    reviewed_on: '2026-12-23'
   - unit: usage
     scope: unspecified
     label: LFM3 free route
@@ -3631,7 +3632,7 @@ entries:
       featuring an expansive 256K-token context window.
     model_ids:
     - &aihubmix-model-33 lfm-3-1.7b-free
-    reviewed_on: '2026-12-17'
+    reviewed_on: '2026-12-23'
   free_part: models
   models:
   - family: glm-5.4
@@ -3774,6 +3775,7 @@ entries:
     - crouton-alpha-free
     - muse-image-2
     - muse-video-2
+    - toolcall-free
     no_family_ids:
     - *aihubmix-model-21
     - *aihubmix-model-33
@@ -13224,7 +13226,7 @@ entries:
     state: unmetered
     label: Open beta
     quote: OPEN BETA - UNLIMITED AI
-    reviewed_on: '2026-12-17'
+    reviewed_on: '2026-12-23'
   free_part: unnamed
   models: []
   data_use:
@@ -13612,3 +13614,73 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 70
+- id: oaklm
+  name: OakLM
+  category: trial
+  url: https://oaklm.com
+  source_urls:
+  - &oaklm-source-1 https://oaklm.com/pricing
+  - https://oaklm.com/docs
+  - https://oaklm.com/models
+  - https://oaklm.com/faq
+  - &oaklm-source-5 https://oaklm.com/terms
+  - &oaklm-source-6 https://oaklm.com/privacy
+  card_required: false
+  offering: One-time API credit for eligible new accounts. Check the prepaid balance
+    before sending a request.
+  limits: OakLM reserves the estimated input at the uncached rate and the maximum
+    output cost before each request. Reasoning counts as output. A request can fail
+    if the balance cannot cover the reservation. OakLM keeps request metadata.
+  quotas:
+  - amount_from_quote: true
+    unit: USD
+    period: one-time
+    scope: account
+    label: Signup credit
+    condition: Subject to a daily cap on new grants and about one grant per network
+      per month
+    condition_quote: &oaklm-quota-1-condition_quote We give each network one free
+      credit about once a month and only a limited number each day, so an account
+      can start without it.
+    quote: &oaklm-quota-1-quote New accounts can start with $0.25 of free credit.
+  free_part: sum
+  models: []
+  api:
+    base_url: https://api.oaklm.com/v1
+    key_url: https://oaklm.com/#login
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - deepseek-v4.1-flash-1214
+    - glm-5.3
+    - nemotron-3-super-120b
+    - deepseek-flash-4.1-cyber
+    - glm-5.3-flash-cyber
+    anthropic_base_url: https://api.oaklm.com
+    note: Save the sign-in code when you create the account. It has no email reset.
+      Generate a separate API key in the console. Chat Completions, Responses and
+      Messages accept text and tool calls. Send the full conversation with each request.
+  data_use:
+    trains: unknown
+    quote: Our zero retention commitment covers OakLM only. The provider may process
+      or retain content under its own policies.
+    url: *oaklm-source-6
+  border:
+    left_out: []
+    'on': '2026-12-23'
+    source: *oaklm-source-5
+  probe:
+    type: page-keywords
+    endpoint: *oaklm-source-1
+    keywords:
+    - *oaklm-quota-1-quote
+    - No card needed
+    - *oaklm-quota-1-condition_quote
+    free_marker: ''
+    require_zero_price: false
+    machinery_keywords: []
+  first_seen: '2026-12-23'
+  last_verified: '2026-12-23'
+  probe_failures: 0
+  provisional: true
+  rank: 115
