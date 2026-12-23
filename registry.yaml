@@ -5079,7 +5079,7 @@ entries:
     source: *llmtr-source-58
     quote: it may end earlier
     model_ids:
-    - &llmtr-model-7 prime-intellect/intellect-4-free
+    - prime-intellect/intellect-4-free
     reviewed_on: '2026-12-19'
   free_part: models
   models:
@@ -5091,8 +5091,6 @@ entries:
     aa_model: nemotron-3-5-super-vl
   - family: inkling-2-mini
     aa_model: inkling-2-mini
-  - family: intellect-4
-    aa_auto: false
   api:
     base_url: https://llmtr.com/v1
     key_url: https://llmtr.com/dashboard/api-keys
@@ -5105,7 +5103,6 @@ entries:
     - *llmtr-model-4
     - *llmtr-model-5
     - &llmtr-model-6 thinkingmachines/inkling-2-mini-free
-    - *llmtr-model-7
     model_bindings:
       internlm/intern-s2-free:
         family: intern-s2-397b
@@ -5144,9 +5141,9 @@ entries:
         family: inkling-2-mini
         source: https://llmtr.com/en/models/thinkingmachines/inkling-2-mini-free
         quote: Canonical ID thinkingmachines/inkling-2-mini-free
-      *llmtr-model-7:
+      prime-intellect/intellect-4-free:
         family: intellect-4
-        source: *llmtr-source-58
+        source: https://llmtr.com/docs/en/gateway/prime-intellect/
         quote: prime-intellect/intellect-4-free is the same model
     model_access:
       minimax/minimax-m3.1-flash-preview:
@@ -5234,7 +5231,7 @@ entries:
           23:59 (TRT)
       aleph-alpha/bienenelfe-1.1:
         until_time_quote: It is free until 15 December 2026 00:00 UTC
-      *llmtr-model-7:
+      prime-intellect/intellect-4-free:
         until_time_quote: free until 22 December 2026, 23:59 (TRT)
     model_limits:
     - context_tokens:
@@ -5366,6 +5363,7 @@ entries:
     - aleph-alpha/bienenelfe-1.1
     - meta/muse-ember-1.1-free
     - internlm/sage-s2.1-flash-free
+    - prime-intellect/intellect-4-free
     no_family_ids:
     - *llmtr-model-4
     - *llmtr-model-5
