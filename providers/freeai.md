@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'FreeAI.com free tier: limits, free models, verified 2026-12-21'
+title: 'FreeAI.com free tier: limits, free models, verified 2026-12-23'
 description: OpenAI-compatible Chat Completions with automatic routing across available free models. Sign in with a Cheaper Inference account and create a FreeAI token. "You can create a FreeAI token without adding a card or making a deposit." "FreeAI has no per-minute or daily request limits." Capacity…
 permalink: /providers/freeai/
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-23
 crumb: FreeAI.com
 ---
 
@@ -11,7 +11,7 @@ crumb: FreeAI.com
 
 # FreeAI.com free tier
 
-🧭 Aggregators (one key, many providers) · no card · provisional — added on 2026-12-21, a regular row from the first probe it passes on or after 2027-01-04 · **live** — last verified by a probe on 2026-12-21 · [freeai.com](https://www.freeai.com/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · provisional — added on 2026-12-21, a regular row from the first probe it passes on or after 2027-01-04 · **live** — last verified by a probe on 2026-12-23 · [freeai.com](https://www.freeai.com/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

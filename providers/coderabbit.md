@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'CodeRabbit free tier: limits, free models, verified 2026-12-21'
+title: 'CodeRabbit free tier: limits, free models, verified 2026-12-23'
 description: Code reviews for local Git changes through an installed CLI or VS Code extension, with an ongoing Free plan alongside a separate introductory trial. Sign-in is required. Eligible new cloud organizations can opt into a separate Advanced trial. Free PR access provides summaries; open-source PR…
 permalink: /providers/coderabbit/
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-23
 crumb: CodeRabbit
 ---
 
@@ -11,7 +11,7 @@ crumb: CodeRabbit
 
 # CodeRabbit free tier
 
-🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-21 · [coderabbit.ai](https://www.coderabbit.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-23 · [coderabbit.ai](https://www.coderabbit.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

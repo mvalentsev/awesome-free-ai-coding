@@ -3,7 +3,7 @@ layout: default
 title: 'SimpleLLM free tier (archived): what it offered, and why it left the list'
 description: 'OpenAI-compatible chat API from Stage One Solutions UG in Germany, with enabled zero-price aliases usable without credit. Free models: gemma-4-e4b, llama-3.1-8b. An account and API key are required. The free request slot is shared across all free models and account keys, for streaming and…'
 permalink: /providers/simplellm/
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-23
 crumb: SimpleLLM
 ---
 
@@ -11,7 +11,7 @@ crumb: SimpleLLM
 
 # SimpleLLM free tier (archived)
 
-🔌 LLM APIs with free tier · no card · **archived** — 6 failed probes in a row, last passed 2026-11-30 · [simplellm.eu](https://simplellm.eu) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **archived** — 7 failed probes in a row, last passed 2026-11-30 · [simplellm.eu](https://simplellm.eu) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What it offered
 

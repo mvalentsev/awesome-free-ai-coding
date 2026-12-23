@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'glm-5.2 free: 3 providers, limits and ids, provider probes 2026-12-21'
+title: 'glm-5.2 free: 3 providers, limits and ids, provider probes 2026-12-23'
 description: glm-5.2 is served free by AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international) and AtomCode. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-5.2/
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-23
 crumb: glm-5.2
 ---
 
@@ -11,7 +11,7 @@ crumb: glm-5.2
 
 # Where glm-5.2 is free
 
-**3 rows on the list serve `glm-5.2` free:** AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international) and AtomCode. None asks for a card. The providers' last scheduled probes were on 2026-12-21; their offers are rechecked twice a week.
+**3 rows on the list serve `glm-5.2` free:** AIHubMix (free models), Alibaba Cloud Model Studio (DashScope, international) and AtomCode. None asks for a card. The providers' last scheduled probes were on 2026-12-23; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: glm-5.2
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-21 · listed since 2026-09-25
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-23 · listed since 2026-09-25
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
@@ -40,7 +40,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 ### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
 
-🔌 LLM APIs with free tier · no card · not offered in mainland China · last probe 2026-12-21 · listed since 2026-09-30
+🔌 LLM APIs with free tier · no card · not offered in mainland China · last probe 2026-12-23 · listed since 2026-09-30
 
 Model-specific token grants in Singapore on an OpenAI-compatible API. Some models retain only previously issued allowances.
 
@@ -62,7 +62,7 @@ Free token grants apply in Singapore (international), independently per model an
 
 ### [AtomCode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/atomcode/)
 
-🎁 Trials (no card when possible) · no card · last probe 2026-12-21 · listed since 2026-10-12
+🎁 Trials (no card when possible) · no card · last probe 2026-12-23 · listed since 2026-10-12
 
 Open-source terminal coding agent from AtomGit, the code host run by CSDN and the Open Atom Foundation, whose sign-in claims a free 30-day coding plan, its quota counted in five-hour windows and its claims capped at a thousand a day
 

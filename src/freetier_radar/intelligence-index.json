@@ -1,13 +1,13 @@
 {
-  "read_on": "2026-12-21",
+  "read_on": "2026-12-23",
   "source": "https://artificialanalysis.ai/leaderboards/models",
   "version": "5.1",
   "top": {
-    "slug": "claude-fable-5-2",
-    "name": "Claude Fable 5.2 (Max, Default Fallback)",
-    "index": 61.6
+    "slug": "claude-opus-5-6",
+    "name": "Claude Opus 5.6 (Max, Default Fallback)",
+    "index": 64.8
   },
-  "median": 36.3,
+  "median": 37.0,
   "families": {
     "command-a-plus": {
       "slug": "command-a-plus",
@@ -44,6 +44,11 @@
       "index": 27.4,
       "estimated": false
     },
+    "muse-ember-1.1": {
+      "slug": "muse-ember-1-1",
+      "index": 37.1,
+      "estimated": false
+    },
     "nemotron-3.5-super-vl-120b-a12b": {
       "slug": "nemotron-3-5-super-vl",
       "index": 12.5,
@@ -78,10 +83,6 @@
     },
     "deepseek-v4-flash": {
       "slug": "deepseek-v4-flash",
-      "reason": "deprecated"
-    },
-    "deepseek-v4.1-flash-1017": {
-      "slug": "deepseek-v4-1-flash-1017",
       "reason": "deprecated"
     },
     "gemini-2.5-pro": {

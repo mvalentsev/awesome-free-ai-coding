@@ -3,7 +3,7 @@ layout: default
 title: 'WorkBuddy (Tencent) free tier: limits, free models, verified 2026-12-17'
 description: 'Tencent’s WorkBuddy desktop agent and WorkBuddy Code (formerly CodeBuddy), with Free plan credits and optional desktop check-in rewards. Free models: deepseek-v4.1-flash-1214. Select DeepSeek Flash in the international WorkBuddy desktop app and check its free label before sending. WorkBuddy Code…'
 permalink: /providers/codebuddy/
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-23
 crumb: WorkBuddy (Tencent)
 ---
 
@@ -11,7 +11,7 @@ crumb: WorkBuddy (Tencent)
 
 # WorkBuddy (Tencent) free tier
 
-🤖 Coding agents & CLIs · no card · not offered in India and Russia · **live** — last verified by a probe on 2026-12-17; the probe since has not found that evidence, and 3 misses in a row archive the row · [workbuddy.ai](https://www.workbuddy.ai/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · not offered in India and Russia · **live** — last verified by a probe on 2026-12-17; the 2 probes since have not found that evidence, and 3 misses in a row archive the row · [workbuddy.ai](https://www.workbuddy.ai/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

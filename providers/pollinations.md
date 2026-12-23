@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Pollinations.AI free tier: limits, free models, verified 2026-12-21'
+title: 'Pollinations.AI free tier: limits, free models, verified 2026-12-23'
 description: Classic OpenAI-compatible text API with an anonymous, rate-limited route. Classic lists gpt-oss-20b as an alias of openai-fast (GPT-6 Luna). Its API reports one reply per network every 45 seconds and a 16,000-character prompt limit including messages and tool definitions. Follow Retry-After. The…
 permalink: /providers/pollinations/
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-23
 crumb: Pollinations.AI
 ---
 
@@ -11,7 +11,7 @@ crumb: Pollinations.AI
 
 # Pollinations.AI free tier
 
-🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-21 · [pollinations.ai](https://pollinations.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-23 · [pollinations.ai](https://pollinations.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 > ⚠️ **Does not work as published since [2026-12-18](https://github.com/pollinations/pollinations/issues/23417).** Classic chat requests fail with `Invalid model or alias` for `openai/gpt-6-luna:classic`, even on short prompts. Switching to the gpt-oss-20b alias returns the same error.
 

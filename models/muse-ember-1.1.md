@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'muse-ember-1.1 free: 1 provider, limits and ids, provider probes 2026-12-21'
+title: 'muse-ember-1.1 free: 1 provider, limits and ids, provider probes 2026-12-23'
 description: muse-ember-1.1 is served free by opencode. It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/muse-ember-1.1/
-last_modified_at: 2026-12-22
+last_modified_at: 2026-12-23
 crumb: muse-ember-1.1
 ---
 
@@ -11,7 +11,7 @@ crumb: muse-ember-1.1
 
 # Where muse-ember-1.1 is free
 
-**One row on the list serves `muse-ember-1.1` free:** opencode. It asks for no card. The provider's last scheduled probe was on 2026-12-21; its offer is rechecked twice a week.
+**One row on the list serves `muse-ember-1.1` free:** opencode. It asks for no card. The provider's last scheduled probe was on 2026-12-23; its offer is rechecked twice a week. It measures **notable**: in the upper half of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/muse-ember-1-1), below its strong bar.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: muse-ember-1.1
 
 ### [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-21 · listed since 2026-12-22
+🤖 Coding agents & CLIs · no card · last probe 2026-12-23 · listed since 2026-12-22
 
 Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Ollama Cloud free tier: limits, free models, verified 2026-12-21'
+title: 'Ollama Cloud free tier: limits, free models, verified 2026-12-23'
 description: Cloud models with per-token pricing. A free monthly allowance is unconfirmed. The launch announcement described monthly usage for selected models. Current pricing says “Pay as you go accounts pay for each request with usage credits.” It lists monthly credits for Pro, Max and Team. Running models…
 permalink: /providers/ollama-cloud/
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-23
 crumb: Ollama Cloud
 ---
 
@@ -11,7 +11,7 @@ crumb: Ollama Cloud
 
 # Ollama Cloud free tier
 
-🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-21 · [ollama.com](https://ollama.com/cloud) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-23 · [ollama.com](https://ollama.com/cloud) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

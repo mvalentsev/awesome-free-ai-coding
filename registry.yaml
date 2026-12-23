@@ -142,7 +142,7 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 10
@@ -255,7 +255,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 10
@@ -406,7 +406,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 20
@@ -459,7 +459,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 78
@@ -568,7 +568,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 40
@@ -627,7 +627,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 92
@@ -668,7 +668,7 @@ entries:
     aa_model: mimo-v2-6-flash
   - family: deepseek-v4.1-flash-1214
     table_name: DeepSeek V4.1 Flash 1214 Free
-    tier: strong
+    tier: notable
     aa_model: deepseek-v4-1-flash
   - family: nemotron-3.5-super-vl-120b-a12b
     table_name: Nemotron 3.5 Super VL Free
@@ -681,6 +681,8 @@ entries:
     aa_auto: false
   - family: muse-ember-1.1
     table_name: Muse Ember 1.1 Free
+    tier: notable
+    aa_model: muse-ember-1-1
   newcomers:
   - family: flint-v1.1
     'on': '2026-12-02'
@@ -730,7 +732,7 @@ entries:
         limited time.
       reviewed_on: '2026-12-22'
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 10
@@ -846,7 +848,7 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 20
@@ -944,7 +946,7 @@ entries:
     - '"auto_completion_limit":5000'
     - '"advanced_model_request_limit":1000'
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 78
@@ -1035,7 +1037,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 50
@@ -1137,7 +1139,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 10
@@ -1210,7 +1212,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 30
@@ -1273,7 +1275,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 20
@@ -1326,7 +1328,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 40
@@ -1395,7 +1397,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 55
@@ -1540,7 +1542,7 @@ entries:
     machinery_keywords: []
     free_list: https://api.ngc.nvidia.com/v2/search/catalog/resources/ENDPOINT?q=%7B%22filters%22%3A%5B%7B%22field%22%3A%22label%22%2C%22value%22%3A%22nim_type_preview%22%7D%5D%2C%22page%22%3A0%2C%22pageSize%22%3A100%2C%22query%22%3A%22%2A%22%7D
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 25
@@ -1607,7 +1609,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 30
@@ -1676,7 +1678,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-17'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 95
@@ -1733,7 +1735,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 98
@@ -1912,7 +1914,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 60
@@ -2063,7 +2065,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-21'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 96
@@ -2126,7 +2128,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 99
@@ -2246,7 +2248,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-07-22'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 80
@@ -2356,7 +2358,7 @@ entries:
   probe:
     type: page-keywords
   first_seen: '2026-07-22'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 60
@@ -2551,7 +2553,7 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-08-03'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 50
@@ -2683,7 +2685,7 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-08-03'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 60
@@ -2740,7 +2742,7 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-08-05'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 76
@@ -2883,7 +2885,7 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-08-05'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 40
@@ -2953,7 +2955,7 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-08-11'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 20
@@ -3065,7 +3067,7 @@ entries:
       plan_column: *antigravity-model_plan-2
       included_value: ✅
   first_seen: '2026-08-11'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 25
@@ -3121,7 +3123,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-08-11'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 85
@@ -3233,7 +3235,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-08-14'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 60
@@ -3618,7 +3620,7 @@ entries:
   free_part: models
   models:
   - family: glm-5.4
-    tier: strong
+    tier: notable
     aa_model: glm-5-4
   - family: glm-5.3
     aa_model: glm-5-3
@@ -3778,7 +3780,7 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-08-14'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 30
@@ -3887,7 +3889,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-08-14'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   available_through:
     source: https://docs.inceptionlabs.ai/support/wind-down
     quote: The service, including the Inception Platform dashboard, will remain fully
@@ -3949,7 +3951,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-09-21'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 87
@@ -4066,7 +4068,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-08-14'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 101
@@ -4319,7 +4321,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-08-30'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 75
@@ -4574,7 +4576,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-02'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 28
@@ -4778,7 +4780,7 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-09-02'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 85
@@ -5385,7 +5387,7 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-09-02'
-  last_verified: '2026-12-17'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 45
@@ -5438,7 +5440,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-02'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 85
@@ -5537,7 +5539,7 @@ entries:
     machinery_keywords: []
   first_seen: '2026-09-02'
   last_verified: '2026-12-17'
-  probe_failures: 1
+  probe_failures: 2
   provisional: false
   rank: 82
 - id: freeinference
@@ -5620,7 +5622,7 @@ entries:
       plan_column: *freeinference-model_plan-2
       included_value: Free
   first_seen: '2026-09-05'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 91
@@ -5708,7 +5710,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-09-05'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 86
@@ -5791,7 +5793,7 @@ entries:
     - 20 CUH per month
     - 2 inference requests per second
   first_seen: '2026-09-05'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 98
@@ -5858,7 +5860,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-21'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 96
@@ -5938,7 +5940,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-05'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 88
@@ -6001,7 +6003,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-07'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 95
@@ -6089,7 +6091,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-11'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 93
@@ -6152,7 +6154,7 @@ entries:
     machinery_keywords: []
     lane: free
   first_seen: '2026-09-14'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   shutdown_notice:
     source: https://docs.cline.bot/joining-replit
     quote: January 15, 2027 Cline credits and ClinePass end. Cline and ClinePass no
@@ -6225,7 +6227,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-14'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 87
@@ -6377,7 +6379,7 @@ entries:
     machinery_keywords: []
     model_name_source: https://www.jetbrains.com/help/ai-assistant/code-completion.html
   first_seen: '2026-09-14'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 65
@@ -6460,7 +6462,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-16'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 80
@@ -6588,7 +6590,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-16'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 75
@@ -6652,7 +6654,7 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-09-16'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 65
@@ -6760,7 +6762,7 @@ entries:
     machinery_keywords: []
   first_seen: '2026-09-16'
   last_verified: '2026-11-16'
-  probe_failures: 10
+  probe_failures: 11
   provisional: false
   rank: 45
 - id: fireworks-ai
@@ -6836,7 +6838,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-17'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 92
@@ -6945,7 +6947,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-09-17'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 79
@@ -7021,7 +7023,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-17'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 102
@@ -7087,7 +7089,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-17'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 99
@@ -7146,7 +7148,7 @@ entries:
     machinery_keywords: []
   first_seen: '2026-09-17'
   last_verified: '2026-11-19'
-  probe_failures: 9
+  probe_failures: 10
   provisional: false
   rank: 99
 - id: opper
@@ -7215,7 +7217,7 @@ entries:
     catalog: https://api.opper.ai/v3/models?limit=0
     machinery_keywords: []
   first_seen: '2026-09-17'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 82
@@ -7283,7 +7285,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-09-17'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 88
@@ -7344,7 +7346,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-17'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 99
@@ -7466,7 +7468,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-12-12'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: true
   rank: 114
@@ -7534,7 +7536,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-17'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 94
@@ -7604,7 +7606,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-09-17'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 94
@@ -7690,7 +7692,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-09-17'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 86
@@ -7865,7 +7867,7 @@ entries:
     machinery_keywords:
     - in free credits. New accounts using the invite code
   first_seen: '2026-09-17'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 91
@@ -8149,7 +8151,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-07-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 96
@@ -8611,7 +8613,7 @@ entries:
     - THUDM/GLM-Z1-9B-0414
     - deepseek-ai/DeepSeek-R1-0528-Qwen3-8B
   first_seen: '2026-09-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 103
@@ -8718,7 +8720,7 @@ entries:
       field: Data.TargetPrefix
       suffix: /dist/model-service/API-Inference/limits/limits_CN.md
   first_seen: '2026-09-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 100
@@ -8827,8 +8829,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-23'
-  last_verified: '2026-12-14'
-  probe_failures: 2
+  last_verified: '2026-12-23'
+  probe_failures: 0
   provisional: false
   rank: 45
 - id: zcode
@@ -8876,7 +8878,7 @@ entries:
   free_part: models
   models:
   - family: glm-5.4
-    tier: strong
+    tier: notable
     aa_model: glm-5-4
   - family: glm-5.3
     aa_model: glm-5-3
@@ -8907,7 +8909,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-26'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 84
@@ -9011,7 +9013,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-27'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 52
@@ -9099,7 +9101,7 @@ entries:
   probe:
     type: page-keywords
   first_seen: '2026-09-27'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 83
@@ -9147,7 +9149,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-27'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 76
@@ -9199,7 +9201,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-27'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 81
@@ -9249,7 +9251,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-29'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 54
@@ -9321,7 +9323,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-10-08'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 93
@@ -9428,7 +9430,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-10-10'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 99
@@ -9523,7 +9525,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-10-14'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 65
@@ -9633,7 +9635,7 @@ entries:
     machinery_keywords: []
   first_seen: '2026-10-14'
   last_verified: '2026-11-30'
-  probe_failures: 6
+  probe_failures: 7
   provisional: false
   rank: 82
 - id: iteracompute
@@ -9707,7 +9709,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-10-18'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 70
@@ -9813,7 +9815,7 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-10-22'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 90
@@ -9976,7 +9978,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-10-31'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 85
@@ -10052,8 +10054,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-10-31'
-  last_verified: '2026-12-17'
-  probe_failures: 1
+  last_verified: '2026-12-23'
+  probe_failures: 0
   provisional: false
   rank: 87
 - id: cubic
@@ -10115,7 +10117,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-10-31'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 86
@@ -10166,7 +10168,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-10-31'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 100
@@ -10245,8 +10247,8 @@ entries:
     machinery_keywords: []
     model_name_source: *zro-source-7
   first_seen: '2026-11-01'
-  last_verified: '2026-12-17'
-  probe_failures: 1
+  last_verified: '2026-12-23'
+  probe_failures: 0
   provisional: false
   rank: 88
 - id: infron
@@ -10324,7 +10326,7 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-11-01'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 90
@@ -10403,7 +10405,7 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-11-02'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 89
@@ -10478,7 +10480,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-02'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 95
@@ -10563,7 +10565,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-02'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 95
@@ -10619,7 +10621,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-03'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 88
@@ -10670,7 +10672,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-03'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 89
@@ -10723,7 +10725,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-03'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 101
@@ -10786,7 +10788,7 @@ entries:
     machinery_keywords: []
   first_seen: '2026-11-03'
   last_verified: '2026-12-21'
-  probe_failures: 0
+  probe_failures: 1
   provisional: false
   rank: 109
 - id: llm-kiwi
@@ -10851,7 +10853,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-11-03'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 96
@@ -10906,7 +10908,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-03'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 87
@@ -10963,7 +10965,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-04'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 90
@@ -11207,7 +11209,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-08'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 99
@@ -11291,7 +11293,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-08'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 96
@@ -11364,7 +11366,7 @@ entries:
     machinery_keywords: []
     module_price_model: PLaMo 3.0 / 3.1 Prime
   first_seen: '2026-11-08'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 97
@@ -11432,7 +11434,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-08'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 96
@@ -11515,7 +11517,7 @@ entries:
     catalog: https://api.beatapi.io/v1/text/models
     machinery_keywords: []
   first_seen: '2026-11-08'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 96
@@ -11623,7 +11625,7 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-11-08'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 95
@@ -11676,7 +11678,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-11-10'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 85
@@ -11927,7 +11929,7 @@ entries:
     keywords_in_actions: true
   first_seen: '2026-11-17'
   last_verified: '2026-11-19'
-  probe_failures: 9
+  probe_failures: 10
   provisional: true
   rank: 99
 - id: amd-token-factory
@@ -12109,7 +12111,7 @@ entries:
         model.token_factory.pricing.note: Free to use. Points show relative usage—not
           a charge.
   first_seen: '2026-11-18'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 80
@@ -12182,7 +12184,7 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-11-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 83
@@ -12234,7 +12236,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 126
@@ -12288,7 +12290,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 160
@@ -12356,7 +12358,7 @@ entries:
       - *together-ai-model_prices-7
       free_value: Free
   first_seen: '2026-11-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 190
@@ -12420,7 +12422,7 @@ entries:
     machinery_keywords: []
     free_list: https://crowllm.com/api/pricing
   first_seen: '2026-11-23'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 100
@@ -12482,7 +12484,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-30'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 81
@@ -12545,7 +12547,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-30'
-  last_verified: '2026-12-17'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 55
@@ -12610,7 +12612,7 @@ entries:
     machinery_keywords: []
     model_name_source: https://raon.krafton.ai/en/docs/models
   first_seen: '2026-11-30'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 69
@@ -12667,7 +12669,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-30'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 65
@@ -12778,7 +12780,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-30'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 87
@@ -12821,7 +12823,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-11-30'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 105
@@ -12893,7 +12895,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-11-30'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 92
@@ -12945,7 +12947,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-12-04'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 115
@@ -13012,7 +13014,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-12-07'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 89
@@ -13097,7 +13099,7 @@ entries:
       included_value: All plans
       source: https://thegit.ai/models
   first_seen: '2026-12-07'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 70
@@ -13169,7 +13171,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-12-07'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: false
   rank: 96
@@ -13217,8 +13219,8 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-12-10'
-  last_verified: '2026-12-17'
-  probe_failures: 1
+  last_verified: '2026-12-23'
+  probe_failures: 0
   provisional: true
   rank: 92
 - id: freepi
@@ -13298,7 +13300,7 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-12-14'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: true
   rank: 98
@@ -13371,7 +13373,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-12-18'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: true
   rank: 44
@@ -13455,7 +13457,7 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-12-19'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: true
   rank: 55
@@ -13514,7 +13516,7 @@ entries:
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-12-21'
-  last_verified: '2026-12-21'
+  last_verified: '2026-12-23'
   probe_failures: 0
   provisional: true
   rank: 85
