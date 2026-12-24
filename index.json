@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -28184,6 +28184,26 @@
       "checked_on": "2026-11-07",
       "reason": "OneMira C1 includes offline transcription and meeting-note organization. Its MCP server and Mira CLI expose recordings and Wiki context to existing agents; optional model services use the user's own provider key. The inspected product and integration docs do not establish hosted free model access or a coding agent with bundled usage for existing source code. The hardware purchase is not the reason for exclusion. Sources: https://onemira.com/products/c1, https://onemira.com/docs/mcp-integration and https://github.com/onemira-space/onemira-mcp.",
       "reopen_if": "Official documentation establishes an obtainable free API model allowance or a coding agent with bundled model usage that works on existing code. Assess that access separately from transcription and MCP context tools.",
+      "current": true
+    },
+    {
+      "domains": [
+        "antdigital.com"
+      ],
+      "name": "Ant Digital DTMaaS",
+      "checked_on": "2026-12-24",
+      "reason": "The public DTMaaS invitation advertises 1000 free credits for a new user and 2000 credits for each side of an invitation. The current reward responses checked for both sides report `available: false` with zero amounts, and the reviewed public material does not establish activation, duration or API use without a card. The invitation is also a personal referral. Source: https://maas.antdigital.com/.",
+      "reopen_if": "Current first-party terms or an accessible reward response establishes that a new developer can obtain the 1000-credit allowance without a card, with activation, duration, API eligibility and data terms. Recheck the official offer and reward endpoint without using the referral.",
+      "current": true
+    },
+    {
+      "domains": [
+        "x-apikey.com"
+      ],
+      "name": "X-APIKEY",
+      "checked_on": "2026-12-24",
+      "reason": "The current /free-token page returns a client shell without the claimed daily limits, model IDs or activation terms. The public OpenAI-compatible /v1/models endpoint returned 401 without credentials. The issue statement therefore does not establish a current no-card token grant, exact free models or the origin and data terms of the routes. Sources: https://x-apikey.com/free-token and https://api.x-apikey.com/v1/models.",
+      "reopen_if": "A current first-party page or accessible unauthenticated control documents the no-card check-in, exact model IDs, all daily limits, reset timezone, wallet fallback behavior and the upstream/data terms.",
       "current": true
     },
     {
