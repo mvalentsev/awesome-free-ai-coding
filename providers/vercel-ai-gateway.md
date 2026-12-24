@@ -26,9 +26,9 @@ OpenAI-compatible model gateway with recurring free credit after adding a paymen
 
 Gateway credit: $5/month per team
 
-Free credit rate limits: Requests allowance: amount not published (period not published); scope not published (Limits apply per model.)
+Free credit rate limits: Requests allowance: amount not published (period not published); scope not published (Lower limit per model)
 
-A team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Credit spends at provider list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, "Every request needs one, including BYOK requests." The Beam launch offer has ended. Vercel lists a separate zero-priced Beam Contributor route under terms that say “Reflection may use prompts and outputs to improve its models.”
+A team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Free credit covers eligible models at provider list rates. BYOK requires purchased credits. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, "Every request needs one, including BYOK requests." Vercel lists a separate zero-priced Beam Contributor route under terms that say “Reflection may use prompts and outputs to improve its models.”
 
 ## Where it is offered
 
@@ -36,14 +36,14 @@ The vendor names no country it keeps the offer from ([source](https://vercel.com
 
 ## What happens to what you send
 
-What you send may be used to train or improve models unless you turn that off. In the vendor's words: “By default, AI Gateway does not route based on the training data policy of providers. … If we do not know a provider's training data stance or have not yet established an agreement with them, we assume that they train on your data.” ([source](https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training)).
+What you send may be used to train or improve models unless you turn that off. In the vendor's words: “By default, AI Gateway doesn't filter providers by their training policies. … On any plan, set disallowPromptTraining: true in providerOptions.gateway for an individual AI SDK request.” ([source](https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training)).
 
 ## Connect
 
 - Base URL: `https://ai-gateway.vercel.sh/v1`
 - Key: `VERCEL_AI_GATEWAY_API_KEY` — get one at <https://vercel.com/dashboard/ai-gateway/api-keys>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://ai-gateway.vercel.sh`
-- Codex CLI: [`configs/codex/vercel-ai-gateway.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/vercel-ai-gateway.config.toml) — copy it to `~/.codex/`, then `codex -p vercel-ai-gateway`; Codex's base is `https://ai-gateway.vercel.sh/codex/v1`; set up on the lane by the vendor's own page, <https://vercel.com/docs/ai-gateway/coding-agents/openai-codex>: "Point Codex at its own compatibility endpoint"
+- Codex CLI: [`configs/codex/vercel-ai-gateway.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/vercel-ai-gateway.config.toml) — copy it to `~/.codex/`, then `codex -p vercel-ai-gateway`; Codex's base is `https://ai-gateway.vercel.sh/codex/v1`; set up on the lane by the vendor's own page, <https://vercel.com/docs/ai-gateway/coding-agents/openai-codex>: "Uses the Responses API, which is the only wire protocol current Codex versions support"
 - Callable ids: `recursive/flint-v1.1`, `nvidia/nemotron-3.5-lightning-free`, `stealth/glyph-cluster`
 - Note: Use the IDs listed here. Catalog pricing can depend on the provider and change after a promotion. For Claude Code, leave ANTHROPIC_API_KEY empty when using the Anthropic-format base above.
 

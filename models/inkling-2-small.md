@@ -56,7 +56,7 @@ Coding agent for existing repositories in a terminal and desktop app, with ongoi
 
 ## Related models
 
-- [`inkling-2-mini`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-mini/) — free at NVIDIA NIM (build.nvidia.com), LLMTR and Destiny
+- [`inkling-2-mini`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-mini/) — free at NVIDIA NIM (build.nvidia.com) and LLMTR
 
 ---
 

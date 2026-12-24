@@ -4063,3 +4063,19 @@ async def test_catalog_binds_the_models_nested_tool_support(capabilities, expect
     async with httpx.AsyncClient() as client:
         result = await probe_entry(client, entry, attempts=1)
     assert result.status is expected, result.detail
+
+
+@pytest.mark.parametrize("other", ["", " and GLM 5.3"])
+async def test_free_page_requires_separate_evidence_for_a_shorter_family(other):
+    entry = Entry.model_validate({
+        **BASE, "free_part": "models",
+        "models": [{"family": "glm-5.3"}, {"family": "glm-5.3-flash"}],
+        "probe": {"type": "page-keywords", "endpoint": "https://x.ai/trial", "keywords": ["Free plan for developers"]},
+    })
+    body = f"<p>Free plan for developers includes GLM-5.3-Flash{other}.</p>"
+    async with httpx.AsyncClient(transport=httpx.MockTransport(
+            lambda request: httpx.Response(200, text=body))) as client:
+        result = await probe_entry(client, entry, attempts=1)
+    assert result.status is (ProbeStatus.PASS if other else ProbeStatus.STALE_MODELS)
+    if not other:
+        assert result.detail.endswith(": glm-5.3")

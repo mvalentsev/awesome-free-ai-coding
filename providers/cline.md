@@ -1,11 +1,10 @@
 ---
 layout: default
 title: 'Cline free tier: limits, free models, verified 2026-12-24'
-description: 'Existing Cline accounts can use rotating free models in the coding agent for VS Code, JetBrains, the terminal and Cline Desktop. New account registration is closed. Free models: nemotron-3.5-super-vl-120b-a12b, nemotron-3.5-lightning. Choose a model marked Free in the Cline provider. Promotions…'
+description: 'Existing Cline accounts can use rotating free models in the coding agent for VS Code, JetBrains, the terminal and Cline Desktop. New account registration is closed. Free models: nemotron-3.5-super-vl-120b-a12b. Choose a model marked Free in the Cline provider. Promotions exclude the Cline API. You…'
 permalink: /providers/cline/
 last_modified_at: 2026-12-24
 crumb: Cline
-model_sort: true
 ---
 
 {% raw %}
@@ -20,7 +19,7 @@ Existing Cline accounts can use rotating free models in the coding agent for VS 
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="nemotron-3.5-lightning">[`nemotron-3.5-lightning`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-lightning/)</span></span>
+[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)
 
 ## Limits, in the vendor's words
 
@@ -41,7 +40,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 ## Connect
 
 - No API endpoint to paste: this row is a tool you install or sign in to.
-- In Cline's own model list: `cline-free/nemotron-3.5-super-vl`, `nvidia/nemotron-3.5-lightning-free`
+- In Cline's own model list: `cline-free/nemotron-3.5-super-vl`
 
 ## Evidence
 
@@ -59,6 +58,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-24` — Free models changed: dropped nemotron-3.5-lightning
 - `2026-11-21` — Free models changed: dropped beam-1.0, solar-mini-4
 - `2026-11-05` — Free models changed: added beam-1.0
 - `2026-11-05` — Free models changed: added nemotron-3.5-lightning

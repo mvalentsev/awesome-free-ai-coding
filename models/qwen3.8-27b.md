@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'qwen3.8-27b free: 8 providers, limits and ids, provider probes 2026-12-23 or later'
-description: qwen3.8-27b is served free by Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, AMD Radeon Cloud Token Factory, Destiny, OVHcloud AI Endpoints and AnyAPI. None asks for a card; OVHcloud AI Endpoints answers with no account at all. Each one's limits in the vendor's…
+title: 'qwen3.8-27b free: 7 providers, limits and ids, provider probes 2026-12-23 or later'
+description: qwen3.8-27b is served free by Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, AMD Radeon Cloud Token Factory, OVHcloud AI Endpoints and AnyAPI. None asks for a card; OVHcloud AI Endpoints answers with no account at all. Each one's limits in the vendor's words, the…
 permalink: /models/qwen3.8-27b/
 last_modified_at: 2026-12-24
 crumb: qwen3.8-27b
@@ -11,7 +11,7 @@ crumb: qwen3.8-27b
 
 # Where qwen3.8-27b is free
 
-**8 rows on the list serve `qwen3.8-27b` free:** Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, AMD Radeon Cloud Token Factory, Destiny, OVHcloud AI Endpoints and AnyAPI. None asks for a card; OVHcloud AI Endpoints answers with no account at all. The providers' last scheduled probes were on 2026-12-23 or later; their offers are rechecked twice a week.
+**7 rows on the list serve `qwen3.8-27b` free:** Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, AMD Radeon Cloud Token Factory, OVHcloud AI Endpoints and AnyAPI. None asks for a card; OVHcloud AI Endpoints answers with no account at all. The providers' last scheduled probes were on 2026-12-23 or later; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -113,23 +113,6 @@ China-site AMD AI Developer Program account and API key required. Registration a
 - Callable ids: `Qwen3.8-27B`
 - What you send is not used to train models ([the vendor's words](https://amd-aim.github.io/radeon-cloud-docs/api/terms/)).
 
-### [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/)
-
-🤖 Coding agents & CLIs · no card · last probe 2026-12-23 · listed since 2026-12-14
-
-Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Free plan: 1 task at once per service plan
-
-Requires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in. Sign in for free to use local specialist models. For local Qwen4 the hardware guide specifies "24 GB–128 GB+ unlocks Qwen4-35B-A3B". Web runs have separate allowances. The Mac app also offers a separate "no-card 14-day trial". The starter model's license permits "royalty-free commercial use strictly below $10,000,000 USD combined annual revenue".
-
-</details>
-
-- No API endpoint to paste: this row is a tool you install or sign in to.
-
 ### [OVHcloud AI Endpoints](https://mvalentsev.github.io/awesome-free-ai-coding/providers/ovh-ai-endpoints/)
 
 🔌 LLM APIs with free tier · no card · last probe 2026-12-23 · listed since 2026-09-17
@@ -171,6 +154,7 @@ AnyTokens are internal billing units, not model tokens. The daily wallet does no
 
 ## Rows that listed it before
 
+- [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/) — listed 2026-12-14 to 2026-12-24
 - [VLM Run Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vlm-run-gateway/) — listed 2026-09-17 to 2026-12-17
 - [Hetzner Inference API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/hetzner-inference/) — listed 2026-09-17 to 2026-12-08; the row itself is archived
 - [IteraCompute](https://mvalentsev.github.io/awesome-free-ai-coding/providers/iteracompute/) — listed 2026-10-21 to 2026-11-26

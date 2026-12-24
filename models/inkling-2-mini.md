@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'inkling-2-mini free: 3 providers, limits and ids, provider probes 2026-12-23 or later'
-description: inkling-2-mini is served free by NVIDIA NIM (build.nvidia.com), LLMTR and Destiny. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'inkling-2-mini free: 2 providers, limits and ids, provider probes 2026-12-24'
+description: inkling-2-mini is served free by NVIDIA NIM (build.nvidia.com) and LLMTR. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/inkling-2-mini/
 last_modified_at: 2026-12-24
 crumb: inkling-2-mini
@@ -11,7 +11,7 @@ crumb: inkling-2-mini
 
 # Where inkling-2-mini is free
 
-**3 rows on the list serve `inkling-2-mini` free:** NVIDIA NIM (build.nvidia.com), LLMTR and Destiny. None asks for a card. The providers' last scheduled probes were on 2026-12-23 or later; their offers are rechecked twice a week.
+**2 rows on the list serve `inkling-2-mini` free:** NVIDIA NIM (build.nvidia.com) and LLMTR. None asks for a card. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -49,22 +49,9 @@ Turkish OpenAI-compatible gateway with free models on a zero balance and dated p
 - Callable ids: `thinkingmachines/inkling-2-mini-free`
 - What you send may be used to train or improve models ([the vendor's words](https://llmtr.com/en/blog/veri-egitim-riski-olmadan-coklu-llm-gateway)).
 
-### [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/)
+## Rows that listed it before
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-23 · listed since 2026-12-14
-
-Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Free plan: 1 task at once per service plan
-
-Requires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in. Sign in for free to use local specialist models. For local Qwen4 the hardware guide specifies "24 GB–128 GB+ unlocks Qwen4-35B-A3B". Web runs have separate allowances. The Mac app also offers a separate "no-card 14-day trial". The starter model's license permits "royalty-free commercial use strictly below $10,000,000 USD combined annual revenue".
-
-</details>
-
-- No API endpoint to paste: this row is a tool you install or sign in to.
+- [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/) — listed 2026-12-14 to 2026-12-24
 
 ## Related models
 

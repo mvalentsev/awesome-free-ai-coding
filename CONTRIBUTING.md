@@ -673,7 +673,8 @@ time and zone, or specifies availability through a UTC date. For other wording,
 record `until` explicitly along with the quote. The same source checks, model
 labels and expiry writer apply. Ended families remain in `expired_models`; their family-bound
 quotas stay as evidence and are excluded from current Limits.
-Active prose conditions inherit their `source` from `probe.endpoint`. Expired
+Active prose conditions inherit their `source` from `probe.model_name_source`
+when set, otherwise from `probe.endpoint`. Expired
 conditions retain the historical source. After a partial prose expiry, the
 probe reads `remaining_free` for the offer and the model page for inventory.
 The hourly `expire promotions` workflow invokes `freetier-render --expire-only`,

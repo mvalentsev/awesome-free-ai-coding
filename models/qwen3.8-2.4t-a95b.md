@@ -41,7 +41,7 @@ Complete your account information before activation. Model snapshots have separa
 
 ## Related models
 
-- [`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/) — free at Groq, LLMTR (until 2026-12-30), Alibaba Cloud Model Studio (DashScope, international), Regolo AI, AMD Radeon Cloud Token Factory, Destiny, OVHcloud AI Endpoints and AnyAPI
+- [`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/) — free at Groq, LLMTR (until 2026-12-30), Alibaba Cloud Model Studio (DashScope, international), Regolo AI, AMD Radeon Cloud Token Factory, OVHcloud AI Endpoints and AnyAPI
 - [`qwen3.8-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-flash/) — free at Alibaba Cloud Model Studio (DashScope, international) and AMD Radeon Cloud Token Factory
 - [`qwen3.8-max`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-max/) — free at Alibaba Cloud Model Studio (DashScope, international)
 

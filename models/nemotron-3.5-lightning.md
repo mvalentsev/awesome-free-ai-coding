@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'nemotron-3.5-lightning free: 10 providers, limits and ids, provider probes 2026-12-24'
-description: nemotron-3.5-lightning is served free by opencode, OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), Freebuff, Cline, AIHubMix (free models), Vercel AI Gateway and BazaarLink. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no…
+title: 'nemotron-3.5-lightning free: 9 providers, limits and ids, provider probes 2026-12-24'
+description: nemotron-3.5-lightning is served free by opencode, OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), Freebuff, AIHubMix (free models), Vercel AI Gateway and BazaarLink. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at…
 permalink: /models/nemotron-3.5-lightning/
 last_modified_at: 2026-12-24
 crumb: nemotron-3.5-lightning
@@ -11,7 +11,7 @@ crumb: nemotron-3.5-lightning
 
 # Where nemotron-3.5-lightning is free
 
-**10 rows on the list serve `nemotron-3.5-lightning` free:** opencode, OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), Freebuff, Cline, AIHubMix (free models), Vercel AI Gateway and BazaarLink. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
+**9 rows on the list serve `nemotron-3.5-lightning` free:** opencode, OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), Freebuff, AIHubMix (free models), Vercel AI Gateway and BazaarLink. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -28,7 +28,7 @@ Open-source coding agent whose opencode Zen gateway prices a rotating set of mod
 
 - Limits, in the vendor's words: Free model usage: Usage allowance: amount not published (period not published); scope not published
 
-Use `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA offers are trial-only and exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free has its own daily request limit, excludes training and allows abuse review. Hy4 flash Free and DeepSeek Flash Free state zero retention and no training.
+Select the Free variant in OpenCode. Offers rotate. NVIDIA trials exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. The Hy4.1 flash and DeepSeek Flash free variants state zero retention and no training. Check the consent prompt before sending code.
 
 </details>
 
@@ -142,27 +142,6 @@ DeepSeek V4.1 Flash Fast is the default at full access. At limited access the de
 - No API endpoint to paste: this row is a tool you install or sign in to.
 - What you send may be used to train or improve models ([the vendor's words](https://freebuff.com/llms.txt)).
 
-### [Cline](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cline/)
-
-🤖 Coding agents & CLIs · no card · last probe 2026-12-24 · listed since 2026-11-05
-
-Existing Cline accounts can use rotating free models in the coding agent for VS Code, JetBrains, the terminal and Cline Desktop. New account registration is closed.
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Free model promotions: Daily usage allowance: amount not published per account per model
-
-Choose a model marked Free in the Cline provider. Promotions exclude the Cline API. You can no longer start Cloud tasks. Free usage may improve model performance and quality. When sign-in and the hosted providers shut down, the open-source apps will still work with local models or your own provider key.
-
-The vendor announced a shutdown on 2027-01-15.
-
-</details>
-
-- No API endpoint to paste: this row is a tool you install or sign in to.
-- In Cline's own model list: `nvidia/nemotron-3.5-lightning-free`
-- What you send may be used to train or improve models ([the vendor's words](https://docs.cline.bot/getting-started/free-models)).
-
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
 🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-09-24
@@ -195,16 +174,16 @@ OpenAI-compatible model gateway with recurring free credit after adding a paymen
 
 - Limits, in the vendor's words: Gateway credit: $5/month per team
 
-Free credit rate limits: Requests allowance: amount not published (period not published); scope not published (Limits apply per model.)
+Free credit rate limits: Requests allowance: amount not published (period not published); scope not published (Lower limit per model)
 
-A team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Credit spends at provider list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, "Every request needs one, including BYOK requests." The Beam launch offer has ended. Vercel lists a separate zero-priced Beam Contributor route under terms that say “Reflection may use prompts and outputs to improve its models.”
+A team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Free credit covers eligible models at provider list rates. BYOK requires purchased credits. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, "Every request needs one, including BYOK requests." Vercel lists a separate zero-priced Beam Contributor route under terms that say “Reflection may use prompts and outputs to improve its models.”
 
 </details>
 
 - Base URL: `https://ai-gateway.vercel.sh/v1`
 - Key: `VERCEL_AI_GATEWAY_API_KEY` — get one at <https://vercel.com/dashboard/ai-gateway/api-keys>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://ai-gateway.vercel.sh`
-- Codex CLI: [`configs/codex/vercel-ai-gateway.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/vercel-ai-gateway.config.toml) — copy it to `~/.codex/`, then `codex -p vercel-ai-gateway`; Codex's base is `https://ai-gateway.vercel.sh/codex/v1`; set up on the lane by the vendor's own page, <https://vercel.com/docs/ai-gateway/coding-agents/openai-codex>: "Point Codex at its own compatibility endpoint"
+- Codex CLI: [`configs/codex/vercel-ai-gateway.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/vercel-ai-gateway.config.toml) — copy it to `~/.codex/`, then `codex -p vercel-ai-gateway`; Codex's base is `https://ai-gateway.vercel.sh/codex/v1`; set up on the lane by the vendor's own page, <https://vercel.com/docs/ai-gateway/coding-agents/openai-codex>: "Uses the Responses API, which is the only wire protocol current Codex versions support"
 - Callable ids: `nvidia/nemotron-3.5-lightning-free`
 - What you send may be used to train or improve models unless you turn that off ([the vendor's words](https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training)).
 
@@ -234,6 +213,10 @@ The free models share each account's daily weighted allowance, reset at 00:00 UT
 - Base URL: `https://api.bazaarlink.ai/v1`
 - Key: `BAZAARLINK_API_KEY` — get one at <https://bazaarlink.ai/keys>
 - Callable ids: `nvidia/nemotron-3.5-lightning-free:free`
+
+## Rows that listed it before
+
+- [Cline](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cline/) — listed 2026-11-05 to 2026-12-24
 
 ## Related models
 

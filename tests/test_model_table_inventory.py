@@ -306,3 +306,14 @@ async def test_callable_id_waiting_for_a_family_must_remain_free_in_its_table(ki
     assert calls == [entry.probe.endpoint]
     assert entry.api.model_ids == ['alpha-1', 'lab/beta-2:free']
     assert [m.family for m in entry.models] == ['alpha-1']
+
+
+async def test_one_eligible_row_cannot_count_as_both_variants():
+    raw = table_entry('plan').model_dump()
+    raw['models'].append({'family': 'alpha-1-flash'})
+    body = html('plan', beta=False).replace('Alpha 1', 'Alpha 1 Flash')
+    async with httpx.AsyncClient(transport=httpx.MockTransport(
+            lambda request: httpx.Response(200, text=body))) as client:
+        result = await probe_entry(client, Entry.model_validate(raw), attempts=1)
+    assert result.status is ProbeStatus.STALE_MODELS
+    assert result.detail.endswith(': alpha-1')

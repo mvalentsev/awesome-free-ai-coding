@@ -24,7 +24,7 @@ from .models import (utc_today, ANCHOR_PHRASE_WORDS, SOURCE_RECHECK_DAYS, WATCH_
                      probe_frequency, watch_match)
 from .prober import (TIMEOUT, UA, ProbeStatus, border_changes, challenge_marker_hit, check_content, family_named,
                      for_a_human, join_free_list_sync, page_response_ok, probe_page_url_sync,
-                     unevidenced_families, model_table_findings, retry_after_seconds)
+                     model_inventory_findings, retry_after_seconds)
 from .page_reader import recover_page_sync
 from .quotes import flatten, row_urls
 from .validate import live_entry_problems
@@ -821,10 +821,9 @@ def probe_check_sync(entry: Entry, client: httpx.Client,
                 models_page = None
             if models_page is None and entry.probe.model_name_source:
                 return "model inventory: model source could not be checked"
-        unevidenced = unevidenced_families(models_page, entry) if models_page is not None else []
-        notes = (["listed families the page does not name: " + ", ".join(unevidenced)]
-                 if unevidenced else [])
-        notes.extend(model_table_findings(models_page, entry, today, offer_response=resp))
+        unevidenced, notes = model_inventory_findings(models_page, entry, today, resp)
+        if unevidenced:
+            notes.insert(0, "listed families the page does not name: " + ", ".join(unevidenced))
         sources = [exclusion.source for exclusion in entry.probe.model_exclusions]
         if entry.remaining_free:
             sources.append(entry.remaining_free.source)

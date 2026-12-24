@@ -191,7 +191,8 @@
       "Vaaya",
       "FreeAI.com",
       "dl.new",
-      "OakLM"
+      "OakLM",
+      "NexRoute"
     ],
     "sections": [
       {
@@ -1222,7 +1223,7 @@
           "label": "Vibe Free",
           "source": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
           "quote": "Free mode includes a monthly allowance for trying Vibe and Studio, but no API usage.",
-          "reviewed_on": "2026-12-07",
+          "reviewed_on": "2026-12-24",
           "amount": null
         }
       ],
@@ -1573,7 +1574,7 @@
       ],
       "card_required": false,
       "offering": "Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK",
-      "limits": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nUse `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA offers are trial-only and exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free has its own daily request limit, excludes training and allows abuse review. Hy4 flash Free and DeepSeek Flash Free state zero retention and no training.",
+      "limits": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nSelect the Free variant in OpenCode. Offers rotate. NVIDIA trials exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. The Hy4.1 flash and DeepSeek Flash free variants state zero retention and no training. Check the consent prompt before sending code.",
       "quotas": [
         {
           "unit": "usage",
@@ -1609,11 +1610,6 @@
           "table_name": "Big Pickle"
         },
         {
-          "family": "hy4-flash",
-          "table_name": "Hy4 flash Free",
-          "aa_auto": false
-        },
-        {
           "family": "mimo-v2.6-flash",
           "aa_model": "mimo-v2-6-flash"
         },
@@ -1621,19 +1617,20 @@
           "family": "nemotron-3.5-lightning",
           "table_name": "Nemotron 3.5 Lightning Free",
           "aa_model": "nemotron-3-5-lightning"
-        },
-        {
-          "family": "subq-savant-1.4",
-          "table_name": "SubQ Savant 1.4 Free",
-          "aa_auto": false
         }
       ],
       "newcomers": [
         {
           "family": "flint-v1.1",
-          "on": "2026-12-02",
+          "on": "2026-12-24",
           "source": "https://opencode.ai/inference/v1/models",
           "table_name": "Flint 1.1 Free"
+        },
+        {
+          "family": "hy4.1-flash",
+          "on": "2026-12-24",
+          "source": "https://opencode.ai/v2/docs/console/models/",
+          "table_name": "Hy4.1 flash Free"
         }
       ],
       "data_use": {
@@ -1709,13 +1706,11 @@
           "mimo-v2.6-flash",
           "deepseek-v4.1-flash-1214",
           "nemotron-3.5-super-vl-120b-a12b",
-          "hy4-flash",
-          "subq-savant-1.4",
           "muse-ember-1.1"
         ],
         "ids": [],
         "what": "Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK",
-        "limits": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nUse `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA offers are trial-only and exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free has its own daily request limit, excludes training and allows abuse review. Hy4 flash Free and DeepSeek Flash Free state zero retention and no training.",
+        "limits": "Free model usage: Usage allowance: amount not published (period not published); scope not published\n\nSelect the Free variant in OpenCode. Offers rotate. NVIDIA trials exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. The Hy4.1 flash and DeepSeek Flash free variants state zero retention and no training. Check the consent prompt before sending code.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -1724,8 +1719,6 @@
           "mimo-v2.6-flash": "",
           "deepseek-v4.1-flash-1214": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "hy4-flash": "",
-          "subq-savant-1.4": "",
           "muse-ember-1.1": ""
         },
         "section": {
@@ -2330,7 +2323,7 @@
           "condition_quote": "using a model that is free for your plan does not count against your quota",
           "source": "https://docs.devin.ai/desktop/accounts/quota",
           "quote": "daily and weekly allowances",
-          "reviewed_on": "2026-12-04",
+          "reviewed_on": "2026-12-24",
           "amount": null
         },
         {
@@ -2342,7 +2335,7 @@
           "condition_quote": "using a model that is free for your plan does not count against your quota",
           "source": "https://docs.devin.ai/desktop/accounts/quota",
           "quote": "daily and weekly allowances",
-          "reviewed_on": "2026-12-04",
+          "reviewed_on": "2026-12-24",
           "amount": null
         },
         {
@@ -2352,7 +2345,7 @@
           "label": "Tab",
           "source": "https://devin.ai/pricing",
           "quote": "Unlimited Tab completions",
-          "reviewed_on": "2026-12-04",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         },
@@ -2363,7 +2356,7 @@
           "label": "Inline edits",
           "source": "https://devin.ai/pricing",
           "quote": "Unlimited inline edits",
-          "reviewed_on": "2026-12-04",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         }
@@ -2545,7 +2538,7 @@
           "source": "https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals",
           "quote": "Copilot Free and Copilot Student both have an allowance of AI credits",
           "period_quote": "monthly GitHub AI Credits allowance that varies by plan",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-24",
           "amount": null
         }
       ],
@@ -2981,7 +2974,7 @@
           "label": "Free plan",
           "source": "https://learn.chatgpt.com/docs/pricing",
           "quote": "Explore Codex capabilities on quick coding tasks",
-          "reviewed_on": "2026-12-15",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         },
@@ -2995,7 +2988,7 @@
           "reset": "expire 12 months after the grant date",
           "source": "https://chatgpt.com/codex/students/",
           "quote": "$100 in Codex credits for verified university students in the United States and Canada.",
-          "reviewed_on": "2026-12-15",
+          "reviewed_on": "2026-12-24",
           "period": null
         }
       ],
@@ -4508,7 +4501,7 @@
         "payment_kind": "card verification"
       },
       "offering": "Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits",
-      "limits": "Free core models: 10 requests/minute; 250,000 input tokens/minute per organization per model\n\nFree core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC\n\nPricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free core pool. The DeepSeek Flash Latest card names 1214. Check the version and allowance before use. Clef uses a decision API. Verification can be a temporary hold or a charge credited to your balance. A settled purchase also verifies the organization. Free prompt and response storage cannot be disabled.",
+      "limits": "Free core models: 10 requests/minute; 250,000 input tokens/minute per organization per model\n\nFree core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC\n\nPricing lists GPT-6 Luna, DeepSeek Flash Latest 1214 and Clef in the Free core pool. Clef uses a decision API. Verification can be a temporary hold or a charge credited to your balance. A settled purchase also verifies the organization. Free prompt and response storage cannot be disabled.",
       "quotas": [
         {
           "amount": 10.0,
@@ -4564,7 +4557,7 @@
         "type": "page-keywords",
         "endpoint": "https://www.experientiallabs.ai/pricing",
         "keywords": [
-          "tokens/day shared across GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef"
+          "tokens/day shared across GPT-6 Luna, DeepSeek Flash Latest 1214 and Clef"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -4582,7 +4575,7 @@
         "models": [],
         "ids": [],
         "what": "Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits",
-        "limits": "Free core models: 10 requests/minute; 250,000 input tokens/minute per organization per model\n\nFree core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC\n\nPricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free core pool. The DeepSeek Flash Latest card names 1214. Check the version and allowance before use. Clef uses a decision API. Verification can be a temporary hold or a charge credited to your balance. A settled purchase also verifies the organization. Free prompt and response storage cannot be disabled.",
+        "limits": "Free core models: 10 requests/minute; 250,000 input tokens/minute per organization per model\n\nFree core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC\n\nPricing lists GPT-6 Luna, DeepSeek Flash Latest 1214 and Clef in the Free core pool. Clef uses a decision API. Verification can be a temporary hold or a charge credited to your balance. A settled purchase also verifies the organization. Free prompt and response storage cannot be disabled.",
         "why": "",
         "access": "requires $1 card verification",
         "modelAccess": {},
@@ -4992,7 +4985,7 @@
           "condition_quote": "The 2-week Pro Trial includes 300 credits",
           "source": "https://docs.qoder.com/account/pricing",
           "quote": "Unlimited completions & next edits",
-          "reviewed_on": "2026-12-04",
+          "reviewed_on": "2026-12-24",
           "amount": null
         }
       ],
@@ -5196,7 +5189,7 @@
       ],
       "card_required": true,
       "offering": "OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes",
-      "limits": "Gateway credit: $5/month per team\n\nFree credit rate limits: Requests allowance: amount not published (period not published); scope not published (Limits apply per model.)\n\nA team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Credit spends at provider list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, \"Every request needs one, including BYOK requests.\" The Beam launch offer has ended. Vercel lists a separate zero-priced Beam Contributor route under terms that say “Reflection may use prompts and outputs to improve its models.”",
+      "limits": "Gateway credit: $5/month per team\n\nFree credit rate limits: Requests allowance: amount not published (period not published); scope not published (Lower limit per model)\n\nA team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Free credit covers eligible models at provider list rates. BYOK requires purchased credits. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, \"Every request needs one, including BYOK requests.\" Vercel lists a separate zero-priced Beam Contributor route under terms that say “Reflection may use prompts and outputs to improve its models.”",
       "quotas": [
         {
           "amount": 5.0,
@@ -5212,11 +5205,11 @@
           "unit": "requests",
           "scope": "unspecified",
           "label": "Free credit rate limits",
-          "condition": "Limits apply per model.",
-          "condition_quote": "a lower limit per model",
+          "condition": "Lower limit per model",
+          "condition_quote": "Lower limit per model",
           "source": "https://vercel.com/docs/ai-gateway/rate-limits",
-          "quote": "this page describes behavior rather than fixed numbers",
-          "reviewed_on": "2026-12-16",
+          "quote": "The free tier has lower per-model limits.",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         }
@@ -5292,13 +5285,13 @@
         "codex": {
           "base_url": "https://ai-gateway.vercel.sh/codex/v1",
           "source": "https://vercel.com/docs/ai-gateway/coding-agents/openai-codex",
-          "quote": "Point Codex at its own compatibility endpoint"
+          "quote": "Uses the Responses API, which is the only wire protocol current Codex versions support"
         },
         "note": "Use the IDs listed here. Catalog pricing can depend on the provider and change after a promotion. For Claude Code, leave ANTHROPIC_API_KEY empty when using the Anthropic-format base above."
       },
       "data_use": {
         "trains": "opt-out",
-        "quote": "By default, AI Gateway does not route based on the training data policy of providers. … If we do not know a provider's training data stance or have not yet established an agreement with them, we assume that they train on your data.",
+        "quote": "By default, AI Gateway doesn't filter providers by their training policies. … On any plan, set disallowPromptTraining: true in providerOptions.gateway for an individual AI SDK request.",
         "url": "https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training"
       },
       "border": {
@@ -5337,7 +5330,7 @@
           "recursive/flint-v1.1"
         ],
         "what": "OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes",
-        "limits": "Gateway credit: $5/month per team\n\nFree credit rate limits: Requests allowance: amount not published (period not published); scope not published (Limits apply per model.)\n\nA team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Credit spends at provider list rates and excludes BYOK. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, \"Every request needs one, including BYOK requests.\" The Beam launch offer has ended. Vercel lists a separate zero-priced Beam Contributor route under terms that say “Reflection may use prompts and outputs to improve its models.”",
+        "limits": "Gateway credit: $5/month per team\n\nFree credit rate limits: Requests allowance: amount not published (period not published); scope not published (Lower limit per model)\n\nA team must add a valid payment method before using free credit; otherwise requests return `403 customer_verification_required`. Free credit covers eligible models at provider list rates. BYOK requires purchased credits. Buying credit ends the monthly free credit. Zero-priced model routes do not spend that balance. The FAQ says of a positive credit balance, \"Every request needs one, including BYOK requests.\" Vercel lists a separate zero-priced Beam Contributor route under terms that say “Reflection may use prompts and outputs to improve its models.”",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -5802,7 +5795,7 @@
           "label": "Rate-limits documentation",
           "source": "https://docs.routeway.ai/getting-started/rate-limits.md",
           "quote": "5 Requests Per Minute (RPM)",
-          "reviewed_on": "2026-12-11"
+          "reviewed_on": "2026-12-24"
         },
         {
           "amount": 20.0,
@@ -5813,7 +5806,7 @@
           "label": "FAQ",
           "source": "https://docs.routeway.ai/getting-started/faq.md",
           "quote": "20 requests/minute",
-          "reviewed_on": "2026-12-11"
+          "reviewed_on": "2026-12-24"
         },
         {
           "amount": 200.0,
@@ -7850,7 +7843,7 @@
           "label": "Public beta",
           "source": "https://www.sensenova.cn/token-plan",
           "quote": "公测期完全免费开放，付费档位即将上线",
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         }
@@ -9932,7 +9925,7 @@
           "condition_quote": "$0 for 14 days",
           "source": "https://www.qodo.ai/pricing/",
           "quote": "Unlimited reviews and credits",
-          "reviewed_on": "2026-11-23",
+          "reviewed_on": "2026-12-24",
           "amount": null
         },
         {
@@ -9943,7 +9936,7 @@
           "condition_quote": "Qualified open source projects can apply to the Qodo for Open Source program for free access.",
           "source": "https://www.qodo.ai/pricing/",
           "quote": "Qualified open source projects can apply to the Qodo for Open Source program for free access.",
-          "reviewed_on": "2026-11-23",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         }
@@ -10093,7 +10086,7 @@
       ],
       "model_access": {
         "deepseek-v4.1-flash-1214": {
-          "source": "https://x.com/WorkBuddy_AI/status/2132550219271479469",
+          "source": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FWorkBuddy_AI%2Fstatus%2F2132550219271479469",
           "until": "2026-12-31",
           "quote": "DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy, and FREE through the end of December!",
           "deadline_quote": "FREE through the end of December!"
@@ -10112,13 +10105,14 @@
       },
       "probe": {
         "type": "page-keywords",
-        "endpoint": "https://x.com/WorkBuddy_AI/status/2132550219271479469",
+        "endpoint": "https://www.workbuddy.ai/docs/ide/Account/Subscription",
         "keywords": [
-          "DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy"
+          "When a paid plan expires, your account moves to Free automatically, the 100 Credits are granted monthly as usual, and check-in Credits follow the Free rates."
         ],
         "free_marker": "",
         "require_zero_price": false,
-        "machinery_keywords": []
+        "machinery_keywords": [],
+        "model_name_source": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FWorkBuddy_AI%2Fstatus%2F2132550219271479469"
       },
       "first_seen": "2026-09-02",
       "last_verified": "2026-12-17",
@@ -11030,7 +11024,7 @@
           "label": "Free model promotions",
           "source": "https://raw.githubusercontent.com/cline/cline/main/apps/cli/src/utils/cline-pass-errors.ts",
           "quote": "You've reached today's free usage limit for this model.",
-          "reviewed_on": "2026-12-17",
+          "reviewed_on": "2026-12-24",
           "amount": null
         }
       ],
@@ -11039,15 +11033,11 @@
         {
           "family": "nemotron-3.5-super-vl-120b-a12b",
           "aa_model": "nemotron-3-5-super-vl"
-        },
-        {
-          "family": "nemotron-3.5-lightning"
         }
       ],
       "client_lane": {
         "model_ids": [
-          "cline-free/nemotron-3.5-super-vl",
-          "nvidia/nemotron-3.5-lightning-free"
+          "cline-free/nemotron-3.5-super-vl"
         ],
         "model_bindings": {
           "cline-free/nemotron-3.5-super-vl": {
@@ -11094,20 +11084,17 @@
       "search": {
         "name": "Cline",
         "models": [
-          "nemotron-3.5-super-vl-120b-a12b",
-          "nemotron-3.5-lightning"
+          "nemotron-3.5-super-vl-120b-a12b"
         ],
         "ids": [
-          "cline-free/nemotron-3.5-super-vl",
-          "nvidia/nemotron-3.5-lightning-free"
+          "cline-free/nemotron-3.5-super-vl"
         ],
         "what": "Existing Cline accounts can use rotating free models in the coding agent for VS Code, JetBrains, the terminal and Cline Desktop. New account registration is closed.",
         "limits": "Free model promotions: Daily usage allowance: amount not published per account per model\n\nChoose a model marked Free in the Cline provider. Promotions exclude the Cline API. You can no longer start Cloud tasks. Free usage may improve model performance and quality. When sign-in and the hosted providers shut down, the open-source apps will still work with local models or your own provider key.\n\nThe vendor announced a shutdown on 2027-01-15.",
         "why": "",
         "access": "",
         "modelAccess": {
-          "nemotron-3.5-super-vl-120b-a12b": "",
-          "nemotron-3.5-lightning": ""
+          "nemotron-3.5-super-vl-120b-a12b": ""
         },
         "section": {
           "id": "agent-cli"
@@ -11141,7 +11128,7 @@
           "label": "Allowed and effective text rates for default users",
           "source": "https://wiki.agnes-ai.com/en/docs/tokenplan",
           "quote": "adjusted dynamically based on platform capacity and service conditions",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-24",
           "amount": null
         }
       ],
@@ -11685,7 +11672,7 @@
           "condition_quote": "for 14 days from when you start the trial",
           "source": "https://zed.dev/docs/account/plans-and-pricing",
           "quote": "unlimited Edit Predictions for 14 days from when you start the trial",
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-24",
           "amount": null
         },
         {
@@ -11710,7 +11697,7 @@
           "condition_quote": "The plan is free for one year for verified university students. New applications are currently paused.",
           "source": "https://zed.dev/docs/account/plans-and-pricing",
           "quote": "The Zed Student Plan includes unlimited Edit Predictions",
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         }
@@ -12236,7 +12223,7 @@
           "source": "https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit",
           "quote": "$1 credit",
           "value_phrase": "$1 credit",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-24",
           "period": null
         },
         {
@@ -13426,7 +13413,7 @@
           "source": "https://impossibl.com/llms.txt",
           "quote": "an agent-created account has $0.05",
           "value_phrase": "an agent-created account has $0.05",
-          "reviewed_on": "2026-11-12",
+          "reviewed_on": "2026-12-24",
           "period": null
         },
         {
@@ -13534,7 +13521,7 @@
           "source": "https://thegrid.ai/terms-of-use",
           "quote": "All unused signup credits and bonuses expire 14 days after signup.",
           "period_quote": "signup credits",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-24",
           "amount": null
         },
         {
@@ -14291,7 +14278,7 @@
           "label": "New-user voucher",
           "source": "https://docs.novita.ai/guides/LLM-FAQ",
           "quote": "for trying out services of various types of models",
-          "reviewed_on": "2026-12-09",
+          "reviewed_on": "2026-12-24",
           "amount": null
         }
       ],
@@ -15074,7 +15061,7 @@
             "field": "Data.TargetPrefix",
             "suffix": "/dist/magicube/intro/intro_CN.md"
           },
-          "reviewed_on": "2026-11-26"
+          "reviewed_on": "2026-12-24"
         },
         {
           "amount": 50.0,
@@ -15092,7 +15079,7 @@
             "field": "Data.TargetPrefix",
             "suffix": "/dist/magicube/intro/intro_CN.md"
           },
-          "reviewed_on": "2026-11-26"
+          "reviewed_on": "2026-12-24"
         },
         {
           "unit": "credits",
@@ -15105,7 +15092,7 @@
             "field": "Data.TargetPrefix",
             "suffix": "/dist/magicube/intro/intro_CN.md"
           },
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         }
@@ -15381,19 +15368,34 @@
       ],
       "card_required": false,
       "offering": "A desktop coding agent with a no-cost Start Plan that new users can claim after signing in.",
-      "limits": "BigModel Start Plan: 3,000,000 tokens/day per account per model (First 5 days only); for `glm-5.4`\n\nBigModel Start Plan: 5,000,000 tokens/day per account per model (First 5 days only); for `glm-5.3-flash`\n\nUse the Start Plan in the official app. BigModel publishes separate daily model quotas. Global Z.ai also offers a Start Plan and shows the exact models and allowances after sign-in. Its former GLM-5.3 and GLM-5-Turbo trial allocations are unconfirmed. The app also supports separately funded coding plans and your own API keys.",
+      "limits": "Start Plan: 3,000,000 tokens/day per account per model (the trial lasts 5 days only); for `glm-5.4`\n\nStart Plan: 5,000,000 tokens/day per account per model (the trial lasts 5 days only); for `glm-5.3-flash`\n\nUse the Start Plan in the official app. Check the available models and remaining daily allowances in Model settings after signing in. Coding subscriptions and personal API keys are billed separately.",
       "quotas": [
         {
           "amount": 3000000.0,
           "unit": "tokens",
           "period": "day",
           "scope": "account-model",
-          "label": "BigModel Start Plan",
-          "condition": "First 5 days only",
+          "label": "Start Plan",
+          "condition": "the trial lasts 5 days only",
           "condition_quote": "the trial lasts 5 days only",
           "source": "https://zcode.z.ai/en/docs/configuration",
-          "quote": "GLM-5.4 3 million tokens / day",
-          "value_phrase": "3 million tokens / day",
+          "quote": "GLM-5.4",
+          "read": "table",
+          "table": {
+            "headers": [
+              "Model",
+              "Daily trial quota"
+            ],
+            "column": "Daily trial quota",
+            "rows": [
+              "GLM-5.4"
+            ],
+            "row_column": 0,
+            "where": {},
+            "cell_part": "3 million tokens / day",
+            "active_tab": "",
+            "active_class": ""
+          },
           "families": [
             "glm-5.4"
           ],
@@ -15404,12 +15406,27 @@
           "unit": "tokens",
           "period": "day",
           "scope": "account-model",
-          "label": "BigModel Start Plan",
-          "condition": "First 5 days only",
+          "label": "Start Plan",
+          "condition": "the trial lasts 5 days only",
           "condition_quote": "the trial lasts 5 days only",
           "source": "https://zcode.z.ai/en/docs/configuration",
-          "quote": "GLM-5.3-Flash 5 million tokens / day",
-          "value_phrase": "5 million tokens / day",
+          "quote": "GLM-5.3-Flash",
+          "read": "table",
+          "table": {
+            "headers": [
+              "Model",
+              "Daily trial quota"
+            ],
+            "column": "Daily trial quota",
+            "rows": [
+              "GLM-5.3-Flash"
+            ],
+            "row_column": 0,
+            "where": {},
+            "cell_part": "5 million tokens / day",
+            "active_tab": "",
+            "active_class": ""
+          },
           "families": [
             "glm-5.3-flash"
           ],
@@ -15425,14 +15442,6 @@
         {
           "family": "glm-5.3-flash",
           "aa_model": "glm-5-3-flash"
-        },
-        {
-          "family": "glm-5-turbo",
-          "aa_model": "glm-5-turbo"
-        },
-        {
-          "family": "glm-5.3",
-          "aa_model": "glm-5-3"
         }
       ],
       "data_use": {
@@ -15477,19 +15486,15 @@
         "name": "ZCode (Z.ai)",
         "models": [
           "glm-5.4",
-          "glm-5.3",
-          "glm-5-turbo",
           "glm-5.3-flash"
         ],
         "ids": [],
         "what": "A desktop coding agent with a no-cost Start Plan that new users can claim after signing in.",
-        "limits": "BigModel Start Plan: 3,000,000 tokens/day per account per model (First 5 days only); for `glm-5.4`\n\nBigModel Start Plan: 5,000,000 tokens/day per account per model (First 5 days only); for `glm-5.3-flash`\n\nUse the Start Plan in the official app. BigModel publishes separate daily model quotas. Global Z.ai also offers a Start Plan and shows the exact models and allowances after sign-in. Its former GLM-5.3 and GLM-5-Turbo trial allocations are unconfirmed. The app also supports separately funded coding plans and your own API keys.",
+        "limits": "Start Plan: 3,000,000 tokens/day per account per model (the trial lasts 5 days only); for `glm-5.4`\n\nStart Plan: 5,000,000 tokens/day per account per model (the trial lasts 5 days only); for `glm-5.3-flash`\n\nUse the Start Plan in the official app. Check the available models and remaining daily allowances in Model settings after signing in. Coding subscriptions and personal API keys are billed separately.",
         "why": "",
         "access": "",
         "modelAccess": {
           "glm-5.4": "",
-          "glm-5.3": "",
-          "glm-5-turbo": "",
           "glm-5.3-flash": ""
         },
         "section": {
@@ -15748,7 +15753,7 @@
           "label": "Basic-model fallback",
           "source": "https://docs.qoder.cn/product-overview/billing-description",
           "quote": "有限次数的补全",
-          "reviewed_on": "2026-12-04",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         }
@@ -15853,7 +15858,7 @@
           "label": "Personal Standard completion",
           "source": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a",
           "quote": "智能补全 免费",
-          "reviewed_on": "2026-11-12",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         }
@@ -15927,7 +15932,7 @@
           "condition_quote": "Lite 30 days Free claim, 1,000 slots/day",
           "source": "https://atomcode.atomgit.com/docs/en/login.html",
           "quote": "Quota is measured on a rolling 5-hour window",
-          "reviewed_on": "2026-11-12",
+          "reviewed_on": "2026-12-24",
           "amount": null
         }
       ],
@@ -16109,7 +16114,7 @@
           "label": "Trial rate limit",
           "source": "https://wallabytoken.com/terms",
           "quote": "may be restricted to specific models and lower rate limits",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         }
@@ -16666,7 +16671,7 @@
           "label": "Retained Auto allowance",
           "source": "https://iteracompute.com/free-tier-terms/",
           "quote": "You keep your tier's monthly Auto allowance if the total of your top-ups completed before the free promotion ended remains positive after refunds.",
-          "reviewed_on": "2026-11-26",
+          "reviewed_on": "2026-12-24",
           "amount": null
         }
       ],
@@ -16814,7 +16819,7 @@
           "condition_quote": "none on accounts with any completed top-up; 5 requests/min before the first top-up (model providers may still throttle at peak hours, and those 429s name the provider)",
           "source": "https://aiapi-pro.com/transparency.html",
           "quote": "unlimited free-model calls after the first top-up",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-24",
           "amount": null
         }
       ],
@@ -17291,7 +17296,7 @@
           "label": "Interactive CLI during alpha",
           "source": "https://docs.cubic.dev/ide/cli-review",
           "quote": "CLI usage is unlimited during alpha, subject to rate limits that ensure fair access.",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         }
@@ -17552,7 +17557,8 @@
         "https://llm.onerouter.pro/v1/models",
         "https://infron.ai/models/qwen/qwen3.8-27b:free",
         "https://infron.ai/models/qwen/qwen4-35b-a3b-uncensored:free",
-        "https://infron.ai/models/z-ai/glm-5.3-flash-abliterated:free"
+        "https://infron.ai/models/z-ai/glm-5.3-flash-abliterated:free",
+        "https://infron.ai/models/deepseek/deepseek-v4.1-flash-1017:free"
       ],
       "card_required": false,
       "access": {
@@ -17587,9 +17593,7 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "qwen/qwen3.8-27b:free",
           "qwen/qwen4-35b-a3b-uncensored:free",
-          "deepseek/deepseek-v4.1-flash-1017:free",
           "z-ai/glm-5.3-flash-abliterated:free"
         ],
         "free_since": [
@@ -17635,9 +17639,7 @@
           "qwen4-35b-a3b-uncensored"
         ],
         "ids": [
-          "qwen/qwen3.8-27b:free",
           "qwen/qwen4-35b-a3b-uncensored:free",
-          "deepseek/deepseek-v4.1-flash-1017:free",
           "z-ai/glm-5.3-flash-abliterated:free"
         ],
         "what": "OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance",
@@ -17660,9 +17662,7 @@
           "qwen4-35b-a3b-uncensored": "requires a balance of at least $5"
         },
         "ids": {
-          "qwen/qwen3.8-27b:free": "requires a balance of at least $5",
           "qwen/qwen4-35b-a3b-uncensored:free": "requires a balance of at least $5",
-          "deepseek/deepseek-v4.1-flash-1017:free": "requires a balance of at least $5",
           "z-ai/glm-5.3-flash-abliterated:free": "requires a balance of at least $5"
         }
       },
@@ -17704,7 +17704,7 @@
           "label": "Free rate limit",
           "source": "https://kiosapi.id/docs",
           "quote": "Rate limit free: 5 req/menit",
-          "reviewed_on": "2026-12-11"
+          "reviewed_on": "2026-12-24"
         }
       ],
       "free_part": "models",
@@ -17819,7 +17819,7 @@
           "label": "Free credits",
           "source": "https://1min.ai/free-credits",
           "quote": "1min.AI offers numerous ways for users to obtain free credits without making a purchase, and these credits never expire.",
-          "reviewed_on": "2026-11-16",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         },
@@ -17923,7 +17923,7 @@
           "quote": "Your first key comes with $0.50 of free credit, good for 7 days — enough to integrate and test.",
           "value_phrase": "$0.50 of free credit",
           "period_quote": "Trial keys (before the first top-up)",
-          "reviewed_on": "2026-11-16"
+          "reviewed_on": "2026-12-24"
         },
         {
           "amount": 60.0,
@@ -18031,7 +18031,7 @@
           "label": "Hobby AI reviews",
           "source": "https://graphite.com/pricing",
           "quote": "Limited AI Reviews",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         },
@@ -18041,7 +18041,7 @@
           "label": "Hobby chat",
           "source": "https://graphite.com/pricing",
           "quote": "Limited access to Graphite Chat",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         }
@@ -18122,7 +18122,7 @@
           "label": "Public repositories",
           "source": "https://www.sourcery.ai/pricing",
           "quote": "10,000 lines reviewed a month on public repos",
-          "reviewed_on": "2026-12-07"
+          "reviewed_on": "2026-12-24"
         }
       ],
       "free_part": "unnamed",
@@ -18198,7 +18198,7 @@
           "label": "Trial AI Review credits",
           "source": "https://deepsource.com/pricing",
           "quote": "up to $50 in bundled AI Review credits, no credit card required.",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-24",
           "amount": null
         }
       ],
@@ -18378,7 +18378,7 @@
           "label": "Free API allowance",
           "source": "https://docs.llm.kiwi/limits.md",
           "quote": "Free access does not mean unlimited capacity.",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         }
@@ -18547,7 +18547,7 @@
           "label": "Open-source AI Reviewer",
           "source": "https://www.codacy.com/pricing",
           "quote": "Free forever for open-source projects",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         }
@@ -19256,7 +19256,7 @@
           "source": "https://miapi.uk",
           "quote": "Free $0 100 queries / month 1 API key 60 req/min All endpoints Refills monthly",
           "value_phrase": "60 req/min",
-          "reviewed_on": "2026-11-17"
+          "reviewed_on": "2026-12-24"
         }
       ],
       "free_part": "sum",
@@ -20539,7 +20539,7 @@
           "scope": "account-model",
           "source": "https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html",
           "quote": "具有更高的响应速度,支持 免费使用",
-          "reviewed_on": "2026-11-19",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         }
@@ -20627,7 +20627,7 @@
           "state": "account-specific",
           "source": "https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh",
           "quote": "免费推理额度，不同模型分别计算，主账号下共享",
-          "reviewed_on": "2026-11-19",
+          "reviewed_on": "2026-12-24",
           "amount": null
         }
       ],
@@ -20815,12 +20815,12 @@
       "category": "aggregator",
       "url": "https://crowllm.com",
       "source_urls": [
-        "https://crowllm.com/models/minimax-m3.1-flash%3Afree",
         "https://crowllm.com/pricing",
         "https://crowllm.com/v1/models",
         "https://crowllm.com/docs/authentication",
         "https://crowllm.com/terms-of-service",
-        "https://crowllm.com/models/deepseek-v4-flash-0731%3Afree"
+        "https://crowllm.com/models/deepseek-v4-flash-0731%3Afree",
+        "https://crowllm.com/models/minimax-m2.7%3Afree"
       ],
       "card_required": false,
       "offering": "Free OpenAI-compatible Chat Completions with an account API key",
@@ -20833,10 +20833,7 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "minimax-m3.1-flash:free",
           "glm-4.6v-flash:free",
-          "jais-3-mova-36b-a4b:free",
-          "k2-horizon-375b-a23b:free",
           "laguna-xs-2.1:free",
           "nemotron-3-ultra-550b-a55b-uncensored:free",
           "nemotron-3-ultra-550b-a55b:free",
@@ -20851,7 +20848,8 @@
           "step-5-preview:free",
           "typhoon-v2.5-30b-a3b-instruct",
           "glm-5.3-flash:free",
-          "deepseek-v4-flash-0731:free"
+          "deepseek-v4-flash-0731:free",
+          "minimax-m2.7:free"
         ],
         "ignored_ids": [
           "crow-roleplay:free"
@@ -20886,10 +20884,7 @@
         "name": "CrowLLM (free models)",
         "models": [],
         "ids": [
-          "minimax-m3.1-flash:free",
           "glm-4.6v-flash:free",
-          "jais-3-mova-36b-a4b:free",
-          "k2-horizon-375b-a23b:free",
           "laguna-xs-2.1:free",
           "nemotron-3-ultra-550b-a55b-uncensored:free",
           "nemotron-3-ultra-550b-a55b:free",
@@ -20904,7 +20899,8 @@
           "step-5-preview:free",
           "typhoon-v2.5-30b-a3b-instruct",
           "glm-5.3-flash:free",
-          "deepseek-v4-flash-0731:free"
+          "deepseek-v4-flash-0731:free",
+          "minimax-m2.7:free"
         ],
         "what": "Free OpenAI-compatible Chat Completions with an account API key",
         "limits": "The Free account queues requests with a low request ceiling and no burst headroom. The free model cards specify no credit card and no trial timer. Other models in the same account group may be metered.",
@@ -20927,11 +20923,15 @@
       "url": "https://nandai.org/ai",
       "source_urls": [
         "https://nandai.org/pricing",
-        "https://nandai.org/offline/offline-local-llm-coding-chat-airplane-mode-mac"
+        "https://nandai.org/offline/offline-local-llm-coding-chat-airplane-mode-mac",
+        "https://nandai.org/download",
+        "https://nandai.org/opensource",
+        "https://nandai.org/models/destiny-analyst-long-context",
+        "https://nandai.org/models/destiny-pro-thinker-reasoning"
       ],
       "card_required": false,
       "offering": "Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.",
-      "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan; for `lfm2-8b-a1b`\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in. Sign in for free to use local specialist models. For local Qwen4 the hardware guide specifies \"24 GB–128 GB+ unlocks Qwen4-35B-A3B\". Web runs have separate allowances. The Mac app also offers a separate \"no-card 14-day trial\". The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
+      "limits": "Free plan: 1 task at once per service plan\n\nLocal inference: Unmetered usage per service plan\n\nUse the direct Mac download on Apple Silicon with macOS 15 or later. Destiny Swift runs without signing in. Check memory requirements before downloading larger models. Web runs have separate allowances. The Mac app also offers a separate \"14-day trial with no credit card required\". The Swift license allows \"Royalty-free commercial use below $10M USD combined annual revenue\".",
       "quotas": [
         {
           "amount": 1.0,
@@ -20943,16 +20943,13 @@
           "quote": "1 concurrent task"
         },
         {
-          "unit": "messages",
+          "unit": "usage",
           "scope": "plan",
           "state": "unmetered",
-          "label": "Local chat",
+          "label": "Local inference",
           "source": "https://nandai.org/ai",
-          "quote": "Unlimited local Destiny Swift chat without login",
-          "families": [
-            "lfm2-8b-a1b"
-          ],
-          "reviewed_on": "2026-12-21",
+          "quote": "unlimited local Apple Silicon inference",
+          "reviewed_on": "2026-12-24",
           "amount": null,
           "period": null
         }
@@ -20960,19 +20957,18 @@
       "free_part": "models",
       "models": [
         {
-          "family": "inkling-2-mini",
-          "aa_model": "inkling-2-mini"
-        },
-        {
           "family": "lfm2-8b-a1b"
-        },
-        {
-          "family": "qwen3.8-27b",
-          "aa_auto": false
         },
         {
           "family": "qwen4-35b-a3b",
           "aa_auto": false
+        }
+      ],
+      "newcomers": [
+        {
+          "family": "muse-glimmer-1.5",
+          "on": "2026-12-24",
+          "source": "https://nandai.org/models"
         }
       ],
       "border": {
@@ -20985,14 +20981,15 @@
       },
       "probe": {
         "type": "page-keywords",
-        "endpoint": "https://nandai.org/ai",
+        "endpoint": "https://nandai.org/terms",
         "keywords": [
-          "Free ($0 Starter) runs",
-          "Signing in with a free Destiny account unlocks Qwen4-35B-A3B"
+          "Free ($0) tier grants single-user access",
+          "all local models at full per-model context"
         ],
         "free_marker": "",
         "require_zero_price": false,
-        "machinery_keywords": []
+        "machinery_keywords": [],
+        "model_name_source": "https://nandai.org/models"
       },
       "first_seen": "2026-11-30",
       "last_verified": "2026-12-23",
@@ -21005,19 +21002,15 @@
         "name": "Destiny",
         "models": [
           "lfm2-8b-a1b",
-          "inkling-2-mini",
-          "qwen3.8-27b",
           "qwen4-35b-a3b"
         ],
         "ids": [],
         "what": "Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.",
-        "limits": "Free plan: 1 task at once per service plan\n\nLocal chat: Unmetered messages per service plan; for `lfm2-8b-a1b`\n\nRequires Apple Silicon and macOS 15.0 or later. The starter model works without sign-in. Sign in for free to use local specialist models. For local Qwen4 the hardware guide specifies \"24 GB–128 GB+ unlocks Qwen4-35B-A3B\". Web runs have separate allowances. The Mac app also offers a separate \"no-card 14-day trial\". The starter model's license permits \"royalty-free commercial use strictly below $10,000,000 USD combined annual revenue\".",
+        "limits": "Free plan: 1 task at once per service plan\n\nLocal inference: Unmetered usage per service plan\n\nUse the direct Mac download on Apple Silicon with macOS 15 or later. Destiny Swift runs without signing in. Check memory requirements before downloading larger models. Web runs have separate allowances. The Mac app also offers a separate \"14-day trial with no credit card required\". The Swift license allows \"Royalty-free commercial use below $10M USD combined annual revenue\".",
         "why": "",
         "access": "",
         "modelAccess": {
           "lfm2-8b-a1b": "",
-          "inkling-2-mini": "",
-          "qwen3.8-27b": "",
           "qwen4-35b-a3b": ""
         },
         "section": {
@@ -21149,7 +21142,7 @@
           "state": "account-specific",
           "source": "https://raon.krafton.ai/en/docs/rate-limits",
           "quote": "Your current limits are on the console's Capacity page.",
-          "reviewed_on": "2026-12-14",
+          "reviewed_on": "2026-12-24",
           "amount": null
         }
       ],
@@ -21921,11 +21914,6 @@
           "aa_auto": false
         },
         {
-          "family": "glm-5.4",
-          "table_name": "GLM 5.4",
-          "aa_auto": false
-        },
-        {
           "family": "gpt-6-luna",
           "table_name": "GPT-6 Luna",
           "aa_auto": false
@@ -22018,7 +22006,6 @@
           "gpt-6.2-sol",
           "claude-haiku-5.5",
           "kimi-k3.1-pro",
-          "glm-5.4",
           "glm-5.3-flash",
           "minimax-m3.1-flash",
           "inkling-2-small",
@@ -22035,7 +22022,6 @@
           "gpt-6.2-sol": "",
           "claude-haiku-5.5": "",
           "kimi-k3.1-pro": "",
-          "glm-5.4": "",
           "glm-5.3-flash": "",
           "minimax-m3.1-flash": "",
           "inkling-2-small": "",
@@ -22258,7 +22244,7 @@
           "condition_quote": "when your daily allowance refills (in Eastern Time)",
           "source": "https://freepi.ai/docs/models-and-limits",
           "quote": "Each account gets a free allowance every day.",
-          "reviewed_on": "2026-12-14",
+          "reviewed_on": "2026-12-24",
           "amount": null
         },
         {
@@ -22874,6 +22860,132 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/"
+    },
+    {
+      "id": "nexroute",
+      "name": "NexRoute",
+      "category": "trial",
+      "url": "https://nexroute.run/",
+      "source_urls": [
+        "https://nexroute.run/register",
+        "https://nexroute.run/docs",
+        "https://nexroute.run/terms",
+        "https://nexroute.run/privacy",
+        "https://nexroute.run/api/public/config",
+        "https://nexroute.run/v1/models"
+      ],
+      "card_required": false,
+      "offering": "One-time API credit for linking Telegram after email registration.",
+      "limits": "Telegram bonus: $0.3 once per account (Once per Telegram account)\n\nTrial: 3 requests/second per key\n\nRegistration alone adds no credit. Check your dashboard balance before sending a request. The service limits signups from the same IP address. Calls spend the balance at each model’s listed rate. The gateway records usage metadata and sends prompts to the selected provider, whose retention policy may differ.",
+      "quotas": [
+        {
+          "amount": 0.3,
+          "unit": "USD",
+          "period": "one-time",
+          "scope": "account",
+          "label": "Telegram bonus",
+          "condition": "Once per Telegram account",
+          "condition_quote": "one per Telegram account",
+          "source": "https://nexroute.run/",
+          "quote": "No balance is credited at sign-up: link Telegram in your dashboard, and $0.30 will land in your balance — one per Telegram account.",
+          "value_phrase": "No balance is credited at sign-up: link Telegram in your dashboard, and $0.30 will land in your balance — one per Telegram account."
+        },
+        {
+          "amount": 3.0,
+          "unit": "requests",
+          "period": "second",
+          "scope": "key",
+          "label": "Trial",
+          "source": "https://nexroute.run/",
+          "quote": "Without a top-up (Trial) 3 RPS"
+        }
+      ],
+      "free_part": "sum",
+      "models": [],
+      "api": {
+        "base_url": "https://nexroute.run/v1",
+        "key_url": "https://nexroute.run/register",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "glm-4.7-flash",
+          "gemma-sea-lion-v4-27b-it",
+          "granite-4.0-h-micro",
+          "llama-3.3-70b-instruct-fp8-fast",
+          "phonellm-mini-alpha-2",
+          "gemma-4-26b-a4b-it",
+          "gpt-oss-120b",
+          "gpt-oss-20b",
+          "qwen2.5-coder-32b-instruct",
+          "qwen3.8-27b",
+          "llama-4-scout-17b-16e-instruct",
+          "moondream3.1-9b-a2b"
+        ],
+        "note": "Create an API key in the dashboard and use it with Chat Completions."
+      },
+      "data_use": {
+        "trains": "unknown",
+        "quote": "The Service does not use request content to train models and does not pass it to anyone except the provider the request is addressed to.",
+        "url": "https://nexroute.run/privacy"
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-24",
+        "source": "https://nexroute.run/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://nexroute.run/",
+        "keywords": [
+          "No balance is credited at sign-up: link Telegram in your dashboard, and $0.30 will land in your balance — one per Telegram account.",
+          "Without a top-up (Trial) 3 RPS",
+          "No cards and no subscriptions"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "catalog": "https://nexroute.run/v1/models",
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-24",
+      "last_verified": "2026-12-24",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 116,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "NexRoute",
+        "models": [],
+        "ids": [
+          "glm-4.7-flash",
+          "gemma-sea-lion-v4-27b-it",
+          "granite-4.0-h-micro",
+          "llama-3.3-70b-instruct-fp8-fast",
+          "phonellm-mini-alpha-2",
+          "gemma-4-26b-a4b-it",
+          "gpt-oss-120b",
+          "gpt-oss-20b",
+          "qwen2.5-coder-32b-instruct",
+          "qwen3.8-27b",
+          "llama-4-scout-17b-16e-instruct",
+          "moondream3.1-9b-a2b"
+        ],
+        "what": "One-time API credit for linking Telegram after email registration.",
+        "limits": "Telegram bonus: $0.3 once per account (Once per Telegram account)\n\nTrial: 3 requests/second per key\n\nRegistration alone adds no credit. Check your dashboard balance before sending a request. The service limits signups from the same IP address. Calls spend the balance at each model’s listed rate. The gateway records usage metadata and sends prompts to the selected provider, whose retention policy may differ.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "trial"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/nexroute/"
     }
   ],
   "countries": [
@@ -23959,6 +24071,7 @@
       "abliterator-ai",
       "oaklm",
       "uncensoredlabs",
+      "nexroute",
       "iflytek-spark",
       "together-ai"
     ],
@@ -24040,6 +24153,7 @@
       "abliterator-ai",
       "oaklm",
       "uncensoredlabs",
+      "nexroute",
       "iflytek-spark",
       "together-ai"
     ],
@@ -24149,6 +24263,7 @@
       "abliterator-ai",
       "oaklm",
       "uncensoredlabs",
+      "nexroute",
       "iflytek-spark",
       "together-ai"
     ]
@@ -24175,7 +24290,6 @@
       "family": "glm-5.4",
       "rows": [
         "aihubmix",
-        "thegitai",
         "zcode"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/"
@@ -24213,8 +24327,7 @@
       "family": "inkling-2-mini",
       "rows": [
         "nvidia-nim",
-        "llmtr",
-        "destiny"
+        "llmtr"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-mini/"
     },
@@ -24603,8 +24716,7 @@
     {
       "family": "glm-5-turbo",
       "rows": [
-        "aihubmix",
-        "zcode"
+        "aihubmix"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5-turbo/"
     },
@@ -24629,7 +24741,6 @@
       "family": "glm-5.3",
       "rows": [
         "aihubmix",
-        "zcode",
         "alibaba-model-studio"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3/"
@@ -24692,7 +24803,6 @@
     {
       "family": "hy4-flash",
       "rows": [
-        "opencode",
         "amd-token-factory",
         "beatapi"
       ],
@@ -24891,7 +25001,6 @@
         "requesty",
         "nvidia-nim",
         "freebuff",
-        "cline",
         "aihubmix",
         "vercel-ai-gateway",
         "bazaarlink"
@@ -25089,7 +25198,6 @@
         "alibaba-model-studio",
         "regolo",
         "amd-token-factory",
-        "destiny",
         "ovh-ai-endpoints",
         "anyapi"
       ],
@@ -25180,12 +25288,6 @@
         "nvidia-nim"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/step-5-preview-600b-a27b/"
-    },
-    {
-      "family": "subq-savant-1.4",
-      "rows": [
-        "opencode"
-      ]
     },
     {
       "family": "swe-1.6",

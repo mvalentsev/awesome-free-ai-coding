@@ -534,6 +534,11 @@ class Probe(BaseModel):
     def model_inventory_source(self) -> str | None:
         return self.model_plan.source if self.model_plan else self.model_name_source
 
+    @property
+    def prose_model_source(self) -> str:
+        """A dedicated model page can carry promotions alongside a separate plan."""
+        return self.model_name_source or self.endpoint
+
     @field_validator("model_name_source", mode="before")
     @classmethod
     def _named_in_catalog(cls, value, info: ValidationInfo):
@@ -2135,8 +2140,8 @@ class Entry(BaseModel):
         for family, access in self.model_access.items():
             if _id_squash(family) not in _id_squash(access.quote):
                 raise ValueError("the prose access quote must identify its exact family")
-            if family in active and (self.probe.follow or access.source != self.probe.endpoint):
-                raise ValueError("active prose model conditions use the directly probed page")
+            if family in active and (self.probe.follow or access.source != self.probe.prose_model_source):
+                raise ValueError("active prose model conditions use the probed model page")
             if family in expired and not access.until:
                 raise ValueError("an expired prose model needs its recorded deadline")
         return self
@@ -2241,7 +2246,7 @@ class Entry(BaseModel):
         if not inherited or "probe" not in data:
             return data
         probe = Probe.model_validate(data["probe"])
-        bound = {family: {**condition, "source": probe.endpoint} for family, condition in inherited.items()}
+        bound = {family: {**condition, "source": probe.prose_model_source} for family, condition in inherited.items()}
         return {**data, "probe": probe, "model_access": access | bound}
 
     @classmethod
@@ -3324,7 +3329,7 @@ def _row_payload(e: Entry) -> dict:
     if e.probe.catalog and e.probe.model_name_source == e.probe.catalog:
         row["probe"]["model_name_source"] = "catalog"
     for family, condition in e.model_access.items():
-        if family not in e.expired_models and condition.source == e.probe.endpoint:
+        if family not in e.expired_models and condition.source == e.probe.prose_model_source:
             del row["model_access"][family]["source"]
     if e.api and e.api.model_limits:
         limits = row["api"]["model_limits"]
@@ -3505,6 +3510,11 @@ def _link_evidence(row: dict) -> None:
         for field in ("quote", "condition_quote", "period_quote", "reset"):
             if (phrase := quota.get(field)) and not isinstance(phrase, _EvidenceText):
                 key = (scope, phrase)
+                # A verbatim plan condition shared by one table column can
+                # apply to several models. Their individual caps stay separate.
+                if (table and field == "condition_quote" and phrase == quota.get("condition")
+                        and not quota.get("follow")):
+                    key = (table["headers"].anchor, table["column"], quota.get("label"), phrase)
                 if key not in fragments:
                     fragments[key] = _EvidenceText(phrase, f"{row['id']}-quota-{number}-{field}")
                 quota[field] = fragments[key]
@@ -3514,6 +3524,9 @@ def _link_evidence(row: dict) -> None:
     # An omitted page source inherits the direct probe URL in _row_payload.
     if probe.get("type") == ProbeType.PAGE_KEYWORDS and not probe.get("follow"):
         provider_page = (None, (), ())
+        if (plan := row.get("remaining_free")) and plan["source"] == probe.get("endpoint"):
+            anchor = _EvidenceText(plan["quote"], f"{row['id']}-remaining-free")
+            plan["quote"] = fragments.setdefault((provider_page, anchor), anchor)
         for i, keyword in enumerate(probe.get("keywords", [])):
             if match := fragments.get((provider_page, keyword)):
                 probe["keywords"][i] = match

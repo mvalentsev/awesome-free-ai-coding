@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'hy4-flash free: 3 providers, limits and ids, provider probes 2026-12-24'
-description: hy4-flash is served free by opencode, AMD Radeon Cloud Token Factory and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'hy4-flash free: 2 providers, limits and ids, provider probes 2026-12-24'
+description: hy4-flash is served free by AMD Radeon Cloud Token Factory and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/hy4-flash/
 last_modified_at: 2026-12-24
 crumb: hy4-flash
@@ -11,30 +11,11 @@ crumb: hy4-flash
 
 # Where hy4-flash is free
 
-**3 rows on the list serve `hy4-flash` free:** opencode, AMD Radeon Cloud Token Factory and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
+**2 rows on the list serve `hy4-flash` free:** AMD Radeon Cloud Token Factory and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## Who serves it free
-
-### [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)
-
-🤖 Coding agents & CLIs · no card · last probe 2026-12-24 · listed since 2026-12-01
-
-Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Free model usage: Usage allowance: amount not published (period not published); scope not published
-
-Use `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA offers are trial-only and exclude personal or confidential data. Flint 1.1 Free allows data use for model improvement. Muse Ember 1.1 Free excludes training and is limited to certain regions. Both retain data for 30 days. SubQ Savant 1.4 Free has its own daily request limit, excludes training and allows abuse review. Hy4 flash Free and DeepSeek Flash Free state zero retention and no training.
-
-</details>
-
-- No API endpoint to paste: this row is a tool you install or sign in to.
-- In opencode's own model list: `Hy4 flash Free`
-- What you send may be used to train or improve models ([the vendor's words](https://opencode.ai/v2/docs/console/models/)).
 
 ### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
 
@@ -81,6 +62,10 @@ Free calls are counted separately from paid rate limits, but can also be refused
 - Base URL: `https://api.beatapi.io/v1`
 - Key: `BEATAPI_API_KEY` — get one at <https://beatapi.io/dashboard/apikeys>
 - Callable ids: `hy4-flash-free`
+
+## Rows that listed it before
+
+- [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) — listed 2026-12-01 to 2026-12-24
 
 ---
 

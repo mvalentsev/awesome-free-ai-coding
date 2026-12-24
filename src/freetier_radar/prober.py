@@ -184,10 +184,9 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
             models_page, problem = await read_source(model_source)
             if models_page is None and entry.probe.model_name_source:
                 column = f"model inventory: model source could not be checked: {problem}"
-        unevidenced = unevidenced_families(models_page, entry) if models_page is not None else []
+        unevidenced, inventory = model_inventory_findings(models_page, entry, today, resp)
         if unevidenced:
             column = "listed families the page does not name: " + ", ".join(unevidenced)
-        inventory = model_table_findings(models_page, entry, today, offer_response=resp)
 
         def verdict(status: ProbeStatus, note: str = "") -> ProbeResult:
             if inventory:
@@ -2238,16 +2237,26 @@ def free_table_models(resp: httpx.Response, entry: Entry) -> list[str] | None:
     return None
 
 
-def model_table_findings(resp: httpx.Response | None, entry: Entry, today: date, *,
-                         offer_response: httpx.Response | None = None) -> list[str]:
-    """Account for every eligible row without promoting a waiting family."""
-    from .quotas import review_due
+def model_inventory_findings(resp: httpx.Response | None, entry: Entry, today: date,
+                             offer: httpx.Response) -> tuple[list[str], list[str]]:
+    """Check listed and waiting families against the same eligible rows."""
     from .quotes import prose_model_access_changes
-    offer = offer_response if offer_response is not None else resp
-    notes = prose_model_access_changes(entry, {entry.probe.endpoint: offer.text} if offer is not None else {})
+    bodies = {entry.probe.endpoint: offer.text}
+    if resp is not None and entry.probe.model_name_source:
+        bodies[entry.probe.model_name_source] = resp.text
+    notes = prose_model_access_changes(entry, bodies)
     if resp is None:
-        return notes + ["model table: current plan source could not be read"]
+        return [], notes + ["model table: current plan source could not be read"]
     free = free_table_models(resp, entry)
+    missing = _missing_families(resp, entry, free)
+    notes.extend(_inventory_notes(resp, entry, today, free))
+    return missing, notes
+
+
+def _inventory_notes(resp: httpx.Response, entry: Entry, today: date,
+                     free: list[str] | None) -> list[str]:
+    from .quotas import review_due
+    notes = []
     if free is None:
         if (entry.probe.type is ProbeType.PAGE_KEYWORDS and entry.page_catalog is None
                 and entry.newcomers):
@@ -2319,15 +2328,24 @@ def unevidenced_families(resp: httpx.Response, entry: Entry) -> list[str]:
     trustworthy — which the scout's FIX_PROMPT repairs; a catalog row is held
     to the same line (see probe_entry).
     """
+    return _missing_families(resp, entry, free_table_models(resp, entry))
+
+
+def _missing_families(resp: httpx.Response, entry: Entry, free: list[str] | None) -> list[str]:
     if entry.probe.type is not ProbeType.PAGE_KEYWORDS:
         return []
-    free = free_table_models(resp, entry)
+    candidates = [*entry.models, *entry.newcomers]
     if free is not None:
-        return [m.family for m in entry.models
-                if not any((_squash(m.table_name) == _squash(name) if m.table_name else
-                            names_family(m.family, _squash(name), _squash)) for name in free)]
+        # Explicit row labels take precedence over partial family matches.
+        labels = {_squash(m.table_name): m.family for m in candidates if m.table_name}
+        families = [m.family for m in candidates if not m.table_name]
+        seen = set()
+        for name in map(_squash, free):
+            matched = (f for f in families if names_family(f, name, _squash))
+            seen.add(labels.get(name) or max(matched, key=lambda f: len(_squash(f)), default=None))
+        return [m.family for m in entry.models if m.family not in seen]
     rendered = _rendered(resp.text)
-    squashed, text = _squash(rendered), rendered.lower()
+    text = TAG.sub(" ", rendered).lower()
     machinery = " ".join(k for k in entry.probe.machinery_keywords
                          if _squash(k) in _squash(_COMMENT.sub("", resp.text)))
     # Client-only prose offers bind each ID to its own identity and allowance
@@ -2345,11 +2363,28 @@ def unevidenced_families(resp: httpx.Response, entry: Entry) -> list[str]:
                      if m.model and m.listed and not m.expired and not m.in_picker)
     labels = {model.model.family: model.name for model in entry.page_catalog.models
               if model.model and model.listed and not model.expired} if entry.page_catalog else {}
-    return [m.family for m in entry.models
-            if not names_family(m.family, squashed, _squash) and not _named_in_parts(m.family, text)
-            and m.family not in bound
-            and not names_family(m.family, _squash(machinery), _squash)
-            and not (m.family in labels and names_family(labels[m.family], squashed, _squash))]
+    # A longer sibling can be the only occurrence of the shorter name.
+    # Keep the original word order for split names and other occurrences.
+    spellings = {m.family: _squash(m.family) for m in candidates}
+    squashed, extra = _squash(text), _squash(machinery)
+
+    def evidenced(family: str) -> bool:
+        if family in bound:
+            return True
+        short = spellings[family]
+        longer = [name for name, key in spellings.items() if short != key and short in key]
+        visible, compact, hidden = text, squashed, extra
+        if longer:
+            variants = [r"[\s_-]*".join(map(re.escape, name.split("-")))
+                        for name in sorted(longer, key=len, reverse=True)]
+            pattern = re.compile("|".join(variants), re.I)
+            visible = pattern.sub("\n/", text)
+            compact, hidden = _squash(visible), _squash(pattern.sub("/", machinery))
+        return (names_family(family, compact, _squash) or _named_in_parts(family, visible)
+                or names_family(family, hidden, _squash)
+                or family in labels and names_family(labels[family], compact, _squash))
+
+    return [m.family for m in entry.models if not evidenced(m.family)]
 
 
 def family_named(resp: httpx.Response, entry: Entry, family: str) -> bool | None:
@@ -2362,13 +2397,15 @@ def family_named(resp: httpx.Response, entry: Entry, family: str) -> bool | None
     newer generation this vendor does not serve cannot supersede one it does."""
     if any(model.family == family and model.router for model in entry.models):
         return None  # The owning catalog alone cannot verify an upstream member.
-    asked = entry.model_copy(update={"models": [ModelFamily(family=family)]})
     if entry.probe.type is ProbeType.API_MODELS:
+        asked = entry.model_copy(update={"models": [ModelFamily(family=family)]})
         items = _catalog_items(resp, entry.probe.lane)
         if items is None or not any(_model_id(m) for m in items):
             return None
         return _check_api_models(resp, asked, check_routers=False) is None
-    return not unevidenced_families(resp, asked)
+    if not any(m.family == family for m in entry.models):
+        entry = entry.model_copy(update={"models": [*entry.models, ModelFamily(family=family)]})
+    return family not in unevidenced_families(resp, entry)
 
 
 def _matches_catalog_requirement(actual: object, expected: str | bool | dict[str, str | bool]) -> bool:

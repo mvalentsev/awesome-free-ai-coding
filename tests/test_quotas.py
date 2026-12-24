@@ -973,16 +973,19 @@ def test_table_edits_follow_the_same_source_and_column(tmp_path):
 
     def quota(column, source):
         return {**QUOTA, 'source': source, 'quote': 'Free requests per hour', 'read': 'table',
+                'condition': 'Trial only', 'condition_quote': 'Trial only',
                 'table': {'headers': ['Tier', 'Hourly', 'Daily'], 'column': column,
                           'rows': ['Below 10'], 'where': {'Tier': 'Below 10'}}}
 
     first = BASE['probe']['endpoint']
     entry = Entry.model_validate({**BASE, 'quotas': [
-        quota('Hourly', first), quota('Daily', first), quota('Hourly', QUOTA['source'])]})
+        quota('Hourly', first), quota('Daily', first), quota('Hourly', QUOTA['source']),
+        quota('Hourly', first)]})
     path = tmp_path / 'registry.yaml'
     save_registry(path, [entry])
     assert load_registry(path) == [entry]
     text = path.read_text().replace('Hourly', 'Per hour', 1).replace('Tier', 'Plan', 1)
+    assert text.count('Trial only') == 3
     path.write_text(text.replace('Below 10', 'Below 20', 1))
     edited, = load_registry(path)
     assert edited.quotas[0].table.column == 'Per hour'

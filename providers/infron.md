@@ -39,7 +39,7 @@ What you send may be used to train or improve models unless you turn that off. I
 
 - Base URL: `https://llm.onerouter.pro/v1`
 - Key: `INFRON_API_KEY` — get one at <https://infron.ai/dashboard/apiKeys>
-- Callable ids: `qwen/qwen4-35b-a3b-uncensored:free`, `deepseek/deepseek-v4.1-flash-1017:free`, `qwen/qwen3.8-27b:free`, `z-ai/glm-5.3-flash-abliterated:free`
+- Callable ids: `qwen/qwen4-35b-a3b-uncensored:free`, `z-ai/glm-5.3-flash-abliterated:free`
 - Note: Use a key belonging to the team whose balance and allowance you intend to use. Select the exact `:free` ID.
 
 Try it from your terminal with your key in `INFRON_API_KEY` — it goes from your machine to the vendor and nowhere else:
@@ -48,7 +48,7 @@ Try it from your terminal with your key in `INFRON_API_KEY` — it goes from you
 curl -s https://llm.onerouter.pro/v1/chat/completions \
   -H "Authorization: Bearer $INFRON_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model":"qwen/qwen3.8-27b:free","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+  -d '{"model":"qwen/qwen4-35b-a3b-uncensored:free","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
 ```
 
 ## Evidence
@@ -64,6 +64,7 @@ curl -s https://llm.onerouter.pro/v1/chat/completions \
 - Source: <https://infron.ai/models/qwen/qwen3.8-27b:free>
 - Source: <https://infron.ai/models/qwen/qwen4-35b-a3b-uncensored:free>
 - Source: <https://infron.ai/models/z-ai/glm-5.3-flash-abliterated:free>
+- Source: <https://infron.ai/models/deepseek/deepseek-v4.1-flash-1017:free>
 
 ## History
 

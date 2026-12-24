@@ -336,7 +336,7 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
     quotes, catalogs, quotas, model_checks, recovery_checks = [], [], [], [], []
     for entry in entries:
         from .prober import (MissingOfferAction, border_changes, check_content, join_free_list, stale_ids,
-                             unevidenced_families, model_table_findings)
+                             model_inventory_findings)
         from .models import ArchiveRule, ProbeType, archive_rule
         def response(url):
             body = raw_bodies.get(url)
@@ -379,9 +379,10 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
                 models_page = response(model_source) if model_source else current
                 if models_page is None and entry.probe.model_name_source:
                     findings.append('model inventory: model source could not be checked')
-                if models_page is not None and (missing := unevidenced_families(models_page, entry)):
+                missing, inventory = model_inventory_findings(models_page, entry, today, current)
+                if missing:
                     findings.append('listed families not evidenced: ' + ', '.join(missing))
-                findings.extend(model_table_findings(models_page, entry, today, offer_response=current))
+                findings.extend(inventory)
                 catalog = current if entry.probe.type is ProbeType.API_MODELS else response(entry.probe.catalog) if entry.probe.catalog else None
                 if entry.probe.catalog and catalog is None:
                     findings.append('current model catalog unreadable')

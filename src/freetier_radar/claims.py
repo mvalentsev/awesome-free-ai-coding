@@ -739,8 +739,8 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r'`remaining_free` records a separately continuing mode with its `(source)`, `(quote)`,\s+`(free_part)` \(`sum` or `unnamed`\) and optional payment `(access)`',
           lambda root: tuple(RemainingFree.model_fields),
           "models.RemainingFree and expire_entries; HTTP current/changed/unreadable offer controls and exact payment-preserving expiry in tests/test_remaining_free.py"),
-    Claim("CONTRIBUTING.md", r'Active prose conditions inherit their `(source)` from `(probe.endpoint)`\. Expired\s+conditions retain the historical source',
-          lambda _: tuple(name for name, cls in (("source", ProseModelAccess), ("probe.endpoint", Probe))
+    Claim("CONTRIBUTING.md", r'Active prose conditions inherit their `(source)` from `(probe.model_name_source)`\s+when set, otherwise from `(probe.endpoint)`\. Expired\s+conditions retain the historical source',
+          lambda _: tuple(name for name, cls in (("source", ProseModelAccess), ("probe.model_name_source", Probe), ("probe.endpoint", Probe))
                           if name.rsplit('.', 1)[-1] in cls.model_fields),
           "Entry._inherited_prose_model_sources and _row_payload; active and expired round-trip in tests/test_prose_promotions.py"),
     Claim("CONTRIBUTING.md", r'After a partial prose expiry, the\s+probe reads `(remaining_free)` for the offer and the model page for inventory',
@@ -767,10 +767,10 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           "models.ModelTableExclusion and HTTP inventory/exclusion controls in tests/test_model_table_inventory.py"),
     Claim("CONTRIBUTING.md", r'exclusion\s+needs another manual review after (\d+) days',
           lambda root: (str(UNKNOWN_RECHECK_DAYS),),
-          "prober.model_table_findings; dated source and exclusion controls in tests/test_model_table_inventory.py", generated=True),
+          "prober.model_inventory_findings; dated source and exclusion controls in tests/test_model_table_inventory.py", generated=True),
     Claim("CONTRIBUTING.md", r'On a newcomer, `(table_name)` binds',
           lambda root: tuple(k for k in Newcomer.model_fields if k == 'table_name'),
-          "models.Newcomer; exact eligible row-label check in prober.model_table_findings"),
+          "models.Newcomer; exact eligible row-label check in prober.model_inventory_findings"),
     Claim("CONTRIBUTING.md", r'share one `(on)` and `(source)` with a `models` list',
           lambda root: tuple(k for k in Newcomer.model_fields if k in ('on', 'source')),
           "models.Entry and the registry writer; provenance round trip in tests/test_model_table_inventory.py"),

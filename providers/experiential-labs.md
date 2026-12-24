@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Experiential Labs free tier: limits, free models, verified 2026-12-23'
-description: Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits. Pricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free core pool. The DeepSeek Flash Latest card names 1214. Check the version and…
+description: Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits. Pricing lists GPT-6 Luna, DeepSeek Flash Latest 1214 and Clef in the Free core pool. Clef uses a decision API. Verification can be a temporary hold or a…
 permalink: /providers/experiential-labs/
 last_modified_at: 2026-12-24
 crumb: Experiential Labs
@@ -27,7 +27,7 @@ Free core models: 10 requests/minute; 250,000 input tokens/minute per organizati
 
 Free core models: 1,000,000 tokens/day per service plan. Daily windows reset at 00:00 UTC
 
-Pricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free core pool. The DeepSeek Flash Latest card names 1214. Check the version and allowance before use. Clef uses a decision API. Verification can be a temporary hold or a charge credited to your balance. A settled purchase also verifies the organization. Free prompt and response storage cannot be disabled.
+Pricing lists GPT-6 Luna, DeepSeek Flash Latest 1214 and Clef in the Free core pool. Clef uses a decision API. Verification can be a temporary hold or a charge credited to your balance. A settled purchase also verifies the organization. Free prompt and response storage cannot be disabled.
 
 ## Where it is offered
 
@@ -49,7 +49,7 @@ curl -s https://api.experientiallabs.ai/v1/models \
 
 ## Evidence
 
-- Probe: the page at <https://www.experientiallabs.ai/pricing>, anchored on `tokens/day shared across GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef`
+- Probe: the page at <https://www.experientiallabs.ai/pricing>, anchored on `tokens/day shared across GPT-6 Luna, DeepSeek Flash Latest 1214 and Clef`
 - Source: <https://www.experientiallabs.ai/pricing>
 - Source: <https://www.experientiallabs.ai/>
 - Source: <https://platform.experientiallabs.ai/models>

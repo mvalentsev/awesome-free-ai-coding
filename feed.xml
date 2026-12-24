@@ -5,8 +5,50 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-24T12:40:29Z</updated>
+  <updated>2026-12-24T18:07:39Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/cline/20261224T180739Z</id>
+    <title>Free models changed: Cline</title>
+    <link rel="alternate" href="https://cline.bot"/>
+    <updated>2026-12-24T18:07:39Z</updated>
+    <summary type="text">dropped nemotron-3.5-lightning · free models: nemotron-3.5-super-vl-120b-a12b</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/destiny/20261224T180739Z</id>
+    <title>Free models changed: Destiny</title>
+    <link rel="alternate" href="https://nandai.org/ai"/>
+    <updated>2026-12-24T18:07:39Z</updated>
+    <summary type="text">dropped inkling-2-mini, qwen3.8-27b · free models: lfm2-8b-a1b, qwen4-35b-a3b</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/nexroute/20261224T180739Z</id>
+    <title>Added: NexRoute</title>
+    <link rel="alternate" href="https://nexroute.run/"/>
+    <updated>2026-12-24T18:07:39Z</updated>
+    <summary type="text">One-time API credit for linking Telegram after email registration.</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/opencode/20261224T180739Z</id>
+    <title>Free models changed: opencode</title>
+    <link rel="alternate" href="https://opencode.ai"/>
+    <updated>2026-12-24T18:07:39Z</updated>
+    <summary type="text">dropped hy4-flash, subq-savant-1.4 · free models: big-pickle, nemotron-3.5-lightning, mimo-v2.6-flash, deepseek-v4.1-flash-1214, nemotron-3.5-super-vl-120b-a12b, muse-ember-1.1</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/thegitai/20261224T180739Z</id>
+    <title>Free models changed: TheGitAI</title>
+    <link rel="alternate" href="https://thegit.ai"/>
+    <updated>2026-12-24T18:07:39Z</updated>
+    <summary type="text">dropped glm-5.4 · free models: gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, claude-haiku-5.5, kimi-k3.1-pro, glm-5.3-flash, minimax-m3.1-flash, inkling-2-small, grok-4.7</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/zcode/20261224T180739Z</id>
+    <title>Free models changed: ZCode (Z.ai)</title>
+    <link rel="alternate" href="https://zcode.z.ai/en"/>
+    <updated>2026-12-24T18:07:39Z</updated>
+    <summary type="text">dropped glm-5-turbo, glm-5.3 · free models: glm-5.4, glm-5.3-flash</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/codebuddy/20261224T124029Z</id>
     <title>Archived: WorkBuddy (Tencent)</title>
@@ -314,47 +356,5 @@
     <link rel="alternate" href="https://llmtr.com"/>
     <updated>2026-12-16T10:02:56Z</updated>
     <summary type="text">dropped sage-s2.1-flash · free models: nemotron-3-ultra, qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/vercel-ai-gateway/20261216T100256Z</id>
-    <title>Free models changed: Vercel AI Gateway</title>
-    <link rel="alternate" href="https://vercel.com/ai-gateway"/>
-    <updated>2026-12-16T10:02:56Z</updated>
-    <summary type="text">added arrow-2.5 · free models: laguna-s-2.1, nemotron-3.5-lightning, beam-1.0, arrow-2.5</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/llmtr/20261216T075935Z</id>
-    <title>Free models changed: LLMTR</title>
-    <link rel="alternate" href="https://llmtr.com"/>
-    <updated>2026-12-16T07:59:35Z</updated>
-    <summary type="text">dropped muse-ember-1.1 · free models: nemotron-3-ultra, qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b, sage-s2.1-flash</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/vercel-ai-gateway/20261216T075935Z</id>
-    <title>Free models changed: Vercel AI Gateway</title>
-    <link rel="alternate" href="https://vercel.com/ai-gateway"/>
-    <updated>2026-12-16T07:59:35Z</updated>
-    <summary type="text">dropped muse-ember-1.1 · free models: laguna-s-2.1, nemotron-3.5-lightning, beam-1.0</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/opencode/20261215T111618Z</id>
-    <title>Free models changed: opencode</title>
-    <link rel="alternate" href="https://opencode.ai"/>
-    <updated>2026-12-15T11:16:18Z</updated>
-    <summary type="text">dropped flint-v1.0 · free models: big-pickle, nemotron-3.5-lightning, mimo-v2.6-flash, deepseek-v4.1-flash, nemotron-3.5-super-vl-120b-a12b, hy4-flash</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/llmtr/20261215T110241Z</id>
-    <title>Free models changed: LLMTR</title>
-    <link rel="alternate" href="https://llmtr.com"/>
-    <updated>2026-12-15T11:02:41Z</updated>
-    <summary type="text">dropped bienenelfe-1.1 · free models: nemotron-3-ultra, qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b, sage-s2.1-flash, muse-ember-1.1</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/llmtr/20261214T222107Z</id>
-    <title>Free models changed: LLMTR</title>
-    <link rel="alternate" href="https://llmtr.com"/>
-    <updated>2026-12-14T22:21:07Z</updated>
-    <summary type="text">dropped deepseek-v4.1-flash, kimi-k3.1-pro · free models: nemotron-3-ultra, qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b, sage-s2.1-flash, muse-ember-1.1, bienenelfe-1.1</summary>
   </entry>
 </feed>

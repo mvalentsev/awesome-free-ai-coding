@@ -329,3 +329,27 @@ def test_prose_access_cannot_duplicate_an_api_lane_or_name_an_unrecorded_family(
         Entry.model_validate({**data, 'api': {'model_ids': ['preview-medium']}})
     with pytest.raises(ValidationError):
         Entry.model_validate({**data, 'models': []})
+
+
+@pytest.mark.parametrize('published', [True, False])
+async def test_separate_promotion_source_cannot_verify_or_retire_the_monthly_plan(published):
+    data = entry().model_dump(mode='json')
+    plan = data['remaining_free']['source']
+    data['probe'].update(endpoint=plan, model_name_source=SOURCE)
+    data['model_access']['preview-medium'].pop('source')
+    row = Entry.model_validate(data)
+    hits = []
+    def respond(request):
+        hits.append(str(request.url))
+        if str(request.url) == plan:
+            return httpx.Response(200, text=REMAINING)
+        body = QUOTE + ' ' + DEADLINE if published else 'JavaScript is disabled.'
+        return httpx.Response(200, text=body)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
+        result = await probe_entry(client, row, attempts=1, today=DAY)
+    assert hits == [plan, SOURCE]
+    assert result.status is (ProbeStatus.PASS if published else ProbeStatus.STALE_MODELS)
+    if not published:
+        assert 'model_access.preview-medium.quote' in result.detail
+    assert expire_entries([row], END)[0].model_access['preview-medium'].source == SOURCE

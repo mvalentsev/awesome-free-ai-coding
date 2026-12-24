@@ -1147,14 +1147,8 @@
         "apiKey": "{env:INFRON_API_KEY}"
       },
       "models": {
-        "qwen/qwen3.8-27b:free": {
-          "name": "qwen/qwen3.8-27b:free (requires a balance of at least $5)"
-        },
         "qwen/qwen4-35b-a3b-uncensored:free": {
           "name": "qwen/qwen4-35b-a3b-uncensored:free (requires a balance of at least $5)"
-        },
-        "deepseek/deepseek-v4.1-flash-1017:free": {
-          "name": "deepseek/deepseek-v4.1-flash-1017:free (requires a balance of at least $5)"
         },
         "z-ai/glm-5.3-flash-abliterated:free": {
           "name": "z-ai/glm-5.3-flash-abliterated:free (requires a balance of at least $5)"
@@ -1654,17 +1648,8 @@
         "apiKey": "{env:CROWLLM_API_KEY}"
       },
       "models": {
-        "minimax-m3.1-flash:free": {
-          "name": "minimax-m3.1-flash:free"
-        },
         "glm-4.6v-flash:free": {
           "name": "glm-4.6v-flash:free"
-        },
-        "jais-3-mova-36b-a4b:free": {
-          "name": "jais-3-mova-36b-a4b:free"
-        },
-        "k2-horizon-375b-a23b:free": {
-          "name": "k2-horizon-375b-a23b:free"
         },
         "laguna-xs-2.1:free": {
           "name": "laguna-xs-2.1:free"
@@ -1710,6 +1695,9 @@
         },
         "deepseek-v4-flash-0731:free": {
           "name": "deepseek-v4-flash-0731:free"
+        },
+        "minimax-m2.7:free": {
+          "name": "minimax-m2.7:free"
         }
       }
     },
@@ -1882,6 +1870,52 @@
       "models": {
         "deepseek-v4.1-flash-1214": {
           "name": "deepseek-v4.1-flash-1214"
+        }
+      }
+    },
+    "nexroute": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "NexRoute",
+      "options": {
+        "baseURL": "https://nexroute.run/v1",
+        "apiKey": "{env:NEXROUTE_API_KEY}"
+      },
+      "models": {
+        "glm-4.7-flash": {
+          "name": "glm-4.7-flash"
+        },
+        "gemma-sea-lion-v4-27b-it": {
+          "name": "gemma-sea-lion-v4-27b-it"
+        },
+        "granite-4.0-h-micro": {
+          "name": "granite-4.0-h-micro"
+        },
+        "llama-3.3-70b-instruct-fp8-fast": {
+          "name": "llama-3.3-70b-instruct-fp8-fast"
+        },
+        "phonellm-mini-alpha-2": {
+          "name": "phonellm-mini-alpha-2"
+        },
+        "gemma-4-26b-a4b-it": {
+          "name": "gemma-4-26b-a4b-it"
+        },
+        "gpt-oss-120b": {
+          "name": "gpt-oss-120b"
+        },
+        "gpt-oss-20b": {
+          "name": "gpt-oss-20b"
+        },
+        "qwen2.5-coder-32b-instruct": {
+          "name": "qwen2.5-coder-32b-instruct"
+        },
+        "qwen3.8-27b": {
+          "name": "qwen3.8-27b"
+        },
+        "llama-4-scout-17b-16e-instruct": {
+          "name": "llama-4-scout-17b-16e-instruct"
+        },
+        "moondream3.1-9b-a2b": {
+          "name": "moondream3.1-9b-a2b"
         }
       }
     },

@@ -1355,27 +1355,9 @@ model_list:
     api_base: https://aiapi-pro.com/v1
     api_key: os.environ/NOVAI_API_KEY
     use_chat_completions_api: true
-- model_name: infron/qwen/qwen3.8-27b:free
-  litellm_params:
-    model: openai/qwen/qwen3.8-27b:free
-    api_base: https://llm.onerouter.pro/v1
-    api_key: os.environ/INFRON_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    access: requires a balance of at least $5
-    source: https://infronai.gitbook.io/docs/overview/free-models
 - model_name: infron/qwen/qwen4-35b-a3b-uncensored:free
   litellm_params:
     model: openai/qwen/qwen4-35b-a3b-uncensored:free
-    api_base: https://llm.onerouter.pro/v1
-    api_key: os.environ/INFRON_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    access: requires a balance of at least $5
-    source: https://infronai.gitbook.io/docs/overview/free-models
-- model_name: infron/deepseek/deepseek-v4.1-flash-1017:free
-  litellm_params:
-    model: openai/deepseek/deepseek-v4.1-flash-1017:free
     api_base: https://llm.onerouter.pro/v1
     api_key: os.environ/INFRON_API_KEY
     use_chat_completions_api: true
@@ -1773,27 +1755,9 @@ model_list:
     access: requires $1.5 one-time top-up; requires a balance of at least $10; free
       until 2027-01-31 UTC
     source: https://jzstoken.com/model-pricing/jzs-max-3.0
-- model_name: crowllm/minimax-m3.1-flash:free
-  litellm_params:
-    model: openai/minimax-m3.1-flash:free
-    api_base: https://crowllm.com/v1
-    api_key: os.environ/CROWLLM_API_KEY
-    use_chat_completions_api: true
 - model_name: crowllm/glm-4.6v-flash:free
   litellm_params:
     model: openai/glm-4.6v-flash:free
-    api_base: https://crowllm.com/v1
-    api_key: os.environ/CROWLLM_API_KEY
-    use_chat_completions_api: true
-- model_name: crowllm/jais-3-mova-36b-a4b:free
-  litellm_params:
-    model: openai/jais-3-mova-36b-a4b:free
-    api_base: https://crowllm.com/v1
-    api_key: os.environ/CROWLLM_API_KEY
-    use_chat_completions_api: true
-- model_name: crowllm/k2-horizon-375b-a23b:free
-  litellm_params:
-    model: openai/k2-horizon-375b-a23b:free
     api_base: https://crowllm.com/v1
     api_key: os.environ/CROWLLM_API_KEY
     use_chat_completions_api: true
@@ -1884,6 +1848,12 @@ model_list:
 - model_name: crowllm/deepseek-v4-flash-0731:free
   litellm_params:
     model: openai/deepseek-v4-flash-0731:free
+    api_base: https://crowllm.com/v1
+    api_key: os.environ/CROWLLM_API_KEY
+    use_chat_completions_api: true
+- model_name: crowllm/minimax-m2.7:free
+  litellm_params:
+    model: openai/minimax-m2.7:free
     api_base: https://crowllm.com/v1
     api_key: os.environ/CROWLLM_API_KEY
     use_chat_completions_api: true
@@ -2072,6 +2042,78 @@ model_list:
     model: openai/deepseek-v4.1-flash-1214
     api_base: https://uncensoredlabs.dev/v1
     api_key: os.environ/UNCENSOREDLABS_API_KEY
+    use_chat_completions_api: true
+- model_name: nexroute/glm-4.7-flash
+  litellm_params:
+    model: openai/glm-4.7-flash
+    api_base: https://nexroute.run/v1
+    api_key: os.environ/NEXROUTE_API_KEY
+    use_chat_completions_api: true
+- model_name: nexroute/gemma-sea-lion-v4-27b-it
+  litellm_params:
+    model: openai/gemma-sea-lion-v4-27b-it
+    api_base: https://nexroute.run/v1
+    api_key: os.environ/NEXROUTE_API_KEY
+    use_chat_completions_api: true
+- model_name: nexroute/granite-4.0-h-micro
+  litellm_params:
+    model: openai/granite-4.0-h-micro
+    api_base: https://nexroute.run/v1
+    api_key: os.environ/NEXROUTE_API_KEY
+    use_chat_completions_api: true
+- model_name: nexroute/llama-3.3-70b-instruct-fp8-fast
+  litellm_params:
+    model: openai/llama-3.3-70b-instruct-fp8-fast
+    api_base: https://nexroute.run/v1
+    api_key: os.environ/NEXROUTE_API_KEY
+    use_chat_completions_api: true
+- model_name: nexroute/phonellm-mini-alpha-2
+  litellm_params:
+    model: openai/phonellm-mini-alpha-2
+    api_base: https://nexroute.run/v1
+    api_key: os.environ/NEXROUTE_API_KEY
+    use_chat_completions_api: true
+- model_name: nexroute/gemma-4-26b-a4b-it
+  litellm_params:
+    model: openai/gemma-4-26b-a4b-it
+    api_base: https://nexroute.run/v1
+    api_key: os.environ/NEXROUTE_API_KEY
+    use_chat_completions_api: true
+- model_name: nexroute/gpt-oss-120b
+  litellm_params:
+    model: openai/gpt-oss-120b
+    api_base: https://nexroute.run/v1
+    api_key: os.environ/NEXROUTE_API_KEY
+    use_chat_completions_api: true
+- model_name: nexroute/gpt-oss-20b
+  litellm_params:
+    model: openai/gpt-oss-20b
+    api_base: https://nexroute.run/v1
+    api_key: os.environ/NEXROUTE_API_KEY
+    use_chat_completions_api: true
+- model_name: nexroute/qwen2.5-coder-32b-instruct
+  litellm_params:
+    model: openai/qwen2.5-coder-32b-instruct
+    api_base: https://nexroute.run/v1
+    api_key: os.environ/NEXROUTE_API_KEY
+    use_chat_completions_api: true
+- model_name: nexroute/qwen3.8-27b
+  litellm_params:
+    model: openai/qwen3.8-27b
+    api_base: https://nexroute.run/v1
+    api_key: os.environ/NEXROUTE_API_KEY
+    use_chat_completions_api: true
+- model_name: nexroute/llama-4-scout-17b-16e-instruct
+  litellm_params:
+    model: openai/llama-4-scout-17b-16e-instruct
+    api_base: https://nexroute.run/v1
+    api_key: os.environ/NEXROUTE_API_KEY
+    use_chat_completions_api: true
+- model_name: nexroute/moondream3.1-9b-a2b
+  litellm_params:
+    model: openai/moondream3.1-9b-a2b
+    api_base: https://nexroute.run/v1
+    api_key: os.environ/NEXROUTE_API_KEY
     use_chat_completions_api: true
 - model_name: iflytek-spark/lite
   litellm_params:

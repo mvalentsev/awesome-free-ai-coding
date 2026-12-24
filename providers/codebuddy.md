@@ -33,7 +33,7 @@ Select DeepSeek Flash in the international WorkBuddy desktop app and check its f
 
 ## Evidence
 
-- Probe: the page at <https://x.com/WorkBuddy_AI/status/2132550219271479469>, anchored on `DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy`
+- Probe: the page at <https://www.workbuddy.ai/docs/ide/Account/Subscription>, anchored on `When a paid plan expires, your account moves to Free automatically, the 100 Credits are granted monthly as usual, and check-in Credits follow the Free rates.`; model names checked in <https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FWorkBuddy_AI%2Fstatus%2F2132550219271479469>
 - Source: <https://www.workbuddy.ai/docs/ide/Account/Subscription>
 - Source: <https://www.workbuddy.ai/docs/workbuddy/check-in-credits>
 - Source: <https://www.workbuddy.ai/document/term>
