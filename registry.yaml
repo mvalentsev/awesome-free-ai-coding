@@ -2026,10 +2026,9 @@ entries:
     payment_kind: card verification
   offering: Open-source AI gateway backed by Y Combinator; its pricing page advertises
     a recurring Free core-model pool, separate from paid wallet credits
-  limits: Pricing lists GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef in the Free
-    core pool. The DeepSeek Flash Latest card names 1214. Check the version and allowance
-    before use. Clef uses a decision API. Verification can be a temporary hold or
-    a charge credited to your balance. A settled purchase also verifies the organization.
+  limits: Pricing lists GPT-6 Luna, DeepSeek Flash Latest 1214 and Clef in the Free
+    core pool. Clef uses a decision API. Verification can be a temporary hold or a
+    charge credited to your balance. A settled purchase also verifies the organization.
     Free prompt and response storage cannot be disabled.
   quotas:
   - amount_from_quote: true
@@ -2075,7 +2074,7 @@ entries:
     type: page-keywords
     endpoint: *experiential-labs-source-1
     keywords:
-    - tokens/day shared across GPT-6 Luna, DeepSeek V4.1 Flash 1017 and Clef
+    - tokens/day shared across GPT-6 Luna, DeepSeek Flash Latest 1214 and Clef
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
