@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Freebuff free tier: limits, free models, verified 2026-12-23'
+title: 'Freebuff free tier: limits, free models, verified 2026-12-24'
 description: 'Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models. Free models: beam-1.0, deepseek-v4.1-flash-1214, mimo-v2.6-flash, nemotron-3.5-lightning, solar-mini-4.5, solar-pro-4. “Displayed allowances are for full access. Sign in to…'
 permalink: /providers/freebuff/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: Freebuff
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # Freebuff free tier
 
-🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-23 · [freebuff.com](https://freebuff.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-24 · [freebuff.com](https://freebuff.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

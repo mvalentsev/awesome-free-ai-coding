@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'flint-v1.0 free: 1 provider, limits and ids, provider probes 2026-12-23'
+title: 'flint-v1.0 free: 1 provider, limits and ids, provider probes 2026-12-24'
 description: flint-v1.0 is served free by AIHubMix (free models). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/flint-v1.0/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: flint-v1.0
 ---
 
@@ -11,7 +11,7 @@ crumb: flint-v1.0
 
 # Where flint-v1.0 is free
 
-**One row on the list serves `flint-v1.0` free:** AIHubMix (free models). It asks for no card. The provider's last scheduled probe was on 2026-12-23; its offer is rechecked twice a week.
+**One row on the list serves `flint-v1.0` free:** AIHubMix (free models). It asks for no card. The provider's last scheduled probe was on 2026-12-24; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: flint-v1.0
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-23 · listed since 2026-11-09
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-11-09
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 

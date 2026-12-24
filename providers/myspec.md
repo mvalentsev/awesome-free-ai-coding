@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'MySpec free tier: limits, free models, verified 2026-12-23'
+title: 'MySpec free tier: limits, free models, verified 2026-12-24'
 description: Spec-driven AI software architect and MCP server (web app plus local stdio CLI) with bundled Free AI usage to draft four-file spec bundles for coding agents. Sign in to use the hosted architect. The open beta is for evaluation. After beta, the advertised Free plan includes "20 projects, 100 spec…
 permalink: /providers/myspec/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: MySpec
 ---
 
@@ -11,7 +11,7 @@ crumb: MySpec
 
 # MySpec free tier
 
-🤖 Coding agents & CLIs · no card · provisional — added on 2026-12-10, a regular row from the first probe it passes on or after 2026-12-24 · **live** — last verified by a probe on 2026-12-23 · [myspec.dev](https://myspec.dev/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-24 · [myspec.dev](https://myspec.dev/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

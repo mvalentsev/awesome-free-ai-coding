@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Infron free tier: limits, free models, verified 2026-12-23'
+title: 'Infron free tier: limits, free models, verified 2026-12-24'
 description: 'OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance. Free models: qwen4-35b-a3b-uncensored. Free requests do not consume the required balance on your Personal or shared team. The team''s daily allowance covers all of its Free model…'
 permalink: /providers/infron/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: Infron
 ---
 
@@ -11,7 +11,7 @@ crumb: Infron
 
 # Infron free tier
 
-🔌 LLM APIs with free tier · no card · requires a balance of at least $5 · **live** — last verified by a probe on 2026-12-23 · [infron.ai](https://infron.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · requires a balance of at least $5 · **live** — last verified by a probe on 2026-12-24 · [infron.ai](https://infron.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

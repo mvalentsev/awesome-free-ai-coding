@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Free LLM models by name: who serves each one free, provider probes 2026-12-17 or later'
-description: 144 model families the list's 130 live rows serve free, and every row that serves each one; 89 of them have a page of their own with the limits in the vendor's words and the ids to call.
+title: 'Free LLM models by name: who serves each one free, provider probes 2026-12-23 or later'
+description: 144 model families the list's 129 live rows serve free, and every row that serves each one; 89 of them have a page of their own with the limits in the vendor's words and the ids to call.
 permalink: /models/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 model_sort: true
 sortable_model_index: true
 ---
@@ -18,7 +18,7 @@ sortable_model_index: true
 
 | Model | Free at |
 |---|---|
-| [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) <small>Index 37.7</small> · notable | [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/), [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/), [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/), [WorkBuddy (Tencent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/) (until 2026-12-31) |
+| [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) <small>Index 37.7</small> · notable | [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/), [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/), [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/) |
 | [`glm-5.4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/) <small>Index 37.2</small> · notable | [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/), [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/), [ZCode (Z.ai)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zcode/) |
 | [`muse-ember-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/) <small>Index 37.1</small> · notable | [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) |
 | [`mimo-v2.6-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-pro/) <small>Index 27.4</small> | [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/) |

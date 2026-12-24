@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'deepseek-v4-flash free: 3 providers, limits and ids, provider probes 2026-12-23'
+title: 'deepseek-v4-flash free: 3 providers, limits and ids, provider probes 2026-12-24'
 description: deepseek-v4-flash is served free by AtomCode, FreeInference (Harvard SEAS) and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4-flash/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: deepseek-v4-flash
 ---
 
@@ -11,7 +11,7 @@ crumb: deepseek-v4-flash
 
 # Where deepseek-v4-flash is free
 
-**3 rows on the list serve `deepseek-v4-flash` free:** AtomCode, FreeInference (Harvard SEAS) and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. The providers' last scheduled probes were on 2026-12-23; their offers are rechecked twice a week.
+**3 rows on the list serve `deepseek-v4-flash` free:** AtomCode, FreeInference (Harvard SEAS) and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: deepseek-v4-flash
 
 ### [AtomCode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/atomcode/)
 
-🎁 Trials (no card when possible) · no card · last probe 2026-12-23 · listed since 2026-09-27
+🎁 Trials (no card when possible) · no card · last probe 2026-12-24 · listed since 2026-09-27
 
 Open-source terminal coding agent from AtomGit, the code host run by CSDN and the Open Atom Foundation, whose sign-in claims a free 30-day coding plan, its quota counted in five-hour windows and its claims capped at a thousand a day
 
@@ -36,7 +36,7 @@ Claimed Lite lasts 30 days; claims have a platform-wide pool of 1,000 slots per 
 
 ### [FreeInference (Harvard SEAS)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-23 · listed since 2026-12-07
+🔌 LLM APIs with free tier · no card · last probe 2026-12-24 · listed since 2026-12-07
 
 Harvard SEAS's MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup
 
@@ -56,7 +56,7 @@ For adults with a free account. No card required. Capacity and usage determine t
 
 ### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
 
-🔌 LLM APIs with free tier · not offered in mainland China · last probe 2026-12-23 · listed since 2026-09-25
+🔌 LLM APIs with free tier · not offered in mainland China · last probe 2026-12-24 · listed since 2026-09-25
 
 Singapore API token grants for individual models. Check the exact model ID before using a key.
 
@@ -91,7 +91,7 @@ Complete your account information before activation. Model snapshots have separa
 
 ## Related models
 
-- [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) — free at opencode, Freebuff, AMD Radeon Cloud Token Factory and WorkBuddy (Tencent) (until 2026-12-31)
+- [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) — free at opencode, Freebuff and AMD Radeon Cloud Token Factory
 - [`deepseek-v3.2`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v3.2/) — free at Kiro
 - [`deepseek-v4-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/) — free at Alibaba Cloud Model Studio (DashScope, international) (existing quota only)
 - [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) — free at Token Harbor, BeatAPI (free models) and Alibaba Cloud Model Studio (DashScope, international) (existing quota only)

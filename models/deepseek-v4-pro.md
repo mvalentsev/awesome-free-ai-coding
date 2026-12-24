@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'deepseek-v4-pro free: 1 provider, limits and ids, provider probes 2026-12-23'
+title: 'deepseek-v4-pro free: 1 provider, limits and ids, provider probes 2026-12-24'
 description: deepseek-v4-pro is served free by Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4-pro/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: deepseek-v4-pro
 ---
 
@@ -11,7 +11,7 @@ crumb: deepseek-v4-pro
 
 # Where deepseek-v4-pro is free
 
-**One row on the list serves `deepseek-v4-pro` free:** Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. The provider's last scheduled probe was on 2026-12-23; its offer is rechecked twice a week.
+**One row on the list serves `deepseek-v4-pro` free:** Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. The provider's last scheduled probe was on 2026-12-24; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: deepseek-v4-pro
 
 ### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
 
-🔌 LLM APIs with free tier · not offered in mainland China · last probe 2026-12-23 · listed since 2026-09-25
+🔌 LLM APIs with free tier · not offered in mainland China · last probe 2026-12-24 · listed since 2026-09-25
 
 Singapore API token grants for individual models. Check the exact model ID before using a key.
 
@@ -46,7 +46,7 @@ Complete your account information before activation. Model snapshots have separa
 
 ## Related models
 
-- [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) — free at opencode, Freebuff, AMD Radeon Cloud Token Factory and WorkBuddy (Tencent) (until 2026-12-31)
+- [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) — free at opencode, Freebuff and AMD Radeon Cloud Token Factory
 - [`deepseek-v3.2`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v3.2/) — free at Kiro
 - [`deepseek-v4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/) — free at AtomCode, FreeInference (Harvard SEAS) and Alibaba Cloud Model Studio (DashScope, international) (existing quota only)
 - [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) — free at Token Harbor, BeatAPI (free models) and Alibaba Cloud Model Studio (DashScope, international) (existing quota only)

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'LLMTR free tier: limits, free models, verified 2026-12-23'
+title: 'LLMTR free tier: limits, free models, verified 2026-12-24'
 description: 'Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up. Free models: inkling-2-mini, nemotron-3.5-super-vl-120b-a12b, nemotron-3-ultra, qwen3.8-27b. Some free chat routes are available with zero balance before a top-up. Paid…'
 permalink: /providers/llmtr/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: LLMTR
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # LLMTR free tier
 
-🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-23 · [llmtr.com](https://llmtr.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-24 · [llmtr.com](https://llmtr.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'dl.new free tier: limits, free models, verified 2026-12-23'
+title: 'dl.new free tier: limits, free models, verified 2026-12-24'
 description: DeepSeek coding API with a shared weekly allowance for Chat Completions and Messages. Sign in with GitHub. New or flagged accounts may be declined. One Free account per person. Cached input counts at 2% and other tokens count in full. Fewer cache hits reduce the number of tokens you can use…
 permalink: /providers/dl-new/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: dl.new
 ---
 
@@ -11,7 +11,7 @@ crumb: dl.new
 
 # dl.new free tier
 
-🧭 Aggregators (one key, many providers) · no card · provisional — added on 2026-12-23, a regular row from the first probe it passes on or after 2027-01-06 · **live** — last verified by a probe on 2026-12-23 · [dl.new](https://dl.new/free) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · provisional — added on 2026-12-23, a regular row from the first probe it passes on or after 2027-01-06 · **live** — last verified by a probe on 2026-12-24 · [dl.new](https://dl.new/free) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

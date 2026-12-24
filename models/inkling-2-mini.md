@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'inkling-2-mini free: 3 providers, limits and ids, provider probes 2026-12-23'
+title: 'inkling-2-mini free: 3 providers, limits and ids, provider probes 2026-12-23 or later'
 description: inkling-2-mini is served free by NVIDIA NIM (build.nvidia.com), LLMTR and Destiny. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/inkling-2-mini/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: inkling-2-mini
 ---
 
@@ -11,7 +11,7 @@ crumb: inkling-2-mini
 
 # Where inkling-2-mini is free
 
-**3 rows on the list serve `inkling-2-mini` free:** NVIDIA NIM (build.nvidia.com), LLMTR and Destiny. None asks for a card. The providers' last scheduled probes were on 2026-12-23; their offers are rechecked twice a week.
+**3 rows on the list serve `inkling-2-mini` free:** NVIDIA NIM (build.nvidia.com), LLMTR and Destiny. None asks for a card. The providers' last scheduled probes were on 2026-12-23 or later; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: inkling-2-mini
 
 ### [NVIDIA NIM (build.nvidia.com)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/)
 
-🔌 LLM APIs with free tier · no card · not offered in Russia, Pakistan, Bangladesh and 11 more places · last probe 2026-12-23 · listed since 2026-12-23
+🔌 LLM APIs with free tier · no card · not offered in Russia, Pakistan, Bangladesh and 11 more places · last probe 2026-12-24 · listed since 2026-12-23
 
 Free endpoints for the models build.nvidia.com marks "Free Endpoint", open-weight models from several labs among them, called with a free NVIDIA Developer Program key at integrate.api.nvidia.com/v1 (OpenAI-compatible)
 
@@ -39,7 +39,7 @@ No card, but an API key requires an NVIDIA Developer Program account and phone v
 
 ### [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-23 · listed since 2026-12-17
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-12-17
 
 Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up
 

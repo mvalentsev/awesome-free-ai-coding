@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'ScoutCode free tier: limits, free models, verified 2026-12-23'
+title: 'ScoutCode free tier: limits, free models, verified 2026-12-24'
 description: Desktop coding agent for Windows, macOS and Linux with free requests, no API key or sign-in required. Each agent step, including a tool call, counts as a request. Scout can silently switch models or providers and send the same files and conversation to the fallback. The selected model and the name…
 permalink: /providers/scoutcode/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: ScoutCode
 ---
 
@@ -11,7 +11,7 @@ crumb: ScoutCode
 
 # ScoutCode free tier
 
-🤖 Coding agents & CLIs · no card · provisional — added on 2026-12-18, a regular row from the first probe it passes on or after 2027-01-01 · **live** — last verified by a probe on 2026-12-23 · [scoutcode.dev](https://www.scoutcode.dev/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · provisional — added on 2026-12-18, a regular row from the first probe it passes on or after 2027-01-01 · **live** — last verified by a probe on 2026-12-24 · [scoutcode.dev](https://www.scoutcode.dev/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

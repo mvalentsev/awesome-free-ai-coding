@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'claude-haiku-5.5 free: 1 provider, limits and ids, provider probes 2026-12-23'
+title: 'claude-haiku-5.5 free: 1 provider, limits and ids, provider probes 2026-12-24'
 description: claude-haiku-5.5 is served free by TheGitAI. It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/claude-haiku-5.5/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: claude-haiku-5.5
 ---
 
@@ -11,7 +11,7 @@ crumb: claude-haiku-5.5
 
 # Where claude-haiku-5.5 is free
 
-**One row on the list serves `claude-haiku-5.5` free:** TheGitAI. It asks for no card. The provider's last scheduled probe was on 2026-12-23; its offer is rechecked twice a week.
+**One row on the list serves `claude-haiku-5.5` free:** TheGitAI. It asks for no card. The provider's last scheduled probe was on 2026-12-24; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: claude-haiku-5.5
 
 ### [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-23 · listed since 2026-12-21
+🤖 Coding agents & CLIs · no card · last probe 2026-12-24 · listed since 2026-12-21
 
 Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.
 

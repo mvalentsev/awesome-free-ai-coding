@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'nemotron-3.5-lightning free: 10 providers, limits and ids, provider probes 2026-12-23'
+title: 'nemotron-3.5-lightning free: 10 providers, limits and ids, provider probes 2026-12-24'
 description: nemotron-3.5-lightning is served free by opencode, OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), Freebuff, Cline, AIHubMix (free models), Vercel AI Gateway and BazaarLink. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no…
 permalink: /models/nemotron-3.5-lightning/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: nemotron-3.5-lightning
 ---
 
@@ -11,7 +11,7 @@ crumb: nemotron-3.5-lightning
 
 # Where nemotron-3.5-lightning is free
 
-**10 rows on the list serve `nemotron-3.5-lightning` free:** opencode, OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), Freebuff, Cline, AIHubMix (free models), Vercel AI Gateway and BazaarLink. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-23; their offers are rechecked twice a week.
+**10 rows on the list serve `nemotron-3.5-lightning` free:** opencode, OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), Freebuff, Cline, AIHubMix (free models), Vercel AI Gateway and BazaarLink. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: nemotron-3.5-lightning
 
 ### [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-23 · listed since 2026-08-14
+🤖 Coding agents & CLIs · no card · last probe 2026-12-24 · listed since 2026-08-14
 
 Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK
 
@@ -38,7 +38,7 @@ Use `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA off
 
 ### [OpenRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-23 · listed since 2026-09-24
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-09-24
 
 One API key for a rotating set of :free model variants, open-weight and stealth models among them
 
@@ -62,7 +62,7 @@ OpenRouter's FAQ says its free models "have low rate limits" and "are usually no
 
 ### [Kilo Code](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/)
 
-🤖 Coding agents & CLIs · no card · not offered in Iran, Syria, Cuba and 1 more place · last probe 2026-12-23 · listed since 2026-09-24
+🤖 Coding agents & CLIs · no card · not offered in Iran, Syria, Cuba and 1 more place · last probe 2026-12-24 · listed since 2026-09-24
 
 Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models
 
@@ -85,7 +85,7 @@ Free models share a request allowance. If the gateway returns HTTP 429 with `x-s
 
 ### [Requesty](https://mvalentsev.github.io/awesome-free-ai-coding/providers/requesty/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-23 · listed since 2026-09-17
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-09-17
 
 OpenAI-compatible router with free models beside a metered catalog, routing, caching and fallbacks
 
@@ -100,7 +100,7 @@ No credit card for the Free plan, which serves free models only. Routing, cachin
 
 ### [NVIDIA NIM (build.nvidia.com)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/)
 
-🔌 LLM APIs with free tier · no card · not offered in Russia, Pakistan, Bangladesh and 11 more places · last probe 2026-12-23 · listed since 2026-09-24
+🔌 LLM APIs with free tier · no card · not offered in Russia, Pakistan, Bangladesh and 11 more places · last probe 2026-12-24 · listed since 2026-09-24
 
 Free endpoints for the models build.nvidia.com marks "Free Endpoint", open-weight models from several labs among them, called with a free NVIDIA Developer Program key at integrate.api.nvidia.com/v1 (OpenAI-compatible)
 
@@ -120,7 +120,7 @@ No card, but an API key requires an NVIDIA Developer Program account and phone v
 
 ### [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/)
 
-🤖 Coding agents & CLIs · no card · Unmetered offer · last probe 2026-12-23 · listed since 2026-11-28
+🤖 Coding agents & CLIs · no card · Unmetered offer · last probe 2026-12-24 · listed since 2026-11-28
 
 Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.
 
@@ -144,7 +144,7 @@ DeepSeek V4.1 Flash Fast is the default at full access. At limited access the de
 
 ### [Cline](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cline/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-23 · listed since 2026-11-05
+🤖 Coding agents & CLIs · no card · last probe 2026-12-24 · listed since 2026-11-05
 
 Existing Cline accounts can use rotating free models in the coding agent for VS Code, JetBrains, the terminal and Cline Desktop. New account registration is closed.
 
@@ -165,7 +165,7 @@ The vendor announced a shutdown on 2027-01-15.
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-23 · listed since 2026-09-24
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-09-24
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
@@ -186,7 +186,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 ### [Vercel AI Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vercel-ai-gateway/)
 
-🧭 Aggregators (one key, many providers) · card required · last probe 2026-12-23 · listed since 2026-10-29
+🧭 Aggregators (one key, many providers) · card required · last probe 2026-12-24 · listed since 2026-10-29
 
 OpenAI-compatible model gateway with recurring free credit after adding a payment method, plus separate zero-priced model routes
 
@@ -210,7 +210,7 @@ A team must add a valid payment method before using free credit; otherwise reque
 
 ### [BazaarLink](https://mvalentsev.github.io/awesome-free-ai-coding/providers/bazaarlink/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-23 · listed since 2026-11-02
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-11-02
 
 OpenAI-compatible gateway with a shared free allowance on selected models and an auto:free router
 

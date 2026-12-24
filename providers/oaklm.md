@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'OakLM free tier: limits, free models, verified 2026-12-23'
+title: 'OakLM free tier: limits, free models, verified 2026-12-24'
 description: One-time API credit for eligible new accounts. Check the prepaid balance before sending a request. OakLM reserves the estimated input at the uncached rate and the maximum output cost before each request. Reasoning counts as output. A request can fail if the balance cannot cover the reservation…
 permalink: /providers/oaklm/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: OakLM
 ---
 
@@ -11,7 +11,7 @@ crumb: OakLM
 
 # OakLM free tier
 
-🎁 Trials (no card when possible) · no card · provisional — added on 2026-12-23, a regular row from the first probe it passes on or after 2027-01-06 · **live** — last verified by a probe on 2026-12-23 · [oaklm.com](https://oaklm.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · provisional — added on 2026-12-23, a regular row from the first probe it passes on or after 2027-01-06 · **live** — last verified by a probe on 2026-12-24 · [oaklm.com](https://oaklm.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Freepi free tier: limits, free models, verified 2026-12-23'
+title: 'Freepi free tier: limits, free models, verified 2026-12-24'
 description: Terminal coding agent with an ad-funded daily allowance and a personal inference API. Sign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance…
 permalink: /providers/freepi/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: Freepi
 ---
 
@@ -11,7 +11,7 @@ crumb: Freepi
 
 # Freepi free tier
 
-🤖 Coding agents & CLIs · no card · provisional — added on 2026-12-14, a regular row from the first probe it passes on or after 2026-12-28 · **live** — last verified by a probe on 2026-12-23 · [freepi.ai](https://freepi.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · provisional — added on 2026-12-14, a regular row from the first probe it passes on or after 2026-12-28 · **live** — last verified by a probe on 2026-12-24 · [freepi.ai](https://freepi.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

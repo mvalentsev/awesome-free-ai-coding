@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'deepseek-v4.1-flash-1214 free: 4 providers, limits and ids, provider probes 2026-12-17 or later'
-description: deepseek-v4.1-flash-1214 is served free by opencode, Freebuff, AMD Radeon Cloud Token Factory and WorkBuddy (Tencent). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'deepseek-v4.1-flash-1214 free: 3 providers, limits and ids, provider probes 2026-12-24'
+description: deepseek-v4.1-flash-1214 is served free by opencode, Freebuff and AMD Radeon Cloud Token Factory. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4.1-flash-1214/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: deepseek-v4.1-flash-1214
 ---
 
@@ -11,7 +11,7 @@ crumb: deepseek-v4.1-flash-1214
 
 # Where deepseek-v4.1-flash-1214 is free
 
-**4 rows on the list serve `deepseek-v4.1-flash-1214` free:** opencode, Freebuff, AMD Radeon Cloud Token Factory and WorkBuddy (Tencent). None asks for a card. The providers' last scheduled probes were on 2026-12-17 or later; their offers are rechecked twice a week. It measures **notable**: in the upper half of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/deepseek-v4-1-flash), below its strong bar.
+**3 rows on the list serve `deepseek-v4.1-flash-1214` free:** opencode, Freebuff and AMD Radeon Cloud Token Factory. None asks for a card. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week. It measures **notable**: in the upper half of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/deepseek-v4-1-flash), below its strong bar.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: deepseek-v4.1-flash-1214
 
 ### [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-23 · listed since 2026-12-18
+🤖 Coding agents & CLIs · no card · last probe 2026-12-24 · listed since 2026-12-18
 
 Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK
 
@@ -38,7 +38,7 @@ Use `opencode/<model-id>` and select the Free variant. Offers rotate. NVIDIA off
 
 ### [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-23 · listed since 2026-12-18
+🤖 Coding agents & CLIs · no card · last probe 2026-12-24 · listed since 2026-12-18
 
 Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.
 
@@ -62,7 +62,7 @@ DeepSeek V4.1 Flash Fast is the default at full access. At limited access the de
 
 ### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-23 · listed since 2026-12-18
+🔌 LLM APIs with free tier · no card · last probe 2026-12-24 · listed since 2026-12-18
 
 Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance
 
@@ -85,20 +85,9 @@ China-site AMD AI Developer Program account and API key required. Registration a
 - Callable ids: `DeepSeek-V4.1-Flash`
 - What you send is not used to train models ([the vendor's words](https://amd-aim.github.io/radeon-cloud-docs/api/terms/)).
 
-### [WorkBuddy (Tencent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/)
+## Rows that listed it before
 
-🤖 Coding agents & CLIs · no card · free until 2026-12-31 UTC · not offered in India and Russia · last probe 2026-12-17 · listed since 2026-12-18
-
-Tencent’s WorkBuddy desktop agent and WorkBuddy Code (formerly CodeBuddy), with Free plan credits and optional desktop check-in rewards
-
-- Limits, in the vendor's words: Base Free plan: 100 credits/month per account. Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over.
-
-Desktop check-in: 25 credits/day per account
-
-Signup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.
-
-Select DeepSeek Flash in the international WorkBuddy desktop app and check its free label before sending. WorkBuddy Code Free includes a subset of models and automatic model selection. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn additional rewards on monthly milestones. Rewards are tied to the calendar month. Users must be at least 18.
-- No API endpoint to paste: this row is a tool you install or sign in to.
+- [WorkBuddy (Tencent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/) — listed 2026-12-18 to 2026-12-24; the row itself is archived
 
 ## Related models
 

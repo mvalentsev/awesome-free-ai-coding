@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Abliterator.ai free tier: limits, free models, verified 2026-12-23'
+title: 'Abliterator.ai free tier: limits, free models, verified 2026-12-24'
 description: One-time inference credit for eligible new Google sign-ups, with Chat Completions and Messages endpoints. The credit “expires 24 hours after it is granted.” The provider issues “a limited number each day.” Use a verified Google email. Email-code registration creates an account without the credit…
 permalink: /providers/abliterator-ai/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: Abliterator.ai
 ---
 
@@ -11,7 +11,7 @@ crumb: Abliterator.ai
 
 # Abliterator.ai free tier
 
-🎁 Trials (no card when possible) · no card · provisional — added on 2026-12-12, a regular row from the first probe it passes on or after 2026-12-26 · **live** — last verified by a probe on 2026-12-23 · [abliterator.ai](https://abliterator.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · provisional — added on 2026-12-12, a regular row from the first probe it passes on or after 2026-12-26 · **live** — last verified by a probe on 2026-12-24 · [abliterator.ai](https://abliterator.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'qwen3.7-flash free: 2 providers, limits and ids, provider probes 2026-12-23'
+title: 'qwen3.7-flash free: 2 providers, limits and ids, provider probes 2026-12-24'
 description: qwen3.7-flash is served free by BazaarLink and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/qwen3.7-flash/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: qwen3.7-flash
 ---
 
@@ -11,7 +11,7 @@ crumb: qwen3.7-flash
 
 # Where qwen3.7-flash is free
 
-**2 rows on the list serve `qwen3.7-flash` free:** BazaarLink and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. The providers' last scheduled probes were on 2026-12-23; their offers are rechecked twice a week.
+**2 rows on the list serve `qwen3.7-flash` free:** BazaarLink and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: qwen3.7-flash
 
 ### [BazaarLink](https://mvalentsev.github.io/awesome-free-ai-coding/providers/bazaarlink/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-23 · listed since 2026-11-10
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-11-10
 
 OpenAI-compatible gateway with a shared free allowance on selected models and an auto:free router
 
@@ -46,7 +46,7 @@ The free models share each account's daily weighted allowance, reset at 00:00 UT
 
 ### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
 
-🔌 LLM APIs with free tier · not offered in mainland China · last probe 2026-12-23 · listed since 2026-09-25
+🔌 LLM APIs with free tier · not offered in mainland China · last probe 2026-12-24 · listed since 2026-09-25
 
 Singapore API token grants for individual models. Check the exact model ID before using a key.
 

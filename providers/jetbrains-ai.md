@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'JetBrains AI (AI Free) free tier: limits, free models, verified 2026-12-23'
+title: 'JetBrains AI (AI Free) free tier: limits, free models, verified 2026-12-24'
 description: 'Code completion and a limited cloud AI allowance in eligible JetBrains IDEs. Free models: mellum. Check the AI widget before counting on a refill. The AI Assistant guide describes a recurring allowance. An older licensing page calls it a “one-time, non-renewable limited quota for cloud LLM usage.”…'
 permalink: /providers/jetbrains-ai/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: JetBrains AI (AI Free)
 ---
 
@@ -11,7 +11,7 @@ crumb: JetBrains AI (AI Free)
 
 # JetBrains AI (AI Free) free tier
 
-🤖 Coding agents & CLIs · no card · not offered in mainland China, Russia, Hong Kong and 25 more places · **live** — last verified by a probe on 2026-12-23 · [jetbrains.com](https://www.jetbrains.com/ai/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · not offered in mainland China, Russia, Hong Kong and 25 more places · **live** — last verified by a probe on 2026-12-24 · [jetbrains.com](https://www.jetbrains.com/ai/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

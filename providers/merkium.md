@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Merkium free tier: limits, free models, verified 2026-12-21'
+title: 'Merkium free tier: limits, free models, verified 2026-12-24'
 description: Free OpenAI-compatible API access to Merkium's own listed models. Create a free API key in the Console without a credit card. Space out each request, including follow-ups to tool calls. Honor Retry-After on HTTP 429.
 permalink: /providers/merkium/
-last_modified_at: 2026-12-21
+last_modified_at: 2026-12-24
 crumb: Merkium
 ---
 
@@ -11,7 +11,7 @@ crumb: Merkium
 
 # Merkium free tier
 
-🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-21 · [merkium.nl](https://www.merkium.nl) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-24 · [merkium.nl](https://www.merkium.nl) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

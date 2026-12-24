@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'FreeInference (Harvard SEAS) free tier: limits, free models, verified 2026-12-23'
+title: 'FreeInference (Harvard SEAS) free tier: limits, free models, verified 2026-12-24'
 description: 'Harvard SEAS''s MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup. Free models: glm-5.3-flash, deepseek-v4-flash, qwen3.6. For adults with a free account. No card required. Capacity and usage…'
 permalink: /providers/freeinference/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: FreeInference (Harvard SEAS)
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # FreeInference (Harvard SEAS) free tier
 
-🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-23 · [freeinference.org](https://freeinference.org) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-24 · [freeinference.org](https://freeinference.org) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

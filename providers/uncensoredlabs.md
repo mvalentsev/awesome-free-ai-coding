@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'UncensoredLabs free tier: limits, free models, verified 2026-12-23'
+title: 'UncensoredLabs free tier: limits, free models, verified 2026-12-24'
 description: One-time signup credit for an OpenAI-compatible coding API. Eligible new accounts can sign up with an anonymous account key. Repeat trial claims may require email verification. Requests spend the credit at published model prices. The configured inference provider receives prompts and generates…
 permalink: /providers/uncensoredlabs/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: UncensoredLabs
 ---
 
@@ -11,7 +11,7 @@ crumb: UncensoredLabs
 
 # UncensoredLabs free tier
 
-🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-23 · [uncensoredlabs.dev](https://uncensoredlabs.dev/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-24 · [uncensoredlabs.dev](https://uncensoredlabs.dev/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

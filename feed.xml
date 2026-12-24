@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-23T20:02:58Z</updated>
+  <updated>2026-12-24T12:40:29Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/codebuddy/20261224T124029Z</id>
+    <title>Archived: WorkBuddy (Tencent)</title>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/"/>
+    <updated>2026-12-24T12:40:29Z</updated>
+    <summary type="text">3 failed probes in a row, last passed 2026-12-17</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/oaklm/20261223T200258Z</id>
     <title>Added: OakLM</title>
@@ -143,7 +150,7 @@
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/codebuddy/20261218T211328Z</id>
     <title>Free models changed: WorkBuddy (Tencent)</title>
-    <link rel="alternate" href="https://www.workbuddy.ai/"/>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/"/>
     <updated>2026-12-18T21:13:28Z</updated>
     <summary type="text">added deepseek-v4.1-flash-1214 · free models: deepseek-v4.1-flash-1214</summary>
   </entry>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://llmtr.com"/>
     <updated>2026-12-14T22:21:07Z</updated>
     <summary type="text">dropped deepseek-v4.1-flash, kimi-k3.1-pro · free models: nemotron-3-ultra, qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b, sage-s2.1-flash, muse-ember-1.1, bienenelfe-1.1</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/freepi/20261214T160020Z</id>
-    <title>Added: Freepi</title>
-    <link rel="alternate" href="https://freepi.ai"/>
-    <updated>2026-12-14T16:00:20Z</updated>
-    <summary type="text">Terminal coding agent with an ad-funded daily allowance and a personal inference API.</summary>
   </entry>
 </feed>

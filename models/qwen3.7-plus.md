@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'qwen3.7-plus free: 1 provider, limits and ids, provider probes 2026-12-23'
+title: 'qwen3.7-plus free: 1 provider, limits and ids, provider probes 2026-12-24'
 description: qwen3.7-plus is served free by Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/qwen3.7-plus/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: qwen3.7-plus
 ---
 
@@ -11,7 +11,7 @@ crumb: qwen3.7-plus
 
 # Where qwen3.7-plus is free
 
-**One row on the list serves `qwen3.7-plus` free:** Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. The provider's last scheduled probe was on 2026-12-23; its offer is rechecked twice a week.
+**One row on the list serves `qwen3.7-plus` free:** Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. The provider's last scheduled probe was on 2026-12-24; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: qwen3.7-plus
 
 ### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
 
-🔌 LLM APIs with free tier · not offered in mainland China · last probe 2026-12-23 · listed since 2026-09-25
+🔌 LLM APIs with free tier · not offered in mainland China · last probe 2026-12-24 · listed since 2026-09-25
 
 Singapore API token grants for individual models. Check the exact model ID before using a key.
 

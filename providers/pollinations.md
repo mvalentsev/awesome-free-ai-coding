@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Pollinations.AI free tier: limits, free models, verified 2026-12-23'
+title: 'Pollinations.AI free tier: limits, free models, verified 2026-12-24'
 description: Classic OpenAI-compatible text API with an anonymous, rate-limited route. Classic routes openai-fast and its gpt-oss-20b alias to Nemotron 3.5 Lightning. The model behind the alias can change. The API reports one reply per network every 45 seconds and a 16,000-character prompt limit including…
 permalink: /providers/pollinations/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: Pollinations.AI
 ---
 
@@ -11,7 +11,7 @@ crumb: Pollinations.AI
 
 # Pollinations.AI free tier
 
-🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-23 · [pollinations.ai](https://pollinations.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-24 · [pollinations.ai](https://pollinations.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 > ⚠️ **Does not work as published since 2026-12-23.** Short chat requests work. Agent requests that exceed the Classic prompt limit return HTTP 413. Tool definitions count toward that limit.
 

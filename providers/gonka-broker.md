@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Gonka Broker free tier: limits, free models, verified 2026-12-23'
+title: 'Gonka Broker free tier: limits, free models, verified 2026-12-24'
 description: Monthly inference credit on the Gonka network. Activate the grant by verifying a mobile number by SMS. Free funds are spent first and expire at renewal. Free-only accounts have a lower request rate shown in the dashboard. The catalog charges its per-model rates against the allowance.
 permalink: /providers/gonka-broker/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: Gonka Broker
 ---
 
@@ -11,7 +11,7 @@ crumb: Gonka Broker
 
 # Gonka Broker free tier
 
-🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-23 · [gonkabroker.com](https://gonkabroker.com/free-llm-api/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-24 · [gonkabroker.com](https://gonkabroker.com/free-llm-api/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

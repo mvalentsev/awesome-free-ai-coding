@@ -3,7 +3,7 @@ layout: default
 title: 'Teapot Router free tier (archived): what it offered, and why it left the list'
 description: Independent prepaid API gateway with discretionary signup credit. Email verification and an account key are required. The vendor says signup credit is usually unavailable and advertises it on the homepage when offered. The amount appears on an eligible account. Signed-in users can check the…
 permalink: /providers/teapotrouter/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: Teapot Router
 ---
 
@@ -11,7 +11,7 @@ crumb: Teapot Router
 
 # Teapot Router free tier (archived)
 
-🎁 Trials (no card when possible) · no card · **archived** — 10 failed probes in a row, last passed 2026-11-19 · [teapotrouter.com](https://teapotrouter.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · **archived** — 11 failed probes in a row, last passed 2026-11-19 · [teapotrouter.com](https://teapotrouter.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What it offered
 

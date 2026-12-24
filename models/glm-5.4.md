@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'glm-5.4 free: 3 providers, limits and ids, provider probes 2026-12-23'
+title: 'glm-5.4 free: 3 providers, limits and ids, provider probes 2026-12-24'
 description: glm-5.4 is served free by AIHubMix (free models), TheGitAI and ZCode (Z.ai). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-5.4/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: glm-5.4
 ---
 
@@ -11,7 +11,7 @@ crumb: glm-5.4
 
 # Where glm-5.4 is free
 
-**3 rows on the list serve `glm-5.4` free:** AIHubMix (free models), TheGitAI and ZCode (Z.ai). None asks for a card. The providers' last scheduled probes were on 2026-12-23; their offers are rechecked twice a week. It measures **notable**: in the upper half of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/glm-5-4), below its strong bar.
+**3 rows on the list serve `glm-5.4` free:** AIHubMix (free models), TheGitAI and ZCode (Z.ai). None asks for a card. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week. It measures **notable**: in the upper half of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/glm-5-4), below its strong bar.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: glm-5.4
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-23 · listed since 2026-12-10
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-12-10
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
@@ -40,7 +40,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 ### [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-23 · listed since 2026-12-21
+🤖 Coding agents & CLIs · no card · last probe 2026-12-24 · listed since 2026-12-21
 
 Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.
 
@@ -57,7 +57,7 @@ Coding agent for existing repositories in a terminal and desktop app, with ongoi
 
 ### [ZCode (Z.ai)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zcode/)
 
-🎁 Trials (no card when possible) · no card · last probe 2026-12-23 · listed since 2026-12-10
+🎁 Trials (no card when possible) · no card · last probe 2026-12-24 · listed since 2026-12-10
 
 A desktop coding agent with a no-cost Start Plan that new users can claim after signing in.
 

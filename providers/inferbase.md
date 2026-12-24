@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Inferbase free tier: limits, free models, verified 2026-12-23'
+title: 'Inferbase free tier: limits, free models, verified 2026-12-24'
 description: Managed chat, embeddings and reranking on a card-free trial for new organizations. The daily managed allowance covers chat, embeddings and rerank on models priced up to $2 per million output tokens. Managed inference is free for a new organization’s first 10 days. A purchase of $10 or more in…
 permalink: /providers/inferbase/
-last_modified_at: 2026-12-23
+last_modified_at: 2026-12-24
 crumb: Inferbase
 ---
 
@@ -11,7 +11,7 @@ crumb: Inferbase
 
 # Inferbase free tier
 
-🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-23 · [inferbase.ai](https://inferbase.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-24 · [inferbase.ai](https://inferbase.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 
