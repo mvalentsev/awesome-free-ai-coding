@@ -685,7 +685,6 @@ entries:
     aa_auto: false
   - family: muse-ember-1.1
     table_name: Muse Ember 1.1 Free
-    tier: notable
     aa_model: muse-ember-1-1
   newcomers:
   - family: flint-v1.1
@@ -3636,7 +3635,6 @@ entries:
   free_part: models
   models:
   - family: glm-5.4
-    tier: notable
     aa_model: glm-5-4
   - family: glm-5.3
     aa_model: glm-5-3
@@ -8909,7 +8907,6 @@ entries:
   free_part: models
   models:
   - family: glm-5.4
-    tier: notable
     aa_model: glm-5-4
   - family: glm-5.3
     aa_model: glm-5-3

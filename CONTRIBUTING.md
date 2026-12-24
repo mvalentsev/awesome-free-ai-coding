@@ -220,7 +220,7 @@ upper half, which earns the model a page of its own and no strong mark — and n
 tier below the median or where nothing was measured. An explicit `null` score in
 a readable current leaderboard clears the old tier; a missing model or unreadable
 source preserves it for review. The measurement writer accepts only the reviewed
-index version `5.1`; a missing, ambiguous or different revision stops it before
+index version `5.1.1`; a missing, ambiguous or different revision stops it before
 registry or snapshot writes. The snapshot records its version and keeps missing
 measurements, unscored records and deprecated variants distinct. Scores from
 different index revisions must not be combined in one current comparison.

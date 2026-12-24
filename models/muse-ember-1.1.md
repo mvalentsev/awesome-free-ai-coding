@@ -11,7 +11,7 @@ crumb: muse-ember-1.1
 
 # Where muse-ember-1.1 is free
 
-**One row on the list serves `muse-ember-1.1` free:** opencode. It asks for no card. The provider's last scheduled probe was on 2026-12-24; its offer is rechecked twice a week. It measures **notable**: in the upper half of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/muse-ember-1-1), below its strong bar.
+**One row on the list serves `muse-ember-1.1` free:** opencode. It asks for no card. The provider's last scheduled probe was on 2026-12-24; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 

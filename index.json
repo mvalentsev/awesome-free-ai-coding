@@ -1597,7 +1597,6 @@
         {
           "family": "muse-ember-1.1",
           "table_name": "Muse Ember 1.1 Free",
-          "tier": "notable",
           "aa_model": "muse-ember-1-1"
         },
         {
@@ -7099,7 +7098,6 @@
       "models": [
         {
           "family": "glm-5.4",
-          "tier": "notable",
           "aa_model": "glm-5-4"
         },
         {
@@ -15422,7 +15420,6 @@
       "models": [
         {
           "family": "glm-5.4",
-          "tier": "notable",
           "aa_model": "glm-5-4"
         },
         {
@@ -24168,22 +24165,20 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/"
     },
     {
+      "family": "muse-ember-1.1",
+      "rows": [
+        "opencode"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/"
+    },
+    {
       "family": "glm-5.4",
       "rows": [
         "aihubmix",
         "thegitai",
         "zcode"
       ],
-      "tier": "notable",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/"
-    },
-    {
-      "family": "muse-ember-1.1",
-      "rows": [
-        "opencode"
-      ],
-      "tier": "notable",
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/"
     },
     {
       "family": "mimo-v2.6-pro",

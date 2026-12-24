@@ -267,6 +267,27 @@ def test_curated_directory_keeps_middle_providers_and_key_links_with_one_read(mo
 
 
 @respx.mock
+def test_numbered_directory_and_linked_provider_headings_keep_all_offers(monkeypatch):
+    import freetier_radar.discovery as disc
+
+    repo = "open-free-llm-api/awesome-freellm-apis"
+    url = f"https://raw.githubusercontent.com/{repo}/HEAD/README.md"
+    monkeypatch.setattr(disc, "CURATED_FEEDS", [f for f in disc.CURATED_FEEDS if f.startswith(url + "#")])
+    _quiet_searches()
+    directory = "## Contents\n## 47 Free Provider Directory\n| Provider | Access |\n## Top Free Models\n"
+    details = ("## Provider Details\n" + "| free model | 10 RPM |\n" * 600 +
+               '### <img src="icon" /> <a href="https://example.org/">Cloudflare Workers AI</a>\n' +
+               "| free model | 5 RPM |\n" * 600)
+    route = respx.get(url).respond(200, text="intro\n" + directory + details + "## One-Click Setup\n")
+    metadata = respx.get(f"https://api.github.com/repos/{repo}").respond(200, json={"archived": False})
+    with httpx.Client() as client:
+        ev = gather_evidence(["q1"], set(), env={}, http=client)
+    assert not ev.feed_warnings and not ev.feed_overflow
+    assert "".join(ev.feeds.values()) == directory + details
+    assert route.call_count == metadata.call_count == 1
+
+
+@respx.mock
 def test_omniroute_reaches_the_prompt_with_the_complete_table_and_corrections(monkeypatch):
     import freetier_radar.discovery as disc
 

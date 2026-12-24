@@ -57,10 +57,11 @@ SCORES_PATH = Path(__file__).with_name("intelligence-index.json")
 TIMEOUT = httpx.Timeout(60.0, connect=10.0)
 FRONTIER_WITHIN = 10.0
 STRONG_WITHIN = 25.0
-# https://artificialanalysis.ai/methodology/intelligence-benchmarking, 2026-12-18:
-# v5.1 reweights nine evaluations, including FrontierPhysics and Terminal-Bench-Science.
+# https://artificialanalysis.ai/methodology/intelligence-benchmarking, 2026-12-24.
+# Both Terminal-Bench evaluations use context compaction. FrontierPhysics
+# includes runs reaching the time limit during a tool call.
 # Review new revisions before replacing the complete measured series.
-INDEX_VERSION = "5.1"
+INDEX_VERSION = "5.1.1"
 
 # Artificial Analysis /leaderboards/models, checked 2026-10-19: Next.js ships
 # string chunks; scored rows use initialModels, older pages used models.

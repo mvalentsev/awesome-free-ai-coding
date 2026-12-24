@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
-from itertools import zip_longest
+from itertools import pairwise, zip_longest
 from typing import Callable, Mapping
 from urllib.parse import urldefrag, urlparse, urlsplit
 
@@ -30,6 +30,12 @@ from .review_leads import collect_leads
 from .source_urls import valid_source_url
 
 TIMEOUT = httpx.Timeout(30.0, connect=10.0)
+
+
+def _sections(url: str, *headings: str) -> list[str]:
+    """Read adjacent ranges from one document, sharing each boundary."""
+    return [f"{url}#{start}:{end}" for start, end in pairwise(headings)]
+
 
 # The lists read on every run. Their opposite is sources.yaml: lists read once
 # and put down, with the date and the reason. A candidate feed belongs in one
@@ -50,13 +56,13 @@ CURATED_FEEDS = [
     # provider with a free type, a monthly figure and a ToS flag, and notes on what
     # it has just removed as well as added. Read the table and corrections as
     # separate bounded sections, reusing one HTTP response. Checked 2026-12-08.
-    "https://raw.githubusercontent.com/cheaper-inference/OmniRoute/HEAD/docs/reference/FREE_TIERS.md#per-provider-free-tier:what-changed-since-the-shipped-catalog",
-    "https://raw.githubusercontent.com/cheaper-inference/OmniRoute/HEAD/docs/reference/FREE_TIERS.md#what-changed-since-the-shipped-catalog:glossary",
-    # A directory rather than a router: one table of providers with a free-model
-    # count and a "Credit Card?" column per row, regenerated daily from freellm.net.
-    # Leads only. Read from its provider directory up to its per-model catalog: the
-    # directory and its base-URL table sit between a pitch and that catalog.
-    "https://raw.githubusercontent.com/open-free-llm-api/awesome-freellm-apis/HEAD/README.md#provider-directory:best-free-models",
+    *_sections("https://raw.githubusercontent.com/cheaper-inference/OmniRoute/HEAD/docs/reference/FREE_TIERS.md",
+               "per-provider-free-tier", "what-changed-since-the-shipped-catalog", "glossary"),
+    # freellm.net README, checked 2026-12-24. The directory heading starts
+    # with a changing count. Keep its key links, top models and provider
+    # details, including the base URLs, up to the setup instructions.
+    *_sections("https://raw.githubusercontent.com/open-free-llm-api/awesome-freellm-apis/HEAD/README.md",
+               "contents", "provider-details", "cloudflare-workers-ai", "one-click-setup"),
     # A router's own list of the providers it takes keys for: one line each with a
     # label that says what the free offer is ("daily free-model quota", "shared
     # monthly credits", "$5 monthly with payment method") and the page that issues
@@ -74,9 +80,8 @@ CURATED_FEEDS = [
     # shaped like an entry. Leads only: its limits can contradict the vendor's own
     # docs. The directory now needs two bounded reads, followed by its base-URL
     # table (source checked 2026-12-08).
-    "https://raw.githubusercontent.com/nejib1/Free-LLM/HEAD/README.md#provider-directory:one-time-trial-credits",
-    "https://raw.githubusercontent.com/nejib1/Free-LLM/HEAD/README.md#one-time-trial-credits:quick-reference",
-    "https://raw.githubusercontent.com/nejib1/Free-LLM/HEAD/README.md#quick-reference:guides",
+    *_sections("https://raw.githubusercontent.com/nejib1/Free-LLM/HEAD/README.md",
+               "provider-directory", "one-time-trial-credits", "quick-reference", "guides"),
     # A proxy that runs Claude Code, Codex and other agents on other providers'
     # models, and the providers it takes keys for: one table row each with the
     # page that issues the key and an example model id. It is read because it
@@ -95,8 +100,7 @@ CURATED_FEEDS = [
     # and destination links (Markdown page checked 2026-11-14). Consumer, audio
     # and image tools are mixed in; coding/API scope still needs vendor proof.
     # Two bounded sections keep the offers within the existing excerpt budget.
-    "https://aihot.news/free-tokens.md#每天都能领:其他福利",
-    "https://aihot.news/free-tokens.md#其他福利:回答提示",
+    *_sections("https://aihot.news/free-tokens.md", "每天都能领", "其他福利", "回答提示"),
 ]
 
 # Published export at aifree.dev/data, reviewed 2026-11-30. Only destination
@@ -272,7 +276,8 @@ def _feed_excerpt(text: str, limit: int = FEED_TEXT_LIMIT) -> str:
 def _slug(heading: str) -> str:
     """A Markdown heading the way GitHub anchors it: lowercase, punctuation
     dropped, spaces as hyphens."""
-    return re.sub(r"\s+", "-", re.sub(r"[^\w\s-]", "", heading.lower()).strip())
+    visible = TAG.sub("", heading)
+    return re.sub(r"\s+", "-", re.sub(r"[^\w\s-]", "", visible.lower()).strip())
 
 
 def _section_bounds(text: str, url: str) -> tuple[int, int] | None:
@@ -316,13 +321,13 @@ def _read_feed(client: httpx.Client, feed: str, env: Mapping[str, str],
                overflow: dict[str, dict]) -> tuple[str | None, list[str]]:
     """The excerpt of one curated feed the scout reads, and what is wrong with it:
     a feed that could not be read, a heading gone, an elided section,
-    or an archived repository. None of
-    these fails the run; each is a line in the log saying what to do about it."""
+    or an archived repository. Elision also marks discovery incomplete."""
     name = _feed_name(feed)
     try:
         source, _ = urldefrag(feed)
         r = responses.get(source)
-        if r is None:
+        first_read = r is None
+        if first_read:
             r = client.get(source)
             responses[source] = r
         r.raise_for_status()
@@ -354,7 +359,7 @@ def _read_feed(client: httpx.Client, feed: str, env: Mapping[str, str],
                                for url in found - sent})
         overflow[feed] = {"section_characters": len(section), "omitted_characters": elided,
                           "omitted_urls": omitted_urls}
-    archived = _archived_repo(client, feed, env)
+    archived = _archived_repo(client, feed, env) if first_read else None
     if archived:
         warnings.append(archived)
     return excerpt, warnings

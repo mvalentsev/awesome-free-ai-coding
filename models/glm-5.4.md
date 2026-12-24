@@ -11,7 +11,7 @@ crumb: glm-5.4
 
 # Where glm-5.4 is free
 
-**3 rows on the list serve `glm-5.4` free:** AIHubMix (free models), TheGitAI and ZCode (Z.ai). None asks for a card. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week. It measures **notable**: in the upper half of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/glm-5-4), below its strong bar.
+**3 rows on the list serve `glm-5.4` free:** AIHubMix (free models), TheGitAI and ZCode (Z.ai). None asks for a card. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 

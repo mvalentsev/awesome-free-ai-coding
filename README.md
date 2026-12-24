@@ -27,12 +27,12 @@
 - **[Kiro](https://kiro.dev/)** — `claude-sonnet-4` · `claude-sonnet-4.5` · `deepseek-v3.2` · `glm-5` · [+3&nbsp;more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kiro/)<br><sub>What you send may be used to train or improve models unless you turn that off.</sub>
 - **[Google Antigravity](https://antigravity.google)** — `gemini-4-hydrogen`<br><sub>What you send may be used to train or improve models unless you turn that off.</sub>
 
-**Free models, compared.** Current [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models) v5.1 scores, read 2026-12-23, highest first. These scores compare general capabilities. Each linked provider offers the model free under the conditions beside its name.
+**Free models, compared.** Current [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/leaderboards/models) v5.1.1 scores, read 2026-12-24, highest first. These scores compare general capabilities. Each linked provider offers the model free under the conditions beside its name.
 
 <div align="center">
 <a href="https://mvalentsev.github.io/awesome-free-ai-coding/models/"><picture>
   <source media="(max-width: 600px)" srcset="assets/readme/strong-narrow.svg">
-  <img alt="Bar chart of the 10 models live offers here serve free, by Artificial Analysis Intelligence Index v5.1 score read 2026-12-23: the strongest, deepseek-v4.1-flash-1214, scores 37.7 and is free on 3 offers; the top of the index, Claude Opus 5.6, 64.8" src="assets/readme/strong.svg" width="860">
+  <img alt="Bar chart of the 10 models live offers here serve free, by Artificial Analysis Intelligence Index v5.1.1 score read 2026-12-24: the strongest, deepseek-v4.1-flash-1214, scores 39.6 and is free on 3 offers; the top of the index, Claude Opus 5.6, 65.2" src="assets/readme/strong.svg" width="860">
 </picture></a>
 </div>
 
@@ -41,8 +41,8 @@
 <br>
 
 - [`deepseek-v4.1-flash-1214`][] — [opencode](https://opencode.ai) · [Freebuff](https://freebuff.com) · [AMD Radeon Cloud Token Factory](https://developer.amd.com.cn/login?source=bjOVsdlfc)
-- [`glm-5.4`][] — [AIHubMix (free models)](https://aihubmix.com) · [TheGitAI](https://thegit.ai) · [ZCode (Z.ai)](https://zcode.z.ai/en)
 - [`muse-ember-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/) — [opencode](https://opencode.ai)
+- [`glm-5.4`][] — [AIHubMix (free models)](https://aihubmix.com) · [TheGitAI](https://thegit.ai) · [ZCode (Z.ai)](https://zcode.z.ai/en)
 - [`mimo-v2.6-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-pro/) — [AIHubMix (free models)](https://aihubmix.com)
 - [`glm-5.3-flash`][] — [NVIDIA NIM (build.nvidia.com)](https://build.nvidia.com) · [AIHubMix (free models)](https://aihubmix.com) · [TheGitAI](https://thegit.ai) · [AMD Radeon Cloud Token Factory](https://developer.amd.com.cn/login?source=bjOVsdlfc) · [ZCode (Z.ai)](https://zcode.z.ai/en) · [FreeInference (Harvard SEAS)](https://freeinference.org) · [OrcaRouter (free models)](https://www.orcarouter.ai) · [BeatAPI (free models)](https://beatapi.io)
 - [`gpt-6-luna`][] — [Codex (ChatGPT Free)](https://learn.chatgpt.com/docs/pricing) · [TheGitAI](https://thegit.ai)
