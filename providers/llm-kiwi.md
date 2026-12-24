@@ -56,7 +56,7 @@ curl -s https://api.llm.kiwi/v1/chat/completions \
 - Source: <https://docs.llm.kiwi/models>
 - Source: <https://docs.llm.kiwi/api-reference.md>
 - Source: <https://api.llm.kiwi/v1/models>
-- Source: <https://llm.kiwi/register>
+- Source: <https://llm.kiwi/login>
 - Source: <https://llm.kiwi/privacy-policy>
 - Source: <https://llm.kiwi/terms-of-service>
 

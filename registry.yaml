@@ -10831,7 +10831,7 @@ entries:
   - https://docs.llm.kiwi/models
   - https://docs.llm.kiwi/api-reference.md
   - api.base_url/models
-  - https://llm.kiwi/register
+  - https://llm.kiwi/login
   - https://llm.kiwi/privacy-policy
   - &llm-kiwi-source-9 https://llm.kiwi/terms-of-service
   card_required: false
