@@ -3,7 +3,7 @@ layout: default
 title: 'Freepi free tier: limits, free models, verified 2026-12-24'
 description: Terminal coding agent with an ad-funded daily allowance and a personal inference API. Sign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance…
 permalink: /providers/freepi/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-25
 crumb: Freepi
 ---
 
@@ -27,7 +27,7 @@ CLI: Daily credits allowance: amount varies per account (Refill time shown in Ea
 
 CLI and Handoff: 4 sessions at once per account
 
-Sign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance. Look for Free Unlimited in the picker. Separate stream limits apply. Guests, Web, Bots and the inference API are excluded from the promotion. Free prompts and source code can be retained, licensed or sold. Purchased credits have a separate data-use policy.
+Sign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance. “Particle-1 and GLM 5.3 Flash are on the same uncounted lane while the server labels them Free Unlimited.” Check the picker before use. Separate stream limits apply. Guests, Web, Bots and the inference API are excluded from the promotion. Free prompts and source code can be retained, licensed or sold. Purchased credits have a separate data-use policy.
 
 ## Where it is offered
 

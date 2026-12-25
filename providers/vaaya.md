@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Vaaya free tier: limits, free models, verified 2026-12-24'
-description: OpenAI-compatible chat with a shared daily allowance for open models. Connect a GitHub account at least 90 days old for a key without payment. Each GitHub account can activate Free once. For a newer account, pay ₹99 by UPI or $1 by card. The payment becomes prepaid credit. The daily allowance…
+description: OpenAI-compatible chat with a shared daily allowance for open models. Connect GitHub to activate Free. “One free key per GitHub account. The account must be at least 90 days old. A newer one works after a one-time payment of ₹99 by UPI or $1 by card, which stays in your balance as credit for paid…
 permalink: /providers/vaaya/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-25
 crumb: Vaaya
 ---
 
@@ -27,7 +27,7 @@ No free model family is currently listed here; callable ids, where the row has t
 
 30 requests/minute per account
 
-Connect a GitHub account at least 90 days old for a key without payment. Each GitHub account can activate Free once. For a newer account, pay ₹99 by UPI or $1 by card. The payment becomes prepaid credit. The daily allowance covers all free chat models. At the cap, free calls return HTTP 429 until reset. Paid models use separate credit. Vaaya logs metadata and a short, redacted prefix of the first message. For accounts flagged for abuse it can retain full requests for 7 days.
+Connect GitHub to activate Free. “One free key per GitHub account. The account must be at least 90 days old. A newer one works after a one-time payment of ₹99 by UPI or $1 by card, which stays in your balance as credit for paid models.” The daily allowance covers all free chat models. At the daily cap, calls return HTTP 429 by default. Leave “Keep going on credit” off to avoid spending prepaid credit on the same model. Vaaya logs request metadata, a hash of the system prompt and “the first 200 characters of your first message with emails, phone numbers and keys removed”. “Full requests are kept only for accounts flagged for abuse, and deleted after 7 days.”
 
 ## Where it is offered
 

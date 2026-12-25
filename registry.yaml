@@ -6796,7 +6796,7 @@ entries:
   - https://docs.fireworks.ai/serverless/pricing
   - https://docs.fireworks.ai/getting-started/quickstart
   - https://docs.fireworks.ai/updates/changelog
-  - https://docs.fireworks.ai/nexus/harnesses/codex
+  - &fireworks-ai-source-7 https://docs.fireworks.ai/nexus/harnesses/codex
   card_required: false
   offering: Serverless inference on open-weight models with a $1 trial credit documented
     in the billing FAQ; current pricing no longer advertises a signup grant
@@ -6837,7 +6837,7 @@ entries:
     - accounts/fireworks/models/kimi-k3
     anthropic_base_url: https://api.fireworks.ai/inference
     codex:
-      source: https://docs.fireworks.ai/nexus/harnesses/codex
+      source: *fireworks-ai-source-7
       quote: Connect the Codex CLI to Fireworks with the Nexus CLI or manual setup
     note: ''
   data_use:
@@ -13291,17 +13291,18 @@ entries:
   url: https://freepi.ai
   source_urls:
   - https://freepi.ai/docs/getting-started
-  - https://freepi.ai/docs/api
+  - &freepi-source-2 https://freepi.ai/docs/api
   - https://freepi.ai/privacy
   card_required: false
   offering: Terminal coding agent with an ad-funded daily allowance and a personal
     inference API.
   limits: Sign in with GitHub, Google or email. Use `/usage` for credits and refill
     time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek
-    V4.1 Flash without spending their daily allowance. Look for Free Unlimited in
-    the picker. Separate stream limits apply. Guests, Web, Bots and the inference
-    API are excluded from the promotion. Free prompts and source code can be retained,
-    licensed or sold. Purchased credits have a separate data-use policy.
+    V4.1 Flash without spending their daily allowance. “Particle-1 and GLM 5.3 Flash
+    are on the same uncounted lane while the server labels them Free Unlimited.” Check
+    the picker before use. Separate stream limits apply. Guests, Web, Bots and the
+    inference API are excluded from the promotion. Free prompts and source code can
+    be retained, licensed or sold. Purchased credits have a separate data-use policy.
   quotas:
   - unit: credits
     period: day
@@ -13332,7 +13333,7 @@ entries:
     - deepseek-v4.1-flash
     anthropic_base_url: https://inference.freepi.ai
     codex:
-      source: https://freepi.ai/docs/api
+      source: *freepi-source-2
       quote: Current Codex CLI releases use the OpenAI Responses API
     note: The vendor documents a "free, ad-supported inference API" for personal use.
       A new session requires "explicit consent to the Terms of Service and Privacy
@@ -13450,27 +13451,30 @@ entries:
   - https://raw.githubusercontent.com/vaaya-ai/free-llm-api-examples/main/README.md
   card_required: false
   offering: OpenAI-compatible chat with a shared daily allowance for open models
-  limits: Connect a GitHub account at least 90 days old for a key without payment.
-    Each GitHub account can activate Free once. For a newer account, pay ₹99 by UPI
-    or $1 by card. The payment becomes prepaid credit. The daily allowance covers
-    all free chat models. At the cap, free calls return HTTP 429 until reset. Paid
-    models use separate credit. Vaaya logs metadata and a short, redacted prefix of
-    the first message. For accounts flagged for abuse it can retain full requests
-    for 7 days.
+  limits: Connect GitHub to activate Free. “One free key per GitHub account. The account
+    must be at least 90 days old. A newer one works after a one-time payment of ₹99
+    by UPI or $1 by card, which stays in your balance as credit for paid models.”
+    The daily allowance covers all free chat models. At the daily cap, calls return
+    HTTP 429 by default. Leave “Keep going on credit” off to avoid spending prepaid
+    credit on the same model. Vaaya logs request metadata, a hash of the system prompt
+    and “the first 200 characters of your first message with emails, phone numbers
+    and keys removed”. “Full requests are kept only for accounts flagged for abuse,
+    and deleted after 7 days.”
   quotas:
   - amount_from_quote: true
     unit: tokens
     period: day
     scope: account
     reset: Resets at midnight IST
-    source: *vaaya-source-1
-    quote: 200,000 tokens a day
+    source: *vaaya-source-2
+    quote: &vaaya-quota-1-quote 200,000 tokens a day and 30 requests a minute per
+      account
   - amount_from_quote: true
     unit: requests
     period: minute
     scope: account
-    source: *vaaya-source-1
-    quote: 30 requests a minute per account
+    source: *vaaya-source-2
+    quote: *vaaya-quota-1-quote
   free_part: models
   models: []
   api:

@@ -355,9 +355,11 @@ chat calls a day”, quote the whole clause once. With `amount_from_quote: true`
 the writer derives the payment condition and daily allowance together.
 
 For multiple rates on a page, reuse the same quote for each quota and set
-`amount_from_quote: true`. The writer derives `value_phrase` from the period
-for `N requests/minute and M requests/hour`, `N requests a minute, M a day`
-and `N requests per minute M requests per hour D requests per day`.
+`amount_from_quote: true`. The writer derives `value_phrase` from the unit and period
+for `N requests/minute and M requests/hour`, `N requests a minute, M a day`,
+`N requests per minute M requests per hour D requests per day` and
+`N tokens a day and M requests a minute per account`.
+Prefer the plan's own terms when a comparison lists the same amount for another service.
 Check a separate concurrency column with its own table selector.
 Keep any account or IP qualifier in the quote. Give each quota its own scope.
 
@@ -434,7 +436,7 @@ evidence without advertising a current allowance.
 ### Page and catalog evidence
 
 Keep each shared evidence URL in `source_urls`. The registry writer uses
-YAML anchors for matching probe, quota, payment, region and data-use links
+YAML anchors for matching probe, quota, payment, region, client setup and data-use links
 within a provider, including plan pages, current model IDs, their access
 conditions, output budgets and model exclusions. When a shared URL is absent from `source_urls`,
 the first evidence field that uses it holds the anchor.

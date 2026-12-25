@@ -3336,7 +3336,7 @@ def _row_payload(e: Entry) -> dict:
                 del quota_payload["condition_quote"], quota_payload["value_phrase"]
                 if tier[2]:
                     del quota_payload["condition"]
-            elif quota.request_rate():
+            elif quota.quoted_rate():
                 del quota_payload["value_phrase"]
         if quota.window_from_quote:
             quota_payload.pop("window", None)
@@ -3571,6 +3571,7 @@ def _link_evidence(row: dict) -> None:
             reuse(condition, "source")
     for field in ("api", "client_lane"):
         lane = row.get(field, {})
+        reuse(lane.get("codex"), "source")
         for mid in lane.get("model_ids", []):
             for checks in ("model_bindings", "model_access", "opencode_output_sources", "free_routers"):
                 reuse(lane.get(checks, {}).get(mid), "source")

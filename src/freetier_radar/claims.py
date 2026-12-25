@@ -488,7 +488,8 @@ def _shared_source(root: Path) -> tuple[str, ...]:
     other = "https://example.org/terms"
     row = {"id": "sample", "url": url, "source_urls": [url],
            "probe": {"endpoint": url, "model_exclusions": [{"source": url}]},
-           "api": {"model_ids": ["one"], "model_access": {"one": {"source": url}}},
+           "api": {"model_ids": ["one"], "model_access": {"one": {"source": url}},
+                   "codex": {"source": url}},
            "page_catalog": {"source": url, "budgets": [{"amount_source": url}]},
            "quotas": [{"source": url}], "access": {"source": url},
            "border": {"source": other}, "data_use": {"url": other}}
@@ -528,14 +529,20 @@ def _request_tier(root: Path) -> tuple[str, ...]:
 
 
 def _request_rates(root: Path) -> tuple[str, ...]:
-    examples = ("N requests/minute and M requests/hour", "N requests a minute, M a day",
-                "N requests per minute M requests per hour D requests per day")
-    periods = (("minute", "hour"), ("minute", "day"), ("minute", "hour", "day"))
-    for example, selected in zip(examples, periods, strict=True):
-        quote = example.replace("N", "12").replace("M", "350").replace("D", "2,500")
-        rates = [UsageQuota(source="https://example.org/limits", quote=quote, period=p, unit="requests",
-                            scope="account", amount_from_quote=True) for p in selected]
-        if [q.amount for q in rates] != [12, 350, 2500][:len(selected)]:
+    rpm, rph, rpd = (("requests", p) for p in ("minute", "hour", "day"))
+    examples = {
+        "N requests/minute and M requests/hour": (rpm, rph),
+        "N requests a minute, M a day": (rpm, rpd),
+        "N requests per minute M requests per hour D requests per day": (rpm, rph, rpd),
+        "N tokens a day and M requests a minute per account": (("tokens", "day"), rpm),
+    }
+    amounts = {"N": 12, "M": 350, "D": 2500}
+    substitutions = str.maketrans({key: f"{n:,}" for key, n in amounts.items()})
+    for example, selected in examples.items():
+        quote = example.translate(substitutions)
+        rates = [UsageQuota(source="https://example.org/limits", quote=quote, period=period, unit=unit,
+                            scope="account", amount_from_quote=True) for unit, period in selected]
+        if [q.amount for q in rates] != list(amounts.values())[:len(selected)]:
             return ()
     return ("value_phrase", *examples)
 
@@ -855,8 +862,10 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           "models.quoted_time_deadline, bars.arrivals and the expiry and renewal tests"),
     Claim("CONTRIBUTING.md", r"selects `(rpm)` for minute quotas and `(rpd)` for day quotas\. Any number in the\s+condition must match `(min_paid_usd)`",
           _request_tier, "quotas.UsageQuota.request_tier and payment threshold controls in tests/test_quotas.py"),
-    Claim("CONTRIBUTING.md", r"The writer derives `(value_phrase)` from the period\s+for `([^`]+)`, `([^`]+)`\s+and `([^`]+)`\.",
-          _request_rates, "quotas.UsageQuota.request_rate and period isolation tests in tests/test_quotas.py"),
+    Claim("CONTRIBUTING.md", r"The writer derives `(value_phrase)` from the unit and period\s+"
+          r"for `([^`]+)`, `([^`]+)`,\s+`([^`]+)` and\s+`([^`]+)`\.",
+          _request_rates, "quotas.UsageQuota.quoted_rate and period isolation tests in tests/test_quotas.py",
+          generated=True),
     Claim("CONTRIBUTING.md", r"Keep each shared evidence URL in `(source_urls)`\.[^#]*?output budgets and model exclusions", _shared_source,
           "models.save_registry, _link_evidence and the provider isolation test"),
     Claim("CONTRIBUTING.md", r"links an identical `(value_phrase)` to its `(quote)` with a YAML"

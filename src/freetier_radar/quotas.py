@@ -324,11 +324,21 @@ class UsageQuota(BaseModel):
             return parts['value'], parts['period']
         return None
 
-    def request_rate(self) -> str | None:
-        """Select one request count from a complete set of named periods."""
-        if self.read != 'page' or self.unit != 'requests':
+    def quoted_rate(self) -> str | None:
+        """Select a rate only when the complete clause identifies its unit and period."""
+        if self.read != 'page':
             return None
         count = _COUNT
+        # https://vaaya.ai/terms, checked 2026-12-25. Keep both caps and
+        # the account scope together, even if a comparison repeats one cap.
+        mixed = rf'(?P<day>{count} tokens a day) and (?P<minute>{count} requests a minute) per account'
+        if match := re.fullmatch(mixed, self.quote, re.I):
+            if (self.scope != 'account' or self.window != 1
+                    or (self.unit, self.period) not in (('tokens', 'day'), ('requests', 'minute'))):
+                raise ValueError('quota must match the quoted account rate, unit and period')
+            return match[self.period]
+        if self.unit != 'requests':
+            return None
         for pattern in (
             rf'(?P<minute>{count} requests/minute) and (?P<hour>{count} requests/hour)(?: per [^0-9./]+)?\.?',
             rf'(?:[A-Za-z ]+ )?(?P<minute>{count} requests a minute), (?P<day>{count} a day)\.?',
@@ -440,7 +450,7 @@ class UsageQuota(BaseModel):
             self.value_phrase = self.value_phrase or self.quote
             self.amount_from_quote = True
             selected_amount = labeled[1]
-        selected = self.request_rate() if fixed else None
+        selected = self.quoted_rate() if fixed else None
         if selected:
             if self.value_phrase and self.value_phrase != selected:
                 raise ValueError('quota value_phrase must match the rate for its period')
@@ -540,7 +550,7 @@ class UsageQuota(BaseModel):
             ) and phrase.casefold().endswith(' input'):
                 # In "N input and M output tokens", both counts share the noun.
                 unit_phrase += ' tokens'
-            if selected and selected.lower().endswith(' a day'):
+            if selected and self.unit == 'requests' and selected.lower().endswith(' a day'):
                 unit_phrase += ' requests'
             if not re.search(units, unit_phrase, re.I) or (periods and not re.search(periods, period_evidence, re.I)):
                 raise ValueError('quota unit and period need evidence in their source quote')
@@ -610,7 +620,7 @@ def quota_changes(body: str, quota: UsageQuota) -> list[str]:
     evidence = ((quota.quote, 'quote'), (quota.reset, 'reset'),
                 (quota.condition_quote, 'condition'), (quota.period_quote, 'renewal/grant evidence'))
     phrases = [(flatten(phrase), label) for phrase, label in evidence if phrase]
-    if quota.read == 'catalog':
+    if quota.is_catalog:
         try:
             response = httpx.Response(200, text=body)
             items = _catalog_items(response) or []
@@ -619,6 +629,7 @@ def quota_changes(body: str, quota: UsageQuota) -> list[str]:
         by_id = {}
         for item in items:
             by_id.setdefault(_model_id(item), []).append(item)
+    if quota.read == 'catalog':
         notes = []
         for mid in quota.model_ids:
             matches = by_id.get(mid, [])
@@ -647,11 +658,9 @@ def quota_changes(body: str, quota: UsageQuota) -> list[str]:
     if quota.read == 'table':
         notes.extend(_table_changes(body, quota))
     if quota.read == 'catalog-field':
-        try:items = _catalog_items(httpx.Response(200,text=body)) or []
-        except (ValueError,TypeError):items = []
         binding = quota.catalog_field
         for mid in quota.model_ids:
-            models = [m for m in items if _model_id(m) == mid]
+            models = by_id.get(mid, [])
             values = []
             for model in models:
                 rows = model.get(binding.collection)

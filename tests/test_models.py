@@ -1027,14 +1027,16 @@ def test_offer_page_tracks_its_sources_without_moving_the_key_url(tmp_path):
     url = "https://example.org/free"
     row = {**sample_entry(), "url": url, "source_urls": [url], "models": [],
            "probe": {"type": "page-keywords", "endpoint": url, "keywords": ["Free chat for developers"]},
-           "api": {"key_url": url, "model_ids": ["chat"]}}
+           "api": {"key_url": url, "model_ids": ["chat"],
+                   "codex": {"base_url": url, "source": url, "quote": "Configure Codex with this endpoint"}}}
     path = tmp_path / "registry.yaml"
     save_registry(path, [Entry.model_validate(row)])
     new = url + "-plan"
     path.write_text(path.read_text().replace(url, new, 1))
     edited, = load_registry(path)
     assert edited.url == edited.source_urls[0] == edited.probe.endpoint == new
-    assert edited.api.key_url == url
+    assert edited.api.codex.source == new
+    assert edited.api.key_url == edited.api.codex.base_url == url
 
 
 def test_free_api_list_round_trips_without_table_columns(tmp_path):

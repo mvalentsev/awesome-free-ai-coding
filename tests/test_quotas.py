@@ -834,6 +834,34 @@ def test_paired_request_rates_follow_one_quote(tmp_path, quote, period, amount):
         quota_text(dict(rate, period='minute', quote=quote.replace('60', '-60')))
 
 
+@respx.mock
+async def test_daily_tokens_cannot_come_from_a_neighboring_plan(tmp_path):
+    from freetier_radar.models import load_registry, save_registry
+
+    quote = '120,000 tokens a day and 30 requests a minute per account'
+    common = dict(source=QUOTA['source'], scope='account', quote=quote, amount_from_quote=True)
+    daily = dict(common, unit='tokens', period='day')
+    minute = dict(common, unit='requests', period='minute')
+    entry = Entry.model_validate({**BASE, 'quotas': [daily, minute]})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [entry])
+    assert 'value_phrase:' not in path.read_text()
+    entry, = load_registry(path)
+    assert [q.amount for q in entry.quotas] == [120000, 30]
+    for mismatch in (dict(daily, unit='requests'), dict(minute, period='day'),
+                     dict(minute, window=2), dict(daily, scope='ip')):
+        with pytest.raises(ValueError):
+            quota_text(mismatch)
+
+    respx.get(entry.probe.endpoint).respond(200, text=entry.probe.keywords[0])
+    limits = respx.get(QUOTA['source'])
+    async with httpx.AsyncClient() as client:
+        for amount, status in [('120,000', ProbeStatus.PASS), ('90,000', ProbeStatus.STALE_IDS)]:
+            limits.respond(200, text=f'Free: {quote.replace("120,000", amount)}. Other: 120,000 tokens a day.')
+            result = await probe_entry(client, entry, attempts=1, backoff=0)
+            assert result.status is status
+
+
 def test_quota_table_follows_the_active_model_but_keeps_vendor_labels(tmp_path):
     from freetier_radar.models import load_registry, save_registry
 

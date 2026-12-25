@@ -22332,7 +22332,7 @@
       ],
       "card_required": false,
       "offering": "Terminal coding agent with an ad-funded daily allowance and a personal inference API.",
-      "limits": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff: 4 sessions at once per account\n\nSign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance. Look for Free Unlimited in the picker. Separate stream limits apply. Guests, Web, Bots and the inference API are excluded from the promotion. Free prompts and source code can be retained, licensed or sold. Purchased credits have a separate data-use policy.",
+      "limits": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff: 4 sessions at once per account\n\nSign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance. “Particle-1 and GLM 5.3 Flash are on the same uncounted lane while the server labels them Free Unlimited.” Check the picker before use. Separate stream limits apply. Guests, Web, Bots and the inference API are excluded from the promotion. Free prompts and source code can be retained, licensed or sold. Purchased credits have a separate data-use policy.",
       "quotas": [
         {
           "unit": "credits",
@@ -22415,7 +22415,7 @@
           "deepseek-v4.1-flash"
         ],
         "what": "Terminal coding agent with an ad-funded daily allowance and a personal inference API.",
-        "limits": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff: 4 sessions at once per account\n\nSign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance. Look for Free Unlimited in the picker. Separate stream limits apply. Guests, Web, Bots and the inference API are excluded from the promotion. Free prompts and source code can be retained, licensed or sold. Purchased credits have a separate data-use policy.",
+        "limits": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff: 4 sessions at once per account\n\nSign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance. “Particle-1 and GLM 5.3 Flash are on the same uncounted lane while the server labels them Free Unlimited.” Check the picker before use. Separate stream limits apply. Guests, Web, Bots and the inference API are excluded from the promotion. Free prompts and source code can be retained, licensed or sold. Purchased credits have a separate data-use policy.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -22552,7 +22552,7 @@
       ],
       "card_required": false,
       "offering": "OpenAI-compatible chat with a shared daily allowance for open models",
-      "limits": "200,000 tokens/day per account. Resets at midnight IST\n\n30 requests/minute per account\n\nConnect a GitHub account at least 90 days old for a key without payment. Each GitHub account can activate Free once. For a newer account, pay ₹99 by UPI or $1 by card. The payment becomes prepaid credit. The daily allowance covers all free chat models. At the cap, free calls return HTTP 429 until reset. Paid models use separate credit. Vaaya logs metadata and a short, redacted prefix of the first message. For accounts flagged for abuse it can retain full requests for 7 days.",
+      "limits": "200,000 tokens/day per account. Resets at midnight IST\n\n30 requests/minute per account\n\nConnect GitHub to activate Free. “One free key per GitHub account. The account must be at least 90 days old. A newer one works after a one-time payment of ₹99 by UPI or $1 by card, which stays in your balance as credit for paid models.” The daily allowance covers all free chat models. At the daily cap, calls return HTTP 429 by default. Leave “Keep going on credit” off to avoid spending prepaid credit on the same model. Vaaya logs request metadata, a hash of the system prompt and “the first 200 characters of your first message with emails, phone numbers and keys removed”. “Full requests are kept only for accounts flagged for abuse, and deleted after 7 days.”",
       "quotas": [
         {
           "amount": 200000.0,
@@ -22560,16 +22560,18 @@
           "period": "day",
           "scope": "account",
           "reset": "Resets at midnight IST",
-          "source": "https://vaaya.ai/free-llm-api",
-          "quote": "200,000 tokens a day"
+          "source": "https://vaaya.ai/terms",
+          "quote": "200,000 tokens a day and 30 requests a minute per account",
+          "value_phrase": "200,000 tokens a day"
         },
         {
           "amount": 30.0,
           "unit": "requests",
           "period": "minute",
           "scope": "account",
-          "source": "https://vaaya.ai/free-llm-api",
-          "quote": "30 requests a minute per account"
+          "source": "https://vaaya.ai/terms",
+          "quote": "200,000 tokens a day and 30 requests a minute per account",
+          "value_phrase": "30 requests a minute"
         }
       ],
       "free_part": "models",
@@ -22663,7 +22665,7 @@
           "openai/gpt-oss-20b:free"
         ],
         "what": "OpenAI-compatible chat with a shared daily allowance for open models",
-        "limits": "200,000 tokens/day per account. Resets at midnight IST\n\n30 requests/minute per account\n\nConnect a GitHub account at least 90 days old for a key without payment. Each GitHub account can activate Free once. For a newer account, pay ₹99 by UPI or $1 by card. The payment becomes prepaid credit. The daily allowance covers all free chat models. At the cap, free calls return HTTP 429 until reset. Paid models use separate credit. Vaaya logs metadata and a short, redacted prefix of the first message. For accounts flagged for abuse it can retain full requests for 7 days.",
+        "limits": "200,000 tokens/day per account. Resets at midnight IST\n\n30 requests/minute per account\n\nConnect GitHub to activate Free. “One free key per GitHub account. The account must be at least 90 days old. A newer one works after a one-time payment of ₹99 by UPI or $1 by card, which stays in your balance as credit for paid models.” The daily allowance covers all free chat models. At the daily cap, calls return HTTP 429 by default. Leave “Keep going on credit” off to avoid spending prepaid credit on the same model. Vaaya logs request metadata, a hash of the system prompt and “the first 200 characters of your first message with emails, phone numbers and keys removed”. “Full requests are kept only for accounts flagged for abuse, and deleted after 7 days.”",
         "why": "",
         "access": "",
         "modelAccess": {},
