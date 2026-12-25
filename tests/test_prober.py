@@ -1140,6 +1140,31 @@ async def test_account_group_prices_join_to_exact_callable_ids():
 
 
 @respx.mock
+async def test_live_tariff_needs_a_serving_route_and_both_sets_of_zero_prices():
+    # https://api.inferall.ai/ai/v1/models and /v1/models, checked 2026-12-24.
+    def tariff(**fields):
+        return dict(type="token", inputPerM=0, outputPerM=0, billedInputPerM=0,
+                    billedOutputPerM=0) | fields
+
+    prices = {"moonshotai/kimi-k3": tariff(), "z-ai/glm-5.3": tariff(),
+              "down": tariff(status="down"), "billed": tariff(billedOutputPerM=1),
+              "metered": tariff(), "wrong-id": tariff(), "missing": tariff(billedInputPerM=None)}
+    catalog = nim_catalog("moonshotai/kimi-k3", "z-ai/glm-5.3", "down", "billed",
+                          "metered", "wrong.id", "missing")
+    for row in catalog["data"]:
+        row["pricing"] = {"prompt": "0", "completion": "1" if row["id"] == "metered" else "0"}
+    mock_nim(catalog, prices)
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, nim_entry(), backoff=0)
+        assert result.status is ProbeStatus.PASS, result.detail
+        prices["z-ai/glm-5.3"]["status"] = "down"
+        mock_nim(catalog, prices)
+        result = await probe_entry(client, nim_entry(), backoff=0)
+        assert result.status is ProbeStatus.STALE_IDS and "z-ai/glm-5.3" in result.detail
+    assert free_list_dates(httpx.Response(200, json=prices), list(prices)) == {}
+
+
+@respx.mock
 async def test_a_family_the_free_list_no_longer_marks_is_no_longer_free():
     """A catalog id the free list no longer marks free fails: the catalog keeps
     the id either way, so the mark is the offer."""

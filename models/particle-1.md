@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'particle-1 free: 1 provider, limits and ids, provider probes 2026-12-24'
-description: particle-1 is served free by AIHubMix (free models). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'particle-1 free: 2 providers, limits and ids, provider probes 2026-12-24'
+description: particle-1 is served free by AIHubMix (free models) and CrowLLM (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/particle-1/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-25
 crumb: particle-1
 ---
 
@@ -11,7 +11,7 @@ crumb: particle-1
 
 # Where particle-1 is free
 
-**One row on the list serves `particle-1` free:** AIHubMix (free models). It asks for no card. The provider's last scheduled probe was on 2026-12-24; its offer is rechecked twice a week.
+**2 rows on the list serve `particle-1` free:** AIHubMix (free models) and CrowLLM (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -37,6 +37,17 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://aihubmix.com`
 - Codex CLI: [`configs/codex/aihubmix.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/aihubmix.config.toml) — copy it to `~/.codex/`, then `codex -p aihubmix -m particle-1-free`; set up on the lane by the vendor's own page, <https://docs.aihubmix.com/en/api/Codex-CLI>: "Connect AIHubMix in Codex (CLI and desktop app)"
 - Callable ids: `particle-1-free`
+
+### [CrowLLM (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/)
+
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-12-25
+
+Free OpenAI-compatible Chat Completions with an account API key
+
+- Limits, in the vendor's words: The Free account queues requests with a low request ceiling and no burst headroom. The free model cards specify no credit card and no trial timer. Other models in the same account group may be metered.
+- Base URL: `https://crowllm.com/v1`
+- Key: `CROWLLM_API_KEY` — get one at <https://crowllm.com/keys>
+- Callable ids: `particle-1:free`
 
 ## Rows that listed it before
 

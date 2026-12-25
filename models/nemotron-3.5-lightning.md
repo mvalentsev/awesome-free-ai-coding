@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'nemotron-3.5-lightning free: 9 providers, limits and ids, provider probes 2026-12-24'
-description: nemotron-3.5-lightning is served free by opencode, OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), Freebuff, AIHubMix (free models), Vercel AI Gateway and BazaarLink. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at…
+title: 'nemotron-3.5-lightning free: 10 providers, limits and ids, provider probes 2026-12-24'
+description: nemotron-3.5-lightning is served free by opencode, OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), Freebuff, AIHubMix (free models), Vercel AI Gateway, BazaarLink and CrowLLM (free models). Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code…
 permalink: /models/nemotron-3.5-lightning/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-25
 crumb: nemotron-3.5-lightning
 ---
 
@@ -11,7 +11,7 @@ crumb: nemotron-3.5-lightning
 
 # Where nemotron-3.5-lightning is free
 
-**9 rows on the list serve `nemotron-3.5-lightning` free:** opencode, OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), Freebuff, AIHubMix (free models), Vercel AI Gateway and BazaarLink. Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
+**10 rows on the list serve `nemotron-3.5-lightning` free:** opencode, OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), Freebuff, AIHubMix (free models), Vercel AI Gateway, BazaarLink and CrowLLM (free models). Vercel AI Gateway asks for a card on file, the rest for none; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -214,15 +214,27 @@ The free models share each account's daily weighted allowance, reset at 00:00 UT
 - Key: `BAZAARLINK_API_KEY` — get one at <https://bazaarlink.ai/keys>
 - Callable ids: `nvidia/nemotron-3.5-lightning-free:free`
 
+### [CrowLLM (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/)
+
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-12-25
+
+Free OpenAI-compatible Chat Completions with an account API key
+
+- Limits, in the vendor's words: The Free account queues requests with a low request ceiling and no burst headroom. The free model cards specify no credit card and no trial timer. Other models in the same account group may be metered.
+- Base URL: `https://crowllm.com/v1`
+- Key: `CROWLLM_API_KEY` — get one at <https://crowllm.com/keys>
+- Callable ids: `nemotron-3.5-lightning-30b-a3b:free`
+
 ## Rows that listed it before
 
 - [Cline](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cline/) — listed 2026-11-05 to 2026-12-24
 
 ## Related models
 
-- [`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/) — free at opencode, OpenRouter (free models), Kilo Code, NVIDIA NIM (build.nvidia.com), Cline, AIHubMix (free models) and LLMTR
+- [`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/) — free at opencode, OpenRouter (free models), Kilo Code, NVIDIA NIM (build.nvidia.com), Cline, AIHubMix (free models), LLMTR and CrowLLM (free models)
 - [`nemotron-3-nano-omni`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-nano-omni/) — free at OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models) and TokenRouter
-- [`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/) — free at OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models) and LLMTR
+- [`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/) — free at OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models), LLMTR and CrowLLM (free models)
+- [`nemotron-3.5-bolt-e4b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-bolt-e4b/) — free at NVIDIA NIM (build.nvidia.com) and CrowLLM (free models)
 
 ---
 

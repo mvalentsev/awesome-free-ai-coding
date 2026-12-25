@@ -1062,3 +1062,53 @@ def test_amount_and_interval_follow_one_edit_in_either_order():
         assert set(saved['quotas'][0]).isdisjoint({'amount', 'window', 'value_phrase', 'period_quote'})
         saved['quotas'][0]['quote'] = updated
         assert expected in quota_summary(Entry.model_validate(saved))
+
+
+def test_paid_daily_upgrade_uses_one_quote_for_price_and_cap(tmp_path):
+    from freetier_radar.models import load_registry, save_registry
+
+    quote = 'the $5 starter pack raises that to 50 chat calls a day'
+    raw = {**QUOTA, 'period': 'day', 'scope': 'account', 'quote': quote,
+           'amount_from_quote': True}
+    del raw['amount']
+    entry = Entry.model_validate({**BASE, 'quotas': [raw]})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [entry])
+    saved = path.read_text()
+    assert saved.count('$5') == saved.count('50') == 1
+    assert load_registry(path) == [entry]
+    path.write_text(saved.replace('$5', '$7').replace('50 chat', '63 chat'))
+    updated = load_registry(path)[0].quotas[0]
+    assert updated.amount == 63
+    assert updated.condition == 'After the $7 starter pack'
+    with pytest.raises(ValueError, match='condition'):
+        Entry.model_validate({**BASE, 'quotas': [{**raw, 'condition': 'After the $50 starter pack'}]})
+
+
+@respx.mock
+async def test_script_amount_tracks_the_selected_plan_not_a_matching_neighbor(tmp_path):
+    from datetime import date
+    from freetier_radar.models import load_registry, save_registry
+    from freetier_radar.quotas import quota_moved
+
+    quote = '"limit":200'
+    quota = {**QUOTA, 'read': 'script-field', 'reviewed_on': '2026-11-01', 'quote': quote,
+             'source': BASE['probe']['endpoint'],
+             'script_field': {'script_id': 'plans', 'collection': 'products',
+                              'where': {'name': 'Free'}, 'field': 'limit'}}
+    entry = Entry.model_validate({**BASE, 'quotas': [quota],
+                                  'probe': {**BASE['probe'], 'machinery_keywords': [quote]}})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [entry])
+    text = path.read_text()
+    assert text.count('200') == 1
+    path.write_text(text.replace('200', '400'))
+    row, = load_registry(path)
+    assert row.quotas[0].amount == 400
+    assert row.probe.machinery_keywords == ['"limit":400']
+    body = ('<script type="application/json" id="plans">'
+            '{"products":[{"name":"Free","limit":200},{"name":"Pro","limit":400}]}</script>')
+    respx.get(quota['source']).respond(200, text=body)
+    async with httpx.AsyncClient() as client:
+        changes = await quota_moved(client, row, None, 1, 0, date(2026, 11, 2))
+    assert 'JSON plan field' in ' '.join(changes)

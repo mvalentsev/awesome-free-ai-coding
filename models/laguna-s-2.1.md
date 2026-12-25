@@ -3,7 +3,7 @@ layout: default
 title: 'laguna-s-2.1 free: no current listing, last listed 2026-12-18'
 description: No row currently lists laguna-s-2.1 under Free models. The list carried it at Vercel AI Gateway, Kilo Code, Nous Portal (Hermes Agent), AIHubMix (free models), OpenRouter (free models), Cline, Kenari and opencode until 2026-12-18. Each row's page gives its current offer.
 permalink: /models/laguna-s-2.1/
-last_modified_at: 2026-12-18
+last_modified_at: 2026-12-25
 crumb: laguna-s-2.1
 ---
 
@@ -28,7 +28,7 @@ crumb: laguna-s-2.1
 
 ## Related models
 
-- [`laguna-xs-2.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/laguna-xs-2.1/) — free at NVIDIA NIM (build.nvidia.com)
+- [`laguna-xs-2.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/laguna-xs-2.1/) — free at NVIDIA NIM (build.nvidia.com) and CrowLLM (free models)
 
 ---
 

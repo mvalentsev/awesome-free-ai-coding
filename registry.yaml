@@ -876,13 +876,13 @@ entries:
     state: variable
     label: Basic usage
     quote: For free users, it's a one-time allowance and doesn't reset monthly.
-    reviewed_on: '2026-11-17'
-  - amount: 5000.0
+    reviewed_on: '2026-12-25'
+  - amount_from_quote: true
     unit: completions
     period: month
     scope: account
     label: Autocompletion (where listed for Free)
-    quote: '"auto_completion_limit":5000'
+    quote: &trae-quota-2-quote '"auto_completion_limit":5000'
     read: script-field
     script_field:
       script_id: __MODERN_ROUTER_DATA__
@@ -892,8 +892,8 @@ entries:
         name: Free
         display_price: $0
       field: product_extra.subscription_extra.quota.auto_completion_limit
-    reviewed_on: '2026-11-17'
-  - amount: 2.0
+    reviewed_on: '2026-12-25'
+  - amount_from_quote: true
     unit: tasks
     period: concurrent
     scope: account
@@ -908,7 +908,7 @@ entries:
         name: Free
         display_price: $0
       field: product_extra.subscription_extra.quota.solo_agent_parallel_limit
-    reviewed_on: '2026-11-17'
+    reviewed_on: '2026-12-25'
   free_part: unnamed
   models: []
   data_use:
@@ -944,7 +944,7 @@ entries:
     require_zero_price: false
     machinery_keywords:
     - '"name":"Free"'
-    - '"auto_completion_limit":5000'
+    - *trae-quota-2-quote
     - '"advanced_model_request_limit":1000'
   first_seen: '2026-07-19'
   last_verified: '2026-12-23'
@@ -11681,7 +11681,9 @@ entries:
     label: Free requests
     quote: Up to 4 requests at once per account
   free_part: models
-  models: []
+  models:
+  - family: qwen4-35b-a3b
+    aa_auto: false
   api:
     base_url: https://cheapllm.shop/v1
     key_url: https://cheapllm.shop/signup
@@ -12408,7 +12410,30 @@ entries:
     headroom. The free model cards specify no credit card and no trial timer. Other
     models in the same account group may be metered.
   free_part: models
-  models: []
+  models:
+  - family: glm-4.6v-flash
+  - family: laguna-xs-2.1
+  - family: nemotron-3-ultra-550b-a55b-uncensored
+    aa_auto: false
+  - family: nemotron-3-ultra
+    aa_model: nvidia-nemotron-3-ultra-550b-a55b
+  - family: nemotron-3.5-bolt-e4b
+  - family: nemotron-3.5-lightning-30b-a3b-uncensored
+    aa_auto: false
+  - family: nemotron-3.5-lightning
+    aa_auto: false
+  - family: nemotron-3.5-super-vl-120b-a12b
+    aa_model: nemotron-3-5-super-vl
+  - family: particle-1-uncensored
+    aa_auto: false
+  - family: particle-1
+    aa_auto: false
+  - family: solar-mini-4
+    aa_auto: false
+  - family: step-5-preview-600b-a27b
+    aa_auto: false
+  - family: typhoon-v2.5-30b-a3b-instruct
+    aa_auto: false
   api:
     base_url: https://crowllm.com/v1
     key_url: https://crowllm.com/keys
@@ -12423,15 +12448,26 @@ entries:
     - nemotron-3.5-lightning-30b-a3b-uncensored:free
     - nemotron-3.5-lightning-30b-a3b:free
     - nemotron-3.5-super-vl-120b-a12b:free
-    - nemotron-3.5-super-vl:free
+    - &crowllm-model-9 nemotron-3.5-super-vl:free
     - particle-1-uncensored:free
     - particle-1:free
     - solar-mini4:free
-    - step-5-preview:free
+    - &crowllm-model-13 step-5-preview:free
     - typhoon-v2.5-30b-a3b-instruct
     - glm-5.3-flash:free
     - deepseek-v4-flash-0731:free
     - minimax-m2.7:free
+    model_bindings:
+      *crowllm-model-9:
+        family: nemotron-3.5-super-vl-120b-a12b
+        source: https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/modelcard
+        quote: NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4
+      *crowllm-model-13:
+        family: step-5-preview-600b-a27b
+        source: https://build.nvidia.com/stepfun-ai/step-5-preview
+        quote: 'Preview of StepFun''s Step 5: ~600B-total / 27B-active multimodal
+          MoE (text and image in, text out) with 1M context, reasoning and tool calling,
+          served in NVFP4.'
     ignored_ids:
     - crow-roleplay:free
     note: Create a Free account and API key. Use the exact ID with Chat Completions.
@@ -13759,3 +13795,75 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 116
+- id: inferall
+  name: InferAll
+  category: aggregator
+  url: https://inferall.ai
+  source_urls:
+  - https://inferall.ai/pricing
+  - https://inferall.ai/models
+  - https://inferall.ai/docs
+  - &inferall-source-4 https://inferall.ai/docs/rate-limits
+  - https://inferall.ai/docs/opencode
+  - &inferall-source-6 https://inferall.ai/security
+  card_required: false
+  offering: Open models hosted on NVIDIA NIM with a shared daily allowance and an
+    account API key.
+  limits: The daily allowance is shared across keys and models. Burst and shared-network
+    limits also apply. Starting checkout can interrupt free access. An optional starter
+    purchase becomes spendable credit. The gateway logs metadata and has not confirmed
+    how long request content is retained.
+  quotas:
+  - amount_from_quote: true
+    unit: requests
+    period: day
+    scope: account
+    label: Free without payment
+    reset: The daily count starts at 00:00 UTC and includes any trial calls made that
+      day.
+    source: *inferall-source-4
+    quote: unpaid accounts get 25 successful free open-model calls per UTC day, shared
+      across their keys and models
+  - amount_from_quote: true
+    unit: requests
+    period: day
+    scope: account
+    label: Chat
+    source: *inferall-source-4
+    quote: the $5 starter pack raises that to 50 chat calls a day
+  free_part: models
+  models: []
+  api:
+    base_url: https://api.inferall.ai/v1
+    key_url: https://inferall.ai/keys
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - nvidia/nemotron-3.5-super-vl-120b-a12b
+    - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+    - nvidia/nemotron-3.5-lightning-30b-a3b
+    - poolside/laguna-xs-2.1
+    - thinkingmachines/inkling-2-mini
+    - thinkingmachines/inkling-2-small
+    - qwen/qwen4-35b-a3b
+    anthropic_base_url: https://api.inferall.ai
+    exact_routing_header: 'X-Inferall-Routing: exact'
+    note: By default the gateway may switch models. The generated configurations disable
+      substitution. If a request fails, retry later or choose another free ID.
+  border:
+    left_out: []
+    'on': '2026-12-25'
+    source: *inferall-source-6
+  probe:
+    type: api-models
+    endpoint: api.base_url/models
+    keywords: []
+    free_marker: ''
+    require_zero_price: true
+    machinery_keywords: []
+    free_list: https://api.inferall.ai/ai/v1/models
+  first_seen: '2026-12-25'
+  last_verified: '2026-12-25'
+  probe_failures: 0
+  provisional: true
+  rank: 78

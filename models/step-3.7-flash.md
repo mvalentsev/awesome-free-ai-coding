@@ -3,7 +3,7 @@ layout: default
 title: 'step-3.7-flash free: no current listing, last listed 2026-12-11'
 description: No row currently lists step-3.7-flash under Free models. The list carried it at Nous Portal (Hermes Agent), Kilo Code, Kenari and Routeway until 2026-12-11. Each row's page gives its current offer.
 permalink: /models/step-3.7-flash/
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-25
 crumb: step-3.7-flash
 ---
 
@@ -24,7 +24,7 @@ crumb: step-3.7-flash
 
 ## Related models
 
-- [`step-5-preview-600b-a27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/step-5-preview-600b-a27b/) — free at NVIDIA NIM (build.nvidia.com)
+- [`step-5-preview-600b-a27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/step-5-preview-600b-a27b/) — free at NVIDIA NIM (build.nvidia.com) and CrowLLM (free models)
 
 ---
 

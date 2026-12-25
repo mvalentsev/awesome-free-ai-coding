@@ -107,6 +107,7 @@ SENTENCES: dict[str, Sentence] = {
     "authorization": Sentence(LITELLM_YAML, r"its keyless lane answers only a call with no "
                                             r"Authorization header, and LiteLLM sends one on "
                                             r"every call\."),
+    "routing": Sentence(CONTRIBUTING, r"LiteLLM forwards the routing header only to the selected provider\."),
     "own-keys": Sentence(CONTRIBUTING, r"A key the reader has not set never becomes another of "
                                        r"theirs\."),
     "codex": Sentence(LITELLM_PROFILE, r"Needs Codex CLI " + re.escape(CODEX_SINCE)
@@ -540,6 +541,7 @@ class _Record:
     path: str
     authorization: str | None
     body: object
+    routing: dict[str, str] = field(default_factory=dict)
 
 
 @dataclass
@@ -629,8 +631,10 @@ def _handler(lanes_: _Lanes):
                          self.path)
             lane = (m.group(1) or m.group(2)) if m else "?"
             with lanes_.lock:
+                routing = {k.lower(): v for k, v in self.headers.items()
+                           if k.lower().startswith("x-") and k.lower().endswith("-routing")}
                 lanes_.records.append(_Record(lane, self.path, self.headers.get("Authorization"),
-                                              body))
+                                              body, routing))
                 status = lanes_.status.get(int(lane), 200) if lane.isdigit() else 200
             if m is None or not isinstance(body, dict):
                 return self._send(404, b'{"error":{"message":"no such route"}}')
@@ -811,7 +815,7 @@ def _foreign_keys(records: list[_Record], by_index: dict[int, Lane]) -> list[str
 
 
 def _check_keys_set(run: _Run, version: str, binary: str, config: Path, lanes_: list[Lane],
-                    served: _Lanes, argv: list[str]) -> None:
+                    served: _Lanes, argv: list[str], routing: dict[str, dict[str, str]]) -> None:
     """Every lane's variable set: each entry answers through the proxy with its
     own key and without the flag, the proxy's /v1/responses reaches the lanes'
     chat completions, and a group whose lanes are all out of quota falls back."""
@@ -844,6 +848,15 @@ def _check_keys_set(run: _Run, version: str, binary: str, config: Path, lanes_: 
             run.note("flag", "violation" if flagged else "ok", v,
                      (f"use_chat_completions_api reached {', '.join(flagged[:8])}" if flagged else
                       f"no request of {len(records)} carried use_chat_completions_api"))
+            mismatches = []
+            for record in records:
+                if record.lane.isdigit():
+                    lane = by_index[int(record.lane)]
+                    if record.routing != routing.get(lane.name, {}):
+                        mismatches.append(lane.name)
+            run.note("routing", "violation" if mismatches else "ok", v,
+                     f"unexpected routing headers on {mismatches[:5]}" if mismatches else
+                     f"routing headers matched on {len(records)} requests")
             foreign = _foreign_keys(records, by_index)
             run.note("own-keys", "violation" if foreign else "ok", v,
                      "; ".join(foreign[:6]) if foreign else
@@ -1304,6 +1317,11 @@ def run_checks(root: Path, litellm: dict[str, str], codex: dict[str, str],
     run.note('router-pools', 'violation' if violations else 'ok', 'configuration',
              '; '.join(violations) if violations else 'automatic selection stays outside measured model pools')
     opencode = json.loads((root / 'configs/opencode.json').read_text(encoding='utf-8'))['provider']
+    routing = {}
+    for entry in entries:
+        if entry.api and entry.api.exact_routing_header:
+            expected = {k.lower(): v for k, v in entry.api.routing_headers.items()}
+            routing.update({f"{entry.id}/{mid}": expected for mid in entry.api.model_ids})
     unavailable = sorted(e.id for e in entries if e.api and e.api.opencode_unavailable and e.id in opencode)
     run.note('opencode-availability', 'violation' if unavailable else 'ok', 'configuration',
              'unavailable providers in the OpenCode config: ' + ', '.join(unavailable) if unavailable
@@ -1318,15 +1336,15 @@ def run_checks(root: Path, litellm: dict[str, str], codex: dict[str, str],
             def ignore_aliases(self, data):
                 return True
 
-        pointed.write_text(yaml.dump(point_lanes(config, base), Dumper=_NoAliases,
-                                     sort_keys=False), encoding="utf-8")
+        local = point_lanes(config, base)
+        pointed.write_text(yaml.dump(local, Dumper=_NoAliases, sort_keys=False), encoding="utf-8")
         pointed_json = run.work / "litellm.json"
-        pointed_json.write_text(json.dumps(point_lanes(config, base)), encoding="utf-8")
+        pointed_json.write_text(json.dumps(local), encoding="utf-8")
         try:
             for version in litellm_versions:
                 binary = litellm[version]
                 _check_policy(run, version, binary, pointed_json, lanes_, served)
-                _check_keys_set(run, version, binary, pointed, lanes_, served, run_argv)
+                _check_keys_set(run, version, binary, pointed, lanes_, served, run_argv, routing)
                 _check_no_keys(run, version, binary, pointed, lanes_, served,
                                profile_argv or run_argv, codex_versions)
                 _check_bare(run, version, binary, pointed, lanes_, served, run_argv)

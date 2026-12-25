@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import html
 import ipaddress
 import json
 import os
@@ -431,6 +432,69 @@ def read_public_page(url: str, time_left: float | None) -> httpx.Response:
         raise httpx.RequestError(type(exc).__name__) from exc
 
 
+def _article_text(zones: dict) -> str:
+    """Only follow notes and table cells inserted in the article, in reading order."""
+    def inserts(key):
+        return (op["insert"] for op in zones[key]["ops"])
+
+    def parts():
+        for op in zones["0"]["ops"]:
+            attrs = op.get("attributes", {})
+            if "zoneId" in attrs:
+                yield from inserts(attrs["zoneId"])
+            elif "aceTable" in attrs:
+                rows, cols = attrs["aceTable"].split()
+                for row in inserts(rows):
+                    for col in inserts(cols):
+                        yield from inserts("x" + row["id"] + "x" + col["id"])
+            else:
+                yield op["insert"]
+
+    return " ".join(value for value in parts() if isinstance(value, str) and value != "*").strip()
+
+
+def _public_document(response: httpx.Response) -> httpx.Response:
+    """Read only the current article in an otherwise empty app.
+
+    https://docs.trae.ai/ide/privacy-mode and /ide/supported-countries-and-regions,
+    checked 2026-12-24. Both route loaders carry the same published document.
+    Navigation, scripts, link attributes and other routes are not its text.
+    """
+    prefix = "window._ROUTER_DATA = "
+    if (not response.is_success or prefix.encode() not in response.content
+            or not empty_app_page(response) or browser_challenge(response)):
+        return response
+    try:
+        payload, = (script[len(prefix):] for attrs, script in page_scripts(response.text)
+                    if "src" not in attrs and script.startswith(prefix))
+        data = json.loads(payload)
+        loaders = data["loaderData"]
+        route = loaders["$"]
+        page, doc = route["pageDetail"], route["docDetail"]
+        if (data.get("errors") or route["isPublic"] is not True
+                or doc != loaders["layout"]["docDetail"] or doc["scope"] != "public"
+                or doc["deleted"] is not False or doc["visibility"] != 1
+                or doc["status"] != 1 or page["status"] != 1
+                or page["app_id"] != doc["app_id"] or page["lang"] != doc["lang"]
+                or response.url.path.rstrip("/") != f"/{page['path']}/{doc['path']}"):
+            return response
+        node = doc["content"]
+        while "children" in node:
+            node, = node["children"]
+        if node["componentType"] != "local.component.Text":
+            return response
+        text = _article_text(node["props"]["value"]["t"])
+    except (AttributeError, KeyError, TypeError, ValueError, RecursionError):
+        return response
+    if not text:
+        return response
+    article = httpx.Response(response.status_code, html=f"<article>{html.escape(text)}</article>",
+                             request=response.request)
+    article.extensions["page_read_attempts"] = [_receipt(response, "httpx"),
+                                                 _receipt(article, "route-document")]
+    return article
+
+
 def recover_page_sync(client: httpx.Client | httpx.AsyncClient, response: httpx.Response,
                       *, time_left: float | None = None) -> httpx.Response:
     """Keep the direct answer unless a bounded anonymous page read succeeds.
@@ -439,8 +503,10 @@ def recover_page_sync(client: httpx.Client | httpx.AsyncClient, response: httpx.
     authentication refusal, a rate limit, or a gone page never starts recovery.
     An empty Framer shell is retried only at the same page URL.
     """
-    if not _eligible(response, client) or (time_left is not None and time_left <= 0):
+    if time_left is not None and time_left <= 0:
         return response
+    if not _eligible(response, client):
+        return _public_document(response)
     attempts = [_receipt(response, "httpx")]
     seconds = min(RECOVERY_SECONDS, time_left) if time_left is not None else RECOVERY_SECONDS
     result = response
@@ -463,7 +529,7 @@ def recover_page_sync(client: httpx.Client | httpx.AsyncClient, response: httpx.
 
 async def recover_page(client: httpx.AsyncClient, response: httpx.Response) -> httpx.Response:
     if not _eligible(response, client):
-        return response
+        return _public_document(response)
     try:
         return await asyncio.wait_for(asyncio.to_thread(recover_page_sync, client, response),
                                       timeout=RECOVERY_SECONDS)

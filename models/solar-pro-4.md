@@ -3,7 +3,7 @@ layout: default
 title: 'solar-pro-4 free: 2 providers, limits and ids, provider probes 2026-12-24'
 description: solar-pro-4 is served free by Freebuff and Upstage (Solar API). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/solar-pro-4/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-25
 crumb: solar-pro-4
 ---
 
@@ -62,6 +62,7 @@ Apply through the program page. Upstage reviews applications and emails instruct
 
 ## Related models
 
+- [`solar-mini-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-mini-4/) — free at CrowLLM (free models)
 - [`solar-mini-4.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-mini-4.5/) — free at Freebuff (Unmetered offer) and Nous Portal (Hermes Agent)
 
 ---

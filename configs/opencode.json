@@ -754,6 +754,40 @@
         }
       }
     },
+    "inferall": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "InferAll",
+      "options": {
+        "baseURL": "https://api.inferall.ai/v1",
+        "headers": {
+          "X-Inferall-Routing": "exact"
+        },
+        "apiKey": "{env:INFERALL_API_KEY}"
+      },
+      "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "name": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+        },
+        "nvidia/nemotron-3.5-lightning-30b-a3b": {
+          "name": "nvidia/nemotron-3.5-lightning-30b-a3b"
+        },
+        "poolside/laguna-xs-2.1": {
+          "name": "poolside/laguna-xs-2.1"
+        },
+        "thinkingmachines/inkling-2-mini": {
+          "name": "thinkingmachines/inkling-2-mini"
+        },
+        "thinkingmachines/inkling-2-small": {
+          "name": "thinkingmachines/inkling-2-small"
+        },
+        "qwen/qwen4-35b-a3b": {
+          "name": "qwen/qwen4-35b-a3b"
+        }
+      }
+    },
     "vlm-run-gateway": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "VLM Run Gateway",

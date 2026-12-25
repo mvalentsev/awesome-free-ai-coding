@@ -49,7 +49,7 @@
 <text class="t label" x="30" y="651" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21">nemotron-3.5-super-vl-120b-a12b</text>
 <rect class="bar" x="30.0" y="663" width="103.1" height="16" rx="4"/>
 <text class="t score" x="445" y="678" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700">12.5</text>
-<text class="m offers" x="570" y="678" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="400">7</text>
+<text class="m offers" x="570" y="678" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="400">8</text>
 <text class="t label" x="30" y="715" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="21">command-a-plus</text>
 <rect class="bar" x="30.0" y="727" width="48.7" height="16" rx="4"/>
 <text class="t score" x="445" y="742" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700">5.9</text>

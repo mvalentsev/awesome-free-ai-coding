@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'glm-4.6v-flash free: 2 providers, limits and ids, provider probes 2026-12-24'
-description: glm-4.6v-flash is served free by Z.ai (Zhipu GLM) and NovAI. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'glm-4.6v-flash free: 3 providers, limits and ids, provider probes 2026-12-24'
+description: glm-4.6v-flash is served free by Z.ai (Zhipu GLM), NovAI and CrowLLM (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-4.6v-flash/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-25
 crumb: glm-4.6v-flash
 ---
 
@@ -11,7 +11,7 @@ crumb: glm-4.6v-flash
 
 # Where glm-4.6v-flash is free
 
-**2 rows on the list serve `glm-4.6v-flash` free:** Z.ai (Zhipu GLM) and NovAI. None asks for a card. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
+**3 rows on the list serve `glm-4.6v-flash` free:** Z.ai (Zhipu GLM), NovAI and CrowLLM (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -62,6 +62,17 @@ The daily allowance is shared across free chat, image and video models; media ke
 - Base URL: `https://aiapi-pro.com/v1`
 - Key: `NOVAI_API_KEY` — get one at <https://aiapi-pro.com/register.html>
 - Callable ids: `glm-4.6v-flash`
+
+### [CrowLLM (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/)
+
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-12-25
+
+Free OpenAI-compatible Chat Completions with an account API key
+
+- Limits, in the vendor's words: The Free account queues requests with a low request ceiling and no burst headroom. The free model cards specify no credit card and no trial timer. Other models in the same account group may be metered.
+- Base URL: `https://crowllm.com/v1`
+- Key: `CROWLLM_API_KEY` — get one at <https://crowllm.com/keys>
+- Callable ids: `glm-4.6v-flash:free`
 
 ## Rows that listed it before
 

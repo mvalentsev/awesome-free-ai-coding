@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'step-5-preview-600b-a27b free: 1 provider, limits and ids, provider probes 2026-12-24'
-description: step-5-preview-600b-a27b is served free by NVIDIA NIM (build.nvidia.com). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'step-5-preview-600b-a27b free: 2 providers, limits and ids, provider probes 2026-12-24'
+description: step-5-preview-600b-a27b is served free by NVIDIA NIM (build.nvidia.com) and CrowLLM (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/step-5-preview-600b-a27b/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-25
 crumb: step-5-preview-600b-a27b
 ---
 
@@ -11,7 +11,7 @@ crumb: step-5-preview-600b-a27b
 
 # Where step-5-preview-600b-a27b is free
 
-**One row on the list serves `step-5-preview-600b-a27b` free:** NVIDIA NIM (build.nvidia.com). It asks for no card. The provider's last scheduled probe was on 2026-12-24; its offer is rechecked twice a week.
+**2 rows on the list serve `step-5-preview-600b-a27b` free:** NVIDIA NIM (build.nvidia.com) and CrowLLM (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -36,6 +36,17 @@ No card, but an API key requires an NVIDIA Developer Program account and phone v
 - Key: `NVIDIA_NIM_API_KEY` — get one at <https://build.nvidia.com>
 - Callable ids: `stepfun-ai/step-5-preview`
 - What you send may be used to train or improve models ([the vendor's words](https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b)).
+
+### [CrowLLM (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/)
+
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-12-25
+
+Free OpenAI-compatible Chat Completions with an account API key
+
+- Limits, in the vendor's words: The Free account queues requests with a low request ceiling and no burst headroom. The free model cards specify no credit card and no trial timer. Other models in the same account group may be metered.
+- Base URL: `https://crowllm.com/v1`
+- Key: `CROWLLM_API_KEY` — get one at <https://crowllm.com/keys>
+- Callable ids: `step-5-preview:free`
 
 ---
 

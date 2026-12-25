@@ -3,7 +3,7 @@ layout: default
 title: Every free LLM API and coding agent on the list, with its evidence
 description: 'One page per provider: the free tier in the vendor''s own words, connection details, the evidence a live probe reads twice a week, and the row''s history.'
 permalink: /providers/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-25
 ---
 
 {% raw %}
@@ -36,7 +36,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [Baidu Comate (文心快码)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/baidu-comate/) — verified 2026-12-24
 - [Mistral Vibe and Studio](https://mvalentsev.github.io/awesome-free-ai-coding/providers/mistral-free/) — verified 2026-12-24
 - [TRAE (TraeCode)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/trae/) — verified 2026-12-23
-- [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/) — verified 2026-12-23 · `lfm2-8b-a1b` · `qwen4-35b-a3b`
+- [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/) — verified 2026-12-23 · `lfm2-8b-a1b` · [`qwen4-35b-a3b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen4-35b-a3b/)
 - [Qoder CN (formerly Lingma)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/qoder-cn/) — verified 2026-12-24
 - [CodeRabbit](https://mvalentsev.github.io/awesome-free-ai-coding/providers/coderabbit/) — verified 2026-12-24
 - [cubic](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cubic/) — verified 2026-12-24
@@ -63,7 +63,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [VLM Run Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vlm-run-gateway/) — verified 2026-12-24 · `qwen3.5-0.8b`
 - [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/) — verified 2026-12-24 · `deepseek-v4-flash-0731` · [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) · [`gemma-4-31b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-31b/) · [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/) · [`hy4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/) · [`mimo-v2.6-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-flash/) · [+5 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
 - [Cohere (trial keys)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cohere/) — verified 2026-12-24 · [`command-a-plus`](https://mvalentsev.github.io/awesome-free-ai-coding/models/command-a-plus/) · [`north-mini-code`](https://mvalentsev.github.io/awesome-free-ai-coding/models/north-mini-code/) · `command-a` · `command-a-reasoning` · `command-a-vision` · `command-r` · [+2 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cohere/)
-- [cheapllm.shop](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/) — verified 2026-12-24
+- [cheapllm.shop](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/) — verified 2026-12-24 · [`qwen4-35b-a3b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen4-35b-a3b/)
 - [SEA-LION (AI Singapore)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/sea-lion/) — verified 2026-12-24
 - [OpenTyphoon (SCB 10X)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opentyphoon/) — verified 2026-12-24
 - [Agnes AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/agnes-ai/) — verified 2026-12-24 · [`agnes-2.5-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/agnes-2.5-flash/) · [`agnes-3.0-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/agnes-3.0-flash/)
@@ -138,6 +138,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [dl.new](https://mvalentsev.github.io/awesome-free-ai-coding/providers/dl-new/) — verified 2026-12-24
 - [Token Harbor](https://mvalentsev.github.io/awesome-free-ai-coding/providers/token-harbor/) — verified 2026-12-24 · [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) · [`mimo-v2.6-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-flash/)
 - [TokenRouter](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/) — verified 2026-12-24 · [`nemotron-3-nano-omni`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-nano-omni/)
+- [InferAll](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferall/) — verified 2026-12-25
 - [Opper](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opper/) — verified 2026-12-24 · [`gemma-4-31b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-31b/)
 - [BlockRun (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/blockrun/) — verified 2026-12-24
 - [FreeAI.com](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeai/) — verified 2026-12-24
@@ -151,7 +152,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [BeatAPI (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/) — verified 2026-12-24 · [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) · [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/) · [`hy4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/)
 - [Experiential Labs](https://mvalentsev.github.io/awesome-free-ai-coding/providers/experiential-labs/) 💳 — verified 2026-12-23
 - [JZS Token](https://mvalentsev.github.io/awesome-free-ai-coding/providers/jzstoken/) — verified 2026-12-24
-- [CrowLLM (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/) — verified 2026-12-24
+- [CrowLLM (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/) — verified 2026-12-24 · [`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/) · [`glm-4.6v-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.6v-flash/) · [`laguna-xs-2.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/laguna-xs-2.1/) · [`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/) · `nemotron-3-ultra-550b-a55b-uncensored` · [`nemotron-3.5-bolt-e4b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-bolt-e4b/) · [+7 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/)
 - [Liquid Inference (Architect)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/liquid-inference/) — verified 2026-12-24
 
 ## Archived

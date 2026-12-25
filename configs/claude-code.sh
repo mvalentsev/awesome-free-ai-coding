@@ -134,6 +134,21 @@ claude-token-harbor() {
   claude "$@"
 }
 
+# ── InferAll · get a key: https://inferall.ai/keys
+#    callable ids: nvidia/nemotron-3.5-super-vl-120b-a12b, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, nvidia/nemotron-3.5-lightning-30b-a3b, poolside/laguna-xs-2.1, thinkingmachines/inkling-2-mini, thinkingmachines/inkling-2-small, qwen/qwen4-35b-a3b
+claude-inferall() {
+  if [ -z "${INFERALL_API_KEY:-}" ]; then
+    echo "claude-inferall: set INFERALL_API_KEY first (configs/free-llm.env.example)" >&2
+    return 1
+  fi
+  ANTHROPIC_BASE_URL="https://api.inferall.ai" \
+  ANTHROPIC_AUTH_TOKEN="$INFERALL_API_KEY" \
+  ANTHROPIC_API_KEY="" \
+  ANTHROPIC_CUSTOM_HEADERS='X-Inferall-Routing: exact' \
+  ANTHROPIC_MODEL="nvidia/nemotron-3.5-super-vl-120b-a12b" \
+  claude "$@"
+}
+
 # ── AMD Radeon Cloud Token Factory · get a key: https://developer.amd.com.cn/login?source=bjOVsdlfc
 #    callable ids: MiMo-V2.6-Flash, DeepSeek-V4.1-Flash, DeepSeek-V4-Flash, GLM-5.3-Flash, Qwen3.8-27B, Gemma-4-31B-IT, MiniCPM-V-4.7-35B-A3B, MiniCPM-V-4.7-1B, MiniCPM5-2B, Hy4-flash, Qwen4-35B-A3B, Qwen3.8-Flash-Next
 claude-amd-token-factory() {

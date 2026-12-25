@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'cheapllm.shop free tier: limits, free models, verified 2026-12-24'
-description: Model API with free Chat Completions and Messages for personal use. Register by email and create an API key. Free requests need no credit. Do not resell or proxy free access. The operator retains request metadata and signed-in chat history.
+description: 'Model API with free Chat Completions and Messages for personal use. Free models: qwen4-35b-a3b. Register by email and create an API key. Free requests need no credit. Do not resell or proxy free access. The operator retains request metadata and signed-in chat history.'
 permalink: /providers/cheapllm-shop/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-25
 crumb: cheapllm.shop
 ---
 
@@ -19,7 +19,7 @@ Model API with free Chat Completions and Messages for personal use
 
 ## Free models
 
-No free model family is currently listed here; callable ids, where the row has them, are under Connect.
+[`qwen4-35b-a3b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen4-35b-a3b/)
 
 ## Limits, in the vendor's words
 
@@ -61,6 +61,7 @@ curl -s https://cheapllm.shop/v1/chat/completions \
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-25` — Free models changed: added qwen4-35b-a3b
 - `2026-12-17` — Free models changed: dropped deepseek-v4.1-flash-1017
 - `2026-11-24` — Free models changed: added deepseek-v4.1-flash-1017
 - `2026-11-10` — Added: OpenAI- and Anthropic-compatible model API with free beta access and a permanent hourly Free tier

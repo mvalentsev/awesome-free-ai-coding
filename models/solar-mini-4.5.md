@@ -3,7 +3,7 @@ layout: default
 title: 'solar-mini-4.5 free: 2 providers, limits and ids, provider probes 2026-12-24'
 description: solar-mini-4.5 is served free by Freebuff and Nous Portal (Hermes Agent). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/solar-mini-4.5/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-25
 crumb: solar-mini-4.5
 ---
 
@@ -57,6 +57,7 @@ The Free plan covers the models on the portal’s Free Models list and includes 
 
 ## Related models
 
+- [`solar-mini-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-mini-4/) — free at CrowLLM (free models)
 - [`solar-pro-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-pro-4/) — free at Freebuff (Unmetered offer) and Upstage (Solar API) (until 2027-03-31)
 
 ---

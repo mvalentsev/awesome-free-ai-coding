@@ -7,6 +7,8 @@ and the probe. `ApiInfo.key_kind` and `ApiInfo.asks` decide; every place that
 words an ask keeps its words in a table keyed by `models.ASKS`, and these tests
 refuse a table that is missing one, so a new ask reaches every place or none.
 """
+import pytest
+
 from freetier_radar import render
 from freetier_radar.models import ASKS, ApiInfo
 from test_render import TODAY, make
@@ -19,7 +21,7 @@ def test_every_place_that_words_an_ask_words_every_ask():
     for name, table in tables.items():
         assert tuple(table) == ASKS, name
     everything = ApiInfo(base_url="https://x.example/v1", client_user_agent=True,
-                         session_header="x-session")
+                         session_header="x-session", exact_routing_header="X-Example-Routing: exact")
     assert tuple(name for name, _ in everything.asks()) == ASKS
 
 
@@ -65,3 +67,23 @@ def test_the_quickstart_sends_every_ask_its_lane_makes():
     assert f"  -H 'User-Agent: {render.QUICKSTART_USER_AGENT}' \\\n" in curl
     assert '  -H "x-session: quickstart-$RANDOM$RANDOM" \\\n' in curl
     assert curl.index("User-Agent") < curl.index("x-session")
+
+
+def test_exact_routing_stays_with_its_provider():
+    header = "X-Example-Routing: exact"
+    rows = [_lane("strict", exact_routing_header=header), _lane("plain")]
+    options = render.build_opencode_config(rows, TODAY)["provider"]
+    expected = {"X-Example-Routing": "exact"}
+    assert options["strict"]["options"]["headers"] == expected
+    assert "headers" not in options["plain"]["options"]
+    deployments = render.build_litellm_config(rows, TODAY)["model_list"]
+    assert {d["model_name"]: d["litellm_params"].get("extra_headers") for d in deployments
+            if not d["model_name"].startswith("free/")} == {"strict/glm-5": expected, "plain/glm-5": None}
+    assert f"ANTHROPIC_CUSTOM_HEADERS='{header}'" in render.build_claude_code_sh(rows, TODAY)
+    assert f"-H '{header}'" in render.build_provider_page(rows[0], [], TODAY)
+
+@pytest.mark.parametrize("header", ["Authorization: token", "X-Routing: auto", "X-A-Routing: exact\nX-B: 1",
+                                    "X-$(id)-Routing: exact", "X-A-Routing: exact\n"])
+def test_routing_selector_is_a_public_literal(header):
+    with pytest.raises(ValueError, match="exact_routing_header"):
+        _lane("bad", exact_routing_header=header)

@@ -5,8 +5,29 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-24T18:07:39Z</updated>
+  <updated>2026-12-25T00:03:11Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/cheapllm-shop/20261225T000311Z</id>
+    <title>Free models changed: cheapllm.shop</title>
+    <link rel="alternate" href="https://cheapllm.shop"/>
+    <updated>2026-12-25T00:03:11Z</updated>
+    <summary type="text">added qwen4-35b-a3b · free models: qwen4-35b-a3b</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/crowllm/20261225T000311Z</id>
+    <title>Free models changed: CrowLLM (free models)</title>
+    <link rel="alternate" href="https://crowllm.com"/>
+    <updated>2026-12-25T00:03:11Z</updated>
+    <summary type="text">added glm-4.6v-flash, laguna-xs-2.1, nemotron-3-ultra, nemotron-3-ultra-550b-a55b-uncensored, nemotron-3.5-bolt-e4b, nemotron-3.5-lightning, nemotron-3.5-lightning-30b-a3b-uncensored, nemotron-3.5-super-vl-120b-a12b, particle-1, particle-1-uncensored, solar-mini-4, step-5-preview-600b-a27b, typhoon-v2.5-30b-a3b-instruct · free models: glm-4.6v-flash, laguna-xs-2.1, nemotron-3-ultra-550b-a55b-uncensored, nemotron-3-ultra, nemotron-3.5-bolt-e4b, nemotron-3.5-lightning-30b-a3b-uncensored, nemotron-3.5-lightning, nemotron-3.5-super-vl-120b-a12b, particle-1-uncensored, particle-1, solar-mini-4, step-5-preview-600b-a27b, typhoon-v2.5-30b-a3b-instruct</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/inferall/20261225T000311Z</id>
+    <title>Added: InferAll</title>
+    <link rel="alternate" href="https://inferall.ai"/>
+    <updated>2026-12-25T00:03:11Z</updated>
+    <summary type="text">Open models hosted on NVIDIA NIM with a shared daily allowance and an account API key.</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/cline/20261224T180739Z</id>
     <title>Free models changed: Cline</title>
@@ -335,26 +356,5 @@
     <link rel="alternate" href="https://vercel.com/ai-gateway"/>
     <updated>2026-12-17T01:31:00Z</updated>
     <summary type="text">added flint-v1.1 · free models: laguna-s-2.1, nemotron-3.5-lightning, beam-1.0, arrow-2.5, flint-v1.1</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/logfare/20261217T005334Z</id>
-    <title>Archived: Logfare (Standard models)</title>
-    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/logfare/"/>
-    <updated>2026-12-17T00:53:34Z</updated>
-    <summary type="text">vendor-announced shutdown on 2026-12-17</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/amd-token-factory/20261216T100256Z</id>
-    <title>Free models changed: AMD Radeon Cloud Token Factory</title>
-    <link rel="alternate" href="https://developer.amd.com.cn/login?source=bjOVsdlfc"/>
-    <updated>2026-12-16T10:02:56Z</updated>
-    <summary type="text">added hy4-flash, qwen3.8-flash · free models: mimo-v2.6-flash, deepseek-v4.1-flash-1017, deepseek-v4-flash-0731, glm-5.3-flash, qwen3.8-27b, gemma-4-31b, minicpm-v-4.7-35b-a3b, minicpm-v-4.7-1b, minicpm5-2b, hy4-flash, qwen3.8-flash</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/llmtr/20261216T100256Z</id>
-    <title>Free models changed: LLMTR</title>
-    <link rel="alternate" href="https://llmtr.com"/>
-    <updated>2026-12-16T10:02:56Z</updated>
-    <summary type="text">dropped sage-s2.1-flash · free models: nemotron-3-ultra, qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b</summary>
   </entry>
 </feed>

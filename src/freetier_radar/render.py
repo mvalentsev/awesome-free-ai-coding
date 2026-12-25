@@ -596,6 +596,7 @@ ASK_CONFIG: dict[str, str | None] = {
     "user-agent": None,
     "session-header": ("every request needs a stable id per conversation in {}, which a static "
                        "config cannot supply"),
+    "exact-routing": None,
 }
 
 
@@ -987,7 +988,8 @@ def _curl(base_url: str, model_id: str, asks: list[tuple[str, str]],
 
 # Each ask as a header line of the quickstart's curl.
 _ASK_CURL = {"user-agent": "  -H 'User-Agent: " + QUICKSTART_USER_AGENT + "' \\",
-             "session-header": '  -H "{}: quickstart-$RANDOM$RANDOM" \\'}
+             "session-header": '  -H "{}: quickstart-$RANDOM$RANDOM" \\',
+             "exact-routing": "  -H '{}' \\"}
 
 
 def _watch_rows(watchlist: list[Watched], today: date) -> list[dict]:
@@ -1110,7 +1112,8 @@ def build_feed(events: list[Event], today: date, limit: int = FEED_ENTRIES,
 
 # Each ask as the connection table's cell says it, beside the key.
 _ASK_CELL = {"user-agent": "your client's own `User-Agent`",
-             "session-header": "`{}` per conversation"}
+             "session-header": "`{}` per conversation",
+             "exact-routing": "`{}`"}
 
 
 def _auth_cell(e: Entry) -> str:
@@ -1551,7 +1554,8 @@ def _site_sections(active: list[Entry], scores: dict | None = None) -> list[dict
 
 # Each ask as the site's connection table says it, after "also sends".
 _ASK_SITE = {"user-agent": "your client's own User-Agent",
-             "session-header": "{} per conversation"}
+             "session-header": "{} per conversation",
+             "exact-routing": "{}"}
 
 
 def _site_connections(connectable: list[Entry]) -> list[dict]:
@@ -1762,7 +1766,8 @@ def _plain_title(title: str) -> str:
 
 # Each ask as llms.txt says it, in the row's line.
 _ASK_TEXT = {"user-agent": "every request names its client in its own User-Agent",
-             "session-header": "every request needs a stable id per conversation in `{}`"}
+             "session-header": "every request needs a stable id per conversation in `{}`",
+             "exact-routing": "send `{}` to prevent model substitution"}
 
 
 def _llms_line(e: Entry, scores: dict | None = None) -> str:
@@ -1895,6 +1900,8 @@ def build_opencode_config(entries: list[Entry], today: date) -> dict:
         if e.api.opencode_unavailable:
             continue
         options: dict = {"baseURL": e.api.base_url}
+        if headers := e.api.routing_headers:
+            options["headers"] = headers
         if e.api.key_kind != "none":
             options["apiKey"] = "{env:" + env_var(e.id) + "}"
         # The ids the row lists and nothing else: a family names a model, not
@@ -2017,6 +2024,8 @@ def build_litellm_config(entries: list[Entry], today: date) -> dict:
         for model_id in _litellm_ids(e):
             params = {"model": f"openai/{model_id}", "api_base": e.api.base_url,
                       "api_key": _litellm_key(e), "use_chat_completions_api": True}
+            if headers := e.api.routing_headers:
+                params["extra_headers"] = headers
             if limits := e.api.model_limits.get(model_id):
                 params["max_tokens"] = limits.output_tokens
             access = id_access(e, model_id)
@@ -2262,7 +2271,8 @@ def build_codex_profile(e: Entry) -> str:
 # client the reader runs makes the ask for them.
 _ASK_ENV = {"user-agent": "",
             "session-header": ("#    header: every request needs a stable id per conversation in "
-                               "{} — send it from your client")}
+                               "{} — send it from your client"),
+            "exact-routing": "#    header: {}"}
 
 
 def build_env_example(entries: list[Entry], today: date) -> str:
@@ -2367,6 +2377,8 @@ def build_claude_code_sh(entries: list[Entry], today: date) -> str:
         else:
             lines.append(f'  ANTHROPIC_AUTH_TOKEN="${env_var(e.id)}" \\')
         lines.append('  ANTHROPIC_API_KEY="" \\')
+        if header := e.api.exact_routing_header:
+            lines.append(f"  ANTHROPIC_CUSTOM_HEADERS='{header}' \\")
         if e.api.model_ids:
             lines.append(f'  ANTHROPIC_MODEL="{preferred_ids(e)[0]}" \\')
         lines.append('  claude "$@"')
@@ -2447,7 +2459,8 @@ _ASK_PAGE = {"user-agent": ("- User-Agent: your client's own name and version, s
              "session-header": ("- Session header: `{}` — a stable id per conversation on every "
                                 "request, which the calling client sends itself; the generated "
                                 "LiteLLM, opencode, Claude Code and Codex configs leave this row "
-                                "out")}
+                                "out"),
+             "exact-routing": "- Routing header: `{}` to prevent model substitution"}
 
 
 def _connect_lines(e: Entry, ids: list[str], *, include_waiting: bool = False,
@@ -2578,7 +2591,6 @@ def _evidence_section(e: Entry, blocked: bool) -> list[str]:
         if probe.free_marker:
             how += f", free rows carrying `{probe.free_marker}`"
         if probe.free_list:
-            # No price to be zero: the mark is in a second document.
             how += (", each listed family checked for its free mark on the vendor's free list at "
                     + at(probe.free_list))
         elif probe.require_zero_price:

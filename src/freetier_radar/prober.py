@@ -514,7 +514,8 @@ async def anthropic_route_missing(client: httpx.AsyncClient, entry: Entry, attem
     body = ({**ANTHROPIC_PROBE_BODY, "model": entry.api.model_ids[0]}
             if entry.api.model_ids else ANTHROPIC_PROBE_BODY)
     resp, last = await _ask(lambda: client.post(url, json=body,
-                                                headers={"anthropic-version": "2023-06-01"},
+                                                headers={"anthropic-version": "2023-06-01",
+                                                         **entry.api.routing_headers},
                                                 timeout=TIMEOUT, follow_redirects=True),
                             attempts, backoff)
     if resp is None:
@@ -953,8 +954,9 @@ async def keyless_lane_verdict(client: httpx.AsyncClient, entry: Entry, attempts
     # A lane that wants an id per conversation (api.session_header) gets a fresh
     # one in every call, under this project's user agent, as the vendor asks any
     # client to.
-    headers = ({entry.api.session_header: str(uuid.uuid4())}
-               if entry.api.session_header else {})
+    headers = entry.api.routing_headers
+    if entry.api.session_header:
+        headers[entry.api.session_header] = str(uuid.uuid4())
     public = entry.api.public_key is not None
     if public:
         headers["Authorization"] = f"Bearer {entry.api.public_key}"
@@ -1705,15 +1707,42 @@ def _free_endpoints(resp: httpx.Response) -> dict[str, dict] | str:
     return free
 
 
-def _account_group_prices(response: httpx.Response) -> dict[str, bool] | str | None:
-    """CrowLLM /api/pricing, checked 2026-12-11. Account groups share a
-    tariff table. Join exact API IDs and require a zero charge in the free group."""
+def _tariff_check(response: httpx.Response) -> Callable[[dict], bool] | str | None:
+    """Return a test for an exact catalog row, a tariff error, or None for NGC."""
     try:
         body = response.json()
     except ValueError:
         return None
-    if not isinstance(body, dict) or "usable_group" not in body:
+    if not isinstance(body, dict):
         return None
+    if "usable_group" in body:
+        prices = _account_group_prices(body)
+        if isinstance(prices, str):
+            return prices
+        return lambda model: prices.get(_model_id(model), False)
+
+    # https://api.inferall.ai/ai/v1/models, checked 2026-12-24. /v1/models
+    # includes offline IDs at zero. The keyed tariff adds status and billed rates.
+    rates = ("inputPerM", "outputPerM", "billedInputPerM", "billedOutputPerM")
+    if not any(isinstance(row, dict) and "billedInputPerM" in row for row in body.values()):
+        return None
+
+    def live_free(model: dict) -> bool:
+        row = body.get(_model_id(model))
+        pricing = model.get("pricing")
+        return (isinstance(row, dict) and row.get("type") == "token"
+                and "status" not in row and not _is_withdrawn(row)
+                and all(_number(row.get(key)) == 0 for key in rates)
+                and isinstance(pricing, dict) and "prompt" in pricing and "completion" in pricing
+                and _free_flag(model) is not False and _price_of(model) == [0, 0]
+                and not _charges_elsewhere(model))
+
+    return live_free
+
+
+def _account_group_prices(body: dict) -> dict[str, bool] | str:
+    """CrowLLM /api/pricing, checked 2026-12-11. Account groups share a
+    tariff table. Join exact API IDs and require a zero charge in the free group."""
     groups, rows = body["usable_group"], body.get("data")
     if body.get("success") is not True or not isinstance(groups, dict) or not isinstance(rows, list):
         return "unreadable account-group pricing table"
@@ -1764,10 +1793,10 @@ def free_list_dates(resp: httpx.Response, model_ids: list[str]) -> dict[str, dat
     a marked endpoint is the day the free id began — the vendor's date the
     two-week bar counts from where it is earlier (see freetier_radar.bars). An
     endpoint with no readable stamp gives no date rather than a guess."""
-    prices = _account_group_prices(resp)
-    if prices is not None:
-        # The tariff's added_at dates the catalog entry, not its free price.
-        return prices if isinstance(prices, str) else {}
+    tariff = _tariff_check(resp)
+    if tariff is not None:
+        # Tariff timestamps date entries, not the start of free access.
+        return tariff if isinstance(tariff, str) else {}
     endpoints = _free_endpoints(resp)
     if isinstance(endpoints, str):
         return endpoints
@@ -1806,21 +1835,24 @@ def join_free_list(catalog: httpx.Response, free_list: httpx.Response,
     and the unlisted ones read it as they read Kilo's isFree or Routeway's
     available. A catalog that is not JSON is handed back as it came, for the
     check that reads it to report."""
-    prices = _account_group_prices(free_list)
-    if isinstance(prices, str):
-        return None, prices
-    if prices is not None:
-        try:
-            data = catalog.json()
-        except ValueError:
-            return catalog, ""
-        for model in _rows(data, lane):
-            model["free"] = prices.get(_model_id(model), False)
-        return httpx.Response(catalog.status_code, json=data, request=catalog.request), ""
+    check = _tariff_check(free_list)
+    if check is None:
+        check = _endpoint_check(free_list, today or utc_today())
+    if isinstance(check, str):
+        return None, check
+    try:
+        data = catalog.json()
+    except ValueError:
+        return catalog, ""
+    for model in _rows(data, lane):
+        model["free"] = check(model)
+    return httpx.Response(catalog.status_code, json=data, request=catalog.request), ""
+
+
+def _endpoint_check(free_list: httpx.Response, today: date) -> Callable[[dict], bool] | str:
     marks = free_list_marks(free_list)
     if isinstance(marks, str):
-        return None, marks
-    today = today or utc_today()
+        return marks
     # The announced date is not proof of withdrawal: GLM's attribute says
     # 10/27 but its notice says supported through 10/28, with isDeprecated=false.
     # https://build.nvidia.com/z-ai/glm-5-3 (checked 2026-10-15).
@@ -1831,18 +1863,11 @@ def join_free_list(catalog: httpx.Response, free_list: httpx.Response,
         try:
             announced_day = datetime.strptime(stamp, "%m/%d/%Y").date()
         except ValueError:
-            return None, f"unreadable retirement date {stamp!r} for {key}"
+            return f"unreadable retirement date {stamp!r} for {key}"
         if announced_day < today:
-            return None, (f"announced retirement date {stamp} has passed for {key}; "
-                          "current endpoint availability requires review")
-    try:
-        data = catalog.json()
-    except json.JSONDecodeError:
-        return catalog, ""
-    for model in _rows(data, lane):
-        key = _id_squash(_model_id(model))
-        model["free"] = key in marks
-    return httpx.Response(catalog.status_code, json=data, request=catalog.request), ""
+            return (f"announced retirement date {stamp} has passed for {key}; "
+                    "current endpoint availability requires review")
+    return lambda model: _id_squash(_model_id(model)) in marks
 
 
 def _empty_lane(resp: httpx.Response, lane: str) -> str:

@@ -164,6 +164,8 @@ def row_quotes(entry: Entry) -> list[tuple[str, str]]:
         fields.append(("client_lane.note", entry.client_lane.note))
     found = [(field, quote) for field, text in fields for quote in quotes_in(text)]
     found.extend((f'{field}.{attribute}', quote) for field, attribute, _, quote in access_quotes(entry))
+    if entry.api and entry.api.exact_routing_header:
+        found.append(("api.exact_routing_header", entry.api.exact_routing_header))
     # Quoted by construction, whatever its length: the page prints it in quotes.
     if entry.data_use:
         found.append(("data_use.quote", entry.data_use.quote))

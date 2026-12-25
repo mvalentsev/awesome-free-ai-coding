@@ -296,13 +296,19 @@ def _numbers(text: str) -> set[float]:
 class UsageQuota(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
-    def request_tier(self) -> tuple[str, str] | None:
+    def request_tier(self) -> tuple[str, str, str] | None:
         """Return exact selectors from a single quoted payment tier."""
         if self.read != 'page' or self.unit != 'requests' or self.period not in ('minute', 'day'):
             return None
         tier = re.fullmatch(r'("min_paid_usd":(?:0|[1-9][0-9]*),)("rpm":[1-9][0-9]*),("rpd":[1-9][0-9]*)}', self.quote)
         if tier:
-            return tier[1], tier[2 if self.period == 'minute' else 3]
+            return tier[1], tier[2 if self.period == 'minute' else 3], ''
+        # https://inferall.ai/docs/rate-limits, checked 2026-12-24.
+        upgrade = re.fullmatch(rf'(the \${_COUNT} [a-z -]+) raises that to ({_COUNT} (?:chat )?(?:calls|requests) a day)', self.quote)
+        if upgrade:
+            if self.period != 'day' or self.window != 1:
+                raise ValueError('quota period must match the daily upgrade')
+            return upgrade[1], upgrade[2], f'After {upgrade[1]}'
         return None
 
     def quoted_interval(self) -> tuple[str, str] | None:
@@ -418,6 +424,14 @@ class UsageQuota(BaseModel):
         # Keep the complete label for source checks but exclude its version from the cap.
         labeled = re.fullmatch(rf'[^:\n]+: ({_COUNT}) ([A-Za-z]+)', self.quote) if fixed and self.read == 'page' else None
         selected_amount = None
+        if fixed and self.read == 'script-field' and self.script_field:
+            # A single JSON property names the leaf. The HTTP check still
+            # selects the exact plan and compares the full path independently.
+            leaf = re.escape(self.script_field.field.split('.')[-1])
+            scalar = re.fullmatch(rf'"{leaf}"\s*:\s*([1-9][0-9]*)', self.quote)
+            if scalar:
+                selected_amount = scalar[1]
+                self.amount_from_quote = True
         if labeled and (units := RATE_UNITS.get(labeled[2].upper())):
             if units != (self.unit, self.period) or self.window != 1:
                 raise ValueError('quota unit and period must match the labeled rate')
@@ -432,14 +446,18 @@ class UsageQuota(BaseModel):
                 raise ValueError('quota value_phrase must match the rate for its period')
             self.value_phrase = selected
         if fixed and (tier := self.request_tier()):
-            threshold, rate = tier
+            threshold, rate, condition = tier
             if self.condition_quote and self.condition_quote != threshold:
                 raise ValueError('quota condition must match the quoted payment threshold')
             if not _numbers(self.condition).issubset(_numbers(threshold)):
                 raise ValueError('quota condition numbers must match the quoted payment threshold')
             if self.value_phrase and self.value_phrase != rate:
                 raise ValueError('quota value_phrase must match the rate for its period')
-            self.condition_quote, self.value_phrase = tier
+            if condition:
+                if self.condition and self.condition != condition:
+                    raise ValueError('quota condition must match the quoted upgrade')
+                self.condition = condition
+            self.condition_quote, self.value_phrase = threshold, rate
         if self.window_from_quote:
             if not (self.value_phrase or self.period_quote) and (parts := self.quoted_interval()):
                 self.value_phrase, self.period_quote = parts
@@ -465,7 +483,7 @@ class UsageQuota(BaseModel):
                     if not seconds or seconds * self.window != int(rate[2]):
                         raise ValueError('quota period must match the sliding window in its cell')
                     phrase = rate[1]
-            elif self.read in ('page', 'catalog'):
+            elif selected_amount or self.read in ('page', 'catalog'):
                 phrase = selected_amount or self.value_phrase or self.quote
             else:
                 raise ValueError('quota.amount_from_quote needs a page or catalog quote or an exact table cell')

@@ -350,6 +350,9 @@ For a page fragment of the form `"min_paid_usd":5,"rpm":20,"rpd":800}`,
 set `amount_from_quote: true` and describe the spending condition. The writer
 selects `rpm` for minute quotas and `rpd` for day quotas. Any number in the
 condition must match `min_paid_usd`. Keep separate fragments for different tiers.
+For a daily chat upgrade phrased as “the $… starter pack raises that to …
+chat calls a day”, quote the whole clause once. With `amount_from_quote: true`
+the writer derives the payment condition and daily allowance together.
 
 For multiple rates on a page, reuse the same quote for each quota and set
 `amount_from_quote: true`. The writer derives `value_phrase` from the period
@@ -409,6 +412,11 @@ probe flags changed or unreadable quotas beside a
 still-live offer. Catalog checks bind the quote to each named model ID; constant
 checks compare the numeric JavaScript value. Read modes are `page`, `catalog`, `constant`, `table`, `catalog-field`, and `script-field`. Table bindings identify
 the plan, model row and value column; catalog fields identify the model and tier.
+For a script quota with a single positive integer JSON property as its quote,
+the field name must match the last component of the selector to infer the amount.
+A unique provider-wide quote on the direct probe page also supplies a matching
+machinery keyword. The live check still compares the value on the selected plan.
+
 Script fields select exactly one JSON script and one plan record, including its
 price, before comparing a nested numeric allowance. Their unit and renewal
 semantics require a dated review every 7 days, even while the value still
@@ -534,11 +542,13 @@ a per-model identity binding and allowance on the same source for every ID:
 allowance. A shared credit wallet is insufficient. The same
 `client_lane.model_access.until` expires a dated client promotion.
 
-**A catalog that prices nothing takes its free marks from the vendor's own
-list.** Set `probe.free_list` to the keyless document that carries the vendor's
-free marks and keep `require_zero_price: true`. The probe joins those marks to
-the API catalog and treats dated retirement as unavailable. NGC uses its published Free Endpoint labels. Account-group pricing
-tables join exact callable IDs to the free group's token or per-request tariff.
+**Use the vendor's free list when the API catalog alone cannot establish eligibility.**
+Set `probe.free_list` to the public document and keep `require_zero_price: true`.
+NGC supplies Free Endpoint labels. A past deprecation date calls for a fresh
+availability check. Account-group tariffs bind exact callable IDs to the free
+group's token or request price. For a tariff keyed by model ID with separate
+billed rates, require a live route and zero input and output prices in both
+the tariff and the API catalog. A down route can still have a zero price.
 The date a tariff row was added does not date a free grant. An unreadable list is `inconclusive`; a readable list that marks
 nothing free fails the row.
 
@@ -818,6 +828,14 @@ An offer's verified date records a successful offer probe. A model catalog
 can still disagree with a completion, and a chat reply alone does not establish
 that an agent can use tools. Check the requested and returned model IDs and
 test a complete tool turn before claiming client compatibility.
+
+If a gateway can substitute another model, check its routing controls before
+listing IDs. Set `api.exact_routing_header` to the public selector in the form
+`X-Example-Routing: exact` and include its documentation in `source_urls`.
+The writer uses this value in curl, OpenCode provider options, LiteLLM
+deployments and the Messages shell function. LiteLLM forwards the routing
+header only to the selected provider. Check the actual upstream request
+against the selected ID. An authentication error cannot confirm model choice.
 
 Use `api.notice` for a known route outage. Keep the offer and the notice
 visible for diagnosis. Omit the route from generated client setups and
@@ -1290,8 +1308,12 @@ requested still requires a successful read. Source reads and a dated withdrawal
 judgment are still required when an offer is withdrawn.
 The sources phase rechecks quota review deadlines and recorded territory lists
 with the verification checks. Reading a matching quote does not renew a manual review.
-An HTML response with an empty app mount and a client bootstrap is unreadable;
-its title and metadata cannot establish the page's offer or terms.
+An HTML response with an empty app mount and a client bootstrap is unreadable
+when only the title and metadata mention the offer.
+A public document embedded in router data can supply text when the published
+article matches the requested path and both loaders agree. Only the article
+and its referenced notes and table cells are read. Source receipts keep the
+original HTML and the extracted document separately.
 
 If both committed versions already show a probe-archived offer, source review
 records an absent signup action in `recovery_checks`. The grant must still be

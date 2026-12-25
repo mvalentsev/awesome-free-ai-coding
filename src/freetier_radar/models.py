@@ -824,7 +824,7 @@ class CodexRoute(BaseModel):
 # Each page and config that says how to connect keys its words by these names,
 # and the render's tests refuse a table without one, so a new ask cannot reach
 # some pages and not others.
-ASKS = ("user-agent", "session-header")
+ASKS = ("user-agent", "session-header", "exact-routing")
 # The name `codex -p` takes for Codex CLI's profile over litellm.yaml, and so
 # the one id a row with a Codex route of its own (api.codex) cannot have: every
 # other Codex profile is named after its row.
@@ -1474,6 +1474,10 @@ class ApiInfo(BaseModel):
     # every place that tells a reader how to connect names the header, and the
     # keyless probe and the README's quickstart curl send a fresh id.
     session_header: str | None = None
+    # Only a public route selector. Never interpolate arbitrary headers or
+    # credentials into shell commands, config files, or provider pages.
+    exact_routing_header: str | None = Field(default=None, exclude_if=lambda v: v is None,
+                                              pattern=r"^X-[A-Za-z0-9-]+-Routing: exact$")
     # The vendor asks every client to name itself in the User-Agent. OpenCode's
     # client rules read "Identify itself with its own user agent, such as
     # my-coding-agent/1.0, rather than a generic SDK or HTTP-library name" beside
@@ -1581,7 +1585,16 @@ class ApiInfo(BaseModel):
             out.append(("user-agent", ""))
         if self.session_header:
             out.append(("session-header", self.session_header))
+        if self.exact_routing_header:
+            out.append(("exact-routing", self.exact_routing_header))
         return out
+
+    @property
+    def routing_headers(self) -> dict[str, str]:
+        if not self.exact_routing_header:
+            return {}
+        name, value = self.exact_routing_header.split(": ")
+        return {name: value}
 
     @model_validator(mode="after")
     def _client_user_agent_needs_an_endpoint(self) -> ApiInfo:
@@ -1661,6 +1674,11 @@ class ApiInfo(BaseModel):
 
     @model_validator(mode="after")
     def _session_header_needs_an_endpoint(self) -> ApiInfo:
+        if self.exact_routing_header:
+            if not self.base_url or not self.openai_compatible or self.codex:
+                raise ValueError("exact routing requires Chat Completions and the proxy profile")
+            if (self.session_header or "").lower() == self.exact_routing_header.split(":")[0].lower():
+                raise ValueError("the routing and session headers must differ")
         if self.session_header and not self.base_url:
             raise ValueError("session_header says how to call base_url, and there is no base_url")
         return self
@@ -3314,8 +3332,10 @@ def _row_payload(e: Entry) -> dict:
             quota_payload["table"] = quota.table.model_dump(mode="json", exclude_defaults=True)
         if quota.amount_from_quote:
             del quota_payload["amount"]
-            if quota.request_tier():
+            if tier := quota.request_tier():
                 del quota_payload["condition_quote"], quota_payload["value_phrase"]
+                if tier[2]:
+                    del quota_payload["condition"]
             elif quota.request_rate():
                 del quota_payload["value_phrase"]
         if quota.window_from_quote:
@@ -3489,6 +3509,7 @@ def _link_evidence(row: dict) -> None:
     # records and followed documents can change independently.
     fragments = {}
     tables = {}
+    script_quotes = {}
     for number, quota in enumerate(row.get("quotas", []), start=1):
         for i, mid in enumerate(quota.get("model_ids", [])):
             if mid in active:
@@ -3518,6 +3539,12 @@ def _link_evidence(row: dict) -> None:
                 if key not in fragments:
                     fragments[key] = _EvidenceText(phrase, f"{row['id']}-quota-{number}-{field}")
                 quota[field] = fragments[key]
+        if (quota.get("read") == "script-field" and not quota.get("source") and not quota.get("follow")
+                and not quota.get("model_ids") and not quota.get("families")):
+            phrase = quota["quote"]
+            # A keyword has no plan selector. Never tie it to an arbitrary
+            # one of several plans with the same current amount.
+            script_quotes[phrase] = None if phrase in script_quotes else phrase
         for field, evidence in (("value_phrase", "quote"), ("condition", "condition_quote")):
             if quota.get(field) and quota[field] == quota.get(evidence):
                 quota[field] = quota[evidence]
@@ -3527,6 +3554,9 @@ def _link_evidence(row: dict) -> None:
         if (plan := row.get("remaining_free")) and plan["source"] == probe.get("endpoint"):
             anchor = _EvidenceText(plan["quote"], f"{row['id']}-remaining-free")
             plan["quote"] = fragments.setdefault((provider_page, anchor), anchor)
+        for i, keyword in enumerate(probe.get("machinery_keywords", [])):
+            if match := script_quotes.get(keyword):
+                probe["machinery_keywords"][i] = match
         for i, keyword in enumerate(probe.get("keywords", [])):
             if match := fragments.get((provider_page, keyword)):
                 probe["keywords"][i] = match

@@ -193,3 +193,31 @@ async def test_a_redirect_loop_is_unread_instead_of_page_evidence():
     assert len(missing) == 1 and missing[0].unverified
     assert unread == {"vendor": [f"{URL}: TooManyRedirects"]}
     assert result.status is ProbeStatus.INCONCLUSIVE
+
+
+@pytest.mark.parametrize("change", ["", "another-route", "private", "deleted", "different-layout", "blank"])
+async def test_only_the_current_public_document_supplies_text_from_an_empty_app(change):
+    import json
+
+    endpoint = "https://vendor.example/ide/privacy"
+    ops = [{"insert": " " if change == "blank" else QUOTE}]
+    zones = {"0": {"ops": ops}, "unused": {"ops": [{"insert": "stale navigation"}]}}
+    node = {"componentType": "local.component.Text", "props": {"value": {"t": zones}}}
+    metadata = {"app_id": "1", "lang": "en", "status": 1}
+    doc = {**metadata, "scope": "public", "visibility": 1, "deleted": change == "deleted",
+           "path": "elsewhere" if change == "another-route" else "privacy", "content": {"children": [node]}}
+    state = {"isPublic": change != "private", "pageDetail": {**metadata, "path": "ide"},
+             "docDetail": doc, "navigation": "stale navigation"}
+    layout = {} if change == "different-layout" else state
+    payload = json.dumps({"loaderData": {"$": state, "layout": layout}, "errors": None})
+    body = ('<body><div id="root"></div><script src="/client.js"></script>'
+            f'<script>window._ROUTER_DATA = {payload}</script></body>')
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, html=body))
+    async with httpx.AsyncClient(transport=transport) as client:
+        response, failure = await _fetch_page(client, endpoint, attempts=1, backoff=0)
+    if change:
+        assert response is None and failure
+    else:
+        assert response is not None and QUOTE in response.text
+        assert "navigation" not in response.text
+        assert response.extensions["page_read_attempts"][0]["body"] == body.encode()

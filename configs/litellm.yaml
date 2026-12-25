@@ -1001,6 +1001,62 @@ model_list:
     api_base: https://api.tokenrouter.com/v1
     api_key: os.environ/TOKENROUTER_API_KEY
     use_chat_completions_api: true
+- model_name: inferall/nvidia/nemotron-3.5-super-vl-120b-a12b
+  litellm_params:
+    model: openai/nvidia/nemotron-3.5-super-vl-120b-a12b
+    api_base: https://api.inferall.ai/v1
+    api_key: os.environ/INFERALL_API_KEY
+    use_chat_completions_api: true
+    extra_headers:
+      X-Inferall-Routing: exact
+- model_name: inferall/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+  litellm_params:
+    model: openai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+    api_base: https://api.inferall.ai/v1
+    api_key: os.environ/INFERALL_API_KEY
+    use_chat_completions_api: true
+    extra_headers:
+      X-Inferall-Routing: exact
+- model_name: inferall/nvidia/nemotron-3.5-lightning-30b-a3b
+  litellm_params:
+    model: openai/nvidia/nemotron-3.5-lightning-30b-a3b
+    api_base: https://api.inferall.ai/v1
+    api_key: os.environ/INFERALL_API_KEY
+    use_chat_completions_api: true
+    extra_headers:
+      X-Inferall-Routing: exact
+- model_name: inferall/poolside/laguna-xs-2.1
+  litellm_params:
+    model: openai/poolside/laguna-xs-2.1
+    api_base: https://api.inferall.ai/v1
+    api_key: os.environ/INFERALL_API_KEY
+    use_chat_completions_api: true
+    extra_headers:
+      X-Inferall-Routing: exact
+- model_name: inferall/thinkingmachines/inkling-2-mini
+  litellm_params:
+    model: openai/thinkingmachines/inkling-2-mini
+    api_base: https://api.inferall.ai/v1
+    api_key: os.environ/INFERALL_API_KEY
+    use_chat_completions_api: true
+    extra_headers:
+      X-Inferall-Routing: exact
+- model_name: inferall/thinkingmachines/inkling-2-small
+  litellm_params:
+    model: openai/thinkingmachines/inkling-2-small
+    api_base: https://api.inferall.ai/v1
+    api_key: os.environ/INFERALL_API_KEY
+    use_chat_completions_api: true
+    extra_headers:
+      X-Inferall-Routing: exact
+- model_name: inferall/qwen/qwen4-35b-a3b
+  litellm_params:
+    model: openai/qwen/qwen4-35b-a3b
+    api_base: https://api.inferall.ai/v1
+    api_key: os.environ/INFERALL_API_KEY
+    use_chat_completions_api: true
+    extra_headers:
+      X-Inferall-Routing: exact
 - model_name: amd-token-factory/MiMo-V2.6-Flash
   litellm_params:
     model: openai/MiMo-V2.6-Flash

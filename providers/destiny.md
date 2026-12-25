@@ -3,7 +3,7 @@ layout: default
 title: 'Destiny free tier: limits, free models, verified 2026-12-23'
 description: 'Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories. Free models: lfm2-8b-a1b, qwen4-35b-a3b. Use the direct Mac download on Apple Silicon with macOS 15 or later. Destiny Swift runs without signing in. Check memory requirements before…'
 permalink: /providers/destiny/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-25
 crumb: Destiny
 model_sort: true
 ---
@@ -20,7 +20,7 @@ Native Apple Silicon coding workspace with bundled local models for chat and ref
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="lfm2-8b-a1b">`lfm2-8b-a1b`</span>, <span data-model-family="qwen4-35b-a3b">`qwen4-35b-a3b`</span></span>
+<span data-model-sort-inline><span data-model-family="lfm2-8b-a1b">`lfm2-8b-a1b`</span>, <span data-model-family="qwen4-35b-a3b">[`qwen4-35b-a3b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen4-35b-a3b/)</span></span>
 
 ## Limits, in the vendor's words
 

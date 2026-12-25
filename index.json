@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -192,7 +192,8 @@
       "FreeAI.com",
       "dl.new",
       "OakLM",
-      "NexRoute"
+      "NexRoute",
+      "InferAll"
     ],
     "sections": [
       {
@@ -1957,7 +1958,7 @@
           "label": "Basic usage",
           "source": "https://www.trae.ai/pricing",
           "quote": "For free users, it's a one-time allowance and doesn't reset monthly.",
-          "reviewed_on": "2026-11-17",
+          "reviewed_on": "2026-12-25",
           "amount": null
         },
         {
@@ -1979,7 +1980,7 @@
             },
             "field": "product_extra.subscription_extra.quota.auto_completion_limit"
           },
-          "reviewed_on": "2026-11-17"
+          "reviewed_on": "2026-12-25"
         },
         {
           "amount": 2.0,
@@ -2000,7 +2001,7 @@
             },
             "field": "product_extra.subscription_extra.quota.solo_agent_parallel_limit"
           },
-          "reviewed_on": "2026-11-17"
+          "reviewed_on": "2026-12-25"
         }
       ],
       "free_part": "unnamed",
@@ -19665,7 +19666,12 @@
         }
       ],
       "free_part": "models",
-      "models": [],
+      "models": [
+        {
+          "family": "qwen4-35b-a3b",
+          "aa_auto": false
+        }
+      ],
       "api": {
         "base_url": "https://cheapllm.shop/v1",
         "key_url": "https://cheapllm.shop/signup",
@@ -19705,7 +19711,9 @@
       "archived": false,
       "search": {
         "name": "cheapllm.shop",
-        "models": [],
+        "models": [
+          "qwen4-35b-a3b"
+        ],
         "ids": [
           "qwen4-35b-a3b"
         ],
@@ -19713,7 +19721,9 @@
         "limits": "Free requests: 4 requests at once per account\n\nRegister by email and create an API key. Free requests need no credit. Do not resell or proxy free access. The operator retains request metadata and signed-in chat history.",
         "why": "",
         "access": "",
-        "modelAccess": {},
+        "modelAccess": {
+          "qwen4-35b-a3b": ""
+        },
         "section": {
           "id": "api-free-tier"
         },
@@ -20826,7 +20836,57 @@
       "offering": "Free OpenAI-compatible Chat Completions with an account API key",
       "limits": "The Free account queues requests with a low request ceiling and no burst headroom. The free model cards specify no credit card and no trial timer. Other models in the same account group may be metered.",
       "free_part": "models",
-      "models": [],
+      "models": [
+        {
+          "family": "nemotron-3.5-super-vl-120b-a12b",
+          "aa_model": "nemotron-3-5-super-vl"
+        },
+        {
+          "family": "glm-4.6v-flash"
+        },
+        {
+          "family": "laguna-xs-2.1"
+        },
+        {
+          "family": "nemotron-3-ultra",
+          "aa_model": "nvidia-nemotron-3-ultra-550b-a55b"
+        },
+        {
+          "family": "nemotron-3-ultra-550b-a55b-uncensored",
+          "aa_auto": false
+        },
+        {
+          "family": "nemotron-3.5-bolt-e4b"
+        },
+        {
+          "family": "nemotron-3.5-lightning",
+          "aa_auto": false
+        },
+        {
+          "family": "nemotron-3.5-lightning-30b-a3b-uncensored",
+          "aa_auto": false
+        },
+        {
+          "family": "particle-1",
+          "aa_auto": false
+        },
+        {
+          "family": "particle-1-uncensored",
+          "aa_auto": false
+        },
+        {
+          "family": "solar-mini-4",
+          "aa_auto": false
+        },
+        {
+          "family": "step-5-preview-600b-a27b",
+          "aa_auto": false
+        },
+        {
+          "family": "typhoon-v2.5-30b-a3b-instruct",
+          "aa_auto": false
+        }
+      ],
       "api": {
         "base_url": "https://crowllm.com/v1",
         "key_url": "https://crowllm.com/keys",
@@ -20851,6 +20911,18 @@
           "deepseek-v4-flash-0731:free",
           "minimax-m2.7:free"
         ],
+        "model_bindings": {
+          "nemotron-3.5-super-vl:free": {
+            "family": "nemotron-3.5-super-vl-120b-a12b",
+            "source": "https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/modelcard",
+            "quote": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4"
+          },
+          "step-5-preview:free": {
+            "family": "step-5-preview-600b-a27b",
+            "source": "https://build.nvidia.com/stepfun-ai/step-5-preview",
+            "quote": "Preview of StepFun's Step 5: ~600B-total / 27B-active multimodal MoE (text and image in, text out) with 1M context, reasoning and tool calling, served in NVFP4."
+          }
+        },
         "ignored_ids": [
           "crow-roleplay:free"
         ],
@@ -20882,7 +20954,21 @@
       "archived": false,
       "search": {
         "name": "CrowLLM (free models)",
-        "models": [],
+        "models": [
+          "glm-4.6v-flash",
+          "laguna-xs-2.1",
+          "nemotron-3-ultra-550b-a55b-uncensored",
+          "nemotron-3-ultra",
+          "nemotron-3.5-bolt-e4b",
+          "nemotron-3.5-lightning-30b-a3b-uncensored",
+          "nemotron-3.5-lightning",
+          "nemotron-3.5-super-vl-120b-a12b",
+          "particle-1-uncensored",
+          "particle-1",
+          "solar-mini-4",
+          "step-5-preview-600b-a27b",
+          "typhoon-v2.5-30b-a3b-instruct"
+        ],
         "ids": [
           "glm-4.6v-flash:free",
           "laguna-xs-2.1:free",
@@ -20906,7 +20992,21 @@
         "limits": "The Free account queues requests with a low request ceiling and no burst headroom. The free model cards specify no credit card and no trial timer. Other models in the same account group may be metered.",
         "why": "",
         "access": "",
-        "modelAccess": {},
+        "modelAccess": {
+          "glm-4.6v-flash": "",
+          "laguna-xs-2.1": "",
+          "nemotron-3-ultra-550b-a55b-uncensored": "",
+          "nemotron-3-ultra": "",
+          "nemotron-3.5-bolt-e4b": "",
+          "nemotron-3.5-lightning-30b-a3b-uncensored": "",
+          "nemotron-3.5-lightning": "",
+          "nemotron-3.5-super-vl-120b-a12b": "",
+          "particle-1-uncensored": "",
+          "particle-1": "",
+          "solar-mini-4": "",
+          "step-5-preview-600b-a27b": "",
+          "typhoon-v2.5-30b-a3b-instruct": ""
+        },
         "section": {
           "id": "aggregator"
         },
@@ -22986,6 +23086,117 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/nexroute/"
+    },
+    {
+      "id": "inferall",
+      "name": "InferAll",
+      "category": "aggregator",
+      "url": "https://inferall.ai",
+      "source_urls": [
+        "https://inferall.ai/pricing",
+        "https://inferall.ai/models",
+        "https://inferall.ai/docs",
+        "https://inferall.ai/docs/rate-limits",
+        "https://inferall.ai/docs/opencode",
+        "https://inferall.ai/security"
+      ],
+      "card_required": false,
+      "offering": "Open models hosted on NVIDIA NIM with a shared daily allowance and an account API key.",
+      "limits": "Free without payment: 25 requests/day per account. The daily count starts at 00:00 UTC and includes any trial calls made that day.\n\nChat: 50 requests/day per account (After the $5 starter pack)\n\nThe daily allowance is shared across keys and models. Burst and shared-network limits also apply. Starting checkout can interrupt free access. An optional starter purchase becomes spendable credit. The gateway logs metadata and has not confirmed how long request content is retained.",
+      "quotas": [
+        {
+          "amount": 25.0,
+          "unit": "requests",
+          "period": "day",
+          "scope": "account",
+          "label": "Free without payment",
+          "reset": "The daily count starts at 00:00 UTC and includes any trial calls made that day.",
+          "source": "https://inferall.ai/docs/rate-limits",
+          "quote": "unpaid accounts get 25 successful free open-model calls per UTC day, shared across their keys and models"
+        },
+        {
+          "amount": 50.0,
+          "unit": "requests",
+          "period": "day",
+          "scope": "account",
+          "label": "Chat",
+          "condition": "After the $5 starter pack",
+          "condition_quote": "the $5 starter pack",
+          "source": "https://inferall.ai/docs/rate-limits",
+          "quote": "the $5 starter pack raises that to 50 chat calls a day",
+          "value_phrase": "50 chat calls a day"
+        }
+      ],
+      "free_part": "models",
+      "models": [],
+      "api": {
+        "base_url": "https://api.inferall.ai/v1",
+        "key_url": "https://inferall.ai/keys",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "poolside/laguna-xs-2.1",
+          "thinkingmachines/inkling-2-mini",
+          "thinkingmachines/inkling-2-small",
+          "qwen/qwen4-35b-a3b"
+        ],
+        "anthropic_base_url": "https://api.inferall.ai",
+        "exact_routing_header": "X-Inferall-Routing: exact",
+        "note": "By default the gateway may switch models. The generated configurations disable substitution. If a request fails, retry later or choose another free ID."
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-25",
+        "source": "https://inferall.ai/security",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "api-models",
+        "endpoint": "https://api.inferall.ai/v1/models",
+        "keywords": [],
+        "free_marker": "",
+        "require_zero_price": true,
+        "machinery_keywords": [],
+        "free_list": "https://api.inferall.ai/ai/v1/models"
+      },
+      "first_seen": "2026-12-25",
+      "last_verified": "2026-12-25",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 78,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "InferAll",
+        "models": [],
+        "ids": [
+          "nvidia/nemotron-3.5-super-vl-120b-a12b",
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          "nvidia/nemotron-3.5-lightning-30b-a3b",
+          "poolside/laguna-xs-2.1",
+          "thinkingmachines/inkling-2-mini",
+          "thinkingmachines/inkling-2-small",
+          "qwen/qwen4-35b-a3b"
+        ],
+        "what": "Open models hosted on NVIDIA NIM with a shared daily allowance and an account API key.",
+        "limits": "Free without payment: 25 requests/day per account. The daily count starts at 00:00 UTC and includes any trial calls made that day.\n\nChat: 50 requests/day per account (After the $5 starter pack)\n\nThe daily allowance is shared across keys and models. Burst and shared-network limits also apply. Starting checkout can interrupt free access. An optional starter purchase becomes spendable credit. The gateway logs metadata and has not confirmed how long request content is retained.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "aggregator"
+        },
+        "flags": [
+          "nocard",
+          "claude"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferall/"
     }
   ],
   "countries": [
@@ -24015,6 +24226,7 @@
       "regolo",
       "token-harbor",
       "tokenrouter",
+      "inferall",
       "vlm-run-gateway",
       "amd-token-factory",
       "cohere",
@@ -24099,6 +24311,7 @@
       "regolo",
       "token-harbor",
       "tokenrouter",
+      "inferall",
       "amd-token-factory",
       "cohere",
       "opper",
@@ -24167,6 +24380,7 @@
       "krafton-raon",
       "dl-new",
       "token-harbor",
+      "inferall",
       "amd-token-factory",
       "opper",
       "cheapllm-shop",
@@ -24209,6 +24423,7 @@
       "regolo",
       "token-harbor",
       "tokenrouter",
+      "inferall",
       "amd-token-factory",
       "cohere",
       "opper",
@@ -24340,7 +24555,8 @@
         "nvidia-nim",
         "cline",
         "aihubmix",
-        "llmtr"
+        "llmtr",
+        "crowllm"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/"
     },
@@ -24683,7 +24899,8 @@
       "family": "glm-4.6v-flash",
       "rows": [
         "zai-glm",
-        "novai"
+        "novai",
+        "crowllm"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.6v-flash/"
     },
@@ -24839,7 +25056,8 @@
     {
       "family": "laguna-xs-2.1",
       "rows": [
-        "nvidia-nim"
+        "nvidia-nim",
+        "crowllm"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/laguna-xs-2.1/"
     },
@@ -24982,15 +25200,24 @@
         "requesty",
         "nvidia-nim",
         "aihubmix",
-        "llmtr"
+        "llmtr",
+        "crowllm"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/"
     },
     {
+      "family": "nemotron-3-ultra-550b-a55b-uncensored",
+      "rows": [
+        "crowllm"
+      ]
+    },
+    {
       "family": "nemotron-3.5-bolt-e4b",
       "rows": [
-        "nvidia-nim"
-      ]
+        "nvidia-nim",
+        "crowllm"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-bolt-e4b/"
     },
     {
       "family": "nemotron-3.5-lightning",
@@ -25003,16 +25230,30 @@
         "freebuff",
         "aihubmix",
         "vercel-ai-gateway",
-        "bazaarlink"
+        "bazaarlink",
+        "crowllm"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-lightning/"
     },
     {
+      "family": "nemotron-3.5-lightning-30b-a3b-uncensored",
+      "rows": [
+        "crowllm"
+      ]
+    },
+    {
       "family": "particle-1",
       "rows": [
-        "aihubmix"
+        "aihubmix",
+        "crowllm"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/particle-1/"
+    },
+    {
+      "family": "particle-1-uncensored",
+      "rows": [
+        "crowllm"
+      ]
     },
     {
       "family": "plamo-3.0-prime",
@@ -25221,8 +25462,10 @@
     {
       "family": "qwen4-35b-a3b",
       "rows": [
-        "destiny"
-      ]
+        "destiny",
+        "cheapllm-shop"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen4-35b-a3b/"
     },
     {
       "family": "qwen4-35b-a3b-uncensored",
@@ -25267,6 +25510,13 @@
       ]
     },
     {
+      "family": "solar-mini-4",
+      "rows": [
+        "crowllm"
+      ],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-mini-4/"
+    },
+    {
       "family": "solar-mini-4.5",
       "rows": [
         "freebuff",
@@ -25285,7 +25535,8 @@
     {
       "family": "step-5-preview-600b-a27b",
       "rows": [
-        "nvidia-nim"
+        "nvidia-nim",
+        "crowllm"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/step-5-preview-600b-a27b/"
     },
@@ -25299,6 +25550,12 @@
       "family": "ternary-bonsai-27b",
       "rows": [
         "together-ai"
+      ]
+    },
+    {
+      "family": "typhoon-v2.5-30b-a3b-instruct",
+      "rows": [
+        "crowllm"
       ]
     },
     {
@@ -25532,11 +25789,6 @@
       "family": "sage-s2.1-flash",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/sage-s2.1-flash/"
-    },
-    {
-      "family": "solar-mini-4",
-      "rows": [],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-mini-4/"
     },
     {
       "family": "step-3.7-flash",
