@@ -2,6 +2,7 @@
 it is, what it is made from and what writes it — so a file nobody accounted
 for, a generated file the map calls hand-written, or a page the site serves by
 accident is a failed check rather than a surprise on the next run."""
+import json
 import os
 import sys
 import subprocess
@@ -202,6 +203,8 @@ def test_ci_runs_locked_and_minimum_dependency_checks():
     commit range is checked once."""
     ci = yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
     test = ci["jobs"]["test"]
+    assert test["needs"] == "plan" and "if" not in test
+    assert test["strategy"]["matrix"]["python"] == "${{ fromJSON(needs.plan.outputs.pythons) }}"
     assert [s["run"] for s in test["steps"] if s.get("run", "").startswith("uv sync")] \
         == ["uv sync --locked"]
     gates = [step for step in test["steps"] if "freetier-gate diff" in step.get("run", "")]
@@ -213,12 +216,52 @@ def test_ci_runs_locked_and_minimum_dependency_checks():
     assert rendered["if"] == gate["if"]
     assert any(step.get("run") == "uv run pytest -q" and "if" not in step for step in test["steps"])
     floors = ci["jobs"]["floors"]
+    assert floors["needs"] == "plan" and floors["if"] == "needs.plan.outputs.floors == 'true'"
     assert floors["env"]["UV_RESOLUTION"] == "lowest-direct"
     runs = [s.get("run", "") for s in floors["steps"]]
     # --locked would refuse the lock the lowest versions resolve to.
     assert "uv sync" in runs
     for command in ("pytest", "freetier-check", "freetier-render"):
         assert any(command in r for r in runs), command
+
+
+def test_ci_selects_the_complete_git_range(tmp_path):
+    """Exercise the real workflow command without the package dependencies."""
+    workflow = yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text())
+    plan = workflow["jobs"]["plan"]
+    step, = (s for s in plan["steps"] if s.get("id") == "select")
+    versions = json.loads(step["env"]["PYTHONS"])
+    output = tmp_path / "outputs"
+
+    def git(*args):
+        return subprocess.check_output(["git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                                        *args], cwd=tmp_path, text=True).strip()
+
+    def select(base):
+        output.write_text("")
+        env = {**os.environ, **step["env"], "CI_BASE": base, "GITHUB_OUTPUT": str(output),
+               "PYTHONPATH": str(ROOT / step["env"]["PYTHONPATH"])}
+        subprocess.run(["bash", "-ec", step["run"]], cwd=tmp_path, env=env, check=True)
+        values = dict(line.split("=", 1) for line in output.read_text().splitlines())
+        return json.loads(values["pythons"]), json.loads(values["floors"])
+
+    git("init", "-q")
+    (tmp_path / "old.py").write_text("sample")
+    git("add", "old.py")
+    git("commit", "-qm", "base")
+    base = git("rev-parse", "HEAD")
+    git("mv", "old.py", "notes.md")
+    git("commit", "-qm", "rename")
+    (tmp_path / "registry.yaml").touch()
+    git("add", "registry.yaml")
+    git("commit", "-qm", "catalog")
+    assert select("HEAD^1") == (versions[:1], False)
+    assert select(base) == (list(dict.fromkeys((versions[0], versions[-1]))), True)
+    (tmp_path / "uv.lock").touch()
+    git("add", "uv.lock")
+    git("commit", "-qm", "lock")
+    for revision in (base, "absent", ""):
+        assert select(revision) == (versions, True)
 
 
 def test_a_real_run_waits_for_the_one_before_it_and_builds_on_what_it_pushed():

@@ -4,33 +4,58 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "17 4 * * 2"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# Both jobs compare the PR merge against its first parent, or the entire push
+# against its previous tip. Scheduled and manual runs have no change range.
+# https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+# Checked 2026-12-25.
+env:
+  CI_BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
+
 jobs:
-  test:
-    # Every Python CONTRIBUTING.md names, oldest first: claims.CLAIMS holds its
-    # sentence to this list, and the suite holds the oldest to requires-python
-    # in pyproject.toml and the list to every minor from there up.
-    strategy:
-      fail-fast: false
-      matrix:
-        python: ["3.12", "3.13", "3.14", "3.15"]
-    name: test (Python ${{ matrix.python }})
+  plan:
     runs-on: ${{ fromJSON(vars.RUNNER || '"ubuntu-latest"') }}
+    outputs:
+      pythons: ${{ steps.select.outputs.pythons }}
+      newest: ${{ steps.select.outputs.newest }}
+      floors: ${{ steps.select.outputs.floors }}
     steps:
-      # The whole history, so the log check below can read the push's parent.
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
+      - id: select
+        env:
+          PYTHONPATH: src
+          PYTHONS: '["3.12", "3.13", "3.14", "3.15"]'
+        run: python3 -m freetier_radar.ci
+
+  test:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ${{ fromJSON(needs.plan.outputs.pythons) }}
+    name: test (Python ${{ matrix.python }})
+    runs-on: ${{ fromJSON(vars.RUNNER || '"ubuntu-latest"') }}
+    steps:
+      # Only the writer checks the complete commit range.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: ${{ strategy.job-index == 0 && '0' || '1' }}
 
       # setup-python's stable 3.15 Linux builds and the locked dependencies
       # were checked on 2026-10-14. Source: github.com/actions/python-versions.
       # Install the interpreter before uv selects it, without depending on
       # uv's built-in download list having caught up with this release.
       - uses: actions/setup-python@v7
-        if: matrix.python == '3.15'
+        if: matrix.python == needs.plan.outputs.newest
         with:
           python-version: ${{ matrix.python }}
 
@@ -59,8 +84,8 @@ jobs:
       # registry that has moved on, until a scheduled run happens to fix it.
       # --check writes nothing: it renders into a temporary directory and
       # reports, so CI still never mutates tracked files.
-      # Compare the full published tree on the writer's Python with both
-      # dependency sets. The renderer tests still run on every matrix Python.
+      # Compare the full published tree on the writer's Python with each
+      # selected dependency set.
       - name: Registry renders, and the committed files are that render
         if: strategy.job-index == 0
         run: uv run freetier-render --registry registry.yaml --templates templates --check
@@ -83,14 +108,14 @@ jobs:
       # On a pull request HEAD is the merge commit, and its first parent is the
       # branch the request would land on.
       # Each matrix job sees the same commit range. The first job covers it
-      # once (GitHub Actions contexts reference, checked 2026-11-20).
+      # once (GitHub Actions contexts reference, checked 2026-12-25).
       - name: Logs appended to, earned fields untouched
         if: strategy.job-index == 0
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            uv run freetier-gate diff HEAD^1 --earned
-          elif [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
-            uv run freetier-gate diff "${{ github.event.before }}"
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            uv run freetier-gate diff "$CI_BASE" --earned
+          elif [ "$GITHUB_EVENT_NAME" = push ] && [ "$CI_BASE" != "0000000000000000000000000000000000000000" ]; then
+            uv run freetier-gate diff "${CI_BASE:?Missing push base}"
           fi
 
   # The lowest version pyproject.toml allows of every dependency it names, on
@@ -98,6 +123,8 @@ jobs:
   # run on. UV_RESOLUTION holds every uv command in the job to it: a plain
   # `uv run` would first sync the environment back to uv.lock.
   floors:
+    needs: plan
+    if: needs.plan.outputs.floors == 'true'
     runs-on: ${{ fromJSON(vars.RUNNER || '"ubuntu-latest"') }}
     env:
       UV_RESOLUTION: lowest-direct

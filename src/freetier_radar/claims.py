@@ -153,18 +153,37 @@ def _python_floor(root: Path) -> str:
 
 
 def _ci_pythons(root: Path) -> tuple[str, str]:
-    """The package floor and the newest Python selected in the CI matrix."""
+    """The package floor and the newest Python in the full CI schedule."""
     ci = yaml.safe_load((root / CI_WORKFLOW).read_text(encoding="utf-8"))
-    pythons = ci["jobs"]["test"]["strategy"]["matrix"]["python"]
+    step, = (s for s in ci["jobs"]["plan"]["steps"] if s.get("id") == "select")
+    pythons = json.loads(step["env"]["PYTHONS"])
     return _python_floor(root), max(pythons, key=lambda v: int(v.split(".")[1]))
 
 
-def _ci_matrix(root: Path) -> tuple[str]:
+def _ci_versions(root: Path) -> list[str]:
     floor, newest = _ci_pythons(root)
     start, end = (int(version.split(".")[1]) for version in (floor, newest))
     if start > end:
         raise ValueError(f"{CI_WORKFLOW}: Python {newest} is below the package floor {floor}")
-    return (json.dumps([f"3.{minor}" for minor in range(start, end + 1)]),)
+    return [f"3.{minor}" for minor in range(start, end + 1)]
+
+
+def _ci_coverage(root: Path) -> tuple[str, ...]:
+    from .ci import environments
+
+    versions = _ci_versions(root)
+    triggers = yaml.safe_load((root / CI_WORKFLOW).read_text(encoding="utf-8"))
+    events = triggers.get("on", triggers.get(True, {}))
+    if ("workflow_dispatch" not in events or "pull_request" not in events
+            or events["pull_request"] or events.get("push") != {"branches": ["main"]}):
+        return ()
+    edges = versions if len(versions) < 3 else [versions[0], versions[-1]]
+    if (environments(versions, ["registry.yaml", "CONTRIBUTING.md"]) != (versions[:1], False)
+            or environments(versions, ["src/freetier_radar/models.py"]) != (edges, True)
+            or any(environments(versions, paths) != (versions, True)
+                   for paths in (None, [PROJECT_FILE], ["uv.lock"], [CI_WORKFLOW]))):
+        return ()
+    return ("main", "oldest", "newest", PROJECT_FILE, "uv.lock")
 
 
 def _indexnow_push_filter(root: Path) -> tuple[str]:
@@ -1133,8 +1152,15 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           lambda root: (CODEX_SINCE,), "render.CODEX_SINCE", generated=True),
     Claim("CONTRIBUTING.md", r"Python (\d+\.\d+) to (\d+\.\d+), httpx",
           _ci_pythons, "the package Python floor and the newest Python in CI", generated=True),
-    Claim(CI_WORKFLOW, r"(?m)^        python: (\[[^\n]+\])$", _ci_matrix,
+    Claim(CI_WORKFLOW, r"(?m)^          PYTHONS: '(\[[^\n]+\])'$",
+          lambda root: (json.dumps(_ci_versions(root)),),
           "pyproject.toml requires-python through the newest Python in CI", generated=True),
+    Claim("CONTRIBUTING.md", r"CI runs the full matrix every (\w+)", _cron_day(CI_WORKFLOW),
+          "CI workflow schedule", generated=True),
+    Claim("CONTRIBUTING.md", r"Every push to `(main)` and\s+every pull request runs the full test suite on the (oldest)"
+          r"[^#]*?Python code and test changes also run the suite on the (newest) Python"
+          r"[^#]*?Changes to `(pyproject\.toml)`, `(uv\.lock)`[^#]*?run every supported Python",
+          _ci_coverage, "ci.environments, CI triggers and range tests in tests/test_layout.py"),
     *(Claim(node.path, r'(?m)^[ \t]+python-version: "(\d+\.\d+)"$',
             lambda root: (_python_floor(root),), "pyproject.toml requires-python", generated=True)
       for node in MAP if node.path.startswith(".github/workflows/") and PROJECT_FILE in node.made_from),

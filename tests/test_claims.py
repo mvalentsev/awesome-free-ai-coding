@@ -2,6 +2,7 @@
 generated; missing or rewritten sentences and values that drift still fail
 validation."""
 from datetime import time
+import json
 from pathlib import Path
 
 import pytest
@@ -220,7 +221,8 @@ def test_render_projects_the_python_floor_and_publication_paths_to_workflows(ren
                     if step.get('with', {}).get('python-version', '').startswith('3.')]
         assert concrete == ['3.13'] * (2 if name == 'update' else 1), name
         if name == 'ci':
-            assert jobs['test']['strategy']['matrix']['python'] == ['3.13', '3.14', '3.15']
+            select, = (s for s in jobs['plan']['steps'] if s.get('id') == 'select')
+            assert json.loads(select['env']['PYTHONS']) == ['3.13', '3.14', '3.15']
     assert 'Python 3.13 to 3.15' in (root / 'CONTRIBUTING.md').read_text()
     before = yaml.safe_load(original)
     rendered = indexnow.read_text()

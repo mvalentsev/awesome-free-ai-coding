@@ -1461,11 +1461,24 @@ lands in the run summary),
 and `scout_backend` forces one LLM backend instead of walking the chain — the
 only way to exercise a fallback that never gets its turn.
 
-Python 3.12 to 3.15, httpx + pydantic v2 + Jinja2. Keep the test suite green — CI
-runs it on every push to `main` and every pull request on each of those Pythons
-with the versions `uv.lock` pins, and on the oldest once more with the lowest
-versions `pyproject.toml` allows. The oldest Python also runs `freetier-check`
-and `freetier-render --check` with both dependency sets.
+Python 3.12 to 3.15, httpx + pydantic v2 + Jinja2. Every push to `main` and
+every pull request runs the full test suite on the oldest supported Python
+with `uv.lock`. This includes catalog, template and documentation changes.
+That job checks the registry, generated files and commit history. Pull requests
+also check earned fields against the first parent of the test merge.
+
+Python code and test changes also run the suite on the newest Python and
+exercise the lowest allowed direct dependencies on the oldest Python.
+Changes to `pyproject.toml`, `uv.lock`, workflows, Git hooks or the CI selection
+rules run every supported Python plus the minimum dependencies. The oldest
+Python runs `freetier-check` and `freetier-render --check` with each selected
+dependency set.
+
+CI runs the full matrix every Tuesday and on manual dispatch. The selector
+uses the complete Git diff, including both sides of a rename. A missing
+comparison base selects the full matrix. A history check that cannot resolve
+its expected base still fails.
+
 `freetier-render --check` re-renders everything and compares it
 with what is committed, so an edit that never reached a file the map marks
 generated is a red run and not a page that quietly disagrees with the registry
