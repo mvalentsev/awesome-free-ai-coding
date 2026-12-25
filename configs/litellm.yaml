@@ -1057,6 +1057,36 @@ model_list:
     use_chat_completions_api: true
     extra_headers:
       X-Inferall-Routing: exact
+- model_name: supertoken/st/deepseek-v4.1-flash-free
+  litellm_params:
+    model: openai/st/deepseek-v4.1-flash-free
+    api_base: https://std.ai.id/v1
+    api_key: os.environ/SUPERTOKEN_API_KEY
+    use_chat_completions_api: true
+- model_name: supertoken/st/MiniMaxAI/MiniMax-M2.7:FREE
+  litellm_params:
+    model: openai/st/MiniMaxAI/MiniMax-M2.7:FREE
+    api_base: https://std.ai.id/v1
+    api_key: os.environ/SUPERTOKEN_API_KEY
+    use_chat_completions_api: true
+- model_name: supertoken/st/deepseek-ai/DeepSeek-V4-Flash-0731-free
+  litellm_params:
+    model: openai/st/deepseek-ai/DeepSeek-V4-Flash-0731-free
+    api_base: https://std.ai.id/v1
+    api_key: os.environ/SUPERTOKEN_API_KEY
+    use_chat_completions_api: true
+- model_name: supertoken/st/zai-org/GLM-5.3-Flash:FREE
+  litellm_params:
+    model: openai/st/zai-org/GLM-5.3-Flash:FREE
+    api_base: https://std.ai.id/v1
+    api_key: os.environ/SUPERTOKEN_API_KEY
+    use_chat_completions_api: true
+- model_name: supertoken/st/auto
+  litellm_params:
+    model: openai/st/auto
+    api_base: https://std.ai.id/v1
+    api_key: os.environ/SUPERTOKEN_API_KEY
+    use_chat_completions_api: true
 - model_name: amd-token-factory/MiMo-V2.6-Flash
   litellm_params:
     model: openai/MiMo-V2.6-Flash

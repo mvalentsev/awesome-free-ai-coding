@@ -66,14 +66,15 @@ class ProbeResult:
 @dataclass(frozen=True)
 class _CatalogIds:
     detail: str
-    has_backed_id: bool
+    backed_ids: set[str]
     has_configured_id: bool
 
 
 def _catalog_note_status(entry: Entry, available: bool) -> ProbeStatus:
     """A catalog gap cannot verify an own-key named Free lane."""
     if (not available and (entry.probe.type is ProbeType.API_MODELS
-                          or entry.probe.catalog or entry.probe.authenticated_models)
+                          or entry.probe.catalog or entry.probe.authenticated_models
+                          or entry.probe.lists_exact_ids)
             and entry.free_part is FreePart.MODELS and entry.api
             and entry.api.key_kind == 'own' and entry.api.model_ids):
         return ProbeStatus.INCONCLUSIVE
@@ -145,7 +146,7 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
             and _catalog_note_status(entry, False) is ProbeStatus.INCONCLUSIVE):
         # If the offer itself failed, a missing ID or unconfirmed access terms
         # need review. A readable catalog can still explicitly end a free offer.
-        if not api_ids.has_configured_id or (entry.probe.catalog_requirements and not api_ids.has_backed_id):
+        if not api_ids.has_configured_id or (entry.probe.catalog_requirements and not api_ids.backed_ids):
             return ProbeResult(ProbeStatus.INCONCLUSIVE, f"{detail} | {api_ids.detail}")
     # A catalog that still serves one of the row's families free is a live
     # lane: the families it stopped serving are a Models-column note (the
@@ -184,13 +185,13 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
             models_page, problem = await read_source(model_source)
             if models_page is None and entry.probe.model_name_source:
                 column = f"model inventory: model source could not be checked: {problem}"
-        unevidenced, inventory = model_inventory_findings(models_page, entry, today, resp)
-        if unevidenced:
-            column = "listed families the page does not name: " + ", ".join(unevidenced)
+        inventory = model_inventory_findings(models_page, entry, today, resp)
+        if inventory.missing:
+            column = "listed families the page does not name: " + ", ".join(inventory.missing)
 
         def verdict(status: ProbeStatus, note: str = "") -> ProbeResult:
-            if inventory:
-                note = " | ".join(inventory + ([note] if note else []))
+            if inventory.notes:
+                note = " | ".join(inventory.notes + ([note] if note else []))
                 if status is ProbeStatus.PASS:
                     status = ProbeStatus.STALE_IDS
             # The keyless or public-key lane's note rides with whatever else
@@ -209,6 +210,7 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
         # answer can remain a note for a credit wallet. An own-key named Free
         # lane needs a backed configured ID before the page earns verification.
         status = ProbeStatus.PASS
+        free_ids = inventory.free_ids
         moved = []
         if api_ids is not None:
             catalog = resp
@@ -220,7 +222,7 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
                 moved.append(f"authenticated models endpoint {url} {failure}")
             else:
                 if entry.api.notice:
-                    inventory.append("api.notice: the models endpoint responds; recheck the connection notice")
+                    inventory.notes.append("api.notice: the models endpoint responds; recheck the connection notice")
                 if catalog.status_code == httpx.codes.UNAUTHORIZED:
                     catalog = None  # The page's Free model table still supplies eligibility.
         elif entry.probe.catalog:
@@ -232,11 +234,16 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
             catalog = None
         if catalog is not None:
             ids = api_ids or _catalog_ids(catalog, entry)
+            if free_ids is not None:
+                free_ids = free_ids & ids.backed_ids
             if ids.detail:
-                status = _catalog_note_status(entry, ids.has_backed_id)
+                status = _catalog_note_status(entry, bool(ids.backed_ids))
                 moved.append(ids.detail)
             elif gap := codex_endpoint_gap(catalog, entry):
                 moved.append(gap)
+        if (free_ids is not None and entry.api and entry.api.model_ids
+                and free_ids.isdisjoint(entry.api.model_ids)):
+            status = _catalog_note_status(entry, False)
         # The connection checks use configured IDs. When their catalog is in
         # question, the independent source checks still have evidence to read.
         if not moved and entry.api:
@@ -310,7 +317,7 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
                            findings)
         if keyless is not None:
             return verdict(keyless.status)
-        return verdict(ProbeStatus.PASS)
+        return verdict(status)
     # Asked only once the content check has failed, since a live page can carry
     # a <noscript> asking for JavaScript beside the offer. A bot wall means the
     # vendor's page was not seen, not that the offer is gone.
@@ -2262,76 +2269,89 @@ def free_table_models(resp: httpx.Response, entry: Entry) -> list[str] | None:
     return None
 
 
+@dataclass
+class ModelInventory:
+    missing: list[str]
+    notes: list[str]
+    free_ids: set[str] | None
+
+
 def model_inventory_findings(resp: httpx.Response | None, entry: Entry, today: date,
-                             offer: httpx.Response) -> tuple[list[str], list[str]]:
+                             offer: httpx.Response) -> ModelInventory:
     """Check listed and waiting families against the same eligible rows."""
     from .quotes import prose_model_access_changes
+    from .quotas import review_due
     bodies = {entry.probe.endpoint: offer.text}
     if resp is not None and entry.probe.model_name_source:
         bodies[entry.probe.model_name_source] = resp.text
     notes = prose_model_access_changes(entry, bodies)
     if resp is None:
-        return [], notes + ["model table: current plan source could not be read"]
+        notes.append("model table: current plan source could not be read")
+        return ModelInventory([], notes, set() if entry.probe.lists_exact_ids else None)
     free = free_table_models(resp, entry)
-    missing = _missing_families(resp, entry, free)
-    notes.extend(_inventory_notes(resp, entry, today, free))
-    return missing, notes
-
-
-def _inventory_notes(resp: httpx.Response, entry: Entry, today: date,
-                     free: list[str] | None) -> list[str]:
-    from .quotas import review_due
-    notes = []
+    inventory = ModelInventory(_missing_families(resp, entry, free), notes, None)
     if free is None:
         if (entry.probe.type is ProbeType.PAGE_KEYWORDS and entry.page_catalog is None
                 and entry.newcomers):
             missing = [n.family for n in entry.newcomers if not family_named(resp, entry, n.family)]
             if missing:
                 notes.append("model inventory: waiting models no longer named by current source: " + ", ".join(missing))
-        return notes
-    names = {_squash(name) for name in free}
+        return inventory
+    lane = lane_ids(entry)
+    if lane and entry.probe.lists_exact_ids:
+        # A paid sibling can have the same normalized name as a free ID.
+        inventory.free_ids = names = set(free)
+        covered = set(lane.model_ids) | {e.name for e in entry.probe.model_exclusions}
+        unknown = [name for name in free if name not in covered]
+        missing = [mid for mid in lane.model_ids if mid not in names]
+        if missing:
+            notes.append("model table: missing exact free IDs: " + ", ".join(missing))
+    else:
+        names = {_squash(name) for name in free}
+        unknown = _unrecorded_models(entry, free, names, notes)
+    if unknown:
+        notes.append("model table: unrecorded free models: " + ", ".join(unknown))
+    for excluded in entry.probe.model_exclusions:
+        label = excluded.name if inventory.free_ids is not None else _squash(excluded.name)
+        if label not in names:
+            notes.append("model table: exclusion no longer names an eligible row: " + excluded.name)
+        elif review_due(excluded.reviewed_on, today):
+            notes.append("model table: exclusion needs a dated review: " + excluded.name)
+    if not free:
+        notes.append("model table: no unambiguous eligible rows; complete inventory could not be checked")
+    return inventory
+
+
+def _unrecorded_models(entry: Entry, free: list[str], names: set[str], notes: list[str]) -> list[str]:
+    """Display names may use spaces or omit a provider prefix and a free suffix."""
+    lane = lane_ids(entry)
     waiting_names = {_squash(n.table_name) for n in entry.newcomers if n.table_name}
     exclusions = {_squash(e.name) for e in entry.probe.model_exclusions}
     def key(name: str) -> str:
         return _squash(re.sub(r'\s+free$', '', name, flags=re.I))
     covered = {key(m.table_name or m.family) for m in entry.models}
     covered.update(key(n.family) for n in entry.newcomers if not n.table_name)
-    lane = lane_ids(entry)
+    eligible = {key(name) for name in free}
     if lane:
-        if isinstance(entry.probe.model_plan, ModelPlanList):
-            missing = [mid for mid in lane.model_ids if mid not in free]
-            if missing:
-                notes.append('model list: missing exact free IDs: ' + ', '.join(missing))
-        covered.update(key(mid.rsplit('/', 1)[-1].removesuffix(':free').removesuffix('-free'))
-                       for mid in lane.model_ids)
-        eligible = {key(name) for name in free}
         missing_ids = []
         for mid in lane.model_ids:
-            if entry_id_family(entry, mid) is not None:
-                continue
             stem = mid.casefold().removesuffix(':free').removesuffix('-free')
-            if not {key(stem), key(stem.rsplit('/', 1)[-1])} & eligible:
+            short = key(stem.rsplit('/', 1)[-1])
+            covered.add(short)
+            if entry_id_family(entry, mid) is None and not {key(stem), short} & eligible:
                 missing_ids.append(mid)
         if missing_ids:
             notes.append('model table: callable ids awaiting a family no longer evidenced as free: '
                          + ', '.join(missing_ids))
-    unknown = [name for name in free if _squash(name) not in exclusions | waiting_names
+    recorded = exclusions | waiting_names
+    unknown = [name for name in free if _squash(name) not in recorded
                and key(name) not in covered]
-    if unknown:
-        notes.append("model table: unrecorded free models: " + ", ".join(unknown))
     missing = [n.family for n in entry.newcomers
                if (_squash(n.table_name) not in names if n.table_name else
-                   not any(key(n.family) == key(name) for name in free))]
+                   key(n.family) not in eligible)]
     if missing:
         notes.append("model table: newcomers no longer evidenced as free: " + ", ".join(missing))
-    for excluded in entry.probe.model_exclusions:
-        if _squash(excluded.name) not in names:
-            notes.append("model table: exclusion no longer names an eligible row: " + excluded.name)
-        elif review_due(excluded.reviewed_on, today):
-            notes.append("model table: exclusion needs a dated review: " + excluded.name)
-    if not free:
-        notes.append("model table: no unambiguous eligible rows; complete inventory could not be checked")
-    return notes
+    return unknown
 
 
 def unevidenced_families(resp: httpx.Response, entry: Entry) -> list[str]:
@@ -2445,36 +2465,20 @@ def _matches_catalog_requirement(actual: object, expected: str | bool | dict[str
         for route in actual)
 
 
-def dead_model_ids(resp: httpx.Response, entry: Entry, *, items: list[dict] | None = None) -> list[str]:
-    """Ids in `api.model_ids` that the catalog no longer answers for: not in it,
-    retired by its own date, marked unavailable, missing required access
-    metadata, served only at other operations, or no longer free where prices
-    are read.
+def _catalog_availability(items: list[dict], entry: Entry) -> tuple[dict[str, dict], list[str], set[str]]:
+    """Index the catalog once for availability, access terms and client limits.
 
-    No family or keyword check reads this field, and it fills the generated
-    configs a reader pastes into a client. It is never asked of a page: a name
-    missing from prose is not a withdrawal, and here the consequence would be a
-    deletion from a config file. A page row that names a keyless catalog in
-    `probe.catalog` is asked of that catalog instead. A lane served only inside
-    the vendor's own client keeps its ids in `client_lane`, and is asked the
-    same question of the lane its probe reads.
-
-    The match is exact, because the id is what goes in the request body: a
-    re-versioned id names the same model and is another string. A missing id is reported with any catalog id it may have
-    become (see _successor_hint), since a re-versioned id wants a rename.
-
-    It never fails an entry and never repairs one: a free lane rotating its ids
-    is this list doing its job, and the repair is an exact string copied from a
-    catalog, which the scout leaves to a human (see for_a_human).
+    Retain the IDs that passed all checks so that a separate plan table
+    must agree with the catalog on at least one callable model.
     """
     lane = lane_ids(entry)
     if lane is None:
-        return []
+        return {}, [], set()
     catalog: dict[str, dict] = {}
     incompatible: dict[str, set[str]] = {}
     requirements = entry.probe.catalog_requirements
     required_ids = set(lane.model_ids) if requirements else set()
-    for model in items if items is not None else _catalog_items(resp, entry.probe.lane) or []:
+    for model in items:
         mid = _model_id(model)
         if mid:
             catalog.setdefault(mid, model)
@@ -2484,6 +2488,7 @@ def dead_model_ids(resp: httpx.Response, entry: Entry, *, items: list[dict] | No
             if changed:
                 incompatible.setdefault(mid, set()).update(changed)
     dead = []
+    backed = set()
     for wanted in lane.model_ids:
         model = catalog.get(wanted)
         if model is None:
@@ -2501,12 +2506,14 @@ def dead_model_ids(resp: httpx.Response, entry: Entry, *, items: list[dict] | No
               and (paths := next((p for p in _catalog_endpoint_lists(model)
                                   if not _catalog_serves(p, "chat/completions")), None))):
             dead.append(f"{wanted} is served at {', '.join(paths)} only, not chat completions")
-    return dead
+        else:
+            backed.add(wanted)
+    return catalog, dead, backed
 
 
 def unlisted_free_ids(resp: httpx.Response, entry: Entry, *, items: list[dict] | None = None) -> list[str]:
     """Ids the catalog serves free that `api.model_ids` does not carry — the
-    other direction of dead_model_ids, and the one that sees a lane grow.
+    other direction of _catalog_availability, and the one that sees a lane grow.
 
     Discovery reads the vendor's free flags/prices independently of the
     spelling of an id. A configured free_marker still scopes qualification,
@@ -2522,7 +2529,7 @@ def unlisted_free_ids(resp: httpx.Response, entry: Entry, *, items: list[dict] |
     unlisted, with the reason in the commit message, that would otherwise print on
     every run.
 
-    Like dead_model_ids it never fails a row and is never handed to the
+    Like _catalog_availability it never fails a row and is never handed to the
     scout: whether to add an id, or record it as ignored, is a judgement about
     what the row is for.
     """
@@ -2624,13 +2631,9 @@ def stale_ids(catalog: httpx.Response, entry: Entry) -> str:
 def _catalog_ids(catalog: httpx.Response, entry: Entry) -> _CatalogIds:
     """Keep ID availability and its detail from the same catalog judgment."""
     items = _catalog_items(catalog, entry.probe.lane) or []
-    dead = dead_model_ids(catalog, entry, items=items)
+    rows, dead, backed = _catalog_availability(items, entry)
     unlisted = unlisted_free_ids(catalog, entry, items=items)
     notes = [_stale_ids_detail(dead, unlisted, entry)] if dead or unlisted else []
-    rows = {}
-    for row in items:
-        if mid := _model_id(row):
-            rows.setdefault(mid, row)
     if entry.api and (entry.api.model_limits or entry.api.opencode_output_tokens):
         for mid, limits in entry.api.model_limits.items():
             if mid not in entry.api.model_ids or mid not in rows or limits.read != "catalog":
@@ -2662,9 +2665,7 @@ def _catalog_ids(catalog: httpx.Response, entry: Entry) -> _CatalogIds:
             if maximum is not None and maximum < budget:
                 notes.append(f"api.opencode_output_tokens {mid}: budget {budget} exceeds output limit {maximum}")
     lane = lane_ids(entry)
-    return _CatalogIds(" | ".join(notes),
-                       bool(lane and len(dead) < len(lane.model_ids)),
-                       bool(lane and rows.keys() & set(lane.model_ids)))
+    return _CatalogIds(" | ".join(notes), backed, bool(lane and rows.keys() & set(lane.model_ids)))
 
 
 def _successor_hint(wanted: str, catalog: dict[str, dict]) -> str:

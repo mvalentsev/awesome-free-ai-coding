@@ -3,7 +3,7 @@ layout: default
 title: 'Freebuff free tier: limits, free models, verified 2026-12-24'
 description: 'Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models. Free models: beam-1.0, deepseek-v4.1-flash-1214, mimo-v2.6-flash, nemotron-3.5-lightning, solar-mini-4.5, solar-pro-4. “Displayed allowances are for full access. Sign in to…'
 permalink: /providers/freebuff/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-25
 crumb: Freebuff
 model_sort: true
 ---
@@ -24,7 +24,7 @@ Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour 
 
 ## Limits, in the vendor's words
 
-“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Your daily hours reset at midnight in your local timezone.” The terms say Freebuff “may require an account to verify the identity of the person using it at any time”. The privacy policy describes identity verification “in one case only” — confirming your country over a VPN or proxy. Freebuff says it “disabled that self-serve ID verification flow”. “Suspicious or bulk signups may be asked for a standard SMS phone check”. “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”
+“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Your daily hours reset at midnight in your local timezone.” The terms allow identity checks “at any time”. Once you accept the identity lock, your ID stays tied to that account even after deletion. The privacy policy describes optional ID checks to confirm your country over a VPN or proxy. Freebuff says it “disabled that self-serve ID verification flow”. Free access can require SMS verification. Freebuff shares a hashed phone number with advertising and measurement providers unless you opt out of personalized ads or send a Global Privacy Control signal. For ad targeting, apps may “automatically review project files” and collect “text you type before sending it”. Freebuff says it does not send project files to advertisers. For some models, Freebuff and the model provider may train on your project data, including prompts and agent traces. Freebuff may also “share, license, or sell it to third parties”.
 
 Daily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).
 

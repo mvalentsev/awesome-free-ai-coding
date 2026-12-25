@@ -2260,6 +2260,40 @@ async def test_live_pricing_cannot_verify_an_unreachable_keyed_catalog(status, b
     assert entry.probe_failures == 0
 
 
+@pytest.mark.parametrize('eligible,catalog,expected', [
+    ('org/alpha:FREE', None, ProbeStatus.PASS),
+    ('org/alpha:free', None, ProbeStatus.INCONCLUSIVE),
+    ('other/alpha:FREE', None, ProbeStatus.INCONCLUSIVE),
+    # Both sources name a configured ID. Only a common ID can verify the lane.
+    ('other/alpha:FREE', 'org/alpha:FREE', ProbeStatus.INCONCLUSIVE),
+    ('other/alpha:FREE', 'other/alpha:FREE', ProbeStatus.STALE_IDS),
+])
+@respx.mock
+async def test_keyed_model_id_table_keeps_the_exact_free_route(eligible, catalog, expected, respx_mock):
+    mid = 'org/alpha:FREE'
+    raw = catalog_entry(mid).model_dump()
+    raw['free_part'] = 'models'
+    raw['api']['openai_compatible'] = True
+    raw['probe'].update(catalog=None, authenticated_models=True, model_plan={
+        'headers': ['Model ID', 'Access'], 'name_column': 'Model ID',
+        'plan_column': 'Access', 'included_value': 'Free'})
+    entry = Entry.model_validate(raw)
+    page = f'<p>{PAGE_OK}</p><table><tr><th>Model ID</th><th>Access</th></tr>' \
+           f'<tr><td>{eligible}</td><td>Free</td></tr><tr><td>org/alpha</td><td>Paid</td></tr></table>'
+    respx_mock.get(entry.probe.endpoint).respond(200, html=page)
+    route = respx_mock.get(entry.api.base_url + '/models')
+    if catalog is None:
+        route.respond(401, json={'error': 'Missing key'})
+    else:
+        entry.api.model_ids.append(eligible)
+        route.respond(200, json={'data': [{'id': catalog}]})
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, entry, attempts=1, backoff=0)
+    assert result.status is expected, result.detail
+    if eligible != mid and catalog is None:
+        assert mid in result.detail and eligible in result.detail
+
+
 @pytest.mark.parametrize('free_part,available,expected', [
     (FreePart.MODELS, [], ProbeStatus.INCONCLUSIVE),
     (FreePart.MODELS, None, ProbeStatus.INCONCLUSIVE),

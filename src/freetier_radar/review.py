@@ -379,10 +379,10 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
                 models_page = response(model_source) if model_source else current
                 if models_page is None and entry.probe.model_name_source:
                     findings.append('model inventory: model source could not be checked')
-                missing, inventory = model_inventory_findings(models_page, entry, today, current)
-                if missing:
-                    findings.append('listed families not evidenced: ' + ', '.join(missing))
-                findings.extend(inventory)
+                inventory = model_inventory_findings(models_page, entry, today, current)
+                if inventory.missing:
+                    findings.append('listed families not evidenced: ' + ', '.join(inventory.missing))
+                findings.extend(inventory.notes)
                 catalog = current if entry.probe.type is ProbeType.API_MODELS else response(entry.probe.catalog) if entry.probe.catalog else None
                 if entry.probe.catalog and catalog is None:
                     findings.append('current model catalog unreadable')

@@ -376,6 +376,10 @@ class ModelPriceTable(BaseModel):
         return self
 
 
+MODEL_ID_COLUMN = "Model ID"
+REGISTERED_FREE = "Registered Free Models"
+
+
 class ModelPlanTable(BaseModel):
     """Bind page model eligibility to an explicit inclusion cell for one plan."""
     model_config = ConfigDict(extra="forbid")
@@ -399,7 +403,9 @@ class ModelPlanTable(BaseModel):
             raise ValueError("model_plan needs distinct name and plan columns in its headers")
         if len(set(self.headers)) != len(self.headers):
             raise ValueError("model_plan headers must be distinct")
-        if self.included_value.casefold() not in {"yes", "true", "included", "free", "all plans", "✅", "✓", "✔"}:
+        if self.included_value.casefold() not in {
+            "yes", "true", "included", "free", REGISTERED_FREE.casefold(), "all plans", "✅", "✓", "✔"
+        }:
             raise ValueError("model_plan included_value must be an explicit inclusion mark")
         return self
 
@@ -529,6 +535,12 @@ class Probe(BaseModel):
     @property
     def model_catalog(self) -> str | None:
         return self.endpoint if self.type is ProbeType.API_MODELS else self.catalog
+
+    @property
+    def lists_exact_ids(self) -> bool:
+        binding = self.model_plan or self.model_prices
+        return isinstance(binding, ModelPlanList) or (
+            binding is not None and binding.name_column.casefold() == MODEL_ID_COLUMN.casefold())
 
     @property
     def model_inventory_source(self) -> str | None:

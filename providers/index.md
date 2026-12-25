@@ -139,6 +139,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [Token Harbor](https://mvalentsev.github.io/awesome-free-ai-coding/providers/token-harbor/) — verified 2026-12-24 · [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) · [`mimo-v2.6-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-flash/)
 - [TokenRouter](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/) — verified 2026-12-24 · [`nemotron-3-nano-omni`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-nano-omni/)
 - [InferAll](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferall/) — verified 2026-12-25
+- [SuperToken](https://mvalentsev.github.io/awesome-free-ai-coding/providers/supertoken/) — verified 2026-12-25
 - [Opper](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opper/) — verified 2026-12-24 · [`gemma-4-31b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-31b/)
 - [BlockRun (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/blockrun/) — verified 2026-12-24
 - [FreeAI.com](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeai/) — verified 2026-12-24

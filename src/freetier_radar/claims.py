@@ -48,7 +48,7 @@ from .validate import PROSE_LIMITS
 from .words import number as _word, ordinal as _ordinal, series as _series, weeks as _weeks
 from .borders import INNOVATION_GRAPH_URL, SHARED
 from .countries import country_name
-from .models import ModelPlanList
+from .models import MODEL_ID_COLUMN, REGISTERED_FREE, ModelPlanList
 from .quotas import UNKNOWN_RECHECK_DAYS, QuotaTable, UsageQuota
 from .quality import (CRITERIA, ELIGIBILITY_FIELDS, ELIGIBILITY_MAX_AGE_DAYS,
                       CONFLICT_STATES, WITHDRAWAL_VERDICTS)
@@ -321,7 +321,7 @@ def _catalog_arrival_spelling(root: Path) -> tuple[str, ...]:
 def _catalog_chat_operations(root: Path) -> tuple[str, ...]:
     import httpx
     from .models import Entry
-    from .prober import dead_model_ids
+    from .prober import stale_ids
     entry = Entry.model_validate({
         'id': 'claim', 'name': 'Claim', 'category': 'trial',
         'url': 'https://vendor.example', 'offering': 'A shared token balance',
@@ -331,7 +331,7 @@ def _catalog_chat_operations(root: Path) -> tuple[str, ...]:
                   'keywords': ['100 million free tokens']}})
     def notes(paths):
         row = {'id': 'candidate', **({'supported_endpoints': paths} if paths is not None else {})}
-        return dead_model_ids(httpx.Response(200, json={'data': [row]}), entry)
+        return stale_ids(httpx.Response(200, json={'data': [row]}), entry)
     return ('Chat Completions',) if (notes(['decisions']) and not notes(['chat.completions'])
                                      and not notes(None)) else ()
 
@@ -781,7 +781,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           "prober.unevidenced_families; HTTP machinery/comment regression and rendered-text control in tests/test_page_family_machinery.py"),
     Claim("CONTRIBUTING.md", r'An explicit catalog operation list must include `(Chat Completions)`',
           _catalog_chat_operations,
-          "prober.dead_model_ids; actual page/catalog HTTP boundary and valid/absent metadata controls in tests/test_catalog_operations.py"),
+          "prober.stale_ids; actual page/catalog HTTP boundary and valid/absent metadata controls in tests/test_catalog_operations.py"),
     Claim("CONTRIBUTING.md", r'Discovery checks every available catalog row marked or priced free, even when\s+its ID does not match `(probe.free_marker)`',
           _catalog_arrival_spelling,
           "prober.unlisted_free_ids; HTTP alternate-suffix and paid/unavailable controls in tests/test_model_table_inventory.py and tests/test_prober.py"),
@@ -925,6 +925,11 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r"`probe\.(model_prices)` binds",
           lambda root: tuple(k for k in ("model_prices",) if k in Probe.model_fields),
           "models.ModelPriceTable and prober.unevidenced_families; paid-input/free-output HTTP-boundary regression"),
+    Claim("CONTRIBUTING.md", r"With a `([^`]+)` column, match the entire callable ID, including case and suffix\.\s+"
+          r"A plan cell marked `([^`]+)` can identify a separate signed-in offer\.",
+          lambda root: (MODEL_ID_COLUMN, REGISTERED_FREE),
+          "models.Probe.lists_exact_ids and ModelPlanTable; joint plan and catalog HTTP checks in tests/test_prober.py",
+          generated=True),
     Claim("CONTRIBUTING.md", r"`probe.model_plan\.(list_after)` names",
           lambda root: tuple(k for k in ModelPlanList.model_fields if k == "list_after"),
           "prober._ModelList and the HTTP controls for a keyed model list"),

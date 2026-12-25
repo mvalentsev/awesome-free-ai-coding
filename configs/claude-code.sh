@@ -149,6 +149,20 @@ claude-inferall() {
   claude "$@"
 }
 
+# ── SuperToken · get a key: https://std.ai.id/login
+#    callable ids: st/deepseek-v4.1-flash-free, st/MiniMaxAI/MiniMax-M2.7:FREE, st/deepseek-ai/DeepSeek-V4-Flash-0731-free, st/zai-org/GLM-5.3-Flash:FREE, st/auto
+claude-supertoken() {
+  if [ -z "${SUPERTOKEN_API_KEY:-}" ]; then
+    echo "claude-supertoken: set SUPERTOKEN_API_KEY first (configs/free-llm.env.example)" >&2
+    return 1
+  fi
+  ANTHROPIC_BASE_URL="https://std.ai.id" \
+  ANTHROPIC_AUTH_TOKEN="$SUPERTOKEN_API_KEY" \
+  ANTHROPIC_API_KEY="" \
+  ANTHROPIC_MODEL="st/deepseek-v4.1-flash-free" \
+  claude "$@"
+}
+
 # ── AMD Radeon Cloud Token Factory · get a key: https://developer.amd.com.cn/login?source=bjOVsdlfc
 #    callable ids: MiMo-V2.6-Flash, DeepSeek-V4.1-Flash, DeepSeek-V4-Flash, GLM-5.3-Flash, Qwen3.8-27B, Gemma-4-31B-IT, MiniCPM-V-4.7-35B-A3B, MiniCPM-V-4.7-1B, MiniCPM5-2B, Hy4-flash, Qwen4-35B-A3B, Qwen3.8-Flash-Next
 claude-amd-token-factory() {

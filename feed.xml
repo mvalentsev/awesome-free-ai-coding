@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-25T00:03:11Z</updated>
+  <updated>2026-12-25T20:06:46Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/supertoken/20261225T200646Z</id>
+    <title>Added: SuperToken</title>
+    <link rel="alternate" href="https://std.ai.id/en/free/"/>
+    <updated>2026-12-25T20:06:46Z</updated>
+    <summary type="text">Free chat models with a personal API key for Chat Completions and Messages.</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/cheapllm-shop/20261225T000311Z</id>
     <title>Free models changed: cheapllm.shop</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://openrouter.ai"/>
     <updated>2026-12-17T01:31:00Z</updated>
     <summary type="text">added flint-v1.1 · free models: nemotron-3-ultra, gemma-4-31b, gemma-4-26b-a4b, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, flint-v1.1</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/vercel-ai-gateway/20261217T013100Z</id>
-    <title>Free models changed: Vercel AI Gateway</title>
-    <link rel="alternate" href="https://vercel.com/ai-gateway"/>
-    <updated>2026-12-17T01:31:00Z</updated>
-    <summary type="text">added flint-v1.1 · free models: laguna-s-2.1, nemotron-3.5-lightning, beam-1.0, arrow-2.5, flint-v1.1</summary>
   </entry>
 </feed>

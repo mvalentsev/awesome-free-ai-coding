@@ -4357,16 +4357,17 @@ entries:
   limits: “Displayed allowances are for full access. Sign in to confirm your account’s
     allowance.” “Accounts created before November 3 keep their other models until
     those are retired.” “Your daily hours reset at midnight in your local timezone.”
-    The terms say Freebuff “may require an account to verify the identity of the person
-    using it at any time”. The privacy policy describes identity verification “in
-    one case only” — confirming your country over a VPN or proxy. Freebuff says it
-    “disabled that self-serve ID verification flow”. “Suspicious or bulk signups may
-    be asked for a standard SMS phone check”. “Freebuff collects prompts, messages,
-    code, files, repository data, and agent traces when you use features that need
-    them”. “We also share a hashed form of a verified number with advertising and
-    measurement providers, as described in Personalized Advertising above, unless
-    you have opted out of ad personalization or your browser sends a Global Privacy
-    Control signal.”
+    The terms allow identity checks “at any time”. Once you accept the identity lock,
+    your ID stays tied to that account even after deletion. The privacy policy describes
+    optional ID checks to confirm your country over a VPN or proxy. Freebuff says
+    it “disabled that self-serve ID verification flow”. Free access can require SMS
+    verification. Freebuff shares a hashed phone number with advertising and measurement
+    providers unless you opt out of personalized ads or send a Global Privacy Control
+    signal. For ad targeting, apps may “automatically review project files” and collect
+    “text you type before sending it”. Freebuff says it does not send project files
+    to advertisers. For some models, Freebuff and the model provider may train on
+    your project data, including prompts and agent traces. Freebuff may also “share,
+    license, or sell it to third parties”.
   free_part: models
   page_catalog:
     source: *freebuff-source-6
@@ -4404,7 +4405,7 @@ entries:
         kind: paid
         note: These models require a paid plan for newer accounts; earlier accounts
           retain eligible selections until retirement.
-        reviewed_on: '2026-12-18'
+        reviewed_on: '2026-12-25'
         source: *freebuff-source-3
       terra:
         kind: paid
@@ -4414,7 +4415,7 @@ entries:
         kind: wallet
         note: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker
           lists it.
-        reviewed_on: '2026-12-18'
+        reviewed_on: '2026-12-25'
         source: *freebuff-source-9
       specialist:
         kind: specialist
@@ -4567,7 +4568,7 @@ entries:
     - DeepSeek V4.1 Flash Fast is the default at full access.
     - At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek
       V4.1 Flash with a paid plan.
-    reviewed_on: '2026-12-18'
+    reviewed_on: '2026-12-25'
   data_use:
     trains: 'yes'
     quote: 'DeepSeek V4.1 Flash: The same DeepSeek model at a steady speed. May use
@@ -12160,9 +12161,9 @@ entries:
   - &blockrun-source-7 https://blockrun.ai/terms
   card_required: false
   offering: Keyless OpenAI-compatible chat and tools
-  limits: Both IP limits apply across the free lane. The gateway can substitute another
-    free model when an upstream is unavailable. Check the response model even when
-    X-Fallback-Model is absent. Paid models use a separate x402 payment flow.
+  limits: Both IP limits apply across all free models. Even a full model ID can be
+    routed to a different free model. Check the response’s `model` field before relying
+    on the result. Paid models use a separate x402 payment flow.
   quotas:
   - amount_from_quote: true
     unit: requests
@@ -12195,9 +12196,9 @@ entries:
     - nvidia/minimax-m3.1-flash
     - stepfun/step-5-preview
     - thinkingmachines/inkling-2-small
-    note: Use the listed IDs against the BlockRun base URL. The response names the
-      model that handled the request. A 429 can signal an IP limit or exhausted upstream
-      capacity. Follow Retry-After.
+    note: On a rerouted request, compare `X-Original-Model` with `X-Served-Model`
+      or `X-Fallback-Model`. HTTP 429 can mean an IP limit or exhausted upstream capacity.
+      Follow `Retry-After`.
   data_use:
     trains: 'yes'
     quote: Free models run on free tiers whose terms may let the host use prompts
@@ -13871,3 +13872,68 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 78
+- id: supertoken
+  name: SuperToken
+  category: aggregator
+  url: &supertoken-source-1 https://std.ai.id/en/free/
+  source_urls:
+  - *supertoken-source-1
+  - &supertoken-source-2 https://std.ai.id/en/models/
+  - https://std.ai.id/en/docs/
+  - https://std.ai.id/en/about/
+  - https://std.ai.id/en/pricing/
+  - https://std.ai.id/en/privacy/
+  - &supertoken-source-7 https://std.ai.id/en/terms/
+  - https://std.ai.id/models.json
+  card_required: false
+  offering: Free chat models with a personal API key for Chat Completions and Messages.
+  limits: Sign in with Google or Telegram. The public demo shares a daily quota across
+    users. SuperToken does not specify a quota for personal keys. It records usage
+    counts and says “Request contents are forwarded to the upstream model provider
+    and not kept.” Check upstream policies before sending private code.
+  free_part: models
+  models: []
+  api:
+    base_url: https://std.ai.id/v1
+    key_url: https://std.ai.id/login
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - st/deepseek-v4.1-flash-free
+    - st/MiniMaxAI/MiniMax-M2.7:FREE
+    - st/deepseek-ai/DeepSeek-V4-Flash-0731-free
+    - st/zai-org/GLM-5.3-Flash:FREE
+    - &supertoken-model-5 st/auto
+    no_family_ids:
+    - *supertoken-model-5
+    anthropic_base_url: https://std.ai.id
+    note: Create a key under Dashboard → API keys. Copy the full ID from a “Registered
+      Free Models” row. Similar IDs can require prepaid credit. The automatic option
+      lets the gateway choose the model.
+  border:
+    left_out: []
+    'on': '2026-12-25'
+    source: *supertoken-source-7
+  probe:
+    type: page-keywords
+    endpoint: *supertoken-source-1
+    keywords:
+    - Free models with your own key
+    - Sign in and use an API key from the dashboard for these models.
+    free_marker: ''
+    require_zero_price: false
+    authenticated_models: true
+    machinery_keywords: []
+    model_plan:
+      headers:
+      - &supertoken-model_plan-1 Model ID
+      - &supertoken-model_plan-2 Access
+      name_column: *supertoken-model_plan-1
+      plan_column: *supertoken-model_plan-2
+      included_value: Registered Free Models
+      source: *supertoken-source-2
+  first_seen: '2026-12-25'
+  last_verified: '2026-12-25'
+  probe_failures: 0
+  provisional: true
+  rank: 79

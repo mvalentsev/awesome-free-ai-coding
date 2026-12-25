@@ -788,6 +788,31 @@
         }
       }
     },
+    "supertoken": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "SuperToken",
+      "options": {
+        "baseURL": "https://std.ai.id/v1",
+        "apiKey": "{env:SUPERTOKEN_API_KEY}"
+      },
+      "models": {
+        "st/deepseek-v4.1-flash-free": {
+          "name": "st/deepseek-v4.1-flash-free"
+        },
+        "st/MiniMaxAI/MiniMax-M2.7:FREE": {
+          "name": "st/MiniMaxAI/MiniMax-M2.7:FREE"
+        },
+        "st/deepseek-ai/DeepSeek-V4-Flash-0731-free": {
+          "name": "st/deepseek-ai/DeepSeek-V4-Flash-0731-free"
+        },
+        "st/zai-org/GLM-5.3-Flash:FREE": {
+          "name": "st/zai-org/GLM-5.3-Flash:FREE"
+        },
+        "st/auto": {
+          "name": "st/auto"
+        }
+      }
+    },
     "vlm-run-gateway": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "VLM Run Gateway",

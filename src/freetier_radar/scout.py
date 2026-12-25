@@ -821,9 +821,10 @@ def probe_check_sync(entry: Entry, client: httpx.Client,
                 models_page = None
             if models_page is None and entry.probe.model_name_source:
                 return "model inventory: model source could not be checked"
-        unevidenced, notes = model_inventory_findings(models_page, entry, today, resp)
-        if unevidenced:
-            notes.insert(0, "listed families the page does not name: " + ", ".join(unevidenced))
+        inventory = model_inventory_findings(models_page, entry, today, resp)
+        notes = inventory.notes
+        if inventory.missing:
+            notes.insert(0, "listed families the page does not name: " + ", ".join(inventory.missing))
         sources = [exclusion.source for exclusion in entry.probe.model_exclusions]
         if entry.remaining_free:
             sources.append(entry.remaining_free.source)

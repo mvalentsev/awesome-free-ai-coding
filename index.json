@@ -193,7 +193,8 @@
       "dl.new",
       "OakLM",
       "NexRoute",
-      "InferAll"
+      "InferAll",
+      "SuperToken"
     ],
     "sections": [
       {
@@ -8369,7 +8370,7 @@
       ],
       "card_required": false,
       "offering": "Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.",
-      "limits": "“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Your daily hours reset at midnight in your local timezone.” The terms say Freebuff “may require an account to verify the identity of the person using it at any time”. The privacy policy describes identity verification “in one case only” — confirming your country over a VPN or proxy. Freebuff says it “disabled that self-serve ID verification flow”. “Suspicious or bulk signups may be asked for a standard SMS phone check”. “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).\n\nHour estimates use the full-access allowance on one model. Solar Pro 4: unmetered offer; available in limited mode; Solar Mini 4.5: unmetered offer; available in limited mode; MiMo v2.6 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash: shared daily hours; 15 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Fast: shared daily hours; 10 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Efficient: shared daily hours; 30 hours with the whole allowance; available in limited mode; Beam 1.0: unmetered offer; available in limited mode; Nemotron 3.5 Lightning: unmetered offer; available in limited mode; Glyph Cluster: unmetered offer; available in limited mode; GPT-6 Luna: paid plan; Muse Spark 1.3: paid plan; Muse Ember: paid plan; Claude Haiku 5.5 · 100k context: paid plan; GPT-6.1 Terra: paid plan; GLM 5.3 Flash: offer ended 2026-11-06 05:00+00:00; Gemini 4 Argon: offer ended 2026-10-27 UTC; Gemini 3.8 Flash: offer ended 2026-10-27 UTC; MiMo 2.6 Pro: offer ended 2026-10-29 UTC; GPT-6.1 Sol: offer ended 2026-11-04 UTC; DeepSeek V4.1 Flash Fast 10/17: offer ended 2026-11-08 UTC; Gemini 3.1 Flash Lite: specialist tasks only.\n\nGPT-6 Luna, Muse Spark 1.3, Muse Ember, Claude Haiku 5.5 · 100k context: These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement. (source: https://freebuff.com/plans). GPT-6.1 Terra: OpenAI's model, on paid plans, two sessions a day. MiMo v2.6 Flash Fast: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. (source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts). Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research.\n\nDeepSeek V4.1 Flash Fast is the default at full access. At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan. (source: https://freebuff.com/llms.txt).",
+      "limits": "“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Your daily hours reset at midnight in your local timezone.” The terms allow identity checks “at any time”. Once you accept the identity lock, your ID stays tied to that account even after deletion. The privacy policy describes optional ID checks to confirm your country over a VPN or proxy. Freebuff says it “disabled that self-serve ID verification flow”. Free access can require SMS verification. Freebuff shares a hashed phone number with advertising and measurement providers unless you opt out of personalized ads or send a Global Privacy Control signal. For ad targeting, apps may “automatically review project files” and collect “text you type before sending it”. Freebuff says it does not send project files to advertisers. For some models, Freebuff and the model provider may train on your project data, including prompts and agent traces. Freebuff may also “share, license, or sell it to third parties”.\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).\n\nHour estimates use the full-access allowance on one model. Solar Pro 4: unmetered offer; available in limited mode; Solar Mini 4.5: unmetered offer; available in limited mode; MiMo v2.6 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash: shared daily hours; 15 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Fast: shared daily hours; 10 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Efficient: shared daily hours; 30 hours with the whole allowance; available in limited mode; Beam 1.0: unmetered offer; available in limited mode; Nemotron 3.5 Lightning: unmetered offer; available in limited mode; Glyph Cluster: unmetered offer; available in limited mode; GPT-6 Luna: paid plan; Muse Spark 1.3: paid plan; Muse Ember: paid plan; Claude Haiku 5.5 · 100k context: paid plan; GPT-6.1 Terra: paid plan; GLM 5.3 Flash: offer ended 2026-11-06 05:00+00:00; Gemini 4 Argon: offer ended 2026-10-27 UTC; Gemini 3.8 Flash: offer ended 2026-10-27 UTC; MiMo 2.6 Pro: offer ended 2026-10-29 UTC; GPT-6.1 Sol: offer ended 2026-11-04 UTC; DeepSeek V4.1 Flash Fast 10/17: offer ended 2026-11-08 UTC; Gemini 3.1 Flash Lite: specialist tasks only.\n\nGPT-6 Luna, Muse Spark 1.3, Muse Ember, Claude Haiku 5.5 · 100k context: These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement. (source: https://freebuff.com/plans). GPT-6.1 Terra: OpenAI's model, on paid plans, two sessions a day. MiMo v2.6 Flash Fast: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. (source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts). Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research.\n\nDeepSeek V4.1 Flash Fast is the default at full access. At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan. (source: https://freebuff.com/llms.txt).",
       "free_part": "models",
       "models": [
         {
@@ -8465,7 +8466,7 @@
           "paid": {
             "kind": "paid",
             "note": "These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement.",
-            "reviewed_on": "2026-12-18",
+            "reviewed_on": "2026-12-25",
             "source": "https://freebuff.com/plans"
           },
           "terra": {
@@ -8476,7 +8477,7 @@
           "legacy-mimo": {
             "kind": "wallet",
             "note": "MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it.",
-            "reviewed_on": "2026-12-18",
+            "reviewed_on": "2026-12-25",
             "source": "https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts"
           },
           "specialist": {
@@ -8704,7 +8705,7 @@
           "DeepSeek V4.1 Flash Fast is the default at full access.",
           "At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan."
         ],
-        "reviewed_on": "2026-12-18"
+        "reviewed_on": "2026-12-25"
       },
       "data_use": {
         "trains": "yes",
@@ -8748,7 +8749,7 @@
         ],
         "ids": [],
         "what": "Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.",
-        "limits": "“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Your daily hours reset at midnight in your local timezone.” The terms say Freebuff “may require an account to verify the identity of the person using it at any time”. The privacy policy describes identity verification “in one case only” — confirming your country over a VPN or proxy. Freebuff says it “disabled that self-serve ID verification flow”. “Suspicious or bulk signups may be asked for a standard SMS phone check”. “Freebuff collects prompts, messages, code, files, repository data, and agent traces when you use features that need them”. “We also share a hashed form of a verified number with advertising and measurement providers, as described in Personalized Advertising above, unless you have opted out of ad personalization or your browser sends a Global Privacy Control signal.”\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).\n\nHour estimates use the full-access allowance on one model. Solar Pro 4: unmetered offer; available in limited mode; Solar Mini 4.5: unmetered offer; available in limited mode; MiMo v2.6 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash: shared daily hours; 15 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Fast: shared daily hours; 10 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Efficient: shared daily hours; 30 hours with the whole allowance; available in limited mode; Beam 1.0: unmetered offer; available in limited mode; Nemotron 3.5 Lightning: unmetered offer; available in limited mode; Glyph Cluster: unmetered offer; available in limited mode; GPT-6 Luna: paid plan; Muse Spark 1.3: paid plan; Muse Ember: paid plan; Claude Haiku 5.5 · 100k context: paid plan; GPT-6.1 Terra: paid plan; GLM 5.3 Flash: offer ended 2026-11-06 05:00+00:00; Gemini 4 Argon: offer ended 2026-10-27 UTC; Gemini 3.8 Flash: offer ended 2026-10-27 UTC; MiMo 2.6 Pro: offer ended 2026-10-29 UTC; GPT-6.1 Sol: offer ended 2026-11-04 UTC; DeepSeek V4.1 Flash Fast 10/17: offer ended 2026-11-08 UTC; Gemini 3.1 Flash Lite: specialist tasks only.\n\nGPT-6 Luna, Muse Spark 1.3, Muse Ember, Claude Haiku 5.5 · 100k context: These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement. (source: https://freebuff.com/plans). GPT-6.1 Terra: OpenAI's model, on paid plans, two sessions a day. MiMo v2.6 Flash Fast: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. (source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts). Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research.\n\nDeepSeek V4.1 Flash Fast is the default at full access. At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan. (source: https://freebuff.com/llms.txt).",
+        "limits": "“Displayed allowances are for full access. Sign in to confirm your account’s allowance.” “Accounts created before November 3 keep their other models until those are retired.” “Your daily hours reset at midnight in your local timezone.” The terms allow identity checks “at any time”. Once you accept the identity lock, your ID stays tied to that account even after deletion. The privacy policy describes optional ID checks to confirm your country over a VPN or proxy. Freebuff says it “disabled that self-serve ID verification flow”. Free access can require SMS verification. Freebuff shares a hashed phone number with advertising and measurement providers unless you opt out of personalized ads or send a Global Privacy Control signal. For ad targeting, apps may “automatically review project files” and collect “text you type before sending it”. Freebuff says it does not send project files to advertisers. For some models, Freebuff and the model provider may train on your project data, including prompts and agent traces. Freebuff may also “share, license, or sell it to third parties”.\n\nDaily allowance — the United States, Canada, the United Kingdom, Australia, New Zealand, Ireland, Norway, Sweden, Denmark, Finland, the Netherlands, Austria, Luxembourg, Iceland, Germany, Switzerland, France, Spain, Italy, Portugal, Belgium, Liechtenstein, Malta, South Korea: 30 hours per day; Other countries: amount not published (hours per day); VPN or proxy: amount not published (hours per day).\n\nHour estimates use the full-access allowance on one model. Solar Pro 4: unmetered offer; available in limited mode; Solar Mini 4.5: unmetered offer; available in limited mode; MiMo v2.6 Flash Fast: shared daily hours; available in limited mode; DeepSeek V4.1 Flash: shared daily hours; 15 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Fast: shared daily hours; 10 hours with the whole allowance; available in limited mode; DeepSeek V4.1 Flash Efficient: shared daily hours; 30 hours with the whole allowance; available in limited mode; Beam 1.0: unmetered offer; available in limited mode; Nemotron 3.5 Lightning: unmetered offer; available in limited mode; Glyph Cluster: unmetered offer; available in limited mode; GPT-6 Luna: paid plan; Muse Spark 1.3: paid plan; Muse Ember: paid plan; Claude Haiku 5.5 · 100k context: paid plan; GPT-6.1 Terra: paid plan; GLM 5.3 Flash: offer ended 2026-11-06 05:00+00:00; Gemini 4 Argon: offer ended 2026-10-27 UTC; Gemini 3.8 Flash: offer ended 2026-10-27 UTC; MiMo 2.6 Pro: offer ended 2026-10-29 UTC; GPT-6.1 Sol: offer ended 2026-11-04 UTC; DeepSeek V4.1 Flash Fast 10/17: offer ended 2026-11-08 UTC; Gemini 3.1 Flash Lite: specialist tasks only.\n\nGPT-6 Luna, Muse Spark 1.3, Muse Ember, Claude Haiku 5.5 · 100k context: These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement. (source: https://freebuff.com/plans). GPT-6.1 Terra: OpenAI's model, on paid plans, two sessions a day. MiMo v2.6 Flash Fast: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it. (source: https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts). Gemini 3.1 Flash Lite handles specialist tasks such as file finding and research.\n\nDeepSeek V4.1 Flash Fast is the default at full access. At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan. (source: https://freebuff.com/llms.txt).",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -20439,7 +20440,7 @@
       ],
       "card_required": false,
       "offering": "Keyless OpenAI-compatible chat and tools",
-      "limits": "10 requests/minute; 100 requests/hour per IP\n\nBoth IP limits apply across the free lane. The gateway can substitute another free model when an upstream is unavailable. Check the response model even when X-Fallback-Model is absent. Paid models use a separate x402 payment flow.",
+      "limits": "10 requests/minute; 100 requests/hour per IP\n\nBoth IP limits apply across all free models. Even a full model ID can be routed to a different free model. Check the response’s `model` field before relying on the result. Paid models use a separate x402 payment flow.",
       "quotas": [
         {
           "amount": 10.0,
@@ -20479,7 +20480,7 @@
           "stepfun/step-5-preview",
           "thinkingmachines/inkling-2-small"
         ],
-        "note": "Use the listed IDs against the BlockRun base URL. The response names the model that handled the request. A 429 can signal an IP limit or exhausted upstream capacity. Follow Retry-After."
+        "note": "On a rerouted request, compare `X-Original-Model` with `X-Served-Model` or `X-Fallback-Model`. HTTP 429 can mean an IP limit or exhausted upstream capacity. Follow `Retry-After`."
       },
       "data_use": {
         "trains": "yes",
@@ -20516,7 +20517,7 @@
           "poolside/laguna-xs-2.1"
         ],
         "what": "Keyless OpenAI-compatible chat and tools",
-        "limits": "10 requests/minute; 100 requests/hour per IP\n\nBoth IP limits apply across the free lane. The gateway can substitute another free model when an upstream is unavailable. Check the response model even when X-Fallback-Model is absent. Paid models use a separate x402 payment flow.",
+        "limits": "10 requests/minute; 100 requests/hour per IP\n\nBoth IP limits apply across all free models. Even a full model ID can be routed to a different free model. Check the response’s `model` field before relying on the result. Paid models use a separate x402 payment flow.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -23199,6 +23200,106 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferall/"
+    },
+    {
+      "id": "supertoken",
+      "name": "SuperToken",
+      "category": "aggregator",
+      "url": "https://std.ai.id/en/free/",
+      "source_urls": [
+        "https://std.ai.id/en/free/",
+        "https://std.ai.id/en/models/",
+        "https://std.ai.id/en/docs/",
+        "https://std.ai.id/en/about/",
+        "https://std.ai.id/en/pricing/",
+        "https://std.ai.id/en/privacy/",
+        "https://std.ai.id/en/terms/",
+        "https://std.ai.id/models.json"
+      ],
+      "card_required": false,
+      "offering": "Free chat models with a personal API key for Chat Completions and Messages.",
+      "limits": "Sign in with Google or Telegram. The public demo shares a daily quota across users. SuperToken does not specify a quota for personal keys. It records usage counts and says “Request contents are forwarded to the upstream model provider and not kept.” Check upstream policies before sending private code.",
+      "free_part": "models",
+      "models": [],
+      "api": {
+        "base_url": "https://std.ai.id/v1",
+        "key_url": "https://std.ai.id/login",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "st/deepseek-v4.1-flash-free",
+          "st/MiniMaxAI/MiniMax-M2.7:FREE",
+          "st/deepseek-ai/DeepSeek-V4-Flash-0731-free",
+          "st/zai-org/GLM-5.3-Flash:FREE",
+          "st/auto"
+        ],
+        "no_family_ids": [
+          "st/auto"
+        ],
+        "anthropic_base_url": "https://std.ai.id",
+        "note": "Create a key under Dashboard → API keys. Copy the full ID from a “Registered Free Models” row. Similar IDs can require prepaid credit. The automatic option lets the gateway choose the model."
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-25",
+        "source": "https://std.ai.id/en/terms/",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://std.ai.id/en/free/",
+        "keywords": [
+          "Free models with your own key",
+          "Sign in and use an API key from the dashboard for these models."
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "authenticated_models": true,
+        "machinery_keywords": [],
+        "model_plan": {
+          "headers": [
+            "Model ID",
+            "Access"
+          ],
+          "name_column": "Model ID",
+          "plan_column": "Access",
+          "included_value": "Registered Free Models",
+          "source": "https://std.ai.id/en/models/"
+        }
+      },
+      "first_seen": "2026-12-25",
+      "last_verified": "2026-12-25",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 79,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "SuperToken",
+        "models": [],
+        "ids": [
+          "st/deepseek-v4.1-flash-free",
+          "st/MiniMaxAI/MiniMax-M2.7:FREE",
+          "st/deepseek-ai/DeepSeek-V4-Flash-0731-free",
+          "st/zai-org/GLM-5.3-Flash:FREE",
+          "st/auto"
+        ],
+        "what": "Free chat models with a personal API key for Chat Completions and Messages.",
+        "limits": "Sign in with Google or Telegram. The public demo shares a daily quota across users. SuperToken does not specify a quota for personal keys. It records usage counts and says “Request contents are forwarded to the upstream model provider and not kept.” Check upstream policies before sending private code.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "aggregator"
+        },
+        "flags": [
+          "nocard",
+          "claude"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/supertoken/"
     }
   ],
   "countries": [
@@ -24229,6 +24330,7 @@
       "token-harbor",
       "tokenrouter",
       "inferall",
+      "supertoken",
       "vlm-run-gateway",
       "amd-token-factory",
       "cohere",
@@ -24314,6 +24416,7 @@
       "token-harbor",
       "tokenrouter",
       "inferall",
+      "supertoken",
       "amd-token-factory",
       "cohere",
       "opper",
@@ -24383,6 +24486,7 @@
       "dl-new",
       "token-harbor",
       "inferall",
+      "supertoken",
       "amd-token-factory",
       "opper",
       "cheapllm-shop",
@@ -24426,6 +24530,7 @@
       "token-harbor",
       "tokenrouter",
       "inferall",
+      "supertoken",
       "amd-token-factory",
       "cohere",
       "opper",

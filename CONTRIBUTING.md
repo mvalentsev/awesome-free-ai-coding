@@ -817,6 +817,11 @@ the model; availability on another plan or elsewhere on the page does not.
 Missing or duplicate tables and duplicate model rows require review. This uses
 the same table reader as price eligibility, whose two-price requirement remains.
 
+With a `Model ID` column, match the entire callable ID, including case and suffix.
+A plan cell marked `Registered Free Models` can identify a separate signed-in offer.
+Keep any public demo quota separate. When the API also publishes a catalog,
+verify that at least one configured ID is available in both sources.
+
 For a free API list, `probe.model_plan.list_after` names the exact paragraph
 immediately before the list. Use it only for a single unambiguous offer with
 one code-formatted ID per item. Keep any paid alternatives outside that list.
