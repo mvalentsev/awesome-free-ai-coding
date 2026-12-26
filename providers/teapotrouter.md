@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Teapot Router free tier (archived): what it offered, and why it left the list'
-description: Independent prepaid API gateway with discretionary signup credit. Email verification and an account key are required. The vendor says signup credit is usually unavailable and advertises it on the homepage when offered. The amount appears on an eligible account. Signed-in users can check the…
+description: Independent prepaid API gateway with discretionary signup credit. The homepage says signup usually comes without credit. The machine-readable guide still says “Signup includes trial credit”. Verify your email and check the balance in your workspace before using a live key. The homepage now…
 permalink: /providers/teapotrouter/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-26
 crumb: Teapot Router
 ---
 
@@ -23,9 +23,9 @@ The row named no free model.
 
 ## Limits, in the vendor's words
 
-Discretionary signup credit: One-time credits allowance: amount not published per account
+Discretionary signup credit: One-time credits allowance: published sources disagree per account
 
-Email verification and an account key are required. The vendor says signup credit is usually unavailable and advertises it on the homepage when offered. The amount appears on an eligible account. Signed-in users can check the homepage gift for eligibility. A platform administrator can separately grant test credit for real requests. The vendor publishes no expiry for signup credit. Purchased balances do not expire. The pricing page says “Minimum top-up $3”. Models and channels depend on account access. Requests go to configured upstream providers; usage, billing and audit records are retained for operational, accounting, security and legal needs. Upstream retention and training rules are not established.
+The homepage says signup usually comes without credit. The machine-readable guide still says “Signup includes trial credit”. Verify your email and check the balance in your workspace before using a live key. The homepage now advertises a draw for a first top-up bonus. Eligible users must top up before their coupon expires. A platform administrator can separately grant test credit for real requests. Demo balances cannot pay for requests. Purchased balances do not expire. The pricing page says “Minimum top-up $3”. Available models depend on account access. The gateway sends requests to upstream providers and keeps usage, billing and audit records. Upstream retention and training rules are not established.
 
 ## Evidence
 
@@ -39,6 +39,7 @@ Email verification and an account key are required. The vendor says signup credi
 - Source: <https://teapotrouter.com/en/pricing>
 - Source: <https://teapotrouter.com/en/terms>
 - Source: <https://teapotrouter.com/en/privacy>
+- Source: <https://teapotrouter.com/llms.txt>
 
 ## History
 

@@ -454,6 +454,7 @@ class ModelCards(BaseModel):
     url_prefix: str
     id_path: str
     requires: dict[str, str | bool] = Field(min_length=1)
+    until_path: str | None = None
 
     @model_validator(mode="after")
     def _check_source(self):
@@ -461,8 +462,10 @@ class ModelCards(BaseModel):
         if (not valid_source_url(self.url_prefix) or "#" in self.url_prefix
                 or not (parsed.path.endswith("/") if not parsed.query else "=" in parsed.query.rsplit("&", 1)[-1])):
             raise ValueError("model cards need a public HTTPS path or query prefix")
-        if self.id_path in self.requires or any(
-                not all(path.split(".")) for path in (self.id_path, *self.requires)):
+        paths = [self.id_path, *self.requires]
+        if self.until_path is not None:
+            paths.append(self.until_path)
+        if len(set(paths)) != len(paths) or not all(all(path.split(".")) for path in paths):
             raise ValueError("model cards need distinct nonempty identity and condition paths")
         return self
 
@@ -565,6 +568,18 @@ class Probe(BaseModel):
             return self.model_catalog
         if self.type is ProbeType.PAGE_KEYWORDS and self.follow is None:
             return self.endpoint
+        return None
+
+    def deadline_source(self, lane: dict, mid: str, condition: dict) -> str | None:
+        """Use the same evidence when reading and writing a callable deadline."""
+        if condition.get("until_time_quote") or condition.get("until_date_quote"):
+            binding = (lane.get("model_bindings") or {}).get(mid)
+            if condition.get("until_time_quote") and isinstance(binding, dict) and binding.get("source"):
+                return binding["source"]
+            if mid in lane.get("model_ids", []):
+                return self.evidence_source("page")
+        elif condition.get("until") and self.model_cards and self.model_cards.until_path:
+            return self.model_cards.source(mid)
         return None
 
     @property
@@ -2289,19 +2304,12 @@ class Entry(BaseModel):
             for mid, condition in access.items():
                 if not isinstance(condition, dict) or "source" in condition:
                     continue
-                timed = condition.get("until_time_quote")
-                if not (timed or condition.get("until_date_quote")):
-                    continue
-                binding = (lane.get("model_bindings") or {}).get(mid)
-                if timed and isinstance(binding, dict) and binding.get("source"):
-                    source = binding["source"]
-                elif mid in lane.get("model_ids", []):
-                    source = Probe.model_validate(data["probe"]).evidence_source("page")
-                    if not source:
-                        raise ValueError("a quoted deadline needs an explicit source or a directly probed page")
-                else:
-                    continue
-                bound[mid] = {**condition, "source": source}
+                probe = Probe.model_validate(data["probe"])
+                if source := probe.deadline_source(lane, mid, condition):
+                    bound[mid] = {**condition, "source": source}
+                elif mid in lane.get("model_ids", []) and (
+                        condition.get("until_time_quote") or condition.get("until_date_quote")):
+                    raise ValueError("a quoted deadline needs an explicit source or a directly probed page")
             if bound:
                 data = {**data, field: {**lane, "model_access": access | bound}}
         return data
@@ -2904,6 +2912,8 @@ def expire_entries(entries: list[Entry], now: datetime) -> list[Entry]:
             "api" if e.api else "client_lane": current,
             "models": [m.model_copy(update={"router": None}) if m.router and m.router.id in expired else m
                        for m in e.models if m.family not in affected or m.family in kept]}
+        if not surviving and e.probe.model_cards:
+            entry_updates["probe"] = e.probe.model_copy(update={"model_cards": None})
         if not surviving and e.free_part is FreePart.MODELS:
             if e.remaining_free:
                 # The new prose probe cannot recheck undated price-catalog
@@ -3386,13 +3396,9 @@ def _row_payload(e: Entry) -> dict:
                     saved["source"] = source
                 dates.append(saved)
             row[field]["free_since"] = dates
-        page = e.probe.evidence_source("page")
-        for mid, access in lane.model_access.items():
-            inherited = page if mid in lane.model_ids else None
-            if access.until_time_quote and (binding := lane.model_bindings.get(mid)):
-                inherited = binding.source
-            if (access.until_date_quote or access.until_time_quote) and access.source == inherited:
-                del row[field]["model_access"][mid]["source"]
+        for mid, condition in row[field].get("model_access", {}).items():
+            if condition.get("source") == e.probe.deadline_source(row[field], mid, condition):
+                condition.pop("source", None)
         for mid, binding in lane.model_bindings.items():
             if binding.source == e.probe.evidence_source(binding.read):
                 del row[field]["model_bindings"][mid]["source"]

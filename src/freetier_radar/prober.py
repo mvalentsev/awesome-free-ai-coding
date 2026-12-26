@@ -22,6 +22,7 @@ from .page_reader import (browser_challenge, empty_app_page, empty_framer_page,
                           page_evidence, recover_page, recover_page_sync)
 from .source_urls import valid_source_url
 from .quotas import json_field
+from .words import contains_phrase
 
 from .models import (
     KEYLESS_CLIENT_TOKEN, ModelPlanList,
@@ -2169,14 +2170,26 @@ class MissingOfferAction(str):
     """The offer is described on a readable page, but its signup action is absent."""
 
 
+def _signup_terms_visible(entry: Entry, body: str) -> bool:
+    """The button label can disappear while the page still explains the grant."""
+    from .html_actions import visible_text
+    from .quotes import flatten
+    text = flatten(visible_text(body))
+    return any(q.source == entry.probe.endpoint and q.read == 'page' and not q.follow
+               and q.period == 'one-time' and q.scope == 'account' and not q.subjects
+               and re.search(r'\bsign[ -]?up\b', q.quote, re.I)
+               and contains_phrase(text, flatten(q.quote)) for q in entry.quotas)
+
+
 def _has_model_id(text: str, mid: str) -> bool:
     """Match an ID in normalized prose, allowing a sentence-ending full stop."""
     return re.search(rf"(?<![\w./:-]){re.escape(mid)}(?![\w/:-]|\.\w)", text) is not None
 
 
 def _check_page_keywords(resp: httpx.Response, entry: Entry) -> str | None:
-    from .quotes import flatten
-    rendered = flatten(TAG.sub(" ", _rendered(resp.text)))
+    from .quotes import flatten, unescape_page
+    visible = TAG.sub(" ", _rendered(resp.text))
+    rendered = flatten(visible)
     # An explicit withdrawal outranks the keywords: vendors leave the free tier
     # described on the page and add the bad news next to it. Read against the
     # rendered page for the same reason the keywords are: the sentence that
@@ -2185,13 +2198,20 @@ def _check_page_keywords(resp: httpx.Response, entry: Entry) -> str | None:
     if dead is not None:
         return f'offer withdrawn: page says "{dead}"'
     lane = entry.api or entry.client_lane
-    ids = {flatten(mid) for mid in lane.model_ids} if lane else set()
+    ids = {mid.lower() for mid in lane.model_ids} if lane else set()
 
-    def present(key: str, text: str) -> bool:
-        phrase = flatten(key)
-        return _has_model_id(text, phrase) if phrase in ids else phrase in text
+    id_text = {}
 
-    absent = [k for k in entry.page_probe_keywords if not present(k, rendered)]
+    def present(key: str, text: str, original: str) -> bool:
+        # Prose normalization treats underscores as markup. In an ID they
+        # distinguish a different route, including in embedded page data.
+        if key.lower() in ids:
+            if original not in id_text:
+                id_text[original] = unescape_page(original).lower()
+            return _has_model_id(id_text[original], key.lower())
+        return contains_phrase(text, flatten(key))
+
+    absent = [k for k in entry.page_probe_keywords if not present(k, rendered, visible)]
     whole = (flatten(resp.text)
              if absent or entry.probe.machinery_keywords else "")
     # Which half of the response lacked a keyword is what a runner-only failure
@@ -2199,15 +2219,19 @@ def _check_page_keywords(resp: httpx.Response, entry: Entry) -> str | None:
     # still carry means the stripping ate it and the row wants
     # machinery_keywords; one absent from the bytes means the origin served
     # something else.
-    missing = [k if not present(k, whole) else f"{k} (in the page's machinery only)"
+    missing = [k if not present(k, whole, resp.text) else f"{k} (in the page's machinery only)"
                for k in absent]
-    missing.extend(k for k in entry.probe.machinery_keywords if not present(k, whole))
+    missing.extend(k for k in entry.probe.machinery_keywords if not present(k, whole, resp.text))
+    if entry.probe.keywords_in_actions:
+        from .html_actions import action_labels
+        labels = action_labels(resp.text)
+        unavailable = [key for key in entry.probe.keywords if flatten(key) not in labels]
+        # A missing action always fails verification. Only classify the
+        # absence separately if no independent evidence is missing.
+        if unavailable and (not missing or (
+                missing == unavailable and _signup_terms_visible(entry, resp.text))):
+            return MissingOfferAction("offer action unavailable: " + ", ".join(unavailable))
     if not missing:
-        if entry.probe.keywords_in_actions:
-            from .html_actions import action_labels
-            labels = action_labels(resp.text)
-            if unavailable := [key for key in entry.probe.keywords if flatten(key) not in labels]:
-                return MissingOfferAction("offer action unavailable: " + ", ".join(unavailable))
         return None
     # And the size: a page that answers 200 with a shell or a variant is a
     # different size, the only trace of it left in the log.

@@ -2208,7 +2208,8 @@ async def test_page_keyword_for_a_callable_id_requires_the_whole_id():
     entry.probe.catalog = None
     route = respx.get(entry.probe.endpoint)
     async with httpx.AsyncClient() as client:
-        for mid in ("qwen3-coder-pro", "qwen3-coder.1", "vendor/qwen3-coder", "qwen3-coder:paid"):
+        for mid in ("qwen3-coder-pro", "qwen3-coder.1", "vendor/qwen3-coder", "qwen3-coder:paid",
+                    "qwen3-coder_pro"):
             route.respond(200, html=PAGE_OK.replace("qwen3-coder", mid))
             result = await probe_entry(client, entry, attempts=1, backoff=0)
             assert result.status is ProbeStatus.FAIL and "missing keywords" in result.detail
@@ -2217,9 +2218,25 @@ async def test_page_keyword_for_a_callable_id_requires_the_whole_id():
         assert (await probe_entry(client, entry, attempts=1, backoff=0)).status is ProbeStatus.PASS
 
         entry.probe.machinery_keywords = [entry.probe.keywords.pop(0)]
-        route.respond(200, html='Free tier, no credit card<script>"qwen3-coder-pro"</script>')
+        route.respond(200, html='Free tier, no credit card<script>"qwen3-coder_pro"</script>')
         result = await probe_entry(client, entry, attempts=1, backoff=0)
         assert result.status is ProbeStatus.FAIL and "missing keywords" in result.detail
+
+
+@respx.mock
+async def test_page_and_embedded_offer_keywords_require_whole_amounts():
+    entry = page_entry()
+    entry.probe.keywords = ["40 monthly credits"]
+    entry.probe.machinery_keywords = ['"limit":25']
+    route = respx.get(entry.probe.endpoint)
+    async with httpx.AsyncClient() as client:
+        for credits, limit, missing in [(140, 25, "40 monthly credits"), (40, 250, '"limit":25'), (40, 25, None)]:
+            route.respond(200, html=f'<p>Free: {credits} monthly credits</p><script>{{"limit":{limit}}}</script>')
+            result = await probe_entry(client, entry, attempts=1, backoff=0)
+            if missing:
+                assert result.status is ProbeStatus.FAIL and missing in result.detail
+            else:
+                assert result.status is ProbeStatus.PASS
 
 
 @respx.mock(assert_all_called=False)

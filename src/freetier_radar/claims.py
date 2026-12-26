@@ -29,7 +29,7 @@ from .bars import BAR_DAYS
 from .gate import EARNED
 from .history import EventType
 from .layout import BROWSE_PAGE, CI_WORKFLOW, INDEXNOW_WORKFLOW, MAP, PROJECT_FILE, Kind
-from .models import ApiInfo, ArchiveReview, CatalogCondition, Category, ClientLane, FreeAccess, RemainingFree, ModelBinding, ModelFamily, ModelLimits, ModelPlanTable, ModelTableExclusion, Newcomer, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD, PageModel, Probe, ProseModelAccess, SessionEligibility, utc_today
+from .models import ApiInfo, ArchiveReview, CatalogCondition, Category, ClientLane, FreeAccess, RemainingFree, ModelBinding, ModelCards, ModelFamily, ModelLimits, ModelPlanTable, ModelTableExclusion, Newcomer, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD, PageModel, Probe, ProseModelAccess, SessionEligibility, utc_today
 from .page_dates import MODIFIED
 from .models import (ANCHOR_PHRASE_WORDS, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAILURES, AvailableThrough, CatalogRead, CodexRoute,
                      CODEX_LITELLM_PROFILE, Entry, NOTICE_HOLD_DAYS,
@@ -689,6 +689,9 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r"Pages model orders are `(score)`, `(name)` or `(providers)`",
           lambda root: tuple(option["id"] for option in MODEL_SORT["options"]),
           "render.MODEL_SORT and model-sort.js; ordering and browser history/filter controls"),
+    Claim("CONTRIBUTING.md", r"Set `(until_path)` when each card gives a retirement timestamp",
+          lambda root: ("until_path",) if "until_path" in ModelCards.model_fields else (),
+          "models.ModelCards and quotes._model_card_changes; deadline and expiry controls in tests/test_model_cards.py"),
     Claim("CONTRIBUTING.md", r"An automatic free router declares its upstream catalog in `(api.free_routers)`",
           lambda root: ('api.free_routers',) if 'free_routers' in ApiInfo.model_fields else (),
           "models.ApiInfo and ModelFamily.router; owning/upstream HTTP eligibility, scoped labels, expiry and measured-pool controls in tests/test_free_routers.py"),

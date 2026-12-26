@@ -3,7 +3,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/hero-narrow.svg">
-  <img alt="awesome-free-ai-coding — 134 live offers, 129 need no card, 148 free models, 92 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
+  <img alt="awesome-free-ai-coding — 135 live offers, 130 need no card, 148 free models, 92 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
 </picture>
 
 [![pipeline](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml/badge.svg)](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml)
@@ -16,7 +16,7 @@
 
 > Verified dates cover the offer. A listed model can still fail in your client. Live probes check every row against the vendor's API or pricing page twice a week. Ended offers move to the [Archive](#-archive); verified dates link to the evidence.
 
-🆕 **New this week:** [Arka API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/arka/) · [Omi CLI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/omi-cli/) · [SuperToken](https://mvalentsev.github.io/awesome-free-ai-coding/providers/supertoken/) · [InferAll](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferall/) · [NexRoute](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nexroute/) · [OakLM](https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/) · [dl.new](https://mvalentsev.github.io/awesome-free-ai-coding/providers/dl-new/) · [FreeAI.com](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeai/)
+🆕 **New this week:** [Vortex by Mergestorm](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vortex/) · [Arka API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/arka/) · [Omi CLI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/omi-cli/) · [SuperToken](https://mvalentsev.github.io/awesome-free-ai-coding/providers/supertoken/) · [InferAll](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferall/) · [NexRoute](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nexroute/) · [OakLM](https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/) · [dl.new](https://mvalentsev.github.io/awesome-free-ai-coding/providers/dl-new/) · [FreeAI.com](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeai/)
 
 ## 🚀 Start here
 
@@ -80,10 +80,10 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 ## 📋 The list
 
-<sub>**💳** — card required: 5 of 134 · **👁** — what you send may be used to train models · **🧪** — provisional for two weeks of probes · **verified** — latest probe date; opens limits, evidence and history</sub>
+<sub>**💳** — card required: 5 of 135 · **👁** — what you send may be used to train models · **🧪** — provisional for two weeks of probes · **verified** — latest probe date; opens limits, evidence and history</sub>
 
 ### 🤖 Coding agents & CLIs
-<sub>**35** live · not one of them asks for a card · sorted by how much work you can get done for free</sub>
+<sub>**36** live · not one of them asks for a card · sorted by how much work you can get done for free</sub>
 
 - **[GitHub Copilot Free](https://github.com/features/copilot)** 👁 — Free Copilot plan for individual developers in VS Code, JetBrains, Visual Studio and CLI; completions, limited chat and agent usage<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/github-copilot-free/)</sub>
 - **[opencode](https://opencode.ai)** 👁 — Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) · [`deepseek-v4.1-flash-1214`][] · [`muse-ember-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/) · [`nemotron-3.5-super-vl-120b-a12b`][] · `big-pickle` · [`mimo-v2.6-flash`][] · [`nemotron-3.5-lightning`][]</sub>
@@ -116,6 +116,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[HeyDeer](https://heydeer.ai/)** — AI reviews of GitHub pull requests and local Git changes with bundled Free workspace credits, including private repositories.<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/heydeer/)</sub>
 - **[Sourcery](https://www.sourcery.ai)** — AI pull-request reviews, security checks and suggested fixes for public repositories, with a separate no-card trial for private repositories<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/sourcery/)</sub>
 - **[Codacy](https://www.codacy.com)** — AI pull-request reviews for public open-source GitHub repositories, with a separate no-card trial for private repositories<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codacy/)</sub>
+- **[Vortex by Mergestorm](https://mergestorm.ai/ai-code-review)** 👁 🧪 — AI reviews of GitHub pull requests with inline comments and checks. Free accounts get separate monthly credits for public and private reviews.<br><sub>[verified 2026-12-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vortex/)</sub>
 - **[MySpec](https://myspec.dev/)** — Spec-driven AI software architect and MCP server (web app plus local stdio CLI) with bundled Free AI usage to draft four-file spec bundles for coding agents.<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/myspec/)</sub>
 - **[Omi CLI](https://cli.builditomi.com)** 🧪 — Terminal coding agent for your own projects. A free BuildItOmi account includes access to Arka 1.2 Max.<br><sub>[verified 2026-12-26](https://mvalentsev.github.io/awesome-free-ai-coding/providers/omi-cli/)</sub>
 - **[Freepi](https://freepi.ai)** 👁 🧪 — Terminal coding agent with an ad-funded daily allowance and a personal inference API.<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freepi/) · [🔑 key](https://freepi.ai/dashboard/api)</sub>
@@ -143,7 +144,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Gonka Broker](https://gonkabroker.com/free-llm-api/)** — Monthly inference credit on the Gonka network<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/gonka-broker/) · [🔑 key](https://app.gonkabroker.com/signup)</sub>
 - **[Zro (MoonMath)](https://zro.moonmath.ai)** — OpenAI-compatible inference for coding agents from MoonMath, with a recurring Free plan on selected Flash models<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zro/) · [🔑 key](https://zro.moonmath.ai/get-started?plan=free) · `deepseek-v4.1-flash-0910`</sub>
 - **[Merkium](https://www.merkium.nl)** — Free OpenAI-compatible API access to Merkium's own listed models<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/merkium/) · [🔑 key](https://chat.merkium.nl)</sub>
-- **[Infron](https://infron.ai)** (requires a balance of at least $5) 👁 — OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/infron/) · [🔑 key](https://infron.ai/dashboard/apiKeys) · `qwen4-35b-a3b-uncensored` (requires a balance of at least $5)</sub>
+- **[Infron](https://infron.ai)** (requires a balance of at least $5) — OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/infron/) · [🔑 key](https://infron.ai/dashboard/apiKeys) · `qwen4-35b-a3b-uncensored` (requires a balance of at least $5)</sub>
 - **[FreeInference (Harvard SEAS)](https://freeinference.org)** — Free access to open models through Harvard SEAS MadSys Lab's OpenAI-compatible and Anthropic-compatible APIs.<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/) · [🔑 key](https://freeinference.org) · [`glm-5.3-flash`][] · [`deepseek-v4-flash`][] · [`qwen3.6`][]</sub>
 - **[Ollama Cloud](https://ollama.com/cloud)** — Cloud models with per-token pricing. A free monthly allowance is unconfirmed.<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/ollama-cloud/) · [🔑 key](https://ollama.com/settings/keys)</sub>
 - **[Qiniu Cloud Conatus](https://www.qiniu.com/ai/free-models/conatus-2026)** — Free chat API for verified mainland China accounts<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/qiniu-conatus/) · [🔑 key](https://portal.qiniu.com/)</sub>
@@ -240,11 +241,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2026-12-26` | ➕ Added **[Vortex by Mergestorm](https://mergestorm.ai/ai-code-review)** | <sub>AI reviews of GitHub pull requests with inline comments and checks. Free accounts get separate monthly credits for public and private reviews.</sub> |
 | `2026-12-26` | ➕ Added **[Arka API](https://arka.builditomi.com)** | <sub>One-time token grant for the BuildItOmi API and playground. No top-up required.</sub> |
 | `2026-12-26` | 🔄 Free models changed **[BeatAPI (free models)](https://beatapi.io)** | <sub>dropped hy4-flash</sub> |
 | `2026-12-26` | ➕ Added **[Omi CLI](https://cli.builditomi.com)** | <sub>Terminal coding agent for your own projects. A free BuildItOmi account includes access to Arka 1.2 Max.</sub> |
 | `2026-12-25` | ➕ Added **[SuperToken](https://std.ai.id/en/free/)** | <sub>Free chat models with a personal API key for Chat Completions and Messages.</sub> |
-| `2026-12-25` | 🔄 Free models changed **[cheapllm.shop](https://cheapllm.shop)** | <sub>added qwen4-35b-a3b</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 

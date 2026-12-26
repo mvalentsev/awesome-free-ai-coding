@@ -50,8 +50,12 @@ def _parts(body: str, *, actions_only: bool):
     return parser.labels
 
 
+def visible_text(body: str) -> str:
+    return " ".join(text for (text,) in _parts(body, actions_only=False))
+
+
 def visible_words(body: str) -> set[str]:
-    return {word for (text,) in _parts(body, actions_only=False) for word in text.split()}
+    return set(visible_text(body).split())
 
 
 def action_labels(body: str) -> set[str]:

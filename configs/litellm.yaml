@@ -1457,8 +1457,8 @@ model_list:
     api_key: os.environ/INFRON_API_KEY
     use_chat_completions_api: true
   model_info:
-    access: requires a balance of at least $5
-    source: https://infronai.gitbook.io/docs/overview/free-models
+    access: requires a balance of at least $5; free until 2027-01-01 00:00+00:00
+    source: https://infron.ai/api/market/model/id?id=z-ai%2Fglm-5.3-flash-abliterated%3Afree
 - model_name: freeinference/glm-5.3-flash
   litellm_params:
     model: openai/glm-5.3-flash

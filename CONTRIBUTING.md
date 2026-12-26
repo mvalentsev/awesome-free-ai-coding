@@ -329,6 +329,12 @@ access mode, operation and eligibility on the same card. Missing cards and
 changed fields trigger review even when the main offer page still passes.
 Keep independent documentation in `source_urls` and omit generated card links.
 
+Set `until_path` when each card gives a retirement timestamp or explicit
+`null`. Record the instant with its timezone in `api.model_access` under the
+exact ID as `until`. The card supplies the source when you omit it. A new,
+changed, missing or malformed deadline triggers review even if the vendor
+still marks the model as free.
+
 ### Usage quotas
 
 `quotas` stores `amount`, `unit`, `period` and `scope`. Each allowance cites

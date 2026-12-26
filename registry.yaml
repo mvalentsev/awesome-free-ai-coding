@@ -10312,24 +10312,26 @@ entries:
   - &infron-source-5 https://infron.ai/terms-of-use
   - https://infron.ai/privacy-policy
   - api.base_url/models
-  - https://infron.ai/models/qwen/qwen3.8-27b:free
   - https://infron.ai/models/qwen/qwen4-35b-a3b-uncensored:free
   - https://infron.ai/models/z-ai/glm-5.3-flash-abliterated:free
-  - https://infron.ai/models/deepseek/deepseek-v4.1-flash-1017:free
+  - https://infron.ai/collections/free-models
+  - https://infronai.gitbook.io/docs/features/zero-data-retention
   card_required: false
   access:
     source: *infron-source-1
     balance_quote: Your Personal or shared team balance must be $5 or more.
   offering: OpenAI-compatible model gateway with a shared recurring Free request allowance,
     unlocked by a retained prepaid balance
-  limits: Free requests do not consume the required balance on your Personal or shared
-    team. The team's daily allowance covers all of its Free model requests. New accounts
-    start with no credit. For pay-as-you-go top-ups, the pricing guide lists "Platform
-    Fees (5%+$0.35)". Cards and Alipay are accepted. Free routes may use different
-    providers from paid variants and have no SLA. The pricing guide describes credits
-    as non-expiring. The terms reserve the right to expire unused credits 365 days
-    after purchase. Infron stores request metadata. Prompt and response logging is
-    off by default. Upstream retention depends on the provider.
+  limits: 'Free requests share the daily allowance without spending the required team
+    balance. New accounts start with no credit. For pay-as-you-go top-ups the pricing
+    guide lists “Card: 5% + $0.35 per transaction”, “Crypto (USDT or USDC): 4.1%”
+    and “Bank transfer: 3%”. Bank transfer fees reduce the balance received. Other
+    fees are added at checkout. The guide says “Credits never expire”, but the terms
+    let Infron expire unused credits after 365 days. Infron keeps request metadata.
+    Prompt and response logging is off by default. Check the provider on the model
+    page and any fallback before sending code. For zero retention, Infron documents
+    `zdr: true` and `allow_fallbacks: false` in the `provider` object. This can leave
+    no eligible endpoint. Check training separately.'
   quotas:
   - amount_from_quote: true
     unit: requests
@@ -10350,16 +10352,19 @@ entries:
     openai_compatible: true
     model_ids:
     - qwen/qwen4-35b-a3b-uncensored:free
-    - z-ai/glm-5.3-flash-abliterated:free
+    - &infron-model-2 z-ai/glm-5.3-flash-abliterated:free
+    model_access:
+      *infron-model-2:
+        until: '2027-01-01T00:00:00Z'
     free_since:
     - id: z-ai/glm-5.3-flash-abliterated:free
       'on': '2026-12-18'
     note: Use a key belonging to the team whose balance and allowance you intend to
       use. Select the exact `:free` ID.
   data_use:
-    trains: opt-out
-    quote: If you opt out of training in your account settings, Infron AI will not
-      route to providers that train.
+    trains: unknown
+    quote: Where training restrictions are required, review the routing configuration
+      and any fallback providers with your team admin.
     url: *infron-source-3
   border:
     left_out: []
@@ -10373,6 +10378,15 @@ entries:
     free_marker: ''
     require_zero_price: true
     machinery_keywords: []
+    model_cards:
+      url_prefix: https://infron.ai/api/market/model/id?id=
+      id_path: data.model_id_str
+      requires:
+        success: true
+        data.is_free: true
+        data.is_display_only: false
+        data.deprecated: false
+      until_path: data.deprecated_at
   first_seen: '2026-11-01'
   last_verified: '2026-12-24'
   probe_failures: 0
@@ -11927,7 +11941,7 @@ entries:
 - id: teapotrouter
   name: Teapot Router
   category: trial
-  url: &teapotrouter-evidence-10 https://teapotrouter.com
+  url: &teapotrouter-evidence-11 https://teapotrouter.com
   source_urls:
   - https://teapotrouter.com/en/about
   - https://teapotrouter.com/en/docs/getting-started
@@ -11938,25 +11952,27 @@ entries:
   - https://teapotrouter.com/en/pricing
   - &teapotrouter-source-8 https://teapotrouter.com/en/terms
   - https://teapotrouter.com/en/privacy
+  - https://teapotrouter.com/llms.txt
   card_required: false
   offering: Independent prepaid API gateway with discretionary signup credit
-  limits: Email verification and an account key are required. The vendor says signup
-    credit is usually unavailable and advertises it on the homepage when offered.
-    The amount appears on an eligible account. Signed-in users can check the homepage
-    gift for eligibility. A platform administrator can separately grant test credit
-    for real requests. The vendor publishes no expiry for signup credit. Purchased
-    balances do not expire. The pricing page says “Minimum top-up $3”. Models and
-    channels depend on account access. Requests go to configured upstream providers;
-    usage, billing and audit records are retained for operational, accounting, security
-    and legal needs. Upstream retention and training rules are not established.
+  limits: The homepage says signup usually comes without credit. The machine-readable
+    guide still says “Signup includes trial credit”. Verify your email and check the
+    balance in your workspace before using a live key. The homepage now advertises
+    a draw for a first top-up bonus. Eligible users must top up before their coupon
+    expires. A platform administrator can separately grant test credit for real requests.
+    Demo balances cannot pay for requests. Purchased balances do not expire. The pricing
+    page says “Minimum top-up $3”. Available models depend on account access. The
+    gateway sends requests to upstream providers and keeps usage, billing and audit
+    records. Upstream retention and training rules are not established.
   quotas:
   - unit: credits
     period: one-time
     scope: account
+    state: disputed
     label: Discretionary signup credit
-    quote: Whether sign-up credit is granted is decided by our risk-control policy
-      — usually it is not
-    reviewed_on: '2026-12-11'
+    quote: We used to offer trial credit at signup. Today, signup usually comes without
+      credit.
+    reviewed_on: '2026-12-26'
   free_part: sum
   models: []
   api:
@@ -11977,7 +11993,7 @@ entries:
     source: *teapotrouter-source-8
   probe:
     type: page-keywords
-    endpoint: *teapotrouter-evidence-10
+    endpoint: *teapotrouter-evidence-11
     keywords:
     - signup includes complimentary credits
     free_marker: ''
@@ -14087,3 +14103,77 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 93
+- id: vortex
+  name: Vortex by Mergestorm
+  category: agent-cli
+  url: https://mergestorm.ai/ai-code-review
+  source_urls:
+  - &vortex-source-1 https://mergestorm.ai/pricing
+  - https://mergestorm.ai/billing
+  - https://mergestorm.ai/docs
+  - https://mergestorm.ai/security
+  - &vortex-source-5 https://mergestorm.ai/privacy
+  - &vortex-source-6 https://mergestorm.ai/terms
+  - https://github.com/apps/mergestorm-vortex
+  card_required: false
+  offering: AI reviews of GitHub pull requests with inline comments and checks. Free
+    accounts get separate monthly credits for public and private reviews.
+  limits: Check Share Data before continuing at signup. It can start enabled depending
+    on your location. Install the Vortex GitHub App on selected repositories. It reads
+    code and posts reviews but cannot push changes. New pull requests and pushes trigger
+    reviews by default. You can turn this off and comment `@mergestorm-vortex review`
+    to request a review. Larger changes cost more credits. Monthly credits reset on
+    the signup anniversary. The separate Cyclone app can push fixes if you enable
+    it. Mergestorm sends code and pull request context to AI providers. It keeps repository
+    snapshots for seven days after last use and review history until account deletion.
+  quotas:
+  - amount_from_quote: true
+    unit: credits
+    period: month
+    scope: account
+    label: Public reviews and Cyclone patches in any repository
+    quote: &vortex-quota-1-quote 40 monthly credits for public reviews and Cyclone
+      patches in any repository
+  - amount_from_quote: true
+    unit: credits
+    period: one-time
+    scope: account
+    label: Private review trial
+    condition: &vortex-quota-2-condition_quote up to 14 days
+    condition_quote: *vortex-quota-2-condition_quote
+    quote: &vortex-quota-2-quote private trial of 25 credits
+  - amount_from_quote: true
+    unit: credits
+    period: month
+    scope: account
+    label: Private reviews after the trial
+    quote: &vortex-quota-3-quote 10 monthly credits for private reviews after a private
+      trial
+  free_part: unnamed
+  models: []
+  data_use:
+    trains: opt-out
+    quote: Mergestorm does not train models on your code unless Share Data is on for
+      your account.
+    url: *vortex-source-5
+  border:
+    left_out: []
+    'on': '2026-12-26'
+    source: *vortex-source-6
+  probe:
+    type: page-keywords
+    endpoint: *vortex-source-1
+    keywords:
+    - Start free on public and private GitHub repositories. No card required.
+    - *vortex-quota-1-quote
+    - *vortex-quota-3-quote
+    - *vortex-quota-2-quote
+    - *vortex-quota-2-condition_quote
+    free_marker: ''
+    require_zero_price: false
+    machinery_keywords: []
+  first_seen: '2026-12-26'
+  last_verified: '2026-12-26'
+  probe_failures: 0
+  provisional: true
+  rank: 90

@@ -2010,12 +2010,15 @@ async def test_sources_preserve_declared_price_table_and_its_raw_module(history_
 @pytest.mark.parametrize(("state", "published_archive", "passes"), [
     ("faq", True, True), ("faq", False, False), ("returned", True, False),
     ("returned", False, True), ("unreadable", True, False), ("changed terms", True, False),
+    ("grant only", True, True), ("grant only", False, False), ("hidden grant", True, False),
+    ("unrelated quota", True, False),
 ])
 @respx.mock
 async def test_review_preserves_an_archived_offers_missing_action_without_certifying_a_return(
         tmp_path, monkeypatch, state, published_archive, passes):
     from datetime import date
     from test_render import make
+    from freetier_radar.quotas import UsageQuota
     from freetier_radar.models import ARCHIVE_AFTER_FAILURES, _row_payload
 
     page = "https://vendor.example/pricing"
@@ -2034,9 +2037,17 @@ async def test_review_preserves_an_archived_offers_missing_action_without_certif
         body += "<button>" + label + "</button>"
     if state != "changed terms":
         body += "<p>Free accounts receive 20 requests per day</p>"
+    if state in ("grant only", "hidden grant", "unrelated quota"):
+        body = "<p>Free accounts receive 20 requests per day</p>"
+        if state != "unrelated quota":
+            grant = "Trial credit at signup is currently unavailable"
+            row.quotas.append(UsageQuota(
+                unit="credits", period="one-time", scope="account", source=page, quote=grant,
+                reviewed_on=date.today()))
+            body += f"<p hidden>{grant}</p>" if state == "hidden grant" else f"<p>{grant}</p>"
     respx.get(page).respond(403 if state == "unreadable" else 200, html=body)
     result = await review.sources(bundle, [])
     assert result['passed'] == passes
-    if published_archive and state == "faq":
+    if published_archive and state in ("faq", "grant only"):
         assert result['recovery_checks'][0]['found'] is False
         assert not result['historical_checks']['sources']

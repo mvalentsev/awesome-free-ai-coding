@@ -21,7 +21,7 @@ import sys
 from html.parser import HTMLParser
 from urllib.parse import urljoin
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import httpx
@@ -31,7 +31,7 @@ from .html_actions import visible_words
 from .words import contains_phrase
 from .models import ProbeType, Entry, FreeAccess, RemainingFree, is_archived, load_registry, utc_today
 from .prober import CONCURRENCY, TAG, UA, _plain_spaces, _rendered, dead_marker_hit, page_response_ok, probe_document, read_indices
-from .quotas import active_quotas, resolved_quota_entry, source_index_urls
+from .quotas import active_quotas, json_field, resolved_quota_entry, source_index_urls
 
 TIMEOUT = httpx.Timeout(30.0, connect=10.0)
 MIN_WORDS = 3
@@ -65,16 +65,20 @@ class Missing:
     unverified: bool = False
 
 
+def unescape_page(text: str) -> str:
+    text = text.replace('\\"', '"').replace("\\n", " ")
+    # Page data escapes the way JSON does: Freebuff's JSON-LD FAQ carries
+    # "Smart & Fast" as `Smart \u0026 Fast`.
+    return html.unescape(_JSON_ESCAPE.sub(lambda m: chr(int(m.group(1), 16)), text))
+
+
 def flatten(text: str) -> str:
     """Text reduced to what a reader would copy: no markup, a markdown link read
     as its text, one kind of quote, apostrophe and dash, single spaces, no space
     a stripped tag left before punctuation or beside a Chinese or Japanese
     character — a sentence there has none, and a link inside it leaves one —
     lower case."""
-    text = text.replace('\\"', '"').replace("\\n", " ")
-    # Page data escapes the way JSON does: Freebuff's JSON-LD FAQ carries
-    # "Smart & Fast" as `Smart \u0026 Fast`.
-    text = html.unescape(_JSON_ESCAPE.sub(lambda m: chr(int(m.group(1), 16)), text))
+    text = unescape_page(text)
     text = _plain_spaces(_MARKDOWN_LINK.sub(r"\1", text)).translate(_TYPOGRAPHY)
     text = _SPACE_BEFORE_PUNCTUATION.sub(r"\1", " ".join(text.split()))
     return _SPACE_BESIDE_CJK.sub("", text).lower()
@@ -256,10 +260,19 @@ def _model_card_changes(entry: Entry, bodies: dict[str, str]) -> list[str]:
         except ValueError:
             notes.append(f"model card {mid}: source could not be checked")
             continue
-        for path, expected in {cards.id_path: mid, **cards.requires}.items():
-            value = card
-            for key in path.split("."):
-                value = value.get(key) if isinstance(value, dict) else None
+        fields = {cards.id_path: mid, **cards.requires}
+        if cards.until_path:
+            access = entry.api.model_access.get(mid)
+            fields[cards.until_path] = access.ends_at if access else None
+        for path, expected in fields.items():
+            # A missing field is not an explicit null. Timezone offsets
+            # can differ when the card still names the same instant.
+            value = json_field(card, path, missing=...)
+            if path == cards.until_path and isinstance(value, str):
+                try:
+                    value = datetime.fromisoformat(value)
+                except ValueError:
+                    pass
             if type(value) is not type(expected) or value != expected:
                 notes.append(f"model card {mid}: changed or missing {path}")
                 break

@@ -49,11 +49,11 @@ class QuotaScriptField(BaseModel):
     field: str = Field(pattern=r'^[\w./-]+$')
 
 
-def json_field(value: object, path: str) -> object:
+def json_field(value: object, path: str, *, missing: object = None) -> object:
     for key in path.split('.'):
-        if not isinstance(value, dict):
-            return None
-        value = value.get(key)
+        if not isinstance(value, dict) or key not in value:
+            return missing
+        value = value[key]
     return value
 
 
