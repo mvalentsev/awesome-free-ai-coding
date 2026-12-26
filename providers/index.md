@@ -3,7 +3,7 @@ layout: default
 title: Every free LLM API and coding agent on the list, with its evidence
 description: 'One page per provider: the free tier in the vendor''s own words, connection details, the evidence a live probe reads twice a week, and the row''s history.'
 permalink: /providers/
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-26
 ---
 
 {% raw %}
@@ -46,6 +46,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [Sourcery](https://mvalentsev.github.io/awesome-free-ai-coding/providers/sourcery/) — verified 2026-12-24
 - [Codacy](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codacy/) — verified 2026-12-24
 - [MySpec](https://mvalentsev.github.io/awesome-free-ai-coding/providers/myspec/) — verified 2026-12-24
+- [Omi CLI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/omi-cli/) — verified 2026-12-26
 - [Freepi](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freepi/) — verified 2026-12-24
 - [CodeAnt AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codeant/) — verified 2026-12-24
 
@@ -117,6 +118,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [Novita AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/novita/) — verified 2026-12-24
 - [Upstage (Solar API)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/upstage/) — verified 2026-12-24 · [`solar-pro-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-pro-4/) (until 2027-03-31)
 - [DeepSource](https://mvalentsev.github.io/awesome-free-ai-coding/providers/deepsource/) — verified 2026-12-24
+- [Arka API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/arka/) — verified 2026-12-26
 - [Vectoree](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vectoree/) — verified 2026-12-24
 - [Abliterator.ai](https://mvalentsev.github.io/awesome-free-ai-coding/providers/abliterator-ai/) — verified 2026-12-24
 - [OakLM](https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/) — verified 2026-12-24
@@ -150,7 +152,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [1min.AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/onemin-ai/) — verified 2026-12-24
 - [OrcaRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/orcarouter/) — verified 2026-12-24 · [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/)
 - [AnyAPI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/anyapi/) — verified 2026-12-24 · [`ling-3.0-flash-fin`](https://mvalentsev.github.io/awesome-free-ai-coding/models/ling-3.0-flash-fin/) · [`ling-3.0-flash-sante`](https://mvalentsev.github.io/awesome-free-ai-coding/models/ling-3.0-flash-sante/) · [`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/)
-- [BeatAPI (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/) — verified 2026-12-24 · [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) · [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/) · [`hy4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/)
+- [BeatAPI (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/) — verified 2026-12-24 · [`deepseek-v4.1-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash/) · [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/)
 - [Experiential Labs](https://mvalentsev.github.io/awesome-free-ai-coding/providers/experiential-labs/) 💳 — verified 2026-12-23
 - [JZS Token](https://mvalentsev.github.io/awesome-free-ai-coding/providers/jzstoken/) — verified 2026-12-24
 - [CrowLLM (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/) — verified 2026-12-24 · [`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/) · [`glm-4.6v-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.6v-flash/) · [`laguna-xs-2.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/laguna-xs-2.1/) · [`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/) · `nemotron-3-ultra-550b-a55b-uncensored` · [`nemotron-3.5-bolt-e4b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-bolt-e4b/) · [+7 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/)

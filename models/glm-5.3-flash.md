@@ -3,7 +3,7 @@ layout: default
 title: 'glm-5.3-flash free: 8 providers, limits and ids, provider probes 2026-12-24'
 description: glm-5.3-flash is served free by NVIDIA NIM (build.nvidia.com), AIHubMix (free models), TheGitAI, AMD Radeon Cloud Token Factory, ZCode (Z.ai), FreeInference (Harvard SEAS), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's words, the ids to…
 permalink: /models/glm-5.3-flash/
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-26
 crumb: glm-5.3-flash
 ---
 
@@ -116,17 +116,11 @@ Use the Start Plan in the official app. Check the available models and remaining
 
 🔌 LLM APIs with free tier · no card · last probe 2026-12-24 · listed since 2026-12-07
 
-Harvard SEAS's MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
+Free access to open models through Harvard SEAS MadSys Lab's OpenAI-compatible and Anthropic-compatible APIs.
 
 - Limits, in the vendor's words: Daily usage allowance: amount varies per account. Renews at 00:00 UTC.
 
-For adults with a free account. No card required. Capacity and usage determine the daily allowance. Key and project restrictions can narrow the model list. All prompts and responses are logged for research. Anonymized data may be published.
-
-</details>
-
+For adults with a free account. No card required. The allowance depends on usage and system load. Prompts and responses are logged for research. Anonymized data may be published.
 - Base URL: `https://freeinference.org/v1`
 - Key: `FREEINFERENCE_API_KEY` — get one at <https://freeinference.org>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://freeinference.org/anthropic`
@@ -160,11 +154,13 @@ A no-top-up API for free text-model variants
 
 10 requests/minute per account (after any top-up)
 
-Free calls are counted separately from paid rate limits, but can also be refused when the ordinary account limit is exhausted. Availability can change without notice and no daily allowance is promised. Free model contexts, output limits and reasoning settings are not those of the paid siblings.
+Possible daily cap: Daily requests allowance: amount not published per account
+
+Only successful calls count. Free requests have a separate counter, but reaching the ordinary account limit can also block them. On HTTP 429, wait for `Retry-After`. The paid versions have different limits and can incur charges.
 
 </details>
 
-- Base URL: `https://api.beatapi.io/v1`
+- Base URL: `https://direct.beatapi.io/v1`
 - Key: `BEATAPI_API_KEY` — get one at <https://beatapi.io/dashboard/apikeys>
 - Callable ids: `glm-5.3-flash-free`
 

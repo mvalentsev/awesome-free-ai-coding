@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'FreeInference (Harvard SEAS) free tier: limits, free models, verified 2026-12-24'
-description: 'Harvard SEAS''s MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup. Free models: glm-5.3-flash, deepseek-v4-flash, qwen3.6. For adults with a free account. No card required. Capacity and usage…'
+description: 'Free access to open models through Harvard SEAS MadSys Lab''s OpenAI-compatible and Anthropic-compatible APIs. Free models: glm-5.3-flash, deepseek-v4-flash, qwen3.6. For adults with a free account. No card required. The allowance depends on usage and system load. Prompts and responses are logged…'
 permalink: /providers/freeinference/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-26
 crumb: FreeInference (Harvard SEAS)
 model_sort: true
 ---
@@ -16,7 +16,7 @@ model_sort: true
 
 ## What you get
 
-Harvard SEAS's MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup
+Free access to open models through Harvard SEAS MadSys Lab's OpenAI-compatible and Anthropic-compatible APIs.
 
 ## Free models
 
@@ -26,7 +26,7 @@ Harvard SEAS's MadSys Lab serving open models free to every account behind both 
 
 Daily usage allowance: amount varies per account. Renews at 00:00 UTC.
 
-For adults with a free account. No card required. Capacity and usage determine the daily allowance. Key and project restrictions can narrow the model list. All prompts and responses are logged for research. Anonymized data may be published.
+For adults with a free account. No card required. The allowance depends on usage and system load. Prompts and responses are logged for research. Anonymized data may be published.
 
 ## Where it is offered
 
@@ -37,8 +37,8 @@ The vendor names no country it keeps the offer from ([source](https://freeinfere
 - Base URL: `https://freeinference.org/v1`
 - Key: `FREEINFERENCE_API_KEY` — get one at <https://freeinference.org>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://freeinference.org/anthropic`
-- Callable ids: `glm-5.3-flash`, `deepseek-v4-flash`, `qwen3.6-35b`
-- Note: Use a model marked Free in the documentation and returned for your key by authenticated /v1/models. The prices in the catalog govern quota accounting.
+- Callable ids: `glm-5.3-flash`, `deepseek-v4-flash`, `qwen3.6-35b`, `qwen4-35b-a3b`
+- Note: Choose a model marked Free in the documentation and listed by `GET /v1/models` with your key. A key or project restriction can hide a model and return `404 Model not found` for it. Catalog prices measure quota usage.
 
 Try it from your terminal with your key in `FREEINFERENCE_API_KEY` — it goes from your machine to the vendor and nowhere else:
 

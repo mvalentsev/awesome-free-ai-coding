@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'hy4-flash free: 2 providers, limits and ids, provider probes 2026-12-24'
-description: hy4-flash is served free by AMD Radeon Cloud Token Factory and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'hy4-flash free: 1 provider, limits and ids, provider probes 2026-12-24'
+description: hy4-flash is served free by AMD Radeon Cloud Token Factory. It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/hy4-flash/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-26
 crumb: hy4-flash
 ---
 
@@ -11,7 +11,7 @@ crumb: hy4-flash
 
 # Where hy4-flash is free
 
-**2 rows on the list serve `hy4-flash` free:** AMD Radeon Cloud Token Factory and BeatAPI (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
+**One row on the list serves `hy4-flash` free:** AMD Radeon Cloud Token Factory. It asks for no card. The provider's last scheduled probe was on 2026-12-24; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -42,29 +42,9 @@ China-site AMD AI Developer Program account and API key required. Registration a
 - Callable ids: `Hy4-flash`
 - What you send is not used to train models ([the vendor's words](https://amd-aim.github.io/radeon-cloud-docs/api/terms/)).
 
-### [BeatAPI (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/)
-
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-12-03
-
-A no-top-up API for free text-model variants
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: 1 request/minute per account (before the first top-up)
-
-10 requests/minute per account (after any top-up)
-
-Free calls are counted separately from paid rate limits, but can also be refused when the ordinary account limit is exhausted. Availability can change without notice and no daily allowance is promised. Free model contexts, output limits and reasoning settings are not those of the paid siblings.
-
-</details>
-
-- Base URL: `https://api.beatapi.io/v1`
-- Key: `BEATAPI_API_KEY` — get one at <https://beatapi.io/dashboard/apikeys>
-- Callable ids: `hy4-flash-free`
-
 ## Rows that listed it before
 
+- [BeatAPI (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/) — listed 2026-12-03 to 2026-12-26
 - [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) — listed 2026-12-01 to 2026-12-24
 
 ---

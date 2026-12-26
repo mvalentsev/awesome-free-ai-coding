@@ -1230,6 +1230,9 @@
         },
         "qwen3.6-35b": {
           "name": "qwen3.6-35b"
+        },
+        "qwen4-35b-a3b": {
+          "name": "qwen4-35b-a3b"
         }
       }
     },
@@ -1502,7 +1505,7 @@
       "npm": "@ai-sdk/openai-compatible",
       "name": "BeatAPI (free models)",
       "options": {
-        "baseURL": "https://api.beatapi.io/v1",
+        "baseURL": "https://direct.beatapi.io/v1",
         "apiKey": "{env:BEATAPI_API_KEY}"
       },
       "models": {
@@ -1512,8 +1515,11 @@
         "deepseek-v4.1-flash-free": {
           "name": "deepseek-v4.1-flash-free"
         },
-        "hy4-flash-free": {
-          "name": "hy4-flash-free"
+        "hy4.1-flash-free": {
+          "name": "hy4.1-flash-free"
+        },
+        "kimi-k3.2-flash-free": {
+          "name": "kimi-k3.2-flash-free"
         }
       }
     },
@@ -1866,6 +1872,19 @@
         },
         "Qwen/Qwen2.5-7B-Instruct": {
           "name": "Qwen/Qwen2.5-7B-Instruct"
+        }
+      }
+    },
+    "arka": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Arka API",
+      "options": {
+        "baseURL": "https://api.builditomi.com/v1",
+        "apiKey": "{env:ARKA_API_KEY}"
+      },
+      "models": {
+        "arka-1.2-max": {
+          "name": "arka-1.2-max"
         }
       }
     },

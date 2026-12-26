@@ -405,12 +405,28 @@ async def test_an_unreadable_table_does_not_hide_a_separate_valid_quota_table():
     body = ('<p>Free Plan Limits</p><table><tr><th colspan>Unrelated</th></tr></table>'
             '<table><tr><th colspan="2">Current rates</th></tr>'
             '<tr><th>MODEL ID</th><th>RPM</th></tr>'
+            '<tr><th scope="colgroup" colspan="2">Chat</th></tr>'
             '<tr><td>coding-model</td><td>30</td></tr></table>')
     respx.get(entry.probe.endpoint).respond(200, text='Recurring free quota for chat')
     respx.get(q['source']).respond(200, text=body)
     async with httpx.AsyncClient() as client:
         result = await probe_entry(client, entry, attempts=1, backoff=0)
     assert result.status is ProbeStatus.PASS
+
+
+@respx.mock
+async def test_table_cannot_relabel_an_earlier_paid_value_as_free():
+    binding = {'headers': ['Model', 'Free', 'Paid'], 'column': 'Free', 'rows': ['chat']}
+    q = {**QUOTA, 'quote': '200 requests per hour', 'read': 'table', 'table': binding}
+    entry = Entry.model_validate({**BASE, 'quotas': [q]})
+    respx.get(entry.probe.endpoint).respond(200, text=entry.probe.keywords[0])
+    respx.get(q['source']).respond(200, html=(
+        '<p>200 requests per hour</p><table><tr><th>Model</th><th>Paid</th><th>Free</th></tr>'
+        '<tr><td>chat</td><td>200</td><td>10</td></tr>'
+        '<tr><th>Model</th><th>Free</th><th>Paid</th></tr></table>'))
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, entry, attempts=1, backoff=0)
+    assert result.status is ProbeStatus.STALE_IDS and 'quota table' in result.detail
 
 
 @pytest.mark.parametrize('span', ['0', '-1', 'not-a-number', '1000000000'])

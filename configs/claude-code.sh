@@ -250,7 +250,7 @@ claude-moark() {
 }
 
 # ── FreeInference (Harvard SEAS) · get a key: https://freeinference.org
-#    callable ids: glm-5.3-flash, deepseek-v4-flash, qwen3.6-35b
+#    callable ids: glm-5.3-flash, deepseek-v4-flash, qwen3.6-35b, qwen4-35b-a3b
 claude-freeinference() {
   if [ -z "${FREEINFERENCE_API_KEY:-}" ]; then
     echo "claude-freeinference: set FREEINFERENCE_API_KEY first (configs/free-llm.env.example)" >&2

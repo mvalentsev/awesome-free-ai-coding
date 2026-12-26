@@ -5,8 +5,29 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-25T20:06:46Z</updated>
+  <updated>2026-12-26T17:47:11Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/arka/20261226T174711Z</id>
+    <title>Added: Arka API</title>
+    <link rel="alternate" href="https://arka.builditomi.com"/>
+    <updated>2026-12-26T17:47:11Z</updated>
+    <summary type="text">One-time token grant for the BuildItOmi API and playground. No top-up required.</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/beatapi/20261226T174711Z</id>
+    <title>Free models changed: BeatAPI (free models)</title>
+    <link rel="alternate" href="https://beatapi.io"/>
+    <updated>2026-12-26T17:47:11Z</updated>
+    <summary type="text">dropped hy4-flash · free models: glm-5.3-flash, deepseek-v4.1-flash</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/omi-cli/20261226T174711Z</id>
+    <title>Added: Omi CLI</title>
+    <link rel="alternate" href="https://cli.builditomi.com"/>
+    <updated>2026-12-26T17:47:11Z</updated>
+    <summary type="text">Terminal coding agent for your own projects. A free BuildItOmi account includes access to Arka 1.2 Max.</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/supertoken/20261225T200646Z</id>
     <title>Added: SuperToken</title>
@@ -335,26 +356,5 @@
     <link rel="alternate" href="https://aihubmix.com"/>
     <updated>2026-12-17T01:31:00Z</updated>
     <summary type="text">added flint-v1.1 · free models: glm-5.4, glm-5.3, glm-5.3-flash, kimi-k3, glm-5.2, glm-5.1, glm-5, glm-5-turbo, north-mini-code, nemotron-3-ultra, minimax-m3, minimax-m2.7, kimi-for-coding, glm-4.7, glm-4.7-flash, glm-4.6, minimax-m2.5, minimax-m2.1, minimax-m2, mimo-v2-flash, dots-3-note, nemotron-3.5-lightning, nemotron-3-nano-omni, agents-a1, intern-s2-preview-35b, mimo-v2.6-flash, mimo-v2.6-pro, gemma-4-26b-a4b, gemma-4-31b, flint-v1.0, flint-v1.1, nemotron-3.5-super-vl-120b-a12b, ernie-5.5-flash-preview, particle-1</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/kilo-code/20261217T013100Z</id>
-    <title>Free models changed: Kilo Code</title>
-    <link rel="alternate" href="https://kilo.ai"/>
-    <updated>2026-12-17T01:31:00Z</updated>
-    <summary type="text">added flint-v1.1 · free models: nemotron-3-ultra, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, beam-1.0, flint-v1.1</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/llmtr/20261217T013100Z</id>
-    <title>Free models changed: LLMTR</title>
-    <link rel="alternate" href="https://llmtr.com"/>
-    <updated>2026-12-17T01:31:00Z</updated>
-    <summary type="text">added inkling-2-mini · free models: nemotron-3-ultra, qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b, inkling-2-mini</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/openrouter-free/20261217T013100Z</id>
-    <title>Free models changed: OpenRouter (free models)</title>
-    <link rel="alternate" href="https://openrouter.ai"/>
-    <updated>2026-12-17T01:31:00Z</updated>
-    <summary type="text">added flint-v1.1 · free models: nemotron-3-ultra, gemma-4-31b, gemma-4-26b-a4b, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, flint-v1.1</summary>
   </entry>
 </feed>

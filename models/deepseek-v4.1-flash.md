@@ -3,7 +3,7 @@ layout: default
 title: 'deepseek-v4.1-flash free: 3 providers, limits and ids, provider probes 2026-12-24'
 description: deepseek-v4.1-flash is served free by Token Harbor, BeatAPI (free models) and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4.1-flash/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-26
 crumb: deepseek-v4.1-flash
 ---
 
@@ -56,11 +56,13 @@ A no-top-up API for free text-model variants
 
 10 requests/minute per account (after any top-up)
 
-Free calls are counted separately from paid rate limits, but can also be refused when the ordinary account limit is exhausted. Availability can change without notice and no daily allowance is promised. Free model contexts, output limits and reasoning settings are not those of the paid siblings.
+Possible daily cap: Daily requests allowance: amount not published per account
+
+Only successful calls count. Free requests have a separate counter, but reaching the ordinary account limit can also block them. On HTTP 429, wait for `Retry-After`. The paid versions have different limits and can incur charges.
 
 </details>
 
-- Base URL: `https://api.beatapi.io/v1`
+- Base URL: `https://direct.beatapi.io/v1`
 - Key: `BEATAPI_API_KEY` — get one at <https://beatapi.io/dashboard/apikeys>
 - Callable ids: `deepseek-v4.1-flash-free`
 

@@ -3,7 +3,7 @@ layout: default
 title: 'gemini-3.1-pro free: 1 provider, limits and ids, provider probes 2026-12-24'
 description: gemini-3.1-pro is served free by Gemini Enterprise Agent Platform express mode (formerly Vertex AI). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemini-3.1-pro/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-26
 crumb: gemini-3.1-pro
 ---
 
@@ -21,14 +21,14 @@ crumb: gemini-3.1-pro
 
 🎁 Trials (no card when possible) · no card · last probe 2026-12-24 · listed since 2026-09-23
 
-Google Cloud's express mode: an API key and 90 days of Gemini models within the free tier's quotas, with no billing information, for a new Google Cloud user on a @gmail.com account
+A Google Cloud express mode API key for new users with a Gmail account. Try Gemini within the free quotas for up to 90 days without billing information.
 
 - Limits, in the vendor's words: Preview Gemini models: Per-minute requests allowance: amount varies per project per model; for `gemini-3.1-pro-preview`
 
 <details markdown="block">
 <summary>Provider-wide limits</summary>
 
-- Limits, in the vendor's words: The free express trial is for new Google Cloud users and requires no billing information. Stable and Preview model rate policies differ; enabling billing is necessary after the trial. Existing Google Cloud accounts do not get this offer. The separate $300 Cloud Free Trial needs a payment method. Express is Preview and may not process personal data. The Express model list still names gemini-2.5-flash-lite, while its Cloud model card gives a retirement date of "October 20, 2026". The documents give conflicting information about its current availability in Express.
+- Limits, in the vendor's words: The Express table still lists Gemini 2.5 Pro, 2.5 Flash and 2.5 Flash-Lite. Google lists “October 20, 2026” as the retirement date for all three on the Cloud platform. Check availability in Express before relying on them. Enable billing to continue after the trial. The separate $300 Cloud Free Trial requires a payment method. Express is in Preview and may not process personal data.
 
 </details>
 

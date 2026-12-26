@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Free LLM models by name: who serves each one free, provider probes 2026-12-23 or later'
-description: 148 model families the list's 132 live rows serve free, and every row that serves each one; 92 of them have a page of their own with the limits in the vendor's words and the ids to call.
+description: 148 model families the list's 134 live rows serve free, and every row that serves each one; 92 of them have a page of their own with the limits in the vendor's words and the ids to call.
 permalink: /models/
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-26
 model_sort: true
 sortable_model_index: true
 ---
@@ -90,7 +90,7 @@ sortable_model_index: true
 | `grok-4.5` | [Grok Build (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/) |
 | `grok-4.6` | [Grok Build (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/) |
 | [`grok-4.7`](https://mvalentsev.github.io/awesome-free-ai-coding/models/grok-4.7/) | [Grok Build (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/), [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/) |
-| [`hy4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/) | [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/), [BeatAPI (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/) |
+| [`hy4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/) | [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/) |
 | [`inkling-2-small`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-small/) | [NVIDIA NIM (build.nvidia.com)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/), [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/) |
 | `intern-s2-preview-35b` | [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/) |
 | `k-exaone-2.5` | [LG AI Research EXAONE](https://mvalentsev.github.io/awesome-free-ai-coding/providers/lg-exaone/) |

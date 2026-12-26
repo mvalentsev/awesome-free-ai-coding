@@ -153,7 +153,8 @@ class _Tables(HTMLParser):
                 if rows < 1 or not 1 <= cols <= self.max_columns:
                     self.current['valid'] = False
                     return
-                self.cell = [tag, [], rows, cols]
+                kind = 'group' if tag == 'th' and (attributes.get('scope') or '').lower() == 'colgroup' else tag
+                self.cell = [kind, [], rows, cols]
             elif tag == 'button':
                 self.button = [dict(attrs).get('class','').split(), []]
 
@@ -204,8 +205,16 @@ class _Tables(HTMLParser):
                     if rows > 1:self.spans[column] = (value,rows-1)
                     column += 1
             carried()
-            if self.row and all(cell[0] == 'th' for cell in self.row):
-                self.current['headers'] = expanded
+            if self.row and all(cell[0] != 'td' for cell in self.row):
+                headers = self.current['headers']
+                # A full-width section title leaves the columns in place.
+                # A new layout must never relabel cells already collected.
+                section = (len(self.row) == 1 and self.row[0][0] == 'group'
+                           and self.row[0][2:] == (1, len(headers)))
+                if not section and self.current['rows'] and headers != expanded:
+                    self.current['valid'] = False
+                elif not section:
+                    self.current['headers'] = expanded
             elif expanded:
                 self.current['rows'].append(expanded)
             self.row = None

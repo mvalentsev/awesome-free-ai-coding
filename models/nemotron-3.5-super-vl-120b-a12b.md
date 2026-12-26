@@ -3,7 +3,7 @@ layout: default
 title: 'nemotron-3.5-super-vl-120b-a12b free: 8 providers, limits and ids, provider probes 2026-12-24'
 description: nemotron-3.5-super-vl-120b-a12b is served free by opencode, OpenRouter (free models), Kilo Code, NVIDIA NIM (build.nvidia.com), Cline, AIHubMix (free models), LLMTR and CrowLLM (free models). None asks for a card; Kilo Code answers with no account at all. Each one's limits in the vendor's words…
 permalink: /models/nemotron-3.5-super-vl-120b-a12b/
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-26
 crumb: nemotron-3.5-super-vl-120b-a12b
 ---
 
@@ -111,7 +111,7 @@ Existing Cline accounts can use rotating free models in the coding agent for VS 
 
 - Limits, in the vendor's words: Free model promotions: Daily usage allowance: amount not published per account per model
 
-Choose a model marked Free in the Cline provider. Promotions exclude the Cline API. You can no longer start Cloud tasks. Free usage may improve model performance and quality. When sign-in and the hosted providers shut down, the open-source apps will still work with local models or your own provider key.
+Choose a model marked Free in the Cline provider. The promotion guide excludes the API. The API quickstart uses MiniMax M2.5 as a free example, but the catalog lists token prices. Check the credit cost before sending API requests. New Cloud tasks are disabled. After hosted providers shut down, you can still use local models or your own provider key.
 
 The vendor announced a shutdown on 2027-01-15.
 - No API endpoint to paste: this row is a tool you install or sign in to.

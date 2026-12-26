@@ -2169,6 +2169,11 @@ class MissingOfferAction(str):
     """The offer is described on a readable page, but its signup action is absent."""
 
 
+def _has_model_id(text: str, mid: str) -> bool:
+    """Match an ID in normalized prose, allowing a sentence-ending full stop."""
+    return re.search(rf"(?<![\w./:-]){re.escape(mid)}(?![\w/:-]|\.\w)", text) is not None
+
+
 def _check_page_keywords(resp: httpx.Response, entry: Entry) -> str | None:
     from .quotes import flatten
     rendered = flatten(TAG.sub(" ", _rendered(resp.text)))
@@ -2179,7 +2184,14 @@ def _check_page_keywords(resp: httpx.Response, entry: Entry) -> str | None:
     dead = dead_marker_hit(rendered)
     if dead is not None:
         return f'offer withdrawn: page says "{dead}"'
-    absent = [k for k in entry.page_probe_keywords if flatten(k) not in rendered]
+    lane = entry.api or entry.client_lane
+    ids = {flatten(mid) for mid in lane.model_ids} if lane else set()
+
+    def present(key: str, text: str) -> bool:
+        phrase = flatten(key)
+        return _has_model_id(text, phrase) if phrase in ids else phrase in text
+
+    absent = [k for k in entry.page_probe_keywords if not present(k, rendered)]
     whole = (flatten(resp.text)
              if absent or entry.probe.machinery_keywords else "")
     # Which half of the response lacked a keyword is what a runner-only failure
@@ -2187,10 +2199,9 @@ def _check_page_keywords(resp: httpx.Response, entry: Entry) -> str | None:
     # still carry means the stripping ate it and the row wants
     # machinery_keywords; one absent from the bytes means the origin served
     # something else.
-    missing = [k if flatten(k) not in whole else f"{k} (in the page's machinery only)"
+    missing = [k if not present(k, whole) else f"{k} (in the page's machinery only)"
                for k in absent]
-    if entry.probe.machinery_keywords:
-        missing += [k for k in entry.probe.machinery_keywords if flatten(k) not in whole]
+    missing.extend(k for k in entry.probe.machinery_keywords if not present(k, whole))
     if not missing:
         if entry.probe.keywords_in_actions:
             from .html_actions import action_labels
@@ -2408,8 +2419,7 @@ def _missing_families(resp: httpx.Response, entry: Entry, free: list[str] | None
         # A page may name the callable ID while a checked source names the
         # checkpoint it serves. An adjacent model suffix is part of the ID.
         bound.update(binding.family for mid, binding in entry.api.model_bindings.items()
-                     if mid in entry.api.model_ids and re.search(
-                         rf"(?<![\w./:-]){re.escape(mid.lower())}(?![\w/:-]|\.\w)", text))
+                     if mid in entry.api.model_ids and _has_model_id(text, mid.lower()))
     if entry.page_catalog:
         bound.update(m.model.family for m in entry.page_catalog.models
                      if m.model and m.listed and not m.expired and not m.in_picker)

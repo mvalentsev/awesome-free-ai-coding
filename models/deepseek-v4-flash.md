@@ -3,7 +3,7 @@ layout: default
 title: 'deepseek-v4-flash free: 3 providers, limits and ids, provider probes 2026-12-24'
 description: deepseek-v4-flash is served free by AtomCode, FreeInference (Harvard SEAS) and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4-flash/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-26
 crumb: deepseek-v4-flash
 ---
 
@@ -38,17 +38,11 @@ Claimed Lite lasts 30 days; claims have a platform-wide pool of 1,000 slots per 
 
 🔌 LLM APIs with free tier · no card · last probe 2026-12-24 · listed since 2026-12-07
 
-Harvard SEAS's MadSys Lab serving open models free to every account behind both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude Code setup
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
+Free access to open models through Harvard SEAS MadSys Lab's OpenAI-compatible and Anthropic-compatible APIs.
 
 - Limits, in the vendor's words: Daily usage allowance: amount varies per account. Renews at 00:00 UTC.
 
-For adults with a free account. No card required. Capacity and usage determine the daily allowance. Key and project restrictions can narrow the model list. All prompts and responses are logged for research. Anonymized data may be published.
-
-</details>
-
+For adults with a free account. No card required. The allowance depends on usage and system load. Prompts and responses are logged for research. Anonymized data may be published.
 - Base URL: `https://freeinference.org/v1`
 - Key: `FREEINFERENCE_API_KEY` — get one at <https://freeinference.org>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://freeinference.org/anthropic`

@@ -5576,12 +5576,11 @@ entries:
   - &freeinference-source-4 https://freeinference.org/terms
   - https://freeinference.org/v1/models
   card_required: false
-  offering: Harvard SEAS's MadSys Lab serving open models free to every account behind
-    both an OpenAI-shaped and an Anthropic-shaped endpoint, with a documented Claude
-    Code setup
-  limits: For adults with a free account. No card required. Capacity and usage determine
-    the daily allowance. Key and project restrictions can narrow the model list. All
-    prompts and responses are logged for research. Anonymized data may be published.
+  offering: Free access to open models through Harvard SEAS MadSys Lab's OpenAI-compatible
+    and Anthropic-compatible APIs.
+  limits: For adults with a free account. No card required. The allowance depends
+    on usage and system load. Prompts and responses are logged for research. Anonymized
+    data may be published.
   quotas:
   - unit: usage
     period: day
@@ -5589,7 +5588,7 @@ entries:
     state: variable
     reset: Renews at 00:00 UTC.
     quote: Your quota will automatically adjust based on usage and system load.
-    reviewed_on: '2026-12-23'
+    reviewed_on: '2026-12-26'
   free_part: models
   models:
   - family: deepseek-v4-flash
@@ -5606,6 +5605,7 @@ entries:
     - &freeinference-model-1 glm-5.3-flash
     - &freeinference-model-2 deepseek-v4-flash
     - &freeinference-model-3 qwen3.6-35b
+    - qwen4-35b-a3b
     model_bindings:
       *freeinference-model-1:
         family: glm-5.3-flash
@@ -5617,8 +5617,9 @@ entries:
         family: qwen3.6
         quote: qwen3.6-35b
     anthropic_base_url: https://freeinference.org/anthropic
-    note: Use a model marked Free in the documentation and returned for your key by
-      authenticated /v1/models. The prices in the catalog govern quota accounting.
+    note: Choose a model marked Free in the documentation and listed by `GET /v1/models`
+      with your key. A key or project restriction can hide a model and return `404
+      Model not found` for it. Catalog prices measure quota usage.
   border:
     left_out: []
     'on': '2026-09-26'
@@ -6129,14 +6130,18 @@ entries:
   - https://docs.cline.bot/usage/cloud-agents
   - &cline-source-6 https://raw.githubusercontent.com/cline/cline/main/apps/cli/src/utils/cline-pass-errors.ts
   - https://raw.githubusercontent.com/cline/cline/main/sdk/packages/llms/src/catalog/catalog.generated.ts
+  - https://docs.cline.bot/api/getting-started.md
+  - https://docs.cline.bot/api/models.md
+  - https://api.cline.bot/api/v1/ai/cline/models
   card_required: false
   offering: Existing Cline accounts can use rotating free models in the coding agent
     for VS Code, JetBrains, the terminal and Cline Desktop. New account registration
     is closed.
-  limits: Choose a model marked Free in the Cline provider. Promotions exclude the
-    Cline API. You can no longer start Cloud tasks. Free usage may improve model performance
-    and quality. When sign-in and the hosted providers shut down, the open-source
-    apps will still work with local models or your own provider key.
+  limits: Choose a model marked Free in the Cline provider. The promotion guide excludes
+    the API. The API quickstart uses MiniMax M2.5 as a free example, but the catalog
+    lists token prices. Check the credit cost before sending API requests. New Cloud
+    tasks are disabled. After hosted providers shut down, you can still use local
+    models or your own provider key.
   quotas:
   - unit: usage
     period: day
@@ -8773,18 +8778,15 @@ entries:
   - https://cloud.google.com/resources/cloud-express-faqs
   - https://cloud.google.com/free/docs/free-cloud-features
   - https://raw.githubusercontent.com/google-gemini/gemini-cli/HEAD/packages/cli/src/config/auth.ts
-  - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/2-5-flash-lite
+  - https://docs.cloud.google.com/gemini/platform/models/model-versions
   card_required: false
-  offering: 'Google Cloud''s express mode: an API key and 90 days of Gemini models
-    within the free tier''s quotas, with no billing information, for a new Google
-    Cloud user on a @gmail.com account'
-  limits: The free express trial is for new Google Cloud users and requires no billing
-    information. Stable and Preview model rate policies differ; enabling billing is
-    necessary after the trial. Existing Google Cloud accounts do not get this offer.
-    The separate $300 Cloud Free Trial needs a payment method. Express is Preview
-    and may not process personal data. The Express model list still names gemini-2.5-flash-lite,
-    while its Cloud model card gives a retirement date of "October 20, 2026". The
-    documents give conflicting information about its current availability in Express.
+  offering: A Google Cloud express mode API key for new users with a Gmail account.
+    Try Gemini within the free quotas for up to 90 days without billing information.
+  limits: The Express table still lists Gemini 2.5 Pro, 2.5 Flash and 2.5 Flash-Lite.
+    Google lists “October 20, 2026” as the retirement date for all three on the Cloud
+    platform. Check availability in Express before relying on them. Enable billing
+    to continue after the trial. The separate $300 Cloud Free Trial requires a payment
+    method. Express is in Preview and may not process personal data.
   quotas:
   - amount: 10.0
     unit: requests
@@ -8802,11 +8804,13 @@ entries:
       rows:
       - &vertex-ai-express-model-3 gemini-2.5-pro
       - &vertex-ai-express-model-4 gemini-2.5-flash
+      - &vertex-ai-express-model-5 gemini-2.5-flash-lite
       row_column: 1
     model_ids:
     - *vertex-ai-express-model-3
     - *vertex-ai-express-model-4
-    reviewed_on: '2026-11-10'
+    - *vertex-ai-express-model-5
+    reviewed_on: '2026-12-26'
   - unit: requests
     period: minute
     scope: project-model
@@ -8837,7 +8841,7 @@ entries:
     - *vertex-ai-express-model-2
     - *vertex-ai-express-model-3
     - *vertex-ai-express-model-4
-    - &vertex-ai-express-model-5 gemini-2.5-flash-lite
+    - *vertex-ai-express-model-5
     model_bindings:
       *vertex-ai-express-model-5:
         family: gemini-2.5-flash-lite
@@ -11491,12 +11495,13 @@ entries:
   - &beatapi-source-2 https://beatapi.io/terms-of-service
   - &beatapi-source-3 https://docs.beatapi.io/free-models
   - https://docs.beatapi.io/faq/account-billing
+  - https://docs.beatapi.io/text-api
+  - https://api.beatapi.io/v1/free-tier
   card_required: false
   offering: A no-top-up API for free text-model variants
-  limits: Free calls are counted separately from paid rate limits, but can also be
-    refused when the ordinary account limit is exhausted. Availability can change
-    without notice and no daily allowance is promised. Free model contexts, output
-    limits and reasoning settings are not those of the paid siblings.
+  limits: Only successful calls count. Free requests have a separate counter, but
+    reaching the ordinary account limit can also block them. On HTTP 429, wait for
+    `Retry-After`. The paid versions have different limits and can incur charges.
   quotas:
   - amount_from_quote: true
     unit: requests
@@ -11523,27 +11528,32 @@ entries:
       column: *beatapi-table-2-2
       rows:
       - After any top-up
+  - unit: requests
+    period: day
+    scope: account
+    label: Possible daily cap
+    quote: A daily cap on successful free requests may also apply.
+    reviewed_on: '2026-12-26'
   free_part: models
   models:
   - family: glm-5.3-flash
     aa_auto: false
   - family: deepseek-v4.1-flash
     aa_auto: false
-  - family: hy4-flash
-    aa_auto: false
   api:
-    base_url: https://api.beatapi.io/v1
+    base_url: https://direct.beatapi.io/v1
     key_url: https://beatapi.io/dashboard/apikeys
     auth: api-key
     openai_compatible: true
     model_ids:
     - &beatapi-model-1 glm-5.3-flash-free
     - &beatapi-model-2 deepseek-v4.1-flash-free
-    - &beatapi-model-3 hy4-flash-free
-    note: Use a key in the default auto group and the exact -free ID. A zero balance
-      is allowed. All three listed Free IDs support Chat Completions; the Free catalog
-      does not promise Responses. Reasoning consumes the output budget; the Free guide
-      recommends "2000 or more" tokens.
+    - &beatapi-model-3 hy4.1-flash-free
+    - &beatapi-model-4 kimi-k3.2-flash-free
+    note: Use Chat Completions with a key in the default `auto` group, even at zero
+      balance. Keep the `-free` suffix. Hunyuan and Kimi use part of the output budget
+      for reasoning. BeatAPI recommends setting `max_tokens` to “2000 or more” for
+      those models.
   border:
     left_out: []
     'on': '2026-11-08'
@@ -11556,6 +11566,7 @@ entries:
     - *beatapi-model-1
     - *beatapi-model-2
     - *beatapi-model-3
+    - *beatapi-model-4
     free_marker: ''
     require_zero_price: false
     catalog: https://api.beatapi.io/v1/text/models
@@ -13951,3 +13962,128 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 79
+- id: arka
+  name: Arka API
+  category: trial
+  url: https://arka.builditomi.com
+  source_urls:
+  - &arka-source-1 https://arka.builditomi.com/llms.txt
+  - https://arka.builditomi.com/pricing
+  - https://arka.builditomi.com/docs
+  - https://help.builditomi.com/articles/get-started-with-arka-api
+  - https://auth.builditomi.com/signup
+  - https://builditomi.com/privacy
+  - &arka-source-7 https://builditomi.com/terms
+  card_required: false
+  offering: One-time token grant for the BuildItOmi API and playground. No top-up
+    required.
+  limits: Input and output share the grant. “The balance and the free tokens do not
+    expire while your account is open.” A request that exceeds the remaining grant
+    can spend your prepaid balance. If funds are insufficient, the API returns `429
+    insufficient_quota`. BuildItOmi keeps token counts, timestamps, model names and
+    account details for billing.
+  quotas:
+  - amount_from_quote: true
+    unit: tokens
+    period: one-time
+    scope: account
+    quote: &arka-quota-1-quote Every account gets 1,000,000 tokens once (input plus
+      output)
+  free_part: sum
+  models: []
+  api:
+    base_url: https://api.builditomi.com/v1
+    key_url: https://arka.builditomi.com/keys
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - &arka-model-1 arka-1.2-max
+    note: Sign up with Google or an email link. Copy the key when it appears and send
+      it as a Bearer token. Use Chat Completions for streaming and tool calls. Set
+      `max_tokens` to limit the amount reserved for output.
+  data_use:
+    trains: 'no'
+    quote: We do not train any AI model on your requests, on the answers or on what
+      you save, and no outside AI company receives them.
+    url: https://help.builditomi.com/articles/what-we-keep-and-never-keep
+  border:
+    left_out: []
+    'on': '2026-12-26'
+    source: *arka-source-7
+  probe:
+    type: page-keywords
+    endpoint: *arka-source-1
+    keywords:
+    - *arka-quota-1-quote
+    - No card needed
+    - *arka-model-1
+    free_marker: ''
+    require_zero_price: false
+    machinery_keywords: []
+  first_seen: '2026-12-26'
+  last_verified: '2026-12-26'
+  probe_failures: 0
+  provisional: true
+  rank: 105
+- id: omi-cli
+  name: Omi CLI
+  category: agent-cli
+  url: https://cli.builditomi.com
+  source_urls:
+  - &omi-cli-source-1 https://builditomi.com/one-plan
+  - https://cli.builditomi.com/docs
+  - https://help.builditomi.com/articles/what-we-keep-and-never-keep
+  - &omi-cli-source-4 https://builditomi.com/privacy
+  - &omi-cli-source-5 https://builditomi.com/terms
+  card_required: false
+  offering: Terminal coding agent for your own projects. A free BuildItOmi account
+    includes access to Arka 1.2 Max.
+  limits: Run `npm install -g @builditomi/cli`, then `omi login`. Check the code in
+    your browser before approving. You can sign in on two devices. Use `omi logout`
+    to sign out locally. Omi CLI shares the free budget with Omi Build, Work and Done.
+    Your first request starts both windows. BuildItOmi estimates “About 52 in 5 hours,
+    150 a week” for typical CLI tasks. Actual use depends on tokens. Work pauses at
+    either limit. Check reset times with `omi usage`. Sessions stay on your computer.
+    Each turn can send file contents, command output, screenshots and repository metadata
+    to BuildItOmi. The service keeps usage records and any cross-project memories
+    you save.
+  quotas:
+  - unit: usage
+    period: hour
+    window_from_quote: true
+    scope: account
+    quote: &omi-cli-quota-1-quote Every plan, Free included, has one usage for all
+      four products, with a 5-hour limit and a weekly limit.
+    period_quote: 5-hour
+    reviewed_on: '2026-12-26'
+  - unit: usage
+    period: week
+    scope: account
+    quote: *omi-cli-quota-1-quote
+    reviewed_on: '2026-12-26'
+  free_part: sum
+  models: []
+  data_use:
+    trains: 'no'
+    quote: We don't save your code or conversations, and we don't train models on
+      them.
+    url: *omi-cli-source-4
+  border:
+    left_out: []
+    'on': '2026-12-26'
+    source: *omi-cli-source-5
+  probe:
+    type: page-keywords
+    endpoint: *omi-cli-source-1
+    keywords:
+    - *omi-cli-quota-1-quote
+    - No card needed
+    - 2 signed-in devices
+    free_marker: ''
+    require_zero_price: false
+    machinery_keywords: []
+  first_seen: '2026-12-26'
+  last_verified: '2026-12-26'
+  probe_failures: 0
+  provisional: true
+  rank: 93

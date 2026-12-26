@@ -3974,3 +3974,14 @@ watched:
     reopen_if: >-
       Evot documents bundled free inference or an eligible no-card trial
       for the terminal agent. Verify the allowance and activation terms.
+
+  - domains: [alook.ai]
+    name: Alook
+    checked_on: '2026-12-26'
+    reason: >-
+      The Free plan lets teammates share agents running on their own
+      computers. Model access and billing stay with each agent's provider.
+      The configuration tools also require a separate source of inference.
+    reopen_if: >-
+      Alook includes model usage for coding in a free plan or offers
+      trial credits without a card.

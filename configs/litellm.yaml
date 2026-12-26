@@ -1477,6 +1477,12 @@ model_list:
     api_base: https://freeinference.org/v1
     api_key: os.environ/FREEINFERENCE_API_KEY
     use_chat_completions_api: true
+- model_name: freeinference/qwen4-35b-a3b
+  litellm_params:
+    model: openai/qwen4-35b-a3b
+    api_base: https://freeinference.org/v1
+    api_key: os.environ/FREEINFERENCE_API_KEY
+    use_chat_completions_api: true
 - model_name: hpc-ai/zai-org/glm-5.3-flash
   litellm_params:
     model: openai/zai-org/glm-5.3-flash
@@ -1699,19 +1705,25 @@ model_list:
 - model_name: beatapi/glm-5.3-flash-free
   litellm_params:
     model: openai/glm-5.3-flash-free
-    api_base: https://api.beatapi.io/v1
+    api_base: https://direct.beatapi.io/v1
     api_key: os.environ/BEATAPI_API_KEY
     use_chat_completions_api: true
 - model_name: beatapi/deepseek-v4.1-flash-free
   litellm_params:
     model: openai/deepseek-v4.1-flash-free
-    api_base: https://api.beatapi.io/v1
+    api_base: https://direct.beatapi.io/v1
     api_key: os.environ/BEATAPI_API_KEY
     use_chat_completions_api: true
-- model_name: beatapi/hy4-flash-free
+- model_name: beatapi/hy4.1-flash-free
   litellm_params:
-    model: openai/hy4-flash-free
-    api_base: https://api.beatapi.io/v1
+    model: openai/hy4.1-flash-free
+    api_base: https://direct.beatapi.io/v1
+    api_key: os.environ/BEATAPI_API_KEY
+    use_chat_completions_api: true
+- model_name: beatapi/kimi-k3.2-flash-free
+  litellm_params:
+    model: openai/kimi-k3.2-flash-free
+    api_base: https://direct.beatapi.io/v1
     api_key: os.environ/BEATAPI_API_KEY
     use_chat_completions_api: true
 - model_name: llm-kiwi/auto
@@ -2080,6 +2092,12 @@ model_list:
     model: openai/Qwen/Qwen2.5-7B-Instruct
     api_base: https://api.siliconflow.cn/v1
     api_key: os.environ/SILICONFLOW_CN_API_KEY
+    use_chat_completions_api: true
+- model_name: arka/arka-1.2-max
+  litellm_params:
+    model: openai/arka-1.2-max
+    api_base: https://api.builditomi.com/v1
+    api_key: os.environ/ARKA_API_KEY
     use_chat_completions_api: true
 - model_name: abliterator-ai/deepseek-v4.1-flash-abliterated
   litellm_params:

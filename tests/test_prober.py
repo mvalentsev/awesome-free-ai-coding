@@ -2202,6 +2202,26 @@ def catalog_entry(*ids: str) -> Entry:
 PAGE_OK = "qwen3-coder on the free tier, no credit card"
 
 
+@respx.mock
+async def test_page_keyword_for_a_callable_id_requires_the_whole_id():
+    entry = catalog_entry("qwen3-coder")
+    entry.probe.catalog = None
+    route = respx.get(entry.probe.endpoint)
+    async with httpx.AsyncClient() as client:
+        for mid in ("qwen3-coder-pro", "qwen3-coder.1", "vendor/qwen3-coder", "qwen3-coder:paid"):
+            route.respond(200, html=PAGE_OK.replace("qwen3-coder", mid))
+            result = await probe_entry(client, entry, attempts=1, backoff=0)
+            assert result.status is ProbeStatus.FAIL and "missing keywords" in result.detail
+            assert "machinery only" not in result.detail
+        route.respond(200, html="No credit card on the free tier. Try qwen3-coder.")
+        assert (await probe_entry(client, entry, attempts=1, backoff=0)).status is ProbeStatus.PASS
+
+        entry.probe.machinery_keywords = [entry.probe.keywords.pop(0)]
+        route.respond(200, html='Free tier, no credit card<script>"qwen3-coder-pro"</script>')
+        result = await probe_entry(client, entry, attempts=1, backoff=0)
+        assert result.status is ProbeStatus.FAIL and "missing keywords" in result.detail
+
+
 @respx.mock(assert_all_called=False)
 async def test_keyed_api_requires_one_explicit_free_list(respx_mock):
     raw = catalog_entry('qwen3-coder').model_dump()

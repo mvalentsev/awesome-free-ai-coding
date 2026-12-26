@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Cline free tier: limits, free models, verified 2026-12-24'
-description: 'Existing Cline accounts can use rotating free models in the coding agent for VS Code, JetBrains, the terminal and Cline Desktop. New account registration is closed. Free models: nemotron-3.5-super-vl-120b-a12b. Choose a model marked Free in the Cline provider. Promotions exclude the Cline API. You…'
+description: 'Existing Cline accounts can use rotating free models in the coding agent for VS Code, JetBrains, the terminal and Cline Desktop. New account registration is closed. Free models: nemotron-3.5-super-vl-120b-a12b. Choose a model marked Free in the Cline provider. The promotion guide excludes the API…'
 permalink: /providers/cline/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-26
 crumb: Cline
 ---
 
@@ -25,7 +25,7 @@ Existing Cline accounts can use rotating free models in the coding agent for VS 
 
 Free model promotions: Daily usage allowance: amount not published per account per model
 
-Choose a model marked Free in the Cline provider. Promotions exclude the Cline API. You can no longer start Cloud tasks. Free usage may improve model performance and quality. When sign-in and the hosted providers shut down, the open-source apps will still work with local models or your own provider key.
+Choose a model marked Free in the Cline provider. The promotion guide excludes the API. The API quickstart uses MiniMax M2.5 as a free example, but the catalog lists token prices. Check the credit cost before sending API requests. New Cloud tasks are disabled. After hosted providers shut down, you can still use local models or your own provider key.
 
 The vendor announced a shutdown on 2027-01-15.
 
@@ -52,6 +52,9 @@ What you send may be used to train or improve models. In the vendor's words: “
 - Source: <https://docs.cline.bot/usage/cloud-agents>
 - Source: <https://raw.githubusercontent.com/cline/cline/main/apps/cli/src/utils/cline-pass-errors.ts>
 - Source: <https://raw.githubusercontent.com/cline/cline/main/sdk/packages/llms/src/catalog/catalog.generated.ts>
+- Source: <https://docs.cline.bot/api/getting-started.md>
+- Source: <https://docs.cline.bot/api/models.md>
+- Source: <https://api.cline.bot/api/v1/ai/cline/models>
 - Source: <https://docs.cline.bot/joining-replit>
 
 ## History
