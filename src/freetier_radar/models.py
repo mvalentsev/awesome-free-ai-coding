@@ -841,6 +841,8 @@ ASKS = ("user-agent", "session-header", "exact-routing")
 # the one id a row with a Codex route of its own (api.codex) cannot have: every
 # other Codex profile is named after its row.
 CODEX_LITELLM_PROFILE = "litellm"
+# Placeholder for clients that require a key even on anonymous routes.
+KEYLESS_CLIENT_TOKEN = "none"
 
 
 # Maximum characters in stored source quotations and catalog notes.
@@ -1507,13 +1509,9 @@ class ApiInfo(BaseModel):
     # names that page and the run reads it back. A key anyone else hands out —
     # leaked, pooled, passed around — is key sharing, which does not qualify.
     public_key: str | None = None
-    # A keyless lane that refuses any call carrying an Authorization header
-    # while it answers a bare one. LiteLLM sends a bearer token on every call —
-    # `api_key: none` goes out as "Bearer none", and an empty key is refused
-    # before the call — so a lane that sets this is left out of litellm.yaml; opencode's
-    # @ai-sdk/openai-compatible adds the header only when given a key, and keeps
-    # the lane. The keyless probe asks again every run and says when it
-    # changes, both ways. Written only where set.
+    # A keyless lane that accepts a bare call but refuses the bearer header.
+    # LiteLLM 1.98.0 and 1.115.0 send it even on anonymous routes (see
+    # conformance, checked 2026-12-26). Recheck both directions on each run.
     refuses_bearer: bool = Field(default=False, exclude_if=lambda v: not v)
     # Where Codex CLI calls the lane directly (see CodexRoute): set where a
     # keyless call of the request Codex sends completes, or where the vendor's
@@ -3540,6 +3538,14 @@ def _link_evidence(row: dict) -> None:
         page = quota.get("read", "page") == "page" and not quota.get("follow")
         scope = (quota.get("source"), tuple(quota.get("model_ids", [])),
                  tuple(quota.get("families", []))) if page else number
+        # Two measured rates can share one unresolved scope. Keep independent
+        # reviews for different plans, conditions, subjects and sources.
+        if (page and quota.get("amount_from_quote") and quota.get("period")
+                and quota["scope"] == "unspecified" and not quota.get("state")):
+            day = quota["reviewed_on"]
+            key = (scope, quota["quote"], quota.get("label"), quota.get("condition"), day)
+            quota["reviewed_on"] = fragments.setdefault(
+                key, _EvidenceText(day, f"{row['id']}-quota-{number}-reviewed"))
         for field in ("quote", "condition_quote", "period_quote", "reset"):
             if (phrase := quota.get(field)) and not isinstance(phrase, _EvidenceText):
                 key = (scope, phrase)

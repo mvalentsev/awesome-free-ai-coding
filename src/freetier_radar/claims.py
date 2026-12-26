@@ -35,7 +35,8 @@ from .models import (ANCHOR_PHRASE_WORDS, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAIL
                      CODEX_LITELLM_PROFILE, Entry, NOTICE_HOLD_DAYS,
                      SOURCE_RECHECK_DAYS, TIMES_A_WEEK, WATCH_RECHECK_DAYS,
                      load_registry, probe_cron, probe_frequency)
-from .prober import ROUTE_GONE, KEYLESS_IDS_TRIED, KEYLESS_REFUSED, PROVISIONAL_PROMOTE_DAYS, ProbeStatus, UA
+from .prober import (CODEX_DONE, KEYLESS_IDS_TRIED, KEYLESS_MAX_TOKENS, KEYLESS_REFUSED,
+                     PROVISIONAL_PROMOTE_DAYS, PROXY_BEARER, ROUTE_GONE, ProbeStatus, UA)
 from .quotes import MIN_WORDS
 from .render import (BROWSE_COMPARE_LIMIT, BROWSE_URL, CATEGORY_TITLES, CODEX_SINCE, FEED_URL, LITELLM_BRIDGE_SINCE,
                      MODEL_PAGE_ROWS, MODEL_ORDER_FIELDS, MODEL_SORT, PAGES_URL, REPO_URL,
@@ -554,11 +555,11 @@ def _request_rates(root: Path) -> tuple[str, ...]:
         "N requests a minute, M a day": (rpm, rpd),
         "N requests per minute M requests per hour D requests per day": (rpm, rph, rpd),
         "N tokens a day and M requests a minute per account": (("tokens", "day"), rpm),
+        "Free: N RPM, M TPM": (rpm, ("tokens", "minute")),
     }
     amounts = {"N": 12, "M": 350, "D": 2500}
-    substitutions = str.maketrans({key: f"{n:,}" for key, n in amounts.items()})
     for example, selected in examples.items():
-        quote = example.translate(substitutions)
+        quote = re.sub(r"\b[NMD]\b", lambda m: f"{amounts[m[0]]:,}", example)
         rates = [UsageQuota(source="https://example.org/limits", quote=quote, period=period, unit=unit,
                             scope="account", amount_from_quote=True) for unit, period in selected]
         if [q.amount for q in rates] != list(amounts.values())[:len(selected)]:
@@ -882,7 +883,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r"selects `(rpm)` for minute quotas and `(rpd)` for day quotas\. Any number in the\s+condition must match `(min_paid_usd)`",
           _request_tier, "quotas.UsageQuota.request_tier and payment threshold controls in tests/test_quotas.py"),
     Claim("CONTRIBUTING.md", r"The writer derives `(value_phrase)` from the unit and period\s+"
-          r"for `([^`]+)`, `([^`]+)`,\s+`([^`]+)` and\s+`([^`]+)`\.",
+          r"for `([^`]+)`, `([^`]+)`,\s+`([^`]+)`,\s+`([^`]+)` and `([^`]+)`\.",
           _request_rates, "quotas.UsageQuota.quoted_rate and period isolation tests in tests/test_quotas.py",
           generated=True),
     Claim("CONTRIBUTING.md", r"Keep each shared evidence URL in `(source_urls)`\.[^#]*?output budgets and model exclusions", _shared_source,
@@ -1116,6 +1117,15 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           lambda root: (_word(README_COMPARISON),), "render.README_COMPARISON", generated=True),
     Claim("CONTRIBUTING.md", r"a page for every model (\w+) rows or more serve",
           lambda root: (_word(MODEL_PAGE_ROWS),), "render.MODEL_PAGE_ROWS", generated=True),
+    Claim("CONTRIBUTING.md", r"sends a (\w+)-token request to `<base_url>/chat/completions`",
+          lambda root: (_word(KEYLESS_MAX_TOKENS),), "prober.KEYLESS_MAX_TOKENS", generated=True),
+    Claim("CONTRIBUTING.md", r"asks it again with `Authorization: ([^`]+)`",
+          lambda root: (PROXY_BEARER,), "prober.PROXY_BEARER", generated=True),
+    Claim("CONTRIBUTING.md", r"require a valid `([^`]+)` event",
+          lambda root: (CODEX_DONE,), "prober.CODEX_DONE", generated=True),
+    Claim("CONTRIBUTING.md", r"model substitution is reported as `([^`]+)`",
+          lambda root: (ProbeStatus.STALE_IDS.value,),
+          "prober.keyless_lane_verdict and HTTP model substitution controls in tests/test_prober.py and tests/test_codex.py"),
     Claim("CONTRIBUTING.md", r"sends the check on to the next id, up to\s+(\w+),",
           lambda root: (_word(KEYLESS_IDS_TRIED),), "prober.KEYLESS_IDS_TRIED", generated=True),
     Claim("CONTRIBUTING.md", r"a first-id (\d+(?:/\d+)*) fails the probe unless `api.notice` holds it",

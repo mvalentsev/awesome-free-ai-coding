@@ -835,6 +835,39 @@ def test_paired_request_rates_follow_one_quote(tmp_path, quote, period, amount):
 
 
 @respx.mock
+async def test_labeled_requests_and_tokens_share_the_plan_but_not_the_amount(tmp_path):
+    from freetier_radar.models import load_registry, save_registry
+
+    day = Entry.model_validate(BASE).last_verified + timedelta(days=1)
+    quote = '- **Free**: 12 RPM, 40,000 TPM'
+    common = dict(source=QUOTA['source'], scope='unspecified', quote=quote,
+                  amount_from_quote=True, period='minute', reviewed_on=day)
+    quotas = [dict(common, unit=unit) for unit in ('requests', 'tokens')]
+    entry = Entry.model_validate({**BASE, 'quotas': quotas})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [entry])
+    saved = path.read_text()
+    assert saved.count(quote) == 1 and 'value_phrase:' not in saved
+    assert saved.count(day.isoformat()) == 1
+    path.write_text(saved.replace('40,000 TPM', '30,000 TPM'))
+    entry, = load_registry(path)
+    assert [q.amount for q in entry.quotas] == [12, 30000]
+    with pytest.raises(ValueError):
+        quota_text(dict(quotas[0], period='day'))
+    with pytest.raises(ValueError):
+        quota_text(dict(quotas[0], value_phrase='40,000 TPM'))
+
+    respx.get(entry.probe.endpoint).respond(200, text=entry.probe.keywords[0])
+    limits = respx.get(QUOTA['source'])
+    async with httpx.AsyncClient() as client:
+        for label, status in [('Free', ProbeStatus.PASS), ('Not Free', ProbeStatus.STALE_IDS)]:
+            row = quote.replace('40,000', '30,000').replace('Free', label)
+            limits.respond(200, json={'info': {'description': f'{row}\n- **Paid**: 12 RPM, 30,000 TPM'}})
+            result = await probe_entry(client, entry, today=day, attempts=1, backoff=0)
+            assert result.status is status
+
+
+@respx.mock
 async def test_daily_tokens_cannot_come_from_a_neighboring_plan(tmp_path):
     from freetier_radar.models import load_registry, save_registry
 

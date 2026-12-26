@@ -16,7 +16,7 @@
 
 > Verified dates cover the offer. A listed model can still fail in your client. Live probes check every row against the vendor's API or pricing page twice a week. Ended offers move to the [Archive](#-archive); verified dates link to the evidence.
 
-🆕 **New this week:** [SuperToken](https://mvalentsev.github.io/awesome-free-ai-coding/providers/supertoken/) · [InferAll](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferall/) · [NexRoute](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nexroute/) · [OakLM](https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/) · [dl.new](https://mvalentsev.github.io/awesome-free-ai-coding/providers/dl-new/) · [FreeAI.com](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeai/) · [Vaaya](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vaaya/)
+🆕 **New this week:** [SuperToken](https://mvalentsev.github.io/awesome-free-ai-coding/providers/supertoken/) · [InferAll](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferall/) · [NexRoute](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nexroute/) · [OakLM](https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/) · [dl.new](https://mvalentsev.github.io/awesome-free-ai-coding/providers/dl-new/) · [FreeAI.com](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeai/)
 
 ## 🚀 Start here
 

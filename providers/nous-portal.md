@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Nous Portal (Hermes Agent) free tier: limits, free models, verified 2026-12-24'
-description: 'Nous Research''s inference portal with a $0 Free plan for :free models, accessible through an OpenAI-compatible API and Hermes Agent. Free models: solar-mini-4.5. The Free plan covers the models on the portal’s Free Models list and includes no monthly credits. Choose the exact :free variant in…'
+description: 'Nous Research''s inference portal with a $0 Free plan for :free models, accessible through an OpenAI-compatible API and Hermes Agent. Free models: solar-mini-4.5. In Hermes Agent, choose a model from the Free list. Paid plans include Hermes usage, but API keys draw on credits for priced models. The…'
 permalink: /providers/nous-portal/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-26
 crumb: Nous Portal (Hermes Agent)
 ---
 
@@ -23,9 +23,9 @@ Nous Research's inference portal with a $0 Free plan for :free models, accessibl
 
 ## Limits, in the vendor's words
 
-Free models: Usage allowance: amount not published (period not published) per account
+Free API: 50 requests/minute; 500,000 tokens/minute; scope not published
 
-The Free plan covers the models on the portal’s Free Models list and includes no monthly credits. Choose the exact :free variant in Hermes or use a portal key with an API client. Discounted models draw on a paid credit balance.
+In Hermes Agent, choose a model from the Free list. Paid plans include Hermes usage, but API keys draw on credits for priced models. The API guide says to add credits or activate a subscription before creating a key. Check whether your account can issue one on Free.
 
 ## Where it is offered
 
@@ -33,14 +33,14 @@ The vendor names no country it keeps the offer from ([source](https://portal.nou
 
 ## What happens to what you send
 
-What you send may be used to train or improve models unless you turn that off. In the vendor's words: “When Privacy Mode is enabled, we will not store your inference payloads and will not use such inference payloads for training, product improvement, or support purposes” ([source](https://portal.nousresearch.com/privacy)).
+What you send may be used to train or improve models unless you turn that off. In the vendor's words: “When Privacy Mode is enabled, we will not store your inference payloads and will not use such inference payloads for training, product improvement, or support purposes, except to the extent necessary to maintain security, integrity, and operation of the Services, comply with applicable law, or detect, prevent, or investigate fraud, abuse, or security incidents.” ([source](https://portal.nousresearch.com/privacy)).
 
 ## Connect
 
 - Base URL: `https://inference-api.nousresearch.com/v1`
 - Key: `NOUS_PORTAL_API_KEY` — get one at <https://portal.nousresearch.com>
 - Callable ids: `upstage/solar-mini-4-5:free`
-- Note: For saved configurations using upstage/solar-mini4:free, the API returned a zero-amount x402 quote on December 11, 2026. The portal no longer lists that ID, and the quote does not identify its current model version.
+- Note: Replace `upstage/solar-mini4:free` in saved configurations with the listed ID. If the API returns `missing tags` or `missing user tag`, try adding `"tags":["user=my-app"]` to the request body. Use a non-personal label.
 
 Try it from your terminal with your key in `NOUS_PORTAL_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
@@ -60,6 +60,7 @@ curl -s https://inference-api.nousresearch.com/v1/chat/completions \
 - Source: <https://inference-api.nousresearch.com/v1/models>
 - Source: <https://portal.nousresearch.com/terms>
 - Source: <https://portal.nousresearch.com/privacy>
+- Source: <https://portal.nousresearch.com/api/openapi>
 
 ## History
 

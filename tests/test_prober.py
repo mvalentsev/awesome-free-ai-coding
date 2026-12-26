@@ -3758,19 +3758,36 @@ async def test_a_swapped_response_cannot_clear_the_requested_models_notice(publi
 
 
 @respx.mock
-async def test_a_lane_that_answers_again_under_a_notice_asks_for_the_notice_to_come_down():
-    """A lane that answers again while its notice stands is a note to take the
-    notice down: the notice tells readers the command does not work."""
+@pytest.mark.parametrize("swap", [None, "bearer", "control", "X-Served-Model", "X-Fallback-Model", "unused"])
+async def test_a_chat_reply_prompts_review_without_clearing_a_client_notice(swap):
+    """A short completion cannot resolve an agent failure or mask a substitution."""
+    asked, other = "gpt-oss-120b", "gpt-oss-20b"
+    entry = noticed_keyless_entry(date(2026, 9, 17))
+    entry.api.refuses_bearer = swap == "bearer"
+    first = httpx.Response(200, json=completion(asked))
+    second = httpx.Response(200, json=completion(other if swap == "bearer" else asked))
+    if swap in {"unused", "X-Fallback-Model"}:
+        first.headers.update({"X-Original-Model": asked, "X-Fallback-Model": other,
+                              "X-Fallback-Used": "false" if swap == "unused" else "true"})
+    if swap == "X-Served-Model":
+        first.headers.update({"X-Original-Model": asked, "X-Served-Model": other, "X-Health-Reroute": "true"})
+    replies = [first, second]
+    if swap == "control":
+        replies[1:] = [httpx.Response(402), httpx.Response(200, json=completion(other))]
     respx.get("https://open.x.ai/v1/models").mock(return_value=httpx.Response(200, json=KEYLESS_CATALOG))
     no_codex_route()
-    respx.post("https://open.x.ai/v1/chat/completions").mock(
-        return_value=httpx.Response(200, json=completion("gpt-oss-120b")))
+    respx.post("https://open.x.ai/v1/chat/completions").mock(side_effect=replies)
     async with httpx.AsyncClient() as client:
-        result = await probe_entry(client, noticed_keyless_entry(date(2026, 9, 17)), backoff=0,
-                                   today=date(2026, 9, 21))
+        result = await probe_entry(client, entry, backoff=0, today=date(2026, 9, 21))
     assert result.status is ProbeStatus.STALE_IDS
-    assert "gpt-oss-120b answered HTTP 200" in result.detail
-    assert "take down api.notice of 2026-09-17" in result.detail
+    assert "take down api.notice" not in result.detail
+    assert "api.notice of 2026-09-17 still needs review for gpt-oss-120b" in result.detail
+    assert "api.refuses_bearer" not in result.detail
+    if swap and swap != "unused":
+        assert other in result.detail
+    else:
+        assert other not in result.detail
+        assert "gpt-oss-120b answered HTTP 200" in result.detail
 
 
 @respx.mock

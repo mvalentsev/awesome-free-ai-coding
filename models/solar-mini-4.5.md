@@ -3,7 +3,7 @@ layout: default
 title: 'solar-mini-4.5 free: 2 providers, limits and ids, provider probes 2026-12-24'
 description: solar-mini-4.5 is served free by Freebuff and Nous Portal (Hermes Agent). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/solar-mini-4.5/
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-26
 crumb: solar-mini-4.5
 ---
 
@@ -47,9 +47,9 @@ DeepSeek V4.1 Flash Fast is the default at full access. At limited access the de
 
 Nous Research's inference portal with a $0 Free plan for :free models, accessible through an OpenAI-compatible API and Hermes Agent
 
-- Limits, in the vendor's words: Free models: Usage allowance: amount not published (period not published) per account
+- Limits, in the vendor's words: Free API: 50 requests/minute; 500,000 tokens/minute; scope not published
 
-The Free plan covers the models on the portal’s Free Models list and includes no monthly credits. Choose the exact :free variant in Hermes or use a portal key with an API client. Discounted models draw on a paid credit balance.
+In Hermes Agent, choose a model from the Free list. Paid plans include Hermes usage, but API keys draw on credits for priced models. The API guide says to add credits or activate a subscription before creating a key. Check whether your account can issue one on Free.
 - Base URL: `https://inference-api.nousresearch.com/v1`
 - Key: `NOUS_PORTAL_API_KEY` — get one at <https://portal.nousresearch.com>
 - Callable ids: `upstage/solar-mini-4-5:free`

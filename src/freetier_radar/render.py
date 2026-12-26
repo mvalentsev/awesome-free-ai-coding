@@ -22,7 +22,7 @@ from .countries import COUNTRIES, country_name
 from .history import (Event, EventType, archive_reason, load_history, pending_changes,
                       record_changes, refuse_deleted_rows)
 from .models import (utc_today, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAILURES, CHECKED_PAGE,
-                     CODEX_LITELLM_PROFILE, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD,
+                     CODEX_LITELLM_PROFILE, KEYLESS_CLIENT_TOKEN, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD,
                      PROVIDERS_INDEX_PAGE,
                      WATCH_RECHECK_DAYS, Category, Entry, FreePart,
                      ModelFamily, Notice, ProbeType, Tier, Watched, domain_of,
@@ -1988,7 +1988,7 @@ def _tier_of_id(e: Entry, model_id: str) -> Tier | None:
 def _litellm_key(e: Entry) -> str:
     if e.api.public_key is not None:
         return e.api.public_key
-    return "none" if e.api.key_kind == "none" else f"os.environ/{env_var(e.id)}"
+    return KEYLESS_CLIENT_TOKEN if e.api.key_kind == "none" else f"os.environ/{env_var(e.id)}"
 
 
 def build_litellm_config(entries: list[Entry], today: date) -> dict:
@@ -2373,7 +2373,7 @@ def build_claude_code_sh(entries: list[Entry], today: date) -> str:
                       "  fi"]
         lines.append(f'  ANTHROPIC_BASE_URL="{e.api.anthropic_base_url}" \\')
         if e.api.key_kind == "none":
-            lines.append('  ANTHROPIC_AUTH_TOKEN="none" \\')
+            lines.append(f'  ANTHROPIC_AUTH_TOKEN="{KEYLESS_CLIENT_TOKEN}" \\')
         else:
             lines.append(f'  ANTHROPIC_AUTH_TOKEN="${env_var(e.id)}" \\')
         lines.append('  ANTHROPIC_API_KEY="" \\')
@@ -3407,7 +3407,7 @@ def _write_artifacts(registry_path: Path, root: Path, inputs: _RenderInputs) -> 
         "# The proxy listens on 0.0.0.0 unless --host says otherwise, and this file\n"
         "# sets no master_key, so without that flag anyone on your network can spend\n"
         "# the keys it reads from the environment (see free-llm.env.example).\n"
-        "# Entries marked `api_key: none` need no account at all.\n"
+        f"# Entries marked `api_key: {KEYLESS_CLIENT_TOKEN}` need no account at all.\n"
         "# Automatic routers are excluded from measured model pools.\n"
         + "".join(f"{line}\n" for line in _comment(
             f"Needs LiteLLM {LITELLM_BRIDGE_SINCE} or later: every entry carries "

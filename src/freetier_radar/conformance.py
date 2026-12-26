@@ -45,10 +45,10 @@ from typing import Iterator
 import httpx
 import yaml
 
-from .prober import CODEX_DONE, codex_probe_body, retry_after_seconds
+from .prober import CODEX_DONE, codex_completion, codex_probe_body, retry_after_seconds
 from . import git
 from .layout import workflow_paths_match
-from .models import Entry, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD, load_registry
+from .models import Entry, KEYLESS_CLIENT_TOKEN, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD, load_registry
 from .render import (CODEX_SINCE, FREE_GROUPS, MEASURED_POOLS, LITELLM_BRIDGE_SINCE,
                      LITELLM_REQUIREMENTS, REPO_URL, litellm_command)
 
@@ -414,7 +414,7 @@ def lanes(config: dict) -> list[Lane]:
         key = str(params.get("api_key", ""))
         out.append(Lane(i, entry["model_name"], params["model"],
                         key.removeprefix("os.environ/") if key.startswith("os.environ/") else None,
-                        key if key and key != "none" and not key.startswith("os.environ/") else None))
+                        key if key and key != KEYLESS_CLIENT_TOKEN and not key.startswith("os.environ/") else None))
     return out
 
 
@@ -806,8 +806,8 @@ def _foreign_keys(records: list[_Record], by_index: dict[int, Lane]) -> list[str
         if not r.lane.isdigit() or not r.authorization:
             continue
         lane = by_index[int(r.lane)]
-        own = f"Bearer {LANE_KEY.format(var=lane.key)}" if lane.key else f"Bearer {lane.public_key or 'none'}"
-        if r.authorization != own:
+        key = LANE_KEY.format(var=lane.key) if lane.key else lane.public_key or KEYLESS_CLIENT_TOKEN
+        if r.authorization != f"Bearer {key}":
             said = "the reader's OPENAI_API_KEY" if READER_KEY in r.authorization else (
                 r.authorization.removeprefix("Bearer "))
             out.append(f"{lane.name} (entry {lane.index}) got {said}")
@@ -883,19 +883,17 @@ def _check_bridge(run: _Run, v: str, served: _Lanes, lanes_: list[Lane]) -> None
         mark = served.mark()
         body = codex_probe_body(model)
         try:
-            with httpx.stream("POST", f"http://127.0.0.1:{PROXY_PORT}/v1/responses", json=body,
-                              timeout=180) as resp:
-                text = resp.read().decode(errors="replace")
-                status = resp.status_code
+            resp = httpx.post(f"http://127.0.0.1:{PROXY_PORT}/v1/responses", json=body, timeout=180)
         except httpx.HTTPError as exc:
             run.note("bridge", "violation", v, f"/v1/responses for {model}: {exc}")
             continue
         paths = sorted({r.path.split("/v1/", 1)[-1] for r in served.since(mark)})
-        ok = status == 200 and CODEX_DONE in text and paths == ["chat/completions"]
+        completed = codex_completion(resp) is not None
+        ok = resp.status_code == 200 and completed and paths == ["chat/completions"]
         run.note("bridge", "ok" if ok else "violation", v,
-                 f"/v1/responses for {model} answered {status}"
-                 + (", a stream ending in response.completed" if CODEX_DONE in text else
-                    f": {_tail(text)}") + f"; the lanes were asked at {paths or 'nothing'}")
+                 f"/v1/responses for {model} answered {resp.status_code}"
+                 + (f", a stream ending in {CODEX_DONE}" if completed else
+                    f": {_tail(resp.text)}") + f"; the lanes were asked at {paths or 'nothing'}")
 
 
 def _check_fallback(run: _Run, v: str, served: _Lanes, lanes_: list[Lane]) -> None:

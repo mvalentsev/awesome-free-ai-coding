@@ -322,7 +322,6 @@ def test_bridge_requests_an_existing_pool_when_no_strong_pool_is_generated(tmp_p
             if ok:
                 lane = next(lane for lane in got if lane.name == body["model"])
                 records.append(_Record(str(lane.index), "/v1/chat/completions", "", body))
-                answer = {"type": "response.completed", "response": {"status": "completed"}}
                 self.wfile.write(("data: " + json.dumps(answer, separators=(",", ":")) + "\n\n").encode())
             else:
                 self.wfile.write(b'{"error":"model is not configured"}')
@@ -341,12 +340,17 @@ def test_bridge_requests_an_existing_pool_when_no_strong_pool_is_generated(tmp_p
 
     run = conformance._Run(tmp_path, tmp_path, {}, {})
     with _serve(Proxy) as server:
+        answer = {"type": "response.completed", "response": {"status": "completed"}}
         monkeypatch.setattr(conformance, "PROXY_PORT", server.server_port)
         served = Served()
         conformance._check_bridge(run, "test", served, got)
         conformance._check_fallback(run, "test", served, got)
         assert all(f.verdict == "ok" for f in run.findings)
         assert requests == ["named", "free/nokey", "free/nokey"]
+
+        answer = {"type": "response.output_text.delta", "delta": "response.completed"}
+        conformance._check_bridge(run, "test", served, got)
+        assert [f.verdict for f in run.findings[-2:]] == ["violation", "violation"]
 
 
 @pytest.mark.parametrize("claimed", [False, True])

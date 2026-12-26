@@ -132,7 +132,7 @@ import respx
 from pydantic import ValidationError
 
 from freetier_radar.models import ApiInfo, Entry
-from freetier_radar.prober import ProbeStatus, _codex_call, _codex_completed, probe_entry
+from freetier_radar.prober import ProbeStatus, _codex_call, codex_completion, probe_entry
 from test_prober import BASE, KEYLESS_CATALOG, completion
 
 
@@ -190,25 +190,39 @@ async def test_the_current_codex_probe_sends_instructions_as_developer_input():
     respx.post("https://open.x.ai/v1/responses").mock(side_effect=answer)
     async with httpx.AsyncClient() as client:
         result = await _codex_call(client, "https://open.x.ai/v1/responses", "m", {}, 1, 0)
-    assert _codex_completed(result)
+    assert codex_completion(result)["id"] == "resp_1"
 
 
-@pytest.mark.parametrize("refused", [None, "current", "legacy"])
+@pytest.mark.parametrize("shape,problem", [
+    (None, None), ("current", "refused"), ("legacy", "refused"),
+    ("current", "swapped"), ("legacy", "swapped"), ("current", "rerouted"),
+])
 @respx.mock
-async def test_codex_route_verification_covers_both_supported_request_shapes(refused):
+async def test_codex_route_verification_covers_both_supported_request_shapes(shape, problem):
     _keyless_lane_answers()
     shapes = []
+    asked, other = "gpt-oss-120b", "gpt-oss-20b"
 
     def answer(request):
-        shape = "legacy" if "instructions" in json.loads(request.content) else "current"
-        shapes.append(shape)
-        return httpx.Response(400, text=f"{shape} request refused") if refused == shape else COMPLETED
+        current = "legacy" if "instructions" in json.loads(request.content) else "current"
+        shapes.append(current)
+        if current != shape:
+            return COMPLETED
+        if problem == "refused":
+            return httpx.Response(400, text=f"{current} request refused")
+        served = other if problem == "swapped" else asked
+        reply = _sse({"type": "response.completed", "response": {"status": "completed", "model": served}})
+        if problem == "rerouted":
+            reply.headers.update({"X-Original-Model": asked, "X-Health-Reroute": "true", "X-Served-Model": other})
+        return reply
 
     respx.post("https://open.x.ai/v1/responses").mock(side_effect=answer)
     async with httpx.AsyncClient() as client:
         result = await probe_entry(client, codex_keyless(codex=KEYLESS_CODEX), backoff=0)
-    assert result.status is (ProbeStatus.PASS if refused is None else ProbeStatus.STALE_IDS)
-    assert shapes == (["current"] if refused == "current" else ["current", "legacy"])
+    assert result.status is (ProbeStatus.PASS if problem is None else ProbeStatus.STALE_IDS)
+    assert shapes == (["current"] if shape == "current" else ["current", "legacy"])
+    if problem in {"swapped", "rerouted"}:
+        assert asked in result.detail and other in result.detail
 
 
 def test_api_codex_is_said_only_of_an_openai_shaped_lane_codex_can_call():
@@ -321,6 +335,9 @@ async def test_a_lane_that_still_takes_codexs_request_is_a_pass():
 
 @pytest.mark.parametrize("answer", [
     httpx.Response(422, text="include[0]: unknown variant `reasoning.encrypted_content`"),
+    _sse({"type": "response.completed", "response": {"status": "failed"}}),
+    _sse({"type": "response.completed", "response": {}}),
+    httpx.Response(200, text='data: {"type":"response.completed","response":{"status":"completed"}}\n'),
     _sse({"type": "response.created", "response": {"id": "r"}},
          {"type": "response.failed", "response": {"id": "r", "status": "failed"}}),
     httpx.Response(200, json={"object": "response", "status": "completed"}),
@@ -369,8 +386,9 @@ async def test_a_failed_turn_is_asked_again_as_codex_asks_again():
     assert route.call_count == 3  # a retried current turn, then the legacy control
 
 
+@pytest.mark.parametrize("line_break", ["", "\r\ndata: "])
 @respx.mock
-async def test_an_end_event_split_across_chunks_is_read_whole():
+async def test_an_end_event_split_across_chunks_is_read_whole(line_break):
     """The event that ends a turn names its type first and then carries the
     whole response — Kilo's response.completed runs to about 8 KB — so its
     type can arrive a chunk before the rest of its line. Stopping there left a
@@ -382,10 +400,11 @@ async def test_an_end_event_split_across_chunks_is_read_whole():
         {"type": "response.output_item.done", "item": {"type": "message"}}))
     done = json.dumps({"type": "response.completed",
                        "response": {"id": "resp_1", "status": "completed", "output": ["x" * 64]}})
-    split = done.index("status")
+    split = done.index('"status"')
     route = respx.post("https://open.x.ai/v1/responses").mock(return_value=httpx.Response(
         200, headers={"content-type": "text/event-stream"},
-        stream=_Chunks(head + "data: " + done[:split], done[split:] + "\n\n")))
+        stream=_Chunks(head, "event: response.completed\r\n", "data: " + done[:split],
+                       line_break + done[split:] + "\r\n", "\r\n")))
     async with httpx.AsyncClient() as client:
         result = await probe_entry(client, codex_keyless(codex=KEYLESS_CODEX), backoff=0)
     assert result.status is ProbeStatus.PASS, result.detail

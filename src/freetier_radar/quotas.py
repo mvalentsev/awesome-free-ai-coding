@@ -329,6 +329,15 @@ class UsageQuota(BaseModel):
         if self.read != 'page':
             return None
         count = _COUNT
+        # A plan can publish request and token limits on the same line.
+        # Keep the label in the evidence even when a paid plan repeats a rate.
+        rate = rf'{count} (?:{"|".join(RATE_UNITS)})'
+        if pair := re.fullmatch(rf'[^:\n]+: ({rate}), ({rate})', self.quote, re.I):
+            matches = [part for part in pair.groups()
+                       if RATE_UNITS[part.split()[-1].upper()] == (self.unit, self.period)]
+            if self.window != 1 or len(matches) != 1:
+                raise ValueError('quota unit and period must select one labeled rate')
+            return matches[0]
         # https://vaaya.ai/terms, checked 2026-12-25. Keep both caps and
         # the account scope together, even if a comparison repeats one cap.
         mixed = rf'(?P<day>{count} tokens a day) and (?P<minute>{count} requests a minute) per account'

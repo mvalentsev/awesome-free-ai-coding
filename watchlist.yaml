@@ -3944,18 +3944,20 @@ watched:
 
   - domains: [opencsg.com]
     name: OpenCSG
-    checked_on: '2026-12-11'
+    checked_on: '2026-12-26'
     reason: >-
-      The Yancheng hackathon offers token vouchers to applicants who bind a
-      project account and submit a proposal for review. The gift terms allow
-      discretionary grants. Billing accepts eligible model vouchers for API
-      calls. The general registration and billing guides do not establish a
-      guaranteed signup voucher. The event rules, gift terms and billing guide
-      are at https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a,
-      https://opencsg.com/policy#benefits and https://opencsg.com/docs/en/billing/.
+      The Yancheng hackathon ranks voucher applicants by when they complete
+      account verification, project account binding and proposal submission.
+      The issuer determines the amount and expiry. A valid model voucher can
+      cover eligible API calls even at a low balance. Ordinary signup does
+      not guarantee one. See the event rules at
+      https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a,
+      the benefits policy at https://opencsg.com/policy#benefits and the
+      billing guide at https://opencsg.com/docs/en/billing/.
     reopen_if: >-
-      Official terms document an obtainable signup model voucher, including
-      identity and payment requirements, eligible API usage and expiry.
+      Current terms establish who can obtain a model voucher through signup
+      or an open event, its value, eligible API calls, expiry, and any
+      identity checks or payment requirements.
 
   - domains: [mixedbread.com]
     name: Mixedbread

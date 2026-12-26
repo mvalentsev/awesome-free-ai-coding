@@ -1,10 +1,15 @@
 """A free-table check must notice arrivals and ended waiting offers over HTTP."""
+from datetime import date, timedelta
+
 import httpx
 import pytest
 
-from freetier_radar.models import Entry, _row_payload, utc_today
+from freetier_radar.models import Entry, _row_payload
 from freetier_radar.prober import ProbeStatus, for_a_human, probe_entry
-from datetime import date, timedelta
+
+# Probe and render the same snapshot, even after its real-world archive date.
+TABLE_DAY = date(2026, 10, 26)
+NEWCOMER_DAY = TABLE_DAY - timedelta(days=1)
 
 
 def table_entry(kind, *, newcomers=()):
@@ -18,11 +23,11 @@ def table_entry(kind, *, newcomers=()):
         'source_urls': ['https://vendor.example/models'], 'category': 'agent-cli',
         'offering': 'A recurring free coding-model tier', 'free_part': 'models',
         'models': [{'family': 'alpha-1'}],
-        'newcomers': [{'family': family, 'on': '2026-10-25',
+        'newcomers': [{'family': family, 'on': NEWCOMER_DAY,
                        'source': 'https://vendor.example/models'} for family in newcomers],
         'probe': {'type': 'page-keywords', 'endpoint': 'https://vendor.example/models',
                   'keywords': ['alpha-1'], **binding},
-        'first_seen': '2026-07-19', 'last_verified': '2026-10-26'})
+        'first_seen': '2026-07-19', 'last_verified': TABLE_DAY})
 
 
 def html(kind, *, beta=True):
@@ -38,7 +43,7 @@ def test_waiting_models_share_one_source_record_without_losing_provenance():
     payload = table_entry('plan', newcomers=['beta-2', 'gamma-3', 'delta-4']).model_dump(mode='json')
     beta, gamma, delta = payload['newcomers']
     gamma['table_name'] = 'Gamma 3 Free'
-    delta.update(on='2026-10-26', source='https://vendor.example/other-date')
+    delta.update(on=TABLE_DAY.isoformat(), source='https://vendor.example/other-date')
     entry = Entry.model_validate(payload)
 
     written = _row_payload(entry)
@@ -163,7 +168,7 @@ def excluded_entry(kind, *, age=0):
     value['probe']['model_exclusions'] = [{'name': 'Beta 2',
         'source': 'https://vendor.example/decision-model',
         'quote': 'This decision model does not generate text or code.',
-        'reviewed_on': utc_today() - timedelta(days=age)}]
+        'reviewed_on': TABLE_DAY - timedelta(days=age)}]
     return Entry.model_validate(value)
 
 
@@ -174,7 +179,7 @@ async def test_a_sourced_exclusion_cannot_silently_outlive_its_manual_review(age
         return httpx.Response(200, text=html('prices') if str(request.url)==entry.probe.endpoint else
                               'This decision model does not generate text or code.')
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
-        result = await probe_entry(client, entry, attempts=1, backoff=0)
+        result = await probe_entry(client, entry, attempts=1, backoff=0, today=TABLE_DAY)
     assert result.status is status
     if age in (-1,7):
         assert 'dated review' in result.detail
@@ -187,7 +192,7 @@ async def test_changed_or_unavailable_exclusion_reason_is_a_live_http_finding(so
     def respond(request):
         return httpx.Response(200,text=html('prices')) if str(request.url)==entry.probe.endpoint else httpx.Response(source_status,text=body)
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
-        result = await probe_entry(client, entry, attempts=1, backoff=0)
+        result = await probe_entry(client, entry, attempts=1, backoff=0, today=TABLE_DAY)
     assert result.status is ProbeStatus.STALE_IDS
     assert 'exclusion' in result.detail and for_a_human(result.detail) == result.detail
 
@@ -198,7 +203,7 @@ def test_exclusion_cannot_cover_a_current_family_or_waiting_offer():
     with pytest.raises(ValueError, match='cannot hide'):
         Entry.model_validate(value)
     value['probe']['model_exclusions'][0]['name'] = 'Beta 2'
-    value['newcomers'] = [{'family':'beta-2','on':'2026-10-25','source':'https://vendor.example/models'}]
+    value['newcomers'] = [{'family':'beta-2','on':NEWCOMER_DAY,'source':'https://vendor.example/models'}]
     with pytest.raises(ValueError, match='cannot hide'):
         Entry.model_validate(value)
 
@@ -232,11 +237,11 @@ def test_current_waiting_choices_remain_visible_without_entering_the_qualified_f
     value = table_entry('prices',newcomers=['beta-2']).model_dump()
     value['newcomers'][0]['table_name'] = 'Beta 2 Free'
     entry = Entry.model_validate(value)
-    body = build_provider_page(entry,[],utc_today(),registry=[entry])
+    body = build_provider_page(entry, [], TABLE_DAY, registry=[entry])
     assert 'Beta 2 Free' in body.split('## Connect',1)[1].split('\n## ',1)[0]
     assert 'Beta 2 Free' not in body.split('## Free models',1)[1].split('\n## ',1)[0]
     assert [m.family for m in entry.models] == ['alpha-1']
-    model_page = build_model_page('alpha-1',[entry],[],utc_today())
+    model_page = build_model_page('alpha-1', [entry], [], TABLE_DAY)
     assert 'Beta 2 Free' not in model_page
 
 
@@ -274,10 +279,10 @@ async def test_plain_page_waiting_choices_stay_visible_and_missing_names_request
     value=table_entry('prices',newcomers=['beta-2']).model_dump();value['probe'].pop('model_prices')
     entry=Entry.model_validate(value);body='alpha-1 free tier'+(' and beta-2' if present else '')
     async with httpx.AsyncClient(transport=httpx.MockTransport(lambda request:httpx.Response(200,text=body))) as client:
-        result=await probe_entry(client,entry,attempts=1,backoff=0)
+        result=await probe_entry(client, entry, attempts=1, backoff=0, today=TABLE_DAY)
     assert result.status is (ProbeStatus.PASS if present else ProbeStatus.STALE_IDS)
     if present:
-        rendered=build_provider_page(entry,[],utc_today(),registry=[entry])
+        rendered=build_provider_page(entry, [], TABLE_DAY, registry=[entry])
         assert 'beta-2' in rendered.split('## Connect',1)[1].split('\n## ',1)[0]
     else:assert for_a_human(result.detail)==result.detail and 'beta-2' in result.detail
 

@@ -24,7 +24,7 @@ from .source_urls import valid_source_url
 from .quotas import json_field
 
 from .models import (
-    ModelPlanList,
+    KEYLESS_CLIENT_TOKEN, ModelPlanList,
     utc_today,
     CHALLENGE_MARKERS, DEAD_MARKERS, OPENCODE_OUTPUT_FIELD,
     OPENCODE_LEGACY_OUTPUT_FIELD, Entry, Follow, ModelFamily, Probe, ProbeType,
@@ -555,9 +555,7 @@ CODEX_PROBE_NAMESPACE = {
 # use.
 CODEX_DONE = "response.completed"
 CODEX_BROKEN = ("response.failed", "response.incomplete", "error")
-# What a read of the stream stops at: "error" is left to the parse, being a
-# word any text can hold.
-CODEX_STREAM_ENDS = (CODEX_DONE, *CODEX_BROKEN[:2])
+CODEX_STREAM_ENDS = (CODEX_DONE, *CODEX_BROKEN)
 # How much of a stream is read before the turn counts as unfinished.
 CODEX_READ_CAP = 256 * 1024
 
@@ -587,39 +585,52 @@ def codex_probe_body(model: str, *, legacy_instructions: bool = False) -> dict:
     return body
 
 
-def _codex_events(text: str) -> list[str]:
-    """The event types a Responses stream carries, in order: the `type` of each
-    `data:` line's JSON, since Kilo's gateway sends no `event:` lines."""
-    types = []
-    for line in text.splitlines():
-        if not line.startswith("data:"):
+def _codex_events(text: str) -> list[dict]:
+    """Read typed JSON from complete SSE events, ignoring headers and prose."""
+    # WHATWG HTML, Interpreting an event stream (checked 2026-12-26):
+    # join data fields and dispatch on a blank line. Discard a partial tail.
+    events = []
+    frames = text.replace("\r\n", "\n").replace("\r", "\n").split("\n\n")
+    for frame in frames[:-1]:
+        data = "\n".join(line[5:] for line in frame.split("\n") if line.startswith("data:"))
+        if not data:
             continue
         try:
-            event = json.loads(line[5:].strip())
+            event = json.loads(data)
         except ValueError:
             continue
         if isinstance(event, dict) and isinstance(event.get("type"), str):
-            types.append(event["type"])
-    return types
+            events.append(event)
+    return events
 
 
-def _codex_completed(answer: tuple[int, str] | str) -> bool:
-    """Whether a turn ended the way Codex can use: a 2xx stream reaching
-    response.completed with nothing broken before it. A whole JSON response to
-    a request for a stream is not one — Codex reads events, not a body."""
-    if isinstance(answer, str) or answer[0] >= 300:
-        return False
-    events = _codex_events(answer[1])
-    return CODEX_DONE in events and not any(e in CODEX_BROKEN for e in events)
+def codex_completion(answer: httpx.Response | _CodexAnswer) -> dict | None:
+    """Return the completed response shared by live and proxy checks."""
+    if not 200 <= answer.status_code < 300:
+        return None
+    events = _codex_events(answer.text)
+    if not events or events[-1]["type"] != CODEX_DONE or any(e["type"] in CODEX_BROKEN for e in events):
+        return None
+    # OpenAI Python SDK, ResponseCompletedEvent and optional Response.status,
+    # checked 2026-12-26. Require an id when status is absent.
+    response = events[-1].get("response")
+    if not isinstance(response, dict) or response.get("error"):
+        return None
+    status = response.get("status")
+    if status == "completed" or (status is None and isinstance(response.get("id"), str) and response["id"]):
+        return response
+    return None
 
 
-def _codex_said(answer: tuple[int, str] | str) -> str:
+def _codex_said(answer: _CodexAnswer | str) -> str:
     if isinstance(answer, str):
         return answer
-    status, text = answer
+    status, text = answer.status_code, answer.text
     events = _codex_events(text)
     if status < 300:
-        return (f"HTTP {status}, a stream ending in {events[-1]}" if events
+        if events and events[-1]["type"] == CODEX_DONE:
+            return f"HTTP {status}, an invalid {CODEX_DONE} event"
+        return (f"HTTP {status}, a stream ending in {events[-1]['type']}" if events
                 else f"HTTP {status} without a Responses stream")
     said = _said(text)
     return f"HTTP {status}" + (f": {said}" if said else "")
@@ -627,9 +638,9 @@ def _codex_said(answer: tuple[int, str] | str) -> str:
 
 async def _codex_call(client: httpx.AsyncClient, url: str, model: str, headers: dict,
                       attempts: int, backoff: float, *, legacy_instructions: bool = False
-                      ) -> tuple[int, str] | str:
+                      ) -> _CodexAnswer | str:
     """One Codex turn's request and the stream it gets, read to its end or to
-    CODEX_READ_CAP: (status, text), or why there was none. A 5xx (its stream
+    CODEX_READ_CAP, retaining the routing headers. A 5xx (its stream
     left unread), a network error and a turn that breaks off are asked again.
     Codex CLI asks a broken turn again itself: parse_failed_response makes a
     failed turn's code Retryable unless it names the code, a failed turn with
@@ -646,29 +657,23 @@ async def _codex_call(client: httpx.AsyncClient, url: str, model: str, headers: 
             text = ""
             if resp.status_code < 500:
                 async for chunk in resp.aiter_text():
-                    text += chunk
-                    if len(text) > CODEX_READ_CAP or _codex_ended(text):
+                    text += chunk[:CODEX_READ_CAP - len(text)]
+                    if len(text) == CODEX_READ_CAP or _codex_ended(text):
                         break
             return _CodexAnswer(resp.status_code, text, resp.headers)
 
     def broke_off(answer: _CodexAnswer, _pause: float) -> bool:
-        return answer.status_code < 300 and any(e in CODEX_BROKEN for e in _codex_events(answer.text))
+        return answer.status_code < 300 and any(e["type"] in CODEX_BROKEN for e in _codex_events(answer.text))
     answer, last = await _ask(turn, attempts, backoff, again=broke_off)
     if answer is None:
         return last or "did not answer"
     _defer_inference(answer, retrying=broke_off(answer, 0))
-    return answer.status_code, answer.text
+    return answer
 
 
 def _codex_ended(text: str) -> bool:
-    """Stop only after a complete terminal JSON data line has arrived.
-
-    SSE event headers and assistant text can name a terminal type before its
-    payload arrives. The whole data line is needed to distinguish completion
-    from a header, a partial response or words inside another event.
-    """
-    whole = text[:text.rfind("\n") + 1]
-    return any(event in CODEX_STREAM_ENDS for event in _codex_events(whole))
+    """Only a dispatched terminal event can end the read."""
+    return any(event["type"] in CODEX_STREAM_ENDS for event in _codex_events(text))
 
 
 async def codex_route_missing(client: httpx.AsyncClient, entry: Entry, attempts: int,
@@ -683,8 +688,8 @@ async def codex_route_missing(client: httpx.AsyncClient, entry: Entry, attempts:
     answer = await _codex_call(client, url, entry.api.model_ids[0], {}, attempts, backoff)
     if isinstance(answer, str):
         return f"codex route could not be checked: POST {url} {answer}"
-    if answer[0] in ROUTE_GONE:
-        return f"codex route gone: POST {url} answered HTTP {answer[0]}"
+    if answer.status_code in ROUTE_GONE:
+        return f"codex route gone: POST {url} answered HTTP {answer.status_code}"
     return None
 
 
@@ -741,27 +746,17 @@ def codex_endpoint_gap(catalog: httpx.Response, entry: Entry) -> str:
     return ""
 
 
-# The smallest chat call there is. What it reads is the status line, whether
-# the body is a completion and the model it names, never the message, and one
-# token is all it costs the vendor.
-KEYLESS_PROBE_BODY = {"max_tokens": 1, "messages": [{"role": "user", "content": "ping"}]}
+# Only the chat envelope and the served model matter for this check.
+KEYLESS_MAX_TOKENS = 1
+KEYLESS_REFUSED = (401, 403)
+PROXY_BEARER = f"Bearer {KEYLESS_CLIENT_TOKEN}"
+KEYLESS_IDS_TRIED = 3
 
 
 def keyless_probe_body() -> dict:
-    """KEYLESS_PROBE_BODY asking something no cache has answered before: behind
-    a host that caches its answers (Pollinations' old host does), a lane whose
-    backend had died would go on passing on a stored reply."""
-    return {**KEYLESS_PROBE_BODY,
+    """Ask a fresh question so a cached reply cannot verify a broken lane."""
+    return {"max_tokens": KEYLESS_MAX_TOKENS,
             "messages": [{"role": "user", "content": f"ping {uuid.uuid4().hex[:12]}"}]}
-KEYLESS_REFUSED = (401, 403)
-# The Authorization header LiteLLM puts on a call to a lane its config marks
-# `api_key: none` — the one proxy this list writes a config for, and one that
-# sends a bearer token on every call (see ApiInfo.refuses_bearer).
-PROXY_BEARER = "Bearer none"
-# How many of a keyless row's ids are tried before the run says none answered.
-# The first is the README's curl; the next two tell a rate-limited first id from
-# a rate-limited lane.
-KEYLESS_IDS_TRIED = 3
 
 
 async def _keyless_call(client: httpx.AsyncClient, url: str, model: str, headers: dict,
@@ -873,25 +868,32 @@ def _same_model_version(left: str, right: str) -> bool:
     return left.replace(".", "") == right.replace(".", "") or "".join(a) == "".join(b)
 
 
-def _answered_as(asked: str, completion: dict) -> str | None:
+def _answered_as(asked: str, completion: dict, headers: httpx.Headers) -> str | None:
     """The model a completion names where it is not the one asked, else None.
 
     The keys allow shortened spellings and dated revisions, provided they do
     not contradict an explicit numeric generation. Different sizes or versions
     identify another model. A router id names none, and a completion that names
     none is taken at its word."""
-    served = completion.get("model")
-    if not isinstance(served, str):
-        return None
-    want, got = _model_key(asked), _model_key(served)
+    want = _model_key(asked)
     if want in ROUTER_IDS:
         return None
-    if want.startswith(got) or got.startswith(want):
-        left, right = _model_versions(asked), _model_versions(served)
-        if all(_same_model_version(left[position], right[position])
-               for position in left.keys() & right.keys()):
-            return None
-    return served
+    names = [completion.get("model")]
+    # BlockRun chat completions, Response headers, checked 2026-12-26.
+    # A configured fallback alone says nothing about which model answered.
+    if headers.get("x-original-model") == asked:
+        names.append(headers.get("x-served-model"))
+        if headers.get("x-fallback-used", "").lower() == "true":
+            names.append(headers.get("x-fallback-model"))
+    for served in names:
+        if not isinstance(served, str) or not (got := _model_key(served)):
+            continue
+        if want.startswith(got) or got.startswith(want):
+            left, right = _model_versions(asked), _model_versions(served)
+            if all(_same_model_version(left[pos], right[pos]) for pos in left.keys() & right.keys()):
+                continue
+        return served
+    return None
 
 
 def retry_after_seconds(resp: httpx.Response | _CodexAnswer) -> float | None:
@@ -949,8 +951,7 @@ async def keyless_lane_verdict(client: httpx.AsyncClient, entry: Entry, attempts
     row carries an `api.notice` that still holds, the maintainer has chosen to
     wait for the vendor's word with a warning on the page, so the refusal is a
     note naming the last day the notice holds, and past that day it fails
-    the row. The day a noticed lane answers again, the run says to take the
-    notice down.
+    the row. A chat completion cannot resolve an agent or client warning.
 
     A lane the vendor prints a key for is the same question asked with that
     key: the call carries `api.public_key` (LLM Tech's shared free trial key)
@@ -971,12 +972,11 @@ async def keyless_lane_verdict(client: httpx.AsyncClient, entry: Entry, attempts
     first_is_read = ("readers are pointed at the first id in api.model_ids" if public
                      else "the README's curl uses the first id in api.model_ids")
     notice = entry.api.notice
+    review = (f"api.notice of {notice.since.isoformat()} still needs review for {entry.api.model_ids[0]}"
+              if notice else "")
     tried: list[tuple[str, httpx.Response | str]] = []
     for model in entry.api.model_ids[:KEYLESS_IDS_TRIED]:
-        # LLM7 serves an anonymous caller one request a second, so an id asked
-        # the instant the one before it answered is refused for the rate, not for
-        # itself: the ids after the first wait the pause the probe takes between
-        # tries.
+        # Space out controls so a rate limit is less likely to mask a valid id.
         if tried:
             await asyncio.sleep(backoff)
         # The README's id is asked again after a 429 the way it would be after a
@@ -987,35 +987,31 @@ async def keyless_lane_verdict(client: httpx.AsyncClient, entry: Entry, attempts
                                      patient_with_429=not tried)
         completion = _completion(answer)
         if completion is not None:
-            served = _answered_as(model, completion)
-            take_down = (f"take down api.notice of {notice.since.isoformat()}, which tells readers "
-                         "the lane does not work") if notice and not served else ""
-            swapped = ([f"{lane} call to {model} answered as {served} — the id serves another model "
-                        "than it names; read the catalog before the configs keep handing it out"]
-                       if served else [])
+            served = _answered_as(model, completion, answer.headers)
+            notes = []
+            if served:
+                notes.append(f"{lane} call to {model} answered as {served} — check the model before using this id")
             if not tried:
-                notes = swapped + ([f"{lane} call to {model} answered HTTP {answer.status_code} — "
-                                    + take_down] if take_down else [])
-                if notice and served:
-                    notes.append(f"api.notice of {notice.since.isoformat()} still needs review for {model}")
+                if review and not served:
+                    notes.append(f"{lane} call to {model} answered HTTP {answer.status_code}")
                 if not public:
                     await asyncio.sleep(backoff)
                     drift = await _bearer_drift(client, entry, url, model, headers, backoff)
-                    notes += [drift] if drift else []
+                    if drift:
+                        notes.append(drift)
                 await asyncio.sleep(backoff)
                 codex = await _codex_drift(client, entry, model, headers, attempts, backoff)
-                notes += [codex] if codex else []
-                if not notes:
-                    return None
-                return ProbeResult(ProbeStatus.STALE_IDS, " | ".join(notes))
-            first, first_answer = tried[0]
-            moved = (f"{lane} call to {first} answered {_keyless_said(first_answer)} while "
-                     f"{model} answered HTTP {answer.status_code} — {first_is_read}; "
-                     "the alternate answered an ordinary completion, so review agent/tool "
-                     "compatibility before changing client defaults" +
-                     (f"; api.notice of {notice.since.isoformat()} still needs review for {first}"
-                      if notice else ""))
-            return ProbeResult(ProbeStatus.STALE_IDS, " | ".join([moved] + swapped))
+                if codex:
+                    notes.append(codex)
+            else:
+                first, first_answer = tried[0]
+                notes.insert(0, f"{lane} call to {first} answered {_keyless_said(first_answer)} while "
+                             f"{model} answered HTTP {answer.status_code} — {first_is_read}; "
+                             "the alternate answered an ordinary completion, so review agent/tool "
+                             "compatibility before changing client defaults")
+            if review:
+                notes.append(review)
+            return ProbeResult(ProbeStatus.STALE_IDS, " | ".join(notes)) if notes else None
         tried.append((model, answer))
     first, first_answer = tried[0]
     if isinstance(first_answer, str):
@@ -1072,20 +1068,23 @@ async def _codex_drift(client: httpx.AsyncClient, entry: Entry, model: str, head
     base = entry.api.codex.base_url if claimed else entry.api.base_url.rstrip("/")
     url = base + "/responses"
     lane = "public-key" if entry.api.public_key else "keyless"
-    answer = await _codex_call(client, url, model, headers, attempts if claimed else 1, backoff)
-    took = _codex_completed(answer)
-    if took:
+    for legacy in (False, True):
         answer = await _codex_call(client, url, model, headers, attempts if claimed else 1,
-                                   backoff, legacy_instructions=True)
-        took = _codex_completed(answer)
-    if took and not claimed:
-        return (f"{lane} POST {url} took the request Codex CLI sends — set api.codex.base_url "
-                f"to {base} and the row gets a Codex profile of its own")
-    if claimed and not took:
-        if isinstance(answer, str) or answer[0] == 429:
+                                   backoff, legacy_instructions=legacy)
+        if not isinstance(answer, str) and (response := codex_completion(answer)) is not None:
+            if served := _answered_as(model, response, answer.headers):
+                shape = "legacy" if legacy else "current"
+                return f"{lane} POST {url} for {model} answered as {served} with {shape} instructions"
+            continue
+        if not claimed:
+            return None
+        if isinstance(answer, str) or answer.status_code == 429:
             return f"codex route could not be checked: POST {url} {_codex_said(answer)}"
         return (f"{lane} POST {url} no longer takes the request Codex CLI sends: it answered "
                 f"{_codex_said(answer)}, and the row's Codex profile fails the same way")
+    if not claimed:
+        return (f"{lane} POST {url} took the request Codex CLI sends — set api.codex.base_url "
+                f"to {base} and the row gets a Codex profile of its own")
     return None
 
 
@@ -1103,17 +1102,25 @@ async def _bearer_drift(client: httpx.AsyncClient, entry: Entry, url: str, model
     if isinstance(answer, str):
         return None
     said = f"keyless call to {model} with a bearer token answered HTTP {answer.status_code}"
+    if (completion := _completion(answer)) is not None:
+        if served := _answered_as(model, completion, answer.headers):
+            return f"{said} as {served} — check routing before using the proxy"
+        if entry.api.refuses_bearer:
+            return f"{said} — drop api.refuses_bearer, and the LiteLLM config takes the lane back"
+        return None
     refused = answer.status_code in KEYLESS_REFUSED
     if (answer.status_code == 402 and not entry.api.refuses_bearer
             and challenge_marker_hit(answer.text) is None):
         control = await _keyless_call(client, url, model, headers, 1, backoff)
-        refused = not isinstance(control, str) and _completion(control) is not None
+        if (completion := _completion(control)) is None:
+            return None
+        if served := _answered_as(model, completion, control.headers):
+            return f"{said} while the fresh bare call answered as {served} — bearer refusal unconfirmed"
+        refused = True
     if (refused and not entry.api.refuses_bearer
             and challenge_marker_hit(answer.text) is None):
         return (f"{said} — LiteLLM sends one on every call, so set api.refuses_bearer: true to "
                 "leave the lane out of its config")
-    if _completion(answer) is not None and entry.api.refuses_bearer:
-        return f"{said} — drop api.refuses_bearer, and the LiteLLM config takes the lane back"
     return None
 
 

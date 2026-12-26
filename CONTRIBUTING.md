@@ -357,8 +357,8 @@ the writer derives the payment condition and daily allowance together.
 For multiple rates on a page, reuse the same quote for each quota and set
 `amount_from_quote: true`. The writer derives `value_phrase` from the unit and period
 for `N requests/minute and M requests/hour`, `N requests a minute, M a day`,
-`N requests per minute M requests per hour D requests per day` and
-`N tokens a day and M requests a minute per account`.
+`N requests per minute M requests per hour D requests per day`,
+`N tokens a day and M requests a minute per account` and `Free: N RPM, M TPM`.
 Prefer the plan's own terms when a comparison lists the same amount for another service.
 Check a separate concurrency column with its own table selector.
 Keep any account or IP qualifier in the quote. Give each quota its own scope.
@@ -939,9 +939,13 @@ the original TOML excerpt with `model` and `model_context_window`. The profile
 uses that value when its default is the quoted model, and the quote is rechecked
 on the same source.
 
-Every run checks keyless lanes after a chat completion, including bearer
-behavior and completed streaming responses. A broken stream is retried; a
-persistent refusal or a JSON response to a streaming request is `stale-ids`.
+After a keyless chat completion, the probe checks bearer behavior and
+streaming responses. The live probe and the LiteLLM bridge check both
+require a valid `response.completed` event with a response object. The
+blank line ending the event must arrive. A header or a mention in
+generated text cannot complete a turn.
+The live probe checks the returned model on both current and legacy requests.
+A persistent refusal or a JSON response to a streaming request is `stale-ids`.
 A keyed route is checked the Anthropic check's way: a 404, 405 or 410 is
 a route that is gone. Where the catalog publishes per-model endpoints, the
 profile's first id must support Responses. The field needs an OpenAI-shaped lane
@@ -970,9 +974,10 @@ check always calls under this project's own `freetier-radar/0.2`.
 zero-signup curl uses this field and the first `api.model_ids` value. Each run
 sends a one-token request to `<base_url>/chat/completions`, without Authorization,
 adding a fresh `api.session_header` value when required. A 2xx must carry a
-message completion without a body or choice error. A completion naming another
-model is `stale-ids`; equivalent vendor spellings are accepted, and automatic
-routers name no single model to compare.
+message completion without a body or choice error. A model substitution is reported as `stale-ids`
+on bare requests, bearer requests and follow-up controls. Check the response
+model and any paired original and served model headers. Equivalent vendor
+spellings are accepted, and automatic routers name no single model to compare.
 
 Anything else sends the check on to the next id, up to
 three, while respecting retry and rate-limit headers. A later id answering is reported as `stale-ids`
@@ -1016,7 +1021,8 @@ at most) and a follow-up `url`. The warning appears with the quickstart when
 applicable, in the connection table, above the provider offer and in `llms.txt`;
 `index.json` carries it too. On a keyless row it holds a refusal off the failure count for 30 days from `since`.
 The run reports `stale-ids` during that hold, then counts the refusal normally.
-A successful first-id response asks for review of the notice. When the vendor
+A successful first-id response asks for review of the notice. Reproduce the
+original failing client action before removing the warning. When the vendor
 explains the restriction, update the row to match; do not keep a notice as a
 permanent workaround.
 

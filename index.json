@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25",
+  "generated": "2026-12-26",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -11951,21 +11951,34 @@
         "https://hermes-agent.nousresearch.com/docs/guides/run-nemotron-3-ultra-free",
         "https://inference-api.nousresearch.com/v1/models",
         "https://portal.nousresearch.com/terms",
-        "https://portal.nousresearch.com/privacy"
+        "https://portal.nousresearch.com/privacy",
+        "https://portal.nousresearch.com/api/openapi"
       ],
       "card_required": false,
       "offering": "Nous Research's inference portal with a $0 Free plan for :free models, accessible through an OpenAI-compatible API and Hermes Agent",
-      "limits": "Free models: Usage allowance: amount not published (period not published) per account\n\nThe Free plan covers the models on the portal’s Free Models list and includes no monthly credits. Choose the exact :free variant in Hermes or use a portal key with an API client. Discounted models draw on a paid credit balance.",
+      "limits": "Free API: 50 requests/minute; 500,000 tokens/minute; scope not published\n\nIn Hermes Agent, choose a model from the Free list. Paid plans include Hermes usage, but API keys draw on credits for priced models. The API guide says to add credits or activate a subscription before creating a key. Check whether your account can issue one on Free.",
       "quotas": [
         {
-          "unit": "usage",
-          "scope": "account",
-          "label": "Free models",
-          "source": "https://portal.nousresearch.com/",
-          "quote": "Rate limits Standard",
-          "reviewed_on": "2026-12-18",
-          "amount": null,
-          "period": null
+          "amount": 50.0,
+          "unit": "requests",
+          "period": "minute",
+          "scope": "unspecified",
+          "label": "Free API",
+          "source": "https://portal.nousresearch.com/api/openapi",
+          "quote": "- **Free**: 50 RPM, 500,000 TPM",
+          "value_phrase": "50 RPM",
+          "reviewed_on": "2026-12-26"
+        },
+        {
+          "amount": 500000.0,
+          "unit": "tokens",
+          "period": "minute",
+          "scope": "unspecified",
+          "label": "Free API",
+          "source": "https://portal.nousresearch.com/api/openapi",
+          "quote": "- **Free**: 50 RPM, 500,000 TPM",
+          "value_phrase": "500,000 TPM",
+          "reviewed_on": "2026-12-26"
         }
       ],
       "free_part": "models",
@@ -11990,11 +12003,11 @@
             "source": "https://inference-api.nousresearch.com/v1/models"
           }
         },
-        "note": "For saved configurations using upstage/solar-mini4:free, the API returned a zero-amount x402 quote on December 11, 2026. The portal no longer lists that ID, and the quote does not identify its current model version."
+        "note": "Replace `upstage/solar-mini4:free` in saved configurations with the listed ID. If the API returns `missing tags` or `missing user tag`, try adding `\"tags\":[\"user=my-app\"]` to the request body. Use a non-personal label."
       },
       "data_use": {
         "trains": "opt-out",
-        "quote": "When Privacy Mode is enabled, we will not store your inference payloads and will not use such inference payloads for training, product improvement, or support purposes",
+        "quote": "When Privacy Mode is enabled, we will not store your inference payloads and will not use such inference payloads for training, product improvement, or support purposes, except to the extent necessary to maintain security, integrity, and operation of the Services, comply with applicable law, or detect, prevent, or investigate fraud, abuse, or security incidents.",
         "url": "https://portal.nousresearch.com/privacy"
       },
       "border": {
@@ -12029,7 +12042,7 @@
           "upstage/solar-mini-4-5:free"
         ],
         "what": "Nous Research's inference portal with a $0 Free plan for :free models, accessible through an OpenAI-compatible API and Hermes Agent",
-        "limits": "Free models: Usage allowance: amount not published (period not published) per account\n\nThe Free plan covers the models on the portal’s Free Models list and includes no monthly credits. Choose the exact :free variant in Hermes or use a portal key with an API client. Discounted models draw on a paid credit balance.",
+        "limits": "Free API: 50 requests/minute; 500,000 tokens/minute; scope not published\n\nIn Hermes Agent, choose a model from the Free list. Paid plans include Hermes usage, but API keys draw on credits for priced models. The API guide says to add credits or activate a subscription before creating a key. Check whether your account can issue one on Free.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -26043,7 +26056,7 @@
       "checked_on": "2026-09-26",
       "reason": "The international site prices every model and offers \"postpaid billing—plus $1 in free credits to get you started!\", a one-off grant, and no page read says whether the dollar can be spent before a payment method is added (2026-09-18). Read again 2026-09-26: all 87 models on its models page carry a price (from $0.003 per million input tokens), the console's sign-in says \"Get started now and enjoy $1 credit to explore our platform!\", and still no page says whether a card is asked first. The Chinese site, siliconflow.cn, is a row: its free chat models open to an account verified with Chinese, Hong Kong, Macau or Taiwan papers, which is rank and not a reason to leave it off, as for Tencent TokenHub.",
       "reopen_if": "A siliconflow.com page says the $1 needs no payment method, or a model there is priced at zero.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -28268,7 +28281,7 @@
       "checked_on": "2026-09-26",
       "reason": "The international site's New User Free Trial Package gives each language model a million tokens valid a year, in a campaign to 2026-12-31, but \"Each time you claim a free resource package for a model or enable postpaid service for a model, USD 1 will be automatically frozen in your account. If your account balance or credit limit is insufficient, the claim or enablement will fail\" — a funded account, model by model (read 2026-09-26 in a browser). Its docs answer the project's client and the runners alike with EdgeOne's JavaScript challenge, so no probe could read a row back. The Chinese site, cloud.tencent.com, is a row (tencent-tokenhub) for accounts verified with mainland, Hong Kong, Macau or Taiwan papers.",
       "reopen_if": "The package can be claimed without a balance, or the offer is published on a page a probe can read.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -28667,9 +28680,9 @@
         "opencsg.com"
       ],
       "name": "OpenCSG",
-      "checked_on": "2026-12-11",
-      "reason": "The Yancheng hackathon offers token vouchers to applicants who bind a project account and submit a proposal for review. The gift terms allow discretionary grants. Billing accepts eligible model vouchers for API calls. The general registration and billing guides do not establish a guaranteed signup voucher. The event rules, gift terms and billing guide are at https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a, https://opencsg.com/policy#benefits and https://opencsg.com/docs/en/billing/.",
-      "reopen_if": "Official terms document an obtainable signup model voucher, including identity and payment requirements, eligible API usage and expiry.",
+      "checked_on": "2026-12-26",
+      "reason": "The Yancheng hackathon ranks voucher applicants by when they complete account verification, project account binding and proposal submission. The issuer determines the amount and expiry. A valid model voucher can cover eligible API calls even at a low balance. Ordinary signup does not guarantee one. See the event rules at https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a, the benefits policy at https://opencsg.com/policy#benefits and the billing guide at https://opencsg.com/docs/en/billing/.",
+      "reopen_if": "Current terms establish who can obtain a model voucher through signup or an open event, its value, eligible API calls, expiry, and any identity checks or payment requirements.",
       "current": true
     },
     {
