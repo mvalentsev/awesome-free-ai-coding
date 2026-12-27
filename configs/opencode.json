@@ -931,8 +931,8 @@
         "baseURL": "https://blockrun.ai/api/v1"
       },
       "models": {
-        "poolside/laguna-xs-2.1": {
-          "name": "poolside/laguna-xs-2.1"
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+          "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
         }
       }
     },
@@ -1884,6 +1884,19 @@
         },
         "Qwen/Qwen2.5-7B-Instruct": {
           "name": "Qwen/Qwen2.5-7B-Instruct"
+        }
+      }
+    },
+    "reflection": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Reflection API",
+      "options": {
+        "baseURL": "https://api.reflection.ai/openai/v1",
+        "apiKey": "{env:REFLECTION_API_KEY}"
+      },
+      "models": {
+        "Beam-1.0-501B-A23B": {
+          "name": "Beam-1.0-501B-A23B"
         }
       }
     },

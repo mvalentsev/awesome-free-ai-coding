@@ -3983,19 +3983,6 @@ watched:
       The operator documents a callable free model, a free quota or a
       no-card trial grant and confirms which requests it covers.
 
-  - domains: [reflection.ai]
-    name: Reflection API
-    checked_on: '2026-12-27'
-    reason: >-
-      https://reflection.ai/blog/beam-is-available advertises a free start
-      on the public beta. https://developers.reflection.ai/authentication
-      requires some organizations to verify a card before using API keys.
-      Neither page identifies who gets included Beam requests or whether
-      the allowance renews. Partner gateways have separate terms.
-    reopen_if: >-
-      Reflection documents a recurring free allowance and its activation
-      conditions, or a trial with API access without a card.
-
   - domains: [heabsy.com]
     name: Heabsy (direct API)
     checked_on: '2026-12-27'

@@ -39,7 +39,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 - Base URL: `https://blockrun.ai/api/v1`
 - Key: none — the lane is anonymous
-- Callable ids: `poolside/laguna-xs-2.1`
+- Callable ids: `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`
 - Note: BlockRun can switch models during a task. Check `model` in each response.
 
 Try it from your terminal — the lane takes no key:
@@ -47,7 +47,7 @@ Try it from your terminal — the lane takes no key:
 ```sh
 curl -s https://blockrun.ai/api/v1/chat/completions \
   -H 'Content-Type: application/json' \
-  -d '{"model":"poolside/laguna-xs-2.1","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+  -d '{"model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
 ```
 
 ## Evidence

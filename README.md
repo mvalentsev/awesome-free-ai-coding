@@ -3,7 +3,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/hero-narrow.svg">
-  <img alt="awesome-free-ai-coding — 135 live offers, 130 need no card, 148 free models, 92 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
+  <img alt="awesome-free-ai-coding — 136 live offers, 130 need no card, 148 free models, 93 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
 </picture>
 
 [![pipeline](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml/badge.svg)](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml)
@@ -16,7 +16,7 @@
 
 > Verified dates cover the offer. A listed model can still fail in your client. Live probes check every row against the vendor's API or pricing page twice a week. Ended offers move to the [Archive](#-archive); verified dates link to the evidence.
 
-🆕 **New this week:** [YingSuan AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/yingsuan/) · [Vortex by Mergestorm](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vortex/) · [Arka API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/arka/) · [Omi CLI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/omi-cli/) · [SuperToken](https://mvalentsev.github.io/awesome-free-ai-coding/providers/supertoken/) · [InferAll](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferall/) · [NexRoute](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nexroute/) · [OakLM](https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/) · [dl.new](https://mvalentsev.github.io/awesome-free-ai-coding/providers/dl-new/) · [FreeAI.com](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeai/)
+🆕 **New this week:** [Reflection API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/reflection/) · [YingSuan AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/yingsuan/) · [Vortex by Mergestorm](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vortex/) · [Arka API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/arka/) · [Omi CLI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/omi-cli/) · [SuperToken](https://mvalentsev.github.io/awesome-free-ai-coding/providers/supertoken/) · [InferAll](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferall/) · [NexRoute](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nexroute/) · [OakLM](https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/) · [dl.new](https://mvalentsev.github.io/awesome-free-ai-coding/providers/dl-new/) · [FreeAI.com](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeai/)
 
 ## 🚀 Start here
 
@@ -62,7 +62,7 @@
 - **No account at all** — [Kilo Code](https://kilo.ai) · [VLM Run Gateway](https://vlm.run) · [BlockRun (free models)](https://blockrun.ai/free)
 - **A trial that asks for no card** — [Gemini Enterprise Agent Platform express mode (formerly Vertex AI)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview) · [Inferbase](https://inferbase.ai) · [Regolo AI](https://regolo.ai/pricing/)
 - **Claude Code on a free lane** — [OpenRouter (free models)](https://openrouter.ai) · [Requesty](https://www.requesty.ai) · [AIHubMix (free models)](https://aihubmix.com)
-- **Codex CLI on a free lane** — [OpenRouter (free models)](https://openrouter.ai) `codex -p openrouter-free` · [Kilo Code](https://kilo.ai) `codex -p kilo-code` · [AIHubMix (free models)](https://aihubmix.com) `codex -p aihubmix` · [LiteLLM profile](configs/codex/litellm.config.toml) The default sends your code to BlockRun (free models) via blockrun/poolside/laguna-xs-2.1. BlockRun can switch models during a task. Check `model` in each response. What you send may be used to train or improve models. `codex -p litellm`
+- **Codex CLI on a free lane** — [OpenRouter (free models)](https://openrouter.ai) `codex -p openrouter-free` · [Kilo Code](https://kilo.ai) `codex -p kilo-code` · [AIHubMix (free models)](https://aihubmix.com) `codex -p aihubmix` · [LiteLLM profile](configs/codex/litellm.config.toml) The default sends your code to BlockRun (free models) via blockrun/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning. BlockRun can switch models during a task. Check `model` in each response. What you send may be used to train or improve models. `codex -p litellm`
 
 
 <sub>Picks follow the [list order](CONTRIBUTING.md#how-rows-are-ordered). Claude Code routes have [`shell functions`](configs/claude-code.sh). Direct Codex routes have [`profiles`](configs/codex/); probes recheck keyless requests or the vendor's setup instructions.</sub>
@@ -80,7 +80,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 ## 📋 The list
 
-<sub>**💳** — card required: 5 of 135 · **👁** — what you send may be used to train models · **🧪** — provisional for two weeks of probes · **verified** — latest probe date; opens limits, evidence and history</sub>
+<sub>**💳** — card required: 6 of 136 · **👁** — what you send may be used to train models · **🧪** — provisional for two weeks of probes · **verified** — latest probe date; opens limits, evidence and history</sub>
 
 ### 🤖 Coding agents & CLIs
 <sub>**36** live · not one of them asks for a card · sorted by how much work you can get done for free</sub>
@@ -123,7 +123,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[CodeAnt AI](https://codeant.ai)** — CodeAnt Free includes AI pull-request reviews for existing repositories and access through the CLI and IDE, without a card.<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codeant/)</sub>
 
 ### 🔌 LLM APIs with free tier
-<sub>**39** live · **36** of them ask for no card · sorted by how much work you can get done for free</sub>
+<sub>**40** live · **36** of them ask for no card · sorted by how much work you can get done for free</sub>
 
 - **[Google AI Studio (Gemini API)](https://aistudio.google.com)** 👁 — Free tier on the Gemini API, priced model by model rather than as one account quota<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/google-ai-studio/) · [🔑 key](https://aistudio.google.com/apikey) · `gemini-2.5-flash-lite` · [`gemini-3-flash`][] · [`gemini-3.1-flash-lite`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.1-flash-lite/) · [`gemini-3.5-flash-lite`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.5-flash-lite/) · [`gemini-3.6-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.6-flash/) · [`gemini-3.8-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.8-flash/) · [+2 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/google-ai-studio/)</sub>
 - **[Groq](https://groq.com)** — Fast inference against a free plan Groq publishes as a per-model rate table<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/groq-free/) · [🔑 key](https://console.groq.com/keys) · [`gpt-oss-20b`][] · [`gpt-oss-120b`][] · [`qwen3.8-27b`][]</sub>
@@ -162,6 +162,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[SenseNova (SenseTime 商汤)](https://www.sensenova.cn)** — SenseTime's SenseNova API, with a $0 Free plan during public beta; registration and identity verification required<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/sensenova/) · [🔑 key](https://platform.sensenova.cn) · `sensenova-6.8-flash-lite`</sub>
 - **[Tencent Cloud TokenHub](https://cloud.tencent.com/document/product/1823)** — Tencent Cloud's model platform, with a one-time grant of a million tokens on each of its language models, valid a year and no card, on an account that has passed Tencent Cloud real-name verification<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tencent-tokenhub/) · [🔑 key](https://console.cloud.tencent.com/tokenhub/apikey)</sub>
 - **[SiliconFlow (China)](https://siliconflow.cn)** — Zero-priced small chat models on SiliconFlow China, after real-name verification with accepted mainland, Hong Kong, Macau or Taiwan documents<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/siliconflow-cn/) · [🔑 key](https://cloud.siliconflow.cn/account/ak) · `deepseek-r1-0528-qwen3-8b` · `glm-4-9b-0414` · `glm-z1-9b-0414` · `qwen2.5-7b` · [`qwen3-8b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3-8b/) · [`qwen3.5-4b`][] · [+1 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/siliconflow-cn/)</sub>
+- **[Reflection API](https://reflection.ai/legal/beta-pricing-information)** 💳 👁 🧪 — Beam on the free public beta. Some organizations must verify a card before using API keys<br><sub>[verified 2026-12-27](https://mvalentsev.github.io/awesome-free-ai-coding/providers/reflection/) · [🔑 key](https://platform.reflection.ai/)</sub>
 - **[iFlytek Spark Lite (讯飞星火)](https://xinghuo.xfyun.cn/sparkapi)** — Free Spark Lite HTTP API<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/iflytek-spark/) · [🔑 key](https://console.xfyun.cn/)</sub>
 - **[Together AI (free model)](https://www.together.ai/models/prism-ml-ternary-bonsai-27b)** (requires $15 top-up) — Zero-priced serverless chat after activation<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/together-ai/) · [🔑 key](https://api.together.ai/settings/api-keys) · `ternary-bonsai-27b` (requires $15 top-up)</sub>
 
@@ -241,11 +242,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2026-12-27` | ➕ Added **[Reflection API](https://reflection.ai/legal/beta-pricing-information)** | <sub>Beam on the free public beta. Some organizations must verify a card before using API keys</sub> |
 | `2026-12-27` | 📦 Archived **[cheapllm.shop](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/)** | <sub>delisted on 2026-12-27: Qwen and DeepSeek both require prepaid credit, even with an existing key. Creating a key is still free</sub> |
 | `2026-12-27` | ➕ Added **[YingSuan AI](https://yingsuan.top)** | <sub>OpenAI-compatible gateway with a shared trial for GLM and Qwen. Request a key by email without a card</sub> |
 | `2026-12-26` | ➕ Added **[Vortex by Mergestorm](https://mergestorm.ai/ai-code-review)** | <sub>AI reviews of GitHub pull requests with inline comments and checks. Free accounts get separate monthly credits for public and private reviews.</sub> |
 | `2026-12-26` | ➕ Added **[Arka API](https://arka.builditomi.com)** | <sub>One-time token grant for the BuildItOmi API and playground. No top-up required.</sub> |
-| `2026-12-26` | 🔄 Free models changed **[BeatAPI (free models)](https://beatapi.io)** | <sub>dropped hy4-flash</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 
@@ -297,16 +298,16 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 </details>
 
-**🔭 Checked and not listed** — 276 services, with dated reasons and conditions for reconsideration: [the whole list of them](https://mvalentsev.github.io/awesome-free-ai-coding/providers/checked/). These reversible verdicts expire after 90 days. Domains rejected for cause are separate: [`blocklist.yaml`](blocklist.yaml).
+**🔭 Checked and not listed** — 275 services, with dated reasons and conditions for reconsideration: [the whole list of them](https://mvalentsev.github.io/awesome-free-ai-coding/providers/checked/). These reversible verdicts expire after 90 days. Domains rejected for cause are separate: [`blocklist.yaml`](blocklist.yaml).
 
 ## 🔧 Plug it into your agent
 
-**[Connection table](configs/README.md)** — base URLs, keys and client notes for 92 live OpenAI-compatible APIs, plus available Claude Code routes and direct Codex profiles. [Copy buttons on the website](https://mvalentsev.github.io/awesome-free-ai-coding/#connections). These configs are regenerated on every update:
+**[Connection table](configs/README.md)** — base URLs, keys and client notes for 93 live OpenAI-compatible APIs, plus available Claude Code routes and direct Codex profiles. [Copy buttons on the website](https://mvalentsev.github.io/awesome-free-ai-coding/#connections). These configs are regenerated on every update:
 
 - [`configs/opencode.json`](configs/opencode.json) — [opencode](https://opencode.ai) providers: keys via `{env:...}`, no key needed on anonymous routes
 - [`configs/litellm.yaml`](configs/litellm.yaml) — [LiteLLM](https://docs.litellm.ai): install with `python -m pip install 'litellm[proxy]>=1.98' 'a2a-sdk>=1.1.0,<2'` in a virtual environment. `env -u OPENAI_API_KEY LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY=true litellm --config configs/litellm.yaml --host 127.0.0.1` serves the listed models locally; `free/nokey` can send code to any provider in the selected group. Choose a named model to pin the provider. Set each lane's own key: otherwise LiteLLM forwards `OPENAI_API_KEY`
 - [`configs/claude-code.sh`](configs/claude-code.sh) — `source` it for [Claude Code](https://code.claude.com/docs) functions with the listed keys and models
-- [`configs/codex/litellm.config.toml`](configs/codex/litellm.config.toml) — The default sends your code to BlockRun (free models) via blockrun/poolside/laguna-xs-2.1. BlockRun can switch models during a task. Check `model` in each response. What you send may be used to train or improve models. Copy to `~/.codex/`; run `codex -p litellm`. [Codex CLI](https://developers.openai.com/codex) uses Responses; LiteLLM translates to chat completions (Codex CLI 0.134, LiteLLM 1.98 or later)
+- [`configs/codex/litellm.config.toml`](configs/codex/litellm.config.toml) — The default sends your code to BlockRun (free models) via blockrun/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning. BlockRun can switch models during a task. Check `model` in each response. What you send may be used to train or improve models. Copy to `~/.codex/`; run `codex -p litellm`. [Codex CLI](https://developers.openai.com/codex) uses Responses; LiteLLM translates to chat completions (Codex CLI 0.134, LiteLLM 1.98 or later)
 - [`configs/free-llm.env.example`](configs/free-llm.env.example) — Commented env exports for any OpenAI-compatible tool
 - [`llms.txt`](llms.txt) · [`index.json`](index.json) · [feed](https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml) — Text for agents, the JSON registry and the Atom changelog
 - [`browse.html`](https://mvalentsev.github.io/awesome-free-ai-coding/browse.html) · [provider pages](https://mvalentsev.github.io/awesome-free-ai-coding/providers/) — Filterable list, full offers, connections, evidence and history

@@ -12244,11 +12244,11 @@ entries:
     auth: none
     openai_compatible: true
     model_ids:
-    - &blockrun-model-1 poolside/laguna-xs-2.1
+    - &blockrun-model-1 nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
     ignored_ids:
+    - poolside/laguna-xs-2.1
     - nvidia/nemotron-3.5-bolt
     - nvidia/muse-glimmer-30b
-    - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
     - nvidia/nemotron-3-super-120b
     - nvidia/nemotron-3.5-lightning
     - nvidia/nemotron-3-ultra-550b
@@ -14279,3 +14279,80 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 90
+- id: reflection
+  name: Reflection API
+  category: api-free-tier
+  url: &reflection-evidence-9 https://reflection.ai/legal/beta-pricing-information
+  source_urls:
+  - https://developers.reflection.ai/authentication.md
+  - &reflection-source-2 https://developers.reflection.ai/models.md
+  - &reflection-source-3 https://developers.reflection.ai/rate-limits.md
+  - &reflection-source-4 https://reflection.ai/legal/commercial-terms-of-service
+  - https://developers.reflection.ai/coding-agents-quickstart.md
+  - https://developers.reflection.ai/openai-compatibility.md
+  - https://reflection.ai/how-we-keep-our-api-safe
+  - https://reflection.ai/blog/beam-is-available
+  card_required: true
+  offering: Beam on the free public beta. Some organizations must verify a card before
+    using API keys
+  limits: Check your dashboard for remaining input and output tokens and the next
+    reset. The pricing page and API guide disagree on when the allowance renews and
+    who shares it. Unused tokens expire at reset. Check that your project has beta
+    access before using a paid plan. The commercial terms allow training on free requests.
+  quotas:
+  - unit: tokens
+    period: day
+    scope: account
+    state: disputed
+    label: Beta pricing
+    reset: 12:00 AM Pacific Time
+    quote: Allocations reset once per day at [12:00 AM Pacific Time]
+    reviewed_on: '2026-12-27'
+  - unit: tokens
+    period: day
+    scope: organization
+    state: disputed
+    label: API guide
+    reset: 00:00 UTC
+    source: *reflection-source-3
+    quote: Daily limits and daily allowances renew at 00:00 UTC
+    reviewed_on: '2026-12-27'
+  free_part: models
+  models: []
+  api:
+    base_url: https://api.reflection.ai/openai/v1
+    key_url: https://platform.reflection.ai/
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - &reflection-model-1 Beam-1.0-501B-A23B
+    model_bindings:
+      *reflection-model-1:
+        family: beam-1.0
+        source: *reflection-source-2
+        quote: Beam-1.0-501B-A23B
+    note: Use a project key. Check that the model appears in your plan before sending
+      code. Follow the coding agent guide for clients that enable hosted web search.
+  data_use:
+    trains: 'yes'
+    quote: including to train, fine-tune, evaluate, and modify the Reflection Models
+    url: *reflection-source-4
+  border:
+    left_out: []
+    'on': '2026-12-27'
+    source: *reflection-source-4
+  probe:
+    type: page-keywords
+    endpoint: *reflection-evidence-9
+    keywords:
+    - During the beta, access is free but subject to daily usage limits
+    - Limits apply per account
+    free_marker: ''
+    require_zero_price: false
+    machinery_keywords: []
+    model_name_source: *reflection-source-2
+  first_seen: '2026-12-27'
+  last_verified: '2026-12-27'
+  probe_failures: 0
+  provisional: true
+  rank: 104

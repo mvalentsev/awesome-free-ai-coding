@@ -1225,9 +1225,9 @@ model_list:
     api_base: https://api.opper.ai/v3/compat
     api_key: os.environ/OPPER_API_KEY
     use_chat_completions_api: true
-- model_name: blockrun/poolside/laguna-xs-2.1
+- model_name: blockrun/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
   litellm_params:
-    model: openai/poolside/laguna-xs-2.1
+    model: openai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
     api_base: https://blockrun.ai/api/v1
     api_key: none
     use_chat_completions_api: true
@@ -2117,6 +2117,12 @@ model_list:
     api_base: https://api.siliconflow.cn/v1
     api_key: os.environ/SILICONFLOW_CN_API_KEY
     use_chat_completions_api: true
+- model_name: reflection/Beam-1.0-501B-A23B
+  litellm_params:
+    model: openai/Beam-1.0-501B-A23B
+    api_base: https://api.reflection.ai/openai/v1
+    api_key: os.environ/REFLECTION_API_KEY
+    use_chat_completions_api: true
 - model_name: arka/arka-1.2-max
   litellm_params:
     model: openai/arka-1.2-max
@@ -2260,7 +2266,7 @@ model_list:
     source: https://docs.together.ai/docs/billing-credits
 - model_name: free/nokey
   litellm_params:
-    model: openai/poolside/laguna-xs-2.1
+    model: openai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
     api_base: https://blockrun.ai/api/v1
     api_key: none
     use_chat_completions_api: true

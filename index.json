@@ -198,7 +198,8 @@
       "Arka API",
       "Omi CLI",
       "Vortex by Mergestorm",
-      "YingSuan AI"
+      "YingSuan AI",
+      "Reflection API"
     ],
     "sections": [
       {
@@ -20559,12 +20560,12 @@
         "auth": "none",
         "openai_compatible": true,
         "model_ids": [
-          "poolside/laguna-xs-2.1"
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
         ],
         "ignored_ids": [
+          "poolside/laguna-xs-2.1",
           "nvidia/nemotron-3.5-bolt",
           "nvidia/muse-glimmer-30b",
-          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
           "nvidia/nemotron-3-super-120b",
           "nvidia/nemotron-3.5-lightning",
           "nvidia/nemotron-3-ultra-550b",
@@ -20574,7 +20575,7 @@
           "thinkingmachines/inkling-2-small"
         ],
         "no_family_ids": [
-          "poolside/laguna-xs-2.1"
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
         ],
         "note": "BlockRun can switch models during a task. Check `model` in each response."
       },
@@ -20610,7 +20611,7 @@
         "name": "BlockRun (free models)",
         "models": [],
         "ids": [
-          "poolside/laguna-xs-2.1"
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
         ],
         "what": "Keyless OpenAI-compatible chat and tools",
         "limits": "10 requests/minute; 100 requests/hour per IP\n\nBoth IP limits apply across all free models. HTTP 429 can mean an IP limit or exhausted capacity. Follow `Retry-After`. On a rerouted request, compare `X-Original-Model` with `X-Served-Model` or `X-Fallback-Model`. Paid models use a separate x402 payment flow.",
@@ -23801,6 +23802,119 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/yingsuan/"
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection API",
+      "category": "api-free-tier",
+      "url": "https://reflection.ai/legal/beta-pricing-information",
+      "source_urls": [
+        "https://developers.reflection.ai/authentication.md",
+        "https://developers.reflection.ai/models.md",
+        "https://developers.reflection.ai/rate-limits.md",
+        "https://reflection.ai/legal/commercial-terms-of-service",
+        "https://developers.reflection.ai/coding-agents-quickstart.md",
+        "https://developers.reflection.ai/openai-compatibility.md",
+        "https://reflection.ai/how-we-keep-our-api-safe",
+        "https://reflection.ai/blog/beam-is-available"
+      ],
+      "card_required": true,
+      "offering": "Beam on the free public beta. Some organizations must verify a card before using API keys",
+      "limits": "Beta pricing: Daily tokens per account (published sources disagree). 12:00 AM Pacific Time\n\nAPI guide: Daily tokens per organization (published sources disagree). 00:00 UTC\n\nCheck your dashboard for remaining input and output tokens and the next reset. The pricing page and API guide disagree on when the allowance renews and who shares it. Unused tokens expire at reset. Check that your project has beta access before using a paid plan. The commercial terms allow training on free requests.",
+      "quotas": [
+        {
+          "unit": "tokens",
+          "period": "day",
+          "scope": "account",
+          "state": "disputed",
+          "label": "Beta pricing",
+          "reset": "12:00 AM Pacific Time",
+          "source": "https://reflection.ai/legal/beta-pricing-information",
+          "quote": "Allocations reset once per day at [12:00 AM Pacific Time]",
+          "reviewed_on": "2026-12-27",
+          "amount": null
+        },
+        {
+          "unit": "tokens",
+          "period": "day",
+          "scope": "organization",
+          "state": "disputed",
+          "label": "API guide",
+          "reset": "00:00 UTC",
+          "source": "https://developers.reflection.ai/rate-limits.md",
+          "quote": "Daily limits and daily allowances renew at 00:00 UTC",
+          "reviewed_on": "2026-12-27",
+          "amount": null
+        }
+      ],
+      "free_part": "models",
+      "models": [],
+      "api": {
+        "base_url": "https://api.reflection.ai/openai/v1",
+        "key_url": "https://platform.reflection.ai/",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "Beam-1.0-501B-A23B"
+        ],
+        "model_bindings": {
+          "Beam-1.0-501B-A23B": {
+            "family": "beam-1.0",
+            "source": "https://developers.reflection.ai/models.md",
+            "quote": "Beam-1.0-501B-A23B"
+          }
+        },
+        "note": "Use a project key. Check that the model appears in your plan before sending code. Follow the coding agent guide for clients that enable hosted web search."
+      },
+      "data_use": {
+        "trains": "yes",
+        "quote": "including to train, fine-tune, evaluate, and modify the Reflection Models",
+        "url": "https://reflection.ai/legal/commercial-terms-of-service"
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-27",
+        "source": "https://reflection.ai/legal/commercial-terms-of-service",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://reflection.ai/legal/beta-pricing-information",
+        "keywords": [
+          "During the beta, access is free but subject to daily usage limits",
+          "Limits apply per account"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": [],
+        "model_name_source": "https://developers.reflection.ai/models.md"
+      },
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 104,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "Reflection API",
+        "models": [],
+        "ids": [
+          "Beam-1.0-501B-A23B"
+        ],
+        "what": "Beam on the free public beta. Some organizations must verify a card before using API keys",
+        "limits": "Beta pricing: Daily tokens per account (published sources disagree). 12:00 AM Pacific Time\n\nAPI guide: Daily tokens per organization (published sources disagree). 00:00 UTC\n\nCheck your dashboard for remaining input and output tokens and the next reset. The pricing page and API guide disagree on when the allowance renews and who shares it. Unused tokens expire at reset. Check that your project has beta access before using a paid plan. The commercial terms allow training on free requests.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "api-free-tier"
+        },
+        "flags": []
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/reflection/"
     }
   ],
   "countries": [
@@ -24885,6 +24999,7 @@
       "sensenova",
       "tencent-tokenhub",
       "siliconflow-cn",
+      "reflection",
       "arka",
       "abliterator-ai",
       "oaklm",
@@ -24970,6 +25085,7 @@
       "sensenova",
       "tencent-tokenhub",
       "siliconflow-cn",
+      "reflection",
       "arka",
       "abliterator-ai",
       "oaklm",
@@ -25084,6 +25200,7 @@
       "sensenova",
       "tencent-tokenhub",
       "siliconflow-cn",
+      "reflection",
       "arka",
       "abliterator-ai",
       "oaklm",
@@ -29201,16 +29318,6 @@
       "checked_on": "2026-12-27",
       "reason": "Creating an API key is free. The operator now charges prepaid credit for Qwen as well as DeepSeek, including calls from existing clients. The pricing page and terms agree. The catalog still lists the same Qwen ID with positive input and output prices. See https://cheapllm.shop/docs and https://cheapllm.shop/pricing.",
       "reopen_if": "The operator documents a callable free model, a free quota or a no-card trial grant and confirms which requests it covers.",
-      "current": true
-    },
-    {
-      "domains": [
-        "reflection.ai"
-      ],
-      "name": "Reflection API",
-      "checked_on": "2026-12-27",
-      "reason": "https://reflection.ai/blog/beam-is-available advertises a free start on the public beta. https://developers.reflection.ai/authentication requires some organizations to verify a card before using API keys. Neither page identifies who gets included Beam requests or whether the allowance renews. Partner gateways have separate terms.",
-      "reopen_if": "Reflection documents a recurring free allowance and its activation conditions, or a trial with API access without a card.",
       "current": true
     },
     {

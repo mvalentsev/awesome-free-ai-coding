@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-27T12:49:54Z</updated>
+  <updated>2026-12-27T17:59:44Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/reflection/20261227T175944Z</id>
+    <title>Added: Reflection API</title>
+    <link rel="alternate" href="https://reflection.ai/legal/beta-pricing-information"/>
+    <updated>2026-12-27T17:59:44Z</updated>
+    <summary type="text">Beam on the free public beta. Some organizations must verify a card before using API keys</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/cheapllm-shop/20261227T124954Z</id>
     <title>Archived: cheapllm.shop</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://www.orcarouter.ai"/>
     <updated>2026-12-17T22:50:05Z</updated>
     <summary type="text">dropped deepseek-v4-flash, deepseek-v4.1-flash · free models: glm-5.3-flash</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/cheapllm-shop/20261217T221501Z</id>
-    <title>Free models changed: cheapllm.shop</title>
-    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/"/>
-    <updated>2026-12-17T22:15:01Z</updated>
-    <summary type="text">dropped deepseek-v4.1-flash-1017</summary>
   </entry>
 </feed>
