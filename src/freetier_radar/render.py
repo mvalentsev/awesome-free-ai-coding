@@ -2112,7 +2112,8 @@ def _proxy_default(entries: list[Entry], today: date) -> tuple[str | None, str]:
         return None, "No eligible default. Select a named deployment with -m after checking its terms."
     e, mid = choice
     model = f"{e.id}/{mid}"
-    return model, f"The default sends your code to {e.name} via {model}. {_data_use(e)}"
+    about = f"The default sends your code to {e.name} via {model}."
+    return model, " ".join(filter(None, (about, e.api.note, _data_use(e))))
 
 
 def build_codex_litellm_profile(entries: list[Entry], today: date) -> str:

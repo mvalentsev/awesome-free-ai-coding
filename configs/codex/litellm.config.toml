@@ -1,7 +1,8 @@
 # Codex CLI on the free lanes of litellm.yaml — generated from registry.yaml,
 # do not edit by hand.
 # The default sends your code to BlockRun (free models) via
-# blockrun/poolside/laguna-xs-2.1. What you send may be used to train or
+# blockrun/poolside/laguna-xs-2.1. BlockRun can switch models during a task.
+# Check `model` in each response. What you send may be used to train or
 # improve models.
 # Codex speaks only the OpenAI Responses API, and the LiteLLM proxy answers it
 # for every lane in litellm.yaml by calling the lane's chat completions. Needs

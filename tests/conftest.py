@@ -48,3 +48,39 @@ def render_source(tmp_path):
              api={'base_url': f'https://{name}.example/v1', 'model_ids': ['alpha']})
         for name in ('a', 'b')])
     return source
+
+
+@pytest.fixture
+def opencode_peer(monkeypatch, request):
+    """A committed keyless configuration and a tool request from the fake CLI."""
+    import json
+    import httpx
+    from freetier_radar import review
+
+    entry = {'id': 'vendor', 'name': 'Vendor', 'category': 'api-free-tier',
+             'url': 'https://vendor.example', 'offering': 'Public chat lane',
+             'free_part': 'models', 'models': [{'family': 'alpha'}],
+             'api': {'base_url': 'https://vendor.example/v1', 'auth': 'none',
+                     'openai_compatible': True, 'model_ids': ['alpha']},
+             'probe': {'type': 'api-models', 'endpoint': 'https://vendor.example/v1/models'},
+             'first_seen': '2026-09-01', 'last_verified': '2026-10-13'}
+    registry = json.dumps({'entries': [entry]}).encode()
+    monkeypatch.setattr(review, 'scoped', lambda bundle: {'sha': 'a' * 40})
+    endpoint = entry['api']['base_url']
+    config = json.dumps({'provider': {'vendor': {'options': {'baseURL': endpoint}, 'models': {'alpha': {}}}}}).encode()
+    monkeypatch.setattr(review, 'blob', lambda repo, sha, path:
+                        registry if path == 'registry.yaml' else config)
+
+    def post(client, url, **kwargs):
+        assert url == endpoint + '/chat/completions'
+        return httpx.Response(200, json={'model': getattr(request, 'param', 'alpha')})
+
+    monkeypatch.setattr(httpx.Client, 'post', post)
+    return """
+import os, urllib.request
+config = json.loads(Path(os.environ['OPENCODE_CONFIG']).read_text())
+endpoint = config['provider']['vendor']['options']['baseURL']
+assert endpoint.startswith('http://127.0.0.1:')
+with urllib.request.urlopen(endpoint + '/chat/completions', b'{"model":"alpha","tools":[{}]}') as r:
+    assert r.status == 200
+"""

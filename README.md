@@ -62,7 +62,7 @@
 - **No account at all** — [Kilo Code](https://kilo.ai) · [VLM Run Gateway](https://vlm.run) · [BlockRun (free models)](https://blockrun.ai/free)
 - **A trial that asks for no card** — [Gemini Enterprise Agent Platform express mode (formerly Vertex AI)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview) · [Inferbase](https://inferbase.ai) · [Regolo AI](https://regolo.ai/pricing/)
 - **Claude Code on a free lane** — [OpenRouter (free models)](https://openrouter.ai) · [Requesty](https://www.requesty.ai) · [AIHubMix (free models)](https://aihubmix.com)
-- **Codex CLI on a free lane** — [OpenRouter (free models)](https://openrouter.ai) `codex -p openrouter-free` · [Kilo Code](https://kilo.ai) `codex -p kilo-code` · [AIHubMix (free models)](https://aihubmix.com) `codex -p aihubmix` · [LiteLLM profile](configs/codex/litellm.config.toml) The default sends your code to BlockRun (free models) via blockrun/poolside/laguna-xs-2.1. What you send may be used to train or improve models. `codex -p litellm`
+- **Codex CLI on a free lane** — [OpenRouter (free models)](https://openrouter.ai) `codex -p openrouter-free` · [Kilo Code](https://kilo.ai) `codex -p kilo-code` · [AIHubMix (free models)](https://aihubmix.com) `codex -p aihubmix` · [LiteLLM profile](configs/codex/litellm.config.toml) The default sends your code to BlockRun (free models) via blockrun/poolside/laguna-xs-2.1. BlockRun can switch models during a task. Check `model` in each response. What you send may be used to train or improve models. `codex -p litellm`
 
 
 <sub>Picks follow the [list order](CONTRIBUTING.md#how-rows-are-ordered). Claude Code routes have [`shell functions`](configs/claude-code.sh). Direct Codex routes have [`profiles`](configs/codex/); probes recheck keyless requests or the vendor's setup instructions.</sub>
@@ -297,7 +297,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 </details>
 
-**🔭 Checked and not listed** — 273 services, with dated reasons and conditions for reconsideration: [the whole list of them](https://mvalentsev.github.io/awesome-free-ai-coding/providers/checked/). These reversible verdicts expire after 90 days. Domains rejected for cause are separate: [`blocklist.yaml`](blocklist.yaml).
+**🔭 Checked and not listed** — 276 services, with dated reasons and conditions for reconsideration: [the whole list of them](https://mvalentsev.github.io/awesome-free-ai-coding/providers/checked/). These reversible verdicts expire after 90 days. Domains rejected for cause are separate: [`blocklist.yaml`](blocklist.yaml).
 
 ## 🔧 Plug it into your agent
 
@@ -306,7 +306,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - [`configs/opencode.json`](configs/opencode.json) — [opencode](https://opencode.ai) providers: keys via `{env:...}`, no key needed on anonymous routes
 - [`configs/litellm.yaml`](configs/litellm.yaml) — [LiteLLM](https://docs.litellm.ai): install with `python -m pip install 'litellm[proxy]>=1.98' 'a2a-sdk>=1.1.0,<2'` in a virtual environment. `env -u OPENAI_API_KEY LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY=true litellm --config configs/litellm.yaml --host 127.0.0.1` serves the listed models locally; `free/nokey` can send code to any provider in the selected group. Choose a named model to pin the provider. Set each lane's own key: otherwise LiteLLM forwards `OPENAI_API_KEY`
 - [`configs/claude-code.sh`](configs/claude-code.sh) — `source` it for [Claude Code](https://code.claude.com/docs) functions with the listed keys and models
-- [`configs/codex/litellm.config.toml`](configs/codex/litellm.config.toml) — The default sends your code to BlockRun (free models) via blockrun/poolside/laguna-xs-2.1. What you send may be used to train or improve models. Copy to `~/.codex/`; run `codex -p litellm`. [Codex CLI](https://developers.openai.com/codex) uses Responses; LiteLLM translates to chat completions (Codex CLI 0.134, LiteLLM 1.98 or later)
+- [`configs/codex/litellm.config.toml`](configs/codex/litellm.config.toml) — The default sends your code to BlockRun (free models) via blockrun/poolside/laguna-xs-2.1. BlockRun can switch models during a task. Check `model` in each response. What you send may be used to train or improve models. Copy to `~/.codex/`; run `codex -p litellm`. [Codex CLI](https://developers.openai.com/codex) uses Responses; LiteLLM translates to chat completions (Codex CLI 0.134, LiteLLM 1.98 or later)
 - [`configs/free-llm.env.example`](configs/free-llm.env.example) — Commented env exports for any OpenAI-compatible tool
 - [`llms.txt`](llms.txt) · [`index.json`](index.json) · [feed](https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml) — Text for agents, the JSON registry and the Atom changelog
 - [`browse.html`](https://mvalentsev.github.io/awesome-free-ai-coding/browse.html) · [provider pages](https://mvalentsev.github.io/awesome-free-ai-coding/providers/) — Filterable list, full offers, connections, evidence and history

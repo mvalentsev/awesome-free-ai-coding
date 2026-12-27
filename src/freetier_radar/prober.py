@@ -7,7 +7,7 @@ import json
 import re
 import uuid
 from collections import Counter
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Iterable, Iterator
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from enum import Enum
@@ -586,11 +586,10 @@ def codex_probe_body(model: str, *, legacy_instructions: bool = False) -> dict:
     return body
 
 
-def _codex_events(text: str) -> list[dict]:
-    """Read typed JSON from complete SSE events, ignoring headers and prose."""
+def _sse_objects(text: str) -> Iterator[dict]:
+    """Read JSON objects from complete SSE events, ignoring headers and prose."""
     # WHATWG HTML, Interpreting an event stream (checked 2026-12-26):
     # join data fields and dispatch on a blank line. Discard a partial tail.
-    events = []
     frames = text.replace("\r\n", "\n").replace("\r", "\n").split("\n\n")
     for frame in frames[:-1]:
         data = "\n".join(line[5:] for line in frame.split("\n") if line.startswith("data:"))
@@ -600,9 +599,12 @@ def _codex_events(text: str) -> list[dict]:
             event = json.loads(data)
         except ValueError:
             continue
-        if isinstance(event, dict) and isinstance(event.get("type"), str):
-            events.append(event)
-    return events
+        if isinstance(event, dict):
+            yield event
+
+
+def _codex_events(text: str) -> list[dict]:
+    return [event for event in _sse_objects(text) if isinstance(event.get("type"), str)]
 
 
 def codex_completion(answer: httpx.Response | _CodexAnswer) -> dict | None:
@@ -869,6 +871,33 @@ def _same_model_version(left: str, right: str) -> bool:
     return left.replace(".", "") == right.replace(".", "") or "".join(a) == "".join(b)
 
 
+def _reported_models(asked: str, bodies: Iterable[dict], headers: httpx.Headers) -> list[str]:
+    """Unique model IDs in wire order, including a gateway's explicit substitution."""
+    names = dict.fromkeys(body["model"] for body in bodies
+                          if isinstance(body.get("model"), str) and body["model"].strip())
+    # BlockRun chat completions, Response headers, checked 2026-12-27.
+    # A configured fallback alone says nothing about which model answered.
+    if headers.get("x-original-model") == asked:
+        if served := headers.get("x-served-model"):
+            names[served] = None
+        if headers.get("x-fallback-used", "").lower() == "true" and (used := headers.get("x-fallback-model")):
+            names[used] = None
+    return list(names)
+
+
+def chat_response_models(asked: str, response: httpx.Response) -> list[str]:
+    """Collect the models in a Chat Completions response or all its streamed chunks."""
+    try:
+        body = response.json()
+    except ValueError:
+        return _reported_models(asked, _sse_objects(response.text), response.headers)
+    return _reported_models(asked, [body] if isinstance(body, dict) else [], response.headers)
+
+
+def is_router_id(model: str) -> bool:
+    return _model_key(model) in ROUTER_IDS
+
+
 def _answered_as(asked: str, completion: dict, headers: httpx.Headers) -> str | None:
     """The model a completion names where it is not the one asked, else None.
 
@@ -876,18 +905,11 @@ def _answered_as(asked: str, completion: dict, headers: httpx.Headers) -> str | 
     not contradict an explicit numeric generation. Different sizes or versions
     identify another model. A router id names none, and a completion that names
     none is taken at its word."""
-    want = _model_key(asked)
-    if want in ROUTER_IDS:
+    if is_router_id(asked):
         return None
-    names = [completion.get("model")]
-    # BlockRun chat completions, Response headers, checked 2026-12-26.
-    # A configured fallback alone says nothing about which model answered.
-    if headers.get("x-original-model") == asked:
-        names.append(headers.get("x-served-model"))
-        if headers.get("x-fallback-used", "").lower() == "true":
-            names.append(headers.get("x-fallback-model"))
-    for served in names:
-        if not isinstance(served, str) or not (got := _model_key(served)):
+    want = _model_key(asked)
+    for served in _reported_models(asked, [completion], headers):
+        if not (got := _model_key(served)):
             continue
         if want.startswith(got) or got.startswith(want):
             left, right = _model_versions(asked), _model_versions(served)

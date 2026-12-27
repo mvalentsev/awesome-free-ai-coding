@@ -1039,18 +1039,7 @@ def test_client_success_requires_the_fresh_answer_a_tool_and_no_error():
 
 @pytest.mark.parametrize('mode,auto', [('--standalone', True), ('--pure', True), ('--pure', False), (None, False)])
 @pytest.mark.parametrize('help_stream', ['stdout', 'stderr'])
-def test_live_client_uses_the_binarys_isolated_run_mode(tmp_path, monkeypatch, mode, auto, help_stream):
-    entry = {'id': 'vendor', 'name': 'Vendor', 'category': 'api-free-tier',
-             'url': 'https://vendor.example', 'offering': 'Public chat lane',
-             'free_part': 'models', 'models': [{'family': 'alpha'}],
-             'api': {'base_url': 'https://vendor.example/v1', 'auth': 'none',
-                     'openai_compatible': True, 'model_ids': ['alpha']},
-             'probe': {'type': 'api-models', 'endpoint': 'https://vendor.example/v1/models'},
-             'first_seen': '2026-09-01', 'last_verified': '2026-10-09'}
-    registry = json.dumps({'entries': [entry]}).encode()
-    monkeypatch.setattr(review, 'scoped', lambda bundle: {'sha': 'a' * 40})
-    monkeypatch.setattr(review, 'blob', lambda repo, sha, path:
-                        registry if path == 'registry.yaml' else b'{"provider":{}}')
+def test_live_client_uses_the_binarys_isolated_run_mode(tmp_path, opencode_peer, mode, auto, help_stream):
     binary = tmp_path / 'opencode'
     supported = [*([mode] if mode else []), *(['--auto'] if auto else [])]
     binary.write_text('''#!/usr/bin/env python3
@@ -1069,7 +1058,7 @@ if not all(flag in args for flag in supported):
     print('Isolation or noninteractive permission flag missing', file=sys.stderr)
     sys.exit(3)
 marker = Path('audit-marker.txt').read_text().strip()
-for event in [
+''' + opencode_peer + '''for event in [
     {'type':'tool_use','part':{'type':'tool','state':{'status':'completed','output':marker}}},
     {'type':'text','part':{'type':'text','text':marker}},
     {'type':'step_finish','part':{'type':'step-finish','reason':'stop'}}

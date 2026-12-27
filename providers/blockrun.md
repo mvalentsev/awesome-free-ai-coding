@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'BlockRun (free models) free tier: limits, free models, verified 2026-12-24'
-description: Keyless OpenAI-compatible chat and tools. Both IP limits apply across all free models. Even a full model ID can be routed to a different free model. Check the response’s `model` field before relying on the result. Paid models use a separate x402 payment flow.
+description: Keyless OpenAI-compatible chat and tools. Both IP limits apply across all free models. HTTP 429 can mean an IP limit or exhausted capacity. Follow `Retry-After`. On a rerouted request, compare `X-Original-Model` with `X-Served-Model` or `X-Fallback-Model`. Paid models use a separate x402 payment…
 permalink: /providers/blockrun/
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-27
 crumb: BlockRun (free models)
 ---
 
@@ -25,7 +25,7 @@ No free model family is currently listed here; callable ids, where the row has t
 
 10 requests/minute; 100 requests/hour per IP
 
-Both IP limits apply across all free models. Even a full model ID can be routed to a different free model. Check the response’s `model` field before relying on the result. Paid models use a separate x402 payment flow.
+Both IP limits apply across all free models. HTTP 429 can mean an IP limit or exhausted capacity. Follow `Retry-After`. On a rerouted request, compare `X-Original-Model` with `X-Served-Model` or `X-Fallback-Model`. Paid models use a separate x402 payment flow.
 
 ## Where it is offered
 
@@ -40,7 +40,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 - Base URL: `https://blockrun.ai/api/v1`
 - Key: none — the lane is anonymous
 - Callable ids: `poolside/laguna-xs-2.1`
-- Note: On a rerouted request, compare `X-Original-Model` with `X-Served-Model` or `X-Fallback-Model`. HTTP 429 can mean an IP limit or exhausted upstream capacity. Follow `Retry-After`.
+- Note: BlockRun can switch models during a task. Check `model` in each response.
 
 Try it from your terminal — the lane takes no key:
 

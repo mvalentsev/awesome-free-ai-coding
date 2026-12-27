@@ -68,8 +68,14 @@ def test_the_codex_profile_points_codex_at_the_proxy_with_the_settings_the_lanes
     """The LiteLLM profile points Codex at the proxy's local address with no key,
     since the proxy runs without a master key, and carries only the three settings
     that keep lanes from refusing the call (see render._codex_settings)."""
-    text, profile = _profile(_rendered(tmp_path, _strong_and_keyless()))
+    rows = _strong_and_keyless()
+    rows[1].api.note = "A different model may answer."
+    root = _rendered(tmp_path, rows)
+    text, profile = _profile(root)
     assert profile["model"] == "open/gpt-oss-20b"
+    readme = render.render_readme(root / "registry.yaml", Path("templates"), root / "README.md", TODAY)
+    for doc in (text, readme):
+        assert rows[1].api.note in " ".join(doc.replace("#", "").split())
     assert "Training policy not established." in " ".join(text.replace("#", "").split())
     provider = profile["model_providers"][profile["model_provider"]]
     assert set(provider) == {"name", "base_url", "wire_api"}

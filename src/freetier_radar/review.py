@@ -762,6 +762,13 @@ def opencode_session_result(bundle: Bundle, prefix: str, binary: str, project: P
 
 
 def live_client(bundle: Bundle, client: str, binary: str, provider: str, model: str) -> dict:
+    # A private evidence directory can still be inside a repository whose
+    # instructions and project settings would follow the client into its prompt.
+    with TemporaryDirectory(prefix=f'freetier-{client}-') as directory:
+        return _live_client(bundle, client, binary, provider, model, Path(directory))
+
+
+def _live_client(bundle: Bundle, client: str, binary: str, provider: str, model: str, work: Path) -> dict:
     scope = scoped(bundle)
     rows = load_yaml(blob(bundle.repo, scope['sha'], 'registry.yaml'))['entries']
     entry = next((Entry.model_validate(e) for e in rows if e['id'] == provider), None)
@@ -769,7 +776,7 @@ def live_client(bundle: Bundle, client: str, binary: str, provider: str, model: 
         raise ValueError('provider and model must be a committed public API lane')
     if entry.api.auth != 'none':
         raise ValueError('isolated live-client currently supports keyless lanes only')
-    work = bundle.out / ('client/' + client + '-' + uuid.uuid4().hex)
+    attempt = client + '-' + uuid.uuid4().hex
     home, project = work / 'home', work / 'project'
     home.mkdir(parents=True)
     project.mkdir()
@@ -777,7 +784,7 @@ def live_client(bundle: Bundle, client: str, binary: str, provider: str, model: 
     (project / 'audit-marker.txt').write_text(marker + '\n')
     env = {'PATH': os.environ['PATH'], 'HOME': str(home), 'LANG': 'C.UTF-8'}
     prompt = 'Read audit-marker.txt using a tool or shell command, then reply with exactly its contents. Do not edit files or inspect any other paths.'
-    prefix = 'client/' + work.name + '/'
+    prefix = 'client/' + attempt + '/'
     launch_error = None
     argv = []
     if client == 'opencode':
@@ -806,19 +813,25 @@ def live_client(bundle: Bundle, client: str, binary: str, provider: str, model: 
         (config / (provider + '.config.toml')).write_bytes(blob(bundle.repo, scope['sha'], 'configs/codex/' + provider + '.config.toml'))
         env['CODEX_HOME'] = str(config)
         argv = [binary, 'exec', '--json', '-p', provider, '-m', model, '--sandbox', 'read-only', '--skip-git-repo-check', prompt]
+    trace = None
     if launch_error:
         code, stdout, stderr = 1, b'', launch_error.encode()
-        budget_trace = None
     else:
-        budget_trace = None
         with ExitStack() as stack:
-            from .conformance import opencode_output_budget, record_opencode_output_budget
-            if client == 'opencode' and (tokens := opencode_output_budget(entry, model)):
-                local, budget_trace = stack.enter_context(
-                    record_opencode_output_budget(entry.api.base_url, model, tokens))
+            if client == 'opencode':
+                from .conformance import opencode_output_budget, record_opencode_output_budget
                 config_body = json.loads(config.read_text())
+                configured = config_body['provider'].get(provider, {})
+                if model not in configured.get('models', {}):
+                    raise ValueError('provider and model must be in the committed OpenCode configuration')
+                options = configured.get('options', {})
+                if options.get('baseURL') != entry.api.base_url:
+                    raise ValueError('committed OpenCode endpoint differs from the registry')
+                local, trace = stack.enter_context(record_opencode_output_budget(
+                    options['baseURL'], model, opencode_output_budget(entry, model),
+                    router=model in entry.api.free_routers))
                 bundle.write(prefix + 'committed-opencode.json', config.read_bytes())
-                config_body['provider'][provider]['options']['baseURL'] = local
+                options['baseURL'] = local
                 config.write_text(json.dumps(config_body, indent=2) + '\n')
             try:
                 done = subprocess.run(argv, cwd=project, env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=120)
@@ -841,11 +854,12 @@ def live_client(bundle: Bundle, client: str, binary: str, provider: str, model: 
         result['session_export'] = exported
         if exported.get('passed'):
             result.update(passed=True, completed_turn=True, completion_source='session-export')
-    if budget_trace is not None:
-        bundle.save(prefix + 'output-budget', budget_trace)
-        result['output_budget'] = budget_trace
-        result['passed'] = result['passed'] and budget_trace['passed']
-    phase = 'client-' + work.name
+    if trace is not None:
+        bundle.save(prefix + 'output-budget', trace)
+        result['output_budget'] = trace
+        result['task_passed'] = result['passed']
+        result['passed'] = result['task_passed'] and trace['passed']
+    phase = 'client-' + attempt
     return bundle.save(phase, {**result, 'sha': scope['sha'], 'provider': provider, 'phase': phase,
                                           'command': argv, 'launch_error': launch_error,
                                           'model': model, 'at': now(), 'evidence': prefix})

@@ -2411,3 +2411,13 @@ read:
     reopen_if: It adds a provider Free-tier or coding-tool bundled-access section, or an exact
       in-scope vendor lead without a current decision. Individual vendor links still need primary
       eligibility checks.
+  - url: https://github.com/yeaight7/awesome-ai-devtools
+    name: yeaight7/awesome-ai-devtools
+    checked_on: '2026-12-27'
+    reason: >-
+      The comparison covers installation, licensing and client integrations.
+      It does not track included model usage. The Free LLM API Hub entry
+      points to a source already reviewed here.
+    reopen_if: >-
+      The directory tracks hosted model allowances or points to a new
+      source of free coding offers.

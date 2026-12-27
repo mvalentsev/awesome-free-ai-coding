@@ -93,7 +93,7 @@ def test_output_budget_recorder_preserves_requests_and_honors_upstream_waits(sta
             if retry_after is not None:
                 self.send_header("Retry-After", retry_after)
             self.end_headers()
-            self.wfile.write(b'{"upstream":true}')
+            self.wfile.write(b'{"model":"alpha"}')
 
     body = b'{"model":"alpha","tools":[{}],"max_completion_tokens":8000}'
     with _serve(Upstream) as server:
@@ -102,7 +102,7 @@ def test_output_budget_recorder_preserves_requests_and_honors_upstream_waits(sta
             with httpx.Client(trust_env=False) as client:
                 response = client.post(base + "/chat/completions", content=body)
                 assert response.status_code == 200
-                assert response.json() == {"upstream": True}
+                assert response.json() == {"model": "alpha"}
                 assert response.headers.get("retry-after") == retry_after
                 response = client.post(base + "/chat/completions", content=body)
                 assert response.status_code == status
@@ -116,6 +116,44 @@ def test_output_budget_recorder_preserves_requests_and_honors_upstream_waits(sta
         assert all("authorization" not in record for record in result["records"])
 
 
+@pytest.mark.parametrize("requested,second,headers,router,valid", [
+    ("alpha", 'data: {"model":"alpha"}\n\ndata: {"model":"beta"}\n\n', {}, False, False),
+    ("alpha", '{"model":"alpha"}', {"X-Original-Model": "alpha", "X-Served-Model": "beta"}, False, False),
+    ("alpha", '{"model":"alpha"}', {"X-Original-Model": "alpha", "X-Fallback-Used": "true",
+                                    "X-Fallback-Model": "beta"}, False, False),
+    ("alpha", '{"choices":[]}', {}, False, False),
+    ("beta", '{"model":"beta"}', {}, False, False),
+    ("alpha", '{"model":"beta"}', {}, True, True),
+    ("alpha", '{"model":"alpha"}', {"X-Fallback-Model": "beta"}, False, True),
+])
+def test_tool_read_and_follow_up_must_use_the_selected_route(requested, second, headers, router, valid):
+    class Upstream(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def do_POST(self):
+            final = json.loads(self.rfile.read(int(self.headers["Content-Length"])))["final"]
+            self.send_response(200)
+            if final:
+                for key, value in headers.items():
+                    self.send_header(key, value)
+            self.end_headers()
+            self.wfile.write(second.encode() if final else b'data: {"model":"alpha"}\n\n')
+
+    with _serve(Upstream) as server:
+        with record_opencode_output_budget(f"http://127.0.0.1:{server.server_port}/v1",
+                                           "alpha", None, router=router) as (base, result):
+            with httpx.Client(trust_env=False) as client:
+                for final in (False, True):
+                    response = client.post(base + "/chat/completions", json={
+                        "model": requested if final else "alpha", "tools": [] if final else [{}],
+                        "final": final})
+                    assert response.status_code == 200
+        assert result["passed"] is valid
+        assert result["records"][0]["served_models"] == ["alpha"]
+        assert bool(result["failures"]) is not valid
+
+
 def test_output_budget_recorder_rejects_non_object_json_before_forwarding():
     received = []
 
@@ -127,7 +165,7 @@ def test_output_budget_recorder_rejects_non_object_json_before_forwarding():
             received.append(self.rfile.read(int(self.headers["Content-Length"])))
             self.send_response(200)
             self.end_headers()
-            self.wfile.write(b'{"upstream":true}')
+            self.wfile.write(b'{"model":"alpha"}')
 
     valid = b'{"model":"alpha","tools":[{}],"max_completion_tokens":8000}'
     malformed = (b'null', b'[]', b'42', b'"model"')
@@ -137,7 +175,7 @@ def test_output_budget_recorder_rejects_non_object_json_before_forwarding():
             with httpx.Client(trust_env=False) as client:
                 for body in malformed:
                     assert client.post(base + "/chat/completions", content=body).status_code == 502
-                assert client.post(base + "/chat/completions", content=valid).json() == {"upstream": True}
+                assert client.post(base + "/chat/completions", content=valid).json() == {"model": "alpha"}
         assert received == [valid]
         assert result["checked_requests"] == 1
         assert result["errors"] == ["ValueError"] * len(malformed)

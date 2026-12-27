@@ -6,18 +6,8 @@ import pytest
 from freetier_radar import review
 
 
-def test_live_client_recovers_a_missing_final_event_from_the_same_completed_session(tmp_path, monkeypatch):
-    entry = {'id': 'vendor', 'name': 'Vendor', 'category': 'api-free-tier',
-             'url': 'https://vendor.example', 'offering': 'Public chat lane',
-             'free_part': 'models', 'models': [{'family': 'alpha'}],
-             'api': {'base_url': 'https://vendor.example/v1', 'auth': 'none',
-                     'openai_compatible': True, 'model_ids': ['alpha']},
-             'probe': {'type': 'api-models', 'endpoint': 'https://vendor.example/v1/models'},
-             'first_seen': '2026-09-01', 'last_verified': '2026-10-13'}
-    registry = json.dumps({'entries': [entry]}).encode()
-    monkeypatch.setattr(review, 'scoped', lambda bundle: {'sha': 'a' * 40})
-    monkeypatch.setattr(review, 'blob', lambda repo, sha, path:
-                        registry if path == 'registry.yaml' else b'{"provider":{}}')
+@pytest.mark.parametrize("opencode_peer,exact", [("alpha", True), ("beta", False)], indirect=["opencode_peer"])
+def test_live_client_recovers_a_missing_final_event_from_the_same_completed_session(tmp_path, opencode_peer, exact):
     binary = tmp_path / 'opencode'
     binary.write_text('''#!/usr/bin/env python3
 import json, sys
@@ -49,7 +39,7 @@ if args[:2] == ['session', 'export']:
     }))
     sys.exit(0)
 assert args[0] == 'run' and '--standalone' in args
-for event in [
+''' + opencode_peer + '''for event in [
     {'type': 'tool_use', 'sessionID': 'ses_current',
      'part': {'type': 'tool', 'messageID': 'msg-tool',
               'state': {'status': 'completed', 'output': marker}}},
@@ -61,7 +51,9 @@ for event in [
     binary.chmod(0o755)
     bundle = review.Bundle(tmp_path / 'evidence', tmp_path)
     result = review.live_client(bundle, 'opencode', str(binary), 'vendor', 'alpha')
-    assert result['passed'], result
+    assert result['task_passed'], result
+    assert result['passed'] is exact
+    assert result['output_budget']['passed'] is exact
     assert result['completed_turn']
     assert result['stdout_completed_turn'] is False
     assert result['completion_source'] == 'session-export'

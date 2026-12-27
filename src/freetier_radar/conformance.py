@@ -45,7 +45,8 @@ from typing import Iterator
 import httpx
 import yaml
 
-from .prober import CODEX_DONE, codex_completion, codex_probe_body, retry_after_seconds
+from .prober import (CODEX_DONE, chat_response_models, codex_completion, codex_probe_body,
+                     is_router_id, retry_after_seconds)
 from . import git
 from .layout import workflow_paths_match
 from .models import Entry, KEYLESS_CLIENT_TOKEN, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD, load_registry
@@ -160,20 +161,32 @@ def opencode_output_budget(entry: Entry, model: str) -> int | None:
     return None
 
 
-def check_opencode_output_budget(records: list[dict], model: str, tokens: int) -> dict:
-    """Check actual primary requests, including conflicting token fields."""
-    requests = [r for r in records if r.get("model") == model and r.get("tools")]
+def check_opencode_output_budget(records: list[dict], model: str, tokens: int | None, *, router: bool = False) -> dict:
+    """Check the selected route throughout the session and token limits on tool requests."""
+    router = router or is_router_id(model)
     failures = []
-    for i, request in enumerate(requests):
-        value = request.get(OPENCODE_OUTPUT_FIELD)
-        if type(value) is not int or not 0 < value <= tokens:
-            failures.append(f"request {i}: max_completion_tokens={value!r}")
-        if OPENCODE_LEGACY_OUTPUT_FIELD in request:
-            value = request[OPENCODE_LEGACY_OUTPUT_FIELD]
+    checked = 0
+    for i, request in enumerate(records):
+        # A follow-up may omit tools. It still carries the user's context.
+        if request.get("model") != model:
+            failures.append(f"request {i}: unexpected model {request.get('model')!r}")
+        if "served_models" in request:
+            names = request["served_models"]
+            if not names or (not router and names != [model]):
+                failures.append(f"reply {i}: expected {model!r}, received {names!r}")
+        if not request.get("tools"):
+            continue
+        checked += 1
+        if tokens is None:
+            continue
+        for key in (OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD):
+            if key == OPENCODE_LEGACY_OUTPUT_FIELD and key not in request:
+                continue
+            value = request.get(key)
             if type(value) is not int or not 0 < value <= tokens:
-                failures.append(f"request {i}: max_tokens={value!r}")
-    return {"passed": bool(requests) and not failures, "checked_requests": len(requests),
-            "tokens": tokens, "failures": failures}
+                failures.append(f"request {i}: {key}={value!r}")
+    return {"passed": checked > 0 and not failures, "checked_requests": checked,
+            "tokens": tokens, "router": router, "failures": failures}
 
 
 @contextmanager
@@ -191,8 +204,8 @@ def _serve(handler: type[BaseHTTPRequestHandler]) -> Iterator[ThreadingHTTPServe
 
 
 @contextmanager
-def record_opencode_output_budget(base_url: str, model: str, tokens: int):
-    """Forward unchanged requests and inspect their budgets without recording keys."""
+def record_opencode_output_budget(base_url: str, model: str, tokens: int | None, *, router: bool = False):
+    """Inspect the request budget and the actual upstream IDs without recording keys or prompts."""
     records, errors = [], []
     prefix = "/" + os.urandom(16).hex()
     limited = threading.Event()
@@ -221,9 +234,12 @@ def record_opencode_output_budget(base_url: str, model: str, tokens: int):
                 if (response.status_code == 429
                         or response.status_code >= 500 and retry_after_seconds(response) != 0):
                     limited.set()
-                records.append({**{k: payload[k] for k in ("model", OPENCODE_LEGACY_OUTPUT_FIELD, OPENCODE_OUTPUT_FIELD)
-                                   if k in payload}, "tools": bool(payload.get("tools")),
-                                "status": response.status_code})
+                record = {k: payload[k] for k in ("model", OPENCODE_LEGACY_OUTPUT_FIELD, OPENCODE_OUTPUT_FIELD)
+                          if k in payload}
+                record.update(tools=bool(payload.get("tools")), status=response.status_code)
+                if response.is_success:
+                    record["served_models"] = chat_response_models(model, response)
+                records.append(record)
                 self.send_response(response.status_code)
                 for key, value in response.headers.items():
                     if key.lower() not in {"transfer-encoding", "content-length", "connection", "content-encoding"}:
@@ -240,9 +256,10 @@ def record_opencode_output_budget(base_url: str, model: str, tokens: int):
         with _serve(Recorder) as server:
             yield f"http://127.0.0.1:{server.server_port}{prefix}", result
     finally:
-        result.update(check_opencode_output_budget(records, model, tokens), records=records,
+        result.update(check_opencode_output_budget(records, model, tokens, router=router), records=records,
                       errors=errors, rate_limited=limited.is_set())
-        result["passed"] = result["passed"] and not errors and not limited.is_set()
+        tool_reply = any(r["tools"] and "served_models" in r for r in records)
+        result["passed"] = result["passed"] and tool_reply and not errors and not limited.is_set()
 
 
 def check_opencode_session_export(data: object, session_id: str, provider: str,

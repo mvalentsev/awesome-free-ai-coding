@@ -20533,7 +20533,7 @@
       ],
       "card_required": false,
       "offering": "Keyless OpenAI-compatible chat and tools",
-      "limits": "10 requests/minute; 100 requests/hour per IP\n\nBoth IP limits apply across all free models. Even a full model ID can be routed to a different free model. Check the response’s `model` field before relying on the result. Paid models use a separate x402 payment flow.",
+      "limits": "10 requests/minute; 100 requests/hour per IP\n\nBoth IP limits apply across all free models. HTTP 429 can mean an IP limit or exhausted capacity. Follow `Retry-After`. On a rerouted request, compare `X-Original-Model` with `X-Served-Model` or `X-Fallback-Model`. Paid models use a separate x402 payment flow.",
       "quotas": [
         {
           "amount": 10.0,
@@ -20573,7 +20573,10 @@
           "stepfun/step-5-preview",
           "thinkingmachines/inkling-2-small"
         ],
-        "note": "On a rerouted request, compare `X-Original-Model` with `X-Served-Model` or `X-Fallback-Model`. HTTP 429 can mean an IP limit or exhausted upstream capacity. Follow `Retry-After`."
+        "no_family_ids": [
+          "poolside/laguna-xs-2.1"
+        ],
+        "note": "BlockRun can switch models during a task. Check `model` in each response."
       },
       "data_use": {
         "trains": "yes",
@@ -20610,7 +20613,7 @@
           "poolside/laguna-xs-2.1"
         ],
         "what": "Keyless OpenAI-compatible chat and tools",
-        "limits": "10 requests/minute; 100 requests/hour per IP\n\nBoth IP limits apply across all free models. Even a full model ID can be routed to a different free model. Check the response’s `model` field before relying on the result. Paid models use a separate x402 payment flow.",
+        "limits": "10 requests/minute; 100 requests/hour per IP\n\nBoth IP limits apply across all free models. HTTP 429 can mean an IP limit or exhausted capacity. Follow `Retry-After`. On a rerouted request, compare `X-Original-Model` with `X-Served-Model` or `X-Fallback-Model`. Paid models use a separate x402 payment flow.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -28813,10 +28816,10 @@
         "gocodeo.com"
       ],
       "name": "GoCodeo",
-      "checked_on": "2026-09-27",
-      "reason": "Its pricing page still offers a Hobby plan that \"Includes 50 premium model requests per month 1000 autocompletions 100 basic model requests\" and calls the VS Code agent \"free forever with limited requests\", but the extension's last release is 2025-07-09, fourteen months before this read, and a page that stands still is no sign the service answers — the probe would vouch for a product that may be gone (read 2026-09-27).",
-      "reopen_if": "A release after 2025-07-09, or other evidence that the agent still serves its free requests.",
-      "current": false
+      "checked_on": "2026-12-27",
+      "reason": "The extension's FAQ at https://marketplace.visualstudio.com/items?itemName=GoCodeo.gocodeo says users supply their own API keys and pay the model provider. The former Hobby plan at https://www.gocodeo.com/pricing returns HTTP 404.",
+      "reopen_if": "A new release or current plan documents a working agent with included model requests.",
+      "current": true
     },
     {
       "domains": [
@@ -28853,10 +28856,10 @@
         "onomeo.com"
       ],
       "name": "Onomeo",
-      "checked_on": "2026-09-27",
-      "reason": "A one-person gateway over other vendors' free tiers: \"The free-route models run on the free tier each provider offers; onomeo puts them behind one key\", and \"Big models such as Claude and GPT are paid for by onomeo, within a shared daily budget\" (onomeo.com/models, read 2026-09-27).",
-      "reopen_if": "Check the operator-funded daily budget against the current coding API offer and activation terms. Review the separately described free-tier pooling against its own access mechanism.",
-      "current": false
+      "checked_on": "2026-12-27",
+      "reason": "The homepage, pricing page and https://onomeo.com/models all return HTTP 404. The API also reports “Application not found”. Neither the operator-funded allowance nor the pooled free routes can currently be verified.",
+      "reopen_if": "The API returns with current terms for activating a coding allowance. Check the operator-funded quota and permission to pool upstream free tiers separately.",
+      "current": true
     },
     {
       "domains": [
@@ -29198,6 +29201,36 @@
       "checked_on": "2026-12-27",
       "reason": "Creating an API key is free. The operator now charges prepaid credit for Qwen as well as DeepSeek, including calls from existing clients. The pricing page and terms agree. The catalog still lists the same Qwen ID with positive input and output prices. See https://cheapllm.shop/docs and https://cheapllm.shop/pricing.",
       "reopen_if": "The operator documents a callable free model, a free quota or a no-card trial grant and confirms which requests it covers.",
+      "current": true
+    },
+    {
+      "domains": [
+        "reflection.ai"
+      ],
+      "name": "Reflection API",
+      "checked_on": "2026-12-27",
+      "reason": "https://reflection.ai/blog/beam-is-available advertises a free start on the public beta. https://developers.reflection.ai/authentication requires some organizations to verify a card before using API keys. Neither page identifies who gets included Beam requests or whether the allowance renews. Partner gateways have separate terms.",
+      "reopen_if": "Reflection documents a recurring free allowance and its activation conditions, or a trial with API access without a card.",
+      "current": true
+    },
+    {
+      "domains": [
+        "heabsy.com"
+      ],
+      "name": "Heabsy (direct API)",
+      "checked_on": "2026-12-27",
+      "reason": "https://heabsy.com/models/mimo-v26-flash-abl mentions a free week for new accounts on Qwen3.8 27B, Qwen3.8 27B Fable and Clef. MiMo requires a top-up. The public terms and registration form do not establish whether an API key can use the trial without a card.",
+      "reopen_if": "The direct API documents which requests the trial covers without payment or card verification. Check any reseller promotion separately.",
+      "current": true
+    },
+    {
+      "domains": [
+        "compactif.ai"
+      ],
+      "name": "CompactifAI",
+      "checked_on": "2026-12-27",
+      "reason": "https://docs.compactif.ai/pricing/ lists paid input and output for Carina and Quasar. The welcome credit is a one-time bonus tied to the first top-up.",
+      "reopen_if": "The API offers a no-card trial, a free model or a recurring allowance without a paid subscription.",
       "current": true
     }
   ]
