@@ -17598,8 +17598,8 @@
       "category": "api-free-tier",
       "url": "https://infron.ai",
       "source_urls": [
-        "https://infronai.gitbook.io/docs/overview/free-models",
-        "https://infronai.gitbook.io/docs/overview/pricing-and-fee-structure",
+        "https://infronai.gitbook.io/docs/models-and-pricing/free-models",
+        "https://infronai.gitbook.io/docs/models-and-pricing/pricing-and-fee-structure",
         "https://infronai.gitbook.io/docs/support/privacy-logging",
         "https://infronai.gitbook.io/docs/llm-apis",
         "https://infron.ai/terms-of-use",
@@ -17614,12 +17614,12 @@
       ],
       "card_required": false,
       "access": {
-        "source": "https://infronai.gitbook.io/docs/overview/free-models",
+        "source": "https://infronai.gitbook.io/docs/models-and-pricing/free-models",
         "minimum_balance_usd": 5.0,
-        "balance_quote": "Your Personal or shared team balance must be $5 or more."
+        "balance_quote": "The selected personal or shared team must meet the $5 balance requirement."
       },
       "offering": "OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance",
-      "limits": "Free models: 1,000 requests/day per team. 00:00 UTC\n\nFree requests share the daily allowance without spending the required team balance. New accounts start with no credit. For pay-as-you-go top-ups the pricing guide lists “Card: 5% + $0.35 per transaction”, “Crypto (USDT or USDC): 4.1%” and “Bank transfer: 3%”. Bank transfer fees reduce the balance received. Other fees are added at checkout. The guide says “Credits never expire”, but the terms let Infron expire unused credits after 365 days. Infron keeps request metadata. Prompt and response logging is off by default. Check the provider on the model page and any fallback before sending code. For zero retention, Infron documents `zdr: true` and `allow_fallbacks: false` in the `provider` object. This can leave no eligible endpoint. Check training separately.",
+      "limits": "Free models: 1,000 requests/day per team. 00:00 UTC\n\nAll free models and keys on the same team share one daily allowance. Free model tokens do not reduce the balance. Check add-on prices separately. Under Quota Limit, check requests and tokens per minute for your team and model. For pay-as-you-go top-ups the pricing guide lists “Card: 5% + $0.35 per transaction”, “Crypto (USDT or USDC): 4.1%” and “Bank transfer: 3%”. Bank transfer fees reduce the balance received. Other fees are added at checkout. Infron may “expire unused credits 365 days after purchase”. Infron keeps request metadata. Prompt and response logging is off by default at the gateway. Check the provider on the model page and any fallback before sending code. For zero retention, set `zdr: true` and `allow_fallbacks: false` in the `provider` object. This can leave no eligible endpoint. Check training separately.",
       "quotas": [
         {
           "amount": 1000.0,
@@ -17628,8 +17628,8 @@
           "scope": "team",
           "label": "Free models",
           "reset": "00:00 UTC",
-          "source": "https://infronai.gitbook.io/docs/overview/free-models",
-          "quote": "1000 requests per day per team"
+          "source": "https://infronai.gitbook.io/docs/models-and-pricing/free-models",
+          "quote": "1,000 requests per team per day across all free models."
         }
       ],
       "free_part": "models",
@@ -17712,7 +17712,7 @@
           "z-ai/glm-5.3-flash-abliterated:free"
         ],
         "what": "OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance",
-        "limits": "Free models: 1,000 requests/day per team. 00:00 UTC\n\nFree requests share the daily allowance without spending the required team balance. New accounts start with no credit. For pay-as-you-go top-ups the pricing guide lists “Card: 5% + $0.35 per transaction”, “Crypto (USDT or USDC): 4.1%” and “Bank transfer: 3%”. Bank transfer fees reduce the balance received. Other fees are added at checkout. The guide says “Credits never expire”, but the terms let Infron expire unused credits after 365 days. Infron keeps request metadata. Prompt and response logging is off by default. Check the provider on the model page and any fallback before sending code. For zero retention, Infron documents `zdr: true` and `allow_fallbacks: false` in the `provider` object. This can leave no eligible endpoint. Check training separately.",
+        "limits": "Free models: 1,000 requests/day per team. 00:00 UTC\n\nAll free models and keys on the same team share one daily allowance. Free model tokens do not reduce the balance. Check add-on prices separately. Under Quota Limit, check requests and tokens per minute for your team and model. For pay-as-you-go top-ups the pricing guide lists “Card: 5% + $0.35 per transaction”, “Crypto (USDT or USDC): 4.1%” and “Bank transfer: 3%”. Bank transfer fees reduce the balance received. Other fees are added at checkout. Infron may “expire unused credits 365 days after purchase”. Infron keeps request metadata. Prompt and response logging is off by default at the gateway. Check the provider on the model page and any fallback before sending code. For zero retention, set `zdr: true` and `allow_fallbacks: false` in the `provider` object. This can leave no eligible endpoint. Check training separately.",
         "why": "",
         "access": "requires a balance of at least $5",
         "modelAccess": {
@@ -27035,10 +27035,10 @@
         "you.com"
       ],
       "name": "You.com API",
-      "checked_on": "2026-08-14",
-      "reason": "A genuinely free, genuinely keyless lane that is the wrong kind of thing. you.com/docs offers \"Try it free — no API key required\": point any MCP-enabled tool at https://api.you.com/mcp?profile=free and \"use you-search with no signup or credentials\", capped at 100 queries a day, with new accounts getting $100 in credits for the rest. It names Claude Code, Cursor, VS Code and JetBrains by name, so it is aimed squarely at the readers of this list — but what it hands them is web search, not model access, and CONTRIBUTING asks an entry for a lane you can point a coding agent's model at.",
-      "reopen_if": "You.com opens a free lane on an inference endpoint rather than on search and retrieval — or this list decides that free agent tooling belongs in a section of its own, in which case this is the first row in it.",
-      "current": false
+      "checked_on": "2026-12-27",
+      "reason": "The Inference Router lists a business email and credit card for starter credits at https://you.com/pricing/inference-router. The general API billing guide offers signup credits without a card. Model access depends on the account. Free web search alone does not establish free model access.",
+      "reopen_if": "You.com confirms which models accept signup credits without a card, how long those credits last, or a recurring free inference allowance.",
+      "current": true
     },
     {
       "domains": [

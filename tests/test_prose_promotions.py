@@ -243,13 +243,47 @@ async def test_prose_free_plan_and_deadline_quotes_are_rechecked_at_http_boundar
     row = entry()
     quote = QUOTE if free else 'Preview Medium needs a paid plan. High and Max need a paid plan.'
     deadline = DEADLINE.replace('December 4', 'November 30') if changed_deadline else DEADLINE
-    body = REMAINING + ' ' + quote + ' ' + deadline
+    body = f'{REMAINING} {quote} {deadline}<script>{QUOTE} {DEADLINE}</script>'
     transport = httpx.MockTransport(lambda request: httpx.Response(200, text=body))
     async with httpx.AsyncClient(transport=transport) as client:
         result = await probe_entry(client, row, attempts=1, backoff=0, today=DAY)
     assert result.status is (ProbeStatus.PASS if free and not changed_deadline else ProbeStatus.STALE_IDS)
     if not free or changed_deadline:
         assert 'model_access' in result.detail
+
+
+@pytest.mark.parametrize('published', [True, False])
+async def test_shutdown_evidence_uses_its_own_current_page(published):
+    from freetier_radar.prober import for_a_human
+    from freetier_radar.quotes import checked_quotes, page_texts
+
+    terms = 'https://vendor.example/wind-down'
+    notice = 'The API is available through December 28, 2026.'
+    data = entry(remaining=False).model_dump(mode='json')
+    data['available_through'] = {'source': terms, 'quote': notice}
+    row = Entry.model_validate(data)
+    pages = {SOURCE: f'{REMAINING} {QUOTE} {DEADLINE} {notice}',
+             terms: notice if published else f'Extended to January 5, 2027.<script>{notice}</script>'}
+    hits = []
+
+    def respond(request):
+        hits.append(str(request.url))
+        return httpx.Response(200, text=pages[str(request.url)])
+
+    transport = httpx.MockTransport(respond)
+    async with httpx.AsyncClient(transport=transport) as client:
+        result = await probe_entry(client, row, attempts=1, today=DAY)
+    assert result.status is (ProbeStatus.PASS if published else ProbeStatus.STALE_IDS)
+    if not published:
+        assert 'available_through' in for_a_human(result.detail)
+    assert hits == [SOURCE, terms]
+    hits.clear()
+    with httpx.Client(transport=transport) as client:
+        assert bool(probe_check_sync(row, client, today=DAY)) is not published
+    assert hits == [SOURCE, terms]
+    checks = checked_quotes(row, {url: page_texts(body) for url, body in pages.items()}, False)
+    assert [field for field, _, found, _ in checks if not found] == (
+        [] if published else ['available_through.quote'])
 
 
 @pytest.mark.parametrize(('models_status', 'models_body', 'pricing_status', 'pricing_body', 'expected'), [

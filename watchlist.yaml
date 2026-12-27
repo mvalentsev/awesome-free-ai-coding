@@ -750,21 +750,15 @@ watched:
 
   - domains: [you.com]
     name: You.com API
-    checked_on: '2026-08-14'
+    checked_on: '2026-12-27'
     reason: >-
-      A genuinely free, genuinely keyless lane that is the wrong kind of thing.
-      you.com/docs offers "Try it free — no API key required": point any
-      MCP-enabled tool at https://api.you.com/mcp?profile=free and "use
-      you-search with no signup or credentials", capped at 100 queries a day,
-      with new accounts getting $100 in credits for the rest. It names Claude
-      Code, Cursor, VS Code and JetBrains by name, so it is aimed squarely at
-      the readers of this list — but what it hands them is web search, not model
-      access, and CONTRIBUTING asks an entry for a lane you can point a coding
-      agent's model at.
+      The Inference Router lists a business email and credit card for starter
+      credits at https://you.com/pricing/inference-router. The general API
+      billing guide offers signup credits without a card. Model access depends
+      on the account. Free web search alone does not establish free model access.
     reopen_if: >-
-      You.com opens a free lane on an inference endpoint rather than on search
-      and retrieval — or this list decides that free agent tooling belongs in a
-      section of its own, in which case this is the first row in it.
+      You.com confirms which models accept signup credits without a card, how
+      long those credits last, or a recurring free inference allowance.
 
   - domains: [blackbox.ai]
     name: Blackbox AI

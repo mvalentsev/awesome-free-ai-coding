@@ -275,6 +275,12 @@ the archive boundary. When a vendor names the day it shuts down, `shutdown_notic
 uses the quoted date as the first inactive day. The published limits and archive
 reason keep the vendor's date.
 
+Verification, Scout and quote review check each shutdown notice and each
+model promotion against its own source. A copy in a framework script or
+on the general pricing page cannot confirm a changed announcement. Review
+the current terms before changing a deadline. An unreadable notice alone
+does not end the underlying offer.
+
 Returning a legacy row whose history ends in `removed` appends `restored`.
 Its original `first_seen` and the published history are preserved.
 

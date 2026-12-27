@@ -1079,7 +1079,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           r"`(available_through)` reads the\s+inclusive date from its `(quote)` and rechecks the `(source)`",
           lambda root: ("available_through", "quote", "source")
           if ("available_through" in Entry.model_fields and {"quote", "source"} <= AvailableThrough.model_fields.keys()) else (),
-          "models.AvailableThrough, quotes.row_quotes and the inclusive expiry writer regression in tests/test_free_access.py"),
+          "models.AvailableThrough, quotes.access_quotes, HTTP controls in tests/test_prose_promotions.py and expiry in tests/test_free_access.py"),
     Claim("CONTRIBUTING.md", r"the day it shuts down, `(shutdown_notice)`",
           lambda root: ("shutdown_notice",) if "shutdown_notice" in Entry.model_fields else (),
           "models.AvailabilityNotice and the expiry writer regression in tests/test_free_access.py"),

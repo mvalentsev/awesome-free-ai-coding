@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Infron free tier: limits, free models, verified 2026-12-24'
-description: 'OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance. Free models: qwen4-35b-a3b-uncensored. Free requests share the daily allowance without spending the required team balance. New accounts start with no credit. For pay-as-you-go…'
+description: 'OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance. Free models: qwen4-35b-a3b-uncensored. All free models and keys on the same team share one daily allowance. Free model tokens do not reduce the balance. Check add-on prices…'
 permalink: /providers/infron/
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-27
 crumb: Infron
 ---
 
@@ -25,7 +25,7 @@ OpenAI-compatible model gateway with a shared recurring Free request allowance, 
 
 Free models: 1,000 requests/day per team. 00:00 UTC
 
-Free requests share the daily allowance without spending the required team balance. New accounts start with no credit. For pay-as-you-go top-ups the pricing guide lists “Card: 5% + $0.35 per transaction”, “Crypto (USDT or USDC): 4.1%” and “Bank transfer: 3%”. Bank transfer fees reduce the balance received. Other fees are added at checkout. The guide says “Credits never expire”, but the terms let Infron expire unused credits after 365 days. Infron keeps request metadata. Prompt and response logging is off by default. Check the provider on the model page and any fallback before sending code. For zero retention, Infron documents `zdr: true` and `allow_fallbacks: false` in the `provider` object. This can leave no eligible endpoint. Check training separately.
+All free models and keys on the same team share one daily allowance. Free model tokens do not reduce the balance. Check add-on prices separately. Under Quota Limit, check requests and tokens per minute for your team and model. For pay-as-you-go top-ups the pricing guide lists “Card: 5% + $0.35 per transaction”, “Crypto (USDT or USDC): 4.1%” and “Bank transfer: 3%”. Bank transfer fees reduce the balance received. Other fees are added at checkout. Infron may “expire unused credits 365 days after purchase”. Infron keeps request metadata. Prompt and response logging is off by default at the gateway. Check the provider on the model page and any fallback before sending code. For zero retention, set `zdr: true` and `allow_fallbacks: false` in the `provider` object. This can leave no eligible endpoint. Check training separately.
 
 ## Where it is offered
 
@@ -55,8 +55,8 @@ curl -s https://llm.onerouter.pro/v1/chat/completions \
 ## Evidence
 
 - Probe: the models catalog at <https://llm.onerouter.pro/v1/models>, each listed family checked for a zero price
-- Source: <https://infronai.gitbook.io/docs/overview/free-models>
-- Source: <https://infronai.gitbook.io/docs/overview/pricing-and-fee-structure>
+- Source: <https://infronai.gitbook.io/docs/models-and-pricing/free-models>
+- Source: <https://infronai.gitbook.io/docs/models-and-pricing/pricing-and-fee-structure>
 - Source: <https://infronai.gitbook.io/docs/support/privacy-logging>
 - Source: <https://infronai.gitbook.io/docs/llm-apis>
 - Source: <https://infron.ai/terms-of-use>

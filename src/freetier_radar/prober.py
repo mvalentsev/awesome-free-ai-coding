@@ -186,7 +186,7 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
             models_page, problem = await read_source(model_source)
             if models_page is None and entry.probe.model_name_source:
                 column = f"model inventory: model source could not be checked: {problem}"
-        inventory = model_inventory_findings(models_page, entry, today, resp)
+        inventory = model_inventory_findings(models_page, entry, today)
         if inventory.missing:
             column = "listed families the page does not name: " + ", ".join(inventory.missing)
 
@@ -264,7 +264,7 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
         from .client_limits import limit_sources, model_limit_changes
         from .quotes import access_quotes, access_quote_changes, model_binding_changes, model_exclusion_changes
         client_sources = limit_sources(entry)
-        access_checks = list(access_quotes(entry))
+        access_checks = access_quotes(entry)
         if (entry.probe.model_cards or (lane and lane.model_bindings) or (entry.api and entry.api.free_routers)
                 or entry.probe.model_exclusions or client_sources or access_checks):
             bodies = {}
@@ -273,7 +273,7 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
             sources.extend(entry.card_sources.values())
             sources.extend(e.source for e in entry.probe.model_exclusions)
             sources.extend(client_sources)
-            sources.extend(source for _, _, source, _ in access_checks)
+            sources.extend(check.source for check in access_checks.values())
             if entry.api:
                 sources.extend(router.source for mid, router in entry.api.free_routers.items()
                                if mid in entry.api.model_ids)
@@ -2344,15 +2344,10 @@ class ModelInventory:
     free_ids: set[str] | None
 
 
-def model_inventory_findings(resp: httpx.Response | None, entry: Entry, today: date,
-                             offer: httpx.Response) -> ModelInventory:
+def model_inventory_findings(resp: httpx.Response | None, entry: Entry, today: date) -> ModelInventory:
     """Check listed and waiting families against the same eligible rows."""
-    from .quotes import prose_model_access_changes
     from .quotas import review_due
-    bodies = {entry.probe.endpoint: offer.text}
-    if resp is not None and entry.probe.model_name_source:
-        bodies[entry.probe.model_name_source] = resp.text
-    notes = prose_model_access_changes(entry, bodies)
+    notes = []
     if resp is None:
         notes.append("model table: current plan source could not be read")
         return ModelInventory([], notes, set() if entry.probe.lists_exact_ids else None)
@@ -2653,7 +2648,7 @@ _FOR_A_HUMAN = ("api.model_ids ", "client_lane.model_ids ", "zero-priced ids in 
                 "data_use ", "border: ", "border could ", "api.model_limits ",
                 "api.opencode_output_tokens ", "model binding ", "free router ",
                 "routed model ", "quotas[", "remaining free offer:", "page_catalog:",
-                "access:", "remaining_free.access:", "model_access.",
+                "access:", "remaining_free.access:", "model_access.", "available_through.", "shutdown_notice.",
                 "api.model_access.", "client_lane.model_access.", "page_catalog.model_access.")
 
 

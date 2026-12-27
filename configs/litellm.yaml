@@ -1474,7 +1474,7 @@ model_list:
     use_chat_completions_api: true
   model_info:
     access: requires a balance of at least $5
-    source: https://infronai.gitbook.io/docs/overview/free-models
+    source: https://infronai.gitbook.io/docs/models-and-pricing/free-models
 - model_name: infron/z-ai/glm-5.3-flash-abliterated:free
   litellm_params:
     model: openai/z-ai/glm-5.3-flash-abliterated:free

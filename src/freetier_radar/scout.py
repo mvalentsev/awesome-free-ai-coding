@@ -26,7 +26,8 @@ from .prober import (TIMEOUT, UA, ProbeStatus, border_changes, challenge_marker_
                      for_a_human, join_free_list_sync, page_response_ok, probe_page_url_sync,
                      model_inventory_findings, retry_after_seconds)
 from .page_reader import recover_page_sync
-from .quotes import flatten, row_urls
+from .quotes import (access_quote_changes, access_quotes, catalog_urls, flatten, model_exclusion_changes,
+                     remaining_free_finding, row_urls)
 from .validate import live_entry_problems
 from .words import clip, number
 
@@ -805,48 +806,46 @@ def probe_check_sync(entry: Entry, client: httpx.Client,
     if problem is None:
         # The run only flags a live row for this (see `unevidenced_families`); a
         # proposal or a correction has nothing live to protect and is refused.
-        models_page = resp
-        if model_source := entry.probe.model_inventory_source:
-            if time_left is not None and time_left() <= 0:
-                if entry.probe.model_name_source:
-                    return "model inventory: model source could not be checked"
-                return "model table: current plan source could not be read"
-            try:
-                models_page = client.get(model_source, follow_redirects=True)
-                models_page = recover_page_sync(client, models_page,
-                    time_left=time_left() if time_left is not None else None)
-            except httpx.HTTPError:
-                models_page = None
-            if models_page is not None and not page_response_ok(models_page):
-                models_page = None
-            if models_page is None and entry.probe.model_name_source:
-                return "model inventory: model source could not be checked"
-        inventory = model_inventory_findings(models_page, entry, today, resp)
+        catalogs = catalog_urls(entry)
+        reads: dict[str, httpx.Response | None] = {}
+        if entry.probe.follow is None:
+            reads[entry.probe.endpoint] = resp
+
+        def read_source(url: str) -> httpx.Response | None:
+            if url not in reads:
+                if time_left is not None and time_left() <= 0:
+                    return None
+                try:
+                    page = client.get(url, follow_redirects=True)
+                    if url not in catalogs:
+                        page = recover_page_sync(client, page,
+                            time_left=time_left() if time_left is not None else None)
+                    reads[url] = page if page_response_ok(page) else None
+                except httpx.HTTPError:
+                    reads[url] = None
+            return reads[url]
+
+        model_source = entry.probe.model_inventory_source
+        models_page = read_source(model_source) if model_source else resp
+        if models_page is None and entry.probe.model_name_source:
+            return "model inventory: model source could not be checked"
+        inventory = model_inventory_findings(models_page, entry, today)
         notes = inventory.notes
         if inventory.missing:
             notes.insert(0, "listed families the page does not name: " + ", ".join(inventory.missing))
+        access_checks = access_quotes(entry)
         sources = [exclusion.source for exclusion in entry.probe.model_exclusions]
+        sources.extend(check.source for check in access_checks.values())
         if entry.remaining_free:
             sources.append(entry.remaining_free.source)
-        if sources:
-            from .quotes import model_exclusion_changes, remaining_free_finding
-            bodies = {}
-            for source in dict.fromkeys(sources):
-                try:
-                    if source == entry.probe.endpoint and entry.probe.follow is None:
-                        source_response = resp
-                    else:
-                        source_response = client.get(source, follow_redirects=True)
-                except httpx.HTTPError:
-                    continue
-                if page_response_ok(source_response):
-                    bodies[source] = source_response.text
-            notes.extend(model_exclusion_changes(entry, bodies))
-            if entry.remaining_free:
-                finding = remaining_free_finding(
-                    entry.remaining_free, bodies.get(entry.remaining_free.source))
-                if finding:
-                    notes.append(finding)
+        bodies = {url: page.text for url in dict.fromkeys(sources)
+                  if (page := read_source(url)) is not None}
+        notes.extend(access_quote_changes(access_checks, bodies))
+        notes.extend(model_exclusion_changes(entry, bodies))
+        if entry.remaining_free:
+            finding = remaining_free_finding(entry.remaining_free, bodies.get(entry.remaining_free.source))
+            if finding:
+                notes.append(finding)
         return " | ".join(notes) or None
     # Name a bot wall in the rejection: "missing keywords" reads as a bad
     # proposal, while "bot challenge" tells the reviewer the endpoint walls off

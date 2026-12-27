@@ -29,7 +29,8 @@ import httpx
 from .page_reader import page_evidence, recover_page, unique_object
 from .html_actions import visible_words
 from .words import contains_phrase
-from .models import ProbeType, Entry, FreeAccess, RemainingFree, is_archived, load_registry, utc_today
+from .models import (ProbeType, Entry, FreeAccess, ProseModelAccess, RemainingFree,
+                     is_archived, load_registry, utc_today)
 from .prober import CONCURRENCY, TAG, UA, _plain_spaces, _rendered, dead_marker_hit, page_response_ok, probe_document, read_indices
 from .quotas import active_quotas, json_field, resolved_quota_entry, source_index_urls
 
@@ -84,10 +85,15 @@ def flatten(text: str) -> str:
     return _SPACE_BESIDE_CJK.sub("", text).lower()
 
 
+def rendered_text(body: str) -> str:
+    """Source text without framework payloads, comments or inert templates."""
+    return flatten(TAG.sub(" ", _rendered(body)))
+
+
 def page_texts(body: str) -> list[str]:
     """What a quote is looked for in on one page: the rendered text and the raw
     body, both flattened — a quote can live in JSON-LD or a framework payload."""
-    return [flatten(TAG.sub(" ", _rendered(body))), flatten(TAG.sub(" ", body))]
+    return [rendered_text(body), flatten(TAG.sub(" ", body))]
 
 
 def words(text: str) -> float:
@@ -138,36 +144,54 @@ ACCESS_QUOTE_LABELS = {
 }
 
 
-def access_quotes(entry: Entry):
+@dataclass(frozen=True)
+class AccessQuote:
+    source: str
+    quote: str
+
+
+def access_quotes(entry: Entry) -> dict[str, AccessQuote]:
+    """Current terms that must be present on their own rendered source."""
+    checks = {f'{field}.quote': AccessQuote(notice.source, notice.quote)
+              for field, notice in entry.availability_notices.items()}
     for field, access in current_accesses(entry).items():
         for attribute in ACCESS_QUOTE_LABELS:
             if quote := getattr(access, attribute):
-                yield field, attribute, access.source, quote
+                checks[f'{field}.{attribute}'] = AccessQuote(access.source, quote)
+        if isinstance(access, ProseModelAccess):
+            checks[f'{field}.quote'] = AccessQuote(access.source, access.quote)
+            if access.deadline_quote:
+                checks[f'{field}.deadline_quote'] = AccessQuote(access.source, access.deadline_quote)
+    return checks
 
 
-def access_quote_changes(checks, bodies: dict[str, str]) -> list[str]:
+def access_quote_changes(checks: dict[str, AccessQuote], bodies: dict[str, str]) -> list[str]:
     notes = []
     rendered = {}
-    for field, attribute, source, quote in checks:
-        body = bodies.get(source)
-        if body is not None and source not in rendered:
-            rendered[source] = page_texts(body)[:1]
-        label = ACCESS_QUOTE_LABELS[attribute]
-        if body is None:
-            notes.append(f'{field}: {label} source unreadable')
-        elif not quote_found(quote, rendered[source]):
-            notes.append(f'{field}: {label} source quote missing or changed')
+    for field, check in checks.items():
+        scope, _, attribute = field.rpartition('.')
+        label = ACCESS_QUOTE_LABELS.get(attribute)
+        prefix = f'{scope}: {label}' if label else f'{field}:'
+        if check.source not in bodies:
+            notes.append(f'{prefix} source unreadable')
+            continue
+        if check.source not in rendered:
+            rendered[check.source] = [rendered_text(bodies[check.source])]
+        if not quote_found(check.quote, rendered[check.source]):
+            notes.append(f'{prefix} source quote missing or changed')
     return notes
 
 
-def row_quotes(entry: Entry) -> list[tuple[str, str]]:
+def row_quotes(entry: Entry, *, access: dict[str, AccessQuote] | None = None) -> list[tuple[str, str]]:
     fields = [("offering", entry.offering), ("limits", entry.limits)]
     if entry.api and entry.api.note:
         fields.append(("api.note", entry.api.note))
     if entry.client_lane and entry.client_lane.note:
         fields.append(("client_lane.note", entry.client_lane.note))
     found = [(field, quote) for field, text in fields for quote in quotes_in(text)]
-    found.extend((f'{field}.{attribute}', quote) for field, attribute, _, quote in access_quotes(entry))
+    if access is None:
+        access = access_quotes(entry)
+    found.extend((field, check.quote) for field, check in access.items())
     if entry.api and entry.api.exact_routing_header:
         found.append(("api.exact_routing_header", entry.api.exact_routing_header))
     # Quoted by construction, whatever its length: the page prints it in quotes.
@@ -175,12 +199,6 @@ def row_quotes(entry: Entry) -> list[tuple[str, str]]:
         found.append(("data_use.quote", entry.data_use.quote))
     if entry.remaining_free:
         found.append(("remaining_free.quote", entry.remaining_free.quote))
-    found.extend((f'{field}.quote', notice.quote) for field, notice in entry.availability_notices.items())
-    for family, access in entry.model_access.items():
-        if family not in entry.expired_models:
-            found.append((f'model_access.{family}.quote', access.quote))
-            if access.deadline_quote:
-                found.append((f'model_access.{family}.deadline_quote', access.deadline_quote))
     # The words a keyed lane's Codex profile rests on (see models.CodexRoute).
     if entry.api and (route := entry.api.codex):
         if route.quote:
@@ -211,24 +229,21 @@ def row_quotes(entry: Entry) -> list[tuple[str, str]]:
     return found
 
 
-def row_quote_source(entry: Entry, field: str) -> str | None:
+def row_quote_source(entry: Entry, field: str, *, access: dict[str, AccessQuote] | None = None) -> str | None:
+    if access is None:
+        access = access_quotes(entry)
+    if field in access:
+        return access[field].source
     if field == 'data_use.quote' and entry.data_use:
         return entry.data_use.url
     if field in ('api.codex.quote', 'api.codex.context_window_quote') and entry.api and entry.api.codex:
         return entry.api.codex.source
-    scope, _, attribute = field.rpartition('.')
-    if attribute in ACCESS_QUOTE_LABELS:
-        return current_accesses(entry)[scope].source
     if field.startswith('api.free_routers.') and field.endswith('.quote'):
         return entry.probe.endpoint
-    if match := re.fullmatch(r'model_access\.(.+)\.(?:quote|deadline_quote)', field):
-        return entry.model_access[match[1]].source
     if (match := re.fullmatch(r"api\.opencode_output_sources\.(.+)\.quote", field)) and entry.api:
         return entry.api.opencode_output_sources[match[1]].source
     if field == "remaining_free.quote" and entry.remaining_free:
         return entry.remaining_free.source
-    if attribute == 'quote' and scope in entry.availability_notices:
-        return entry.availability_notices[scope].source
     if match := re.fullmatch(r"probe\.model_exclusions\[(\d+)\]\.quote", field):
         return entry.probe.model_exclusions[int(match[1])].source
     if (match := re.fullmatch(r"(?:api|client_lane)\.model_bindings\.(.+)\.quote", field)) and (lane := entry.api or entry.client_lane):
@@ -240,13 +255,6 @@ def row_quote_source(entry: Entry, field: str) -> str | None:
     if entry.page_catalog and (match := re.fullmatch(r'page_catalog\.budgets\[(\d+)\]\.amount_quote', field)):
         return entry.page_catalog.budgets[int(match[1])].amount_source
     return entry.page_catalog.source if entry.page_catalog and field.startswith("page_catalog.") else None
-
-
-def prose_model_access_changes(entry: Entry, bodies: dict[str, str]) -> list[str]:
-    return [field + ': source quote missing or changed'
-            for field, quote in row_quotes(entry) if field.startswith('model_access.')
-            and field.rsplit('.', 1)[-1] not in ACCESS_QUOTE_LABELS
-            and not quote_found(quote, page_texts(bodies.get(row_quote_source(entry, field), '')))]
 
 
 def _model_card_changes(entry: Entry, bodies: dict[str, str]) -> list[str]:
@@ -362,7 +370,7 @@ def quote_found(quote: str, pages: list[str]) -> bool:
 def remaining_free_finding(offer: RemainingFree, body: str | None) -> str | None:
     if body is None:
         return "remaining free offer: source could not be checked"
-    rendered = page_texts(body)[:1]
+    rendered = [rendered_text(body)]
     if dead := dead_marker_hit(rendered[0]):
         return f'remaining free offer: source says "{dead}"'
     if not quote_found(offer.quote, rendered):
@@ -394,7 +402,7 @@ def row_urls(entry: Entry, page: str | None = None, *, historical_quotas: bool =
         urls.extend(entry.archive_review.sources)
     quotas = entry.quotas if historical_quotas else (q for _, q in active_quotas(entry))
     urls.extend(q.source for q in quotas)
-    urls.extend(a.source for family, a in entry.model_access.items() if family not in entry.expired_models)
+    urls.extend(a.source for a in current_accesses(entry).values())
     if entry.border and entry.border.read not in ('none', 'dns'):
         urls.append(entry.border.source)
     urls.extend(e.source for e in entry.probe.model_exclusions)
@@ -405,20 +413,14 @@ def row_urls(entry: Entry, page: str | None = None, *, historical_quotas: bool =
         urls.append(entry.data_use.url)
     if entry.api and entry.api.codex and entry.api.codex.source:
         urls.append(entry.api.codex.source)
-    if entry.access:
-        urls.append(entry.access.source)
     if entry.remaining_free:
         urls.append(entry.remaining_free.source)
-        if entry.remaining_free.access:
-            urls.append(entry.remaining_free.access.source)
     if lane := entry.api or entry.client_lane:
-        urls.extend(a.source for mid, a in lane.model_access.items() if mid in lane.model_ids)
         urls.extend(b.source for mid,b in lane.model_bindings.items() if mid in lane.model_ids)
     if entry.page_catalog:
         from .page_catalog import catalog_sources
         urls.append(entry.page_catalog.source)
         urls.extend(catalog_sources(entry.page_catalog))
-        urls.extend(a.source for a in entry.page_catalog.model_access.values())
         urls.extend(m.first_free.source for m in entry.page_catalog.models if m.first_free)
     return list(dict.fromkeys(urls))
 
@@ -488,10 +490,11 @@ def unresolved_documents(entry: Entry, page: str | None) -> set[str]:
 
 def checked_quotes(entry: Entry, by_url: dict[str, list[str]], incomplete: bool):
     pages = [text for texts in by_url.values() for text in texts]
-    for field, quote in row_quotes(entry):
-        source = row_quote_source(entry, field)
+    access = access_quotes(entry)
+    for field, quote in row_quotes(entry, access=access):
+        source = row_quote_source(entry, field, access=access)
         texts = by_url.get(source, []) if source else pages
-        if field == 'remaining_free.quote' or field.rsplit('.', 1)[-1] in ACCESS_QUOTE_LABELS:
+        if field == 'remaining_free.quote' or field in access:
             texts = texts[:1]
         found = quote_found(quote, texts)
         yield field, quote, found, source not in by_url if source else incomplete

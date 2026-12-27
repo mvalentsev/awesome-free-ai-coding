@@ -379,7 +379,7 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
                 models_page = response(model_source) if model_source else current
                 if models_page is None and entry.probe.model_name_source:
                     findings.append('model inventory: model source could not be checked')
-                inventory = model_inventory_findings(models_page, entry, today, current)
+                inventory = model_inventory_findings(models_page, entry, today)
                 if inventory.missing:
                     findings.append('listed families not evidenced: ' + ', '.join(inventory.missing))
                 findings.extend(inventory.notes)
