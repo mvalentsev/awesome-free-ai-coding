@@ -31,11 +31,20 @@ _FLIGHT_CHUNK = re.compile(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)')
 _FLIGHT_PROPS = re.compile(r'\[\s*"\$"\s*,\s*"[^"]+"\s*,\s*null\s*,\s*(\{)')
 
 
+def unique_object(pairs):
+    """Reject ambiguous JSON evidence instead of keeping the last value."""
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("duplicate JSON key")
+    return result
+
+
 class _Scripts(HTMLParser):
     CDATA_CONTENT_ELEMENTS = (*HTMLParser.CDATA_CONTENT_ELEMENTS, "noscript", "textarea", "title")
 
-    def __init__(self):
+    def __init__(self, script_id: str | None = None):
         super().__init__()
+        self.script_id = script_id
         self.scripts = []
         self.current = None
 
@@ -43,8 +52,12 @@ class _Scripts(HTMLParser):
         if tag == "script":
             attrs = dict(attrs)
             kind = (attrs.get("type") or "").strip().lower()
-            if kind in ("", "module", "text/javascript", "application/javascript"):
-                self.current = (attrs, [])
+            if self.script_id is not None:
+                if attrs.get("id") != self.script_id:
+                    return
+            elif kind not in ("", "module", "text/javascript", "application/javascript"):
+                return
+            self.current = (attrs, [])
 
     def handle_data(self, data):
         if self.current is not None:
@@ -57,11 +70,27 @@ class _Scripts(HTMLParser):
             self.current = None
 
 
-def page_scripts(page: str) -> list[tuple[dict, str]]:
-    parser = _Scripts()
+def page_scripts(page: str, *, script_id: str | None = None) -> list[tuple[dict, str]]:
+    parser = _Scripts(script_id)
     parser.feed(without_templates(page))
     parser.close()
+    if script_id is not None and parser.current is not None:
+        return []
     return parser.scripts
+
+
+def json_script(page: str, script_id: str) -> object:
+    """Read one complete inline data block, including its plan selectors."""
+    scripts = page_scripts(page, script_id=script_id)
+    if len(scripts) != 1:
+        return None
+    attrs, body = scripts[0]
+    if "src" in attrs or (attrs.get("type") or "").strip().lower() != "application/json":
+        return None
+    try:
+        return json.loads(body, object_pairs_hook=unique_object)
+    except (ValueError, RecursionError):
+        return None
 
 
 def flight_payload(page: str) -> str:

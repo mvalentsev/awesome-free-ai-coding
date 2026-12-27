@@ -10,6 +10,8 @@ import re
 from html.parser import HTMLParser
 from typing import TYPE_CHECKING
 
+from .page_reader import unique_object
+
 if TYPE_CHECKING:
     from .models import Entry
 
@@ -37,15 +39,6 @@ class _CodeBlocks(HTMLParser):
             self.parts.append(data)
 
 
-def _unique_object(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError("duplicate JSON key")
-        result[key] = value
-    return result
-
-
 def _config_examples(body: str) -> list[tuple[str, object]]:
     parser = _CodeBlocks()
     parser.feed(body)
@@ -56,7 +49,7 @@ def _config_examples(body: str) -> list[tuple[str, object]]:
     examples = []
     for block in blocks:
         try:
-            config = json.loads(block, object_pairs_hook=_unique_object)
+            config = json.loads(block, object_pairs_hook=unique_object)
         except (ValueError, RecursionError):
             config = None
         examples.append((block, config))

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'qwen4-35b-a3b free: 2 providers, limits and ids, provider probes 2026-12-23 or later'
-description: qwen4-35b-a3b is served free by Destiny and cheapllm.shop. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'qwen4-35b-a3b free: 1 provider, limits and ids, provider probes 2026-12-23'
+description: qwen4-35b-a3b is served free by Destiny. It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/qwen4-35b-a3b/
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-27
 crumb: qwen4-35b-a3b
 ---
 
@@ -11,7 +11,7 @@ crumb: qwen4-35b-a3b
 
 # Where qwen4-35b-a3b is free
 
-**2 rows on the list serve `qwen4-35b-a3b` free:** Destiny and cheapllm.shop. None asks for a card. The providers' last scheduled probes were on 2026-12-23 or later; their offers are rechecked twice a week.
+**One row on the list serves `qwen4-35b-a3b` free:** Destiny. It asks for no card. The provider's last scheduled probe was on 2026-12-23; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -36,19 +36,9 @@ Use the direct Mac download on Apple Silicon with macOS 15 or later. Destiny Swi
 
 - No API endpoint to paste: this row is a tool you install or sign in to.
 
-### [cheapllm.shop](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/)
+## Rows that listed it before
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-24 · listed since 2026-12-25
-
-Model API with free Chat Completions and Messages for personal use
-
-- Limits, in the vendor's words: Free requests: 4 requests at once per account
-
-Register by email and create an API key. Free requests need no credit. Do not resell or proxy free access. The operator retains request metadata and signed-in chat history.
-- Base URL: `https://cheapllm.shop/v1`
-- Key: `CHEAPLLM_SHOP_API_KEY` — get one at <https://cheapllm.shop/signup>
-- Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://cheapllm.shop`
-- Callable ids: `qwen4-35b-a3b`
+- [cheapllm.shop](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/) — listed 2026-12-25 to 2026-12-27; the row itself is archived
 
 ---
 

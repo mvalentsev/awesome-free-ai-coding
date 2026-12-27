@@ -406,7 +406,8 @@ If the vendor splits a limit, replace the affected alias with the new quote
 and normalize the registry. Keep shorter selectors specific to their quota.
 For a table, set `amount_from_quote: true` with the full value
 in `table.cell_part`. The probe compares the entire selected cell, including
-the unit and interval printed there. For a cell in the form
+the unit and interval printed there. For a cell with `N/min, M/hr, D/day`,
+select one request rate per period. For a cell in the form
 “N, on a S-second sliding window” the amount comes from N and the configured
 period and window must span S seconds.
 Set `window_from_quote: true` when `period_quote` selects one
@@ -504,7 +505,7 @@ independent evidence.
 
 Set `probe.catalog_requirements` on a page probe when its catalog publishes
 the access terms for configured model IDs. Each requirement matches a
-top-level field with the exact string or boolean value. A missing or changed
+top-level field with the exact string, boolean or integer value. A missing or changed
 field means that ID cannot verify the advertised lane.
 Use a dotted path for a field inside an object, such as a model's tool support.
 For a field containing a list of routes, use a mapping of exact conditions.

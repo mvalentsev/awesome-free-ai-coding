@@ -3,7 +3,7 @@ layout: default
 title: 'Teapot Router free tier (archived): what it offered, and why it left the list'
 description: Independent prepaid API gateway with discretionary signup credit. The homepage says signup usually comes without credit. The machine-readable guide still says “Signup includes trial credit”. Verify your email and check the balance in your workspace before using a live key. The homepage now…
 permalink: /providers/teapotrouter/
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-27
 crumb: Teapot Router
 ---
 
@@ -23,7 +23,7 @@ The row named no free model.
 
 ## Limits, in the vendor's words
 
-Discretionary signup credit: One-time credits allowance: published sources disagree per account
+Discretionary signup credit: One-time credits per account (published sources disagree)
 
 The homepage says signup usually comes without credit. The machine-readable guide still says “Signup includes trial credit”. Verify your email and check the balance in your workspace before using a live key. The homepage now advertises a draw for a first top-up bonus. Eligible users must top up before their coupon expires. A platform administrator can separately grant test credit for real requests. Demo balances cannot pay for requests. Purchased balances do not expire. The pricing page says “Minimum top-up $3”. Available models depend on account access. The gateway sends requests to upstream providers and keeps usage, billing and audit records. Upstream retention and training rules are not established.
 

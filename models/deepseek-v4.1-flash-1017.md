@@ -3,7 +3,7 @@ layout: default
 title: 'deepseek-v4.1-flash-1017 free: no current listing, last listed 2026-12-21'
 description: No row currently lists deepseek-v4.1-flash-1017 under Free models. The list carried it at TokenRouter, Freebuff, AMD Radeon Cloud Token Factory and cheapllm.shop until 2026-12-21. Each row's page gives its current offer.
 permalink: /models/deepseek-v4.1-flash-1017/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-27
 crumb: deepseek-v4.1-flash-1017
 ---
 
@@ -20,7 +20,7 @@ crumb: deepseek-v4.1-flash-1017
 - [TokenRouter](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/) — listed 2026-12-18 to 2026-12-21
 - [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/) — listed 2026-11-08 to 2026-12-18
 - [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/) — listed 2026-12-02 to 2026-12-18
-- [cheapllm.shop](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/) — listed 2026-11-24 to 2026-12-17
+- [cheapllm.shop](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/) — listed 2026-11-24 to 2026-12-17; the row itself is archived
 
 ## Related models
 

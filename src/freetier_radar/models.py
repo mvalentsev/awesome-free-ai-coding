@@ -13,7 +13,7 @@ from urllib.parse import quote, urlparse
 import yaml
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, ValidationInfo, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, ValidationInfo, field_validator, model_validator
 
 from .words import number
 from .quotas import UsageQuota, QuotaTable, _numbers
@@ -487,6 +487,9 @@ def catalog_field(kind: ProbeType | str) -> str:
     return "endpoint" if kind == ProbeType.API_MODELS else "catalog"
 
 
+CatalogValue = StrictStr | StrictBool | StrictInt
+
+
 class Probe(BaseModel):
     type: ProbeType
     endpoint: str
@@ -501,8 +504,8 @@ class Probe(BaseModel):
     authenticated_models: bool = Field(default=False, exclude_if=lambda v: not v)
     catalog_requirements: dict[
         Annotated[str, Field(min_length=1)],
-        StrictStr | StrictBool | Annotated[
-            dict[Annotated[str, Field(min_length=1)], StrictStr | StrictBool], Field(min_length=1)],
+        CatalogValue | Annotated[
+            dict[Annotated[str, Field(min_length=1)], CatalogValue], Field(min_length=1)],
     ] = Field(default_factory=dict, exclude_if=lambda v: not v)
     # page-keywords: keywords the vendor serves only inside the page's machinery
     # — a framework state blob, an OpenAPI enum, an i18n bundle. `keywords` is
@@ -3300,14 +3303,14 @@ class _SharedHeaders(list):
         self.anchor = anchor
 
 
-class _SharedAccess(dict):
+class _SharedMapping(dict):
     def __init__(self, condition: dict, anchor: str):
         super().__init__(condition)
         self.anchor = anchor
 
 
 _RegistryDumper.add_representer(_EvidenceText, yaml.SafeDumper.represent_str)
-_RegistryDumper.add_representer(_SharedAccess, _RegistryDumper.represent_shared)
+_RegistryDumper.add_representer(_SharedMapping, _RegistryDumper.represent_shared)
 _RegistryDumper.add_representer(_SharedHeaders, _RegistryDumper.represent_shared)
 _RegistryDumper.add_representer(
     _FlowList, lambda d, data: d.represent_sequence("tag:yaml.org,2002:seq", data, flow_style=True))
@@ -3525,6 +3528,7 @@ def _link_evidence(row: dict) -> None:
     # records and followed documents can change independently.
     fragments = {}
     tables = {}
+    selected_cells = {}
     script_quotes = {}
     for number, quota in enumerate(row.get("quotas", []), start=1):
         for i, mid in enumerate(quota.get("model_ids", [])):
@@ -3536,6 +3540,13 @@ def _link_evidence(row: dict) -> None:
                     table["rows"][i] = active[label]
             source = number if quota.get("follow") else quota.get("source")
             columns = _link_table(table, f"{row['id']}-table-{number}", tables, source)
+            if table.get("cell_part"):
+                # The same cell may publish several periods. Never link equal
+                # values from a different plan, row, column, tab or document.
+                key = (table["headers"].anchor, table["column"], table.get("row_column", 0),
+                       tuple(table["rows"]), tuple(sorted(table.get("where", {}).items())), table["cell_part"])
+                quota["table"] = selected_cells.setdefault(
+                    key, _SharedMapping(table, f"{row['id']}-quota-{number}-table"))
             labels = {str(label): label for label in table["rows"]}
             labels[table["column"]] = columns[table["column"]]
             for field in ("quote", "condition_quote", "period_quote"):
@@ -3544,12 +3555,17 @@ def _link_evidence(row: dict) -> None:
         page = quota.get("read", "page") == "page" and not quota.get("follow")
         scope = (quota.get("source"), tuple(quota.get("model_ids", [])),
                  tuple(quota.get("families", []))) if page else number
-        # Two measured rates can share one unresolved scope. Keep independent
-        # reviews for different plans, conditions, subjects and sources.
-        if (page and quota.get("amount_from_quote") and quota.get("period")
-                and quota["scope"] == "unspecified" and not quota.get("state")):
+        shared_cell = table and table.get("cell_part")
+        if shared_cell:
+            scope = (quota["table"].anchor, tuple(quota.get("model_ids", [])),
+                     tuple(quota.get("families", [])))
+        # One cell or one unresolved page scope can cover multiple periods.
+        # Keep independent reviews for different plans, conditions and subjects.
+        if ((shared_cell or (page and quota.get("scope") == "unspecified"))
+                and quota.get("amount_from_quote") and quota.get("period")
+                and quota.get("reviewed_on") and not quota.get("state")):
             day = quota["reviewed_on"]
-            key = (scope, quota["quote"], quota.get("label"), quota.get("condition"), day)
+            key = (scope, quota["scope"], quota["quote"], quota.get("label"), quota.get("condition"), day)
             quota["reviewed_on"] = fragments.setdefault(
                 key, _EvidenceText(day, f"{row['id']}-quota-{number}-reviewed"))
         for field in ("quote", "condition_quote", "period_quote", "reset"):
@@ -3607,7 +3623,7 @@ def _link_evidence(row: dict) -> None:
             if condition.get("source"):
                 key = (mid in active, tuple(sorted(condition.items())))
                 if key not in shared:
-                    shared[key] = _SharedAccess(condition, f"{row['id']}-{field}-access-{i}")
+                    shared[key] = _SharedMapping(condition, f"{row['id']}-{field}-access-{i}")
                 conditions[mid] = shared[key]
     if row.get("url") in links:
         row["url"] = links[row["url"]]

@@ -2379,6 +2379,8 @@ async def test_page_catalog_gap_does_not_verify_named_free_access(free_part, ava
      ProbeStatus.INCONCLUSIVE, 'requires_data_sale_optin'),
     ([{'id': 'published', 'requires_training_optin': 0}], ['published'],
      ProbeStatus.INCONCLUSIVE, 'requires_training_optin'),
+    ([{'id': 'published', 'cost': False}], ['published'], ProbeStatus.INCONCLUSIVE, 'cost'),
+    ([{'id': 'published', 'cost': 0.01}], ['published'], ProbeStatus.INCONCLUSIVE, 'cost'),
     ([{'id': 'published', 'requires_data_sale_optin': None}], ['published'],
      ProbeStatus.INCONCLUSIVE, 'requires_data_sale_optin'),
     ([{'id': 'published', 'chat_only': True}], ['published'],
@@ -2395,7 +2397,7 @@ async def test_page_catalog_requires_exact_access_metadata(models, configured, e
     entry.provisional = True
     entry.first_seen = date(2026, 7, 1)
     entry.last_verified = date(2026, 7, 10)
-    requirements = {'access_tier': 'standard', 'requires_training_optin': False,
+    requirements = {'cost': 0, 'access_tier': 'standard', 'requires_training_optin': False,
                     'requires_data_sale_optin': False, 'chat_only': False}
     entry.probe = type(entry.probe).model_validate(
         {**entry.probe.model_dump(), 'catalog_requirements': requirements})
@@ -4192,3 +4194,21 @@ async def test_free_page_requires_separate_evidence_for_a_shorter_family(other):
     assert result.status is (ProbeStatus.PASS if other else ProbeStatus.STALE_MODELS)
     if not other:
         assert result.detail.endswith(": glm-5.3")
+
+
+@pytest.mark.parametrize('row,verified', [
+    ('"model":"free","input":0,"output":0', True),
+    ('"model":"free","input":0,"output":1', False),
+    ('"id":"paid","model":"free","input":0,"output":0', False),
+    ('"id":"free","input":0,"output":1,"output":0', False),
+])
+@respx.mock
+async def test_price_catalog_requires_a_unique_free_route(row, verified):
+    entry = catalog_entry("free")
+    entry.free_part = FreePart.MODELS
+    entry.probe.catalog_requirements = {"input": 0, "output": 0}
+    respx.get("https://x.ai/pricing").respond(200, text=PAGE_OK)
+    respx.get("https://api.x.ai/v1/models").respond(200, text='{"models":[{' + row + '}]}')
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, entry, attempts=1, backoff=0)
+    assert result.status is (ProbeStatus.PASS if verified else ProbeStatus.INCONCLUSIVE)

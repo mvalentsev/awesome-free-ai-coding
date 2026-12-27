@@ -28,6 +28,7 @@ def card_entry(*, dated=False):
     ({"id": "org/m", "lane": {"free": True}}, ProbeStatus.PASS),
     ({"id": "other", "lane": {"free": True}}, ProbeStatus.STALE_IDS),
     ({"id": "org/m", "lane": {"free": 1}}, ProbeStatus.STALE_IDS),
+    ('{"id":"org/m","lane":{"free":false,"free":true}}', ProbeStatus.STALE_IDS),
     ({"detail": "Model card not found"}, ProbeStatus.STALE_IDS),
     (None, ProbeStatus.STALE_IDS),
 ])
@@ -38,7 +39,9 @@ async def test_live_offer_checks_each_callable_card(card, expected):
     source = prefix + "org%2Fm"
     respx.get(entry.probe.endpoint).respond(200, text="Free chat models for developers")
     respx.get(prefix + "ok").respond(200, json={"id": "ok", "lane": {"free": True}})
-    if card:
+    if isinstance(card, str):
+        respx.get(source).respond(200, text=card)
+    elif card:
         respx.get(source).respond(200, json=card)
     else:
         respx.get(source).respond(404)

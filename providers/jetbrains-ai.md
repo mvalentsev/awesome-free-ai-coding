@@ -3,7 +3,7 @@ layout: default
 title: 'JetBrains AI (AI Free) free tier: limits, free models, verified 2026-12-24'
 description: 'Code completion and a limited cloud AI allowance in eligible JetBrains IDEs. Free models: mellum. Check the AI widget before counting on a refill. The AI Assistant guide describes a recurring allowance. An older licensing page calls it a “one-time, non-renewable limited quota for cloud LLM usage.”…'
 permalink: /providers/jetbrains-ai/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-27
 crumb: JetBrains AI (AI Free)
 ---
 
@@ -23,7 +23,7 @@ Code completion and a limited cloud AI allowance in eligible JetBrains IDEs.
 
 ## Limits, in the vendor's words
 
-AI Free: 3 credits/30 days (published sources disagree) per account (The window starts at first use of the AI licence.)
+AI Free: 3 credits/30 days per account (published sources disagree) (The window starts at first use of the AI licence.)
 
 Unmetered completions per account
 

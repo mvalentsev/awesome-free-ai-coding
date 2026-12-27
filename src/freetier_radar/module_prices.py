@@ -8,7 +8,7 @@ import httpx
 from pygments.lexers.javascript import JavascriptLexer
 from pygments.token import Punctuation
 
-from .page_reader import browser_challenge, page_scripts
+from .page_reader import browser_challenge, page_scripts, unique_object
 from .source_urls import valid_source_url
 
 
@@ -40,13 +40,6 @@ _KEY = re.compile(rf'({_STRING})|([A-Za-z_$][\w$]*)(?=\s*:)')
 _MODEL = re.compile(rf'(?:\[|,)\s*(\{{)\s*(?:"model"|model)\s*:\s*({_STRING})')
 
 
-def _unique(pairs):
-    result = dict(pairs)
-    if len(result) != len(pairs):
-        raise ValueError("duplicate price record property")
-    return result
-
-
 def free_module_tariff(body: str, label: str) -> bool:
     target = json.dumps(label, ensure_ascii=False)
     candidates = {m.start(1) for m in _MODEL.finditer(body) if m[2] == target}
@@ -67,7 +60,7 @@ def free_module_tariff(body: str, label: str) -> bool:
     literal = body[starts[0]:starts[0] + 8192]
     quoted = _KEY.sub(lambda m: m[1] or json.dumps(m[2]), literal)
     try:
-        record, end = json.JSONDecoder(object_pairs_hook=_unique).raw_decode(quoted)
+        record, end = json.JSONDecoder(object_pairs_hook=unique_object).raw_decode(quoted)
         price = record["free"]
         return (quoted[end:].lstrip().startswith((",", "]"))
                 and set(price) == {"input", "output"}

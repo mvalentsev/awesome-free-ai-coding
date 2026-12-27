@@ -3,7 +3,7 @@ layout: default
 title: 'Routeway free tier: limits, free models, verified 2026-12-24'
 description: OpenAI-compatible gateway with a rotating :free chat-model lane beside metered models. The FAQ and rate-limit docs disagree on the per-minute cap. Free IDs end in :free, rotate and may be removed at any time. At a cap they return 429; paid twins require a positive balance. The FAQ describes signup…
 permalink: /providers/routeway/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-27
 crumb: Routeway
 ---
 
@@ -23,9 +23,9 @@ No free model family is currently listed here; callable ids, where the row has t
 
 ## Limits, in the vendor's words
 
-Rate-limits documentation: 5 requests/minute (published sources disagree) per account
+Rate-limits documentation: 5 requests/minute per account (published sources disagree)
 
-FAQ: 20 requests/minute (published sources disagree) per account
+FAQ: 20 requests/minute per account (published sources disagree)
 
 Free models: 200 requests/day per account
 

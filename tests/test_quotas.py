@@ -145,6 +145,46 @@ def test_derived_quota_rejects_unreliable_number_evidence(overrides, expected):
         UsageQuota.model_validate({**quota, 'amount_from_quote': True, **overrides})
 
 
+@pytest.mark.parametrize('cell,period', [
+    ('10/min, 10/hr, 10/day', 'week'),
+    ('10/min, 10/min, 10/day', 'day'),
+])
+def test_table_rates_need_one_matching_period(cell, period):
+    from freetier_radar.quotas import UsageQuota
+
+    with pytest.raises(ValueError, match='request rates'):
+        UsageQuota(unit='requests', period=period, scope='ip', source=QUOTA['source'],
+                   quote='Requests per IP', read='table', amount_from_quote=True,
+                   table=dict(headers=['Tier', 'Rate limit'], column='Rate limit',
+                              rows=['Anonymous'], cell_part=cell))
+
+
+@pytest.mark.parametrize('published', ['10/min', '110/min', '10/min, 20/min'])
+@respx.mock
+async def test_combined_rates_use_the_exact_plan_cell(published, tmp_path):
+    from freetier_radar.models import load_registry, save_registry
+
+    cell = '10/min, 30/hr, 1,000/day'
+    table = {'headers': ['Tier', 'Rate limit'], 'column': 'Rate limit',
+             'rows': ['Anonymous'], 'cell_part': cell}
+    quotas = [dict(unit='requests', period=period, scope='ip', source=QUOTA['source'],
+                   quote='Requests per IP', read='table', amount_from_quote=True, table=table)
+              for period in ('minute', 'hour', 'day')]
+    entry = Entry.model_validate({**BASE, 'quotas': quotas})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [entry])
+    assert path.read_text().count(cell) == 1
+    saved, = load_registry(path)
+    assert [q.amount for q in saved.quotas] == [10, 30, 1000]
+    respx.get(entry.probe.endpoint).respond(200, text=entry.probe.keywords[0])
+    respx.get(QUOTA['source']).respond(200, text=(
+        f'Requests per IP: {cell}\n| Tier | Rate limit |\n|---|---|\n'
+        f'| Anonymous | {cell.replace("10/min", published)} |\n| Paid | {cell} |'))
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, saved, attempts=1, backoff=0)
+    assert result.status is (ProbeStatus.PASS if published == '10/min' else ProbeStatus.STALE_IDS)
+
+
 @pytest.mark.parametrize("window", [60, 90])
 @respx.mock
 async def test_table_rate_checks_the_entire_window(window):
@@ -285,6 +325,7 @@ def trae_script_entry(registry_entry):
     ('completion', True), ('tasks', True), ('price', True),
     ('duplicate', True), ('missing-free', True), ('boolean', True),
     ('missing-script', True), ('duplicate-script', True), ('invalid-json', True),
+    ('duplicate-price', True),
     ('inert-script', True), ('inert-copy', False),
     ('expired-review', True),
 ])
@@ -309,6 +350,8 @@ async def test_trae_free_quota_stays_bound_to_its_zero_price_sku(trae_script_ent
     if change == 'missing-free': products = [paid]
     payload = json.dumps({'loaderData': {'__header-footer-layout/pricing/page': {'productList': {'products': products}}}}, separators=(',', ':'))
     if change == 'invalid-json': payload = '{'
+    if change == 'duplicate-price':
+        payload = payload.replace('"display_price":"$0"', '"display_price":"$5","display_price":"$0"')
     script = '<script type="application/json" id="__MODERN_ROUTER_DATA__">' + payload + '</script>'
     if change == 'missing-script': script = ''
     if change == 'duplicate-script': script += script
@@ -487,8 +530,7 @@ def test_conflicting_published_ceilings_are_distinct_from_an_unpublished_allowan
     quota = UsageQuota.model_validate({**QUOTA, 'amount': None, 'period': 'concurrent',
                                       'state': 'disputed', 'scope': 'key', 'reviewed_on': '2026-10-28'})
     text = quota_text(quota)
-    assert 'published sources disagree' in text
-    assert 'not published' not in text
+    assert text == 'Concurrent requests per key (published sources disagree)'
 
 @pytest.mark.parametrize('phrase', ['günde 500.000 token', 'günde 500 bin token'])
 @pytest.mark.parametrize('changed', [False, True])

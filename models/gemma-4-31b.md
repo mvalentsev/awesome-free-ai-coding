@@ -3,7 +3,7 @@ layout: default
 title: 'gemma-4-31b free: 6 providers, limits and ids, provider probes 2026-12-24'
 description: gemma-4-31b is served free by OpenRouter (free models), Requesty, AIHubMix (free models), Regolo AI, AMD Radeon Cloud Token Factory and Opper. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemma-4-31b/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-27
 crumb: gemma-4-31b
 ---
 
@@ -120,11 +120,11 @@ China-site AMD AI Developer Program account and API key required. Registration a
 
 🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-09-17
 
-EU-hosted model gateway advertising a free route before adding a card; current documentation conflicts on its availability
+Model gateway with free API access before adding a card
 
-- Limits, in the vendor's words: Advertised route; free access unconfirmed: Usage allowance: published sources disagree (period not published); scope not published
+- Limits, in the vendor's words: Free API access: Usage allowance: amount not published (period not published); scope not published
 
-The signup guide advertises a free US-hosted Gemma route before adding a card, but the current directory has no free routes and its Gemma page lists paid alternatives. The API catalog retains the ID without a price or availability claim. Free access remains unconfirmed. Check the serving provider's training and retention policies before sending code.
+Google Cloud hosts the Gemma routes in the US. Both Google Cloud and Poolside retain content for abuse monitoring. Check the provider's data policy before sending code.
 - Base URL: `https://api.opper.ai/v3/compat`
 - Key: `OPPER_API_KEY` — get one at <https://platform.opper.ai/settings/api-keys>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://api.opper.ai/v3/compat`

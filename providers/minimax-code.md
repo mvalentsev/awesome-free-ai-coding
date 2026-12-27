@@ -3,7 +3,7 @@ layout: default
 title: 'MiniMax Code free tier: limits, free models, verified 2026-12-24'
 description: Daily coding credits via check-in. Eligibility for free accounts is disputed. Global users report failed check-ins on free accounts. Before starting a task, confirm the credit balance in desktop Settings or check the reward and expiry with /checkin in the terminal. The usage guide gives no fixed…
 permalink: /providers/minimax-code/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-27
 crumb: MiniMax Code
 ---
 
@@ -23,7 +23,7 @@ The free offer is a budget for model usage across the catalog. See Limits for it
 
 ## Limits, in the vendor's words
 
-Check-in: Daily points allowance: published sources disagree per account
+Check-in: Daily points per account (published sources disagree)
 
 Global users report failed check-ins on free accounts. Before starting a task, confirm the credit balance in desktop Settings or check the reward and expiry with /checkin in the terminal. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.
 

@@ -1213,17 +1213,23 @@ model_list:
     api_base: https://api.opper.ai/v3/compat
     api_key: os.environ/OPPER_API_KEY
     use_chat_completions_api: true
+- model_name: opper/gemini/gemma-4-26b-moe
+  litellm_params:
+    model: openai/gemini/gemma-4-26b-moe
+    api_base: https://api.opper.ai/v3/compat
+    api_key: os.environ/OPPER_API_KEY
+    use_chat_completions_api: true
+- model_name: opper/poolside/laguna-s-2.1
+  litellm_params:
+    model: openai/poolside/laguna-s-2.1
+    api_base: https://api.opper.ai/v3/compat
+    api_key: os.environ/OPPER_API_KEY
+    use_chat_completions_api: true
 - model_name: blockrun/poolside/laguna-xs-2.1
   litellm_params:
     model: openai/poolside/laguna-xs-2.1
     api_base: https://blockrun.ai/api/v1
     api_key: none
-    use_chat_completions_api: true
-- model_name: cheapllm-shop/qwen4-35b-a3b
-  litellm_params:
-    model: openai/qwen4-35b-a3b
-    api_base: https://cheapllm.shop/v1
-    api_key: os.environ/CHEAPLLM_SHOP_API_KEY
     use_chat_completions_api: true
 - model_name: freeai/auto/coding:free
   litellm_params:
@@ -1440,6 +1446,24 @@ model_list:
     model: openai/glm-4.1v-thinking-flash
     api_base: https://aiapi-pro.com/v1
     api_key: os.environ/NOVAI_API_KEY
+    use_chat_completions_api: true
+- model_name: yingsuan/glm-4-flash
+  litellm_params:
+    model: openai/glm-4-flash
+    api_base: https://yingsuan.top/v1
+    api_key: os.environ/YINGSUAN_API_KEY
+    use_chat_completions_api: true
+- model_name: yingsuan/glm-4.7-flash
+  litellm_params:
+    model: openai/glm-4.7-flash
+    api_base: https://yingsuan.top/v1
+    api_key: os.environ/YINGSUAN_API_KEY
+    use_chat_completions_api: true
+- model_name: yingsuan/Qwen/Qwen2.5-7B-Instruct
+  litellm_params:
+    model: openai/Qwen/Qwen2.5-7B-Instruct
+    api_base: https://yingsuan.top/v1
+    api_key: os.environ/YINGSUAN_API_KEY
     use_chat_completions_api: true
 - model_name: infron/qwen/qwen4-35b-a3b-uncensored:free
   litellm_params:

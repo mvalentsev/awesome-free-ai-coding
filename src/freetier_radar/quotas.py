@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import re
-import json
 from collections.abc import Iterator
 from html.parser import HTMLParser
 from datetime import date
@@ -58,36 +57,8 @@ def json_field(value: object, path: str, *, missing: object = None) -> object:
 
 
 def _script_value(body: str, binding: QuotaScriptField):
-    from .page_reader import without_templates
-
-    class Scripts(HTMLParser):
-        def __init__(self):
-            super().__init__()
-            self.values, self.current, self.matches = [], None, 0
-
-        def handle_starttag(self, tag, attrs):
-            attrs = dict(attrs)
-            if tag == 'script' and attrs.get('id') == binding.script_id:
-                self.matches += 1
-                self.current = [] if attrs.get('type', '').casefold() == 'application/json' else None
-
-        def handle_data(self, data):
-            if self.current is not None:
-                self.current.append(data)
-
-        def handle_endtag(self, tag):
-            if tag == 'script' and self.current is not None:
-                self.values.append(''.join(self.current))
-                self.current = None
-
-    parser = Scripts()
-    parser.feed(without_templates(body))
-    if parser.matches != 1 or len(parser.values) != 1:
-        return None
-    try:
-        rows = json_field(json.loads(parser.values[0]), binding.collection)
-    except (ValueError, TypeError):
-        return None
+    from .page_reader import json_script
+    rows = json_field(json_script(body, binding.script_id), binding.collection)
     if not isinstance(rows, list):
         return None
     selected = [row for row in rows if isinstance(row, dict)
@@ -269,12 +240,10 @@ def _table_changes(body: str, quota: UsageQuota) -> list[str]:
     notes = []
     for row in binding.rows:
         values = [value for name, value in matches if name == row]
-        if quota.amount_from_quote:
+        if binding.cell_part:
             valid = values == [binding.cell_part]
         else:
-            cell = binding.cell_part or (values[0] if len(values) == 1 else '')
-            valid = (len(values) == 1 and (not binding.cell_part or binding.cell_part in values[0])
-                     and _numbers(cell) == {quota.amount})
+            valid = len(values) == 1 and _numbers(values[0]) == {quota.amount}
         if not valid:
             notes.append(f'quota table {row} / {binding.column}: changed, ambiguous or unreadable cell')
     return notes
@@ -502,9 +471,18 @@ class UsageQuota(BaseModel):
             if 'window' in self.model_fields_set and self.window != window:
                 raise ValueError('quota.window does not match the interval in its source phrase')
             self.window = window
+        if fixed and self.read == 'table' and self.table and self.table.cell_part:
+            self.amount_from_quote = True
         if self.amount_from_quote:
             if self.read == 'table' and self.table and self.table.cell_part:
                 phrase = self.table.cell_part
+                rates = re.fullmatch(rf'(?P<minute>{_COUNT})/min, (?P<hour>{_COUNT})/hr, (?P<day>{_COUNT})/day', phrase)
+                if rates:
+                    if self.unit != 'requests' or self.period not in rates.groupdict() or self.window != 1:
+                        raise ValueError('quota unit and period must match the request rates in the cell')
+                    phrase = rates[self.period]
+                elif phrase.count('/') > 1:
+                    raise ValueError('ambiguous request rates in the table cell')
                 rate = re.fullmatch(r'([1-9]\d*), on a ([1-9]\d*)-second sliding window', phrase)
                 if rate:
                     seconds = {'second': 1, 'minute': 60, 'hour': 3600}.get(self.period)
@@ -766,9 +744,10 @@ def quota_value(q: UsageQuota) -> str:
         periods = 'rolling ' + periods
     if q.amount is None:
         window = ('Rolling ' if q.rolling else '') + (f'{q.window}-{q.period}' if q.window != 1 else PERIOD_ADJECTIVES[q.period])
-        status = {'variable':'amount varies','account-specific':'see your account for values',
-                  'disputed':'published sources disagree'}.get(q.state,'amount not published')
-        text = (window + ' ' + q.unit + ' allowance: ' + status).strip()
+        text = (window + ' ' + q.unit).strip()
+        if q.state != 'disputed':
+            status = {'variable':'amount varies', 'account-specific':'see your account for values'}
+            text += ' allowance: ' + status.get(q.state, 'amount not published')
         if q.period is None:
             text += ' (period not published)'
         return text[0].upper() + text[1:] if q.period is None else text
@@ -783,8 +762,6 @@ def quota_value(q: UsageQuota) -> str:
         value += ' (period not published)'
     else:
         value += (' per ' if q.unit == 'one-hour sessions' else '/') + periods
-    if q.state == 'disputed':
-        value += ' (published sources disagree)'
     return value
 
 
@@ -824,7 +801,7 @@ def quota_summary(entry: Entry) -> str:
     groups = {}
     for row in structured_quotas(entry):
         q = UsageQuota.model_validate(row)
-        key = (q.label, q.scope, q.condition, q.reset, () if q.label else tuple(q.subjects))
+        key = (q.label, q.scope, q.condition, q.reset, q.state == 'disputed', () if q.label else tuple(q.subjects))
         groups.setdefault(key, []).append(q)
     partitions = []
     for key, quotas in groups.items():
@@ -842,13 +819,15 @@ def quota_summary(entry: Entry) -> str:
                      for q in quotas if set(q.subjects) & set(ids)]
             partitions.append((key, bound))
     paragraphs = []
-    for (label, scope, condition, reset, _), quotas in partitions:
+    for (label, scope, condition, reset, disputed, _), quotas in partitions:
         words = []
         for q in quotas:
             value = quota_value(q)
             if value not in words:words.append(value)
         scoped = SCOPE_WORDS[scope]
         text = (label + ': ' if label else '') + '; '.join(words) + ('; ' if scope == 'unspecified' else ' ') + scoped
+        if disputed:
+            text += ' (published sources disagree)'
         if condition:
             text += ' (' + condition + ')'
         ids = list(dict.fromkeys(mid for q in quotas for mid in q.subjects))

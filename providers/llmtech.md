@@ -3,7 +3,7 @@ layout: default
 title: 'LLM Tech free tier (archived): what it offered, and why it left the list'
 description: 'EU inference provider whose quickstart publishes a shared trial key: 20M tokens a day per IP, tools included, no account; API access ends November 1 at 00:00 UTC. Free models: qwen3.8-27b. The API is scheduled to stop on November 1, 2026 at 00:00 UTC. The public trial key counts prompt and…'
 permalink: /providers/llmtech/
-last_modified_at: 2026-11-01
+last_modified_at: 2026-12-27
 crumb: LLM Tech
 ---
 
@@ -25,7 +25,7 @@ EU inference provider whose quickstart publishes a shared trial key: 20M tokens 
 
 20,000,000 tokens/day per IP. reset at 00:00 UTC
 
-Shared trial key: Concurrent requests allowance: published sources disagree per key
+Shared trial key: Concurrent requests per key (published sources disagree)
 
 64 requests at once shared across the endpoint
 

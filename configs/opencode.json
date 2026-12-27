@@ -915,6 +915,12 @@
       "models": {
         "gemini/gemma-4-31b": {
           "name": "gemini/gemma-4-31b"
+        },
+        "gemini/gemma-4-26b-moe": {
+          "name": "gemini/gemma-4-26b-moe"
+        },
+        "poolside/laguna-s-2.1": {
+          "name": "poolside/laguna-s-2.1"
         }
       }
     },
@@ -927,19 +933,6 @@
       "models": {
         "poolside/laguna-xs-2.1": {
           "name": "poolside/laguna-xs-2.1"
-        }
-      }
-    },
-    "cheapllm-shop": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "cheapllm.shop",
-      "options": {
-        "baseURL": "https://cheapllm.shop/v1",
-        "apiKey": "{env:CHEAPLLM_SHOP_API_KEY}"
-      },
-      "models": {
-        "qwen4-35b-a3b": {
-          "name": "qwen4-35b-a3b"
         }
       }
     },
@@ -1195,6 +1188,25 @@
         },
         "glm-4.1v-thinking-flash": {
           "name": "glm-4.1v-thinking-flash"
+        }
+      }
+    },
+    "yingsuan": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "YingSuan AI",
+      "options": {
+        "baseURL": "https://yingsuan.top/v1",
+        "apiKey": "{env:YINGSUAN_API_KEY}"
+      },
+      "models": {
+        "glm-4-flash": {
+          "name": "glm-4-flash"
+        },
+        "glm-4.7-flash": {
+          "name": "glm-4.7-flash"
+        },
+        "Qwen/Qwen2.5-7B-Instruct": {
+          "name": "Qwen/Qwen2.5-7B-Instruct"
         }
       }
     },

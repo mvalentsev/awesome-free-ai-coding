@@ -19,13 +19,13 @@ import httpx
 
 from .models import QUALIFICATION_DAYS as PROVISIONAL_PROMOTE_DAYS
 from .page_reader import (browser_challenge, empty_app_page, empty_framer_page,
-                          page_evidence, recover_page, recover_page_sync)
+                          page_evidence, recover_page, recover_page_sync, unique_object)
 from .source_urls import valid_source_url
 from .quotas import json_field
 from .words import contains_phrase
 
 from .models import (
-    KEYLESS_CLIENT_TOKEN, ModelPlanList,
+    CatalogValue, KEYLESS_CLIENT_TOKEN, ModelPlanList,
     utc_today,
     CHALLENGE_MARKERS, DEAD_MARKERS, OPENCODE_OUTPUT_FIELD,
     OPENCODE_LEGACY_OUTPUT_FIELD, Entry, Follow, ModelFamily, Probe, ProbeType,
@@ -1406,6 +1406,10 @@ def _model_id(model: dict) -> str:
         value = model.get(key)
         if isinstance(value, str) and value:
             return value
+    # https://yingsuan.top/v1/pricing (2026-12-27) pairs the request
+    # model with per-token input and output prices.
+    if "input" in model and "output" in model and isinstance(model.get("model"), str):
+        return model["model"]
     return ""
 
 
@@ -1650,8 +1654,8 @@ def _catalog_items(resp: httpx.Response, lane: str | None = None) -> list[dict] 
     there is no `data` — its `models`, the way Opper's keyless catalog answers
     (`{"models": [...]}`)."""
     try:
-        data = resp.json()
-    except json.JSONDecodeError:
+        data = resp.json(object_pairs_hook=unique_object)
+    except (ValueError, RecursionError):
         return None
     return _rows(data, lane)
 
@@ -2494,7 +2498,7 @@ def family_named(resp: httpx.Response, entry: Entry, family: str) -> bool | None
     return family not in unevidenced_families(resp, entry)
 
 
-def _matches_catalog_requirement(actual: object, expected: str | bool | dict[str, str | bool]) -> bool:
+def _matches_catalog_requirement(actual: object, expected: CatalogValue | dict[str, CatalogValue]) -> bool:
     if not isinstance(expected, dict):
         return type(actual) is type(expected) and actual == expected
     # One route must meet all the conditions. An active paid route and a

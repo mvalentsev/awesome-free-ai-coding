@@ -468,7 +468,10 @@ def _named_catalog_policy(root: Path) -> tuple[str, ...]:
 
 
 def _catalog_requirement_fields(root: Path) -> tuple[str, ...]:
-    return ('probe.catalog_requirements',) if 'catalog_requirements' in Probe.model_fields else ()
+    probe = Probe(type='page-keywords', endpoint='https://example.org/offers',
+                  keywords=['Models available for free'], catalog='https://example.org/models',
+                  catalog_requirements={'cost': 0})
+    return ('probe.catalog_requirements',) if type(probe.catalog_requirements['cost']) is int else ()
 
 
 def _catalog_route_policy(root: Path) -> tuple[str, ...]:
@@ -548,7 +551,7 @@ def _request_tier(root: Path) -> tuple[str, ...]:
     return ()
 
 
-def _request_rates(root: Path) -> tuple[str, ...]:
+def _request_rates(root: Path, *, table: bool = False) -> tuple[str, ...]:
     rpm, rph, rpd = (("requests", p) for p in ("minute", "hour", "day"))
     examples = {
         "N requests/minute and M requests/hour": (rpm, rph),
@@ -557,14 +560,21 @@ def _request_rates(root: Path) -> tuple[str, ...]:
         "N tokens a day and M requests a minute per account": (("tokens", "day"), rpm),
         "Free: N RPM, M TPM": (rpm, ("tokens", "minute")),
     }
+    if table:
+        examples = {"N/min, M/hr, D/day": (rpm, rph, rpd)}
     amounts = {"N": 12, "M": 350, "D": 2500}
     for example, selected in examples.items():
         quote = re.sub(r"\b[NMD]\b", lambda m: f"{amounts[m[0]]:,}", example)
+        binding = {}
+        if table:
+            cell = QuotaTable(headers=["Plan", "Rates"], column="Rates", rows=["Free"], cell_part=quote)
+            binding = dict(read="table", table=cell)
+            quote = "Free requests"
         rates = [UsageQuota(source="https://example.org/limits", quote=quote, period=period, unit=unit,
-                            scope="account", amount_from_quote=True) for unit, period in selected]
+                            scope="account", amount_from_quote=True, **binding) for unit, period in selected]
         if [q.amount for q in rates] != list(amounts.values())[:len(selected)]:
             return ()
-    return ("value_phrase", *examples)
+    return tuple(examples) if table else ("value_phrase", *examples)
 
 
 def _standard_catalog(root: Path) -> tuple[str, ...]:
@@ -721,7 +731,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim('CONTRIBUTING.md',
           r'Set `(probe\.catalog_requirements)` on a page probe when its catalog publishes\s+'
           r'the access terms for configured model IDs\. Each requirement matches a\s+'
-          r'top-level field with the exact string or boolean value\. A missing or changed\s+'
+          r'top-level field with the exact string, boolean or integer value\. A missing or changed\s+'
           r'field means that ID cannot verify the advertised lane\.',
           _catalog_requirement_fields,
           'models.Probe and prober._catalog_ids; HTTP access and earned-field controls in tests/test_prober.py'),
@@ -823,6 +833,9 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           lambda root: ('amount_from_quote', 'cell_part') if ('amount_from_quote' in UsageQuota.model_fields
                             and 'cell_part' in QuotaTable.model_fields) else (),
           "quotas.UsageQuota and quotas._table_changes; exact Free-plan cell controls in tests/test_quotas.py"),
+    Claim("CONTRIBUTING.md", r'For a cell with `([^`]+)`,\s+select one request rate per period',
+          lambda root: _request_rates(root, table=True),
+          "quotas.UsageQuota; shared cell and plan isolation in tests/test_quotas.py", generated=True),
     Claim("CONTRIBUTING.md", r'Set `(window_from_quote): true` when `(period_quote)` selects one\s+'
           r'whole interval in the quota quote,.*?The\s+writer derives `(window)`',
           lambda root: tuple(k for k in ('window_from_quote', 'period_quote', 'window') if k in UsageQuota.model_fields),

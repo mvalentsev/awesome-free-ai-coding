@@ -3,7 +3,7 @@ layout: default
 title: 'Ollama Cloud free tier: limits, free models, verified 2026-12-24'
 description: Cloud models with per-token pricing. A free monthly allowance is unconfirmed. The launch announcement described monthly usage for selected models. Current pricing says “Pay as you go accounts pay for each request with usage credits.” It lists monthly credits for Pro, Max and Team. Running models…
 permalink: /providers/ollama-cloud/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-27
 crumb: Ollama Cloud
 ---
 
@@ -23,7 +23,7 @@ The vendor does not identify which models the free offer includes. See Limits fo
 
 ## Limits, in the vendor's words
 
-Monthly credits allowance: published sources disagree per account
+Monthly credits per account (published sources disagree)
 
 The launch announcement described monthly usage for selected models. Current pricing says “Pay as you go accounts pay for each request with usage credits.” It lists monthly credits for Pro, Max and Team. Running models locally is free.
 

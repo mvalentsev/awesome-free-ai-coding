@@ -26,7 +26,7 @@ from pathlib import Path
 
 import httpx
 
-from .page_reader import page_evidence, recover_page
+from .page_reader import page_evidence, recover_page, unique_object
 from .html_actions import visible_words
 from .words import contains_phrase
 from .models import ProbeType, Entry, FreeAccess, RemainingFree, is_archived, load_registry, utc_today
@@ -256,8 +256,8 @@ def _model_card_changes(entry: Entry, bodies: dict[str, str]) -> list[str]:
     notes = []
     for mid, url in entry.card_sources.items():
         try:
-            card = json.loads(bodies.get(url, ""))
-        except ValueError:
+            card = json.loads(bodies.get(url, ""), object_pairs_hook=unique_object)
+        except (ValueError, RecursionError):
             notes.append(f"model card {mid}: source could not be checked")
             continue
         fields = {cards.id_path: mid, **cards.requires}

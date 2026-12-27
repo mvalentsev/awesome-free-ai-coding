@@ -3395,51 +3395,46 @@ watched:
   # free-API lists: offers those lists carry that this one does not.
   - domains: [fittentech.com]
     name: Fitten Code
-    checked_on: '2026-09-27'
+    checked_on: '2026-12-27'
     reason: >-
-      A VS Code, JetBrains, Visual Studio and Vim coding assistant on Fitten's
-      own model with no bring-your-own-key, whose individual use is free by
-      its home page's pricing section and its FAQ — both rendered by script,
-      which no probe can read: code.fittentech.com serves the project's client
-      a 1 KB shell, and neither its VS Code nor its JetBrains marketplace
-      description mentions a free plan (read 2026-09-27).
+      The VS Code and JetBrains listings describe the coding features and
+      offer a free install. Neither specifies a bundled inference allowance.
+      The pricing and FAQ pages at code.fittentech.com return a script shell
+      to the checker.
     reopen_if: >-
-      A page the project's client can read — a static pricing or docs page, a
-      marketplace description — states the free individual plan.
+      A readable plan or current plugin listing confirms bundled model access
+      for individual users.
 
   - domains: [codegeex.cn]
     name: CodeGeeX
-    checked_on: '2026-09-27'
+    checked_on: '2026-12-27'
     reason: >-
-      Zhipu's IDE plugin says "CodeGeeX is available for free to all developers
-      as a plugin product on your IDEs" in its VS Code and JetBrains marketplace
-      descriptions, but its last VS Code release is 2025-09-01 and its last
-      JetBrains one 2025-12-11, codegeex.cn serves a script shell, and nothing
-      a probe reads would change the day the free service stopped answering —
-      the descriptions are a year old (read 2026-09-27). Zhipu's current
-      coding agent is the ZCode row.
+      The VS Code listing still advertises free use. Its latest release and
+      the latest JetBrains release both date from 2025. The plugin description
+      could stay unchanged if hosted completions stopped. The checker cannot
+      read current service terms at codegeex.cn.
     reopen_if: >-
-      A release after 2025-12-11, or a page the client reads that states the
-      free plugin plan today.
+      A new release or current service terms confirm that developers can still
+      use hosted completions for free.
 
   - domains: [codebuff.com]
     name: Codebuff
-    checked_on: '2026-09-27'
+    checked_on: '2026-12-27'
     reason: >-
-      Paid only: subscriptions or "Pay just 1¢ per credit" on
-      codebuff.com/pricing (read 2026-09-27). The same company's free product
-      is Freebuff, a row.
-    reopen_if: codebuff.com publishes a free allowance of its own.
+      The former pricing page at https://www.codebuff.com/pricing now
+      redirects to Freebuff. The directory already lists that offer.
+    reopen_if: >-
+      Codebuff publishes a separate allowance for coding.
 
   - domains: [pieces.app]
     name: Pieces for Developers
-    checked_on: '2026-09-27'
+    checked_on: '2026-12-27'
     reason: >-
-      "Is Pieces free to use? No. … New users start with a 7-day free trial on
-      any plan", and "Starting the 7-day Pro trial takes a card on file"
-      (pieces.app/pricing, read 2026-09-27) — a trial behind a card, which
-      CONTRIBUTING excludes.
-    reopen_if: A plan or trial without a card on file.
+      The Pro trial requires a card. See the trial FAQ at
+      https://pieces.app/pricing.
+    reopen_if: >-
+      Pieces publishes a plan or trial that includes model access without a
+      card.
 
   - domains: [gocodeo.com]
     name: GoCodeo
@@ -3457,33 +3452,35 @@ watched:
 
   - domains: [goose-docs.ai]
     name: goose (Block, now Agentic AI Foundation)
-    checked_on: '2026-09-27'
+    checked_on: '2026-12-27'
     reason: >-
-      An open-source agent that brings no model of its own: "Works with 15+
-      providers … Use API keys or your existing Claude, ChatGPT, or Gemini
-      subscriptions via ACP" (goose-docs.ai), and its free options are other
-      vendors' free tiers — "not all supported LLM Providers provide a free
-      tier" (goose-docs.ai/docs/getting-started/providers/, read 2026-09-27).
-      BYOK only.
-    reopen_if: goose ships a hosted model lane of its own with a free allowance.
+      The free setup examples at
+      https://goose-docs.ai/docs/getting-started/providers/ use other
+      providers’ quotas or local models. The agent supplies no model allowance
+      of its own.
+    reopen_if: >-
+      goose bundles hosted model usage at no charge.
 
   - domains: [pi.dev]
     name: Pi coding agent
-    checked_on: '2026-09-27'
+    checked_on: '2026-12-27'
     reason: >-
-      "15+ providers, hundreds of models … Authenticate via API keys or OAuth"
-      (pi.dev, read 2026-09-27): bring your own key or subscription, no bundled
-      model usage.
-    reopen_if: Pi bundles a free model allowance of its own.
+      Pi connects through a provider login, an API key or a local model. Its
+      provider guide at https://pi.dev/docs/latest/providers does not include
+      free hosted usage.
+    reopen_if: >-
+      Pi includes a hosted model allowance of its own.
 
   - domains: [sourcegraph.com]
     name: Sourcegraph Cody
-    checked_on: '2026-09-27'
+    checked_on: '2026-12-27'
     reason: >-
-      "As of July 23, 2025, the following plans will no longer be available:
-      Cody Free, Cody Pro" (Sourcegraph's blog, read 2026-09-27); Cody is an
-      Enterprise product now. Lists still carry the free tier.
-    reopen_if: Sourcegraph offers an individual plan with free Cody usage again.
+      Sourcegraph discontinued Cody Free and Pro. Its current enterprise
+      pricing at https://sourcegraph.com/pricing offers a team evaluation with
+      individually arranged credits.
+    reopen_if: >-
+      An individual developer can use Cody with an included free allowance
+      again.
 
   - domains: [onomeo.com]
     name: Onomeo
@@ -3498,55 +3495,44 @@ watched:
       offer and activation terms. Review the separately described free-tier
       pooling against its own access mechanism.
 
-  - domains: [yingsuan.top]
-    name: YingSuan AI
-    checked_on: '2026-09-27'
-    reason: >-
-      A reseller of other vendors' models whose free offer is a one-off trial:
-      "Start free with 100 requests — no credit card, no payment required"
-      (yingsuan.top/payment.html, read 2026-09-27) — a hundred calls, then paid.
-    reopen_if: A recurring free allowance, or free models it serves itself.
-
   - domains: [kiraai.vn]
     name: Kira AI
-    checked_on: '2026-09-27'
+    checked_on: '2026-12-27'
     reason: >-
-      A Vietnamese gateway whose own "Kira" models, by its FAQ, combine in-house
-      open-source models with "OpenAI (GPT 5.5), Claude (Claude 4.8) và Gemini
-      (Gemini 3 trở lên)", its packages apply "chỉ áp dụng cho model Kira" (only
-      to the kira- models), and partner models are paid from a VND wallet
-      (kiraai.vn/faq/, read 2026-09-27). No chat model is free in its own right.
+      The homepage advertises daily tokens for the app. The trial at
+      https://kiraai.vn/bang-gia/ lists a different grant for Kira models. The
+      catalog at https://kiraai.vn/api/v1/models describes Kira Auto as free
+      but sets its free flag to false. The description refers to upstream
+      accounts controlled by the administrator.
     reopen_if: >-
-      A kira- chat model is priced at zero, with the models behind it named.
+      Confirm which coding routes a new API key can use on each grant, how
+      they are funded and whether the upstream providers authorize that
+      access.
 
   - domains: [atlascloud.ai]
     name: Atlas Cloud
-    checked_on: '2026-09-27'
+    checked_on: '2026-12-27'
     reason: >-
-      Its get-started guide asks for money first — "The minimum top-up amount
-      is $25" (atlascloud.ai/docs/en/get-started, read 2026-09-27) — while its
-      model pages say "New users receive free credits to explore the platform
-      and test models", of no stated size and with no stated way to reach them
-      before paying: the SiliconFlow record.
+      The quick start at https://www.atlascloud.ai/docs/en/get-started directs
+      developers to add funds before the first call. The credit guide at
+      https://www.atlascloud.ai/docs/billing/credits describes referral and
+      promotional rewards without establishing an automatic signup allowance.
     reopen_if: >-
-      A page states the free credit's size and that it is spent before any
-      payment step.
+      Atlas Cloud specifies an API grant available at signup before payment or
+      a recurring free quota.
 
   - domains: [databricks.com]
     name: Databricks Free Edition
-    checked_on: '2026-09-27'
+    checked_on: '2026-12-27'
     reason: >-
-      Free and non-commercial ("Free Edition accounts may not be used for
-      commercial purposes"), in a "serverless-only, quota-limited environment"
-      where you can "experiment with foundation models", but its limits page
-      names no model and no quota for them — "Certain models not available" —
-      and the endpoint is each workspace's own
-      (docs.databricks.com/aws/en/getting-started/free-edition and
-      free-edition-limitations, read 2026-09-27). A reader cannot tell what
-      they would be calling.
+      The non-commercial Free Edition supports limited model serving. Its
+      restrictions at
+      https://docs.databricks.com/aws/en/getting-started/free-edition-limitations
+      exclude some models without identifying the supported foundation models
+      and their free allowances.
     reopen_if: >-
-      Databricks documents which foundation models a Free Edition workspace can
-      query and at what limits.
+      Databricks identifies the callable models and quotas included in a Free
+      Edition workspace.
 
   - domains: [zerotwo.ai]
     name: ZeroTwo
@@ -3985,3 +3971,16 @@ watched:
     reopen_if: >-
       Alook includes model usage for coding in a free plan or offers
       trial credits without a card.
+
+  - domains: [cheapllm.shop]
+    name: cheapllm.shop
+    checked_on: '2026-12-27'
+    reason: >-
+      Creating an API key is free. The operator now charges prepaid credit
+      for Qwen as well as DeepSeek, including calls from existing clients.
+      The pricing page and terms agree. The catalog still lists the same
+      Qwen ID with positive input and output prices. See
+      https://cheapllm.shop/docs and https://cheapllm.shop/pricing.
+    reopen_if: >-
+      The operator documents a callable free model, a free quota or a
+      no-card trial grant and confirms which requests it covers.

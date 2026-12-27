@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26",
+  "generated": "2026-12-27",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -197,7 +197,8 @@
       "SuperToken",
       "Arka API",
       "Omi CLI",
-      "Vortex by Mergestorm"
+      "Vortex by Mergestorm",
+      "YingSuan AI"
     ],
     "sections": [
       {
@@ -1491,7 +1492,7 @@
       ],
       "card_required": false,
       "offering": "Cloud models with per-token pricing. A free monthly allowance is unconfirmed.",
-      "limits": "Monthly credits allowance: published sources disagree per account\n\nThe launch announcement described monthly usage for selected models. Current pricing says “Pay as you go accounts pay for each request with usage credits.” It lists monthly credits for Pro, Max and Team. Running models locally is free.",
+      "limits": "Monthly credits per account (published sources disagree)\n\nThe launch announcement described monthly usage for selected models. Current pricing says “Pay as you go accounts pay for each request with usage credits.” It lists monthly credits for Pro, Max and Team. Running models locally is free.",
       "quotas": [
         {
           "unit": "credits",
@@ -1500,7 +1501,7 @@
           "state": "disputed",
           "source": "https://ollama.com/blog/transparent-pricing",
           "quote": "Free: a starter amount each month for a set of starter models",
-          "reviewed_on": "2026-12-20",
+          "reviewed_on": "2026-12-27",
           "amount": null
         }
       ],
@@ -1551,7 +1552,7 @@
         "models": [],
         "ids": [],
         "what": "Cloud models with per-token pricing. A free monthly allowance is unconfirmed.",
-        "limits": "Monthly credits allowance: published sources disagree per account\n\nThe launch announcement described monthly usage for selected models. Current pricing says “Pay as you go accounts pay for each request with usage credits.” It lists monthly credits for Pro, Max and Team. Running models locally is free.",
+        "limits": "Monthly credits per account (published sources disagree)\n\nThe launch announcement described monthly usage for selected models. Current pricing says “Pay as you go accounts pay for each request with usage credits.” It lists monthly credits for Pro, Max and Team. Running models locally is free.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -5789,7 +5790,7 @@
       ],
       "card_required": false,
       "offering": "OpenAI-compatible gateway with a rotating :free chat-model lane beside metered models",
-      "limits": "Rate-limits documentation: 5 requests/minute (published sources disagree) per account\n\nFAQ: 20 requests/minute (published sources disagree) per account\n\nFree models: 200 requests/day per account\n\nThe FAQ and rate-limit docs disagree on the per-minute cap. Free IDs end in :free, rotate and may be removed at any time. At a cap they return 429; paid twins require a positive balance. The FAQ describes signup and key creation without payment, but the older terms list a payment method. No legal entity is named; support is email and Discord.",
+      "limits": "Rate-limits documentation: 5 requests/minute per account (published sources disagree)\n\nFAQ: 20 requests/minute per account (published sources disagree)\n\nFree models: 200 requests/day per account\n\nThe FAQ and rate-limit docs disagree on the per-minute cap. Free IDs end in :free, rotate and may be removed at any time. At a cap they return 429; paid twins require a positive balance. The FAQ describes signup and key creation without payment, but the older terms list a payment method. No legal entity is named; support is email and Discord.",
       "quotas": [
         {
           "amount": 5.0,
@@ -5871,7 +5872,7 @@
         "models": [],
         "ids": [],
         "what": "OpenAI-compatible gateway with a rotating :free chat-model lane beside metered models",
-        "limits": "Rate-limits documentation: 5 requests/minute (published sources disagree) per account\n\nFAQ: 20 requests/minute (published sources disagree) per account\n\nFree models: 200 requests/day per account\n\nThe FAQ and rate-limit docs disagree on the per-minute cap. Free IDs end in :free, rotate and may be removed at any time. At a cap they return 429; paid twins require a positive balance. The FAQ describes signup and key creation without payment, but the older terms list a payment method. No legal entity is named; support is email and Discord.",
+        "limits": "Rate-limits documentation: 5 requests/minute per account (published sources disagree)\n\nFAQ: 20 requests/minute per account (published sources disagree)\n\nFree models: 200 requests/day per account\n\nThe FAQ and rate-limit docs disagree on the per-minute cap. Free IDs end in :free, rotate and may be removed at any time. At a cap they return 429; paid twins require a positive balance. The FAQ describes signup and key creation without payment, but the older terms list a payment method. No legal entity is named; support is email and Discord.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -11353,7 +11354,7 @@
       ],
       "card_required": false,
       "offering": "Code completion and a limited cloud AI allowance in eligible JetBrains IDEs.",
-      "limits": "AI Free: 3 credits/30 days (published sources disagree) per account (The window starts at first use of the AI licence.)\n\nUnmetered completions per account\n\nCheck the AI widget before counting on a refill. The AI Assistant guide describes a recurring allowance. An older licensing page calls it a “one-time, non-renewable limited quota for cloud LLM usage.” AI Free excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, free PyCharm Unified and licenses from License Server. A separate trial may require a card.",
+      "limits": "AI Free: 3 credits/30 days per account (published sources disagree) (The window starts at first use of the AI licence.)\n\nUnmetered completions per account\n\nCheck the AI widget before counting on a refill. The AI Assistant guide describes a recurring allowance. An older licensing page calls it a “one-time, non-renewable limited quota for cloud LLM usage.” AI Free excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, free PyCharm Unified and licenses from License Server. A separate trial may require a card.",
       "quotas": [
         {
           "amount": 3.0,
@@ -11629,7 +11630,7 @@
         ],
         "ids": [],
         "what": "Code completion and a limited cloud AI allowance in eligible JetBrains IDEs.",
-        "limits": "AI Free: 3 credits/30 days (published sources disagree) per account (The window starts at first use of the AI licence.)\n\nUnmetered completions per account\n\nCheck the AI widget before counting on a refill. The AI Assistant guide describes a recurring allowance. An older licensing page calls it a “one-time, non-renewable limited quota for cloud LLM usage.” AI Free excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, free PyCharm Unified and licenses from License Server. A separate trial may require a card.",
+        "limits": "AI Free: 3 credits/30 days per account (published sources disagree) (The window starts at first use of the AI licence.)\n\nUnmetered completions per account\n\nCheck the AI widget before counting on a refill. The AI Assistant guide describes a recurring allowance. An older licensing page calls it a “one-time, non-renewable limited quota for cloud LLM usage.” AI Free excludes Android Studio, Community editions of IntelliJ IDEA and PyCharm, free PyCharm Unified and licenses from License Server. A separate trial may require a card.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -12235,7 +12236,7 @@
       ],
       "card_required": false,
       "offering": "Serverless inference on open-weight models with a $1 trial credit documented in the billing FAQ; current pricing no longer advertises a signup grant",
-      "limits": "Documented credit; signup eligibility unverified: $1 (period not published) (published sources disagree) per account\n\n10 requests/minute per account\n\nThe billing FAQ describes a credit and account suspension after exhaustion without a payment method. Current pricing instead emphasizes prepaid credit and does not promise a signup grant; new-account eligibility remains unverified. No expiry or recurrence is stated. Credit spends at list token prices. The low account rate applies when no payment method or no credit is present.",
+      "limits": "Documented credit; signup eligibility unverified: $1 (period not published) per account (published sources disagree)\n\n10 requests/minute per account\n\nThe billing FAQ describes a credit and account suspension after exhaustion without a payment method. Current pricing instead emphasizes prepaid credit and does not promise a signup grant; new-account eligibility remains unverified. No expiry or recurrence is stated. Credit spends at list token prices. The low account rate applies when no payment method or no credit is present.",
       "quotas": [
         {
           "amount": 1.0,
@@ -12323,7 +12324,7 @@
           "accounts/fireworks/models/kimi-k3"
         ],
         "what": "Serverless inference on open-weight models with a $1 trial credit documented in the billing FAQ; current pricing no longer advertises a signup grant",
-        "limits": "Documented credit; signup eligibility unverified: $1 (period not published) (published sources disagree) per account\n\n10 requests/minute per account\n\nThe billing FAQ describes a credit and account suspension after exhaustion without a payment method. Current pricing instead emphasizes prepaid credit and does not promise a signup grant; new-account eligibility remains unverified. No expiry or recurrence is stated. Credit spends at list token prices. The low account rate applies when no payment method or no credit is present.",
+        "limits": "Documented credit; signup eligibility unverified: $1 (period not published) per account (published sources disagree)\n\n10 requests/minute per account\n\nThe billing FAQ describes a credit and account suspension after exhaustion without a payment method. Current pricing instead emphasizes prepaid credit and does not promise a signup grant; new-account eligibility remains unverified. No expiry or recurrence is stated. Credit spends at list token prices. The low account rate applies when no payment method or no credit is present.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -12361,7 +12362,6 @@
           "label": "Anonymous lane",
           "source": "https://docs.vlm.run/gateway/rate-limits.md",
           "quote": "anonymous requests are capped per client IP",
-          "period_quote": "10/min",
           "read": "table",
           "table": {
             "headers": [
@@ -12376,7 +12376,7 @@
             ],
             "row_column": 0,
             "where": {},
-            "cell_part": "10/min",
+            "cell_part": "10/min, 30/hr, 100/day",
             "active_tab": "",
             "active_class": ""
           },
@@ -12390,7 +12390,6 @@
           "label": "Anonymous lane",
           "source": "https://docs.vlm.run/gateway/rate-limits.md",
           "quote": "anonymous requests are capped per client IP",
-          "period_quote": "30/hr",
           "read": "table",
           "table": {
             "headers": [
@@ -12405,7 +12404,7 @@
             ],
             "row_column": 0,
             "where": {},
-            "cell_part": "30/hr",
+            "cell_part": "10/min, 30/hr, 100/day",
             "active_tab": "",
             "active_class": ""
           },
@@ -12419,7 +12418,6 @@
           "label": "Anonymous lane",
           "source": "https://docs.vlm.run/gateway/rate-limits.md",
           "quote": "anonymous requests are capped per client IP",
-          "period_quote": "100/day",
           "read": "table",
           "table": {
             "headers": [
@@ -12434,7 +12432,7 @@
             ],
             "row_column": 0,
             "where": {},
-            "cell_part": "100/day",
+            "cell_part": "10/min, 30/hr, 100/day",
             "active_tab": "",
             "active_class": ""
           },
@@ -12818,20 +12816,21 @@
         "https://docs.opper.ai/guides/claude-code-router.md",
         "https://opper.ai/sign-up/free.md",
         "https://opper.ai/models",
-        "https://opper.ai/google/gemma-4-31b-it.md"
+        "https://opper.ai/google/gemma-4-31b-it.md",
+        "https://opper.ai/google/gemma-4-26b-a4b-it.md",
+        "https://opper.ai/poolside/laguna-s-2-1.md"
       ],
       "card_required": false,
-      "offering": "EU-hosted model gateway advertising a free route before adding a card; current documentation conflicts on its availability",
-      "limits": "Advertised route; free access unconfirmed: Usage allowance: published sources disagree (period not published); scope not published\n\nThe signup guide advertises a free US-hosted Gemma route before adding a card, but the current directory has no free routes and its Gemma page lists paid alternatives. The API catalog retains the ID without a price or availability claim. Free access remains unconfirmed. Check the serving provider's training and retention policies before sending code.",
+      "offering": "Model gateway with free API access before adding a card",
+      "limits": "Free API access: Usage allowance: amount not published (period not published); scope not published\n\nGoogle Cloud hosts the Gemma routes in the US. Both Google Cloud and Poolside retain content for abuse monitoring. Check the provider's data policy before sending code.",
       "quotas": [
         {
           "unit": "usage",
           "scope": "unspecified",
-          "state": "disputed",
-          "label": "Advertised route; free access unconfirmed",
+          "label": "Free API access",
           "source": "https://opper.ai/sign-up/free.md",
-          "quote": "gemini/gemma-4-31b is a free model, so this call works before you add a card.",
-          "reviewed_on": "2026-12-18",
+          "quote": "Free models work in the playground and through the `/v3` API, with no time limit.",
+          "reviewed_on": "2026-12-27",
           "amount": null,
           "period": null
         }
@@ -12849,15 +12848,34 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "gemini/gemma-4-31b"
+          "gemini/gemma-4-31b",
+          "gemini/gemma-4-26b-moe",
+          "poolside/laguna-s-2.1"
         ],
+        "model_bindings": {
+          "gemini/gemma-4-31b": {
+            "family": "gemma-4-31b",
+            "source": "https://opper.ai/google/gemma-4-31b-it.md",
+            "quote": "Gemma 4 31B IT is a free model on Opper."
+          },
+          "gemini/gemma-4-26b-moe": {
+            "family": "gemma-4-26b-a4b",
+            "source": "https://opper.ai/google/gemma-4-26b-a4b-it.md",
+            "quote": "Gemma 4 26B A4B IT is a free model on Opper."
+          },
+          "poolside/laguna-s-2.1": {
+            "family": "laguna-s-2.1",
+            "source": "https://opper.ai/poolside/laguna-s-2-1.md",
+            "quote": "Laguna S 2.1 is a free model on Opper."
+          }
+        },
         "anthropic_base_url": "https://api.opper.ai/v3/compat",
         "codex": {
           "base_url": "https://api.opper.ai/v3/compat",
           "source": "https://docs.opper.ai/integrations/coding-agents/codex",
           "quote": "Run OpenAI's Codex CLI on any model in the Opper catalog"
         },
-        "note": "Confirm the free route in your account before adding a card or sending requests. For Claude Code, use the Anthropic base without /v1/messages."
+        "note": "Use these exact IDs and confirm the free route in your account before sending requests. Other providers can charge for the same model. For Claude Code, use the Anthropic base without /v1/messages."
       },
       "data_use": {
         "trains": "unknown",
@@ -12882,6 +12900,10 @@
         "free_marker": "",
         "require_zero_price": false,
         "catalog": "https://api.opper.ai/v3/models?limit=0",
+        "catalog_requirements": {
+          "type": "llm",
+          "cost": 0
+        },
         "machinery_keywords": []
       },
       "first_seen": "2026-09-17",
@@ -12897,10 +12919,12 @@
           "gemma-4-31b"
         ],
         "ids": [
-          "gemini/gemma-4-31b"
+          "gemini/gemma-4-31b",
+          "gemini/gemma-4-26b-moe",
+          "poolside/laguna-s-2.1"
         ],
-        "what": "EU-hosted model gateway advertising a free route before adding a card; current documentation conflicts on its availability",
-        "limits": "Advertised route; free access unconfirmed: Usage allowance: published sources disagree (period not published); scope not published\n\nThe signup guide advertises a free US-hosted Gemma route before adding a card, but the current directory has no free routes and its Gemma page lists paid alternatives. The API catalog retains the ID without a price or availability claim. Free access remains unconfirmed. Check the serving provider's training and retention policies before sending code.",
+        "what": "Model gateway with free API access before adding a card",
+        "limits": "Free API access: Usage allowance: amount not published (period not published); scope not published\n\nGoogle Cloud hosts the Gemma routes in the US. Both Google Cloud and Poolside retain content for abuse monitoring. Check the provider's data policy before sending code.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -14769,7 +14793,7 @@
       ],
       "card_required": false,
       "offering": "EU inference provider whose quickstart publishes a shared trial key: 20M tokens a day per IP, tools included, no account; API access ends November 1 at 00:00 UTC",
-      "limits": "20,000,000 tokens/day per IP. reset at 00:00 UTC\n\nShared trial key: Concurrent requests allowance: published sources disagree per key\n\n64 requests at once shared across the endpoint\n\nThe API is scheduled to stop on November 1, 2026 at 00:00 UTC. The public trial key counts prompt and completion tokens per IP, resetting at 00:00 UTC. Its quickstart advertises 16 concurrent requests, while the same page's limits section still says 4; the effective ceiling is unconfirmed. Trial context is 131,072 tokens. Personal keys have 262,144 and share a separate endpoint inflight ceiling. Prompts and completions are volatile and not persisted or trained on; metadata including IP is retained 13 months. GPUs are in Italy behind a German edge.",
+      "limits": "20,000,000 tokens/day per IP. reset at 00:00 UTC\n\nShared trial key: Concurrent requests per key (published sources disagree)\n\n64 requests at once shared across the endpoint\n\nThe API is scheduled to stop on November 1, 2026 at 00:00 UTC. The public trial key counts prompt and completion tokens per IP, resetting at 00:00 UTC. Its quickstart advertises 16 concurrent requests, while the same page's limits section still says 4; the effective ceiling is unconfirmed. Trial context is 131,072 tokens. Personal keys have 262,144 and share a separate endpoint inflight ceiling. Prompts and completions are volatile and not persisted or trained on; metadata including IP is retained 13 months. GPUs are in Italy behind a German edge.",
       "quotas": [
         {
           "amount": 20000000.0,
@@ -14875,7 +14899,7 @@
           "nvidia/Qwen3.8-27B-NVFP4"
         ],
         "what": "EU inference provider whose quickstart publishes a shared trial key: 20M tokens a day per IP, tools included, no account; API access ends November 1 at 00:00 UTC",
-        "limits": "20,000,000 tokens/day per IP. reset at 00:00 UTC\n\nShared trial key: Concurrent requests allowance: published sources disagree per key\n\n64 requests at once shared across the endpoint\n\nThe API is scheduled to stop on November 1, 2026 at 00:00 UTC. The public trial key counts prompt and completion tokens per IP, resetting at 00:00 UTC. Its quickstart advertises 16 concurrent requests, while the same page's limits section still says 4; the effective ceiling is unconfirmed. Trial context is 131,072 tokens. Personal keys have 262,144 and share a separate endpoint inflight ceiling. Prompts and completions are volatile and not persisted or trained on; metadata including IP is retained 13 months. GPUs are in Italy behind a German edge.",
+        "limits": "20,000,000 tokens/day per IP. reset at 00:00 UTC\n\nShared trial key: Concurrent requests per key (published sources disagree)\n\n64 requests at once shared across the endpoint\n\nThe API is scheduled to stop on November 1, 2026 at 00:00 UTC. The public trial key counts prompt and completion tokens per IP, resetting at 00:00 UTC. Its quickstart advertises 16 concurrent requests, while the same page's limits section still says 4; the effective ceiling is unconfirmed. Trial context is 131,072 tokens. Personal keys have 262,144 and share a separate endpoint inflight ceiling. Prompts and completions are volatile and not persisted or trained on; metadata including IP is retained 13 months. GPUs are in Italy behind a German edge.",
         "why": "vendor-announced shutdown on 2026-11-01",
         "access": "",
         "modelAccess": {
@@ -16044,7 +16068,7 @@
       ],
       "card_required": false,
       "offering": "Daily coding credits via check-in. Eligibility for free accounts is disputed.",
-      "limits": "Check-in: Daily points allowance: published sources disagree per account\n\nGlobal users report failed check-ins on free accounts. Before starting a task, confirm the credit balance in desktop Settings or check the reward and expiry with /checkin in the terminal. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
+      "limits": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Before starting a task, confirm the credit balance in desktop Settings or check the reward and expiry with /checkin in the terminal. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
       "quotas": [
         {
           "unit": "points",
@@ -16090,7 +16114,7 @@
         "models": [],
         "ids": [],
         "what": "Daily coding credits via check-in. Eligibility for free accounts is disputed.",
-        "limits": "Check-in: Daily points allowance: published sources disagree per account\n\nGlobal users report failed check-ins on free accounts. Before starting a task, confirm the credit balance in desktop Settings or check the reward and expiry with /checkin in the terminal. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
+        "limits": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Before starting a task, confirm the credit balance in desktop Settings or check the reward and expiry with /checkin in the terminal. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -19705,7 +19729,7 @@
       ],
       "card_required": false,
       "offering": "Model API with free Chat Completions and Messages for personal use",
-      "limits": "Free requests: 4 requests at once per account\n\nRegister by email and create an API key. Free requests need no credit. Do not resell or proxy free access. The operator retains request metadata and signed-in chat history.",
+      "limits": "Free requests: 4 requests at once per account\n\nPersonal use only. The former Qwen route required an API key but no credit. The model ID is unchanged. Check the price before using a saved configuration, even if your client still labels it free.",
       "quotas": [
         {
           "amount": 4.0,
@@ -19756,11 +19780,26 @@
       },
       "first_seen": "2026-11-10",
       "last_verified": "2026-12-24",
+      "delisted": {
+        "on": "2026-12-27",
+        "reason": "Qwen and DeepSeek both require prepaid credit, even with an existing key. Creating a key is still free"
+      },
+      "archive_review": {
+        "checked_on": "2026-12-27",
+        "sources": [
+          "https://cheapllm.shop/docs",
+          "https://cheapllm.shop/integrations",
+          "https://cheapllm.shop/terms",
+          "https://cheapllm.shop/v1/models",
+          "https://cheapllm.shop/privacy",
+          "https://cheapllm.shop/pricing"
+        ]
+      },
       "probe_failures": 0,
       "provisional": false,
       "rank": 85,
       "no_account": false,
-      "archived": false,
+      "archived": true,
       "search": {
         "name": "cheapllm.shop",
         "models": [
@@ -19770,8 +19809,8 @@
           "qwen4-35b-a3b"
         ],
         "what": "Model API with free Chat Completions and Messages for personal use",
-        "limits": "Free requests: 4 requests at once per account\n\nRegister by email and create an API key. Free requests need no credit. Do not resell or proxy free access. The operator retains request metadata and signed-in chat history.",
-        "why": "",
+        "limits": "Free requests: 4 requests at once per account\n\nPersonal use only. The former Qwen route required an API key but no credit. The model ID is unchanged. Check the price before using a saved configuration, even if your client still labels it free.",
+        "why": "delisted on 2026-12-27: Qwen and DeepSeek both require prepaid credit, even with an existing key. Creating a key is still free",
         "access": "",
         "modelAccess": {
           "qwen4-35b-a3b": ""
@@ -19784,6 +19823,7 @@
           "claude"
         ]
       },
+      "archived_because": "delisted on 2026-12-27: Qwen and DeepSeek both require prepaid credit, even with an existing key. Creating a key is still free",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/"
     },
     {
@@ -20086,7 +20126,7 @@
       ],
       "card_required": false,
       "offering": "Independent prepaid API gateway with discretionary signup credit",
-      "limits": "Discretionary signup credit: One-time credits allowance: published sources disagree per account\n\nThe homepage says signup usually comes without credit. The machine-readable guide still says “Signup includes trial credit”. Verify your email and check the balance in your workspace before using a live key. The homepage now advertises a draw for a first top-up bonus. Eligible users must top up before their coupon expires. A platform administrator can separately grant test credit for real requests. Demo balances cannot pay for requests. Purchased balances do not expire. The pricing page says “Minimum top-up $3”. Available models depend on account access. The gateway sends requests to upstream providers and keeps usage, billing and audit records. Upstream retention and training rules are not established.",
+      "limits": "Discretionary signup credit: One-time credits per account (published sources disagree)\n\nThe homepage says signup usually comes without credit. The machine-readable guide still says “Signup includes trial credit”. Verify your email and check the balance in your workspace before using a live key. The homepage now advertises a draw for a first top-up bonus. Eligible users must top up before their coupon expires. A platform administrator can separately grant test credit for real requests. Demo balances cannot pay for requests. Purchased balances do not expire. The pricing page says “Minimum top-up $3”. Available models depend on account access. The gateway sends requests to upstream providers and keeps usage, billing and audit records. Upstream retention and training rules are not established.",
       "quotas": [
         {
           "unit": "credits",
@@ -20145,7 +20185,7 @@
           "gpt-6.1-sol"
         ],
         "what": "Independent prepaid API gateway with discretionary signup credit",
-        "limits": "Discretionary signup credit: One-time credits allowance: published sources disagree per account\n\nThe homepage says signup usually comes without credit. The machine-readable guide still says “Signup includes trial credit”. Verify your email and check the balance in your workspace before using a live key. The homepage now advertises a draw for a first top-up bonus. Eligible users must top up before their coupon expires. A platform administrator can separately grant test credit for real requests. Demo balances cannot pay for requests. Purchased balances do not expire. The pricing page says “Minimum top-up $3”. Available models depend on account access. The gateway sends requests to upstream providers and keeps usage, billing and audit records. Upstream retention and training rules are not established.",
+        "limits": "Discretionary signup credit: One-time credits per account (published sources disagree)\n\nThe homepage says signup usually comes without credit. The machine-readable guide still says “Signup includes trial credit”. Verify your email and check the balance in your workspace before using a live key. The homepage now advertises a draw for a first top-up bonus. Eligible users must top up before their coupon expires. A platform administrator can separately grant test credit for real requests. Demo balances cannot pay for requests. Purchased balances do not expire. The pricing page says “Minimum top-up $3”. Available models depend on account access. The gateway sends requests to upstream providers and keeps usage, billing and audit records. Upstream retention and training rules are not established.",
         "why": "11 failed probes in a row, last passed 2026-11-19",
         "access": "",
         "modelAccess": {},
@@ -23635,6 +23675,129 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/vortex/"
+    },
+    {
+      "id": "yingsuan",
+      "name": "YingSuan AI",
+      "category": "trial",
+      "url": "https://yingsuan.top",
+      "source_urls": [
+        "https://yingsuan.top/payment.html",
+        "https://yingsuan.top/api.html",
+        "https://yingsuan.top/v1/pricing",
+        "https://yingsuan.top/privacy-policy.html",
+        "https://yingsuan.top/terms-of-service.html",
+        "https://yingsuan.top/about.html",
+        "https://yingsuan.top/acceptable-use-policy.html"
+      ],
+      "card_required": false,
+      "offering": "OpenAI-compatible gateway with a shared trial for GLM and Qwen. Request a key by email without a card",
+      "limits": "Signup page: 100 requests once per account (published sources disagree)\n\nPromo in the API guide: 50 requests once per account (published sources disagree)\n\n5 requests/minute; scope not published\n\nCheck the remaining requests on your key before starting a coding session. The API guide gives two different trial sizes. The signup page recommends starting with GLM-4-Flash because the upstream provider often rate-limits GLM-4.7-Flash. Further usage requires a top-up. The gateway runs in China and forwards requests to model providers. Check their data policies before sending code.",
+      "quotas": [
+        {
+          "amount": 100.0,
+          "unit": "requests",
+          "period": "one-time",
+          "scope": "account",
+          "state": "disputed",
+          "label": "Signup page",
+          "source": "https://yingsuan.top/payment.html",
+          "quote": "Start free with 100 requests",
+          "period_quote": "FREE TRIAL — NO CREDIT CARD",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "amount": 50.0,
+          "unit": "requests",
+          "period": "one-time",
+          "scope": "account",
+          "state": "disputed",
+          "label": "Promo in the API guide",
+          "source": "https://yingsuan.top/api.html",
+          "quote": "50-request Promo free trial",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "amount": 5.0,
+          "unit": "requests",
+          "period": "minute",
+          "scope": "unspecified",
+          "source": "https://yingsuan.top/payment.html",
+          "quote": "5 req/min",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "free_part": "models",
+      "models": [],
+      "api": {
+        "base_url": "https://yingsuan.top/v1",
+        "key_url": "https://yingsuan.top/payment.html",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "glm-4-flash",
+          "glm-4.7-flash",
+          "Qwen/Qwen2.5-7B-Instruct"
+        ],
+        "note": ""
+      },
+      "data_use": {
+        "trains": "unknown",
+        "quote": "We do not store, cache, or analyze your prompt/message content",
+        "url": "https://yingsuan.top/privacy-policy.html"
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-27",
+        "source": "https://yingsuan.top/terms-of-service.html",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://yingsuan.top/payment.html",
+        "keywords": [
+          "no credit card, no payment required",
+          "GLM-4-Flash / GLM-4.7-Flash / Qwen2.5-7B"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "catalog": "https://yingsuan.top/v1/pricing",
+        "catalog_requirements": {
+          "input": 0,
+          "output": 0
+        },
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 90,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "YingSuan AI",
+        "models": [],
+        "ids": [
+          "glm-4-flash",
+          "glm-4.7-flash",
+          "Qwen/Qwen2.5-7B-Instruct"
+        ],
+        "what": "OpenAI-compatible gateway with a shared trial for GLM and Qwen. Request a key by email without a card",
+        "limits": "Signup page: 100 requests once per account (published sources disagree)\n\nPromo in the API guide: 50 requests once per account (published sources disagree)\n\n5 requests/minute; scope not published\n\nCheck the remaining requests on your key before starting a coding session. The API guide gives two different trial sizes. The signup page recommends starting with GLM-4-Flash because the upstream provider often rate-limits GLM-4.7-Flash. Further usage requires a top-up. The gateway runs in China and forwards requests to model providers. Check their data policies before sending code.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "trial"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/yingsuan/"
     }
   ],
   "countries": [
@@ -24671,7 +24834,6 @@
       "cohere",
       "opper",
       "blockrun",
-      "cheapllm-shop",
       "freeai",
       "meganova",
       "sea-lion",
@@ -24687,6 +24849,7 @@
       "merkium",
       "inception-labs",
       "novai",
+      "yingsuan",
       "infron",
       "freeinference",
       "hpc-ai",
@@ -24757,7 +24920,6 @@
       "cohere",
       "opper",
       "blockrun",
-      "cheapllm-shop",
       "freeai",
       "meganova",
       "sea-lion",
@@ -24773,6 +24935,7 @@
       "merkium",
       "inception-labs",
       "novai",
+      "yingsuan",
       "infron",
       "freeinference",
       "hpc-ai",
@@ -24826,7 +24989,6 @@
       "supertoken",
       "amd-token-factory",
       "opper",
-      "cheapllm-shop",
       "the-grid",
       "gonka-broker",
       "moark",
@@ -24872,7 +25034,6 @@
       "cohere",
       "opper",
       "blockrun",
-      "cheapllm-shop",
       "freeai",
       "meganova",
       "sea-lion",
@@ -24888,6 +25049,7 @@
       "merkium",
       "inception-labs",
       "novai",
+      "yingsuan",
       "infron",
       "freeinference",
       "hpc-ai",
@@ -25906,8 +26068,7 @@
     {
       "family": "qwen4-35b-a3b",
       "rows": [
-        "destiny",
-        "cheapllm-shop"
+        "destiny"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen4-35b-a3b/"
     },
@@ -28612,9 +28773,9 @@
         "fittentech.com"
       ],
       "name": "Fitten Code",
-      "checked_on": "2026-09-27",
-      "reason": "A VS Code, JetBrains, Visual Studio and Vim coding assistant on Fitten's own model with no bring-your-own-key, whose individual use is free by its home page's pricing section and its FAQ — both rendered by script, which no probe can read: code.fittentech.com serves the project's client a 1 KB shell, and neither its VS Code nor its JetBrains marketplace description mentions a free plan (read 2026-09-27).",
-      "reopen_if": "A page the project's client can read — a static pricing or docs page, a marketplace description — states the free individual plan.",
+      "checked_on": "2026-12-27",
+      "reason": "The VS Code and JetBrains listings describe the coding features and offer a free install. Neither specifies a bundled inference allowance. The pricing and FAQ pages at code.fittentech.com return a script shell to the checker.",
+      "reopen_if": "A readable plan or current plugin listing confirms bundled model access for individual users.",
       "current": true
     },
     {
@@ -28622,9 +28783,9 @@
         "codegeex.cn"
       ],
       "name": "CodeGeeX",
-      "checked_on": "2026-09-27",
-      "reason": "Zhipu's IDE plugin says \"CodeGeeX is available for free to all developers as a plugin product on your IDEs\" in its VS Code and JetBrains marketplace descriptions, but its last VS Code release is 2025-09-01 and its last JetBrains one 2025-12-11, codegeex.cn serves a script shell, and nothing a probe reads would change the day the free service stopped answering — the descriptions are a year old (read 2026-09-27). Zhipu's current coding agent is the ZCode row.",
-      "reopen_if": "A release after 2025-12-11, or a page the client reads that states the free plugin plan today.",
+      "checked_on": "2026-12-27",
+      "reason": "The VS Code listing still advertises free use. Its latest release and the latest JetBrains release both date from 2025. The plugin description could stay unchanged if hosted completions stopped. The checker cannot read current service terms at codegeex.cn.",
+      "reopen_if": "A new release or current service terms confirm that developers can still use hosted completions for free.",
       "current": true
     },
     {
@@ -28632,9 +28793,9 @@
         "codebuff.com"
       ],
       "name": "Codebuff",
-      "checked_on": "2026-09-27",
-      "reason": "Paid only: subscriptions or \"Pay just 1¢ per credit\" on codebuff.com/pricing (read 2026-09-27). The same company's free product is Freebuff, a row.",
-      "reopen_if": "codebuff.com publishes a free allowance of its own.",
+      "checked_on": "2026-12-27",
+      "reason": "The former pricing page at https://www.codebuff.com/pricing now redirects to Freebuff. The directory already lists that offer.",
+      "reopen_if": "Codebuff publishes a separate allowance for coding.",
       "current": true
     },
     {
@@ -28642,9 +28803,9 @@
         "pieces.app"
       ],
       "name": "Pieces for Developers",
-      "checked_on": "2026-09-27",
-      "reason": "\"Is Pieces free to use? No. … New users start with a 7-day free trial on any plan\", and \"Starting the 7-day Pro trial takes a card on file\" (pieces.app/pricing, read 2026-09-27) — a trial behind a card, which CONTRIBUTING excludes.",
-      "reopen_if": "A plan or trial without a card on file.",
+      "checked_on": "2026-12-27",
+      "reason": "The Pro trial requires a card. See the trial FAQ at https://pieces.app/pricing.",
+      "reopen_if": "Pieces publishes a plan or trial that includes model access without a card.",
       "current": true
     },
     {
@@ -28655,16 +28816,16 @@
       "checked_on": "2026-09-27",
       "reason": "Its pricing page still offers a Hobby plan that \"Includes 50 premium model requests per month 1000 autocompletions 100 basic model requests\" and calls the VS Code agent \"free forever with limited requests\", but the extension's last release is 2025-07-09, fourteen months before this read, and a page that stands still is no sign the service answers — the probe would vouch for a product that may be gone (read 2026-09-27).",
       "reopen_if": "A release after 2025-07-09, or other evidence that the agent still serves its free requests.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
         "goose-docs.ai"
       ],
       "name": "goose (Block, now Agentic AI Foundation)",
-      "checked_on": "2026-09-27",
-      "reason": "An open-source agent that brings no model of its own: \"Works with 15+ providers … Use API keys or your existing Claude, ChatGPT, or Gemini subscriptions via ACP\" (goose-docs.ai), and its free options are other vendors' free tiers — \"not all supported LLM Providers provide a free tier\" (goose-docs.ai/docs/getting-started/providers/, read 2026-09-27). BYOK only.",
-      "reopen_if": "goose ships a hosted model lane of its own with a free allowance.",
+      "checked_on": "2026-12-27",
+      "reason": "The free setup examples at https://goose-docs.ai/docs/getting-started/providers/ use other providers’ quotas or local models. The agent supplies no model allowance of its own.",
+      "reopen_if": "goose bundles hosted model usage at no charge.",
       "current": true
     },
     {
@@ -28672,9 +28833,9 @@
         "pi.dev"
       ],
       "name": "Pi coding agent",
-      "checked_on": "2026-09-27",
-      "reason": "\"15+ providers, hundreds of models … Authenticate via API keys or OAuth\" (pi.dev, read 2026-09-27): bring your own key or subscription, no bundled model usage.",
-      "reopen_if": "Pi bundles a free model allowance of its own.",
+      "checked_on": "2026-12-27",
+      "reason": "Pi connects through a provider login, an API key or a local model. Its provider guide at https://pi.dev/docs/latest/providers does not include free hosted usage.",
+      "reopen_if": "Pi includes a hosted model allowance of its own.",
       "current": true
     },
     {
@@ -28682,9 +28843,9 @@
         "sourcegraph.com"
       ],
       "name": "Sourcegraph Cody",
-      "checked_on": "2026-09-27",
-      "reason": "\"As of July 23, 2025, the following plans will no longer be available: Cody Free, Cody Pro\" (Sourcegraph's blog, read 2026-09-27); Cody is an Enterprise product now. Lists still carry the free tier.",
-      "reopen_if": "Sourcegraph offers an individual plan with free Cody usage again.",
+      "checked_on": "2026-12-27",
+      "reason": "Sourcegraph discontinued Cody Free and Pro. Its current enterprise pricing at https://sourcegraph.com/pricing offers a team evaluation with individually arranged credits.",
+      "reopen_if": "An individual developer can use Cody with an included free allowance again.",
       "current": true
     },
     {
@@ -28695,26 +28856,16 @@
       "checked_on": "2026-09-27",
       "reason": "A one-person gateway over other vendors' free tiers: \"The free-route models run on the free tier each provider offers; onomeo puts them behind one key\", and \"Big models such as Claude and GPT are paid for by onomeo, within a shared daily budget\" (onomeo.com/models, read 2026-09-27).",
       "reopen_if": "Check the operator-funded daily budget against the current coding API offer and activation terms. Review the separately described free-tier pooling against its own access mechanism.",
-      "current": true
-    },
-    {
-      "domains": [
-        "yingsuan.top"
-      ],
-      "name": "YingSuan AI",
-      "checked_on": "2026-09-27",
-      "reason": "A reseller of other vendors' models whose free offer is a one-off trial: \"Start free with 100 requests — no credit card, no payment required\" (yingsuan.top/payment.html, read 2026-09-27) — a hundred calls, then paid.",
-      "reopen_if": "A recurring free allowance, or free models it serves itself.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
         "kiraai.vn"
       ],
       "name": "Kira AI",
-      "checked_on": "2026-09-27",
-      "reason": "A Vietnamese gateway whose own \"Kira\" models, by its FAQ, combine in-house open-source models with \"OpenAI (GPT 5.5), Claude (Claude 4.8) và Gemini (Gemini 3 trở lên)\", its packages apply \"chỉ áp dụng cho model Kira\" (only to the kira- models), and partner models are paid from a VND wallet (kiraai.vn/faq/, read 2026-09-27). No chat model is free in its own right.",
-      "reopen_if": "A kira- chat model is priced at zero, with the models behind it named.",
+      "checked_on": "2026-12-27",
+      "reason": "The homepage advertises daily tokens for the app. The trial at https://kiraai.vn/bang-gia/ lists a different grant for Kira models. The catalog at https://kiraai.vn/api/v1/models describes Kira Auto as free but sets its free flag to false. The description refers to upstream accounts controlled by the administrator.",
+      "reopen_if": "Confirm which coding routes a new API key can use on each grant, how they are funded and whether the upstream providers authorize that access.",
       "current": true
     },
     {
@@ -28722,9 +28873,9 @@
         "atlascloud.ai"
       ],
       "name": "Atlas Cloud",
-      "checked_on": "2026-09-27",
-      "reason": "Its get-started guide asks for money first — \"The minimum top-up amount is $25\" (atlascloud.ai/docs/en/get-started, read 2026-09-27) — while its model pages say \"New users receive free credits to explore the platform and test models\", of no stated size and with no stated way to reach them before paying: the SiliconFlow record.",
-      "reopen_if": "A page states the free credit's size and that it is spent before any payment step.",
+      "checked_on": "2026-12-27",
+      "reason": "The quick start at https://www.atlascloud.ai/docs/en/get-started directs developers to add funds before the first call. The credit guide at https://www.atlascloud.ai/docs/billing/credits describes referral and promotional rewards without establishing an automatic signup allowance.",
+      "reopen_if": "Atlas Cloud specifies an API grant available at signup before payment or a recurring free quota.",
       "current": true
     },
     {
@@ -28732,9 +28883,9 @@
         "databricks.com"
       ],
       "name": "Databricks Free Edition",
-      "checked_on": "2026-09-27",
-      "reason": "Free and non-commercial (\"Free Edition accounts may not be used for commercial purposes\"), in a \"serverless-only, quota-limited environment\" where you can \"experiment with foundation models\", but its limits page names no model and no quota for them — \"Certain models not available\" — and the endpoint is each workspace's own (docs.databricks.com/aws/en/getting-started/free-edition and free-edition-limitations, read 2026-09-27). A reader cannot tell what they would be calling.",
-      "reopen_if": "Databricks documents which foundation models a Free Edition workspace can query and at what limits.",
+      "checked_on": "2026-12-27",
+      "reason": "The non-commercial Free Edition supports limited model serving. Its restrictions at https://docs.databricks.com/aws/en/getting-started/free-edition-limitations exclude some models without identifying the supported foundation models and their free allowances.",
+      "reopen_if": "Databricks identifies the callable models and quotas included in a Free Edition workspace.",
       "current": true
     },
     {
@@ -29037,6 +29188,16 @@
       "checked_on": "2026-12-26",
       "reason": "The Free plan lets teammates share agents running on their own computers. Model access and billing stay with each agent's provider. The configuration tools also require a separate source of inference.",
       "reopen_if": "Alook includes model usage for coding in a free plan or offers trial credits without a card.",
+      "current": true
+    },
+    {
+      "domains": [
+        "cheapllm.shop"
+      ],
+      "name": "cheapllm.shop",
+      "checked_on": "2026-12-27",
+      "reason": "Creating an API key is free. The operator now charges prepaid credit for Qwen as well as DeepSeek, including calls from existing clients. The pricing page and terms agree. The catalog still lists the same Qwen ID with positive input and output prices. See https://cheapllm.shop/docs and https://cheapllm.shop/pricing.",
+      "reopen_if": "The operator documents a callable free model, a free quota or a no-card trial grant and confirms which requests it covers.",
       "current": true
     }
   ]

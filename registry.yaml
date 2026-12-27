@@ -597,7 +597,7 @@ entries:
     scope: account
     state: disputed
     quote: 'Free: a starter amount each month for a set of starter models'
-    reviewed_on: '2026-12-20'
+    reviewed_on: '2026-12-27'
   free_part: unnamed
   models: []
   api:
@@ -6898,58 +6898,46 @@ entries:
     share the request and spending limits. The spending window starts with the first
     charge. The request that crosses the cap completes. The next returns 429.
   quotas:
-  - amount: 10.0
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: ip
     label: Anonymous lane
     source: *vlm-run-gateway-source-2
-    quote: anonymous requests are capped per client IP
-    period_quote: 10/min
+    quote: &vlm-run-gateway-quota-1-quote anonymous requests are capped per client
+      IP
     read: table
-    table:
-      headers: &vlm-run-gateway-table-1-headers
+    table: &vlm-run-gateway-quota-1-table
+      headers:
       - Tier
       - How it is identified
       - &vlm-run-gateway-table-1-3 Rate limit
       - Bucket key
       column: *vlm-run-gateway-table-1-3
       rows:
-      - &vlm-run-gateway-table-1-cell-1 Anonymous
-      cell_part: 10/min
-    reviewed_on: '2026-10-06'
-  - amount: 30.0
+      - Anonymous
+      cell_part: 10/min, 30/hr, 100/day
+    reviewed_on: &vlm-run-gateway-quota-1-reviewed '2026-10-06'
+  - amount_from_quote: true
     unit: requests
     period: hour
     scope: ip
     label: Anonymous lane
     source: *vlm-run-gateway-source-2
-    quote: anonymous requests are capped per client IP
-    period_quote: 30/hr
+    quote: *vlm-run-gateway-quota-1-quote
     read: table
-    table:
-      headers: *vlm-run-gateway-table-1-headers
-      column: *vlm-run-gateway-table-1-3
-      rows:
-      - *vlm-run-gateway-table-1-cell-1
-      cell_part: 30/hr
-    reviewed_on: '2026-10-06'
-  - amount: 100.0
+    table: *vlm-run-gateway-quota-1-table
+    reviewed_on: *vlm-run-gateway-quota-1-reviewed
+  - amount_from_quote: true
     unit: requests
     period: day
     scope: ip
     label: Anonymous lane
     source: *vlm-run-gateway-source-2
-    quote: anonymous requests are capped per client IP
-    period_quote: 100/day
+    quote: *vlm-run-gateway-quota-1-quote
     read: table
-    table:
-      headers: *vlm-run-gateway-table-1-headers
-      column: *vlm-run-gateway-table-1-3
-      rows:
-      - *vlm-run-gateway-table-1-cell-1
-      cell_part: 100/day
-    reviewed_on: '2026-10-06'
+    table: *vlm-run-gateway-quota-1-table
+    reviewed_on: *vlm-run-gateway-quota-1-reviewed
   - amount_from_quote: true
     unit: USD
     period: day
@@ -7201,24 +7189,22 @@ entries:
   - https://docs.opper.ai/guides/claude-code-router.md
   - &opper-source-4 https://opper.ai/sign-up/free.md
   - https://opper.ai/models
-  - https://opper.ai/google/gemma-4-31b-it.md
+  - &opper-source-6 https://opper.ai/google/gemma-4-31b-it.md
+  - &opper-source-7 https://opper.ai/google/gemma-4-26b-a4b-it.md
+  - &opper-source-8 https://opper.ai/poolside/laguna-s-2-1.md
   card_required: false
-  offering: EU-hosted model gateway advertising a free route before adding a card;
-    current documentation conflicts on its availability
-  limits: The signup guide advertises a free US-hosted Gemma route before adding a
-    card, but the current directory has no free routes and its Gemma page lists paid
-    alternatives. The API catalog retains the ID without a price or availability claim.
-    Free access remains unconfirmed. Check the serving provider's training and retention
-    policies before sending code.
+  offering: Model gateway with free API access before adding a card
+  limits: Google Cloud hosts the Gemma routes in the US. Both Google Cloud and Poolside
+    retain content for abuse monitoring. Check the provider's data policy before sending
+    code.
   quotas:
   - unit: usage
     scope: unspecified
-    state: disputed
-    label: Advertised route; free access unconfirmed
+    label: Free API access
     source: *opper-source-4
-    quote: gemini/gemma-4-31b is a free model, so this call works before you add a
-      card.
-    reviewed_on: '2026-12-18'
+    quote: Free models work in the playground and through the `/v3` API, with no time
+      limit.
+    reviewed_on: '2026-12-27'
   free_part: models
   models:
   - family: gemma-4-31b
@@ -7229,13 +7215,29 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - gemini/gemma-4-31b
+    - &opper-model-1 gemini/gemma-4-31b
+    - &opper-model-2 gemini/gemma-4-26b-moe
+    - &opper-model-3 poolside/laguna-s-2.1
+    model_bindings:
+      *opper-model-1:
+        family: gemma-4-31b
+        source: *opper-source-6
+        quote: Gemma 4 31B IT is a free model on Opper.
+      *opper-model-2:
+        family: gemma-4-26b-a4b
+        source: *opper-source-7
+        quote: Gemma 4 26B A4B IT is a free model on Opper.
+      *opper-model-3:
+        family: laguna-s-2.1
+        source: *opper-source-8
+        quote: Laguna S 2.1 is a free model on Opper.
     anthropic_base_url: https://api.opper.ai/v3/compat
     codex:
       source: https://docs.opper.ai/integrations/coding-agents/codex
       quote: Run OpenAI's Codex CLI on any model in the Opper catalog
-    note: Confirm the free route in your account before adding a card or sending requests.
-      For Claude Code, use the Anthropic base without /v1/messages.
+    note: Use these exact IDs and confirm the free route in your account before sending
+      requests. Other providers can charge for the same model. For Claude Code, use
+      the Anthropic base without /v1/messages.
   data_use:
     trains: unknown
     quote: Opper does not use your prompts, responses or files to train AI models.
@@ -7255,6 +7257,9 @@ entries:
     free_marker: ''
     require_zero_price: false
     catalog: https://api.opper.ai/v3/models?limit=0
+    catalog_requirements:
+      type: llm
+      cost: 0
     machinery_keywords: []
   first_seen: '2026-09-17'
   last_verified: '2026-12-24'
@@ -11710,9 +11715,9 @@ entries:
   - https://cheapllm.shop/privacy
   card_required: false
   offering: Model API with free Chat Completions and Messages for personal use
-  limits: Register by email and create an API key. Free requests need no credit. Do
-    not resell or proxy free access. The operator retains request metadata and signed-in
-    chat history.
+  limits: Personal use only. The former Qwen route required an API key but no credit.
+    The model ID is unchanged. Check the price before using a saved configuration,
+    even if your client still labels it free.
   quotas:
   - amount_from_quote: true
     unit: requests
@@ -11750,6 +11755,19 @@ entries:
     machinery_keywords: []
   first_seen: '2026-11-10'
   last_verified: '2026-12-24'
+  delisted:
+    'on': '2026-12-27'
+    reason: Qwen and DeepSeek both require prepaid credit, even with an existing key.
+      Creating a key is still free
+  archive_review:
+    checked_on: '2026-12-27'
+    sources:
+    - https://cheapllm.shop/docs
+    - https://cheapllm.shop/integrations
+    - https://cheapllm.shop/terms
+    - https://cheapllm.shop/v1/models
+    - https://cheapllm.shop/privacy
+    - https://cheapllm.shop/pricing
   probe_failures: 0
   provisional: false
   rank: 85
@@ -14174,6 +14192,89 @@ entries:
     machinery_keywords: []
   first_seen: '2026-12-26'
   last_verified: '2026-12-26'
+  probe_failures: 0
+  provisional: true
+  rank: 90
+- id: yingsuan
+  name: YingSuan AI
+  category: trial
+  url: https://yingsuan.top
+  source_urls:
+  - &yingsuan-source-1 https://yingsuan.top/payment.html
+  - &yingsuan-source-2 https://yingsuan.top/api.html
+  - &yingsuan-source-3 https://yingsuan.top/v1/pricing
+  - &yingsuan-source-4 https://yingsuan.top/privacy-policy.html
+  - &yingsuan-source-5 https://yingsuan.top/terms-of-service.html
+  - https://yingsuan.top/about.html
+  - https://yingsuan.top/acceptable-use-policy.html
+  card_required: false
+  offering: OpenAI-compatible gateway with a shared trial for GLM and Qwen. Request
+    a key by email without a card
+  limits: Check the remaining requests on your key before starting a coding session.
+    The API guide gives two different trial sizes. The signup page recommends starting
+    with GLM-4-Flash because the upstream provider often rate-limits GLM-4.7-Flash.
+    Further usage requires a top-up. The gateway runs in China and forwards requests
+    to model providers. Check their data policies before sending code.
+  quotas:
+  - amount_from_quote: true
+    unit: requests
+    period: one-time
+    scope: account
+    state: disputed
+    label: Signup page
+    quote: Start free with 100 requests
+    period_quote: FREE TRIAL — NO CREDIT CARD
+    reviewed_on: '2026-12-27'
+  - amount_from_quote: true
+    unit: requests
+    period: one-time
+    scope: account
+    state: disputed
+    label: Promo in the API guide
+    source: *yingsuan-source-2
+    quote: 50-request Promo free trial
+    reviewed_on: '2026-12-27'
+  - amount_from_quote: true
+    unit: requests
+    period: minute
+    scope: unspecified
+    quote: 5 req/min
+    reviewed_on: '2026-12-27'
+  free_part: models
+  models: []
+  api:
+    base_url: https://yingsuan.top/v1
+    key_url: https://yingsuan.top/payment.html
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - glm-4-flash
+    - glm-4.7-flash
+    - Qwen/Qwen2.5-7B-Instruct
+    note: ''
+  data_use:
+    trains: unknown
+    quote: We do not store, cache, or analyze your prompt/message content
+    url: *yingsuan-source-4
+  border:
+    left_out: []
+    'on': '2026-12-27'
+    source: *yingsuan-source-5
+  probe:
+    type: page-keywords
+    endpoint: *yingsuan-source-1
+    keywords:
+    - no credit card, no payment required
+    - GLM-4-Flash / GLM-4.7-Flash / Qwen2.5-7B
+    free_marker: ''
+    require_zero_price: false
+    catalog: *yingsuan-source-3
+    catalog_requirements:
+      input: 0
+      output: 0
+    machinery_keywords: []
+  first_seen: '2026-12-27'
+  last_verified: '2026-12-27'
   probe_failures: 0
   provisional: true
   rank: 90
