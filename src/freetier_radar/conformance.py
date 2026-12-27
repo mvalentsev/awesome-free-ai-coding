@@ -49,7 +49,7 @@ from .prober import (CODEX_DONE, chat_response_models, codex_completion, codex_p
                      is_router_id, retry_after_seconds)
 from . import git
 from .layout import workflow_paths_match
-from .models import Entry, KEYLESS_CLIENT_TOKEN, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD, load_registry
+from .models import Entry, KEYLESS_CLIENT_TOKEN, OPENCODE_OUTPUT_FIELD, OPENCODE_OUTPUT_FIELDS, load_registry
 from .render import (CODEX_SINCE, FREE_GROUPS, MEASURED_POOLS, LITELLM_BRIDGE_SINCE,
                      LITELLM_REQUIREMENTS, REPO_URL, litellm_command)
 
@@ -162,7 +162,7 @@ def opencode_output_budget(entry: Entry, model: str) -> int | None:
 
 
 def check_opencode_output_budget(records: list[dict], model: str, tokens: int | None, *, router: bool = False) -> dict:
-    """Check the selected route throughout the session and token limits on tool requests."""
+    """Require a tool request and check the route and any explicit budget on every turn."""
     router = router or is_router_id(model)
     failures = []
     checked = 0
@@ -174,13 +174,14 @@ def check_opencode_output_budget(records: list[dict], model: str, tokens: int | 
             names = request["served_models"]
             if not names or (not router and names != [model]):
                 failures.append(f"reply {i}: expected {model!r}, received {names!r}")
-        if not request.get("tools"):
-            continue
-        checked += 1
+        tool_request = bool(request.get("tools"))
+        if tool_request:
+            checked += 1
         if tokens is None:
             continue
-        for key in (OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD):
-            if key == OPENCODE_LEGACY_OUTPUT_FIELD and key not in request:
+        for key in OPENCODE_OUTPUT_FIELDS:
+            required = tool_request and key == OPENCODE_OUTPUT_FIELD
+            if not required and key not in request:
                 continue
             value = request.get(key)
             if type(value) is not int or not 0 < value <= tokens:
@@ -234,7 +235,7 @@ def record_opencode_output_budget(base_url: str, model: str, tokens: int | None,
                 if (response.status_code == 429
                         or response.status_code >= 500 and retry_after_seconds(response) != 0):
                     limited.set()
-                record = {k: payload[k] for k in ("model", OPENCODE_LEGACY_OUTPUT_FIELD, OPENCODE_OUTPUT_FIELD)
+                record = {k: payload[k] for k in ("model", *OPENCODE_OUTPUT_FIELDS)
                           if k in payload}
                 record.update(tools=bool(payload.get("tools")), status=response.status_code)
                 if response.is_success:

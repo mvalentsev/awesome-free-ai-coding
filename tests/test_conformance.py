@@ -116,17 +116,20 @@ def test_output_budget_recorder_preserves_requests_and_honors_upstream_waits(sta
         assert all("authorization" not in record for record in result["records"])
 
 
-@pytest.mark.parametrize("requested,second,headers,router,valid", [
-    ("alpha", 'data: {"model":"alpha"}\n\ndata: {"model":"beta"}\n\n', {}, False, False),
-    ("alpha", '{"model":"alpha"}', {"X-Original-Model": "alpha", "X-Served-Model": "beta"}, False, False),
-    ("alpha", '{"model":"alpha"}', {"X-Original-Model": "alpha", "X-Fallback-Used": "true",
+@pytest.mark.parametrize("follow_up,second,headers,router,valid", [
+    ({"max_completion_tokens": 8001}, '{"model":"alpha"}', {}, False, False),
+    ({"max_tokens": 8001}, '{"model":"alpha"}', {}, False, False),
+    ({"max_completion_tokens": 8000}, '{"model":"alpha"}', {}, False, True),
+    ({}, 'data: {"model":"alpha"}\n\ndata: {"model":"beta"}\n\n', {}, False, False),
+    ({}, '{"model":"alpha"}', {"X-Original-Model": "alpha", "X-Served-Model": "beta"}, False, False),
+    ({}, '{"model":"alpha"}', {"X-Original-Model": "alpha", "X-Fallback-Used": "true",
                                     "X-Fallback-Model": "beta"}, False, False),
-    ("alpha", '{"choices":[]}', {}, False, False),
-    ("beta", '{"model":"beta"}', {}, False, False),
-    ("alpha", '{"model":"beta"}', {}, True, True),
-    ("alpha", '{"model":"alpha"}', {"X-Fallback-Model": "beta"}, False, True),
+    ({}, '{"choices":[]}', {}, False, False),
+    ({"model": "beta"}, '{"model":"beta"}', {}, False, False),
+    ({}, '{"model":"beta"}', {}, True, True),
+    ({}, '{"model":"alpha"}', {"X-Fallback-Model": "beta"}, False, True),
 ])
-def test_tool_read_and_follow_up_must_use_the_selected_route(requested, second, headers, router, valid):
+def test_tool_read_and_follow_up_must_use_the_selected_route(follow_up, second, headers, router, valid):
     class Upstream(BaseHTTPRequestHandler):
         def log_message(self, *args):
             pass
@@ -142,12 +145,12 @@ def test_tool_read_and_follow_up_must_use_the_selected_route(requested, second, 
 
     with _serve(Upstream) as server:
         with record_opencode_output_budget(f"http://127.0.0.1:{server.server_port}/v1",
-                                           "alpha", None, router=router) as (base, result):
+                                           "alpha", 8000, router=router) as (base, result):
             with httpx.Client(trust_env=False) as client:
                 for final in (False, True):
                     response = client.post(base + "/chat/completions", json={
-                        "model": requested if final else "alpha", "tools": [] if final else [{}],
-                        "final": final})
+                        "model": "alpha", "final": final,
+                        **(follow_up if final else {"tools": [{}], "max_completion_tokens": 8000})})
                     assert response.status_code == 200
         assert result["passed"] is valid
         assert result["records"][0]["served_models"] == ["alpha"]

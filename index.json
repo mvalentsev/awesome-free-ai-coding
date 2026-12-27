@@ -20562,6 +20562,13 @@
         "model_ids": [
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
         ],
+        "model_limits": {
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
+            "context_tokens": 256000,
+            "output_tokens": 16384,
+            "source": "https://blockrun.ai/api/v1/models"
+          }
+        },
         "ignored_ids": [
           "poolside/laguna-xs-2.1",
           "nvidia/nemotron-3.5-bolt",

@@ -1341,6 +1341,7 @@ def _metadata_ids_are_listed(model_ids: list[str], ignored_ids: list[str],
 
 OPENCODE_OUTPUT_FIELD = "max_completion_tokens"
 OPENCODE_LEGACY_OUTPUT_FIELD = "max_tokens"
+OPENCODE_OUTPUT_FIELDS = (OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD)
 
 
 class ModelLimits(BaseModel):

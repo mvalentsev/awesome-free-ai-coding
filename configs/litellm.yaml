@@ -1231,6 +1231,7 @@ model_list:
     api_base: https://blockrun.ai/api/v1
     api_key: none
     use_chat_completions_api: true
+    max_tokens: 16384
 - model_name: freeai/auto/coding:free
   litellm_params:
     model: openai/auto/coding:free
@@ -2270,6 +2271,7 @@ model_list:
     api_base: https://blockrun.ai/api/v1
     api_key: none
     use_chat_completions_api: true
+    max_tokens: 16384
   model_info:
     allowed_fails_policy:
       AuthenticationErrorAllowedFails: 0

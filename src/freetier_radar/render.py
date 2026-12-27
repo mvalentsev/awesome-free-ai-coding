@@ -22,7 +22,7 @@ from .countries import COUNTRIES, country_name
 from .history import (Event, EventType, archive_reason, load_history, pending_changes,
                       record_changes, refuse_deleted_rows)
 from .models import (utc_today, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAILURES, CHECKED_PAGE,
-                     CODEX_LITELLM_PROFILE, KEYLESS_CLIENT_TOKEN, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD,
+                     CODEX_LITELLM_PROFILE, KEYLESS_CLIENT_TOKEN, OPENCODE_OUTPUT_FIELDS,
                      PROVIDERS_INDEX_PAGE,
                      WATCH_RECHECK_DAYS, Category, Entry, FreePart,
                      ModelFamily, Notice, ProbeType, Tier, Watched, domain_of,
@@ -1918,7 +1918,7 @@ def build_opencode_config(entries: list[Entry], today: date) -> dict:
         # Checked 2026-10-15 with the real client; conformance checks the emitted budget.
         for mid, tokens in e.api.opencode_output_tokens.items():
             if mid in models:
-                models[mid]["options"] = {OPENCODE_OUTPUT_FIELD: tokens, OPENCODE_LEGACY_OUTPUT_FIELD: tokens}
+                models[mid]["options"] = dict.fromkeys(OPENCODE_OUTPUT_FIELDS, tokens)
         providers[e.id] = {
             "npm": "@ai-sdk/openai-compatible",
             "name": e.name,

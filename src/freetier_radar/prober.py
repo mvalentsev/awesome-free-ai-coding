@@ -27,8 +27,8 @@ from .words import contains_phrase
 from .models import (
     CatalogValue, KEYLESS_CLIENT_TOKEN, ModelPlanList,
     utc_today,
-    CHALLENGE_MARKERS, DEAD_MARKERS, OPENCODE_OUTPUT_FIELD,
-    OPENCODE_LEGACY_OUTPUT_FIELD, Entry, Follow, ModelFamily, Probe, ProbeType,
+    CHALLENGE_MARKERS, DEAD_MARKERS, OPENCODE_OUTPUT_FIELDS,
+    Entry, Follow, ModelFamily, Probe, ProbeType,
     Border, FreePart, _id_squash, _squash, names_family, is_archived_for_good, entry_id_family, lane_ids, load_registry,
     notice_holds, save_registry,
 )
@@ -2725,7 +2725,7 @@ def _catalog_ids(catalog: httpx.Response, entry: Entry) -> _CatalogIds:
             if mid not in entry.api.model_ids or mid not in rows:
                 continue
             parameters = rows[mid].get("supported_parameters")
-            for parameter in (OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD):
+            for parameter in OPENCODE_OUTPUT_FIELDS:
                 if not isinstance(parameters, list) or parameter not in parameters:
                     notes.append(f"api.opencode_output_tokens {mid}: {parameter} unavailable")
             maximum = _catalog_output_limit(rows[mid])
