@@ -371,12 +371,6 @@ model_list:
     api_base: https://aihubmix.com/v1
     api_key: os.environ/AIHUBMIX_API_KEY
     use_chat_completions_api: true
-- model_name: aihubmix/dots-3-note-preview-free
-  litellm_params:
-    model: openai/dots-3-note-preview-free
-    api_base: https://aihubmix.com/v1
-    api_key: os.environ/AIHUBMIX_API_KEY
-    use_chat_completions_api: true
 - model_name: aihubmix/glm-4.7-flash-free
   litellm_params:
     model: openai/glm-4.7-flash-free
@@ -1036,14 +1030,6 @@ model_list:
 - model_name: inferall/thinkingmachines/inkling-2-mini
   litellm_params:
     model: openai/thinkingmachines/inkling-2-mini
-    api_base: https://api.inferall.ai/v1
-    api_key: os.environ/INFERALL_API_KEY
-    use_chat_completions_api: true
-    extra_headers:
-      X-Inferall-Routing: exact
-- model_name: inferall/thinkingmachines/inkling-2-small
-  litellm_params:
-    model: openai/thinkingmachines/inkling-2-small
     api_base: https://api.inferall.ai/v1
     api_key: os.environ/INFERALL_API_KEY
     use_chat_completions_api: true
@@ -1956,12 +1942,6 @@ model_list:
     api_base: https://crowllm.com/v1
     api_key: os.environ/CROWLLM_API_KEY
     use_chat_completions_api: true
-- model_name: crowllm/minimax-m2.7:free
-  litellm_params:
-    model: openai/minimax-m2.7:free
-    api_base: https://crowllm.com/v1
-    api_key: os.environ/CROWLLM_API_KEY
-    use_chat_completions_api: true
 - model_name: modelscope/deepseek-ai/DeepSeek-V4.1-Flash
   litellm_params:
     model: openai/deepseek-ai/DeepSeek-V4.1-Flash
@@ -2100,6 +2080,18 @@ model_list:
     api_base: https://api.siliconflow.cn/v1
     api_key: os.environ/SILICONFLOW_CN_API_KEY
     use_chat_completions_api: true
+- model_name: abliteratedai/glm-5.3-flash-abliterated
+  litellm_params:
+    model: openai/glm-5.3-flash-abliterated
+    api_base: https://api.abliteratedai.io/v1
+    api_key: os.environ/ABLITERATEDAI_API_KEY
+    use_chat_completions_api: true
+- model_name: abliteratedai/deepseek-v4.1-flash-abliterated
+  litellm_params:
+    model: openai/deepseek-v4.1-flash-abliterated
+    api_base: https://api.abliteratedai.io/v1
+    api_key: os.environ/ABLITERATEDAI_API_KEY
+    use_chat_completions_api: true
 - model_name: reflection/Beam-1.0-501B-A23B
   litellm_params:
     model: openai/Beam-1.0-501B-A23B
@@ -2123,36 +2115,6 @@ model_list:
     model: openai/kimi-k3.1-pro-abliterated
     api_base: https://abliterator.ai/v1
     api_key: os.environ/ABLITERATOR_AI_API_KEY
-    use_chat_completions_api: true
-- model_name: oaklm/deepseek-v4.1-flash-1214
-  litellm_params:
-    model: openai/deepseek-v4.1-flash-1214
-    api_base: https://api.oaklm.com/v1
-    api_key: os.environ/OAKLM_API_KEY
-    use_chat_completions_api: true
-- model_name: oaklm/glm-5.3
-  litellm_params:
-    model: openai/glm-5.3
-    api_base: https://api.oaklm.com/v1
-    api_key: os.environ/OAKLM_API_KEY
-    use_chat_completions_api: true
-- model_name: oaklm/nemotron-3-super-120b
-  litellm_params:
-    model: openai/nemotron-3-super-120b
-    api_base: https://api.oaklm.com/v1
-    api_key: os.environ/OAKLM_API_KEY
-    use_chat_completions_api: true
-- model_name: oaklm/deepseek-flash-4.1-cyber
-  litellm_params:
-    model: openai/deepseek-flash-4.1-cyber
-    api_base: https://api.oaklm.com/v1
-    api_key: os.environ/OAKLM_API_KEY
-    use_chat_completions_api: true
-- model_name: oaklm/glm-5.3-flash-cyber
-  litellm_params:
-    model: openai/glm-5.3-flash-cyber
-    api_base: https://api.oaklm.com/v1
-    api_key: os.environ/OAKLM_API_KEY
     use_chat_completions_api: true
 - model_name: uncensoredlabs/deepseek-v4.1-flash-1214
   litellm_params:
@@ -2223,12 +2185,6 @@ model_list:
 - model_name: nexroute/llama-4-scout-17b-16e-instruct
   litellm_params:
     model: openai/llama-4-scout-17b-16e-instruct
-    api_base: https://nexroute.run/v1
-    api_key: os.environ/NEXROUTE_API_KEY
-    use_chat_completions_api: true
-- model_name: nexroute/moondream3.1-9b-a2b
-  litellm_params:
-    model: openai/moondream3.1-9b-a2b
     api_base: https://nexroute.run/v1
     api_key: os.environ/NEXROUTE_API_KEY
     use_chat_completions_api: true

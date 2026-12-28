@@ -3,15 +3,17 @@ layout: default
 title: Services checked and not listed on the free AI coding list
 description: Every service this list checked and did not list, with the reason on the date it was read and what would change the answer.
 permalink: /providers/checked/
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-28
 ---
 
 {% raw %}
 
 # Checked and not listed
 
-275 services whose free tier [the list](https://mvalentsev.github.io/awesome-free-ai-coding/) could not find or could not verify on the date checked. Nothing here is disqualified — domains rejected for cause are in [`blocklist.yaml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/blocklist.yaml) — and each verdict expires after 90 days and is asked again. The records live in [`watchlist.yaml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/watchlist.yaml).
+277 services whose free tier [the list](https://mvalentsev.github.io/awesome-free-ai-coding/) could not find or could not verify on the date checked. Nothing here is disqualified — domains rejected for cause are in [`blocklist.yaml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/blocklist.yaml) — and each verdict expires after 90 days and is asked again. The records live in [`watchlist.yaml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/watchlist.yaml).
 
+- **OakLM**, checked `2026-12-28` — The model list requires an active plan or prepaid balance. The terms describe previous gifts and possible individual trials, without offering credit to new accounts. See https://oaklm.com/pricing. <sub>**Reopens if:** OakLM publishes a signup grant or a free API allowance with eligibility conditions.</sub>
+- **TheGitAI**, checked `2026-12-28` — The pricing and model tables now describe paid plans. The usage guide sends users without a plan to checkout. The sign-in guide still mentions Free accounts but does not specify any included usage for new users. See https://thegit.ai/pricing. <sub>**Reopens if:** The CLI or desktop documentation describes a current free allowance for coding in an existing repository.</sub>
 - **Atlas Cloud**, checked `2026-12-27` — The quick start at https://www.atlascloud.ai/docs/en/get-started directs developers to add funds before the first call. The credit guide at https://www.atlascloud.ai/docs/billing/credits describes referral and promotional rewards without establishing an automatic signup allowance. <sub>**Reopens if:** Atlas Cloud specifies an API grant available at signup before payment or a recurring free quota.</sub>
 - **cheapllm.shop**, checked `2026-12-27` — Creating an API key is free. The operator now charges prepaid credit for Qwen as well as DeepSeek, including calls from existing clients. The pricing page and terms agree. The catalog still lists the same Qwen ID with positive input and output prices. See https://cheapllm.shop/docs and https://cheapllm.shop/pricing. <sub>**Reopens if:** The operator documents a callable free model, a free quota or a no-card trial grant and confirms which requests it covers.</sub>
 - **Codebuff**, checked `2026-12-27` — The former pricing page at https://www.codebuff.com/pricing now redirects to Freebuff. The directory already lists that offer. <sub>**Reopens if:** Codebuff publishes a separate allowance for coding.</sub>

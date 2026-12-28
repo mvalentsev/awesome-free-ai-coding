@@ -36,7 +36,7 @@ claude-requesty() {
 }
 
 # ── AIHubMix (free models) · get a key: https://console.aihubmix.com/workspaces/default/keys
-#    callable ids: coding-glm-5.2-free, coding-glm-5.1-free, north-mini-code-free, nemotron-3-ultra-550b-a55b-free, agents-a1-free, coding-glm-4.6-free, coding-glm-4.7-free, coding-glm-5-free, coding-glm-5-turbo-free, coding-glm-5.3-flash-free, coding-glm-5.3-free, coding-glm-5.4-free, coding-minimax-m2-free, coding-minimax-m2.1-free, coding-minimax-m2.5-free, coding-minimax-m2.7-free, coding-minimax-m3-free, dots-3-note-preview-free, glm-4.7-flash-free, intern-s2-free, lfm-2.5-2.6b-free, mimo-v2-flash-free, nemotron-3-nano-omni-30b-a3b-reasoning-free, nemotron-3.5-lightning-free, xiaomi-mimo-v2.6-flash-free, xiaomi-mimo-v2.6-pro-free, gemma-4-26b-a4b-it-free, gemma-4-31b-it-free, flint-v1.0-free, nemotron-3.5-super-vl-free, ernie-5.5-flash-preview-free, particle-1-free, lfm-3-1.7b-free, flint-v1.1-free, glm-5.3-free, intellect-4-free
+#    callable ids: coding-glm-5.2-free, coding-glm-5.1-free, north-mini-code-free, nemotron-3-ultra-550b-a55b-free, agents-a1-free, coding-glm-4.6-free, coding-glm-4.7-free, coding-glm-5-free, coding-glm-5-turbo-free, coding-glm-5.3-flash-free, coding-glm-5.3-free, coding-glm-5.4-free, coding-minimax-m2-free, coding-minimax-m2.1-free, coding-minimax-m2.5-free, coding-minimax-m2.7-free, coding-minimax-m3-free, glm-4.7-flash-free, intern-s2-free, lfm-2.5-2.6b-free, mimo-v2-flash-free, nemotron-3-nano-omni-30b-a3b-reasoning-free, nemotron-3.5-lightning-free, xiaomi-mimo-v2.6-flash-free, xiaomi-mimo-v2.6-pro-free, gemma-4-26b-a4b-it-free, gemma-4-31b-it-free, flint-v1.0-free, nemotron-3.5-super-vl-free, ernie-5.5-flash-preview-free, particle-1-free, lfm-3-1.7b-free, flint-v1.1-free, glm-5.3-free, intellect-4-free
 claude-aihubmix() {
   if [ -z "${AIHUBMIX_API_KEY:-}" ]; then
     echo "claude-aihubmix: set AIHUBMIX_API_KEY first (configs/free-llm.env.example)" >&2
@@ -135,7 +135,7 @@ claude-token-harbor() {
 }
 
 # ── InferAll · get a key: https://inferall.ai/keys
-#    callable ids: nvidia/nemotron-3.5-super-vl-120b-a12b, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, nvidia/nemotron-3.5-lightning-30b-a3b, poolside/laguna-xs-2.1, thinkingmachines/inkling-2-mini, thinkingmachines/inkling-2-small, qwen/qwen4-35b-a3b
+#    callable ids: nvidia/nemotron-3.5-super-vl-120b-a12b, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, nvidia/nemotron-3.5-lightning-30b-a3b, poolside/laguna-xs-2.1, thinkingmachines/inkling-2-mini, qwen/qwen4-35b-a3b
 claude-inferall() {
   if [ -z "${INFERALL_API_KEY:-}" ]; then
     echo "claude-inferall: set INFERALL_API_KEY first (configs/free-llm.env.example)" >&2
@@ -394,21 +394,6 @@ claude-abliterator-ai() {
   ANTHROPIC_AUTH_TOKEN="$ABLITERATOR_AI_API_KEY" \
   ANTHROPIC_API_KEY="" \
   ANTHROPIC_MODEL="deepseek-v4.1-flash-abliterated" \
-  claude "$@"
-}
-
-# ── OakLM · get a key: https://oaklm.com/#login
-#    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/
-#    callable ids: deepseek-v4.1-flash-1214, glm-5.3, nemotron-3-super-120b, deepseek-flash-4.1-cyber, glm-5.3-flash-cyber
-claude-oaklm() {
-  if [ -z "${OAKLM_API_KEY:-}" ]; then
-    echo "claude-oaklm: set OAKLM_API_KEY first (configs/free-llm.env.example)" >&2
-    return 1
-  fi
-  ANTHROPIC_BASE_URL="https://api.oaklm.com" \
-  ANTHROPIC_AUTH_TOKEN="$OAKLM_API_KEY" \
-  ANTHROPIC_API_KEY="" \
-  ANTHROPIC_MODEL="deepseek-v4.1-flash-1214" \
   claude "$@"
 }
 

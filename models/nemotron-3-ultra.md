@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'nemotron-3-ultra free: 7 providers, limits and ids, provider probes 2026-12-28'
-description: nemotron-3-ultra is served free by OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models), LLMTR and CrowLLM (free models). None asks for a card; Kilo Code answers with no account at all. Each one's limits in the vendor's words, the ids to call and the…
+title: 'nemotron-3-ultra free: 6 providers, limits and ids, provider probes 2026-12-28'
+description: nemotron-3-ultra is served free by OpenRouter (free models), Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models), LLMTR and CrowLLM (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/nemotron-3-ultra/
 last_modified_at: 2026-12-28
 crumb: nemotron-3-ultra
@@ -11,7 +11,7 @@ crumb: nemotron-3-ultra
 
 # Where nemotron-3-ultra is free
 
-**7 rows on the list serve `nemotron-3-ultra` free:** OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models), LLMTR and CrowLLM (free models). None asks for a card; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-28; their offers are rechecked twice a week.
+**6 rows on the list serve `nemotron-3-ultra` free:** OpenRouter (free models), Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models), LLMTR and CrowLLM (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-28; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -40,29 +40,6 @@ OpenRouter's FAQ says its free models "have low rate limits" and "are usually no
 - Codex CLI: [`configs/codex/openrouter-free.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/openrouter-free.config.toml) — copy it to `~/.codex/`, then `codex -p openrouter-free`; set up on the lane by the vendor's own page, <https://openrouter.ai/docs/cookbook/coding-agents/codex-cli>: "Configure Codex for OpenRouter"
 - Callable ids: `nvidia/nemotron-3-ultra-550b-a55b:free`
 - What you send may be used to train or improve models unless you turn that off ([the vendor's words](https://openrouter.ai/docs/guides/privacy/provider-logging)).
-
-### [Kilo Code](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/)
-
-🤖 Coding agents & CLIs · no card · not offered in Iran, Syria, Cuba and 1 more place · last probe 2026-12-28 · listed since 2026-08-05
-
-Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Anonymous: Requests allowance: amount not published (period not published) per IP
-
-Signed in: Requests allowance: amount not published (period not published) per account
-
-Free models share a request allowance. If the gateway returns HTTP 429 with `x-should-retry: false`, wait before retrying. Auto Free chooses from the rotating autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.
-
-</details>
-
-- Base URL: `https://api.kilo.ai/api/gateway`
-- Key: none — the lane is anonymous
-- Codex CLI: [`configs/codex/kilo-code.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/kilo-code.config.toml) — copy it to `~/.codex/`, then `codex -p kilo-code -m nvidia/nemotron-3-ultra-550b-a55b:free`
-- Callable ids: `nvidia/nemotron-3-ultra-550b-a55b:free`
-- What you send may be used to train or improve models ([the vendor's words](https://api.kilo.ai/api/gateway/models)).
 
 ### [Requesty](https://mvalentsev.github.io/awesome-free-ai-coding/providers/requesty/)
 
@@ -147,6 +124,7 @@ Free OpenAI-compatible Chat Completions with an account API key
 
 ## Rows that listed it before
 
+- [Kilo Code](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/) — listed 2026-08-05 to 2026-12-28
 - [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) — listed 2026-07-19 to 2026-11-22
 - [Kenari](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kenari/) — listed 2026-09-02 to 2026-09-16; the row itself is archived
 

@@ -52,11 +52,11 @@ Use the Start Plan in the official app. Check the available models and remaining
 
 ## Rows that listed it before
 
-- [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/) — listed 2026-12-21 to 2026-12-24
+- [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/) — listed 2026-12-21 to 2026-12-24; the row itself is archived
 
 ## Related models
 
-- [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/) — free at NVIDIA NIM (build.nvidia.com), AIHubMix (free models), TheGitAI, AMD Radeon Cloud Token Factory, ZCode (Z.ai), FreeInference (Harvard SEAS), OrcaRouter (free models) and BeatAPI (free models)
+- [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/) — free at NVIDIA NIM (build.nvidia.com), AIHubMix (free models), AMD Radeon Cloud Token Factory, ZCode (Z.ai), FreeInference (Harvard SEAS), OrcaRouter (free models) and BeatAPI (free models)
 - [`glm-4.6`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.6/) — free at AIHubMix (free models)
 - [`glm-4.6v-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.6v-flash/) — free at Z.ai (Zhipu GLM), NovAI and CrowLLM (free models)
 - [`glm-4.7`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.7/) — free at AIHubMix (free models)

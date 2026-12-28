@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'NovAI free tier: limits, free models, verified 2026-12-28'
-description: 'Hong Kong OpenAI-compatible gateway with a recurring free allowance on selected text and vision models, separate from its signup credit. Free models: glm-4.1v-thinking-flash, glm-4.6v-flash, glm-4.7-flash. The daily allowance is shared across free chat, image and video models; media keep separate…'
+description: 'Hong Kong OpenAI-compatible gateway with a recurring free allowance on selected text and vision models, separate from its signup credit. Free models: glm-4.1v-thinking-flash, glm-4.6v-flash, glm-4.7-flash. The daily cap includes free text and image calls. Video has a separate limit and may also…'
 permalink: /providers/novai/
 last_modified_at: 2026-12-28
 crumb: NovAI
@@ -30,9 +30,7 @@ Shared free-model calls: 10 requests/day per account (before the first completed
 
 Separate signup credit: $2 once per account (valid for 14 days)
 
-Free chat calls: Unmetered requests per account (after any completed top-up; upstream provider limits still apply)
-
-The daily allowance is shared across free chat, image and video models; media keep separate caps after a top-up. Calls at a cap return 429 until reset. An email account and API key are required. Signup accepts selected email providers and is screened for abuse. Paid models and top-ups are optional. The gateway says it does not store or train on prompts; upstream providers apply their own policies. Users must be at least 18.
+The daily cap includes free text and image calls. Video has a separate limit and may also count toward the daily total. The first completed top-up removes the gateway request caps. Media and upstream provider limits can still apply. Calls at a cap return 429 until reset. An email account and API key are required. Signup accepts selected email providers and is screened for abuse. Paid models and top-ups are optional. The gateway says it does not store or train on prompts; upstream providers apply their own policies. Users must be at least 18.
 
 ## Where it is offered
 

@@ -199,7 +199,8 @@
       "Omi CLI",
       "Vortex by Mergestorm",
       "YingSuan AI",
-      "Reflection API"
+      "Reflection API",
+      "AbliteratedAI"
     ],
     "sections": [
       {
@@ -579,7 +580,7 @@
           "state": "account-specific",
           "source": "https://ai.google.dev/gemini-api/docs/rate-limits",
           "quote": "View your active rate limits in AI Studio",
-          "reviewed_on": "2026-12-18",
+          "reviewed_on": "2026-12-28",
           "amount": null,
           "period": null
         }
@@ -1759,7 +1760,7 @@
           "label": "Anonymous",
           "source": "https://kilo.ai/docs/gateway/usage-and-billing",
           "quote": "Anonymous callers: The limit applies per IP address.",
-          "reviewed_on": "2026-12-21",
+          "reviewed_on": "2026-12-28",
           "amount": null,
           "period": null
         },
@@ -1769,7 +1770,7 @@
           "label": "Signed in",
           "source": "https://kilo.ai/docs/gateway/usage-and-billing",
           "quote": "Signed-in callers: The limit applies per account.",
-          "reviewed_on": "2026-12-21",
+          "reviewed_on": "2026-12-28",
           "amount": null,
           "period": null
         }
@@ -1788,10 +1789,6 @@
           "aa_model": "nemotron-3-nano-omni-30b-a3b"
         },
         {
-          "family": "nemotron-3-ultra",
-          "aa_model": "nvidia-nemotron-3-ultra-550b-a55b"
-        },
-        {
           "family": "nemotron-3.5-lightning",
           "aa_model": "nemotron-3-5-lightning"
         }
@@ -1804,7 +1801,6 @@
         "model_ids": [
           "openrouter/free",
           "kilo-auto/free",
-          "nvidia/nemotron-3-ultra-550b-a55b:free",
           "nvidia/nemotron-3.5-lightning:free",
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "stealth/glyph-cluster",
@@ -1905,7 +1901,6 @@
       "search": {
         "name": "Kilo Code",
         "models": [
-          "nemotron-3-ultra",
           "nemotron-3.5-lightning",
           "nemotron-3-nano-omni",
           "nemotron-3.5-super-vl-120b-a12b",
@@ -1914,7 +1909,6 @@
         "ids": [
           "openrouter/free",
           "kilo-auto/free",
-          "nvidia/nemotron-3-ultra-550b-a55b:free",
           "nvidia/nemotron-3.5-lightning:free",
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "stealth/glyph-cluster",
@@ -1928,7 +1922,6 @@
         "why": "",
         "access": "",
         "modelAccess": {
-          "nemotron-3-ultra": "",
           "nemotron-3.5-lightning": "",
           "nemotron-3-nano-omni": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
@@ -2834,7 +2827,8 @@
         ],
         "free_marker": "",
         "require_zero_price": false,
-        "machinery_keywords": []
+        "machinery_keywords": [],
+        "model_name_source": "https://kiro.dev/docs/models"
       },
       "first_seen": "2026-07-19",
       "last_verified": "2026-12-28",
@@ -2900,7 +2894,7 @@
           "label": "IDE allowance",
           "source": "https://docs.grok.com/build/agents-window/help/account-and-billing/pricing",
           "quote": "Free gives you access to Grok Build's core features with limited usage.",
-          "reviewed_on": "2026-12-21",
+          "reviewed_on": "2026-12-28",
           "amount": null,
           "period": null
         }
@@ -3585,7 +3579,7 @@
           "label": "Free Flash models",
           "source": "https://docs.z.ai/guides/overview/pricing.md",
           "quote": "GLM-4.7-Flash | Free",
-          "reviewed_on": "2026-12-18",
+          "reviewed_on": "2026-12-28",
           "amount": null,
           "period": null
         }
@@ -3711,7 +3705,7 @@
           "source": "https://docs.ovhcloud.com/en/guides/public-cloud/ai-machine-learning/ai-endpoints-getting-started",
           "quote": "Anonymous: 2 requests per minute, per IP and per model.",
           "value_phrase": "Anonymous: 2 requests per minute, per IP and per model.",
-          "reviewed_on": "2026-11-17"
+          "reviewed_on": "2026-12-28"
         }
       ],
       "free_part": "models",
@@ -4641,7 +4635,7 @@
           "condition_quote": "Available from application approval until March 31, 2027",
           "source": "https://www.upstage.ai/events/ai-initiative-2025-en",
           "quote": "Free access to AI models (Solar Pro 4, Document Parse) for up to one year",
-          "reviewed_on": "2026-12-19",
+          "reviewed_on": "2026-12-28",
           "amount": null,
           "period": null
         }
@@ -4903,7 +4897,8 @@
         ],
         "free_marker": "",
         "require_zero_price": false,
-        "machinery_keywords": []
+        "machinery_keywords": [],
+        "model_name_source": "https://docs.cohere.com/docs/models"
       },
       "first_seen": "2026-07-22",
       "last_verified": "2026-12-28",
@@ -5475,7 +5470,7 @@
           "label": "Additional IP guard",
           "source": "https://bazaarlink.ai/free",
           "quote": "with an additional IP guard",
-          "reviewed_on": "2026-12-18",
+          "reviewed_on": "2026-12-28",
           "amount": null,
           "period": null
         }
@@ -5593,7 +5588,7 @@
           "label": "Free routes",
           "source": "https://api.tokenrouter.com/api/pricing",
           "quote": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-          "reviewed_on": "2026-12-18",
+          "reviewed_on": "2026-12-28",
           "amount": null,
           "period": null
         }
@@ -6048,9 +6043,9 @@
           "period": "week",
           "scope": "account",
           "label": "Agent allowance",
-          "source": "https://antigravity.google/docs/plans",
-          "quote": "A meaningful quota, refreshed weekly",
-          "reviewed_on": "2026-12-22",
+          "source": "https://antigravity.google/pricing",
+          "quote": "Baseline agent quota refreshed weekly",
+          "reviewed_on": "2026-12-28",
           "amount": null
         },
         {
@@ -6703,7 +6698,7 @@
       ],
       "card_required": false,
       "offering": "OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients",
-      "limits": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-minimax-m2.1-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `dots-3-note-preview-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply to their named model IDs; the remaining routes have no numerical budget published. Request limits and campaign durations apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI advises against agentic coding with the listed LFM models.",
+      "limits": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-minimax-m2.1-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply to their named model IDs; the remaining routes have no numerical budget published. Request limits and campaign durations apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI advises against agentic coding with the listed LFM models.",
       "quotas": [
         {
           "amount": 5.0,
@@ -6968,19 +6963,6 @@
           "unit": "usage",
           "scope": "unspecified",
           "label": "Other free routes",
-          "source": "https://aihubmix.com/models/dots-3-note-preview-free",
-          "quote": "Dots3-Note Preview is an open-weight mixture-of-experts model developed by Dots Studio, featuring 16B active parameters out of 280B total. As the lightest model in the Dots 3 family, it is designed for efficient performance while supporting an expansive context length of 512,000 tokens. This preview version provides an accessible way to experience the capabilities of the Dots 3 architecture.",
-          "model_ids": [
-            "dots-3-note-preview-free"
-          ],
-          "reviewed_on": "2026-12-23",
-          "amount": null,
-          "period": null
-        },
-        {
-          "unit": "usage",
-          "scope": "unspecified",
-          "label": "Other free routes",
           "source": "https://aihubmix.com/models/lfm-2.5-2.6b-free",
           "quote": "LFM-2.5-2.6B is a compact reasoning model developed by Liquid, featuring a generous 128,000 token context length. It is highly suited for agent workflows, data extraction, retrieval-augmented generation (RAG), and long-context processing. However, the developer advises against using this model for agentic coding tasks.",
           "model_ids": [
@@ -7135,9 +7117,6 @@
           "family": "agents-a1"
         },
         {
-          "family": "dots-3-note"
-        },
-        {
           "family": "ernie-5.5-flash-preview",
           "aa_auto": false
         },
@@ -7261,7 +7240,6 @@
           "coding-minimax-m2.5-free",
           "coding-minimax-m2.7-free",
           "coding-minimax-m3-free",
-          "dots-3-note-preview-free",
           "glm-4.7-flash-free",
           "intern-s2-free",
           "lfm-2.5-2.6b-free",
@@ -7383,7 +7361,6 @@
           "minimax-m2.1",
           "minimax-m2",
           "mimo-v2-flash",
-          "dots-3-note",
           "nemotron-3.5-lightning",
           "nemotron-3-nano-omni",
           "agents-a1",
@@ -7416,7 +7393,6 @@
           "coding-minimax-m2.5-free",
           "coding-minimax-m2.7-free",
           "coding-minimax-m3-free",
-          "dots-3-note-preview-free",
           "glm-4.7-flash-free",
           "intern-s2-free",
           "lfm-2.5-2.6b-free",
@@ -7437,7 +7413,7 @@
           "intellect-4-free"
         ],
         "what": "OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients",
-        "limits": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-minimax-m2.1-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `dots-3-note-preview-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply to their named model IDs; the remaining routes have no numerical budget published. Request limits and campaign durations apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI advises against agentic coding with the listed LFM models.",
+        "limits": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-minimax-m2.1-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply to their named model IDs; the remaining routes have no numerical budget published. Request limits and campaign durations apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI advises against agentic coding with the listed LFM models.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -7459,7 +7435,6 @@
           "minimax-m2.1": "",
           "minimax-m2": "",
           "mimo-v2-flash": "",
-          "dots-3-note": "",
           "nemotron-3.5-lightning": "",
           "nemotron-3-nano-omni": "",
           "agents-a1": "",
@@ -8733,8 +8708,8 @@
       },
       "data_use": {
         "trains": "yes",
-        "quote": "DeepSeek V4.1 Flash: The same DeepSeek model at a steady speed. May use data for AI training.",
-        "url": "https://freebuff.com/llms.txt"
+        "quote": "Some models and features collect Prompt and Project Data, including agent traces, for AI training.",
+        "url": "https://freebuff.com/privacy-policy"
       },
       "border": {
         "left_out": [],
@@ -9386,7 +9361,7 @@
           "model_ids": [
             "nvidia/nemotron-3.5-super-vl-free"
           ],
-          "reviewed_on": "2026-12-19",
+          "reviewed_on": "2026-12-28",
           "amount": null
         },
         {
@@ -9401,7 +9376,7 @@
           "model_ids": [
             "liquid/lfm3-1.7b-free"
           ],
-          "reviewed_on": "2026-12-19",
+          "reviewed_on": "2026-12-28",
           "amount": null
         },
         {
@@ -9415,7 +9390,7 @@
           "model_ids": [
             "parallel/parallel-free"
           ],
-          "reviewed_on": "2026-12-19",
+          "reviewed_on": "2026-12-28",
           "amount": null,
           "period": null
         },
@@ -11813,7 +11788,7 @@
           "label": "Free routes",
           "source": "https://tokenharbor.ai/faq",
           "quote": "Your first free request starts a personal rolling 7-day period. The allowance is value-based rather than a fixed request count, because different models and requests have different costs. Your dashboard shows usage as a percentage.",
-          "reviewed_on": "2026-12-18",
+          "reviewed_on": "2026-12-28",
           "amount": null
         },
         {
@@ -13468,8 +13443,8 @@
         "https://impossibl.com/docs/integrations"
       ],
       "card_required": false,
-      "offering": "Prepaid gateway at provider list prices, Claude, GPT, Gemini, DeepSeek and GLM among its models, whose keyless sign-up funds an account with $0.05 and adds $1 once a person claims it by email — no card",
-      "limits": "Signup credit: $0.05 (period not published) per account\n\nEmail-claim grant: $1 once per account\n\nAn account can be created by a keyless POST; email sign-in claims the additional grant once per person. Some models require a completed credit purchase and return `403 billing_required` without it; adding a card or holding promotional credit does not meet that condition. The eligible subset is unpublished. Usage bills at provider list prices without token markup; top-ups start at $5 plus a 5% fee.",
+      "offering": "Prepaid API gateway with no-card signup credit and a separate grant for claiming the account by email.",
+      "limits": "Signup credit: $0.05 (period not published) per account\n\nEmail-claim grant: $1 once per account\n\nCreate an account by API and claim it by email. The claim grant applies once per person and mailbox. Some models require a completed credit purchase and return `403 billing_required` without it. A card or promotional credit alone does not qualify. The eligible models are not published. Top-ups start at $5 plus a 5% fee.",
       "quotas": [
         {
           "amount": 0.05,
@@ -13489,9 +13464,9 @@
           "scope": "account",
           "label": "Email-claim grant",
           "source": "https://api.impossibl.com/auth.md",
-          "quote": "$1 in credits (granted once per human)",
-          "value_phrase": "$1 in credits (granted once per human)",
-          "reviewed_on": "2026-10-06"
+          "quote": "$1 in credits (granted once per human and mailbox)",
+          "value_phrase": "$1 in credits (granted once per human and mailbox)",
+          "reviewed_on": "2026-12-28"
         }
       ],
       "free_part": "sum",
@@ -13507,7 +13482,7 @@
           "qwen/qwen3.8-27b"
         ],
         "anthropic_base_url": "https://api.impossibl.com",
-        "note": "ids are the keyless catalog's at api.impossibl.com/v1/models, 2026-09-17; which of them the promotional credit can call is not published. The Claude Code guide sets ANTHROPIC_BASE_URL=https://api.impossibl.com and clears ANTHROPIC_API_KEY so the bearer token is used"
+        "note": "Check the model price and your available credit before use. For Claude Code, set ANTHROPIC_BASE_URL to the Anthropic endpoint and clear ANTHROPIC_API_KEY to use the bearer token."
       },
       "border": {
         "left_out": [],
@@ -13544,8 +13519,8 @@
           "deepseek/deepseek-v4.1-flash",
           "qwen/qwen3.8-27b"
         ],
-        "what": "Prepaid gateway at provider list prices, Claude, GPT, Gemini, DeepSeek and GLM among its models, whose keyless sign-up funds an account with $0.05 and adds $1 once a person claims it by email — no card",
-        "limits": "Signup credit: $0.05 (period not published) per account\n\nEmail-claim grant: $1 once per account\n\nAn account can be created by a keyless POST; email sign-in claims the additional grant once per person. Some models require a completed credit purchase and return `403 billing_required` without it; adding a card or holding promotional credit does not meet that condition. The eligible subset is unpublished. Usage bills at provider list prices without token markup; top-ups start at $5 plus a 5% fee.",
+        "what": "Prepaid API gateway with no-card signup credit and a separate grant for claiming the account by email.",
+        "limits": "Signup credit: $0.05 (period not published) per account\n\nEmail-claim grant: $1 once per account\n\nCreate an account by API and claim it by email. The claim grant applies once per person and mailbox. Some models require a completed credit purchase and return `403 billing_required` without it. A card or promotional credit alone does not qualify. The eligible models are not published. Top-ups start at $5 plus a 5% fee.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -14960,7 +14935,7 @@
           "condition_quote": "未开启动态限流的免费模型，其 Rate Limits 固定",
           "source": "https://docs.siliconflow.cn/docs/userguide/faqs/rate-limit-and-upgradation",
           "quote": "未开启动态限流的免费模型，其 Rate Limits 固定",
-          "reviewed_on": "2026-12-18",
+          "reviewed_on": "2026-12-28",
           "amount": null,
           "period": null
         }
@@ -16161,8 +16136,8 @@
         "https://wallabytoken.com/aup"
       ],
       "card_required": false,
-      "offering": "OpenAI-compatible Kimi API from an Australian open-weight inference gateway, with $0.50 of signup credit and no card or initial payment",
-      "limits": "Signup trial credit: $0.5 once per account (No card or top-up required)\n\nTrial rate limit: Requests allowance: amount not published (period not published) per account\n\nOne trial per person or organisation, with a verified email and human check. The trial credit does not expire; requests stop when it is exhausted. For optional paid use, \"an eligible first top-up is $5, then regular top-ups start at $10\". Trial access may have lower rate limits or model restrictions; the vendor publishes no numeric trial rate. Wallaby says it does not log or train on prompts, but its privacy policy does not establish the upstream providers' retention or training rules. Users must be at least 18.",
+      "offering": "OpenAI-compatible Kimi API with no-card trial credit after email verification.",
+      "limits": "Signup trial credit: $0.5 once per account (No card or top-up required)\n\nTrial rate limit: Requests allowance: amount not published (period not published) per account\n\nOne trial per person or organisation. A human check may apply. The credit does not expire. Requests stop when the balance runs out. Trial access may be limited to selected models. Wallaby says it does not log or train on prompts. Upstream retention and training policies may differ. Users must be at least 18.",
       "quotas": [
         {
           "amount": 0.5,
@@ -16171,10 +16146,10 @@
           "scope": "account",
           "label": "Signup trial credit",
           "condition": "No card or top-up required",
-          "condition_quote": "No card, no top-up, no sales call.",
-          "source": "https://wallabytoken.com/blog/p/kimi-k3-free-trial",
-          "quote": "every new Wallaby Token account starts with $0.50 of free trial credit for the Kimi K3 API",
-          "reviewed_on": "2026-10-29"
+          "condition_quote": "No card required.",
+          "source": "https://wallabytoken.com/docs",
+          "quote": "New accounts get $0.50 in trial credit",
+          "reviewed_on": "2026-12-28"
         },
         {
           "unit": "requests",
@@ -16213,7 +16188,7 @@
         "type": "page-keywords",
         "endpoint": "https://wallabytoken.com/docs",
         "keywords": [
-          "$0.50 of free trial credit"
+          "New accounts get $0.50 in trial credit"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -16234,8 +16209,8 @@
           "kimi-k3.1-pro",
           "kimi-k3.1-pro-highspeed"
         ],
-        "what": "OpenAI-compatible Kimi API from an Australian open-weight inference gateway, with $0.50 of signup credit and no card or initial payment",
-        "limits": "Signup trial credit: $0.5 once per account (No card or top-up required)\n\nTrial rate limit: Requests allowance: amount not published (period not published) per account\n\nOne trial per person or organisation, with a verified email and human check. The trial credit does not expire; requests stop when it is exhausted. For optional paid use, \"an eligible first top-up is $5, then regular top-ups start at $10\". Trial access may have lower rate limits or model restrictions; the vendor publishes no numeric trial rate. Wallaby says it does not log or train on prompts, but its privacy policy does not establish the upstream providers' retention or training rules. Users must be at least 18.",
+        "what": "OpenAI-compatible Kimi API with no-card trial credit after email verification.",
+        "limits": "Signup trial credit: $0.5 once per account (No card or top-up required)\n\nTrial rate limit: Requests allowance: amount not published (period not published) per account\n\nOne trial per person or organisation. A human check may apply. The credit does not expire. Requests stop when the balance runs out. Trial access may be limited to selected models. Wallaby says it does not log or train on prompts. Upstream retention and training policies may differ. Users must be at least 18.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -16836,7 +16811,7 @@
       ],
       "card_required": false,
       "offering": "Hong Kong OpenAI-compatible gateway with a recurring free allowance on selected text and vision models, separate from its signup credit",
-      "limits": "Shared free-model calls: 10 requests/day per account (before the first completed top-up). 00:00 UTC+8\n\n5 requests/minute per account (before the first completed top-up)\n\nSeparate signup credit: $2 once per account (valid for 14 days)\n\nFree chat calls: Unmetered requests per account (after any completed top-up; upstream provider limits still apply)\n\nThe daily allowance is shared across free chat, image and video models; media keep separate caps after a top-up. Calls at a cap return 429 until reset. An email account and API key are required. Signup accepts selected email providers and is screened for abuse. Paid models and top-ups are optional. The gateway says it does not store or train on prompts; upstream providers apply their own policies. Users must be at least 18.",
+      "limits": "Shared free-model calls: 10 requests/day per account (before the first completed top-up). 00:00 UTC+8\n\n5 requests/minute per account (before the first completed top-up)\n\nSeparate signup credit: $2 once per account (valid for 14 days)\n\nThe daily cap includes free text and image calls. Video has a separate limit and may also count toward the daily total. The first completed top-up removes the gateway request caps. Media and upstream provider limits can still apply. Calls at a cap return 429 until reset. An email account and API key are required. Signup accepts selected email providers and is screened for abuse. Paid models and top-ups are optional. The gateway says it does not store or train on prompts; upstream providers apply their own policies. Users must be at least 18.",
       "quotas": [
         {
           "amount": 10.0,
@@ -16850,7 +16825,7 @@
           "source": "https://aiapi-pro.com/free/index.html",
           "quote": "10 free-model calls per day and 5 requests per minute on the free tier, resetting at 00:00 UTC+8.",
           "value_phrase": "10 free-model calls per day",
-          "reviewed_on": "2026-11-10"
+          "reviewed_on": "2026-12-28"
         },
         {
           "amount": 5.0,
@@ -16862,7 +16837,7 @@
           "source": "https://aiapi-pro.com/free/index.html",
           "quote": "10 free-model calls per day and 5 requests per minute on the free tier, resetting at 00:00 UTC+8.",
           "value_phrase": "5 requests per minute",
-          "reviewed_on": "2026-11-10"
+          "reviewed_on": "2026-12-28"
         },
         {
           "amount": 2.0,
@@ -16876,19 +16851,6 @@
           "quote": "$2.00 welcome credit (valid 14 days)",
           "value_phrase": "$2.00 welcome credit",
           "reviewed_on": "2026-11-10"
-        },
-        {
-          "unit": "requests",
-          "period": "day",
-          "scope": "account",
-          "state": "unmetered",
-          "label": "Free chat calls",
-          "condition": "after any completed top-up; upstream provider limits still apply",
-          "condition_quote": "none on accounts with any completed top-up; 5 requests/min before the first top-up (model providers may still throttle at peak hours, and those 429s name the provider)",
-          "source": "https://aiapi-pro.com/transparency.html",
-          "quote": "unlimited free-model calls after the first top-up",
-          "reviewed_on": "2026-12-24",
-          "amount": null
         }
       ],
       "free_part": "models",
@@ -16955,7 +16917,7 @@
           "glm-4.1v-thinking-flash"
         ],
         "what": "Hong Kong OpenAI-compatible gateway with a recurring free allowance on selected text and vision models, separate from its signup credit",
-        "limits": "Shared free-model calls: 10 requests/day per account (before the first completed top-up). 00:00 UTC+8\n\n5 requests/minute per account (before the first completed top-up)\n\nSeparate signup credit: $2 once per account (valid for 14 days)\n\nFree chat calls: Unmetered requests per account (after any completed top-up; upstream provider limits still apply)\n\nThe daily allowance is shared across free chat, image and video models; media keep separate caps after a top-up. Calls at a cap return 429 until reset. An email account and API key are required. Signup accepts selected email providers and is screened for abuse. Paid models and top-ups are optional. The gateway says it does not store or train on prompts; upstream providers apply their own policies. Users must be at least 18.",
+        "limits": "Shared free-model calls: 10 requests/day per account (before the first completed top-up). 00:00 UTC+8\n\n5 requests/minute per account (before the first completed top-up)\n\nSeparate signup credit: $2 once per account (valid for 14 days)\n\nThe daily cap includes free text and image calls. Video has a separate limit and may also count toward the daily total. The first completed top-up removes the gateway request caps. Media and upstream provider limits can still apply. Calls at a cap return 429 until reset. An email account and API key are required. Signup accepts selected email providers and is screened for abuse. Paid models and top-ups are optional. The gateway says it does not store or train on prompts; upstream providers apply their own policies. Users must be at least 18.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -17249,7 +17211,7 @@
           "source": "https://www.greptile.com/pricing",
           "quote": "Pro and Core both start with 100 free credits, valid for 2 weeks.",
           "value_phrase": "100 free credits",
-          "reviewed_on": "2026-12-21",
+          "reviewed_on": "2026-12-28",
           "period": null
         },
         {
@@ -17260,7 +17222,7 @@
           "condition_quote": "Greptile is free for qualified non-commercial projects with an OSI-approved license.",
           "source": "https://www.greptile.com/pricing",
           "quote": "Greptile is free for qualified non-commercial projects with an OSI-approved license.",
-          "reviewed_on": "2026-12-21",
+          "reviewed_on": "2026-12-28",
           "amount": null,
           "period": null
         },
@@ -17276,7 +17238,7 @@
           "quote": "500 free credits a month for 6 months",
           "value_phrase": "500 free credits",
           "period_quote": "a month",
-          "reviewed_on": "2026-12-21"
+          "reviewed_on": "2026-12-28"
         }
       ],
       "free_part": "unnamed",
@@ -19580,7 +19542,7 @@
       ],
       "card_required": false,
       "offering": "Free model APIs for accounts with established GitHub linkage",
-      "limits": "10 requests/minute; 50 requests/day per workspace (before any top-up)\n\n20 requests/minute; 800 requests/day per workspace ($20 lifetime spend)\n\nDeepSeek tier: 100 requests/minute; 500 requests/day per workspace ($20 lifetime spend); for `deepseek/deepseek-v4.1-flash-1214-free`\n\nThe workspace owner must link a GitHub account registered for some time, unless lifetime spend exempts the workspace. The lowest tier also has a small unpublished per-request prompt cap. Day buckets reset at 00:00 UTC. Free models never fall back to a paid model; availability and limits can change. Requests are routed to upstream providers under their own policies. The rate-limit guide states \"OrcaRouter rate-limits at the workspace level, not per API key.\" The public package lists a separate DeepSeek tier for funded workspaces. The guide does not explain how it interacts with the general limits.",
+      "limits": "10 requests/minute; 50 requests/day per workspace (before any top-up)\n\n20 requests/minute; 800 requests/day per workspace ($20 lifetime spend)\n\nDeepSeek tier: 100 requests/minute; 500 requests/day per workspace ($20 lifetime spend); for `deepseek/deepseek-v4.1-flash-1214-free`\n\nThe workspace owner must link a GitHub account registered for some time, unless lifetime spend exempts the workspace. The lowest tier also has a small unpublished per-request prompt cap. Day buckets reset at 00:00 UTC. Free models never fall back to a paid model; availability and limits can change. Requests are routed to upstream providers under their own policies. Keys share workspace limits. Individual keys can have tighter per-minute limits. The public package lists a separate DeepSeek tier for funded workspaces. The guide does not explain how it interacts with the general limits.",
       "quotas": [
         {
           "amount": 10.0,
@@ -19720,7 +19682,7 @@
           "deepseek/deepseek-v4.1-flash-1214-free"
         ],
         "what": "Free model APIs for accounts with established GitHub linkage",
-        "limits": "10 requests/minute; 50 requests/day per workspace (before any top-up)\n\n20 requests/minute; 800 requests/day per workspace ($20 lifetime spend)\n\nDeepSeek tier: 100 requests/minute; 500 requests/day per workspace ($20 lifetime spend); for `deepseek/deepseek-v4.1-flash-1214-free`\n\nThe workspace owner must link a GitHub account registered for some time, unless lifetime spend exempts the workspace. The lowest tier also has a small unpublished per-request prompt cap. Day buckets reset at 00:00 UTC. Free models never fall back to a paid model; availability and limits can change. Requests are routed to upstream providers under their own policies. The rate-limit guide states \"OrcaRouter rate-limits at the workspace level, not per API key.\" The public package lists a separate DeepSeek tier for funded workspaces. The guide does not explain how it interacts with the general limits.",
+        "limits": "10 requests/minute; 50 requests/day per workspace (before any top-up)\n\n20 requests/minute; 800 requests/day per workspace ($20 lifetime spend)\n\nDeepSeek tier: 100 requests/minute; 500 requests/day per workspace ($20 lifetime spend); for `deepseek/deepseek-v4.1-flash-1214-free`\n\nThe workspace owner must link a GitHub account registered for some time, unless lifetime spend exempts the workspace. The lowest tier also has a small unpublished per-request prompt cap. Day buckets reset at 00:00 UTC. Free models never fall back to a paid model; availability and limits can change. Requests are routed to upstream providers under their own policies. Keys share workspace limits. Individual keys can have tighter per-minute limits. The public package lists a separate DeepSeek tier for funded workspaces. The guide does not explain how it interacts with the general limits.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -20953,8 +20915,7 @@
         "https://crowllm.com/v1/models",
         "https://crowllm.com/docs/authentication",
         "https://crowllm.com/terms-of-service",
-        "https://crowllm.com/models/deepseek-v4-flash-0731%3Afree",
-        "https://crowllm.com/models/minimax-m2.7%3Afree"
+        "https://crowllm.com/models/deepseek-v4-flash-0731%3Afree"
       ],
       "card_required": false,
       "offering": "Free OpenAI-compatible Chat Completions with an account API key",
@@ -21017,8 +20978,7 @@
           "step-5-preview:free",
           "typhoon-v2.5-30b-a3b-instruct",
           "glm-5.3-flash:free",
-          "deepseek-v4-flash-0731:free",
-          "minimax-m2.7:free"
+          "deepseek-v4-flash-0731:free"
         ],
         "model_bindings": {
           "nemotron-3.5-super-vl:free": {
@@ -21088,8 +21048,7 @@
           "step-5-preview:free",
           "typhoon-v2.5-30b-a3b-instruct",
           "glm-5.3-flash:free",
-          "deepseek-v4-flash-0731:free",
-          "minimax-m2.7:free"
+          "deepseek-v4-flash-0731:free"
         ],
         "what": "Free OpenAI-compatible Chat Completions with an account API key",
         "limits": "The Free account queues requests with a low request ceiling and no burst headroom. The free model cards specify no credit card and no trial timer. Other models in the same account group may be metered.",
@@ -21447,7 +21406,7 @@
           "state": "account-specific",
           "source": "https://docs.exaone.ai/en/docs/rate-limits",
           "quote": "You can check your remaining usage through Rate limit Headers included in each response.",
-          "reviewed_on": "2026-12-18",
+          "reviewed_on": "2026-12-28",
           "amount": null,
           "period": null
         }
@@ -22104,16 +22063,6 @@
       "free_part": "models",
       "models": [
         {
-          "family": "claude-haiku-5.5",
-          "table_name": "Claude Haiku 5.5",
-          "aa_auto": false
-        },
-        {
-          "family": "glm-5.3-flash",
-          "table_name": "GLM 5.3 Flash",
-          "aa_auto": false
-        },
-        {
           "family": "gpt-6-luna",
           "table_name": "GPT-6 Luna",
           "aa_auto": false
@@ -22129,13 +22078,8 @@
           "aa_auto": false
         },
         {
-          "family": "grok-4.7",
-          "table_name": "Grok 4.7",
-          "aa_auto": false
-        },
-        {
-          "family": "inkling-2-small",
-          "table_name": "Inkling 2 Small",
+          "family": "claude-haiku-5.5",
+          "table_name": "Claude Haiku 5.5",
           "aa_auto": false
         },
         {
@@ -22144,8 +22088,23 @@
           "aa_auto": false
         },
         {
+          "family": "glm-5.3-flash",
+          "table_name": "GLM 5.3 Flash",
+          "aa_auto": false
+        },
+        {
           "family": "minimax-m3.1-flash",
           "table_name": "MiniMax M3.1 Flash",
+          "aa_auto": false
+        },
+        {
+          "family": "inkling-2-small",
+          "table_name": "Inkling 2 Small",
+          "aa_auto": false
+        },
+        {
+          "family": "grok-4.7",
+          "table_name": "Grok 4.7",
           "aa_auto": false
         }
       ],
@@ -22193,11 +22152,25 @@
       },
       "first_seen": "2026-12-07",
       "last_verified": "2026-12-24",
+      "delisted": {
+        "on": "2026-12-28",
+        "reason": "the public plan table now starts at Lite and no longer lists included usage on a free plan"
+      },
+      "archive_review": {
+        "checked_on": "2026-12-28",
+        "sources": [
+          "https://thegit.ai/pricing",
+          "https://thegit.ai/docs/getting-started/installation",
+          "https://thegit.ai/docs/getting-started/authentication",
+          "https://thegit.ai/desktop",
+          "https://thegit.ai/docs/getting-started/plans-and-usage"
+        ]
+      },
       "probe_failures": 1,
       "provisional": false,
       "rank": 70,
       "no_account": false,
-      "archived": false,
+      "archived": true,
       "search": {
         "name": "TheGitAI",
         "models": [
@@ -22214,7 +22187,7 @@
         "ids": [],
         "what": "Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan.",
         "limits": "Sign in through a browser and approve the device. Free covers one account per person and may require phone verification. “Usage resets on its 5-hour, weekly and monthly windows, and the CLI, desktop app, and dashboard show when.” Use /usage in the CLI or Settings → Usage in the desktop app. Models marked Plus and Pro require a paid subscription.",
-        "why": "",
+        "why": "delisted on 2026-12-28: the public plan table now starts at Lite and no longer lists included usage on a free plan",
         "access": "",
         "modelAccess": {
           "gpt-6-luna": "",
@@ -22234,6 +22207,7 @@
           "nocard"
         ]
       },
+      "archived_because": "delisted on 2026-12-28: the public plan table now starts at Lite and no longer lists included usage on a free plan",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/"
     },
     {
@@ -23033,11 +23007,26 @@
       },
       "first_seen": "2026-12-23",
       "last_verified": "2026-12-24",
+      "delisted": {
+        "on": "2026-12-28",
+        "reason": "new accounts are no longer offered signup credit on the pricing page"
+      },
+      "archive_review": {
+        "checked_on": "2026-12-28",
+        "sources": [
+          "https://oaklm.com/pricing",
+          "https://oaklm.com/docs",
+          "https://oaklm.com/models",
+          "https://oaklm.com/faq",
+          "https://oaklm.com/terms",
+          "https://oaklm.com/privacy"
+        ]
+      },
       "probe_failures": 1,
       "provisional": true,
       "rank": 115,
       "no_account": false,
-      "archived": false,
+      "archived": true,
       "search": {
         "name": "OakLM",
         "models": [],
@@ -23050,7 +23039,7 @@
         ],
         "what": "One-time API credit for eligible new accounts. Check the prepaid balance before sending a request.",
         "limits": "Signup credit: $0.25 once per account (Subject to a daily cap on new grants and about one grant per network per month)\n\nOakLM reserves the estimated input at the uncached rate and the maximum output cost before each request. Reasoning counts as output. A request can fail if the balance cannot cover the reservation. OakLM keeps request metadata.",
-        "why": "",
+        "why": "delisted on 2026-12-28: new accounts are no longer offered signup credit on the pricing page",
         "access": "",
         "modelAccess": {},
         "section": {
@@ -23061,6 +23050,7 @@
           "claude"
         ]
       },
+      "archived_because": "delisted on 2026-12-28: new accounts are no longer offered signup credit on the pricing page",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/"
     },
     {
@@ -23120,8 +23110,7 @@
           "gpt-oss-20b",
           "qwen2.5-coder-32b-instruct",
           "qwen3.8-27b",
-          "llama-4-scout-17b-16e-instruct",
-          "moondream3.1-9b-a2b"
+          "llama-4-scout-17b-16e-instruct"
         ],
         "note": "Create an API key in the dashboard and use it with Chat Completions."
       },
@@ -23172,8 +23161,7 @@
           "gpt-oss-20b",
           "qwen2.5-coder-32b-instruct",
           "qwen3.8-27b",
-          "llama-4-scout-17b-16e-instruct",
-          "moondream3.1-9b-a2b"
+          "llama-4-scout-17b-16e-instruct"
         ],
         "what": "One-time API credit for linking Telegram after email registration.",
         "limits": "Telegram bonus: $0.3 once per account (Once per Telegram account)\n\nTrial: 3 requests/second per key\n\nRegistration alone adds no credit. Check your dashboard balance before sending a request. The service limits signups from the same IP address. Calls spend the balance at each model’s listed rate. The gateway records usage metadata and sends prompts to the selected provider, whose retention policy may differ.",
@@ -23242,7 +23230,6 @@
           "nvidia/nemotron-3.5-lightning-30b-a3b",
           "poolside/laguna-xs-2.1",
           "thinkingmachines/inkling-2-mini",
-          "thinkingmachines/inkling-2-small",
           "qwen/qwen4-35b-a3b"
         ],
         "anthropic_base_url": "https://api.inferall.ai",
@@ -23282,7 +23269,6 @@
           "nvidia/nemotron-3.5-lightning-30b-a3b",
           "poolside/laguna-xs-2.1",
           "thinkingmachines/inkling-2-mini",
-          "thinkingmachines/inkling-2-small",
           "qwen/qwen4-35b-a3b"
         ],
         "what": "Open models hosted on NVIDIA NIM with a shared daily allowance and an account API key.",
@@ -23917,6 +23903,109 @@
         "flags": []
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/reflection/"
+    },
+    {
+      "id": "abliteratedai",
+      "name": "AbliteratedAI",
+      "category": "api-free-tier",
+      "url": "https://abliteratedai.io/",
+      "source_urls": [
+        "https://abliteratedai.io/free-abliterated-model",
+        "https://abliteratedai.io/docs",
+        "https://abliteratedai.io/pricing",
+        "https://abliteratedai.io/terms-of-service",
+        "https://abliteratedai.io/privacy-policy",
+        "https://abliteratedai.io/",
+        "https://api.abliteratedai.io/v1/models"
+      ],
+      "card_required": false,
+      "offering": "Shared trial for short OpenAI-compatible chat requests without signup. Personal API keys use paid credit.",
+      "limits": "Short requests shared with the website before verification: 3 requests (period not published) per IP\n\n20 requests/day per IP (after Playground verification, while shared credit lasts). The pool and IP allowance reset at midnight UTC\n\nThe public key and website share a daily pool. A network can hit its own limit before the pool runs out. Long inputs or unusual traffic can trigger earlier verification. Trial messages may go to Waffo Prompt Sift for screening. The gateway logs IP addresses and request metadata. Keep private code and credentials out of prompts. Users must be at least 18.",
+      "quotas": [
+        {
+          "amount": 3,
+          "unit": "requests",
+          "scope": "ip",
+          "label": "Short requests shared with the website before verification",
+          "source": "https://abliteratedai.io/free-abliterated-model",
+          "quote": "The website and public trial key share three short requests.",
+          "value_phrase": "three short requests",
+          "reviewed_on": "2026-12-28",
+          "period": null
+        },
+        {
+          "amount": 20.0,
+          "unit": "requests",
+          "period": "day",
+          "scope": "ip",
+          "condition": "after Playground verification, while shared credit lasts",
+          "condition_quote": "After verification in the Playground",
+          "reset": "The pool and IP allowance reset at midnight UTC",
+          "source": "https://abliteratedai.io/free-abliterated-model",
+          "quote": "the daily limit is 20 requests per IP (UTC), subject to available credit.",
+          "reviewed_on": "2026-12-28"
+        }
+      ],
+      "free_part": "models",
+      "models": [],
+      "api": {
+        "base_url": "https://api.abliteratedai.io/v1",
+        "key_url": "https://abliteratedai.io/",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "glm-5.3-flash-abliterated",
+          "deepseek-v4.1-flash-abliterated"
+        ],
+        "note": "Use Copy public trial key on the homepage for Chat Completions. Check the returned model ID. Trial responses can name a different variant. Messages and Responses require paid credit."
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-28",
+        "source": "https://abliteratedai.io/terms-of-service",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://abliteratedai.io/free-abliterated-model",
+        "keywords": [
+          "The website and public trial key share three short requests.",
+          "Personal keys use paid balance."
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "catalog": "https://api.abliteratedai.io/v1/models",
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-28",
+      "last_verified": "2026-12-28",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 104,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "AbliteratedAI",
+        "models": [],
+        "ids": [
+          "glm-5.3-flash-abliterated",
+          "deepseek-v4.1-flash-abliterated"
+        ],
+        "what": "Shared trial for short OpenAI-compatible chat requests without signup. Personal API keys use paid credit.",
+        "limits": "Short requests shared with the website before verification: 3 requests (period not published) per IP\n\n20 requests/day per IP (after Playground verification, while shared credit lasts). The pool and IP allowance reset at midnight UTC\n\nThe public key and website share a daily pool. A network can hit its own limit before the pool runs out. Long inputs or unusual traffic can trigger earlier verification. Trial messages may go to Waffo Prompt Sift for screening. The gateway logs IP addresses and request metadata. Keep private code and credentials out of prompts. Users must be at least 18.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "api-free-tier"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/abliteratedai/"
     }
   ],
   "countries": [
@@ -25001,10 +25090,10 @@
       "sensenova",
       "tencent-tokenhub",
       "siliconflow-cn",
+      "abliteratedai",
       "reflection",
       "arka",
       "abliterator-ai",
-      "oaklm",
       "uncensoredlabs",
       "nexroute",
       "iflytek-spark",
@@ -25087,10 +25176,10 @@
       "sensenova",
       "tencent-tokenhub",
       "siliconflow-cn",
+      "abliteratedai",
       "reflection",
       "arka",
       "abliterator-ai",
-      "oaklm",
       "uncensoredlabs",
       "nexroute",
       "iflytek-spark",
@@ -25123,8 +25212,7 @@
       "modelscope",
       "tencent-tokenhub",
       "siliconflow-cn",
-      "abliterator-ai",
-      "oaklm"
+      "abliterator-ai"
     ],
     "litellm": [
       "google-ai-studio",
@@ -25202,10 +25290,10 @@
       "sensenova",
       "tencent-tokenhub",
       "siliconflow-cn",
+      "abliteratedai",
       "reflection",
       "arka",
       "abliterator-ai",
-      "oaklm",
       "uncensoredlabs",
       "nexroute",
       "iflytek-spark",
@@ -25251,7 +25339,6 @@
       "rows": [
         "nvidia-nim",
         "aihubmix",
-        "thegitai",
         "amd-token-factory",
         "zcode",
         "freeinference",
@@ -25263,8 +25350,7 @@
     {
       "family": "gpt-6-luna",
       "rows": [
-        "openai-codex-cli",
-        "thegitai"
+        "openai-codex-cli"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-6-luna/"
     },
@@ -25345,13 +25431,6 @@
       "rows": [
         "opencode"
       ]
-    },
-    {
-      "family": "claude-haiku-5.5",
-      "rows": [
-        "thegitai"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-haiku-5.5/"
     },
     {
       "family": "claude-sonnet-4",
@@ -25458,13 +25537,6 @@
       "rows": [
         "zro"
       ]
-    },
-    {
-      "family": "dots-3-note",
-      "rows": [
-        "aihubmix"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/dots-3-note/"
     },
     {
       "family": "ernie-5.5-flash-preview",
@@ -25699,18 +25771,6 @@
       ]
     },
     {
-      "family": "gpt-6.1-terra",
-      "rows": [
-        "thegitai"
-      ]
-    },
-    {
-      "family": "gpt-6.2-sol",
-      "rows": [
-        "thegitai"
-      ]
-    },
-    {
       "family": "gpt-oss-20b",
       "rows": [
         "groq-free",
@@ -25742,8 +25802,7 @@
     {
       "family": "grok-4.7",
       "rows": [
-        "cursor-hobby",
-        "thegitai"
+        "cursor-hobby"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/grok-4.7/"
     },
@@ -25757,8 +25816,7 @@
     {
       "family": "inkling-2-small",
       "rows": [
-        "nvidia-nim",
-        "thegitai"
+        "nvidia-nim"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-small/"
     },
@@ -25777,8 +25835,7 @@
     {
       "family": "kimi-k3.1-pro",
       "rows": [
-        "nvidia-nim",
-        "thegitai"
+        "nvidia-nim"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/kimi-k3.1-pro/"
     },
@@ -25892,8 +25949,7 @@
     {
       "family": "minimax-m3.1-flash",
       "rows": [
-        "nvidia-nim",
-        "thegitai"
+        "nvidia-nim"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/minimax-m3.1-flash/"
     },
@@ -25925,7 +25981,6 @@
       "family": "nemotron-3-ultra",
       "rows": [
         "openrouter-free",
-        "kilo-code",
         "requesty",
         "nvidia-nim",
         "aihubmix",
@@ -26305,6 +26360,11 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/bienenelfe-1.1/"
     },
     {
+      "family": "claude-haiku-5.5",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-haiku-5.5/"
+    },
+    {
       "family": "claude-opus-4.6",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-opus-4.6/"
@@ -26323,6 +26383,11 @@
       "family": "diffusiongemma",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/diffusiongemma/"
+    },
+    {
+      "family": "dots-3-note",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/dots-3-note/"
     },
     {
       "family": "gemini-3.5-flash",
@@ -29332,6 +29397,26 @@
       "checked_on": "2026-12-27",
       "reason": "https://docs.compactif.ai/pricing/ lists paid input and output for Carina and Quasar. The welcome credit is a one-time bonus tied to the first top-up.",
       "reopen_if": "The API offers a no-card trial, a free model or a recurring allowance without a paid subscription.",
+      "current": true
+    },
+    {
+      "domains": [
+        "thegit.ai"
+      ],
+      "name": "TheGitAI",
+      "checked_on": "2026-12-28",
+      "reason": "The pricing and model tables now describe paid plans. The usage guide sends users without a plan to checkout. The sign-in guide still mentions Free accounts but does not specify any included usage for new users. See https://thegit.ai/pricing.",
+      "reopen_if": "The CLI or desktop documentation describes a current free allowance for coding in an existing repository.",
+      "current": true
+    },
+    {
+      "domains": [
+        "oaklm.com"
+      ],
+      "name": "OakLM",
+      "checked_on": "2026-12-28",
+      "reason": "The model list requires an active plan or prepaid balance. The terms describe previous gifts and possible individual trials, without offering credit to new accounts. See https://oaklm.com/pricing.",
+      "reopen_if": "OakLM publishes a signup grant or a free API allowance with eligibility conditions.",
       "current": true
     }
   ]

@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Wallaby free tier: limits, free models, verified 2026-12-24'
-description: OpenAI-compatible Kimi API from an Australian open-weight inference gateway, with $0.50 of signup credit and no card or initial payment. One trial per person or organisation, with a verified email and human check. The trial credit does not expire; requests stop when it is exhausted. For optional…
+description: OpenAI-compatible Kimi API with no-card trial credit after email verification. One trial per person or organisation. A human check may apply. The credit does not expire. Requests stop when the balance runs out. Trial access may be limited to selected models. Wallaby says it does not log or train…
 permalink: /providers/wallaby/
 last_modified_at: 2026-12-28
 crumb: Wallaby
@@ -15,7 +15,7 @@ crumb: Wallaby
 
 ## What you get
 
-OpenAI-compatible Kimi API from an Australian open-weight inference gateway, with $0.50 of signup credit and no card or initial payment
+OpenAI-compatible Kimi API with no-card trial credit after email verification.
 
 ## Free models
 
@@ -27,7 +27,7 @@ Signup trial credit: $0.5 once per account (No card or top-up required)
 
 Trial rate limit: Requests allowance: amount not published (period not published) per account
 
-One trial per person or organisation, with a verified email and human check. The trial credit does not expire; requests stop when it is exhausted. For optional paid use, "an eligible first top-up is $5, then regular top-ups start at $10". Trial access may have lower rate limits or model restrictions; the vendor publishes no numeric trial rate. Wallaby says it does not log or train on prompts, but its privacy policy does not establish the upstream providers' retention or training rules. Users must be at least 18.
+One trial per person or organisation. A human check may apply. The credit does not expire. Requests stop when the balance runs out. Trial access may be limited to selected models. Wallaby says it does not log or train on prompts. Upstream retention and training policies may differ. Users must be at least 18.
 
 ## Where it is offered
 
@@ -51,7 +51,7 @@ curl -s https://api.wallabytoken.com/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://wallabytoken.com/docs>, anchored on `$0.50 of free trial credit`
+- Probe: the page at <https://wallabytoken.com/docs>, anchored on `New accounts get $0.50 in trial credit`
 - Source: <https://wallabytoken.com/docs>
 - Source: <https://wallabytoken.com/blog/p/kimi-k3-free-trial>
 - Source: <https://wallabytoken.com/pricing.json>

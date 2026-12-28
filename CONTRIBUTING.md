@@ -1054,8 +1054,10 @@ evidence and a live probe. The `scout-discovery` artifact records
 collected links and page-read coverage before the model runs. If the proposal
 cannot pass the branch checks, the `scout-proposal` artifact keeps its base
 commit, registry patch and report for review. Scout runs discovery before
-repairs. Failed or missing discovery makes the run fail. When a source section
-outgrows its prompt budget, the `scout-discovery` artifact keeps the omitted
+repairs. Failed or missing discovery makes the run fail. Sections from the same document
+share their combined prompt budget. If they exceed it, Scout keeps both ends of
+each long section within its individual allowance. For these sections, the
+`scout-discovery` artifact keeps the omitted
 public links and the run reports incomplete coverage. Split a growing source
 at its headings and compare the resulting sections with the original scope.
 

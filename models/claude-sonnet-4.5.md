@@ -37,7 +37,6 @@ Requires social login or AWS Builder ID. Credits do not roll over. Free requests
 
 ## Related models
 
-- [`claude-haiku-5.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-haiku-5.5/) — free at TheGitAI
 - [`claude-sonnet-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-sonnet-4/) — free at Kiro
 
 ---

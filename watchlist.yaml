@@ -3999,3 +3999,22 @@ watched:
     reopen_if: >-
       The API offers a no-card trial, a free model or a recurring
       allowance without a paid subscription.
+  - domains: [thegit.ai]
+    name: TheGitAI
+    checked_on: '2026-12-28'
+    reason: >-
+      The pricing and model tables now describe paid plans. The usage guide sends users
+      without a plan to checkout. The sign-in guide still mentions Free accounts but
+      does not specify any included usage for new users. See https://thegit.ai/pricing.
+    reopen_if: >-
+      The CLI or desktop documentation describes a current free allowance for coding in an
+      existing repository.
+  - domains: [oaklm.com]
+    name: OakLM
+    checked_on: '2026-12-28'
+    reason: >-
+      The model list requires an active plan or prepaid balance. The terms describe previous
+      gifts and possible individual trials, without offering credit to new accounts. See
+      https://oaklm.com/pricing.
+    reopen_if: >-
+      OakLM publishes a signup grant or a free API allowance with eligibility conditions.

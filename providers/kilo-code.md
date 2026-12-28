@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Kilo Code free tier: limits, free models, verified 2026-12-28'
-description: 'Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models. Free models: nemotron-3.5-super-vl-120b-a12b, flint-v1.1, nemotron-3-nano-omni, nemotron-3-ultra, nemotron-3.5-lightning. Free models share a request allowance. If the gateway…'
+description: 'Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models. Free models: nemotron-3.5-super-vl-120b-a12b, flint-v1.1, nemotron-3-nano-omni, nemotron-3.5-lightning. Free models share a request allowance. If the gateway returns HTTP 429…'
 permalink: /providers/kilo-code/
 last_modified_at: 2026-12-28
 crumb: Kilo Code
@@ -20,7 +20,7 @@ Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible 
 
 ## Free models
 
-<span data-model-sort-inline><span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="flint-v1.1">[`flint-v1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/flint-v1.1/)</span>, <span data-model-family="nemotron-3-nano-omni">[`nemotron-3-nano-omni`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-nano-omni/)</span>, <span data-model-family="nemotron-3-ultra">[`nemotron-3-ultra`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-ultra/)</span>, <span data-model-family="nemotron-3.5-lightning">[`nemotron-3.5-lightning`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-lightning/)</span></span>
+<span data-model-sort-inline><span data-model-family="nemotron-3.5-super-vl-120b-a12b">[`nemotron-3.5-super-vl-120b-a12b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-super-vl-120b-a12b/)</span>, <span data-model-family="flint-v1.1">[`flint-v1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/flint-v1.1/)</span>, <span data-model-family="nemotron-3-nano-omni">[`nemotron-3-nano-omni`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-nano-omni/)</span>, <span data-model-family="nemotron-3.5-lightning">[`nemotron-3.5-lightning`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-lightning/)</span></span>
 
 ## Limits, in the vendor's words
 
@@ -43,7 +43,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 - Base URL: `https://api.kilo.ai/api/gateway`
 - Key: none — the lane is anonymous
 - Codex CLI: [`configs/codex/kilo-code.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/kilo-code.config.toml) — copy it to `~/.codex/`, then `codex -p kilo-code`
-- Callable ids: `nvidia/nemotron-3.5-super-vl:free`, `recursive/flint-v1.1:free`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, `nvidia/nemotron-3-ultra-550b-a55b:free`, `nvidia/nemotron-3.5-lightning:free`, `kilo-auto/free`, `openrouter/free`, `particle-ai/particle-1:free`, `stealth/glyph-cluster`, `upstage/solar-mini-4-5-free`
+- Callable ids: `nvidia/nemotron-3.5-super-vl:free`, `recursive/flint-v1.1:free`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, `nvidia/nemotron-3.5-lightning:free`, `kilo-auto/free`, `openrouter/free`, `particle-ai/particle-1:free`, `stealth/glyph-cluster`, `upstage/solar-mini-4-5-free`
 - `openrouter/free`: the router chooses the model ([conditions](https://openrouter.ai/api/v1/models))
 - Note: Use free IDs without a key; metered IDs require sign-in. kilo-auto/free and openrouter/free choose a free model automatically.
 
@@ -68,6 +68,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-28` — Free models changed: dropped nemotron-3-ultra
 - `2026-12-17` — Free models changed: dropped beam-1.0
 - `2026-12-17` — Free models changed: added flint-v1.1
 - `2026-12-12` — Free models changed: dropped ernie-5.5-flash-preview, particle-1

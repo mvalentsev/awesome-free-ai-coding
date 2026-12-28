@@ -5,8 +5,43 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-28T11:02:05Z</updated>
+  <updated>2026-12-28T19:21:12Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/abliteratedai/20261228T192112Z</id>
+    <title>Added: AbliteratedAI</title>
+    <link rel="alternate" href="https://abliteratedai.io/"/>
+    <updated>2026-12-28T19:21:12Z</updated>
+    <summary type="text">Shared trial for short OpenAI-compatible chat requests without signup. Personal API keys use paid credit.</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/aihubmix/20261228T192112Z</id>
+    <title>Free models changed: AIHubMix (free models)</title>
+    <link rel="alternate" href="https://aihubmix.com"/>
+    <updated>2026-12-28T19:21:12Z</updated>
+    <summary type="text">dropped dots-3-note · free models: glm-5.4, glm-5.3, glm-5.3-flash, glm-5.2, glm-5.1, glm-5, glm-5-turbo, north-mini-code, nemotron-3-ultra, minimax-m3, minimax-m2.7, glm-4.7, glm-4.7-flash, glm-4.6, minimax-m2.5, minimax-m2.1, minimax-m2, mimo-v2-flash, nemotron-3.5-lightning, nemotron-3-nano-omni, agents-a1, intern-s2-preview-35b, mimo-v2.6-flash, mimo-v2.6-pro, gemma-4-26b-a4b, gemma-4-31b, flint-v1.0, flint-v1.1, nemotron-3.5-super-vl-120b-a12b, ernie-5.5-flash-preview, particle-1</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/kilo-code/20261228T192112Z</id>
+    <title>Free models changed: Kilo Code</title>
+    <link rel="alternate" href="https://kilo.ai"/>
+    <updated>2026-12-28T19:21:12Z</updated>
+    <summary type="text">dropped nemotron-3-ultra · free models: nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, flint-v1.1</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/oaklm/20261228T192112Z</id>
+    <title>Archived: OakLM</title>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/"/>
+    <updated>2026-12-28T19:21:12Z</updated>
+    <summary type="text">delisted on 2026-12-28: new accounts are no longer offered signup credit on the pricing page</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/thegitai/20261228T192112Z</id>
+    <title>Archived: TheGitAI</title>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/"/>
+    <updated>2026-12-28T19:21:12Z</updated>
+    <summary type="text">delisted on 2026-12-28: the public plan table now starts at Lite and no longer lists included usage on a free plan</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/restored/codebuddy/20261228T110205Z</id>
     <title>Restored: WorkBuddy (Tencent)</title>
@@ -129,7 +164,7 @@
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/thegitai/20261224T180739Z</id>
     <title>Free models changed: TheGitAI</title>
-    <link rel="alternate" href="https://thegit.ai"/>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/"/>
     <updated>2026-12-24T18:07:39Z</updated>
     <summary type="text">dropped glm-5.4 · free models: gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, claude-haiku-5.5, kimi-k3.1-pro, glm-5.3-flash, minimax-m3.1-flash, inkling-2-small, grok-4.7</summary>
   </entry>
@@ -150,7 +185,7 @@
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/oaklm/20261223T200258Z</id>
     <title>Added: OakLM</title>
-    <link rel="alternate" href="https://oaklm.com"/>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/"/>
     <updated>2026-12-23T20:02:58Z</updated>
     <summary type="text">One-time API credit for eligible new accounts. Check the prepaid balance before sending a request.</summary>
   </entry>
@@ -220,7 +255,7 @@
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/thegitai/20261221T075253Z</id>
     <title>Free models changed: TheGitAI</title>
-    <link rel="alternate" href="https://thegit.ai"/>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/"/>
     <updated>2026-12-21T07:52:53Z</updated>
     <summary type="text">added claude-haiku-5.5, glm-5.3-flash, glm-5.4, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, grok-4.7, inkling-2-small, kimi-k3.1-pro, minimax-m3.1-flash · free models: gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, claude-haiku-5.5, kimi-k3.1-pro, glm-5.4, glm-5.3-flash, minimax-m3.1-flash, inkling-2-small, grok-4.7</summary>
   </entry>
@@ -321,40 +356,5 @@
     <link rel="alternate" href="https://zro.moonmath.ai"/>
     <updated>2026-12-18T21:13:28Z</updated>
     <summary type="text">added deepseek-v4.1-flash-0910; dropped deepseek-v4.1-flash · free models: deepseek-v4.1-flash-0910</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/mixedbread/20261218T091757Z</id>
-    <title>Archived: Mixedbread</title>
-    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/mixedbread/"/>
-    <updated>2026-12-18T09:17:57Z</updated>
-    <summary type="text">delisted on 2026-12-18: Starter credits do not cover Toast 1 because Chat Completions and Responses require Scale or Enterprise</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/vercel-ai-gateway/20261218T091757Z</id>
-    <title>Free models changed: Vercel AI Gateway</title>
-    <link rel="alternate" href="https://vercel.com/ai-gateway"/>
-    <updated>2026-12-18T09:17:57Z</updated>
-    <summary type="text">dropped laguna-s-2.1 · free models: nemotron-3.5-lightning, beam-1.0, arrow-2.5, flint-v1.1</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/freebuff/20261218T000148Z</id>
-    <title>Free models changed: Freebuff</title>
-    <link rel="alternate" href="https://freebuff.com"/>
-    <updated>2026-12-18T00:01:48Z</updated>
-    <summary type="text">added solar-mini-4.5 · free models: solar-pro-4, solar-mini-4.5, mimo-v2.6-flash, deepseek-v4.1-flash-1017, beam-1.0, nemotron-3.5-lightning</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/nous-portal/20261218T000148Z</id>
-    <title>Free models changed: Nous Portal (Hermes Agent)</title>
-    <link rel="alternate" href="https://portal.nousresearch.com"/>
-    <updated>2026-12-18T00:01:48Z</updated>
-    <summary type="text">added solar-mini-4.5 · free models: solar-mini-4.5</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/opencode/20261218T000148Z</id>
-    <title>Free models changed: opencode</title>
-    <link rel="alternate" href="https://opencode.ai"/>
-    <updated>2026-12-18T00:01:48Z</updated>
-    <summary type="text">added subq-savant-1.4 · free models: big-pickle, nemotron-3.5-lightning, mimo-v2.6-flash, deepseek-v4.1-flash, nemotron-3.5-super-vl-120b-a12b, hy4-flash, subq-savant-1.4</summary>
   </entry>
 </feed>

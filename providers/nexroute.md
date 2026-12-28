@@ -41,7 +41,7 @@ Training policy not established. In the vendor's words: “The Service does not 
 
 - Base URL: `https://nexroute.run/v1`
 - Key: `NEXROUTE_API_KEY` — get one at <https://nexroute.run/register>
-- Callable ids: `gemma-4-26b-a4b-it`, `gemma-sea-lion-v4-27b-it`, `glm-4.7-flash`, `gpt-oss-120b`, `gpt-oss-20b`, `granite-4.0-h-micro`, `llama-3.3-70b-instruct-fp8-fast`, `llama-4-scout-17b-16e-instruct`, `moondream3.1-9b-a2b`, `phonellm-mini-alpha-2`, `qwen2.5-coder-32b-instruct`, `qwen3.8-27b`
+- Callable ids: `gemma-4-26b-a4b-it`, `gemma-sea-lion-v4-27b-it`, `glm-4.7-flash`, `gpt-oss-120b`, `gpt-oss-20b`, `granite-4.0-h-micro`, `llama-3.3-70b-instruct-fp8-fast`, `llama-4-scout-17b-16e-instruct`, `phonellm-mini-alpha-2`, `qwen2.5-coder-32b-instruct`, `qwen3.8-27b`
 - Note: Create an API key in the dashboard and use it with Chat Completions.
 
 Try it from your terminal with your key in `NEXROUTE_API_KEY` — it goes from your machine to the vendor and nowhere else:

@@ -154,15 +154,6 @@ dismissed:
       Lightning is already in api.model_ids and in the generated configs; the bump
       would drop the frontier model this row is ranked for in order to name one the
       row already hands out.
-  - entry: kilo-code
-    family: nemotron-3-ultra
-    superseded_by: nemotron-3.5-lightning
-    dismissed_on: 2026-09-08
-    reason: >-
-      Kilo's catalog marks nvidia/nemotron-3-ultra-550b-a55b:free,
-      nvidia/nemotron-3-super-120b-a12b:free and nvidia/nemotron-3.5-lightning:free
-      isFree in the same read — seventeen free rows against 352 metered. All three
-      are in api.model_ids, where this row keeps the ids that come and go.
   - entry: requesty
     family: nemotron-3-ultra
     superseded_by: nemotron-3.5-lightning

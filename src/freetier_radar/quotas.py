@@ -313,7 +313,7 @@ def _numbers(text: str) -> set[float]:
         scale = {'million':1e6,'milyon':1e6,'m':1e6,'thousand':1e3,'bin':1e3,'k':1e3,'万':1e4,'亿':1e8}.get((m[2] or '').lower(),1)
         values.add(float(m[1].replace(',',''))*scale)
     modifiers = r'(?:concurrent|free(?:[ -]model)?|queued(?:\s+or\s+running)?|running|outstanding)'
-    for m in re.finditer(r'\b('+'|'.join(_NUMBER_WORDS)+r')[ -]+(?:'+modifiers+r'\s+)*(requests?|calls?|credits?|tasks?|reviews?|seconds?|minutes?|days?|weeks?|months?|hours?|dollars?|tokens?)\b',text,re.I):
+    for m in re.finditer(r'\b('+'|'.join(_NUMBER_WORDS)+r')[ -]+(?:'+modifiers+r'\s+)*((?:short\s+)?requests?|calls?|credits?|tasks?|reviews?|seconds?|minutes?|days?|weeks?|months?|hours?|dollars?|tokens?)\b',text,re.I):
         values.add(_NUMBER_WORDS[m[1].lower()])
     return values
 

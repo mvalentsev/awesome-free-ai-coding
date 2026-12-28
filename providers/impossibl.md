@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Impossibl free tier: limits, free models, verified 2026-12-28'
-description: Prepaid gateway at provider list prices, Claude, GPT, Gemini, DeepSeek and GLM among its models, whose keyless sign-up funds an account with $0.05 and adds $1 once a person claims it by email — no card. An account can be created by a keyless POST; email sign-in claims the additional grant once per…
+description: Prepaid API gateway with no-card signup credit and a separate grant for claiming the account by email. Create an account by API and claim it by email. The claim grant applies once per person and mailbox. Some models require a completed credit purchase and return `403 billing_required` without it…
 permalink: /providers/impossibl/
 last_modified_at: 2026-12-28
 crumb: Impossibl
@@ -15,7 +15,7 @@ crumb: Impossibl
 
 ## What you get
 
-Prepaid gateway at provider list prices, Claude, GPT, Gemini, DeepSeek and GLM among its models, whose keyless sign-up funds an account with $0.05 and adds $1 once a person claims it by email — no card
+Prepaid API gateway with no-card signup credit and a separate grant for claiming the account by email.
 
 ## Free models
 
@@ -27,7 +27,7 @@ Signup credit: $0.05 (period not published) per account
 
 Email-claim grant: $1 once per account
 
-An account can be created by a keyless POST; email sign-in claims the additional grant once per person. Some models require a completed credit purchase and return `403 billing_required` without it; adding a card or holding promotional credit does not meet that condition. The eligible subset is unpublished. Usage bills at provider list prices without token markup; top-ups start at $5 plus a 5% fee.
+Create an account by API and claim it by email. The claim grant applies once per person and mailbox. Some models require a completed credit purchase and return `403 billing_required` without it. A card or promotional credit alone does not qualify. The eligible models are not published. Top-ups start at $5 plus a 5% fee.
 
 ## Where it is offered
 
@@ -39,7 +39,7 @@ The vendor names no country it keeps the offer from ([source](https://impossibl.
 - Key: `IMPOSSIBL_API_KEY` — get one at <https://impossibl.com/dashboard>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://api.impossibl.com`
 - Callable ids: `deepseek/deepseek-v4.1-flash`, `qwen/qwen3.8-27b`, `zai/glm-5.3-flash`
-- Note: ids are the keyless catalog's at api.impossibl.com/v1/models, 2026-09-17; which of them the promotional credit can call is not published. The Claude Code guide sets ANTHROPIC_BASE_URL=https://api.impossibl.com and clears ANTHROPIC_API_KEY so the bearer token is used
+- Note: Check the model price and your available credit before use. For Claude Code, set ANTHROPIC_BASE_URL to the Anthropic endpoint and clear ANTHROPIC_API_KEY to use the bearer token.
 
 Try it from your terminal with your key in `IMPOSSIBL_API_KEY` — it goes from your machine to the vendor and nowhere else:
 

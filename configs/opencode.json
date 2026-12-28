@@ -128,9 +128,6 @@
         "kilo-auto/free": {
           "name": "kilo-auto/free"
         },
-        "nvidia/nemotron-3-ultra-550b-a55b:free": {
-          "name": "nvidia/nemotron-3-ultra-550b-a55b:free"
-        },
         "nvidia/nemotron-3.5-lightning:free": {
           "name": "nvidia/nemotron-3.5-lightning:free"
         },
@@ -284,9 +281,6 @@
         },
         "coding-minimax-m3-free": {
           "name": "coding-minimax-m3-free"
-        },
-        "dots-3-note-preview-free": {
-          "name": "dots-3-note-preview-free"
         },
         "glm-4.7-flash-free": {
           "name": "glm-4.7-flash-free"
@@ -779,9 +773,6 @@
         },
         "thinkingmachines/inkling-2-mini": {
           "name": "thinkingmachines/inkling-2-mini"
-        },
-        "thinkingmachines/inkling-2-small": {
-          "name": "thinkingmachines/inkling-2-small"
         },
         "qwen/qwen4-35b-a3b": {
           "name": "qwen/qwen4-35b-a3b"
@@ -1767,9 +1758,6 @@
         },
         "deepseek-v4-flash-0731:free": {
           "name": "deepseek-v4-flash-0731:free"
-        },
-        "minimax-m2.7:free": {
-          "name": "minimax-m2.7:free"
         }
       }
     },
@@ -1882,6 +1870,22 @@
         }
       }
     },
+    "abliteratedai": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "AbliteratedAI",
+      "options": {
+        "baseURL": "https://api.abliteratedai.io/v1",
+        "apiKey": "{env:ABLITERATEDAI_API_KEY}"
+      },
+      "models": {
+        "glm-5.3-flash-abliterated": {
+          "name": "glm-5.3-flash-abliterated"
+        },
+        "deepseek-v4.1-flash-abliterated": {
+          "name": "deepseek-v4.1-flash-abliterated"
+        }
+      }
+    },
     "reflection": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Reflection API",
@@ -1930,31 +1934,6 @@
         },
         "kimi-k3.1-pro-abliterated": {
           "name": "kimi-k3.1-pro-abliterated"
-        }
-      }
-    },
-    "oaklm": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "OakLM",
-      "options": {
-        "baseURL": "https://api.oaklm.com/v1",
-        "apiKey": "{env:OAKLM_API_KEY}"
-      },
-      "models": {
-        "deepseek-v4.1-flash-1214": {
-          "name": "deepseek-v4.1-flash-1214"
-        },
-        "glm-5.3": {
-          "name": "glm-5.3"
-        },
-        "nemotron-3-super-120b": {
-          "name": "nemotron-3-super-120b"
-        },
-        "deepseek-flash-4.1-cyber": {
-          "name": "deepseek-flash-4.1-cyber"
-        },
-        "glm-5.3-flash-cyber": {
-          "name": "glm-5.3-flash-cyber"
         }
       }
     },
@@ -2011,9 +1990,6 @@
         },
         "llama-4-scout-17b-16e-instruct": {
           "name": "llama-4-scout-17b-16e-instruct"
-        },
-        "moondream3.1-9b-a2b": {
-          "name": "moondream3.1-9b-a2b"
         }
       }
     },

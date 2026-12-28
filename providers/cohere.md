@@ -58,7 +58,7 @@ curl -s https://api.cohere.com/compatibility/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://docs.cohere.com/docs/rate-limits>, anchored on `trial keys`, `1,000`
+- Probe: the page at <https://docs.cohere.com/docs/rate-limits>, anchored on `trial keys`, `1,000`; model names checked in <https://docs.cohere.com/docs/models>
 - Source: <https://docs.cohere.com/docs/rate-limits>
 - Source: <https://cohere.com/pricing>
 - Source: <https://docs.cohere.com/docs/north-mini-code-1.0>

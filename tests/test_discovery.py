@@ -252,7 +252,7 @@ def test_curated_directory_keeps_middle_providers_and_key_links_with_one_read(mo
             "| [Middle provider](https://middle.example/free) | Recurring free quota |\n" +
             "## Quick Reference — Base URLs & API Keys\n" +
             "| Middle provider | [Get key](https://middle.example/keys) |\n" +
-            "other connection details\n" * 400 + "## Guides & Tutorials\n")
+            "other connection details\n" * 870 + "## Guides & Tutorials\n")
     route = respx.get(url).mock(return_value=httpx.Response(200, text=body))
     respx.get("https://api.github.com/repos/nejib1/Free-LLM").mock(
         return_value=httpx.Response(200, json={"archived": False}))
@@ -262,6 +262,7 @@ def test_curated_directory_keeps_middle_providers_and_key_links_with_one_read(mo
     assert "https://middle.example/free" in rendered
     assert "Recurring free quota" in rendered
     assert "https://middle.example/keys" in rendered
+    assert "".join(evidence.feeds.values()) == body.partition("## Guides")[0]
     assert not evidence.feed_warnings
     assert route.call_count == 1
 
@@ -306,6 +307,27 @@ def test_omniroute_reaches_the_prompt_with_the_complete_table_and_corrections(mo
     assert change.strip() in format_evidence(evidence)
     assert not evidence.feed_warnings
     assert route.call_count == 1
+
+
+@respx.mock
+def test_directory_budget_stays_with_its_source_and_reports_real_overflow(monkeypatch):
+    import freetier_radar.discovery as disc
+
+    url = "https://raw.example.com/list.md"
+    other = "https://raw.example.com/other.md"
+    feeds = disc._sections(url, "first", "second", "end")
+    monkeypatch.setattr(disc, "CURATED_FEEDS", [*feeds, other])
+    monkeypatch.setattr(disc, "FEED_TEXT_LIMIT", 120)
+    _quiet_searches()
+    first = "## First\n" + "a" * 220 + "\n"
+    second = "## Second\nshort\n"
+    respx.get(url).respond(200, text=first + second + "## End\n")
+    respx.get(other).respond(200, text="short")
+    with httpx.Client() as client:
+        ev = gather_evidence([], set(), env={}, http=client)
+    assert list(ev.feed_overflow) == feeds[:1]
+    assert ev.feeds[feeds[1]] == second
+    assert ev.feeds[other] == "short"
 
 
 @respx.mock

@@ -55,7 +55,7 @@ Turkish OpenAI-compatible gateway with free models on a zero balance and dated p
 
 ## Related models
 
-- [`inkling-2-small`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-small/) — free at NVIDIA NIM (build.nvidia.com) and TheGitAI
+- [`inkling-2-small`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-small/) — free at NVIDIA NIM (build.nvidia.com)
 
 ---
 

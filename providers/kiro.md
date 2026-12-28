@@ -42,7 +42,7 @@ What you send may be used to train or improve models unless you turn that off. I
 
 ## Evidence
 
-- Probe: the page at <https://kiro.dev/pricing/>, anchored on `kiro free`, `50 credits`
+- Probe: the page at <https://kiro.dev/pricing/>, anchored on `kiro free`, `50 credits`; model names checked in <https://kiro.dev/docs/models>
 - Source: <https://kiro.dev/pricing/>
 - Source: <https://kiro.dev/docs/models>
 

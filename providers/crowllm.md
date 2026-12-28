@@ -34,7 +34,7 @@ The vendor names no country it keeps the offer from ([source](https://crowllm.co
 
 - Base URL: `https://crowllm.com/v1`
 - Key: `CROWLLM_API_KEY` — get one at <https://crowllm.com/keys>
-- Callable ids: `nemotron-3.5-super-vl-120b-a12b:free`, `nemotron-3.5-super-vl:free`, `glm-4.6v-flash:free`, `laguna-xs-2.1:free`, `nemotron-3-ultra-550b-a55b:free`, `nemotron-3-ultra-550b-a55b-uncensored:free`, `nemotron-3.5-bolt-e4b:free`, `nemotron-3.5-lightning-30b-a3b:free`, `nemotron-3.5-lightning-30b-a3b-uncensored:free`, `step-5-preview:free`, `typhoon-v2.5-30b-a3b-instruct`, `deepseek-v4-flash-0731:free`, `glm-5.3-flash:free`, `minimax-m2.7:free`
+- Callable ids: `nemotron-3.5-super-vl-120b-a12b:free`, `nemotron-3.5-super-vl:free`, `glm-4.6v-flash:free`, `laguna-xs-2.1:free`, `nemotron-3-ultra-550b-a55b:free`, `nemotron-3-ultra-550b-a55b-uncensored:free`, `nemotron-3.5-bolt-e4b:free`, `nemotron-3.5-lightning-30b-a3b:free`, `nemotron-3.5-lightning-30b-a3b-uncensored:free`, `step-5-preview:free`, `typhoon-v2.5-30b-a3b-instruct`, `deepseek-v4-flash-0731:free`, `glm-5.3-flash:free`
 - Note: Create a Free account and API key. Use the exact ID with Chat Completions. Check the model card before choosing a variant. A colon suffix alone does not establish the price.
 
 Try it from your terminal with your key in `CROWLLM_API_KEY` — it goes from your machine to the vendor and nowhere else:
@@ -54,7 +54,6 @@ curl -s https://crowllm.com/v1/chat/completions \
 - Source: <https://crowllm.com/docs/authentication>
 - Source: <https://crowllm.com/terms-of-service>
 - Source: <https://crowllm.com/models/deepseek-v4-flash-0731%3Afree>
-- Source: <https://crowllm.com/models/minimax-m2.7%3Afree>
 
 ## History
 

@@ -58,7 +58,7 @@ The trial covers "All Core Models" and requires no card. "Full access for 30 day
 
 ## Related models
 
-- [`gpt-6-luna`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-6-luna/) — free at Codex (ChatGPT Free) and TheGitAI
+- [`gpt-6-luna`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-6-luna/) — free at Codex (ChatGPT Free)
 - [`gpt-oss-120b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-120b/) — free at Groq, Regolo AI and OVHcloud AI Endpoints
 
 ---

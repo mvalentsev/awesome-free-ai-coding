@@ -3,7 +3,7 @@ import json
 from datetime import timedelta
 import pytest
 import respx
-from freetier_radar.models import Entry
+from freetier_radar.models import Entry, utc_today
 from freetier_radar.prober import ProbeStatus, probe_entry
 
 BASE = {'id':'vendor','name':'Vendor','url':'https://vendor.example','category':'api-free-tier',
@@ -279,6 +279,20 @@ async def test_concurrency_counts_follow_the_http_source(changed):
     for i in range(len(cases)):
         assert (f'quotas[{i}]' in result.detail) == (i == changed)
     assert source.call_count == 1
+
+
+@respx.mock
+async def test_short_request_allowance_comes_from_the_published_count():
+    quote = 'The website and public trial key share three short requests.'
+    quota = {**QUOTA, 'amount': None, 'amount_from_quote': True, 'period': None,
+             'quote': quote, 'value_phrase': 'three short requests', 'reviewed_on': utc_today()}
+    entry = Entry.model_validate({**BASE, 'quotas': [quota]})
+    assert entry.quotas[0].amount == 3
+    respx.get(entry.probe.endpoint).respond(200, text=entry.probe.keywords[0])
+    respx.get(QUOTA['source']).respond(200, text=quote.replace('three', 'two'))
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, entry, attempts=1, backoff=0)
+    assert result.status is ProbeStatus.STALE_IDS and 'quotas[0]' in result.detail
 
 
 def test_spelled_count_does_not_cross_an_unrelated_model_description():

@@ -140,8 +140,7 @@ NOISE_DOMAINS = {
 
 PAGE_TEXT_LIMIT = 5000
 PROMPT_HIT_LIMIT = 40
-# The characters of a feed's section that reach the prompt; a longer section
-# loses its middle (see _feed_excerpt).
+# Each selected section contributes this many characters to its document.
 FEED_TEXT_LIMIT = 20000
 
 
@@ -280,10 +279,10 @@ def _slug(heading: str) -> str:
     return re.sub(r"\s+", "-", re.sub(r"[^\w\s-]", "", visible.lower()).strip())
 
 
-def _section_bounds(text: str, url: str) -> tuple[int, int] | None:
+def _section_bounds(text: str, url: str, headings: list[tuple[int, str]]) -> tuple[int, int] | None:
     """Where the section a feed's fragment names begins and ends: the whole file
     for a feed without a fragment, None for one whose start heading the file no
-    longer carries (`_read_feed` then reads the whole file and says so).
+    longer carries (the caller reports it and reads the whole file).
 
     A fragment is how a feed says which section is the list when both ends of a
     long file are prose; the fetch drops it and `_source_key` ignores it. A
@@ -297,8 +296,6 @@ def _section_bounds(text: str, url: str) -> tuple[int, int] | None:
     if not fragment:
         return 0, len(text)
     begin, _, until = fragment.partition(":")
-    headings = [(m.start(), _slug(m.group(1)))
-                for m in re.finditer(r"^#{1,6}\s+(.+?)\s*$", text, re.M)]
     start = next((pos for pos, slug in headings if slug.startswith(begin)), None)
     if start is None:
         return None
@@ -316,53 +313,69 @@ def _feed_name(url: str) -> str:
     return parsed.netloc + parsed.path
 
 
-def _read_feed(client: httpx.Client, feed: str, env: Mapping[str, str],
-               responses: dict[str, httpx.Response],
-               overflow: dict[str, dict]) -> tuple[str | None, list[str]]:
-    """The excerpt of one curated feed the scout reads, and what is wrong with it:
-    a feed that could not be read, a heading gone, an elided section,
-    or an archived repository. Elision also marks discovery incomplete."""
-    name = _feed_name(feed)
+def _read_feeds(client: httpx.Client, source: str, feeds: list[str],
+                env: Mapping[str, str], ev: Evidence) -> None:
+    """Read one document once. Keep the per-section fallback on overflow."""
     try:
-        source, _ = urldefrag(feed)
-        r = responses.get(source)
-        first_read = r is None
-        if first_read:
-            r = client.get(source)
-            responses[source] = r
-        r.raise_for_status()
+        response = client.get(source)
+        response.raise_for_status()
     except httpx.HTTPError as exc:
         failure = (f"HTTP {exc.response.status_code}" if isinstance(exc, httpx.HTTPStatusError)
                    else type(exc).__name__)
-        return None, [f"{name}: not read — {failure}"]
-    warnings = []
-    begin, _, until = urlparse(feed).fragment.partition(":")
-    bounds = _section_bounds(r.text, feed)
-    if bounds is None:
-        warnings.append(f"{name}: no heading matches #{begin} any more, "
-                        "so the whole file was read")
-    elif until and bounds[1] == len(r.text):
-        warnings.append(f"{name}: no end heading matches #{until} any more, "
-                        "so the section runs to end of file")
-    section = r.text if bounds is None else r.text[bounds[0]:bounds[1]]
+        ev.feed_warnings.append(f"{_feed_name(source)}: not read — {failure}")
+        return
+    text = response.text
+    headings = [(m.start(), _slug(m.group(1)))
+                for m in re.finditer(r"^#{1,6}\s+(.+?)\s*$", text, re.M)]
+    sections = {}
+    warnings = ev.feed_warnings
+    name = _feed_name(source)
+    for feed in feeds:
+        begin, _, until = urlparse(feed).fragment.partition(":")
+        bounds = _section_bounds(text, feed, headings)
+        if bounds is None:
+            warnings.append(f"{name}: no heading matches #{begin} any more, "
+                            "so the whole file was read")
+            sections[feed] = text
+        else:
+            start, end = bounds
+            if until and end == len(text):
+                warnings.append(f"{name}: no end heading matches #{until} any more, "
+                                "so the section runs to end of file")
+            sections[feed] = text[start:end]
+
+    # One prompt contains every selected section. If they fit together,
+    # preserve the original boundaries and all links, even in a long table.
+    # Otherwise keep both ends of each section and report actual losses.
+    if sum(map(len, sections.values())) <= FEED_TEXT_LIMIT * len(sections):
+        ev.feeds.update(sections)
+    else:
+        for feed, section in sections.items():
+            _record_excerpt(ev, feed, section)
+    archived = _archived_repo(client, source, env)
+    if archived:
+        warnings.append(archived)
+
+
+def _record_excerpt(ev: Evidence, feed: str, section: str) -> None:
     excerpt = _feed_excerpt(section, FEED_TEXT_LIMIT)
+    ev.feeds[feed] = excerpt
     elided = len(section) - FEED_TEXT_LIMIT
     if elided > 0:
-        warnings.append(f"{name}: {elided:,} of its {len(section):,} characters "
-                        f"({100 * elided // len(section)}%) never reach the scout — point the "
-                        "feed at the part that is the list")
+        ev.feed_warnings.append(
+            f"{_feed_name(feed)}: {elided:,} of its {len(section):,} characters "
+            f"({100 * elided // len(section)}%) never reach the scout — point the "
+            "feed at the part that is the list"
+        )
         # Preserve overflow destinations for review without adding unbounded
         # text to the prompt or copying query parameters into public artifacts.
         found = {lead["url"] for lead in collect_leads({feed: section}, set())}
         sent = {lead["url"] for lead in collect_leads({feed: excerpt}, set())}
         omitted_urls = sorted({urlsplit(url)._replace(query="", fragment="").geturl()
                                for url in found - sent})
-        overflow[feed] = {"section_characters": len(section), "omitted_characters": elided,
-                          "omitted_urls": omitted_urls}
-    archived = _archived_repo(client, feed, env) if first_read else None
-    if archived:
-        warnings.append(archived)
-    return excerpt, warnings
+        ev.feed_overflow[feed] = {
+            "section_characters": len(section), "omitted_characters": elided, "omitted_urls": omitted_urls,
+        }
 
 
 def _archived_repo(client: httpx.Client, feed: str, env: Mapping[str, str]) -> str | None:
@@ -643,14 +656,13 @@ def gather_evidence(queries: list[str], known_domains: set[str], env: Mapping[st
                                     time_left=time_left, on_unread=ev.page_warnings.append,
                                     public_urls={hit.url for hit in catalog_hits})
 
-        feed_responses: dict[str, httpx.Response] = {}
+        documents: dict[str, list[str]] = {}
         for feed in CURATED_FEEDS:
+            documents.setdefault(urldefrag(feed)[0], []).append(feed)
+        for source, feeds in documents.items():
             if spent():
                 break
-            excerpt, warnings = _read_feed(client, feed, env, feed_responses, ev.feed_overflow)
-            ev.feed_warnings.extend(warnings)
-            if excerpt is not None:
-                ev.feeds[feed] = excerpt
+            _read_feeds(client, source, feeds, env, ev)
         if ev.feeds:
             ev.providers.append("curated-feeds")
 

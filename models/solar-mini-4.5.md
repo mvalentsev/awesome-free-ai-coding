@@ -39,7 +39,7 @@ DeepSeek V4.1 Flash Fast is the default at full access. At limited access the de
 </details>
 
 - No API endpoint to paste: this row is a tool you install or sign in to.
-- What you send may be used to train or improve models ([the vendor's words](https://freebuff.com/llms.txt)).
+- What you send may be used to train or improve models ([the vendor's words](https://freebuff.com/privacy-policy)).
 
 ### [Nous Portal (Hermes Agent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nous-portal/)
 
