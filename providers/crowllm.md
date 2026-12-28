@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'CrowLLM (free models) free tier: limits, free models, verified 2026-12-24'
+title: 'CrowLLM (free models) free tier: limits, free models, verified 2026-12-28'
 description: 'Free OpenAI-compatible Chat Completions with an account API key. Free models: nemotron-3.5-super-vl-120b-a12b, glm-4.6v-flash, laguna-xs-2.1, nemotron-3-ultra, nemotron-3-ultra-550b-a55b-uncensored, nemotron-3.5-bolt-e4b and 4 more. The Free account queues requests with a low request ceiling and…'
 permalink: /providers/crowllm/
 last_modified_at: 2026-12-28
@@ -12,7 +12,7 @@ model_sort: true
 
 # CrowLLM (free models) free tier
 
-🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-24 · [crowllm.com](https://crowllm.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-28 · [crowllm.com](https://crowllm.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

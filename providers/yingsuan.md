@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'YingSuan AI free tier: limits, free models, verified 2026-12-27'
+title: 'YingSuan AI free tier: limits, free models, verified 2026-12-28'
 description: OpenAI-compatible gateway with a shared trial for GLM and Qwen. Request a key by email without a card. Check the remaining requests on your key before starting a coding session. The API guide gives two different trial sizes. The signup page recommends starting with GLM-4-Flash because the upstream…
 permalink: /providers/yingsuan/
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-28
 crumb: YingSuan AI
 ---
 
@@ -11,7 +11,7 @@ crumb: YingSuan AI
 
 # YingSuan AI free tier
 
-🎁 Trials (no card when possible) · no card · provisional — added on 2026-12-27, a regular row from the first probe it passes on or after 2027-01-10 · **live** — last verified by a probe on 2026-12-27 · [yingsuan.top](https://yingsuan.top) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · provisional — added on 2026-12-27, a regular row from the first probe it passes on or after 2027-01-10 · **live** — last verified by a probe on 2026-12-28 · [yingsuan.top](https://yingsuan.top) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

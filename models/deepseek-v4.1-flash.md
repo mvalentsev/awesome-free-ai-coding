@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'deepseek-v4.1-flash free: 3 providers, limits and ids, provider probes 2026-12-24'
+title: 'deepseek-v4.1-flash free: 3 providers, limits and ids, provider probes 2026-12-28'
 description: deepseek-v4.1-flash is served free by Token Harbor, BeatAPI (free models) and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4.1-flash/
 last_modified_at: 2026-12-28
@@ -11,7 +11,7 @@ crumb: deepseek-v4.1-flash
 
 # Where deepseek-v4.1-flash is free
 
-**3 rows on the list serve `deepseek-v4.1-flash` free:** Token Harbor, BeatAPI (free models) and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
+**3 rows on the list serve `deepseek-v4.1-flash` free:** Token Harbor, BeatAPI (free models) and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. The providers' last scheduled probes were on 2026-12-28; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: deepseek-v4.1-flash
 
 ### [Token Harbor](https://mvalentsev.github.io/awesome-free-ai-coding/providers/token-harbor/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-09-16
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-09-16
 
 OpenAI- and Anthropic-compatible gateway with a standing $0 plan: a rotating lineup of :free ids on a value-based allowance per rolling 7-day period, no card
 
@@ -45,7 +45,7 @@ Enable explicit :free routes in the dashboard before calling them; the rotating 
 
 ### [BeatAPI (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-11-22
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-11-22
 
 A no-top-up API for free text-model variants
 
@@ -68,7 +68,7 @@ Only successful calls count. Free requests have a separate counter, but reaching
 
 ### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
 
-🔌 LLM APIs with free tier · not offered in mainland China · last probe 2026-12-24 · listed since 2026-09-28
+🔌 LLM APIs with free tier · not offered in mainland China · last probe 2026-12-28 · listed since 2026-09-28
 
 Singapore API token grants for individual models. Check the exact model ID before using a key.
 

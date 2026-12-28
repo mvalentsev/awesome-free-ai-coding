@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'laguna-xs-2.1 free: 2 providers, limits and ids, provider probes 2026-12-24'
+title: 'laguna-xs-2.1 free: 2 providers, limits and ids, provider probes 2026-12-28'
 description: laguna-xs-2.1 is served free by NVIDIA NIM (build.nvidia.com) and CrowLLM (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/laguna-xs-2.1/
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-28
 crumb: laguna-xs-2.1
 ---
 
@@ -11,7 +11,7 @@ crumb: laguna-xs-2.1
 
 # Where laguna-xs-2.1 is free
 
-**2 rows on the list serve `laguna-xs-2.1` free:** NVIDIA NIM (build.nvidia.com) and CrowLLM (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
+**2 rows on the list serve `laguna-xs-2.1` free:** NVIDIA NIM (build.nvidia.com) and CrowLLM (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-28; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: laguna-xs-2.1
 
 ### [NVIDIA NIM (build.nvidia.com)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/)
 
-🔌 LLM APIs with free tier · no card · not offered in Russia, Pakistan, Bangladesh and 11 more places · last probe 2026-12-24 · listed since 2026-09-22
+🔌 LLM APIs with free tier · no card · not offered in Russia, Pakistan, Bangladesh and 11 more places · last probe 2026-12-28 · listed since 2026-09-22
 
 Free endpoints for the models build.nvidia.com marks "Free Endpoint", open-weight models from several labs among them, called with a free NVIDIA Developer Program key at integrate.api.nvidia.com/v1 (OpenAI-compatible)
 
@@ -39,7 +39,7 @@ No card, but an API key requires an NVIDIA Developer Program account and phone v
 
 ### [CrowLLM (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-12-25
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-12-25
 
 Free OpenAI-compatible Chat Completions with an account API key
 

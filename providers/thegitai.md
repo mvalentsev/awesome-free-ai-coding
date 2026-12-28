@@ -3,7 +3,7 @@ layout: default
 title: 'TheGitAI free tier: limits, free models, verified 2026-12-24'
 description: 'Coding agent for existing repositories in a terminal and desktop app, with ongoing bundled usage for models marked available on every plan. Free models: claude-haiku-5.5, glm-5.3-flash, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, grok-4.7 and 3 more. Sign in through a browser and approve the device…'
 permalink: /providers/thegitai/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-28
 crumb: TheGitAI
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # TheGitAI free tier
 
-🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-24 · [thegit.ai](https://thegit.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-24; the probe since has not found that evidence, and 3 misses in a row archive the row · [thegit.ai](https://thegit.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

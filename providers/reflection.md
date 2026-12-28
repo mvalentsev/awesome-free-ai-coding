@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Reflection API free tier: limits, free models, verified 2026-12-27'
+title: 'Reflection API free tier: limits, free models, verified 2026-12-28'
 description: Beam on the free public beta. Some organizations must verify a card before using API keys. Check your dashboard for remaining input and output tokens and the next reset. The pricing page and API guide disagree on when the allowance renews and who shares it. Unused tokens expire at reset. Check…
 permalink: /providers/reflection/
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-28
 crumb: Reflection API
 ---
 
@@ -11,7 +11,7 @@ crumb: Reflection API
 
 # Reflection API free tier
 
-🔌 LLM APIs with free tier · card required · provisional — added on 2026-12-27, a regular row from the first probe it passes on or after 2027-01-10 · **live** — last verified by a probe on 2026-12-27 · [reflection.ai](https://reflection.ai/legal/beta-pricing-information) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · card required · provisional — added on 2026-12-27, a regular row from the first probe it passes on or after 2027-01-10 · **live** — last verified by a probe on 2026-12-28 · [reflection.ai](https://reflection.ai/legal/beta-pricing-information) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

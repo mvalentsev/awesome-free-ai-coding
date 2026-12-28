@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'hy4-flash free: 1 provider, limits and ids, provider probes 2026-12-24'
+title: 'hy4-flash free: 1 provider, limits and ids, provider probes 2026-12-28'
 description: hy4-flash is served free by AMD Radeon Cloud Token Factory. It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/hy4-flash/
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-28
 crumb: hy4-flash
 ---
 
@@ -11,7 +11,7 @@ crumb: hy4-flash
 
 # Where hy4-flash is free
 
-**One row on the list serves `hy4-flash` free:** AMD Radeon Cloud Token Factory. It asks for no card. The provider's last scheduled probe was on 2026-12-24; its offer is rechecked twice a week.
+**One row on the list serves `hy4-flash` free:** AMD Radeon Cloud Token Factory. It asks for no card. The provider's last scheduled probe was on 2026-12-28; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: hy4-flash
 
 ### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-24 · listed since 2026-12-16
+🔌 LLM APIs with free tier · no card · last probe 2026-12-28 · listed since 2026-12-16
 
 Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance
 

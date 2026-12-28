@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'gemini-3.1-pro free: 1 provider, limits and ids, provider probes 2026-12-24'
+title: 'gemini-3.1-pro free: 1 provider, limits and ids, provider probes 2026-12-28'
 description: gemini-3.1-pro is served free by Gemini Enterprise Agent Platform express mode (formerly Vertex AI). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemini-3.1-pro/
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-28
 crumb: gemini-3.1-pro
 ---
 
@@ -11,7 +11,7 @@ crumb: gemini-3.1-pro
 
 # Where gemini-3.1-pro is free
 
-**One row on the list serves `gemini-3.1-pro` free:** Gemini Enterprise Agent Platform express mode (formerly Vertex AI). It asks for no card. The provider's last scheduled probe was on 2026-12-24; its offer is rechecked twice a week.
+**One row on the list serves `gemini-3.1-pro` free:** Gemini Enterprise Agent Platform express mode (formerly Vertex AI). It asks for no card. The provider's last scheduled probe was on 2026-12-28; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: gemini-3.1-pro
 
 ### [Gemini Enterprise Agent Platform express mode (formerly Vertex AI)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vertex-ai-express/)
 
-🎁 Trials (no card when possible) · no card · last probe 2026-12-24 · listed since 2026-09-23
+🎁 Trials (no card when possible) · no card · last probe 2026-12-28 · listed since 2026-09-23
 
 A Google Cloud express mode API key for new users with a Gmail account. Try Gemini within the free quotas for up to 90 days without billing information.
 

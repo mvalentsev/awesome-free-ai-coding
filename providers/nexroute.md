@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'NexRoute free tier: limits, free models, verified 2026-12-24'
+title: 'NexRoute free tier: limits, free models, verified 2026-12-28'
 description: One-time API credit for linking Telegram after email registration. Registration alone adds no credit. Check your dashboard balance before sending a request. The service limits signups from the same IP address. Calls spend the balance at each model’s listed rate. The gateway records usage metadata…
 permalink: /providers/nexroute/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-28
 crumb: NexRoute
 ---
 
@@ -11,7 +11,7 @@ crumb: NexRoute
 
 # NexRoute free tier
 
-🎁 Trials (no card when possible) · no card · provisional — added on 2026-12-24, a regular row from the first probe it passes on or after 2027-01-07 · **live** — last verified by a probe on 2026-12-24 · [nexroute.run](https://nexroute.run/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · provisional — added on 2026-12-24, a regular row from the first probe it passes on or after 2027-01-07 · **live** — last verified by a probe on 2026-12-28 · [nexroute.run](https://nexroute.run/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'qwen4-35b-a3b free: 1 provider, limits and ids, provider probes 2026-12-23'
+title: 'qwen4-35b-a3b free: 1 provider, limits and ids, provider probes 2026-12-28'
 description: qwen4-35b-a3b is served free by Destiny. It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/qwen4-35b-a3b/
-last_modified_at: 2026-12-27
+last_modified_at: 2026-12-28
 crumb: qwen4-35b-a3b
 ---
 
@@ -11,7 +11,7 @@ crumb: qwen4-35b-a3b
 
 # Where qwen4-35b-a3b is free
 
-**One row on the list serves `qwen4-35b-a3b` free:** Destiny. It asks for no card. The provider's last scheduled probe was on 2026-12-23; its offer is rechecked twice a week.
+**One row on the list serves `qwen4-35b-a3b` free:** Destiny. It asks for no card. The provider's last scheduled probe was on 2026-12-28; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: qwen4-35b-a3b
 
 ### [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-23 · listed since 2026-12-21
+🤖 Coding agents & CLIs · no card · last probe 2026-12-28 · listed since 2026-12-21
 
 Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.
 

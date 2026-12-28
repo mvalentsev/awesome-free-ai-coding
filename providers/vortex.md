@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Vortex by Mergestorm free tier: limits, free models, verified 2026-12-26'
+title: 'Vortex by Mergestorm free tier: limits, free models, verified 2026-12-28'
 description: AI reviews of GitHub pull requests with inline comments and checks. Free accounts get separate monthly credits for public and private reviews. Check Share Data before continuing at signup. It can start enabled depending on your location. Install the Vortex GitHub App on selected repositories. It…
 permalink: /providers/vortex/
-last_modified_at: 2026-12-26
+last_modified_at: 2026-12-28
 crumb: Vortex by Mergestorm
 ---
 
@@ -11,7 +11,7 @@ crumb: Vortex by Mergestorm
 
 # Vortex by Mergestorm free tier
 
-🤖 Coding agents & CLIs · no card · provisional — added on 2026-12-26, a regular row from the first probe it passes on or after 2027-01-09 · **live** — last verified by a probe on 2026-12-26 · [mergestorm.ai](https://mergestorm.ai/ai-code-review) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · provisional — added on 2026-12-26, a regular row from the first probe it passes on or after 2027-01-09 · **live** — last verified by a probe on 2026-12-28 · [mergestorm.ai](https://mergestorm.ai/ai-code-review) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

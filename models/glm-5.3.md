@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'glm-5.3 free: 2 providers, limits and ids, provider probes 2026-12-24'
+title: 'glm-5.3 free: 2 providers, limits and ids, provider probes 2026-12-28'
 description: glm-5.3 is served free by AIHubMix (free models) and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-5.3/
-last_modified_at: 2026-12-25
+last_modified_at: 2026-12-28
 crumb: glm-5.3
 ---
 
@@ -11,7 +11,7 @@ crumb: glm-5.3
 
 # Where glm-5.3 is free
 
-**2 rows on the list serve `glm-5.3` free:** AIHubMix (free models) and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
+**2 rows on the list serve `glm-5.3` free:** AIHubMix (free models) and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. The providers' last scheduled probes were on 2026-12-28; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: glm-5.3
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-24 · listed since 2026-09-16
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-09-16
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
@@ -40,7 +40,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 ### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
 
-🔌 LLM APIs with free tier · not offered in mainland China · last probe 2026-12-24 · listed since 2026-09-30
+🔌 LLM APIs with free tier · not offered in mainland China · last probe 2026-12-28 · listed since 2026-09-30
 
 Singapore API token grants for individual models. Check the exact model ID before using a key.
 

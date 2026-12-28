@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'minimax-m3.1-flash free: 2 providers, limits and ids, provider probes 2026-12-24'
+title: 'minimax-m3.1-flash free: 2 providers, limits and ids, provider probes 2026-12-24 or later'
 description: minimax-m3.1-flash is served free by NVIDIA NIM (build.nvidia.com) and TheGitAI. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/minimax-m3.1-flash/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-28
 crumb: minimax-m3.1-flash
 ---
 
@@ -11,7 +11,7 @@ crumb: minimax-m3.1-flash
 
 # Where minimax-m3.1-flash is free
 
-**2 rows on the list serve `minimax-m3.1-flash` free:** NVIDIA NIM (build.nvidia.com) and TheGitAI. None asks for a card. The providers' last scheduled probes were on 2026-12-24; their offers are rechecked twice a week.
+**2 rows on the list serve `minimax-m3.1-flash` free:** NVIDIA NIM (build.nvidia.com) and TheGitAI. None asks for a card. The providers' last scheduled probes were on 2026-12-24 or later; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: minimax-m3.1-flash
 
 ### [NVIDIA NIM (build.nvidia.com)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/)
 
-🔌 LLM APIs with free tier · no card · not offered in Russia, Pakistan, Bangladesh and 11 more places · last probe 2026-12-24 · listed since 2026-11-03
+🔌 LLM APIs with free tier · no card · not offered in Russia, Pakistan, Bangladesh and 11 more places · last probe 2026-12-28 · listed since 2026-11-03
 
 Free endpoints for the models build.nvidia.com marks "Free Endpoint", open-weight models from several labs among them, called with a free NVIDIA Developer Program key at integrate.api.nvidia.com/v1 (OpenAI-compatible)
 
