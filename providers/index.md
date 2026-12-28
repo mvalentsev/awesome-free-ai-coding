@@ -35,8 +35,9 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/) — verified 2026-12-24 · [`claude-haiku-5.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-haiku-5.5/) · [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/) · [`gpt-6-luna`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-6-luna/) · `gpt-6.1-terra` · `gpt-6.2-sol` · [`grok-4.7`](https://mvalentsev.github.io/awesome-free-ai-coding/models/grok-4.7/) · [+3 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/)
 - [Baidu Comate (文心快码)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/baidu-comate/) — verified 2026-12-24
 - [Mistral Vibe and Studio](https://mvalentsev.github.io/awesome-free-ai-coding/providers/mistral-free/) — verified 2026-12-24
-- [TRAE (TraeCode)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/trae/) — verified 2026-12-23
+- [TRAE (TraeCode)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/trae/) — verified 2026-12-28
 - [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/) — verified 2026-12-23 · `lfm2-8b-a1b` · [`qwen4-35b-a3b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen4-35b-a3b/)
+- [WorkBuddy (Tencent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/) — verified 2026-12-28 · [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) (until 2026-12-31)
 - [Qoder CN (formerly Lingma)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/qoder-cn/) — verified 2026-12-24
 - [CodeRabbit](https://mvalentsev.github.io/awesome-free-ai-coding/providers/coderabbit/) — verified 2026-12-24
 - [cubic](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cubic/) — verified 2026-12-24
@@ -48,7 +49,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [Vortex by Mergestorm](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vortex/) — verified 2026-12-26
 - [MySpec](https://mvalentsev.github.io/awesome-free-ai-coding/providers/myspec/) — verified 2026-12-24
 - [Omi CLI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/omi-cli/) — verified 2026-12-26
-- [Freepi](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freepi/) — verified 2026-12-24
+- [Freepi](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freepi/) — verified 2026-12-28
 - [CodeAnt AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codeant/) — verified 2026-12-24
 
 ## 🔌 LLM APIs with free tier
@@ -165,7 +166,6 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [cheapllm.shop](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/) — delisted on 2026-12-27: Qwen and DeepSeek both require prepaid credit, even with an existing key. Creating a key is still free
 - [Evot](https://mvalentsev.github.io/awesome-free-ai-coding/providers/evot/) — delisted on 2026-12-21: the terms now list only your own keys or local models and paid access through Evot Premium
 - [Mixedbread](https://mvalentsev.github.io/awesome-free-ai-coding/providers/mixedbread/) — delisted on 2026-12-18: Starter credits do not cover Toast 1 because Chat Completions and Responses require Scale or Enterprise
-- [WorkBuddy (Tencent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/) — 3 failed probes in a row, last passed 2026-12-17
 - [Logfare (Standard models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/logfare/) — vendor-announced shutdown on 2026-12-17
 - [Hetzner Inference API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/hetzner-inference/) — vendor-announced shutdown on 2026-12-08
 - [SimpleLLM](https://mvalentsev.github.io/awesome-free-ai-coding/providers/simplellm/) — 8 failed probes in a row, last passed 2026-11-30

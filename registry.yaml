@@ -947,7 +947,7 @@ entries:
     - *trae-quota-2-quote
     - '"advanced_model_request_limit":1000'
   first_seen: '2026-07-19'
-  last_verified: '2026-12-23'
+  last_verified: '2026-12-28'
   probe_failures: 0
   provisional: false
   rank: 78
@@ -5561,8 +5561,8 @@ entries:
     machinery_keywords: []
     model_name_source: https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FWorkBuddy_AI%2Fstatus%2F2132550219271479469
   first_seen: '2026-09-02'
-  last_verified: '2026-12-17'
-  probe_failures: 3
+  last_verified: '2026-12-28'
+  probe_failures: 0
   provisional: false
   rank: 82
 - id: freeinference
@@ -13420,9 +13420,9 @@ entries:
     catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-12-14'
-  last_verified: '2026-12-24'
+  last_verified: '2026-12-28'
   probe_failures: 0
-  provisional: true
+  provisional: false
   rank: 98
 - id: scoutcode
   name: ScoutCode

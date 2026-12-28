@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-28T01:30:35Z</updated>
+  <updated>2026-12-28T11:02:05Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/restored/codebuddy/20261228T110205Z</id>
+    <title>Restored: WorkBuddy (Tencent)</title>
+    <link rel="alternate" href="https://www.workbuddy.ai/"/>
+    <updated>2026-12-28T11:02:05Z</updated>
+    <summary type="text">Tencent’s WorkBuddy desktop agent and WorkBuddy Code (formerly CodeBuddy), with Free plan credits and optional desktop check-in rewards · free models: deepseek-v4.1-flash-1214</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/crowllm/20261228T013035Z</id>
     <title>Free models changed: CrowLLM (free models)</title>
@@ -136,7 +143,7 @@
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/codebuddy/20261224T124029Z</id>
     <title>Archived: WorkBuddy (Tencent)</title>
-    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/"/>
+    <link rel="alternate" href="https://www.workbuddy.ai/"/>
     <updated>2026-12-24T12:40:29Z</updated>
     <summary type="text">3 failed probes in a row, last passed 2026-12-17</summary>
   </entry>
@@ -276,7 +283,7 @@
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/codebuddy/20261218T211328Z</id>
     <title>Free models changed: WorkBuddy (Tencent)</title>
-    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/"/>
+    <link rel="alternate" href="https://www.workbuddy.ai/"/>
     <updated>2026-12-18T21:13:28Z</updated>
     <summary type="text">added deepseek-v4.1-flash-1214 · free models: deepseek-v4.1-flash-1214</summary>
   </entry>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://opencode.ai"/>
     <updated>2026-12-18T00:01:48Z</updated>
     <summary type="text">added subq-savant-1.4 · free models: big-pickle, nemotron-3.5-lightning, mimo-v2.6-flash, deepseek-v4.1-flash, nemotron-3.5-super-vl-120b-a12b, hy4-flash, subq-savant-1.4</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/vlm-run-gateway/20261217T231957Z</id>
-    <title>Free models changed: VLM Run Gateway</title>
-    <link rel="alternate" href="https://vlm.run"/>
-    <updated>2026-12-17T23:19:57Z</updated>
-    <summary type="text">dropped diffusiongemma, qwen3.8-27b · free models: qwen3.5-0.8b</summary>
   </entry>
 </feed>

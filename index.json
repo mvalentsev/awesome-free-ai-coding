@@ -2274,7 +2274,7 @@
         ]
       },
       "first_seen": "2026-07-19",
-      "last_verified": "2026-12-23",
+      "last_verified": "2026-12-28",
       "probe_failures": 0,
       "provisional": false,
       "rank": 78,
@@ -10122,12 +10122,12 @@
         "model_name_source": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FWorkBuddy_AI%2Fstatus%2F2132550219271479469"
       },
       "first_seen": "2026-09-02",
-      "last_verified": "2026-12-17",
-      "probe_failures": 3,
+      "last_verified": "2026-12-28",
+      "probe_failures": 0,
       "provisional": false,
       "rank": 82,
       "no_account": false,
-      "archived": true,
+      "archived": false,
       "search": {
         "name": "WorkBuddy (Tencent)",
         "models": [
@@ -10136,7 +10136,7 @@
         "ids": [],
         "what": "Tencent’s WorkBuddy desktop agent and WorkBuddy Code (formerly CodeBuddy), with Free plan credits and optional desktop check-in rewards",
         "limits": "Base Free plan: 100 credits/month per account. Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over.\n\nDesktop check-in: 25 credits/day per account\n\nSignup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.\n\nSelect DeepSeek Flash in the international WorkBuddy desktop app and check its free label before sending. WorkBuddy Code Free includes a subset of models and automatic model selection. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn additional rewards on monthly milestones. Rewards are tied to the calendar month. Users must be at least 18.",
-        "why": "3 failed probes in a row, last passed 2026-12-17",
+        "why": "",
         "access": "",
         "modelAccess": {
           "deepseek-v4.1-flash-1214": "until 2026-12-31"
@@ -10155,7 +10155,6 @@
         },
         "ids": {}
       },
-      "archived_because": "3 failed probes in a row, last passed 2026-12-17",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/"
     },
     {
@@ -22483,9 +22482,9 @@
         "machinery_keywords": []
       },
       "first_seen": "2026-12-14",
-      "last_verified": "2026-12-24",
+      "last_verified": "2026-12-28",
       "probe_failures": 0,
-      "provisional": true,
+      "provisional": false,
       "rank": 98,
       "no_account": false,
       "archived": false,
@@ -25199,7 +25198,8 @@
       "rows": [
         "opencode",
         "freebuff",
-        "amd-token-factory"
+        "amd-token-factory",
+        "codebuddy"
       ],
       "tier": "notable",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/"
