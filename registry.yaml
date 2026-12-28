@@ -9375,7 +9375,7 @@ entries:
     type: page-keywords
     endpoint: *wallaby-source-1
     keywords:
-    - $0.50 of free trial credit
+    - New accounts get $0.50 in trial credit.
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []

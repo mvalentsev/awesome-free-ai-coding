@@ -51,7 +51,7 @@ curl -s https://api.wallabytoken.com/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://wallabytoken.com/docs>, anchored on `$0.50 of free trial credit`
+- Probe: the page at <https://wallabytoken.com/docs>, anchored on `New accounts get $0.50 in trial credit.`
 - Source: <https://wallabytoken.com/docs>
 - Source: <https://wallabytoken.com/blog/p/kimi-k3-free-trial>
 - Source: <https://wallabytoken.com/pricing.json>
