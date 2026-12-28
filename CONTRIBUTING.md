@@ -81,8 +81,8 @@ record the announcement year in `until_year` and quote the full deadline wording
 Check that the announcement dates the offer to that year. The “free through”
 parser checks any named weekday. Date-only offers use the inclusive UTC calendar
 cutoff. When the quote is on the directly probed page, omit the access source and leave the
-deadline out of `probe.keywords`. The registry retains the quote as the date
-source. `until_time_quote` supplies `until` for a source with an explicit date,
+deadline out of `probe.keywords`. A changed date calls for review while the
+offer is still live. `until_time_quote` supplies `until` for a source with an explicit date,
 time and zone. It accepts a 24-hour time or an AM/PM time with a supported
 zone such as KST. It also accepts a shutdown
 notice with matching Pacific and UTC times. The scheduled probe checks the quote
@@ -429,8 +429,11 @@ checks compare the numeric JavaScript value. Read modes are `page`, `catalog`, `
 the plan, model row and value column; catalog fields identify the model and tier.
 For a script quota with a single positive integer JSON property as its quote,
 the field name must match the last component of the selector to infer the amount.
-A unique provider-wide quote on the direct probe page also supplies a matching
-machinery keyword. The live check still compares the value on the selected plan.
+Keep that number out of the probe keywords. Anchor the offer on its own
+description. The probe and quote check compare the parsed value on the selected
+plan, so JSON spacing can change and a paid plan cannot supply a missing Free value.
+Quotas on the same direct source and plan share `script_id`, `collection` and
+`where` in the registry. Keep each field path and review date independent.
 
 Script fields select exactly one JSON script and one plan record, including its
 price, before comparing a nested numeric allowance. Their unit and renewal

@@ -26,6 +26,7 @@ from .prober import (TIMEOUT, UA, ProbeStatus, border_changes, challenge_marker_
                      for_a_human, join_free_list_sync, page_response_ok, probe_page_url_sync,
                      model_inventory_findings, retry_after_seconds)
 from .page_reader import recover_page_sync
+from .quotas import SourceDocument, active_quotas, quota_changes, quota_review_changes, resolved_quota_entry
 from .quotes import (access_quote_changes, access_quotes, catalog_urls, flatten, model_exclusion_changes,
                      remaining_free_finding, row_urls)
 from .validate import live_entry_problems
@@ -834,7 +835,12 @@ def probe_check_sync(entry: Entry, client: httpx.Client,
         if inventory.missing:
             notes.insert(0, "listed families the page does not name: " + ", ".join(inventory.missing))
         access_checks = access_quotes(entry)
+        indices = {q.source: read_source(q.source) for _, q in active_quotas(entry)
+                   if q.script_field and q.follow}
+        resolved = resolved_quota_entry(entry, indices) if indices else entry
+        scripts = [(i, q) for i, q in active_quotas(resolved) if q.script_field]
         sources = [exclusion.source for exclusion in entry.probe.model_exclusions]
+        sources.extend(q.source for _, q in scripts)
         sources.extend(check.source for check in access_checks.values())
         if entry.remaining_free:
             sources.append(entry.remaining_free.source)
@@ -842,6 +848,12 @@ def probe_check_sync(entry: Entry, client: httpx.Client,
                   if (page := read_source(url)) is not None}
         notes.extend(access_quote_changes(access_checks, bodies))
         notes.extend(model_exclusion_changes(entry, bodies))
+        documents = {url: SourceDocument(bodies[url]) for url in {q.source for _, q in scripts}
+                     if url in bodies}
+        for i, quota in scripts:
+            changes = quota_changes(documents.get(quota.source), quota)
+            changes.extend(quota_review_changes(quota, today))
+            notes.extend(f'quotas[{i}]: {note}' for note in changes)
         if entry.remaining_free:
             finding = remaining_free_finding(entry.remaining_free, bodies.get(entry.remaining_free.source))
             if finding:

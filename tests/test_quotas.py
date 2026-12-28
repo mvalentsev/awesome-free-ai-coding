@@ -321,7 +321,8 @@ def trae_script_entry(registry_entry):
 
 
 @pytest.mark.parametrize(('change', 'changed'), [
-    ('current', False), ('paid-only-changed', False),
+    ('current', False), ('paid-only-changed', False), ('formatted', False),
+    ('advanced-only-on-paid', True),
     ('completion', True), ('tasks', True), ('price', True),
     ('duplicate', True), ('missing-free', True), ('boolean', True),
     ('missing-script', True), ('duplicate-script', True), ('invalid-json', True),
@@ -340,6 +341,8 @@ async def test_trae_free_quota_stays_bound_to_its_zero_price_sku(trae_script_ent
     paid = {'display_price': '$20', 'id': '2', 'name': 'ProMonthly', 'product_extra': {'subscription_extra': {
         'quota': {'auto_completion_limit': 5000, 'solo_agent_parallel_limit': 2}}}}
     quota = free['product_extra']['subscription_extra']['quota']
+    if change == 'advanced-only-on-paid':
+        paid['product_extra']['subscription_extra']['quota']['advanced_model_request_limit'] = quota.pop('advanced_model_request_limit')
     if change == 'completion': quota['auto_completion_limit'] = 4000
     if change == 'tasks': quota['solo_agent_parallel_limit'] = 1
     if change == 'boolean': quota['solo_agent_parallel_limit'] = True
@@ -348,7 +351,8 @@ async def test_trae_free_quota_stays_bound_to_its_zero_price_sku(trae_script_ent
     products = [free, paid]
     if change == 'duplicate': products.append(free)
     if change == 'missing-free': products = [paid]
-    payload = json.dumps({'loaderData': {'__header-footer-layout/pricing/page': {'productList': {'products': products}}}}, separators=(',', ':'))
+    payload = json.dumps({'loaderData': {'__header-footer-layout/pricing/page': {'productList': {'products': products}}}},
+                         separators=(',', ': ' if change == 'formatted' else ':'))
     if change == 'invalid-json': payload = '{'
     if change == 'duplicate-price':
         payload = payload.replace('"display_price":"$0"', '"display_price":"$5","display_price":"$0"')
@@ -357,9 +361,8 @@ async def test_trae_free_quota_stays_bound_to_its_zero_price_sku(trae_script_ent
     if change == 'duplicate-script': script += script
     if change == 'inert-script': script = '<template>' + script + '</template>'
     if change == 'inert-copy': script += '<template>' + script + '</template>'
-    respx.get(entry.probe.endpoint).respond(200, text='<p>Free plan with limited usage</p>' + script)
-    # This control isolates the quotas from the independent current page anchors.
-    entry.probe = entry.probe.model_copy(update={'keywords': [], 'machinery_keywords': []})
+    page = '<p>Free $0 Start for free Auto mode only Limited usage Limited Autocomplete</p>' + script
+    respx.get(entry.probe.endpoint).respond(200, text=page)
     # Check the saved source fixture at its review date; calendar expiry is a
     # separate HTTP control, so later runs still exercise SKU/price changes.
     review_day = max(q.reviewed_on for q in entry.quotas)
@@ -369,6 +372,15 @@ async def test_trae_free_quota_stays_bound_to_its_zero_price_sku(trae_script_ent
     assert result.status is (ProbeStatus.STALE_IDS if changed else ProbeStatus.PASS), result.detail
     if change == 'expired-review':
         assert 'fresh dated review' in result.detail
+    if change in ('advanced-only-on-paid', 'formatted'):
+        from freetier_radar.quotes import check_entries
+        from freetier_radar.scout import probe_check_sync
+        with httpx.Client() as client:
+            assert bool(probe_check_sync(entry, client, today=probe_day)) == changed
+        async with httpx.AsyncClient() as client:
+            missing, unread = await check_entries([entry], client, today=probe_day)
+        assert not unread
+        assert [m.quote for m in missing] == (['"advanced_model_request_limit":1000'] if changed else [])
 
 
 def test_script_quota_requires_a_review_and_its_explicit_reader():

@@ -255,7 +255,8 @@ async def test_prose_free_plan_and_deadline_quotes_are_rechecked_at_http_boundar
 @pytest.mark.parametrize('published', [True, False])
 async def test_shutdown_evidence_uses_its_own_current_page(published):
     from freetier_radar.prober import for_a_human
-    from freetier_radar.quotes import checked_quotes, page_texts
+    from freetier_radar.quotas import SourceDocument
+    from freetier_radar.quotes import checked_quotes
 
     terms = 'https://vendor.example/wind-down'
     notice = 'The API is available through December 28, 2026.'
@@ -281,7 +282,7 @@ async def test_shutdown_evidence_uses_its_own_current_page(published):
     with httpx.Client(transport=transport) as client:
         assert bool(probe_check_sync(row, client, today=DAY)) is not published
     assert hits == [SOURCE, terms]
-    checks = checked_quotes(row, {url: page_texts(body) for url, body in pages.items()}, False)
+    checks = checked_quotes(row, {url: SourceDocument(body) for url, body in pages.items()}, False)
     assert [field for field, _, found, _ in checks if not found] == (
         [] if published else ['available_through.quote'])
 

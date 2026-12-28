@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Zro (MoonMath) free tier: limits, free models, verified 2026-12-24'
-description: 'OpenAI-compatible inference for coding agents from MoonMath, with a recurring Free plan on selected Flash models. Free models: deepseek-v4.1-flash-0910. Reset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and…'
+description: 'OpenAI-compatible inference for coding agents from MoonMath, with a recurring Free plan on selected Flash models. Free models: deepseek-v4.1-flash-0910. An account and API key are required. Zro does not specify the reset hour or rate limits. It may retain request content and logs from the free…'
 permalink: /providers/zro/
-last_modified_at: 2026-12-24
+last_modified_at: 2026-12-28
 crumb: Zro (MoonMath)
 ---
 
@@ -25,7 +25,7 @@ OpenAI-compatible inference for coding agents from MoonMath, with a recurring Fr
 
 Free plan: Daily usage allowance: amount not published; scope not published
 
-Reset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage packs. Free allowance requests may have content and logs retained. The Terms exclude requests paid by a plan or usage pack from request-body retention, including paid requests made on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Account, billing and operational metadata are retained, and inference providers follow their own operational logging terms. Optional agent tools have separate prices.
+An account and API key are required. Zro does not specify the reset hour or rate limits. It may retain request content and logs from the free allowance without specifying how long. Zro does not retain request bodies paid for by a plan or usage pack, apart from short-lived prompt caching. This also applies to paid requests on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Zro keeps account, billing and operational metadata. Inference providers have their own logging policies. Optional agent tools cost extra.
 
 ## Where it is offered
 
@@ -62,6 +62,7 @@ curl -s https://zro.moonmath.ai/v1/chat/completions \
 - Source: <https://zro.moonmath.ai/terms>
 - Source: <https://zro.moonmath.ai/docs/models/deepseek-v4.1-flash>
 - Source: <https://zro.moonmath.ai/docs/key-controls>
+- Source: <https://zro.moonmath.ai/docs/privacy>
 
 ## History
 

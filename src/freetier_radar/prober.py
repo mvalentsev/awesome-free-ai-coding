@@ -2237,7 +2237,7 @@ def _check_page_keywords(resp: httpx.Response, entry: Entry) -> str | None:
             return _has_model_id(id_text[original], key.lower())
         return contains_phrase(text, flatten(key))
 
-    absent = [k for k in entry.page_probe_keywords if not present(k, rendered, visible)]
+    absent = [k for k in entry.probe.keywords if not present(k, rendered, visible)]
     whole = (flatten(resp.text)
              if absent or entry.probe.machinery_keywords else "")
     # Which half of the response lacked a keyword is what a runner-only failure

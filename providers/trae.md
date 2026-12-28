@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'TRAE (TraeCode) free tier: limits, free models, verified 2026-12-28'
-description: 'Free plan of TRAE''s AI IDE, TraeCode: Auto mode only, a one-time Basic usage allowance and limited autocompletion. Free uses Auto mode, whose routed models are unpublished. The Basic dollar balance is a one-time grant; its amount differs between served versions of the pricing page. Measurements on…'
+description: 'Free plan of TRAE''s AI IDE, TraeCode: Auto mode only, a one-time Basic usage allowance and limited autocompletion. The Basic grant varies across versions of the pricing page. TRAE does not say which models Auto selects or how the advanced request limit applies in Auto mode.'
 permalink: /providers/trae/
 last_modified_at: 2026-12-28
 crumb: TRAE (TraeCode)
@@ -27,9 +27,11 @@ Basic usage: One-time USD allowance: amount varies per account
 
 Autocompletion (where listed for Free): 5,000 completions/month per account
 
-TRAEWORK (where listed for Free): 2 tasks at once per account
+Concurrent cloud tasks (where listed for Free): 2 tasks at once per account
 
-Free uses Auto mode, whose routed models are unpublished. The Basic dollar balance is a one-time grant; its amount differs between served versions of the pricing page. Measurements on 2026-09-16 found $1 and $3 on different networks; a runner read $1 on 2026-09-27. The payload also lists 1,000 advanced-model requests without stating their period. Published completion and concurrent-task figures apply where that Free table is served. Other versions describe limited usage and autocomplete without numbers.
+Advanced models (Free plan data): 1,000 requests (period not published); scope not published
+
+The Basic grant varies across versions of the pricing page. TRAE does not say which models Auto selects or how the advanced request limit applies in Auto mode.
 
 ## Where it is offered
 
@@ -45,7 +47,7 @@ What you send may be used to train or improve models unless you turn that off. I
 
 ## Evidence
 
-- Probe: the page at <https://www.trae.ai/pricing>, anchored on `"name":"Free"`, `"auto_completion_limit":5000`, `"advanced_model_request_limit":1000` in the page's own data
+- Probe: the page at <https://www.trae.ai/pricing>, anchored on `Free $0 Start for free Auto mode only`
 - Source: <https://www.trae.ai/pricing>
 
 ## History

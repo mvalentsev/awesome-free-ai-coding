@@ -158,10 +158,12 @@ def test_utc_calendar_deadline_keeps_its_date_and_expires_after_the_day(tmp_path
     assert "preview" not in build_opencode_config([current], after.date())["provider"]["gateway"]["models"]
 
 
-def test_published_utc_deadline_drives_the_probe_and_expiry(tmp_path):
+@pytest.mark.asyncio
+async def test_published_utc_deadline_drives_the_probe_and_expiry(tmp_path):
     from freetier_radar.models import expire_entries
-    from freetier_radar.prober import check_content
+    from freetier_radar.prober import ProbeStatus, probe_entry
     from freetier_radar.quotes import row_quote_source, row_quotes
+    from freetier_radar.scout import probe_check_sync
 
     source = 'https://vendor.example/promo'
     quote = 'Free until Oct 6, 2026 (UTC)'
@@ -181,15 +183,28 @@ def test_published_utc_deadline_drives_the_probe_and_expiry(tmp_path):
     assert (field, quote) in row_quotes(row)
     assert row_quote_source(row, field) == source
 
-    correct = httpx.Response(200, text=f'<p>{anchor}</p><p>{quote}</p>')
-    moved = httpx.Response(200, text=f'<p>{anchor}</p><p>{quote.replace("Oct 6", "Oct 7")}</p>')
-    assert check_content(correct, row) is None
-    assert quote in check_content(moved, row)
+    async def check(current, deadline, expected, offer=anchor):
+        def serve(request):
+            assert str(request.url) == source
+            return httpx.Response(200, text=f'{offer} steady preview {BALANCE_QUOTE} {deadline}')
+
+        transport = httpx.MockTransport(serve)
+        async with httpx.AsyncClient(transport=transport) as client:
+            result = await probe_entry(client, current, attempts=1, today=DAY)
+        assert result.status is expected, result.detail
+        with httpx.Client(transport=transport) as client:
+            rejection = probe_check_sync(current, client, today=DAY)
+        assert rejection == (result.detail or None)
+
+    await check(row, quote, ProbeStatus.PASS)
+    moved = quote.replace('Oct 6', 'Oct 7')
+    await check(row, moved, ProbeStatus.STALE_IDS)
+    await check(row, quote, ProbeStatus.FAIL, offer='')
     cutoff = datetime(2026, 10, 7, tzinfo=timezone.utc)
     assert expire_entries([row], cutoff - timedelta(seconds=1))[0].api.model_ids == ['steady', 'preview']
     ended = expire_entries([row], cutoff)[0]
     assert ended.api.model_ids == ['steady']
-    assert check_content(moved, ended) is None
+    await check(ended, moved, ProbeStatus.PASS)
     assert (field, quote) not in row_quotes(ended)
     assert build_index([row], DAY)['entries'][0]['api']['model_access']['preview']['until'] == '2026-10-06'
     save_registry(path, [ended])

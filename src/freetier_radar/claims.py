@@ -524,6 +524,7 @@ def _shared_source(root: Path) -> tuple[str, ...]:
 def _shared_quota_quote(root: Path) -> tuple[str, ...]:
     from .models import _RegistryDumper, _link_evidence
     quote = "200 requests per hour"
+    plan = {"script_id": "plan-data", "collection": "products", "where": {"name": "Starter"}}
     mid = "vendor/chat-v1"
     reset, condition = "Resets at noon", "with caching"
     row = {"id": "sample", "source_urls": [], "api": {"model_ids": [mid]},
@@ -533,12 +534,15 @@ def _shared_quota_quote(root: Path) -> tuple[str, ...]:
                       {"quote": quote, "reset": reset},
                       *[{"model_ids": [mid], "read": "table", "quote": column,
                          "table": {"headers": ["Model", "RPM", "RPD"],
-                                   "column": column, "rows": [mid]}} for column in ("RPM", "RPD")]]}
+                                   "column": column, "rows": [mid]}} for column in ("RPM", "RPD")],
+                      *[{"read": "script-field", "quote": f'"{field}":20',
+                         "script_field": {**plan, "field": field}} for field in ("tasks", "calls")]]}
     _link_evidence(row)
     text = yaml.dump(row, Dumper=_RegistryDumper, sort_keys=False)
-    if all(text.count(x) == 1 for x in (quote, reset, condition, mid, "Model", "RPM", "RPD")) and yaml.safe_load(text) == row:
+    once = (quote, reset, condition, mid, "Model", "RPM", "RPD", "plan-data", "products", "Starter")
+    if all(text.count(x) == 1 for x in once) and yaml.safe_load(text) == row:
         return ("value_phrase", "quote", "reset", "condition_quote", "probe.keywords",
-                "model_ids", "api.model_ids", "header list")
+                "model_ids", "api.model_ids", "header list", *plan)
     return ()
 
 
@@ -869,7 +873,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r'`(until_date_quote)` supplies `(until)`\s+and is rechecked on its source',
           lambda root: ('until_date_quote', 'until')
           if {'until_date_quote', 'until'} <= FreeAccess.model_fields.keys() else (),
-          "models.FreeAccess and Entry.page_probe_keywords; HTTP and expiry regression in tests/test_free_access.py"),
+          "models.FreeAccess and quotes.access_quotes; HTTP and expiry regression in tests/test_free_access.py"),
     Claim("CONTRIBUTING.md", r'in `(until_year)` and quote the full deadline wording in `(until_date_quote)`',
           lambda root: ('until_year', 'until_date_quote')
           if {'until_year', 'until_date_quote'} <= FreeAccess.model_fields.keys() else (),
@@ -907,7 +911,8 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r"links an identical `(value_phrase)` to its `(quote)` with a YAML"
           r"[^#]*?including (reset) wording[^#]*?shares its text with `(condition_quote)`"
           r"[^#]*?identical entry in `(probe\.keywords)`\. Quota `(model_ids)` refer to matching\s+"
-          r"active IDs in `(api\.model_ids)`[^#]*?same direct source and tab share an identical ordered\s+(header list)",
+          r"active IDs in `(api\.model_ids)`[^#]*?same direct source and tab share an identical ordered\s+(header list)"
+          r"[^#]*?same direct source and plan share `(script_id)`, `(collection)` and\s+`(where)`",
           _shared_quota_quote, "models._link_evidence and the quota source isolation test"),
     Claim("CONTRIBUTING.md", r'Use `(api\.base_url/models)` for a standard catalog', _standard_catalog,
           "models.Entry and the catalog round trip in tests/test_models.py"),

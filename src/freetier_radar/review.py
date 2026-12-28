@@ -25,7 +25,7 @@ from .indexnow import index_at
 from .layout import node_for, workflow_paths_match
 from .models import Entry
 from .prober import CONCURRENCY, TIMEOUT, UA, _ask, page_response_ok, probe_document
-from .quotes import (catalog_urls, checked_quotes, page_texts, remaining_free_finding,
+from .quotes import (catalog_urls, checked_quotes, remaining_free_finding,
                      row_urls, unresolved_documents)
 from .render import PAGES_URL, REPO_URL
 
@@ -282,7 +282,7 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
     today = datetime.fromisoformat(now()).date()
     entries = [Entry.model_validate(e) for e in load_yaml(blob(bundle.repo, scope['sha'], 'registry.yaml'))['entries']
                if e['id'] in scope['rows']]
-    from .quotas import resolved_quota_entry, source_index_urls
+    from .quotas import SourceDocument, resolved_quota_entry, source_index_urls
     urls, by_row, probe_urls, documents = set(extra), {}, {}, {}
     row_indices = {e.id: source_index_urls(e) for e in entries}
     catalogs_read = set().union(*(catalog_urls(e) for e in entries))
@@ -332,7 +332,7 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
     raw_bodies = {r['url']: (bundle.out / r['file']).read_text(errors='replace')
                   for r in checks if r['passed']}
     quote_urls = set().union(*documents.values())
-    bodies = {url: page_texts(body) for url, body in raw_bodies.items() if url in quote_urls}
+    bodies = {url: SourceDocument(body) for url, body in raw_bodies.items() if url in quote_urls}
     quotes, catalogs, quotas, model_checks, recovery_checks = [], [], [], [], []
     for entry in entries:
         from .prober import (MissingOfferAction, border_changes, check_content, join_free_list, stale_ids,
@@ -421,8 +421,7 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
                              'passed': not notes})
         from .quotas import active_quotas, quota_changes, quota_review_changes
         for i, quota in active_quotas(entry):
-            body = raw_bodies.get(quota.source)
-            notes = quota_changes(body, quota) if body is not None else ['source unreadable']
+            notes = quota_changes(bodies.get(quota.source), quota)
             notes.extend(quota_review_changes(quota, today))
             quotas.append({'row': entry.id, 'field': f'quotas[{i}]', 'source': quota.source,
                            'notes': notes, 'passed': not notes})

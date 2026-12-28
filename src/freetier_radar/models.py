@@ -16,7 +16,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, ValidationInfo, field_validator, model_validator
 
 from .words import number
-from .quotas import UsageQuota, QuotaTable, _numbers
+from .quotas import QuotaScriptField, UsageQuota, QuotaTable, _numbers
 from .source_urls import valid_source_url
 from .countries import ordered_quoted_codes, quoted_codes
 from .yaml_data import load_yaml
@@ -2201,16 +2201,6 @@ class Entry(BaseModel):
         return None
 
     @property
-    def page_probe_keywords(self) -> list[str]:
-        """The primary page also supplies its callable promotions' quoted deadlines."""
-        lane = self.api or self.client_lane
-        if not lane or self.probe.follow:
-            return self.probe.keywords
-        deadlines = (access.until_date_quote for mid, access in lane.model_access.items()
-                     if mid in lane.model_ids and access.source == self.probe.endpoint and access.until_date_quote)
-        return list(dict.fromkeys([*self.probe.keywords, *deadlines]))
-
-    @property
     def retirement_date(self) -> date | None:
         return retirement_date(self.retired_on, self.available_through, self.shutdown_notice)
 
@@ -3531,10 +3521,21 @@ def _link_evidence(row: dict) -> None:
     tables = {}
     selected_cells = {}
     script_quotes = {}
+    script_plans = {}
     for number, quota in enumerate(row.get("quotas", []), start=1):
         for i, mid in enumerate(quota.get("model_ids", [])):
             if mid in active:
                 quota["model_ids"][i] = active[mid]
+        if (script := quota.get("script_field")) and not quota.get("follow"):
+            key = (quota.get("source"), QuotaScriptField.model_validate(script).selector)
+            if key not in script_plans:
+                prefix = f"{row['id']}-quota-{number}"
+                script_plans[key] = {
+                    "script_id": _EvidenceText(script["script_id"], f"{prefix}-script"),
+                    "collection": _EvidenceText(script["collection"], f"{prefix}-collection"),
+                    "where": _SharedMapping(script["where"], f"{prefix}-where"),
+                }
+            script.update(script_plans[key])
         if table := quota.get("table"):
             for i, label in enumerate(table["rows"]):
                 if label in active and label in quota.get("model_ids", []):

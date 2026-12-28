@@ -32,7 +32,7 @@ from .words import contains_phrase
 from .models import (ProbeType, Entry, FreeAccess, ProseModelAccess, RemainingFree,
                      is_archived, load_registry, utc_today)
 from .prober import CONCURRENCY, TAG, UA, _plain_spaces, _rendered, dead_marker_hit, page_response_ok, probe_document, read_indices
-from .quotas import active_quotas, json_field, resolved_quota_entry, source_index_urls
+from .quotas import SourceDocument, active_quotas, json_field, resolved_quota_entry, source_index_urls
 
 TIMEOUT = httpx.Timeout(30.0, connect=10.0)
 MIN_WORDS = 3
@@ -442,8 +442,8 @@ def catalog_urls(entry: Entry) -> set[str]:
 
 
 async def fetch_pages(client: httpx.AsyncClient, urls: list[str],
-                      by_url: dict[str, list[str]] | None = None, *, catalogs: set[str] | None = None,
-                      reads: dict[tuple[str, bool], list[str] | str] | None = None
+                      by_url: dict[str, SourceDocument] | None = None, *, catalogs: set[str] | None = None,
+                      reads: dict[tuple[str, bool], SourceDocument | str] | None = None
                       ) -> tuple[list[str], list[str]]:
     """The flattened rendered text and raw body of every url that answered, and
     a line for each that did not — a quote is only as checked as its sources."""
@@ -451,7 +451,7 @@ async def fetch_pages(client: httpx.AsyncClient, urls: list[str],
     catalogs = set() if catalogs is None else catalogs
     reads = {} if reads is None else reads
 
-    async def read(url: str, page: bool) -> list[str] | str:
+    async def read(url: str, page: bool) -> SourceDocument | str:
         async with sem:
             try:
                 resp = await client.get(url, timeout=TIMEOUT, follow_redirects=True)
@@ -461,9 +461,9 @@ async def fetch_pages(client: httpx.AsyncClient, urls: list[str],
                 return f"{url}: {type(exc).__name__}"
         if not page_response_ok(resp):
             return f"{url}: HTTP {resp.status_code}"
-        return page_texts(resp.text)
+        return SourceDocument(resp.text)
 
-    async def one(url: str) -> tuple[str, list[str] | str]:
+    async def one(url: str) -> tuple[str, SourceDocument | str]:
         key = (url, url not in catalogs)
         if key not in reads:
             reads[key] = await read(*key)
@@ -475,7 +475,7 @@ async def fetch_pages(client: httpx.AsyncClient, urls: list[str],
         if isinstance(got, str):
             unread.append(got)
         else:
-            pages.extend(got)
+            pages.extend(got.texts)
             if by_url is not None:
                 by_url[url] = got
     return pages, unread
@@ -488,16 +488,24 @@ def unresolved_documents(entry: Entry, page: str | None) -> set[str]:
     return urls
 
 
-def checked_quotes(entry: Entry, by_url: dict[str, list[str]], incomplete: bool):
-    pages = [text for texts in by_url.values() for text in texts]
+def checked_quotes(entry: Entry, by_url: dict[str, SourceDocument], incomplete: bool):
+    pages = [text for doc in by_url.values() for text in doc.texts]
+    scalars = {f'quotas[{i}].quote': q for i, q in active_quotas(entry) if q.script_scalar}
     access = access_quotes(entry)
     for field, quote in row_quotes(entry, access=access):
         source = row_quote_source(entry, field, access=access)
-        texts = by_url.get(source, []) if source else pages
+        document = by_url.get(source) if source else None
+        if source and document is None:
+            yield field, quote, False, True
+            continue
+        if quota := scalars.get(field):
+            yield field, quote, document.script_matches(quota), False
+            continue
+        texts = document.texts if document else pages
         if field == 'remaining_free.quote' or field in access:
             texts = texts[:1]
         found = quote_found(quote, texts)
-        yield field, quote, found, source not in by_url if source else incomplete
+        yield field, quote, found, False if source else incomplete
 
 
 def live_rows(entries: list[Entry], today: date) -> list[Entry]:
@@ -515,7 +523,7 @@ async def check_entries(entries: list[Entry], client: httpx.AsyncClient,
     indices = {}
     # Use the same evidence, including refusals, for rows sharing a source
     # under the same transport. A later run makes fresh reads.
-    reads: dict[tuple[str, bool], list[str] | str] = {}
+    reads: dict[tuple[str, bool], SourceDocument | str] = {}
     for entry in live_rows(entries, today or utc_today()):
         if not row_quotes(entry):
             continue
@@ -524,7 +532,7 @@ async def check_entries(entries: list[Entry], client: httpx.AsyncClient,
         page = probe_document(entry.probe, indices)
         unresolved = unresolved_documents(entry, page)
         urls = row_urls(entry, page)
-        by_url = {u: page_texts(indices[u].text) for u in urls if u in indices
+        by_url = {u: SourceDocument(indices[u].text) for u in urls if u in indices
                   and indices[u] is not None and u not in unresolved}
         _, failed = await fetch_pages(client, [u for u in urls if u not in indices],
                                       by_url, catalogs=catalog_urls(entry), reads=reads)

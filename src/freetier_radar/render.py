@@ -2607,7 +2607,7 @@ def _evidence_section(e: Entry, blocked: bool) -> list[str]:
         # (`machinery_keywords`), so the line names both kinds: where the
         # evidence lives is part of the evidence.
         shown = []
-        if keywords := e.page_probe_keywords:
+        if keywords := probe.keywords:
             shown.append(", ".join(f"`{k}`" for k in keywords))
         if probe.machinery_keywords:
             shown.append(", ".join(f"`{k}`" for k in probe.machinery_keywords)

@@ -1954,7 +1954,7 @@
       ],
       "card_required": false,
       "offering": "Free plan of TRAE's AI IDE, TraeCode: Auto mode only, a one-time Basic usage allowance and limited autocompletion",
-      "limits": "Basic usage: One-time USD allowance: amount varies per account\n\nAutocompletion (where listed for Free): 5,000 completions/month per account\n\nTRAEWORK (where listed for Free): 2 tasks at once per account\n\nFree uses Auto mode, whose routed models are unpublished. The Basic dollar balance is a one-time grant; its amount differs between served versions of the pricing page. Measurements on 2026-09-16 found $1 and $3 on different networks; a runner read $1 on 2026-09-27. The payload also lists 1,000 advanced-model requests without stating their period. Published completion and concurrent-task figures apply where that Free table is served. Other versions describe limited usage and autocomplete without numbers.",
+      "limits": "Basic usage: One-time USD allowance: amount varies per account\n\nAutocompletion (where listed for Free): 5,000 completions/month per account\n\nConcurrent cloud tasks (where listed for Free): 2 tasks at once per account\n\nAdvanced models (Free plan data): 1,000 requests (period not published); scope not published\n\nThe Basic grant varies across versions of the pricing page. TRAE does not say which models Auto selects or how the advanced request limit applies in Auto mode.",
       "quotas": [
         {
           "unit": "USD",
@@ -1964,7 +1964,7 @@
           "label": "Basic usage",
           "source": "https://www.trae.ai/pricing",
           "quote": "For free users, it's a one-time allowance and doesn't reset monthly.",
-          "reviewed_on": "2026-12-25",
+          "reviewed_on": "2026-12-28",
           "amount": null
         },
         {
@@ -1986,14 +1986,14 @@
             },
             "field": "product_extra.subscription_extra.quota.auto_completion_limit"
           },
-          "reviewed_on": "2026-12-25"
+          "reviewed_on": "2026-12-28"
         },
         {
           "amount": 2.0,
           "unit": "tasks",
           "period": "concurrent",
           "scope": "account",
-          "label": "TRAEWORK (where listed for Free)",
+          "label": "Concurrent cloud tasks (where listed for Free)",
           "source": "https://www.trae.ai/pricing",
           "quote": "\"solo_agent_parallel_limit\":2",
           "read": "script-field",
@@ -2007,7 +2007,28 @@
             },
             "field": "product_extra.subscription_extra.quota.solo_agent_parallel_limit"
           },
-          "reviewed_on": "2026-12-25"
+          "reviewed_on": "2026-12-28"
+        },
+        {
+          "amount": 1000.0,
+          "unit": "requests",
+          "scope": "unspecified",
+          "label": "Advanced models (Free plan data)",
+          "source": "https://www.trae.ai/pricing",
+          "quote": "\"advanced_model_request_limit\":1000",
+          "read": "script-field",
+          "script_field": {
+            "script_id": "__MODERN_ROUTER_DATA__",
+            "collection": "loaderData.__header-footer-layout/pricing/page.productList.products",
+            "where": {
+              "id": "1",
+              "name": "Free",
+              "display_price": "$0"
+            },
+            "field": "product_extra.subscription_extra.quota.advanced_model_request_limit"
+          },
+          "reviewed_on": "2026-12-28",
+          "period": null
         }
       ],
       "free_part": "unnamed",
@@ -2264,14 +2285,12 @@
       "probe": {
         "type": "page-keywords",
         "endpoint": "https://www.trae.ai/pricing",
-        "keywords": [],
+        "keywords": [
+          "Free $0 Start for free Auto mode only"
+        ],
         "free_marker": "",
         "require_zero_price": false,
-        "machinery_keywords": [
-          "\"name\":\"Free\"",
-          "\"auto_completion_limit\":5000",
-          "\"advanced_model_request_limit\":1000"
-        ]
+        "machinery_keywords": []
       },
       "first_seen": "2026-07-19",
       "last_verified": "2026-12-28",
@@ -2285,7 +2304,7 @@
         "models": [],
         "ids": [],
         "what": "Free plan of TRAE's AI IDE, TraeCode: Auto mode only, a one-time Basic usage allowance and limited autocompletion",
-        "limits": "Basic usage: One-time USD allowance: amount varies per account\n\nAutocompletion (where listed for Free): 5,000 completions/month per account\n\nTRAEWORK (where listed for Free): 2 tasks at once per account\n\nFree uses Auto mode, whose routed models are unpublished. The Basic dollar balance is a one-time grant; its amount differs between served versions of the pricing page. Measurements on 2026-09-16 found $1 and $3 on different networks; a runner read $1 on 2026-09-27. The payload also lists 1,000 advanced-model requests without stating their period. Published completion and concurrent-task figures apply where that Free table is served. Other versions describe limited usage and autocomplete without numbers.",
+        "limits": "Basic usage: One-time USD allowance: amount varies per account\n\nAutocompletion (where listed for Free): 5,000 completions/month per account\n\nConcurrent cloud tasks (where listed for Free): 2 tasks at once per account\n\nAdvanced models (Free plan data): 1,000 requests (period not published); scope not published\n\nThe Basic grant varies across versions of the pricing page. TRAE does not say which models Auto selects or how the advanced request limit applies in Auto mode.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -17492,11 +17511,12 @@
         "https://zro.moonmath.ai/privacy",
         "https://zro.moonmath.ai/terms",
         "https://zro.moonmath.ai/docs/models/deepseek-v4.1-flash",
-        "https://zro.moonmath.ai/docs/key-controls"
+        "https://zro.moonmath.ai/docs/key-controls",
+        "https://zro.moonmath.ai/docs/privacy"
       ],
       "card_required": false,
       "offering": "OpenAI-compatible inference for coding agents from MoonMath, with a recurring Free plan on selected Flash models",
-      "limits": "Free plan: Daily usage allowance: amount not published; scope not published\n\nReset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage packs. Free allowance requests may have content and logs retained. The Terms exclude requests paid by a plan or usage pack from request-body retention, including paid requests made on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Account, billing and operational metadata are retained, and inference providers follow their own operational logging terms. Optional agent tools have separate prices.",
+      "limits": "Free plan: Daily usage allowance: amount not published; scope not published\n\nAn account and API key are required. Zro does not specify the reset hour or rate limits. It may retain request content and logs from the free allowance without specifying how long. Zro does not retain request bodies paid for by a plan or usage pack, apart from short-lived prompt caching. This also applies to paid requests on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Zro keeps account, billing and operational metadata. Inference providers have their own logging policies. Optional agent tools cost extra.",
       "quotas": [
         {
           "unit": "usage",
@@ -17505,7 +17525,7 @@
           "label": "Free plan",
           "source": "https://zro.moonmath.ai/pricing",
           "quote": "Free daily usage on DeepSeek V4.1 Flash, with 256K tokens of context. Resets every day.",
-          "reviewed_on": "2026-12-21",
+          "reviewed_on": "2026-12-28",
           "amount": null
         }
       ],
@@ -17576,7 +17596,7 @@
           "deepseek-v4.1-flash"
         ],
         "what": "OpenAI-compatible inference for coding agents from MoonMath, with a recurring Free plan on selected Flash models",
-        "limits": "Free plan: Daily usage allowance: amount not published; scope not published\n\nReset time and rate limits are not published. An account and API key are required. The pricing page offers Free separately from paid plans and usage packs. Free allowance requests may have content and logs retained. The Terms exclude requests paid by a plan or usage pack from request-body retention, including paid requests made on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Account, billing and operational metadata are retained, and inference providers follow their own operational logging terms. Optional agent tools have separate prices.",
+        "limits": "Free plan: Daily usage allowance: amount not published; scope not published\n\nAn account and API key are required. Zro does not specify the reset hour or rate limits. It may retain request content and logs from the free allowance without specifying how long. Zro does not retain request bodies paid for by a plan or usage pack, apart from short-lived prompt caching. This also applies to paid requests on a Free account. Inference passes through an EU gateway and runs in Europe or the US. Zro keeps account, billing and operational metadata. Inference providers have their own logging policies. Optional agent tools cost extra.",
         "why": "",
         "access": "",
         "modelAccess": {

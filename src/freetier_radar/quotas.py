@@ -3,8 +3,9 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterator
-from html.parser import HTMLParser
 from datetime import date
+from functools import cached_property
+from html.parser import HTMLParser
 from typing import TYPE_CHECKING, Literal
 from .html_actions import VOID_TAGS
 from .source_urls import valid_source_url
@@ -47,6 +48,10 @@ class QuotaScriptField(BaseModel):
     where: dict[str, str] = Field(min_length=1)
     field: str = Field(pattern=r'^[\w./-]+$')
 
+    @property
+    def selector(self) -> tuple[str, str, tuple[tuple[str, str], ...]]:
+        return self.script_id, self.collection, tuple(sorted(self.where.items()))
+
 
 def json_field(value: object, path: str, *, missing: object = None) -> object:
     for key in path.split('.'):
@@ -56,17 +61,52 @@ def json_field(value: object, path: str, *, missing: object = None) -> object:
     return value
 
 
-def _script_value(body: str, binding: QuotaScriptField):
-    from .page_reader import json_script
-    rows = json_field(json_script(body, binding.script_id), binding.collection)
-    if not isinstance(rows, list):
-        return None
-    selected = [row for row in rows if isinstance(row, dict)
-                and all(json_field(row, key) == value for key, value in binding.where.items())]
-    if len(selected) != 1:
-        return None
-    value = json_field(selected[0], binding.field)
-    return value if type(value) in (int, float) else None
+class SourceDocument:
+    """Parse the same response once for its quotes and scoped allowances."""
+
+    def __init__(self, body: str):
+        self.body = body
+        self._scripts = {}
+        self._plans = {}
+        self._tables = {}
+
+    @cached_property
+    def texts(self) -> list[str]:
+        from .quotes import page_texts
+        return page_texts(self.body)
+
+    @cached_property
+    def catalog(self) -> dict[str, list[dict]]:
+        import httpx
+        from .prober import _catalog_items, _model_id
+        items = _catalog_items(httpx.Response(200, text=self.body)) or []
+        by_id = {}
+        for item in items:
+            by_id.setdefault(_model_id(item), []).append(item)
+        return by_id
+
+    def tables(self, width: int) -> list[dict]:
+        if width not in self._tables:
+            self._tables[width] = _read_tables(self.body, width)
+        return self._tables[width]
+
+    def script_matches(self, quota: UsageQuota) -> bool:
+        from .page_reader import json_script
+        binding = quota.script_field
+        if binding is None:
+            return False
+        key = binding.selector
+        if key not in self._plans:
+            if binding.script_id not in self._scripts:
+                self._scripts[binding.script_id] = json_script(self.body, binding.script_id)
+            rows = json_field(self._scripts[binding.script_id], binding.collection)
+            if not isinstance(rows, list):
+                return False
+            matches = [row for row in rows if isinstance(row, dict)
+                       and all(json_field(row, k) == v for k, v in binding.where.items())]
+            self._plans[key] = matches[0] if len(matches) == 1 else None
+        value = json_field(self._plans[key], binding.field)
+        return type(value) in (int, float) and value == quota.amount
 
 
 class QuotaTable(BaseModel):
@@ -194,14 +234,14 @@ class _Tables(HTMLParser):
             self.current, self.row, self.cell, self.button = None, None, None, None
 
 
-def table_values(body: str, binding: QuotaTable) -> list[tuple[str, str]]:
-    """Resolve exact model/plan cells; missing or duplicate cells stay visible."""
+def _read_tables(body: str, width: int) -> list[dict]:
     from .page_reader import without_templates
     body = without_templates(body)
-    parser = _Tables(len(binding.headers))
-    try:parser.feed(body)
-    except (ValueError,TypeError):return []
-    header, tabs, matches = [], [], []
+    parser = _Tables(width)
+    try:
+        parser.feed(body)
+    except (ValueError, TypeError):
+        return []
     tables = parser.tables
     if not tables:
         lines = body.splitlines()
@@ -213,7 +253,14 @@ def table_values(body: str, binding: QuotaTable) -> list[tuple[str, str]]:
                     if '|' not in next_line:break
                     rows.append(cells(next_line))
                 tables.append({'headers':cells(line),'rows':rows,'tabs':[]})
-    for table in tables:
+    return tables
+
+
+def table_values(body: str | SourceDocument, binding: QuotaTable) -> list[tuple[str, str]]:
+    """Resolve exact model/plan cells; missing or duplicate cells stay visible."""
+    document = SourceDocument(body) if isinstance(body, str) else body
+    header, tabs, matches = [], [], []
+    for table in document.tables(len(binding.headers)):
         if not table.get('valid', True):
             header, tabs = [], []
             continue
@@ -234,7 +281,7 @@ def table_values(body: str, binding: QuotaTable) -> list[tuple[str, str]]:
     return matches
 
 
-def _table_changes(body: str, quota: UsageQuota) -> list[str]:
+def _table_changes(body: SourceDocument, quota: UsageQuota) -> list[str]:
     binding = quota.table
     matches = table_values(body, binding)
     notes = []
@@ -273,6 +320,15 @@ def _numbers(text: str) -> set[float]:
 
 class UsageQuota(BaseModel):
     model_config = ConfigDict(extra='forbid')
+
+    @property
+    def script_scalar(self) -> str | None:
+        """Only an exact integer property can stand in for a literal source quote."""
+        if self.read == 'script-field' and self.script_field:
+            leaf = re.escape(self.script_field.field.split('.')[-1])
+            if match := re.fullmatch(rf'"{leaf}"\s*:\s*([1-9][0-9]*)', self.quote):
+                return match[1]
+        return None
 
     def request_tier(self) -> tuple[str, str, str] | None:
         """Return exact selectors from a single quoted payment tier."""
@@ -420,15 +476,9 @@ class UsageQuota(BaseModel):
         fixed = self.amount_from_quote or self.amount is not None
         # Keep the complete label for source checks but exclude its version from the cap.
         labeled = re.fullmatch(rf'[^:\n]+: ({_COUNT}) ([A-Za-z]+)', self.quote) if fixed and self.read == 'page' else None
-        selected_amount = None
-        if fixed and self.read == 'script-field' and self.script_field:
-            # A single JSON property names the leaf. The HTTP check still
-            # selects the exact plan and compares the full path independently.
-            leaf = re.escape(self.script_field.field.split('.')[-1])
-            scalar = re.fullmatch(rf'"{leaf}"\s*:\s*([1-9][0-9]*)', self.quote)
-            if scalar:
-                selected_amount = scalar[1]
-                self.amount_from_quote = True
+        selected_amount = self.script_scalar if fixed else None
+        if selected_amount:
+            self.amount_from_quote = True
         if labeled and (units := RATE_UNITS.get(labeled[2].upper())):
             if units != (self.unit, self.period) or self.window != 1:
                 raise ValueError('quota unit and period must match the labeled rate')
@@ -607,28 +657,22 @@ class UsageQuota(BaseModel):
         return self
 
 
-def quota_changes(body: str, quota: UsageQuota) -> list[str]:
-    from .quotes import flatten, page_texts
-    from .prober import _catalog_items, _model_id
-    import httpx
-    if quota.follow is not None:
+def quota_changes(body: str | SourceDocument | None, quota: UsageQuota) -> list[str]:
+    from .quotes import flatten
+    if quota.follow:
         return ['quota source index could not be resolved to its current document']
-    evidence = ((quota.quote, 'quote'), (quota.reset, 'reset'),
+    if body is None:
+        return ['source unreadable']
+    document = SourceDocument(body) if isinstance(body, str) else body
+    # A numeric JSON property is read on the selected plan below. Searching
+    # the entire payload again would also test the serializer's whitespace.
+    evidence = ((None if quota.script_scalar else quota.quote, 'quote'), (quota.reset, 'reset'),
                 (quota.condition_quote, 'condition'), (quota.period_quote, 'renewal/grant evidence'))
     phrases = [(flatten(phrase), label) for phrase, label in evidence if phrase]
-    if quota.is_catalog:
-        try:
-            response = httpx.Response(200, text=body)
-            items = _catalog_items(response) or []
-        except (ValueError, TypeError):
-            items = []
-        by_id = {}
-        for item in items:
-            by_id.setdefault(_model_id(item), []).append(item)
     if quota.read == 'catalog':
         notes = []
         for mid in quota.model_ids:
-            matches = by_id.get(mid, [])
+            matches = document.catalog.get(mid, [])
             if len(matches) > 1:
                 notes.append(f'{mid}: ambiguous quota evidence for duplicate catalog ID')
                 continue
@@ -641,22 +685,21 @@ def quota_changes(body: str, quota: UsageQuota) -> list[str]:
                 notes.append(f'{mid}: quota quote no longer in this model description')
         return notes
     notes = []
-    texts = page_texts(body)
     for phrase, label in phrases:
-        if not any(contains_phrase(text, phrase) for text in texts):
+        if not any(contains_phrase(text, phrase) for text in document.texts):
             notes.append(f'quota {label} no longer on its source')
     if quota.read == 'constant':
-        values = re.findall(r'\bconst\s+' + re.escape(quota.constant) + r'\s*=\s*([0-9]+(?:\.[0-9]+)?(?:e[+-]?[0-9]+)?)\s*[;,]', body, re.I)
+        values = re.findall(r'\bconst\s+' + re.escape(quota.constant) + r'\s*=\s*([0-9]+(?:\.[0-9]+)?(?:e[+-]?[0-9]+)?)\s*[;,]', document.body, re.I)
         if not values:
             notes.append(f'quota constant {quota.constant} unreadable')
         elif any(float(value) != quota.amount for value in values):
             notes.append(f'quota constant {quota.constant}={", ".join(dict.fromkeys(values))} (recorded {quota.amount:g})')
     if quota.read == 'table':
-        notes.extend(_table_changes(body, quota))
+        notes.extend(_table_changes(document, quota))
     if quota.read == 'catalog-field':
         binding = quota.catalog_field
         for mid in quota.model_ids:
-            models = by_id.get(mid, [])
+            models = document.catalog.get(mid, [])
             values = []
             for model in models:
                 rows = model.get(binding.collection)
@@ -667,7 +710,7 @@ def quota_changes(body: str, quota: UsageQuota) -> list[str]:
             except (ValueError,TypeError):equal = False
             if len(models) != 1 or not equal:
                 notes.append(f'quota catalog {mid} / {binding.field}: changed, ambiguous or unreadable tier value')
-    if quota.read == 'script-field' and _script_value(body, quota.script_field) != quota.amount:
+    if quota.read == 'script-field' and not document.script_matches(quota):
         notes.append('quota JSON plan field: changed, ambiguous or unreadable value')
     return notes
 
@@ -695,7 +738,7 @@ def resolved_quota_entry(entry: Entry, indices: dict[str, httpx.Response | None]
     quotas = entry.quotas.copy()
     for i, q in active_quotas(entry):
         if q.follow:
-            url = index_target(indices[q.source], Follow.model_validate(q.follow))
+            url = index_target(indices.get(q.source), Follow.model_validate(q.follow))
             if url:
                 quotas[i] = q.model_copy(update={'source': url, 'follow': None})
     return entry.model_copy(update={'quotas':quotas})
@@ -708,15 +751,17 @@ async def quota_moved(client, entry: Entry, probed, attempts: int, backoff: floa
     notes = []
     indices = await read_indices(client, source_index_urls(entry), attempts, backoff, indices)
     entry = resolved_quota_entry(entry, indices)
+    documents = {}
     for i, q in active_quotas(entry):
-        if q.follow:
-            notes.extend(f'quotas[{i}]: {n}' for n in quota_changes('', q))
-        else:
+        key = (q.source, q.is_catalog)
+        if key not in documents and not q.follow:
             page, failure = await read_source(q.source, page=not q.is_catalog)
-            if page is None:
-                notes.append(f'quotas[{i}] could not be checked against {q.source}: {failure}')
-            else:
-                notes.extend(f'quotas[{i}]: {n}' for n in quota_changes(page.text, q))
+            documents[key] = (SourceDocument(page.text) if page is not None else None, failure)
+        doc, failure = documents.get(key, (None, ''))
+        if doc is None and not q.follow:
+            notes.append(f'quotas[{i}] could not be checked against {q.source}: {failure}')
+        else:
+            notes.extend(f'quotas[{i}]: {n}' for n in quota_changes(doc, q))
         notes.extend(f'quotas[{i}]: {n}' for n in quota_review_changes(q, today))
     return notes
 
