@@ -14376,7 +14376,7 @@ entries:
     scope: ip
     condition: after Playground verification, while shared credit lasts
     condition_quote: After verification in the Playground
-    reset: The pool and IP allowance reset at midnight UTC
+    reset: Both reset at midnight UTC
     quote: the daily limit is 20 requests per IP (UTC), subject to available credit.
     reviewed_on: '2026-12-28'
   free_part: models

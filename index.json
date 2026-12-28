@@ -23920,7 +23920,7 @@
       ],
       "card_required": false,
       "offering": "Shared trial for short OpenAI-compatible chat requests without signup. Personal API keys use paid credit.",
-      "limits": "Short requests shared with the website before verification: 3 requests (period not published) per IP\n\n20 requests/day per IP (after Playground verification, while shared credit lasts). The pool and IP allowance reset at midnight UTC\n\nThe public key and website share a daily pool. A network can hit its own limit before the pool runs out. Long inputs or unusual traffic can trigger earlier verification. Trial messages may go to Waffo Prompt Sift for screening. The gateway logs IP addresses and request metadata. Keep private code and credentials out of prompts. Users must be at least 18.",
+      "limits": "Short requests shared with the website before verification: 3 requests (period not published) per IP\n\n20 requests/day per IP (after Playground verification, while shared credit lasts). Both reset at midnight UTC\n\nThe public key and website share a daily pool. A network can hit its own limit before the pool runs out. Long inputs or unusual traffic can trigger earlier verification. Trial messages may go to Waffo Prompt Sift for screening. The gateway logs IP addresses and request metadata. Keep private code and credentials out of prompts. Users must be at least 18.",
       "quotas": [
         {
           "amount": 3,
@@ -23940,7 +23940,7 @@
           "scope": "ip",
           "condition": "after Playground verification, while shared credit lasts",
           "condition_quote": "After verification in the Playground",
-          "reset": "The pool and IP allowance reset at midnight UTC",
+          "reset": "Both reset at midnight UTC",
           "source": "https://abliteratedai.io/free-abliterated-model",
           "quote": "the daily limit is 20 requests per IP (UTC), subject to available credit.",
           "reviewed_on": "2026-12-28"
@@ -23994,7 +23994,7 @@
           "deepseek-v4.1-flash-abliterated"
         ],
         "what": "Shared trial for short OpenAI-compatible chat requests without signup. Personal API keys use paid credit.",
-        "limits": "Short requests shared with the website before verification: 3 requests (period not published) per IP\n\n20 requests/day per IP (after Playground verification, while shared credit lasts). The pool and IP allowance reset at midnight UTC\n\nThe public key and website share a daily pool. A network can hit its own limit before the pool runs out. Long inputs or unusual traffic can trigger earlier verification. Trial messages may go to Waffo Prompt Sift for screening. The gateway logs IP addresses and request metadata. Keep private code and credentials out of prompts. Users must be at least 18.",
+        "limits": "Short requests shared with the website before verification: 3 requests (period not published) per IP\n\n20 requests/day per IP (after Playground verification, while shared credit lasts). Both reset at midnight UTC\n\nThe public key and website share a daily pool. A network can hit its own limit before the pool runs out. Long inputs or unusual traffic can trigger earlier verification. Trial messages may go to Waffo Prompt Sift for screening. The gateway logs IP addresses and request metadata. Keep private code and credentials out of prompts. Users must be at least 18.",
         "why": "",
         "access": "",
         "modelAccess": {},

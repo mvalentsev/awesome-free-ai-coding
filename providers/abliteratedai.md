@@ -25,7 +25,7 @@ No free model family is currently listed here; callable ids, where the row has t
 
 Short requests shared with the website before verification: 3 requests (period not published) per IP
 
-20 requests/day per IP (after Playground verification, while shared credit lasts). The pool and IP allowance reset at midnight UTC
+20 requests/day per IP (after Playground verification, while shared credit lasts). Both reset at midnight UTC
 
 The public key and website share a daily pool. A network can hit its own limit before the pool runs out. Long inputs or unusual traffic can trigger earlier verification. Trial messages may go to Waffo Prompt Sift for screening. The gateway logs IP addresses and request metadata. Keep private code and credentials out of prompts. Users must be at least 18.
 
