@@ -3,7 +3,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/hero-narrow.svg">
-  <img alt="awesome-free-ai-coding — 136 live offers, 130 need no card, 148 free models, 93 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
+  <img alt="awesome-free-ai-coding — 136 live offers, 130 need no card, 146 free models, 93 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
 </picture>
 
 [![pipeline](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml/badge.svg)](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml)
@@ -16,7 +16,7 @@
 
 > Verified dates cover the offer. A listed model can still fail in your client. Live probes check every row against the vendor's API or pricing page twice a week. Ended offers move to the [Archive](#-archive); verified dates link to the evidence.
 
-🆕 **New this week:** [Reflection API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/reflection/) · [YingSuan AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/yingsuan/) · [Vortex by Mergestorm](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vortex/) · [Arka API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/arka/) · [Omi CLI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/omi-cli/) · [SuperToken](https://mvalentsev.github.io/awesome-free-ai-coding/providers/supertoken/) · [InferAll](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferall/) · [NexRoute](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nexroute/) · [OakLM](https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/) · [dl.new](https://mvalentsev.github.io/awesome-free-ai-coding/providers/dl-new/) · [FreeAI.com](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeai/)
+🆕 **New this week:** [Reflection API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/reflection/) · [YingSuan AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/yingsuan/) · [Vortex by Mergestorm](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vortex/) · [Arka API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/arka/) · [Omi CLI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/omi-cli/) · [SuperToken](https://mvalentsev.github.io/awesome-free-ai-coding/providers/supertoken/) · [InferAll](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferall/) · [NexRoute](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nexroute/) · [OakLM](https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/) · [dl.new](https://mvalentsev.github.io/awesome-free-ai-coding/providers/dl-new/)
 
 ## 🚀 Start here
 
@@ -53,7 +53,7 @@
 
 </details>
 
-[All 148 free model families](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index), including those without current scores, remain in the model index.
+[All 146 free model families](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index), including those without current scores, remain in the model index.
 
 **Or pick by what you need:**
 
@@ -231,10 +231,10 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[BeatAPI (free models)](https://beatapi.io)** — A no-top-up API for free text-model variants<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/) · [🔑 key](https://beatapi.io/dashboard/apikeys) · [`deepseek-v4.1-flash`][] · [`glm-5.3-flash`][]</sub>
 - **[Experiential Labs](https://www.experientiallabs.ai)** 💳 (requires $1 card verification) — Open-source AI gateway backed by Y Combinator; its pricing page advertises a recurring Free core-model pool, separate from paid wallet credits<br><sub>[verified 2026-12-23](https://mvalentsev.github.io/awesome-free-ai-coding/providers/experiential-labs/) · [🔑 key](https://platform.experientiallabs.ai)</sub>
 - **[JZS Token](https://jzstoken.com)** (requires $1.5 top-up) — A temporary free model API with a dedicated key and prepaid account<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/jzstoken/) · [🔑 key](https://jzstoken.com/dashboard/keys)</sub>
-- **[CrowLLM (free models)](https://crowllm.com)** — Free OpenAI-compatible Chat Completions with an account API key<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/) · [🔑 key](https://crowllm.com/keys) · [`nemotron-3.5-super-vl-120b-a12b`][] · [`glm-4.6v-flash`][] · [`laguna-xs-2.1`][] · [`nemotron-3-ultra`][] · `nemotron-3-ultra-550b-a55b-uncensored` · [`nemotron-3.5-bolt-e4b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-bolt-e4b/) · [+7 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/)</sub>
+- **[CrowLLM (free models)](https://crowllm.com)** — Free OpenAI-compatible Chat Completions with an account API key<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/) · [🔑 key](https://crowllm.com/keys) · [`nemotron-3.5-super-vl-120b-a12b`][] · [`glm-4.6v-flash`][] · [`laguna-xs-2.1`][] · [`nemotron-3-ultra`][] · `nemotron-3-ultra-550b-a55b-uncensored` · [`nemotron-3.5-bolt-e4b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3.5-bolt-e4b/) · [+4 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/)</sub>
 - **[Liquid Inference (Architect)](https://inference.ai.exchange)** — Inference exchange with a daily allowance for models offered at zero price. Create a workspace API key to use it without a balance or card.<br><sub>[verified 2026-12-24](https://mvalentsev.github.io/awesome-free-ai-coding/providers/liquid-inference/) · [🔑 key](https://inference.ai.exchange)</sub>
 
-**🧠 Looking for one model in particular?** [The website's model index](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index) names all 148 model families on the list and everyone who serves each one free; the comparison is [under Start here](#-start-here). A model gets [a page of its own](https://mvalentsev.github.io/awesome-free-ai-coding/models/) once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion.
+**🧠 Looking for one model in particular?** [The website's model index](https://mvalentsev.github.io/awesome-free-ai-coding/#model-index) names all 146 model families on the list and everyone who serves each one free; the comparison is [under Start here](#-start-here). A model gets [a page of its own](https://mvalentsev.github.io/awesome-free-ai-coding/models/) once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion.
 
 <details>
 <summary><b>🕰 What changed</b> — the last 5 registry events, and an <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a> of each new one</summary>
@@ -242,11 +242,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2026-12-28` | 🔄 Free models changed **[CrowLLM (free models)](https://crowllm.com)** | <sub>dropped particle-1, particle-1-uncensored, solar-mini-4</sub> |
 | `2026-12-27` | ➕ Added **[Reflection API](https://reflection.ai/legal/beta-pricing-information)** | <sub>Beam on the free public beta. Some organizations must verify a card before using API keys</sub> |
 | `2026-12-27` | 📦 Archived **[cheapllm.shop](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/)** | <sub>delisted on 2026-12-27: Qwen and DeepSeek both require prepaid credit, even with an existing key. Creating a key is still free</sub> |
 | `2026-12-27` | ➕ Added **[YingSuan AI](https://yingsuan.top)** | <sub>OpenAI-compatible gateway with a shared trial for GLM and Qwen. Request a key by email without a card</sub> |
 | `2026-12-26` | ➕ Added **[Vortex by Mergestorm](https://mergestorm.ai/ai-code-review)** | <sub>AI reviews of GitHub pull requests with inline comments and checks. Free accounts get separate monthly credits for public and private reviews.</sub> |
-| `2026-12-26` | ➕ Added **[Arka API](https://arka.builditomi.com)** | <sub>One-time token grant for the BuildItOmi API and playground. No top-up required.</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 

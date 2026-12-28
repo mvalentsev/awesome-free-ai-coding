@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-27T17:59:44Z</updated>
+  <updated>2026-12-28T01:30:35Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/crowllm/20261228T013035Z</id>
+    <title>Free models changed: CrowLLM (free models)</title>
+    <link rel="alternate" href="https://crowllm.com"/>
+    <updated>2026-12-28T01:30:35Z</updated>
+    <summary type="text">dropped particle-1, particle-1-uncensored, solar-mini-4 · free models: glm-4.6v-flash, laguna-xs-2.1, nemotron-3-ultra-550b-a55b-uncensored, nemotron-3-ultra, nemotron-3.5-bolt-e4b, nemotron-3.5-lightning-30b-a3b-uncensored, nemotron-3.5-lightning, nemotron-3.5-super-vl-120b-a12b, step-5-preview-600b-a27b, typhoon-v2.5-30b-a3b-instruct</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/reflection/20261227T175944Z</id>
     <title>Added: Reflection API</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://vlm.run"/>
     <updated>2026-12-17T23:19:57Z</updated>
     <summary type="text">dropped diffusiongemma, qwen3.8-27b · free models: qwen3.5-0.8b</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/orcarouter/20261217T225005Z</id>
-    <title>Free models changed: OrcaRouter (free models)</title>
-    <link rel="alternate" href="https://www.orcarouter.ai"/>
-    <updated>2026-12-17T22:50:05Z</updated>
-    <summary type="text">dropped deepseek-v4-flash, deepseek-v4.1-flash · free models: glm-5.3-flash</summary>
   </entry>
 </feed>

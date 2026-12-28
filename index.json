@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -20972,18 +20972,6 @@
           "aa_auto": false
         },
         {
-          "family": "particle-1",
-          "aa_auto": false
-        },
-        {
-          "family": "particle-1-uncensored",
-          "aa_auto": false
-        },
-        {
-          "family": "solar-mini-4",
-          "aa_auto": false
-        },
-        {
           "family": "step-5-preview-600b-a27b",
           "aa_auto": false
         },
@@ -21007,9 +20995,6 @@
           "nemotron-3.5-lightning-30b-a3b:free",
           "nemotron-3.5-super-vl-120b-a12b:free",
           "nemotron-3.5-super-vl:free",
-          "particle-1-uncensored:free",
-          "particle-1:free",
-          "solar-mini4:free",
           "step-5-preview:free",
           "typhoon-v2.5-30b-a3b-instruct",
           "glm-5.3-flash:free",
@@ -21068,9 +21053,6 @@
           "nemotron-3.5-lightning-30b-a3b-uncensored",
           "nemotron-3.5-lightning",
           "nemotron-3.5-super-vl-120b-a12b",
-          "particle-1-uncensored",
-          "particle-1",
-          "solar-mini-4",
           "step-5-preview-600b-a27b",
           "typhoon-v2.5-30b-a3b-instruct"
         ],
@@ -21084,9 +21066,6 @@
           "nemotron-3.5-lightning-30b-a3b:free",
           "nemotron-3.5-super-vl-120b-a12b:free",
           "nemotron-3.5-super-vl:free",
-          "particle-1-uncensored:free",
-          "particle-1:free",
-          "solar-mini4:free",
           "step-5-preview:free",
           "typhoon-v2.5-30b-a3b-instruct",
           "glm-5.3-flash:free",
@@ -21106,9 +21085,6 @@
           "nemotron-3.5-lightning-30b-a3b-uncensored": "",
           "nemotron-3.5-lightning": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "particle-1-uncensored": "",
-          "particle-1": "",
-          "solar-mini-4": "",
           "step-5-preview-600b-a27b": "",
           "typhoon-v2.5-30b-a3b-instruct": ""
         },
@@ -25977,16 +25953,9 @@
     {
       "family": "particle-1",
       "rows": [
-        "aihubmix",
-        "crowllm"
+        "aihubmix"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/particle-1/"
-    },
-    {
-      "family": "particle-1-uncensored",
-      "rows": [
-        "crowllm"
-      ]
     },
     {
       "family": "plamo-3.0-prime",
@@ -26240,13 +26209,6 @@
       "rows": [
         "sensenova"
       ]
-    },
-    {
-      "family": "solar-mini-4",
-      "rows": [
-        "crowllm"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-mini-4/"
     },
     {
       "family": "solar-mini-4.5",
@@ -26521,6 +26483,11 @@
       "family": "sage-s2.1-flash",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/sage-s2.1-flash/"
+    },
+    {
+      "family": "solar-mini-4",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-mini-4/"
     },
     {
       "family": "step-3.7-flash",

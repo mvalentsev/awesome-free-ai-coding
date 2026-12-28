@@ -1932,24 +1932,6 @@ model_list:
     api_base: https://crowllm.com/v1
     api_key: os.environ/CROWLLM_API_KEY
     use_chat_completions_api: true
-- model_name: crowllm/particle-1-uncensored:free
-  litellm_params:
-    model: openai/particle-1-uncensored:free
-    api_base: https://crowllm.com/v1
-    api_key: os.environ/CROWLLM_API_KEY
-    use_chat_completions_api: true
-- model_name: crowllm/particle-1:free
-  litellm_params:
-    model: openai/particle-1:free
-    api_base: https://crowllm.com/v1
-    api_key: os.environ/CROWLLM_API_KEY
-    use_chat_completions_api: true
-- model_name: crowllm/solar-mini4:free
-  litellm_params:
-    model: openai/solar-mini4:free
-    api_base: https://crowllm.com/v1
-    api_key: os.environ/CROWLLM_API_KEY
-    use_chat_completions_api: true
 - model_name: crowllm/step-5-preview:free
   litellm_params:
     model: openai/step-5-preview:free
