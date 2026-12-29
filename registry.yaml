@@ -660,7 +660,7 @@ entries:
     scope: unspecified
     label: Free model usage
     quote: Big Pickle
-    reviewed_on: '2026-12-22'
+    reviewed_on: '2026-12-29'
   free_part: models
   models:
   - family: big-pickle
@@ -721,17 +721,17 @@ entries:
     - name: Jev 1.13 Free
       source: https://docs.typesafe.ai/introduction/coding-agents
       quote: It does not generate text, write code, or hold a conversation.
-      reviewed_on: '2026-12-22'
+      reviewed_on: '2026-12-29'
     - name: Iceman Free
       source: *opencode-source-1
       quote: Iceman Free is a stealth model that's free on OpenCode for a limited
         time.
-      reviewed_on: '2026-12-22'
+      reviewed_on: '2026-12-29'
     - name: Tidepool Alpha Free
       source: *opencode-source-1
       quote: Tidepool Alpha Free is a stealth model that's free on OpenCode for a
         limited time.
-      reviewed_on: '2026-12-22'
+      reviewed_on: '2026-12-29'
   first_seen: '2026-07-19'
   last_verified: '2026-12-28'
   probe_failures: 0
@@ -3000,7 +3000,7 @@ entries:
     label: Tab
     source: *antigravity-source-2
     quote: Unlimited Tab completions
-    reviewed_on: '2026-12-22'
+    reviewed_on: '2026-12-29'
   free_part: models
   models:
   - family: gemini-4-hydrogen
@@ -8809,7 +8809,7 @@ entries:
     model_ids:
     - &vertex-ai-express-model-1 gemini-3.1-pro-preview
     - &vertex-ai-express-model-2 gemini-3-flash-preview
-    reviewed_on: '2026-12-22'
+    reviewed_on: '2026-12-29'
   free_part: models
   models:
   - family: gemini-3.1-pro
@@ -9255,13 +9255,16 @@ entries:
   - &minimax-code-source-6 https://agent.minimax.io/doc/en/terms-of-service.html
   - https://agent.minimax.cn/docs/code/account/usage
   - https://agent.minimaxi.com/docs/cli/quick-start
+  - https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/packages/tui/src/checkin/application.ts
+  - https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/packages/tui/src/checkin/presentation.ts
   card_required: false
   offering: Daily coding credits via check-in. Eligibility for free accounts is disputed.
-  limits: Global users report failed check-ins on free accounts. Before starting a
-    task, confirm the credit balance in desktop Settings or check the reward and expiry
-    with /checkin in the terminal. The usage guide gives no fixed point-to-token rate.
-    The CLI also supports a separate account plan and BYOK. Global and mainland accounts
-    use separate sites. Users must be at least 16.
+  limits: Global users report failed check-ins on free accounts. Check your credit
+    balance in desktop Settings before starting a task. In the terminal, /checkin
+    can claim an available reward and show the credits earned. The usage guide gives
+    no fixed point-to-token rate. The CLI also supports a separate account plan and
+    BYOK. Global and mainland accounts use separate sites. Users must be at least
+    16.
   quotas:
   - unit: points
     period: day
@@ -9270,7 +9273,7 @@ entries:
     label: Check-in
     quote: &minimax-code-quota-1-quote Log in daily to claim free credits and try
       programming, office work, content creation, and other tasks.
-    reviewed_on: '2026-12-22'
+    reviewed_on: '2026-12-29'
   free_part: sum
   models: []
   border:

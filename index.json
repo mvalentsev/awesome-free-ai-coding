@@ -1594,7 +1594,7 @@
           "label": "Free model usage",
           "source": "https://opencode.ai/v2/docs/console/models/",
           "quote": "Big Pickle",
-          "reviewed_on": "2026-12-22",
+          "reviewed_on": "2026-12-29",
           "amount": null,
           "period": null
         }
@@ -1687,19 +1687,19 @@
             "name": "Jev 1.13 Free",
             "source": "https://docs.typesafe.ai/introduction/coding-agents",
             "quote": "It does not generate text, write code, or hold a conversation.",
-            "reviewed_on": "2026-12-22"
+            "reviewed_on": "2026-12-29"
           },
           {
             "name": "Iceman Free",
             "source": "https://opencode.ai/v2/docs/console/models/",
             "quote": "Iceman Free is a stealth model that's free on OpenCode for a limited time.",
-            "reviewed_on": "2026-12-22"
+            "reviewed_on": "2026-12-29"
           },
           {
             "name": "Tidepool Alpha Free",
             "source": "https://opencode.ai/v2/docs/console/models/",
             "quote": "Tidepool Alpha Free is a stealth model that's free on OpenCode for a limited time.",
-            "reviewed_on": "2026-12-22"
+            "reviewed_on": "2026-12-29"
           }
         ]
       },
@@ -6059,7 +6059,7 @@
           "label": "Tab",
           "source": "https://antigravity.google/docs/plans",
           "quote": "Unlimited Tab completions",
-          "reviewed_on": "2026-12-22",
+          "reviewed_on": "2026-12-29",
           "amount": null,
           "period": null
         }
@@ -15293,7 +15293,7 @@
             "gemini-3.1-pro-preview",
             "gemini-3-flash-preview"
           ],
-          "reviewed_on": "2026-12-22",
+          "reviewed_on": "2026-12-29",
           "amount": null
         }
       ],
@@ -16061,11 +16061,13 @@
         "https://github.com/MiniMax-AI/minimax-code/issues/690",
         "https://agent.minimax.io/doc/en/terms-of-service.html",
         "https://agent.minimax.cn/docs/code/account/usage",
-        "https://agent.minimaxi.com/docs/cli/quick-start"
+        "https://agent.minimaxi.com/docs/cli/quick-start",
+        "https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/packages/tui/src/checkin/application.ts",
+        "https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/packages/tui/src/checkin/presentation.ts"
       ],
       "card_required": false,
       "offering": "Daily coding credits via check-in. Eligibility for free accounts is disputed.",
-      "limits": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Before starting a task, confirm the credit balance in desktop Settings or check the reward and expiry with /checkin in the terminal. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
+      "limits": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Check your credit balance in desktop Settings before starting a task. In the terminal, /checkin can claim an available reward and show the credits earned. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
       "quotas": [
         {
           "unit": "points",
@@ -16075,7 +16077,7 @@
           "label": "Check-in",
           "source": "https://code.minimax.io/about",
           "quote": "Log in daily to claim free credits and try programming, office work, content creation, and other tasks.",
-          "reviewed_on": "2026-12-22",
+          "reviewed_on": "2026-12-29",
           "amount": null
         }
       ],
@@ -16111,7 +16113,7 @@
         "models": [],
         "ids": [],
         "what": "Daily coding credits via check-in. Eligibility for free accounts is disputed.",
-        "limits": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Before starting a task, confirm the credit balance in desktop Settings or check the reward and expiry with /checkin in the terminal. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
+        "limits": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Check your credit balance in desktop Settings before starting a task. In the terminal, /checkin can claim an available reward and show the credits earned. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
         "why": "",
         "access": "",
         "modelAccess": {},
