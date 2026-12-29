@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -7615,7 +7615,7 @@
       "rank": 90,
       "retired_on": "2026-12-29",
       "no_account": false,
-      "archived": false,
+      "archived": true,
       "search": {
         "name": "Inception Labs (Mercury)",
         "models": [],
@@ -7624,7 +7624,7 @@
         ],
         "what": "A one-time signup token balance on Mercury diffusion models, including the current Mercury 3 chat model and earlier chat and code-edit models",
         "limits": "100,000,000 tokens once; 1,000 requests/minute; 1,000,000 input tokens/minute; 100,000 output tokens/minute per account\n\nNo payment details are required. The signup token balance is shared across all models, does not refill and is spent alongside the Free tier's per-minute traffic limits. After it, usage is pay-as-you-go at the model's current token prices; a launch discount is not a separate free model. Retrieve any data you need from the Mercury API or platform dashboard before the wind-down.\n\nThe vendor says the last day of availability is 2026-12-28.",
-        "why": "",
+        "why": "vendor announced availability through 2026-12-28",
         "access": "",
         "modelAccess": {},
         "section": {
@@ -7634,6 +7634,7 @@
           "nocard"
         ]
       },
+      "archived_because": "vendor announced availability through 2026-12-28",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/inception-labs/"
     },
     {
@@ -25055,7 +25056,6 @@
       "zro",
       "kiosapi-id",
       "merkium",
-      "inception-labs",
       "novai",
       "yingsuan",
       "infron",
@@ -25142,7 +25142,6 @@
       "zro",
       "kiosapi-id",
       "merkium",
-      "inception-labs",
       "novai",
       "yingsuan",
       "infron",
@@ -25256,7 +25255,6 @@
       "zro",
       "kiosapi-id",
       "merkium",
-      "inception-labs",
       "novai",
       "yingsuan",
       "infron",
@@ -27493,7 +27491,7 @@
       "checked_on": "2026-09-29",
       "reason": "The API prices every model — MiniMax-M3 at $0.30 / $1.20 per million tokens after a \"Permanent 50% off\", M2.7 and the older M2 line at $0.3 / $1.2 — and sells Token Plans from \"$22 /month\" and Credits at \"1,000 credits = $1\" (platform.minimax.io/docs/guides/pricing-paygo and pricing-token-plan, read 2026-09-29). One tutorial there says \"New users without subscription can try the free quota from Pay-as-you-go\", and the rate-limits page speaks of a free tier, but no page states the quota's size or how it is reached; an amount the vendor does not print is not a quota this list can carry. MiniMax Code, the coding agent on agent.minimax.io, is a row of its own.",
       "reopen_if": "A signup grant or free lane with a figure on a vendor page.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -29075,7 +29073,7 @@
       "checked_on": "2026-09-29",
       "reason": "An AI workspace over other vendors' models whose Free plan is chat — \"15 messages per day\" with a \"Limited model selection\", \"no card required\" (zerotwo.ai/pricing, read 2026-09-29). Its coding agent, ZeroCode, a desktop agent for local repositories, is \"Not included\" on Free in the plan table, which gives it from Plus at $14.99 a month (the docs, from Pro); the code-agent page's \"Free to try\" meets that table, and the table is the specific statement. Chat messages in a workspace are not model use a coding agent or an endpoint can spend.",
       "reopen_if": "ZeroCode comes with the Free plan, or a free allowance a coding agent or an endpoint can spend.",
-      "current": true
+      "current": false
     },
     {
       "domains": [

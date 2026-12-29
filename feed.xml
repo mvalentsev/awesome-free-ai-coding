@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-28T19:21:12Z</updated>
+  <updated>2026-12-29T01:00:10Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/inception-labs/20261229T010010Z</id>
+    <title>Archived: Inception Labs (Mercury)</title>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/inception-labs/"/>
+    <updated>2026-12-29T01:00:10Z</updated>
+    <summary type="text">vendor announced availability through 2026-12-28</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/abliteratedai/20261228T192112Z</id>
     <title>Added: AbliteratedAI</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://www.tokenrouter.com"/>
     <updated>2026-12-18T21:13:28Z</updated>
     <summary type="text">added deepseek-v4.1-flash-1017 · free models: nemotron-3-nano-omni, deepseek-v4.1-flash-1017</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/zro/20261218T211328Z</id>
-    <title>Free models changed: Zro (MoonMath)</title>
-    <link rel="alternate" href="https://zro.moonmath.ai"/>
-    <updated>2026-12-18T21:13:28Z</updated>
-    <summary type="text">added deepseek-v4.1-flash-0910; dropped deepseek-v4.1-flash · free models: deepseek-v4.1-flash-0910</summary>
   </entry>
 </feed>

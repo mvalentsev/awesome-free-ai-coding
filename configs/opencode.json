@@ -1154,19 +1154,6 @@
         }
       }
     },
-    "inception-labs": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Inception Labs (Mercury)",
-      "options": {
-        "baseURL": "https://api.inceptionlabs.ai/v1",
-        "apiKey": "{env:INCEPTION_LABS_API_KEY}"
-      },
-      "models": {
-        "mercury-3": {
-          "name": "mercury-3"
-        }
-      }
-    },
     "novai": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "NovAI",

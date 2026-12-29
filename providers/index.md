@@ -3,7 +3,7 @@ layout: default
 title: Every free LLM API and coding agent on the list, with its evidence
 description: 'One page per provider: the free tier in the vendor''s own words, connection details, the evidence a live probe reads twice a week, and the row''s history.'
 permalink: /providers/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 ---
 
 {% raw %}
@@ -108,7 +108,6 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [Dahl Inference](https://mvalentsev.github.io/awesome-free-ai-coding/providers/dahl-inference/) — verified 2026-12-28
 - [Summer Engine](https://mvalentsev.github.io/awesome-free-ai-coding/providers/summer-engine/) — verified 2026-12-28
 - [Sarvam AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/sarvam/) — verified 2026-12-28
-- [Inception Labs (Mercury)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inception-labs/) — verified 2026-12-28
 - [YingSuan AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/yingsuan/) — verified 2026-12-28
 - [HPC-AI Model APIs](https://mvalentsev.github.io/awesome-free-ai-coding/providers/hpc-ai/) — verified 2026-12-28
 - [Fireworks AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/fireworks-ai/) — verified 2026-12-28
@@ -162,6 +161,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 
 ## Archived
 
+- [Inception Labs (Mercury)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inception-labs/) — vendor announced availability through 2026-12-28
 - [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/) — delisted on 2026-12-28: the public plan table now starts at Lite and no longer lists included usage on a free plan
 - [OakLM](https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/) — delisted on 2026-12-28: new accounts are no longer offered signup credit on the pricing page
 - [cheapllm.shop](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/) — delisted on 2026-12-27: Qwen and DeepSeek both require prepaid credit, even with an existing key. Creating a key is still free

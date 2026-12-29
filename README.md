@@ -3,7 +3,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/hero-narrow.svg">
-  <img alt="awesome-free-ai-coding — 136 live offers, 130 need no card, 142 free models, 93 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
+  <img alt="awesome-free-ai-coding — 135 live offers, 129 need no card, 142 free models, 92 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
 </picture>
 
 [![pipeline](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml/badge.svg)](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml)
@@ -80,7 +80,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 ## 📋 The list
 
-<sub>**💳** — card required: 6 of 136 · **👁** — what you send may be used to train models · **🧪** — provisional for two weeks of probes · **verified** — latest probe date; opens limits, evidence and history</sub>
+<sub>**💳** — card required: 6 of 135 · **👁** — what you send may be used to train models · **🧪** — provisional for two weeks of probes · **verified** — latest probe date; opens limits, evidence and history</sub>
 
 ### 🤖 Coding agents & CLIs
 <sub>**36** live · not one of them asks for a card · sorted by how much work you can get done for free</sub>
@@ -168,7 +168,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Together AI (free model)](https://www.together.ai/models/prism-ml-ternary-bonsai-27b)** (requires $15 top-up) — Zero-priced serverless chat after activation<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/together-ai/) · [🔑 key](https://api.together.ai/settings/api-keys) · `ternary-bonsai-27b` (requires $15 top-up)</sub>
 
 ### 🎁 Trials (no card when possible)
-<sub>**30** live · not one of them asks for a card · sorted by how much work you can get done for free</sub>
+<sub>**29** live · not one of them asks for a card · sorted by how much work you can get done for free</sub>
 
 - **[Gemini Enterprise Agent Platform express mode (formerly Vertex AI)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview)** — A Google Cloud express mode API key for new users with a Gmail account. Try Gemini within the free quotas for up to 90 days without billing information.<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vertex-ai-express/) · [🔑 key](https://console.cloud.google.com/expressmode) · [`gemini-2.5-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-2.5-flash/) · [`gemini-2.5-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-2.5-pro/) · [`gemini-3-flash`][] · [`gemini-3.1-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.1-pro/)</sub>
 - **[Inferbase](https://inferbase.ai)** — Managed chat, embeddings and reranking on a card-free trial for new organizations<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferbase/) · [🔑 key](https://inferbase.ai/docs/getting-started/quickstart)</sub>
@@ -181,7 +181,6 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Dahl Inference](https://inference.dahl.global)** — An OpenAI-compatible gateway to open models served by the Gonka decentralized GPU network — GLM-5.3-Flash, DeepSeek V4 Flash and MiniMax M2.7 — whose sign-up asks for a username and nothing else and puts 100 million tokens in the account<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/dahl-inference/) · [🔑 key](https://inference.dahl.global/account)</sub>
 - **[Summer Engine](https://www.summerengine.com)** — Desktop game editor with a one-time, no-card credit for AI edits to scripts and scenes<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/summer-engine/)</sub>
 - **[Sarvam AI](https://www.sarvam.ai)** 👁 — India's Sarvam AI grants verified users ₹100 in credits that never expire, spendable across its APIs, including Sarvam-105B chat through an OpenAI-compatible endpoint<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/sarvam/) · [🔑 key](https://indus.sarvam.ai/key-management)</sub>
-- **[Inception Labs (Mercury)](https://platform.inceptionlabs.ai)** 👁 — A one-time signup token balance on Mercury diffusion models, including the current Mercury 3 chat model and earlier chat and code-edit models<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inception-labs/) · [🔑 key](https://platform.inceptionlabs.ai)</sub>
 - **[YingSuan AI](https://yingsuan.top)** 🧪 — OpenAI-compatible gateway with a shared trial for GLM and Qwen. Request a key by email without a card<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/yingsuan/) · [🔑 key](https://yingsuan.top/payment.html)</sub>
 - **[HPC-AI Model APIs](https://www.hpc-ai.com/model-apis)** — OpenAI-compatible inference with $2 of signup credit, or $4 in total with the vendor invite code, before any deposit<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/hpc-ai/) · [🔑 key](https://www.hpc-ai.com/models-console/api-key)</sub>
 - **[Fireworks AI](https://fireworks.ai)** — Serverless inference on open-weight models with a $1 trial credit documented in the billing FAQ; current pricing no longer advertises a signup grant<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/fireworks-ai/) · [🔑 key](https://app.fireworks.ai/settings/users/api-keys)</sub>
@@ -242,11 +241,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2026-12-29` | 📦 Archived **[Inception Labs (Mercury)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inception-labs/)** | <sub>vendor announced availability through 2026-12-28</sub> |
 | `2026-12-28` | ➕ Added **[AbliteratedAI](https://abliteratedai.io/)** | <sub>Shared trial for short OpenAI-compatible chat requests without signup. Personal API keys use paid credit.</sub> |
 | `2026-12-28` | 🔄 Free models changed **[AIHubMix (free models)](https://aihubmix.com)** | <sub>dropped dots-3-note</sub> |
 | `2026-12-28` | 🔄 Free models changed **[Kilo Code](https://kilo.ai)** | <sub>dropped nemotron-3-ultra</sub> |
 | `2026-12-28` | 📦 Archived **[OakLM](https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/)** | <sub>delisted on 2026-12-28: new accounts are no longer offered signup credit on the pricing page</sub> |
-| `2026-12-28` | 📦 Archived **[TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/)** | <sub>delisted on 2026-12-28: the public plan table now starts at Lite and no longer lists included usage on a free plan</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 
@@ -255,11 +254,12 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 ## 📦 Archive
 
 <details>
-<summary>34 offers and why they left</summary>
+<summary>35 offers and why they left</summary>
 <br>
 
 | Tool | Why it left |
 |---|---|
+| [Inception Labs (Mercury)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inception-labs/) | <sub>vendor announced availability through 2026-12-28</sub> |
 | [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/) | <sub>delisted on 2026-12-28: the public plan table now starts at Lite and no longer lists included usage on a free plan</sub> |
 | [OakLM](https://mvalentsev.github.io/awesome-free-ai-coding/providers/oaklm/) | <sub>delisted on 2026-12-28: new accounts are no longer offered signup credit on the pricing page</sub> |
 | [cheapllm.shop](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cheapllm-shop/) | <sub>delisted on 2026-12-27: Qwen and DeepSeek both require prepaid credit, even with an existing key. Creating a key is still free</sub> |
@@ -303,7 +303,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 ## 🔧 Plug it into your agent
 
-**[Connection table](configs/README.md)** — base URLs, keys and client notes for 93 live OpenAI-compatible APIs, plus available Claude Code routes and direct Codex profiles. [Copy buttons on the website](https://mvalentsev.github.io/awesome-free-ai-coding/#connections). These configs are regenerated on every update:
+**[Connection table](configs/README.md)** — base URLs, keys and client notes for 92 live OpenAI-compatible APIs, plus available Claude Code routes and direct Codex profiles. [Copy buttons on the website](https://mvalentsev.github.io/awesome-free-ai-coding/#connections). These configs are regenerated on every update:
 
 - [`configs/opencode.json`](configs/opencode.json) — [opencode](https://opencode.ai) providers: keys via `{env:...}`, no key needed on anonymous routes
 - [`configs/litellm.yaml`](configs/litellm.yaml) — [LiteLLM](https://docs.litellm.ai): install with `python -m pip install 'litellm[proxy]>=1.98' 'a2a-sdk>=1.1.0,<2'` in a virtual environment. `env -u OPENAI_API_KEY LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY=true litellm --config configs/litellm.yaml --host 127.0.0.1` serves the listed models locally; `free/nokey` can send code to any provider in the selected group. Choose a named model to pin the provider. Set each lane's own key: otherwise LiteLLM forwards `OPENAI_API_KEY`
