@@ -1,49 +1,23 @@
 ---
 layout: default
-title: 'hy4-flash free: 1 provider, limits and ids, provider probes 2026-12-28'
-description: hy4-flash is served free by AMD Radeon Cloud Token Factory. It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'hy4-flash free: no current listing, last listed 2026-12-29'
+description: No row currently lists hy4-flash under Free models. The list carried it at AMD Radeon Cloud Token Factory, BeatAPI (free models) and opencode until 2026-12-29. Each row's page gives its current offer.
 permalink: /models/hy4-flash/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 crumb: hy4-flash
 ---
 
 {% raw %}
 
-# Where hy4-flash is free
+# hy4-flash: no current free listing
 
-**One row on the list serves `hy4-flash` free:** AMD Radeon Cloud Token Factory. It asks for no card. The provider's last scheduled probe was on 2026-12-28; its offer is rechecked twice a week.
+**No row currently lists `hy4-flash` under Free models.** The list carried it at AMD Radeon Cloud Token Factory, BeatAPI (free models) and opencode until 2026-12-29. Each row's page says what it offers now.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
-## Who serves it free
+## Rows that listed it
 
-### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
-
-🔌 LLM APIs with free tier · no card · last probe 2026-12-28 · listed since 2026-12-16
-
-Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Shared API usage: Daily points allowance: see your account for values per account. 00:00 Beijing time
-
-Typical gateway limit: 20 requests/minute per account (typical; current limits are returned in response headers)
-
-Typical platform limit: 30 requests/minute; 8 requests at once per key (typical; current limits are returned in response headers)
-
-China-site AMD AI Developer Program account and API key required. Registration asks for name, email and phone, with email or phone verification; some accounts need approval before receiving a key. Points meter shared API usage, carry no monetary value and are separate from GPU-instance credits. All models share the daily cap and rate limits; response headers and the usage endpoint report current allowances. For evaluation, prototyping and development; production workloads and reselling access are prohibited. Prompts and outputs are logged for two days, with longer retention for abuse or legal investigations; metadata is retained longer.
-
-</details>
-
-- Base URL: `https://developer.amd.com.cn/radeon/api/v1`
-- Key: `AMD_TOKEN_FACTORY_API_KEY` — get one at <https://developer.amd.com.cn/login?source=bjOVsdlfc>
-- Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://developer.amd.com.cn/radeon/api`
-- Callable ids: `Hy4-flash`
-- What you send is not used to train models ([the vendor's words](https://amd-aim.github.io/radeon-cloud-docs/api/terms/)).
-
-## Rows that listed it before
-
+- [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/) — listed 2026-12-16 to 2026-12-29
 - [BeatAPI (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/) — listed 2026-12-03 to 2026-12-26
 - [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) — listed 2026-12-01 to 2026-12-24
 

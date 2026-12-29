@@ -200,7 +200,10 @@
       "Vortex by Mergestorm",
       "YingSuan AI",
       "Reflection API",
-      "AbliteratedAI"
+      "AbliteratedAI",
+      "Inferaft",
+      "hackrouter",
+      "Heli"
     ],
     "sections": [
       {
@@ -20194,6 +20197,10 @@
         "https://amd-aim.github.io/radeon-cloud-docs/guides/login/",
         "https://amd-aim.github.io/radeon-cloud-docs/api/messages/",
         "https://amd-aim.github.io/radeon-cloud-docs/models/overview/",
+        "https://amd-aim.github.io/radeon-cloud-docs/models/qwen4-35b-a3b/",
+        "https://amd-aim.github.io/radeon-cloud-docs/models/hy4-1-flash/",
+        "https://amd-aim.github.io/radeon-cloud-docs/models/muse-glimmer-1-5-30b/",
+        "https://amd-aim.github.io/radeon-cloud-docs/models/rocm-handbook-27b/",
         "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiMo-V2.6-Flash",
         "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3ADeepSeek-V4.1-Flash",
         "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3ADeepSeek-V4-Flash",
@@ -20203,9 +20210,11 @@
         "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM-V-4.7-35B-A3B",
         "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM-V-4.7-1B",
         "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMiniCPM5-2B",
-        "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AHy4-flash",
+        "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AHy4.1-flash",
         "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AQwen4-35B-A3B",
-        "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AQwen3.8-Flash-Next"
+        "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AQwen3.8-Flash-Next",
+        "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AMuse-Glimmer-1.5-30B",
+        "https://developer.amd.com.cn/radeon/api/tokenfactory/model?id=model_gateway%3AROCm-Handbook-27B"
       ],
       "card_required": false,
       "offering": "Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance",
@@ -20220,7 +20229,7 @@
           "reset": "00:00 Beijing time",
           "source": "https://amd-aim.github.io/radeon-cloud-docs/api/usage/",
           "quote": "Limits differ between accounts",
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-29",
           "amount": null
         },
         {
@@ -20336,10 +20345,6 @@
           "aa_auto": false
         },
         {
-          "family": "hy4-flash",
-          "aa_auto": false
-        },
-        {
           "family": "mimo-v2.6-flash",
           "aa_auto": false
         },
@@ -20362,6 +20367,10 @@
         {
           "family": "qwen3.8-flash",
           "aa_auto": false
+        },
+        {
+          "family": "qwen4-35b-a3b",
+          "aa_auto": false
         }
       ],
       "api": {
@@ -20379,9 +20388,11 @@
           "MiniCPM-V-4.7-35B-A3B",
           "MiniCPM-V-4.7-1B",
           "MiniCPM5-2B",
-          "Hy4-flash",
+          "Hy4.1-flash",
           "Qwen4-35B-A3B",
-          "Qwen3.8-Flash-Next"
+          "Qwen3.8-Flash-Next",
+          "Muse-Glimmer-1.5-30B",
+          "ROCm-Handbook-27B"
         ],
         "model_bindings": {
           "DeepSeek-V4.1-Flash": {
@@ -20396,7 +20407,7 @@
           }
         },
         "anthropic_base_url": "https://developer.amd.com.cn/radeon/api",
-        "note": "Use the exact listed model IDs; dated card titles can differ. Chat Completions and Anthropic Messages share the account allowance."
+        "note": "Use the listed IDs even when a card title differs. Chat Completions and Messages share the account allowance. For ROCm Handbook, ask in Chinese and include reference text with each question."
       },
       "data_use": {
         "trains": "no",
@@ -20456,8 +20467,8 @@
           "minicpm-v-4.7-35b-a3b",
           "minicpm-v-4.7-1b",
           "minicpm5-2b",
-          "hy4-flash",
-          "qwen3.8-flash"
+          "qwen3.8-flash",
+          "qwen4-35b-a3b"
         ],
         "ids": [
           "MiMo-V2.6-Flash",
@@ -20469,9 +20480,11 @@
           "MiniCPM-V-4.7-35B-A3B",
           "MiniCPM-V-4.7-1B",
           "MiniCPM5-2B",
-          "Hy4-flash",
+          "Hy4.1-flash",
           "Qwen4-35B-A3B",
-          "Qwen3.8-Flash-Next"
+          "Qwen3.8-Flash-Next",
+          "Muse-Glimmer-1.5-30B",
+          "ROCm-Handbook-27B"
         ],
         "what": "Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance",
         "limits": "Shared API usage: Daily points allowance: see your account for values per account. 00:00 Beijing time\n\nTypical gateway limit: 20 requests/minute per account (typical; current limits are returned in response headers)\n\nTypical platform limit: 30 requests/minute; 8 requests at once per key (typical; current limits are returned in response headers)\n\nChina-site AMD AI Developer Program account and API key required. Registration asks for name, email and phone, with email or phone verification; some accounts need approval before receiving a key. Points meter shared API usage, carry no monetary value and are separate from GPU-instance credits. All models share the daily cap and rate limits; response headers and the usage endpoint report current allowances. For evaluation, prototyping and development; production workloads and reselling access are prohibited. Prompts and outputs are logged for two days, with longer retention for abuse or legal investigations; metadata is retained longer.",
@@ -20487,8 +20500,8 @@
           "minicpm-v-4.7-35b-a3b": "",
           "minicpm-v-4.7-1b": "",
           "minicpm5-2b": "",
-          "hy4-flash": "",
-          "qwen3.8-flash": ""
+          "qwen3.8-flash": "",
+          "qwen4-35b-a3b": ""
         },
         "section": {
           "id": "api-free-tier"
@@ -20542,11 +20555,11 @@
         "auth": "none",
         "openai_compatible": true,
         "model_ids": [
-          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+          "nvidia/nemotron-3-super-120b"
         ],
         "model_limits": {
-          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
-            "context_tokens": 256000,
+          "nvidia/nemotron-3-super-120b": {
+            "context_tokens": 131072,
             "output_tokens": 16384,
             "source": "https://blockrun.ai/api/v1/models"
           }
@@ -20555,7 +20568,7 @@
           "poolside/laguna-xs-2.1",
           "nvidia/nemotron-3.5-bolt",
           "nvidia/muse-glimmer-30b",
-          "nvidia/nemotron-3-super-120b",
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
           "nvidia/nemotron-3.5-lightning",
           "nvidia/nemotron-3-ultra-550b",
           "cohere/north-mini-code",
@@ -20564,7 +20577,7 @@
           "thinkingmachines/inkling-2-small"
         ],
         "no_family_ids": [
-          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+          "nvidia/nemotron-3-super-120b"
         ],
         "note": "BlockRun can switch models during a task. Check `model` in each response."
       },
@@ -20600,7 +20613,7 @@
         "name": "BlockRun (free models)",
         "models": [],
         "ids": [
-          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+          "nvidia/nemotron-3-super-120b"
         ],
         "what": "Keyless OpenAI-compatible chat and tools",
         "limits": "10 requests/minute; 100 requests/hour per IP\n\nBoth IP limits apply across all free models. HTTP 429 can mean an IP limit or exhausted capacity. Follow `Retry-After`. On a rerouted request, compare `X-Original-Model` with `X-Served-Model` or `X-Fallback-Model`. Paid models use a separate x402 payment flow.",
@@ -24007,6 +24020,424 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/abliteratedai/"
+    },
+    {
+      "id": "inferaft",
+      "name": "Inferaft",
+      "category": "api-free-tier",
+      "url": "https://inferaft.com/",
+      "source_urls": [
+        "https://inferaft.com/",
+        "https://inferaft.com/pricing",
+        "https://inferaft.com/docs",
+        "https://inferaft.com/llms.txt",
+        "https://inferaft.com/models/deepseek-v4.1-flash",
+        "https://inferaft.com/docs/agents/codex.md",
+        "https://inferaft.com/docs/agents/claude-code.md",
+        "https://inferaft.com/privacy",
+        "https://inferaft.com/terms"
+      ],
+      "card_required": false,
+      "offering": "Daily token allowance for coding and chat with Google sign-in, subject to available capacity.",
+      "limits": "10,000,000 tokens/day per workspace (Limited to the first 25,000 workspaces, subject to capacity). reset at 00:00 UTC\n\n4,000,000 tokens/rolling 5 hours per workspace\n\nQueued and running combined: 2 requests at once per workspace\n\nOne account per person. Check eligibility in the console. Input and output count together. The reserved speed option and other models require a plan or prepaid credit. Request metadata is logged. Keep confidential material out of prompts.",
+      "quotas": [
+        {
+          "amount": 10000000.0,
+          "unit": "tokens",
+          "period": "day",
+          "scope": "workspace",
+          "condition": "Limited to the first 25,000 workspaces, subject to capacity",
+          "condition_quote": "Limited to the first 25,000 workspaces, subject to capacity",
+          "reset": "reset at 00:00 UTC",
+          "source": "https://inferaft.com/llms.txt",
+          "quote": "10M tokens a day"
+        },
+        {
+          "amount": 4000000.0,
+          "unit": "tokens",
+          "period": "hour",
+          "window": 5,
+          "rolling": true,
+          "scope": "workspace",
+          "source": "https://inferaft.com/",
+          "quote": "4M tokens in any 5 hours",
+          "value_phrase": "4M tokens",
+          "period_quote": "5 hours"
+        },
+        {
+          "amount": 2.0,
+          "unit": "requests",
+          "period": "concurrent",
+          "scope": "workspace",
+          "label": "Queued and running combined",
+          "source": "https://inferaft.com/docs",
+          "quote": "requests at a time Free daily tokens 2"
+        }
+      ],
+      "free_part": "models",
+      "models": [
+        {
+          "family": "deepseek-v4.1-flash-1214",
+          "aa_auto": false
+        }
+      ],
+      "api": {
+        "base_url": "https://inferaft.com/v1",
+        "key_url": "https://inferaft.com/dashboard/keys",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "deepseek-v4.1-flash"
+        ],
+        "model_bindings": {
+          "deepseek-v4.1-flash": {
+            "family": "deepseek-v4.1-flash-1214",
+            "source": "https://inferaft.com/models/deepseek-v4.1-flash",
+            "quote": "Serving the December checkpoint, DeepSeek-V4.1-Flash-1214."
+          }
+        },
+        "model_access": {
+          "deepseek-v4.1-flash": {
+            "source": "https://inferaft.com/",
+            "until": "2027-01-08",
+            "until_date_quote": "Through Jan 8 UTC.",
+            "until_year": 2027
+          }
+        },
+        "codex": {
+          "base_url": "https://inferaft.com/v1",
+          "source": "https://inferaft.com/docs/agents/codex.md",
+          "quote": "Codex speaks the Responses API, which Inferaft serves statelessly.",
+          "context_window_quote": "model = \"deepseek-v4.1-flash\"\nmodel_provider = \"inferaft\"\nmodel_context_window = 1048560"
+        },
+        "note": "Use the standard model ID for Chat Completions. For Responses, send `store: false`. For Claude Code, follow the vendor setup guide for the `custom/` prefix and API key settings."
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-29",
+        "source": "https://inferaft.com/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://inferaft.com/",
+        "keywords": [
+          "Free every day with Google sign-in:",
+          "No card needed.",
+          "Subject to available capacity."
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-29",
+      "last_verified": "2026-12-29",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 57,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "Inferaft",
+        "models": [
+          "deepseek-v4.1-flash-1214"
+        ],
+        "ids": [
+          "deepseek-v4.1-flash"
+        ],
+        "what": "Daily token allowance for coding and chat with Google sign-in, subject to available capacity.",
+        "limits": "10,000,000 tokens/day per workspace (Limited to the first 25,000 workspaces, subject to capacity). reset at 00:00 UTC\n\n4,000,000 tokens/rolling 5 hours per workspace\n\nQueued and running combined: 2 requests at once per workspace\n\nOne account per person. Check eligibility in the console. Input and output count together. The reserved speed option and other models require a plan or prepaid credit. Request metadata is logged. Keep confidential material out of prompts.",
+        "why": "",
+        "access": "",
+        "modelAccess": {
+          "deepseek-v4.1-flash-1214": "until 2027-01-08"
+        },
+        "section": {
+          "id": "api-free-tier"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "access_labels": {
+        "offer": "",
+        "models": {
+          "deepseek-v4.1-flash-1214": "until 2027-01-08"
+        },
+        "ids": {
+          "deepseek-v4.1-flash": "free until 2027-01-08 UTC"
+        }
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferaft/"
+    },
+    {
+      "id": "hackrouter",
+      "name": "hackrouter",
+      "category": "trial",
+      "url": "https://hackrouter.ai/",
+      "source_urls": [
+        "https://hackrouter.ai/",
+        "https://hackrouter.ai/docs",
+        "https://hackrouter.ai/docs/quickstart",
+        "https://hackrouter.ai/docs/rate-limits",
+        "https://hackrouter.ai/docs/claude-code",
+        "https://hackrouter.ai/docs/codex",
+        "https://hackrouter.ai/privacy",
+        "https://hackrouter.ai/terms",
+        "https://api.hackrouter.ai/v1/models"
+      ],
+      "card_required": false,
+      "offering": "One-time signup credit for a prepaid model API. Each request draws from the same balance at the selected model’s rates.",
+      "limits": "$1 once per account\n\nStarting tier: 60 requests/minute per account\n\nOne grant per email address. Promotional credit may expire or be withdrawn. Requests stop when the balance runs out. The gateway keeps request metadata and retains uploaded files separately. Users must be at least 18.",
+      "quotas": [
+        {
+          "amount": 1.0,
+          "unit": "USD",
+          "period": "one-time",
+          "scope": "account",
+          "source": "https://hackrouter.ai/",
+          "quote": "New accounts get $1.00 of free credit to start, once per email address."
+        },
+        {
+          "amount": 60.0,
+          "unit": "requests",
+          "period": "minute",
+          "scope": "account",
+          "label": "Starting tier",
+          "source": "https://hackrouter.ai/docs/rate-limits",
+          "quote": "From $0.00",
+          "read": "table",
+          "table": {
+            "headers": [
+              "Topped up in total",
+              "Requests a minute",
+              "Burst"
+            ],
+            "column": "Requests a minute",
+            "rows": [
+              "From $0.00"
+            ],
+            "row_column": 0,
+            "where": {},
+            "cell_part": "60",
+            "active_tab": "",
+            "active_class": ""
+          }
+        }
+      ],
+      "free_part": "sum",
+      "models": [],
+      "api": {
+        "base_url": "https://api.hackrouter.ai/v1",
+        "key_url": "https://hackrouter.ai/docs/quickstart",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "deepseek-v4.1-flash",
+          "deepseek-v4.1-flash-uncensored",
+          "glm-5.3-flash",
+          "kimi-k3.1-pro",
+          "glm-5.3-uncensored",
+          "qwen4-35b-uncensored",
+          "kimi-k3.1-pro-uncensored"
+        ],
+        "anthropic_base_url": "https://api.hackrouter.ai",
+        "codex": {
+          "base_url": "https://api.hackrouter.ai/v1",
+          "source": "https://hackrouter.ai/docs/codex",
+          "quote": "Run OpenAI's Codex CLI on any hackrouter model"
+        },
+        "note": "Create a key in the console and save it when shown. Use a current catalog ID. Server-side web search is unavailable through Messages. Local tools are supported."
+      },
+      "data_use": {
+        "trains": "no",
+        "quote": "They pass through to the model and back, and they are not used to train models.",
+        "url": "https://hackrouter.ai/"
+      },
+      "border": {
+        "left_out": [
+          "CN"
+        ],
+        "on": "2026-12-29",
+        "source": "https://hackrouter.ai/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": [
+          "GB"
+        ]
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://hackrouter.ai/",
+        "keywords": [
+          "New accounts get $1.00 of free credit to start, once per email address.",
+          "Top up by card whenever you like."
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "catalog": "https://api.hackrouter.ai/v1/models",
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-29",
+      "last_verified": "2026-12-29",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 89,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "hackrouter",
+        "models": [],
+        "ids": [
+          "deepseek-v4.1-flash",
+          "deepseek-v4.1-flash-uncensored",
+          "glm-5.3-flash",
+          "kimi-k3.1-pro",
+          "glm-5.3-uncensored",
+          "qwen4-35b-uncensored",
+          "kimi-k3.1-pro-uncensored"
+        ],
+        "what": "One-time signup credit for a prepaid model API. Each request draws from the same balance at the selected model’s rates.",
+        "limits": "$1 once per account\n\nStarting tier: 60 requests/minute per account\n\nOne grant per email address. Promotional credit may expire or be withdrawn. Requests stop when the balance runs out. The gateway keeps request metadata and retains uploaded files separately. Users must be at least 18.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "trial"
+        },
+        "flags": [
+          "nocard",
+          "claude"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/hackrouter/"
+    },
+    {
+      "id": "heli",
+      "name": "Heli",
+      "category": "api-free-tier",
+      "url": "https://getheli.ru/free",
+      "source_urls": [
+        "https://getheli.ru/free",
+        "https://getheli.ru/docs",
+        "https://getheli.ru/legal/privacy",
+        "https://getheli.ru/docs/security",
+        "https://getheli.ru/legal/terms"
+      ],
+      "card_required": false,
+      "offering": "OpenAI-compatible API for testing and prototyping after email verification.",
+      "limits": "10 requests/minute; 100 requests/day per account\n\nThe free model guide allows a zero balance with verified email. The general terms say zero-balance calls return HTTP 402. Check the free route before funding an account. Models can change without notice. Upstream providers receive request content and may process it abroad.",
+      "quotas": [
+        {
+          "amount": 10.0,
+          "unit": "requests",
+          "period": "minute",
+          "scope": "account",
+          "source": "https://getheli.ru/free",
+          "quote": "10 запросов в минуту и 100 запросов в сутки",
+          "value_phrase": "10 запросов в минуту"
+        },
+        {
+          "amount": 100.0,
+          "unit": "requests",
+          "period": "day",
+          "scope": "account",
+          "source": "https://getheli.ru/free",
+          "quote": "10 запросов в минуту и 100 запросов в сутки",
+          "value_phrase": "100 запросов в сутки"
+        }
+      ],
+      "free_part": "models",
+      "models": [],
+      "api": {
+        "base_url": "https://getheli.ru/v1",
+        "key_url": "https://getheli.ru/register",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "z-ai/glm-5.3:free",
+          "prime-intellect/intellect-4:free",
+          "recursive/flint-v1.1:free",
+          "liquid/lfm-3-1.7b:free",
+          "particle-ai/particle-1:free",
+          "nvidia/nemotron-3.5-super-vl:free",
+          "nvidia/nemotron-3.5-lightning:free",
+          "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "google/gemma-4-26b-a4b-it:free",
+          "google/gemma-4-31b-it:free"
+        ],
+        "anthropic_base_url": "https://getheli.ru",
+        "note": "Keep the `:free` suffix. Removing it can select a paid model. At peak load, retry later if the API returns HTTP 429."
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-29",
+        "source": "https://getheli.ru/legal/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://getheli.ru/free",
+        "keywords": [
+          "модели с суффиксом :free можно вызывать с балансом 0 ₽ после подтверждения электронной почты",
+          "z-ai/glm-5.3:free",
+          "prime-intellect/intellect-4:free",
+          "recursive/flint-v1.1:free",
+          "liquid/lfm-3-1.7b:free",
+          "particle-ai/particle-1:free",
+          "nvidia/nemotron-3.5-super-vl:free",
+          "nvidia/nemotron-3.5-lightning:free",
+          "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "google/gemma-4-26b-a4b-it:free",
+          "google/gemma-4-31b-it:free"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-29",
+      "last_verified": "2026-12-29",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 83,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "Heli",
+        "models": [],
+        "ids": [
+          "z-ai/glm-5.3:free",
+          "prime-intellect/intellect-4:free",
+          "recursive/flint-v1.1:free",
+          "liquid/lfm-3-1.7b:free",
+          "particle-ai/particle-1:free",
+          "nvidia/nemotron-3.5-super-vl:free",
+          "nvidia/nemotron-3.5-lightning:free",
+          "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "google/gemma-4-26b-a4b-it:free",
+          "google/gemma-4-31b-it:free"
+        ],
+        "what": "OpenAI-compatible API for testing and prototyping after email verification.",
+        "limits": "10 requests/minute; 100 requests/day per account\n\nThe free model guide allows a zero balance with verified email. The general terms say zero-balance calls return HTTP 402. Check the free route before funding an account. Models can change without notice. Upstream providers receive request content and may process it abroad.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "api-free-tier"
+        },
+        "flags": [
+          "nocard",
+          "claude"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/heli/"
     }
   ],
   "countries": [
@@ -25025,6 +25456,7 @@
       "llmtr",
       "vercel-ai-gateway",
       "vaaya",
+      "inferaft",
       "alibaba-model-studio",
       "bazaarlink",
       "inferbase",
@@ -25043,6 +25475,7 @@
       "cohere",
       "opper",
       "blockrun",
+      "heli",
       "freeai",
       "meganova",
       "sea-lion",
@@ -25054,6 +25487,7 @@
       "moark",
       "sarvam",
       "zro",
+      "hackrouter",
       "kiosapi-id",
       "merkium",
       "novai",
@@ -25112,6 +25546,7 @@
       "llmtr",
       "vercel-ai-gateway",
       "vaaya",
+      "inferaft",
       "alibaba-model-studio",
       "bazaarlink",
       "inferbase",
@@ -25129,6 +25564,7 @@
       "cohere",
       "opper",
       "blockrun",
+      "heli",
       "freeai",
       "meganova",
       "sea-lion",
@@ -25140,6 +25576,7 @@
       "moark",
       "sarvam",
       "zro",
+      "hackrouter",
       "kiosapi-id",
       "merkium",
       "novai",
@@ -25198,9 +25635,11 @@
       "supertoken",
       "amd-token-factory",
       "opper",
+      "heli",
       "the-grid",
       "gonka-broker",
       "moark",
+      "hackrouter",
       "freeinference",
       "fireworks-ai",
       "routerplex",
@@ -25225,6 +25664,7 @@
       "llmtr",
       "vercel-ai-gateway",
       "vaaya",
+      "inferaft",
       "alibaba-model-studio",
       "bazaarlink",
       "inferbase",
@@ -25242,6 +25682,7 @@
       "cohere",
       "opper",
       "blockrun",
+      "heli",
       "freeai",
       "meganova",
       "sea-lion",
@@ -25253,6 +25694,7 @@
       "moark",
       "sarvam",
       "zro",
+      "hackrouter",
       "kiosapi-id",
       "merkium",
       "novai",
@@ -25304,6 +25746,7 @@
       "rows": [
         "opencode",
         "freebuff",
+        "inferaft",
         "amd-token-factory",
         "codebuddy"
       ],
@@ -25805,13 +26248,6 @@
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/grok-4.7/"
     },
     {
-      "family": "hy4-flash",
-      "rows": [
-        "amd-token-factory"
-      ],
-      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/"
-    },
-    {
       "family": "inkling-2-small",
       "rows": [
         "nvidia-nim"
@@ -26237,6 +26673,7 @@
     {
       "family": "qwen4-35b-a3b",
       "rows": [
+        "amd-token-factory",
         "destiny"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen4-35b-a3b/"
@@ -26411,6 +26848,11 @@
       "family": "hy3",
       "rows": [],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/hy3/"
+    },
+    {
+      "family": "hy4-flash",
+      "rows": [],
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/"
     },
     {
       "family": "inkling",
@@ -29415,6 +29857,26 @@
       "checked_on": "2026-12-28",
       "reason": "The model list requires an active plan or prepaid balance. The terms describe previous gifts and possible individual trials, without offering credit to new accounts. See https://oaklm.com/pricing.",
       "reopen_if": "OakLM publishes a signup grant or a free API allowance with eligibility conditions.",
+      "current": true
+    },
+    {
+      "domains": [
+        "tensornet.app"
+      ],
+      "name": "TensorNet App",
+      "checked_on": "2026-12-29",
+      "reason": "The public test network offers keyless Qwen chat at https://api.tensornet.app/. Both plain and streaming requests work. The endpoint explicitly rejects function tools, so an agent cannot use it to inspect or edit files.",
+      "reopen_if": "The service documents tool calls and a free request completes a tool turn.",
+      "current": true
+    },
+    {
+      "domains": [
+        "inola.ai"
+      ],
+      "name": "Inola",
+      "checked_on": "2026-12-29",
+      "reason": "The free plan covers document checks and classification. The compatibility guide at https://inola.ai/docs/reference/compatibility/ describes decisions about supplied text, without a general coding model or agent.",
+      "reopen_if": "Inola offers free generative chat or an agent for working on existing code.",
       "current": true
     }
   ]

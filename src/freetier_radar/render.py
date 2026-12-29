@@ -2739,9 +2739,14 @@ def build_provider_page(e: Entry, events: list[Event], today: date, blocked: boo
     if _border_flag(e) and not archived:
         flags.append(_border_flag(e))
     if e.provisional and not archived:
-        promote = e.first_seen + timedelta(days=PROVISIONAL_PROMOTE_DAYS)
-        flags.append(f"provisional — added on {e.first_seen.isoformat()}, a regular row from "
-                     f"the first probe it passes on or after {promote.isoformat()}")
+        promote = e.qualification_date
+        # A short promotion may expire before the first qualifying probe.
+        future, = expire_entries([e], datetime.combine(promote, time.min, timezone.utc))
+        if is_archived_for_good(future, promote):
+            flags.append(_provisional_words(e))
+        else:
+            flags.append(f"provisional — added on {e.first_seen.isoformat()}, a regular row from "
+                         f"the first probe it passes on or after {promote.isoformat()}")
     if archived:
         flags.append(f"**archived** — {archive_reason(e, today)}")
     else:

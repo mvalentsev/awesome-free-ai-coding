@@ -4018,3 +4018,21 @@ watched:
       https://oaklm.com/pricing.
     reopen_if: >-
       OakLM publishes a signup grant or a free API allowance with eligibility conditions.
+  - domains: [tensornet.app]
+    name: TensorNet App
+    checked_on: '2026-12-29'
+    reason: >-
+      The public test network offers keyless Qwen chat at https://api.tensornet.app/.
+      Both plain and streaming requests work. The endpoint explicitly rejects
+      function tools, so an agent cannot use it to inspect or edit files.
+    reopen_if: >-
+      The service documents tool calls and a free request completes a tool turn.
+  - domains: [inola.ai]
+    name: Inola
+    checked_on: '2026-12-29'
+    reason: >-
+      The free plan covers document checks and classification. The compatibility
+      guide at https://inola.ai/docs/reference/compatibility/ describes decisions
+      about supplied text, without a general coding model or agent.
+    reopen_if: >-
+      Inola offers free generative chat or an agent for working on existing code.

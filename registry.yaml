@@ -12004,6 +12004,10 @@ entries:
   - &amd-token-factory-source-4 https://amd-aim.github.io/radeon-cloud-docs/guides/login/
   - https://amd-aim.github.io/radeon-cloud-docs/api/messages/
   - https://amd-aim.github.io/radeon-cloud-docs/models/overview/
+  - https://amd-aim.github.io/radeon-cloud-docs/models/qwen4-35b-a3b/
+  - https://amd-aim.github.io/radeon-cloud-docs/models/hy4-1-flash/
+  - https://amd-aim.github.io/radeon-cloud-docs/models/muse-glimmer-1-5-30b/
+  - https://amd-aim.github.io/radeon-cloud-docs/models/rocm-handbook-27b/
   card_required: false
   offering: Free shared model API on AMD Radeon GPUs, with a recurring account-specific
     daily usage allowance
@@ -12025,7 +12029,7 @@ entries:
     reset: 00:00 Beijing time
     source: *amd-token-factory-source-2
     quote: Limits differ between accounts
-    reviewed_on: '2026-12-23'
+    reviewed_on: '2026-12-29'
   - amount_from_quote: true
     unit: requests
     period: minute
@@ -12106,9 +12110,9 @@ entries:
     aa_auto: false
   - family: minicpm5-2b
     aa_auto: false
-  - family: hy4-flash
-    aa_auto: false
   - family: qwen3.8-flash
+    aa_auto: false
+  - family: qwen4-35b-a3b
     aa_auto: false
   api:
     base_url: https://developer.amd.com.cn/radeon/api/v1
@@ -12125,9 +12129,11 @@ entries:
     - MiniCPM-V-4.7-35B-A3B
     - MiniCPM-V-4.7-1B
     - MiniCPM5-2B
-    - Hy4-flash
+    - Hy4.1-flash
     - Qwen4-35B-A3B
     - Qwen3.8-Flash-Next
+    - Muse-Glimmer-1.5-30B
+    - ROCm-Handbook-27B
     model_bindings:
       *amd-token-factory-model-2:
         family: deepseek-v4.1-flash-1214
@@ -12138,8 +12144,9 @@ entries:
         source: https://amd-aim.github.io/radeon-cloud-docs/models/deepseek-v4-flash/
         quote: The weights served here are DeepSeek-V4-Flash-0731
     anthropic_base_url: https://developer.amd.com.cn/radeon/api
-    note: Use the exact listed model IDs; dated card titles can differ. Chat Completions
-      and Anthropic Messages share the account allowance.
+    note: Use the listed IDs even when a card title differs. Chat Completions and
+      Messages share the account allowance. For ROCm Handbook, ask in Chinese and
+      include reference text with each question.
   data_use:
     trains: 'no'
     quote: We do not train models on your data
@@ -12214,16 +12221,16 @@ entries:
     auth: none
     openai_compatible: true
     model_ids:
-    - &blockrun-model-1 nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+    - &blockrun-model-1 nvidia/nemotron-3-super-120b
     model_limits:
       *blockrun-model-1:
-        context_tokens: 256000
+        context_tokens: 131072
         output_tokens: 16384
     ignored_ids:
     - poolside/laguna-xs-2.1
     - nvidia/nemotron-3.5-bolt
     - nvidia/muse-glimmer-30b
-    - nvidia/nemotron-3-super-120b
+    - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
     - nvidia/nemotron-3.5-lightning
     - nvidia/nemotron-3-ultra-550b
     - cohere/north-mini-code
@@ -14411,3 +14418,267 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 104
+- id: inferaft
+  name: Inferaft
+  category: api-free-tier
+  url: &inferaft-source-1 https://inferaft.com/
+  source_urls:
+  - *inferaft-source-1
+  - https://inferaft.com/pricing
+  - &inferaft-source-3 https://inferaft.com/docs
+  - &inferaft-source-4 https://inferaft.com/llms.txt
+  - &inferaft-source-5 https://inferaft.com/models/deepseek-v4.1-flash
+  - &inferaft-source-6 https://inferaft.com/docs/agents/codex.md
+  - https://inferaft.com/docs/agents/claude-code.md
+  - https://inferaft.com/privacy
+  - &inferaft-source-9 https://inferaft.com/terms
+  card_required: false
+  offering: Daily token allowance for coding and chat with Google sign-in, subject
+    to available capacity.
+  limits: One account per person. Check eligibility in the console. Input and output
+    count together. The reserved speed option and other models require a plan or prepaid
+    credit. Request metadata is logged. Keep confidential material out of prompts.
+  quotas:
+  - amount_from_quote: true
+    unit: tokens
+    period: day
+    scope: workspace
+    condition: &inferaft-quota-1-condition_quote Limited to the first 25,000 workspaces,
+      subject to capacity
+    condition_quote: *inferaft-quota-1-condition_quote
+    reset: reset at 00:00 UTC
+    source: *inferaft-source-4
+    quote: 10M tokens a day
+  - amount_from_quote: true
+    unit: tokens
+    period: hour
+    window_from_quote: true
+    rolling: true
+    scope: workspace
+    quote: 4M tokens in any 5 hours
+  - amount_from_quote: true
+    unit: requests
+    period: concurrent
+    scope: workspace
+    label: Queued and running combined
+    source: *inferaft-source-3
+    quote: requests at a time Free daily tokens 2
+  free_part: models
+  models:
+  - family: deepseek-v4.1-flash-1214
+    aa_auto: false
+  api:
+    base_url: https://inferaft.com/v1
+    key_url: https://inferaft.com/dashboard/keys
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - &inferaft-model-1 deepseek-v4.1-flash
+    model_bindings:
+      *inferaft-model-1:
+        family: deepseek-v4.1-flash-1214
+        source: *inferaft-source-5
+        quote: Serving the December checkpoint, DeepSeek-V4.1-Flash-1214.
+    model_access:
+      *inferaft-model-1:
+        until_date_quote: Through Jan 8 UTC.
+        until_year: 2027
+    codex:
+      source: *inferaft-source-6
+      quote: Codex speaks the Responses API, which Inferaft serves statelessly.
+      context_window_quote: 'model = "deepseek-v4.1-flash"
+
+        model_provider = "inferaft"
+
+        model_context_window = 1048560'
+    note: 'Use the standard model ID for Chat Completions. For Responses, send `store:
+      false`. For Claude Code, follow the vendor setup guide for the `custom/` prefix
+      and API key settings.'
+  border:
+    left_out: []
+    'on': '2026-12-29'
+    source: *inferaft-source-9
+  probe:
+    type: page-keywords
+    endpoint: *inferaft-source-1
+    keywords:
+    - 'Free every day with Google sign-in:'
+    - No card needed.
+    - Subject to available capacity.
+    free_marker: ''
+    require_zero_price: false
+    machinery_keywords: []
+  first_seen: '2026-12-29'
+  last_verified: '2026-12-29'
+  probe_failures: 0
+  provisional: true
+  rank: 57
+- id: hackrouter
+  name: hackrouter
+  category: trial
+  url: &hackrouter-source-1 https://hackrouter.ai/
+  source_urls:
+  - *hackrouter-source-1
+  - https://hackrouter.ai/docs
+  - https://hackrouter.ai/docs/quickstart
+  - &hackrouter-source-4 https://hackrouter.ai/docs/rate-limits
+  - https://hackrouter.ai/docs/claude-code
+  - &hackrouter-source-6 https://hackrouter.ai/docs/codex
+  - https://hackrouter.ai/privacy
+  - &hackrouter-source-8 https://hackrouter.ai/terms
+  - api.base_url/models
+  card_required: false
+  offering: One-time signup credit for a prepaid model API. Each request draws from
+    the same balance at the selected model’s rates.
+  limits: One grant per email address. Promotional credit may expire or be withdrawn.
+    Requests stop when the balance runs out. The gateway keeps request metadata and
+    retains uploaded files separately. Users must be at least 18.
+  quotas:
+  - amount_from_quote: true
+    unit: USD
+    period: one-time
+    scope: account
+    quote: &hackrouter-quota-1-quote New accounts get $1.00 of free credit to start,
+      once per email address.
+  - amount_from_quote: true
+    unit: requests
+    period: minute
+    scope: account
+    label: Starting tier
+    source: *hackrouter-source-4
+    quote: &hackrouter-table-2-cell-1 From $0.00
+    read: table
+    table:
+      headers:
+      - Topped up in total
+      - &hackrouter-table-2-2 Requests a minute
+      - Burst
+      column: *hackrouter-table-2-2
+      rows:
+      - *hackrouter-table-2-cell-1
+      cell_part: '60'
+  free_part: sum
+  models: []
+  api:
+    base_url: https://api.hackrouter.ai/v1
+    key_url: https://hackrouter.ai/docs/quickstart
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - deepseek-v4.1-flash
+    - deepseek-v4.1-flash-uncensored
+    - glm-5.3-flash
+    - kimi-k3.1-pro
+    - glm-5.3-uncensored
+    - qwen4-35b-uncensored
+    - kimi-k3.1-pro-uncensored
+    anthropic_base_url: https://api.hackrouter.ai
+    codex:
+      source: *hackrouter-source-6
+      quote: Run OpenAI's Codex CLI on any hackrouter model
+    note: Create a key in the console and save it when shown. Use a current catalog
+      ID. Server-side web search is unavailable through Messages. Local tools are
+      supported.
+  data_use:
+    trains: 'no'
+    quote: They pass through to the model and back, and they are not used to train
+      models.
+    url: *hackrouter-source-1
+  border:
+    left_out: [CN]
+    'on': '2026-12-29'
+    source: *hackrouter-source-8
+    also_named: [GB]
+  probe:
+    type: page-keywords
+    endpoint: *hackrouter-source-1
+    keywords:
+    - *hackrouter-quota-1-quote
+    - Top up by card whenever you like.
+    free_marker: ''
+    require_zero_price: false
+    catalog: api.base_url/models
+    machinery_keywords: []
+  first_seen: '2026-12-29'
+  last_verified: '2026-12-29'
+  probe_failures: 0
+  provisional: true
+  rank: 89
+- id: heli
+  name: Heli
+  category: api-free-tier
+  url: &heli-source-1 https://getheli.ru/free
+  source_urls:
+  - *heli-source-1
+  - https://getheli.ru/docs
+  - https://getheli.ru/legal/privacy
+  - https://getheli.ru/docs/security
+  - &heli-source-5 https://getheli.ru/legal/terms
+  card_required: false
+  offering: OpenAI-compatible API for testing and prototyping after email verification.
+  limits: The free model guide allows a zero balance with verified email. The general
+    terms say zero-balance calls return HTTP 402. Check the free route before funding
+    an account. Models can change without notice. Upstream providers receive request
+    content and may process it abroad.
+  quotas:
+  - amount_from_quote: true
+    unit: requests
+    period: minute
+    scope: account
+    quote: &heli-quota-1-quote 10 запросов в минуту и 100 запросов в сутки
+  - amount_from_quote: true
+    unit: requests
+    period: day
+    scope: account
+    quote: *heli-quota-1-quote
+  free_part: models
+  models: []
+  api:
+    base_url: https://getheli.ru/v1
+    key_url: https://getheli.ru/register
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - &heli-model-1 z-ai/glm-5.3:free
+    - &heli-model-2 prime-intellect/intellect-4:free
+    - &heli-model-3 recursive/flint-v1.1:free
+    - &heli-model-4 liquid/lfm-3-1.7b:free
+    - &heli-model-5 particle-ai/particle-1:free
+    - &heli-model-6 nvidia/nemotron-3.5-super-vl:free
+    - &heli-model-7 nvidia/nemotron-3.5-lightning:free
+    - &heli-model-8 nvidia/nemotron-3-ultra-550b-a55b:free
+    - &heli-model-9 nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+    - &heli-model-10 google/gemma-4-26b-a4b-it:free
+    - &heli-model-11 google/gemma-4-31b-it:free
+    anthropic_base_url: https://getheli.ru
+    note: Keep the `:free` suffix. Removing it can select a paid model. At peak load,
+      retry later if the API returns HTTP 429.
+  border:
+    left_out: []
+    'on': '2026-12-29'
+    source: *heli-source-5
+  probe:
+    type: page-keywords
+    endpoint: *heli-source-1
+    keywords:
+    - модели с суффиксом :free можно вызывать с балансом 0 ₽ после подтверждения электронной
+      почты
+    - *heli-model-1
+    - *heli-model-2
+    - *heli-model-3
+    - *heli-model-4
+    - *heli-model-5
+    - *heli-model-6
+    - *heli-model-7
+    - *heli-model-8
+    - *heli-model-9
+    - *heli-model-10
+    - *heli-model-11
+    free_marker: ''
+    require_zero_price: false
+    machinery_keywords: []
+  first_seen: '2026-12-29'
+  last_verified: '2026-12-29'
+  probe_failures: 0
+  provisional: true
+  rank: 83

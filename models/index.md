@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Free LLM models by name: who serves each one free, provider probes 2026-12-24 or later'
-description: 142 model families the list's 135 live rows serve free, and every row that serves each one; 89 of them have a page of their own with the limits in the vendor's words and the ids to call.
+description: 141 model families the list's 138 live rows serve free, and every row that serves each one; 88 of them have a page of their own with the limits in the vendor's words and the ids to call.
 permalink: /models/
 last_modified_at: 2026-12-29
 model_sort: true
@@ -12,13 +12,13 @@ sortable_model_index: true
 
 # Every free model on the list
 
-142 model families, and every row that serves each one free, matching measured scores first, then retained tier and model name. A model gets a page of its own once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion: every row that serves it, the limits in the vendor's words and the ids to call. It keeps the page when fewer rows serve it, and when none does the page says since when and which rows listed it. A live probe reads every row again twice a week.
+141 model families, and every row that serves each one free, matching measured scores first, then retained tier and model name. A model gets a page of its own once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion: every row that serves it, the limits in the vendor's words and the ids to call. It keeps the page when fewer rows serve it, and when none does the page says since when and which rows listed it. A live probe reads every row again twice a week.
 
 [The whole list](https://mvalentsev.github.io/awesome-free-ai-coding/) · [Every provider](https://mvalentsev.github.io/awesome-free-ai-coding/providers/)
 
 | Model | Free at |
 |---|---|
-| [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) <small>Index 39.6</small> · notable | [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/), [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/), [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/), [WorkBuddy (Tencent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/) (until 2026-12-31) |
+| [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) <small>Index 39.6</small> · notable | [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/), [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/), [Inferaft](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferaft/) (until 2027-01-08), [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/), [WorkBuddy (Tencent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/) (until 2026-12-31) |
 | [`muse-ember-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/) <small>Index 37.4</small> | [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) |
 | [`glm-5.4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/) <small>Index 37.2</small> | [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/), [ZCode (Z.ai)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zcode/) |
 | [`mimo-v2.6-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-pro/) <small>Index 27.5</small> | [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/) |
@@ -86,7 +86,6 @@ sortable_model_index: true
 | `grok-4.5` | [Grok Build (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/) |
 | `grok-4.6` | [Grok Build (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/) |
 | [`grok-4.7`](https://mvalentsev.github.io/awesome-free-ai-coding/models/grok-4.7/) | [Grok Build (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/) |
-| [`hy4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/) | [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/) |
 | [`inkling-2-small`](https://mvalentsev.github.io/awesome-free-ai-coding/models/inkling-2-small/) | [NVIDIA NIM (build.nvidia.com)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/) |
 | `intern-s2-preview-35b` | [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/) |
 | `k-exaone-2.5` | [LG AI Research EXAONE](https://mvalentsev.github.io/awesome-free-ai-coding/providers/lg-exaone/) |
@@ -145,7 +144,7 @@ sortable_model_index: true
 | [`qwen3.8-27b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-27b/) | [Groq](https://mvalentsev.github.io/awesome-free-ai-coding/providers/groq-free/), [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) (until 2026-12-30), [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/), [Regolo AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/regolo/), [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/), [OVHcloud AI Endpoints](https://mvalentsev.github.io/awesome-free-ai-coding/providers/ovh-ai-endpoints/), [AnyAPI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/anyapi/) |
 | [`qwen3.8-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-flash/) | [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/), [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/) |
 | [`qwen3.8-max`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.8-max/) | [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/) |
-| [`qwen4-35b-a3b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen4-35b-a3b/) | [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/) |
+| [`qwen4-35b-a3b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen4-35b-a3b/) | [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/), [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/) |
 | `qwen4-35b-a3b-uncensored` | [Infron](https://mvalentsev.github.io/awesome-free-ai-coding/providers/infron/) (requires a balance of at least $5) |
 | `qwen-flash` | [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/) (existing quota only) |
 | `qwen-max` | [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/) (existing quota only) |
@@ -165,6 +164,7 @@ sortable_model_index: true
 
 | Model | Last listed | Rows that listed it |
 |---|---|---|
+| [`hy4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/hy4-flash/) | 2026-12-29 | [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/), [BeatAPI (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/beatapi/), [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) |
 | [`solar-mini-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-mini-4/) | 2026-12-28 | [CrowLLM (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/), [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/), [Nous Portal (Hermes Agent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nous-portal/), [Cline](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cline/) |
 | [`dots-3-note`](https://mvalentsev.github.io/awesome-free-ai-coding/models/dots-3-note/) | 2026-12-28 | [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/), [Kilo Code](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/), [OpenRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/) |
 | [`claude-haiku-5.5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/claude-haiku-5.5/) | 2026-12-28 | [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/), [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) |

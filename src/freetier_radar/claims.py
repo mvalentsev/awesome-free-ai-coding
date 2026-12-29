@@ -867,14 +867,16 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r'(?s)Use `(prior_grant_quote)` in `api.model_access`.*?set `(prior_grant_list)`',
           lambda root: tuple(k for k in FreeAccess.model_fields if k.startswith('prior_grant_')),
           "models.FreeAccess, quotes.model_binding_changes and conformance.routed_pool_violations"),
-    Claim("CONTRIBUTING.md", r'With\s+`(amount_from_quote)` and `(window_from_quote)` together',
-          lambda root: tuple(k for k in UsageQuota.model_fields if k.endswith('_from_quote')),
+    Claim("CONTRIBUTING.md", r'With\s+`(amount_from_quote)` and `(window_from_quote)` together'
+          r'[^.]+\. For “N tokens in any M hours”, also set\s+`(rolling): true`',
+          lambda root: tuple(k for k in UsageQuota.model_fields if k.endswith('_from_quote') or k == 'rolling'),
           "quotas.UsageQuota.quoted_interval and registry round trips in tests/test_quotas.py"),
     Claim("CONTRIBUTING.md", r'`(until_date_quote)` supplies `(until)`\s+and is rechecked on its source',
           lambda root: ('until_date_quote', 'until')
           if {'until_date_quote', 'until'} <= FreeAccess.model_fields.keys() else (),
           "models.FreeAccess and quotes.access_quotes; HTTP and expiry regression in tests/test_free_access.py"),
-    Claim("CONTRIBUTING.md", r'in `(until_year)` and quote the full deadline wording in `(until_date_quote)`',
+    Claim("CONTRIBUTING.md", r'standalone\s+“Through Month Day UTC” without a year,\s+'
+          r'record the announcement year in `(until_year)` and quote the full deadline wording in `(until_date_quote)`',
           lambda root: ('until_year', 'until_date_quote')
           if {'until_year', 'until_date_quote'} <= FreeAccess.model_fields.keys() else (),
           "models.FreeAccess and quoted_through_day; weekday, HTTP drift and expiry checks in tests/test_free_access.py"),

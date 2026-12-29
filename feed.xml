@@ -5,8 +5,36 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-29T01:00:10Z</updated>
+  <updated>2026-12-29T01:03:40Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/amd-token-factory/20261229T010340Z</id>
+    <title>Free models changed: AMD Radeon Cloud Token Factory</title>
+    <link rel="alternate" href="https://developer.amd.com.cn/login?source=bjOVsdlfc"/>
+    <updated>2026-12-29T01:03:40Z</updated>
+    <summary type="text">added qwen4-35b-a3b; dropped hy4-flash · free models: mimo-v2.6-flash, deepseek-v4.1-flash-1214, deepseek-v4-flash-0731, glm-5.3-flash, qwen3.8-27b, gemma-4-31b, minicpm-v-4.7-35b-a3b, minicpm-v-4.7-1b, minicpm5-2b, qwen3.8-flash, qwen4-35b-a3b</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/hackrouter/20261229T010340Z</id>
+    <title>Added: hackrouter</title>
+    <link rel="alternate" href="https://hackrouter.ai/"/>
+    <updated>2026-12-29T01:03:40Z</updated>
+    <summary type="text">One-time signup credit for a prepaid model API. Each request draws from the same balance at the selected model’s rates.</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/heli/20261229T010340Z</id>
+    <title>Added: Heli</title>
+    <link rel="alternate" href="https://getheli.ru/free"/>
+    <updated>2026-12-29T01:03:40Z</updated>
+    <summary type="text">OpenAI-compatible API for testing and prototyping after email verification.</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/inferaft/20261229T010340Z</id>
+    <title>Added: Inferaft</title>
+    <link rel="alternate" href="https://inferaft.com/"/>
+    <updated>2026-12-29T01:03:40Z</updated>
+    <summary type="text">Daily token allowance for coding and chat with Google sign-in, subject to available capacity. · free models: deepseek-v4.1-flash-1214</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/inception-labs/20261229T010010Z</id>
     <title>Archived: Inception Labs (Mercury)</title>
@@ -328,33 +356,5 @@
     <link rel="alternate" href="https://www.workbuddy.ai/"/>
     <updated>2026-12-18T21:13:28Z</updated>
     <summary type="text">added deepseek-v4.1-flash-1214 · free models: deepseek-v4.1-flash-1214</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/freebuff/20261218T211328Z</id>
-    <title>Free models changed: Freebuff</title>
-    <link rel="alternate" href="https://freebuff.com"/>
-    <updated>2026-12-18T21:13:28Z</updated>
-    <summary type="text">added deepseek-v4.1-flash-1214; dropped deepseek-v4.1-flash-1017 · free models: solar-pro-4, solar-mini-4.5, mimo-v2.6-flash, deepseek-v4.1-flash-1214, beam-1.0, nemotron-3.5-lightning</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/opencode/20261218T211328Z</id>
-    <title>Free models changed: opencode</title>
-    <link rel="alternate" href="https://opencode.ai"/>
-    <updated>2026-12-18T21:13:28Z</updated>
-    <summary type="text">added deepseek-v4.1-flash-1214; dropped deepseek-v4.1-flash · free models: big-pickle, nemotron-3.5-lightning, mimo-v2.6-flash, deepseek-v4.1-flash-1214, nemotron-3.5-super-vl-120b-a12b, hy4-flash, subq-savant-1.4</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/scoutcode/20261218T211328Z</id>
-    <title>Added: ScoutCode</title>
-    <link rel="alternate" href="https://www.scoutcode.dev/"/>
-    <updated>2026-12-18T21:13:28Z</updated>
-    <summary type="text">Desktop coding agent for Windows, macOS and Linux with free requests, no API key or sign-in required</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/tokenrouter/20261218T211328Z</id>
-    <title>Free models changed: TokenRouter</title>
-    <link rel="alternate" href="https://www.tokenrouter.com"/>
-    <updated>2026-12-18T21:13:28Z</updated>
-    <summary type="text">added deepseek-v4.1-flash-1017 · free models: nemotron-3-nano-omni, deepseek-v4.1-flash-1017</summary>
   </entry>
 </feed>

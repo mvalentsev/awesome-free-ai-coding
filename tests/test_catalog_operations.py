@@ -12,6 +12,7 @@ from freetier_radar.prober import ProbeStatus, probe_entry
     ("supported_endpoints", ["decisions"], True),
     ("supported_endpoints", ["fim.completions", "edit.completions"], True),
     ("endpoints", ["/v1/embeddings"], True),
+    ("endpoints", ["openai_responses", "anthropic_messages"], True),
     ("supported_endpoints", ["chat.completions"], False),
     ("endpoints", ["/v1/chat/completions", "/v1/responses"], False),
     ("supported_endpoints", [], False),

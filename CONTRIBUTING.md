@@ -76,7 +76,8 @@ model_access:
 Model deadlines inherit a whole-offer initial payment recorded in `access`.
 For a callable promotion whose source gives a UTC date without an hour or an
 inclusive “free through” date with a year, `until_date_quote` supplies `until`
-and is rechecked on its source. For a “free through” quote without a year,
+and is rechecked on its source. For a “free through” quote or a standalone
+“Through Month Day UTC” without a year,
 record the announcement year in `until_year` and quote the full deadline wording in `until_date_quote`.
 Check that the announcement dates the offer to that year. The “free through”
 parser checks any named weekday. Date-only offers use the inclusive UTC calendar
@@ -421,7 +422,8 @@ whole interval in the quota quote, such as “2 seconds” or “every 5 hours.�
 writer derives `window` from that phrase in the recorded unit. With
 `amount_from_quote` and `window_from_quote` together, the writer can also
 derive both selectors for quotes such as “Every 5 hours $2” and
-“3 AI Credits per 30-days”. Keep the full quote and omit the duplicate
+“3 AI Credits per 30-days”. For “N tokens in any M hours”, also set
+`rolling: true`. Keep the full quote and omit the duplicate
 selectors. The scheduled
 probe flags changed or unreadable quotas beside a
 still-live offer. Catalog checks bind the quote to each named model ID; constant

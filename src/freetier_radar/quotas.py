@@ -353,6 +353,8 @@ class UsageQuota(BaseModel):
             'requests': r'(?P<value>\w+ requests?) every (?P<period>\w+ \w+)',
             'USD': rf'(?P<period>every [1-9]\d* [a-z]+) (?P<value>[$]{_COUNT}(?:\.\d+)?)',
             'credits': rf'(?:[a-z ]+ )?(?P<value>{_COUNT} (?:AI )?credits?) (?P<period>per [1-9]\d*[ -][a-z]+)',
+            'tokens': (rf'(?P<value>{_COUNT}[KM]? tokens) in any (?P<period>[1-9]\d* [a-z]+)'
+                       if self.rolling else None),
         }.get(self.unit)
         if pattern and (parts := re.fullmatch(pattern, self.quote, re.I)):
             return parts['value'], parts['period']
@@ -385,6 +387,7 @@ class UsageQuota(BaseModel):
         for pattern in (
             rf'(?P<minute>{count} requests/minute) and (?P<hour>{count} requests/hour)(?: per [^0-9./]+)?\.?',
             rf'(?:[A-Za-z ]+ )?(?P<minute>{count} requests a minute), (?P<day>{count} a day)\.?',
+            rf'(?P<minute>{count} запросов в минуту) и (?P<day>{count} запросов в сутки)',
             rf'(?:[A-Za-z /]+ )?(?P<minute>{count} requests per minute) '
             rf'(?P<hour>{count} requests per hour) (?P<day>{count} requests per day)(?: {count})?',
         ):
@@ -573,7 +576,7 @@ class UsageQuota(BaseModel):
             # value can be reconstructed on every load. Never infer a missing cap.
             if len(amounts) == 1:
                 self.amount_from_quote = True
-            units = {'requests':r'\b(?:requests?|(?:api )?calls?)\b|(?<![a-z])(?:rpm|rpd|rps|req)(?![a-z])|请求|调用',
+            units = {'requests':r'\b(?:requests?|(?:api )?calls?|запросов)\b|(?<![a-z])(?:rpm|rpd|rps|req)(?![a-z])|请求|调用',
                      'USD':r'\$|\b(?:USD|dollars?)\b', 'INR':r'₹|\bINR\b',
                      'credits':r'\b(?:credits?|Hypercredits?)\b|积分|魔粒',
                      'Hypercredits':r'\bhypercredits?\b',
@@ -583,8 +586,8 @@ class UsageQuota(BaseModel):
                      'one-hour sessions':r'\bone.hour sessions?\b', 'sessions':r'\bsessions?\b',
                      'list-price value':r'\b(?:list.price|value.based)\b'}.get(self.unit, r'\b' + self.unit + r'\b')
             periods = {'second':r'\b(?:seconds?|secs?|rps)\b',
-                       'minute':r'\b(?:minutes?|min|menit|rpm|tpm)\b', 'hour':r'\b(?:hours?|rph)\b|小时',
-                       'day':r'\b(?:days?|daily|hari|rpd|günde|günlük)\b|每天|每日|24小时', 'week':r'\b(?:weeks?|weekly)\b|周',
+                       'minute':r'\b(?:minutes?|min|menit|rpm|tpm|минуту)\b', 'hour':r'\b(?:hours?|rph)\b|小时',
+                       'day':r'\b(?:days?|daily|hari|rpd|günde|günlük|сутки)\b|每天|每日|24小时', 'week':r'\b(?:weeks?|weekly)\b|周',
                        'month':r'\b(?:months?|monthly|mo)\b|每月|月',
                        'one-time':r'\b(?:one.time|sign.?up|welcome|initial|new accounts?|new users?|registration|trials?|preview|once|first time)\b|注册|首次|试用|仅可领取一次',
                        'concurrent':r'\b(?:concurrent|concurrency|simultaneous|simultaneously|in flight|at a time|at once)\b|并发',

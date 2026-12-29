@@ -607,6 +607,15 @@ model_list:
     api_key: os.environ/VAAYA_API_KEY
     use_chat_completions_api: true
     max_tokens: 8192
+- model_name: inferaft/deepseek-v4.1-flash
+  litellm_params:
+    model: openai/deepseek-v4.1-flash
+    api_base: https://inferaft.com/v1
+    api_key: os.environ/INFERAFT_API_KEY
+    use_chat_completions_api: true
+  model_info:
+    access: free until 2027-01-08 UTC
+    source: https://inferaft.com/
 - model_name: alibaba-model-studio/qwen3.8-max
   litellm_params:
     model: openai/qwen3.8-max
@@ -1127,9 +1136,9 @@ model_list:
     api_base: https://developer.amd.com.cn/radeon/api/v1
     api_key: os.environ/AMD_TOKEN_FACTORY_API_KEY
     use_chat_completions_api: true
-- model_name: amd-token-factory/Hy4-flash
+- model_name: amd-token-factory/Hy4.1-flash
   litellm_params:
-    model: openai/Hy4-flash
+    model: openai/Hy4.1-flash
     api_base: https://developer.amd.com.cn/radeon/api/v1
     api_key: os.environ/AMD_TOKEN_FACTORY_API_KEY
     use_chat_completions_api: true
@@ -1142,6 +1151,18 @@ model_list:
 - model_name: amd-token-factory/Qwen3.8-Flash-Next
   litellm_params:
     model: openai/Qwen3.8-Flash-Next
+    api_base: https://developer.amd.com.cn/radeon/api/v1
+    api_key: os.environ/AMD_TOKEN_FACTORY_API_KEY
+    use_chat_completions_api: true
+- model_name: amd-token-factory/Muse-Glimmer-1.5-30B
+  litellm_params:
+    model: openai/Muse-Glimmer-1.5-30B
+    api_base: https://developer.amd.com.cn/radeon/api/v1
+    api_key: os.environ/AMD_TOKEN_FACTORY_API_KEY
+    use_chat_completions_api: true
+- model_name: amd-token-factory/ROCm-Handbook-27B
+  litellm_params:
+    model: openai/ROCm-Handbook-27B
     api_base: https://developer.amd.com.cn/radeon/api/v1
     api_key: os.environ/AMD_TOKEN_FACTORY_API_KEY
     use_chat_completions_api: true
@@ -1211,13 +1232,79 @@ model_list:
     api_base: https://api.opper.ai/v3/compat
     api_key: os.environ/OPPER_API_KEY
     use_chat_completions_api: true
-- model_name: blockrun/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+- model_name: blockrun/nvidia/nemotron-3-super-120b
   litellm_params:
-    model: openai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+    model: openai/nvidia/nemotron-3-super-120b
     api_base: https://blockrun.ai/api/v1
     api_key: none
     use_chat_completions_api: true
     max_tokens: 16384
+- model_name: heli/z-ai/glm-5.3:free
+  litellm_params:
+    model: openai/z-ai/glm-5.3:free
+    api_base: https://getheli.ru/v1
+    api_key: os.environ/HELI_API_KEY
+    use_chat_completions_api: true
+- model_name: heli/prime-intellect/intellect-4:free
+  litellm_params:
+    model: openai/prime-intellect/intellect-4:free
+    api_base: https://getheli.ru/v1
+    api_key: os.environ/HELI_API_KEY
+    use_chat_completions_api: true
+- model_name: heli/recursive/flint-v1.1:free
+  litellm_params:
+    model: openai/recursive/flint-v1.1:free
+    api_base: https://getheli.ru/v1
+    api_key: os.environ/HELI_API_KEY
+    use_chat_completions_api: true
+- model_name: heli/liquid/lfm-3-1.7b:free
+  litellm_params:
+    model: openai/liquid/lfm-3-1.7b:free
+    api_base: https://getheli.ru/v1
+    api_key: os.environ/HELI_API_KEY
+    use_chat_completions_api: true
+- model_name: heli/particle-ai/particle-1:free
+  litellm_params:
+    model: openai/particle-ai/particle-1:free
+    api_base: https://getheli.ru/v1
+    api_key: os.environ/HELI_API_KEY
+    use_chat_completions_api: true
+- model_name: heli/nvidia/nemotron-3.5-super-vl:free
+  litellm_params:
+    model: openai/nvidia/nemotron-3.5-super-vl:free
+    api_base: https://getheli.ru/v1
+    api_key: os.environ/HELI_API_KEY
+    use_chat_completions_api: true
+- model_name: heli/nvidia/nemotron-3.5-lightning:free
+  litellm_params:
+    model: openai/nvidia/nemotron-3.5-lightning:free
+    api_base: https://getheli.ru/v1
+    api_key: os.environ/HELI_API_KEY
+    use_chat_completions_api: true
+- model_name: heli/nvidia/nemotron-3-ultra-550b-a55b:free
+  litellm_params:
+    model: openai/nvidia/nemotron-3-ultra-550b-a55b:free
+    api_base: https://getheli.ru/v1
+    api_key: os.environ/HELI_API_KEY
+    use_chat_completions_api: true
+- model_name: heli/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+  litellm_params:
+    model: openai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+    api_base: https://getheli.ru/v1
+    api_key: os.environ/HELI_API_KEY
+    use_chat_completions_api: true
+- model_name: heli/google/gemma-4-26b-a4b-it:free
+  litellm_params:
+    model: openai/google/gemma-4-26b-a4b-it:free
+    api_base: https://getheli.ru/v1
+    api_key: os.environ/HELI_API_KEY
+    use_chat_completions_api: true
+- model_name: heli/google/gemma-4-31b-it:free
+  litellm_params:
+    model: openai/google/gemma-4-31b-it:free
+    api_base: https://getheli.ru/v1
+    api_key: os.environ/HELI_API_KEY
+    use_chat_completions_api: true
 - model_name: freeai/auto/coding:free
   litellm_params:
     model: openai/auto/coding:free
@@ -1373,6 +1460,48 @@ model_list:
     model: openai/deepseek-v4.1-flash
     api_base: https://zro.moonmath.ai/v1
     api_key: os.environ/ZRO_API_KEY
+    use_chat_completions_api: true
+- model_name: hackrouter/deepseek-v4.1-flash
+  litellm_params:
+    model: openai/deepseek-v4.1-flash
+    api_base: https://api.hackrouter.ai/v1
+    api_key: os.environ/HACKROUTER_API_KEY
+    use_chat_completions_api: true
+- model_name: hackrouter/deepseek-v4.1-flash-uncensored
+  litellm_params:
+    model: openai/deepseek-v4.1-flash-uncensored
+    api_base: https://api.hackrouter.ai/v1
+    api_key: os.environ/HACKROUTER_API_KEY
+    use_chat_completions_api: true
+- model_name: hackrouter/glm-5.3-flash
+  litellm_params:
+    model: openai/glm-5.3-flash
+    api_base: https://api.hackrouter.ai/v1
+    api_key: os.environ/HACKROUTER_API_KEY
+    use_chat_completions_api: true
+- model_name: hackrouter/kimi-k3.1-pro
+  litellm_params:
+    model: openai/kimi-k3.1-pro
+    api_base: https://api.hackrouter.ai/v1
+    api_key: os.environ/HACKROUTER_API_KEY
+    use_chat_completions_api: true
+- model_name: hackrouter/glm-5.3-uncensored
+  litellm_params:
+    model: openai/glm-5.3-uncensored
+    api_base: https://api.hackrouter.ai/v1
+    api_key: os.environ/HACKROUTER_API_KEY
+    use_chat_completions_api: true
+- model_name: hackrouter/qwen4-35b-uncensored
+  litellm_params:
+    model: openai/qwen4-35b-uncensored
+    api_base: https://api.hackrouter.ai/v1
+    api_key: os.environ/HACKROUTER_API_KEY
+    use_chat_completions_api: true
+- model_name: hackrouter/kimi-k3.1-pro-uncensored
+  litellm_params:
+    model: openai/kimi-k3.1-pro-uncensored
+    api_base: https://api.hackrouter.ai/v1
+    api_key: os.environ/HACKROUTER_API_KEY
     use_chat_completions_api: true
 - model_name: kiosapi-id/zai/glm-4.7-flash
   litellm_params:
@@ -2199,7 +2328,7 @@ model_list:
     source: https://docs.together.ai/docs/billing-credits
 - model_name: free/nokey
   litellm_params:
-    model: openai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
+    model: openai/nvidia/nemotron-3-super-120b
     api_base: https://blockrun.ai/api/v1
     api_key: none
     use_chat_completions_api: true

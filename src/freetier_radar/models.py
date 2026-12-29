@@ -956,7 +956,7 @@ class FreeAccess(BaseModel):
                 value = quoted_utc_deadline(self.until_date_quote)
             if value is None:
                 if self.until_year is not None:
-                    raise ValueError("until_year needs an inclusive 'free through' quote with a month and day")
+                    raise ValueError("until_year needs an inclusive through date with a month and day")
                 raise ValueError("until_date_quote needs one inclusive 'free through' date "
                                  "or an explicit UTC date without a time")
             return "until_date_quote", value
@@ -1993,6 +1993,9 @@ def quoted_utc_deadline(quote: str, *, require_through: bool = False) -> date | 
 def quoted_through_day(quote: str, year: int | None) -> date | None:
     """Read an inclusive day with the quoted or separately reviewed year."""
     text = ' '.join(quote.split())
+    # Accept only a standalone UTC cutoff, not a trailing date on another plan.
+    if year and (short := re.fullmatch(r"Through ([a-z]+ \d{1,2}) UTC[.!]?", text, re.I)):
+        return quoted_utc_deadline(f"{short[1]} {year:04d} UTC")
     if '…' in text or '...' in text or text.lower().count('free through ') != 1:
         return None
     match = re.search(r"\bfree through (?:(?P<weekday>[a-z]+), )?(?P<day>[a-z]+ \d{1,2})"
@@ -2203,6 +2206,11 @@ class Entry(BaseModel):
     @property
     def retirement_date(self) -> date | None:
         return retirement_date(self.retired_on, self.available_through, self.shutdown_notice)
+
+    @property
+    def qualification_date(self) -> date:
+        """The earliest UTC day a passing probe can confirm a provisional offer."""
+        return self.first_seen + timedelta(days=QUALIFICATION_DAYS)
 
     @property
     def primary_sources(self) -> list[str]:

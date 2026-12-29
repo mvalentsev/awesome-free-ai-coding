@@ -3,7 +3,7 @@ layout: default
 title: 'BlockRun (free models) free tier: limits, free models, verified 2026-12-28'
 description: Keyless OpenAI-compatible chat and tools. Both IP limits apply across all free models. HTTP 429 can mean an IP limit or exhausted capacity. Follow `Retry-After`. On a rerouted request, compare `X-Original-Model` with `X-Served-Model` or `X-Fallback-Model`. Paid models use a separate x402 payment…
 permalink: /providers/blockrun/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 crumb: BlockRun (free models)
 ---
 
@@ -39,7 +39,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 - Base URL: `https://blockrun.ai/api/v1`
 - Key: none — the lane is anonymous
-- Callable ids: `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`
+- Callable ids: `nvidia/nemotron-3-super-120b`
 - Note: BlockRun can switch models during a task. Check `model` in each response.
 
 Try it from your terminal — the lane takes no key:
@@ -47,7 +47,7 @@ Try it from your terminal — the lane takes no key:
 ```sh
 curl -s https://blockrun.ai/api/v1/chat/completions \
   -H 'Content-Type: application/json' \
-  -d '{"model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+  -d '{"model":"nvidia/nemotron-3-super-120b","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
 ```
 
 ## Evidence

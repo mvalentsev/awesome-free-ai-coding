@@ -478,6 +478,19 @@
         }
       }
     },
+    "inferaft": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Inferaft",
+      "options": {
+        "baseURL": "https://inferaft.com/v1",
+        "apiKey": "{env:INFERAFT_API_KEY}"
+      },
+      "models": {
+        "deepseek-v4.1-flash": {
+          "name": "deepseek-v4.1-flash (until 2027-01-08)"
+        }
+      }
+    },
     "alibaba-model-studio": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Alibaba Cloud Model Studio (DashScope, international)",
@@ -851,14 +864,20 @@
         "MiniCPM5-2B": {
           "name": "MiniCPM5-2B"
         },
-        "Hy4-flash": {
-          "name": "Hy4-flash"
+        "Hy4.1-flash": {
+          "name": "Hy4.1-flash"
         },
         "Qwen4-35B-A3B": {
           "name": "Qwen4-35B-A3B"
         },
         "Qwen3.8-Flash-Next": {
           "name": "Qwen3.8-Flash-Next"
+        },
+        "Muse-Glimmer-1.5-30B": {
+          "name": "Muse-Glimmer-1.5-30B"
+        },
+        "ROCm-Handbook-27B": {
+          "name": "ROCm-Handbook-27B"
         }
       }
     },
@@ -922,12 +941,55 @@
         "baseURL": "https://blockrun.ai/api/v1"
       },
       "models": {
-        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
-          "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+        "nvidia/nemotron-3-super-120b": {
+          "name": "nvidia/nemotron-3-super-120b",
           "limit": {
-            "context": 256000,
+            "context": 131072,
             "output": 16384
           }
+        }
+      }
+    },
+    "heli": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Heli",
+      "options": {
+        "baseURL": "https://getheli.ru/v1",
+        "apiKey": "{env:HELI_API_KEY}"
+      },
+      "models": {
+        "z-ai/glm-5.3:free": {
+          "name": "z-ai/glm-5.3:free"
+        },
+        "prime-intellect/intellect-4:free": {
+          "name": "prime-intellect/intellect-4:free"
+        },
+        "recursive/flint-v1.1:free": {
+          "name": "recursive/flint-v1.1:free"
+        },
+        "liquid/lfm-3-1.7b:free": {
+          "name": "liquid/lfm-3-1.7b:free"
+        },
+        "particle-ai/particle-1:free": {
+          "name": "particle-ai/particle-1:free"
+        },
+        "nvidia/nemotron-3.5-super-vl:free": {
+          "name": "nvidia/nemotron-3.5-super-vl:free"
+        },
+        "nvidia/nemotron-3.5-lightning:free": {
+          "name": "nvidia/nemotron-3.5-lightning:free"
+        },
+        "nvidia/nemotron-3-ultra-550b-a55b:free": {
+          "name": "nvidia/nemotron-3-ultra-550b-a55b:free"
+        },
+        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+          "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+        },
+        "google/gemma-4-26b-a4b-it:free": {
+          "name": "google/gemma-4-26b-a4b-it:free"
+        },
+        "google/gemma-4-31b-it:free": {
+          "name": "google/gemma-4-31b-it:free"
         }
       }
     },
@@ -1113,6 +1175,37 @@
       "models": {
         "deepseek-v4.1-flash": {
           "name": "deepseek-v4.1-flash"
+        }
+      }
+    },
+    "hackrouter": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "hackrouter",
+      "options": {
+        "baseURL": "https://api.hackrouter.ai/v1",
+        "apiKey": "{env:HACKROUTER_API_KEY}"
+      },
+      "models": {
+        "deepseek-v4.1-flash": {
+          "name": "deepseek-v4.1-flash"
+        },
+        "deepseek-v4.1-flash-uncensored": {
+          "name": "deepseek-v4.1-flash-uncensored"
+        },
+        "glm-5.3-flash": {
+          "name": "glm-5.3-flash"
+        },
+        "kimi-k3.1-pro": {
+          "name": "kimi-k3.1-pro"
+        },
+        "glm-5.3-uncensored": {
+          "name": "glm-5.3-uncensored"
+        },
+        "qwen4-35b-uncensored": {
+          "name": "qwen4-35b-uncensored"
+        },
+        "kimi-k3.1-pro-uncensored": {
+          "name": "kimi-k3.1-pro-uncensored"
         }
       }
     },

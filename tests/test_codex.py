@@ -673,6 +673,7 @@ def _routeway_like(endpoints: dict[str, list[str] | None]) -> tuple[Entry, dict]
 
 
 @pytest.mark.parametrize("endpoints, gap", [
+    ({"deepseek-v4-flash:free": ["openai_chat", "openai_responses", "anthropic_messages"]}, False),
     ({"deepseek-v4-flash:free": ["/v1/chat/completions", "/v1/responses"],
       "muse-glimmer-30b:free": ["/v1/chat/completions"]}, False),
     ({"muse-glimmer-30b:free": ["/v1/chat/completions"],

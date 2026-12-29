@@ -715,12 +715,18 @@ def _catalog_endpoint_lists(model: dict) -> list[list[str]]:
     return paths
 
 
+# https://hackrouter.ai/docs/api and /v1/models on api.hackrouter.ai,
+# checked 2026-12-29. A named operation is more specific than a protocol.
+_CATALOG_OPERATIONS = {"openai_chat": "chat/completions", "openai_responses": "responses"}
+
+
 def _catalog_serves(paths: list[str], operation: str) -> bool:
     # Inception uses "chat.completions"/"decisions":
     # https://api.inceptionlabs.ai/v1/models, checked 2026-10-28.
     # LLMTR and Routeway use URL paths (CATALOG_ENDPOINT_FIELDS above).
-    return any(("/" + p.rstrip("/").replace(".", "/")).endswith("/" + operation)
-               for p in paths)
+    names = (_CATALOG_OPERATIONS.get(p, p) for p in paths)
+    return any(("/" + name.rstrip("/").replace(".", "/")).endswith("/" + operation)
+               for name in names)
 
 
 def codex_endpoint_gap(catalog: httpx.Response, entry: Entry) -> str:
@@ -2837,7 +2843,7 @@ def apply_results(entries: list[Entry], results: dict[str, ProbeResult],
         if result.status in (ProbeStatus.PASS, ProbeStatus.STALE_MODELS, ProbeStatus.STALE_IDS):
             e.last_verified = today
             e.probe_failures = 0
-            if e.provisional and (today - e.first_seen).days >= PROVISIONAL_PROMOTE_DAYS:
+            if e.provisional and today >= e.qualification_date:
                 e.provisional = False
             if result.status is not ProbeStatus.PASS:
                 needs_attention.append((e, result))

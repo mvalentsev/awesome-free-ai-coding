@@ -1,9 +1,9 @@
 # Codex CLI on the free lanes of litellm.yaml — generated from registry.yaml,
 # do not edit by hand.
 # The default sends your code to BlockRun (free models) via
-# blockrun/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning. BlockRun can switch
-# models during a task. Check `model` in each response. What you send may be
-# used to train or improve models.
+# blockrun/nvidia/nemotron-3-super-120b. BlockRun can switch models during a
+# task. Check `model` in each response. What you send may be used to train or
+# improve models.
 # Codex speaks only the OpenAI Responses API, and the LiteLLM proxy answers it
 # for every lane in litellm.yaml by calling the lane's chat completions. Needs
 # Codex CLI 0.134 or later and LiteLLM 1.98 or later; the file goes where
@@ -18,7 +18,7 @@
 # — as long as the model calls tools, since every Codex turn offers them.
 # Codex warns that it has no metadata for the name, as it does for any model
 # outside OpenAI's.
-model = "blockrun/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
+model = "blockrun/nvidia/nemotron-3-super-120b"
 model_provider = "litellm"
 # The same three settings in every Codex profile here, so the request Codex
 # sends is the one the list's run checks; each is off for lanes that refuse it

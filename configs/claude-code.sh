@@ -164,7 +164,7 @@ claude-supertoken() {
 }
 
 # ── AMD Radeon Cloud Token Factory · get a key: https://developer.amd.com.cn/login?source=bjOVsdlfc
-#    callable ids: MiMo-V2.6-Flash, DeepSeek-V4.1-Flash, DeepSeek-V4-Flash, GLM-5.3-Flash, Qwen3.8-27B, Gemma-4-31B-IT, MiniCPM-V-4.7-35B-A3B, MiniCPM-V-4.7-1B, MiniCPM5-2B, Hy4-flash, Qwen4-35B-A3B, Qwen3.8-Flash-Next
+#    callable ids: MiMo-V2.6-Flash, DeepSeek-V4.1-Flash, DeepSeek-V4-Flash, GLM-5.3-Flash, Qwen3.8-27B, Gemma-4-31B-IT, MiniCPM-V-4.7-35B-A3B, MiniCPM-V-4.7-1B, MiniCPM5-2B, Hy4.1-flash, Qwen4-35B-A3B, Qwen3.8-Flash-Next, Muse-Glimmer-1.5-30B, ROCm-Handbook-27B
 claude-amd-token-factory() {
   if [ -z "${AMD_TOKEN_FACTORY_API_KEY:-}" ]; then
     echo "claude-amd-token-factory: set AMD_TOKEN_FACTORY_API_KEY first (configs/free-llm.env.example)" >&2
@@ -188,6 +188,20 @@ claude-opper() {
   ANTHROPIC_AUTH_TOKEN="$OPPER_API_KEY" \
   ANTHROPIC_API_KEY="" \
   ANTHROPIC_MODEL="gemini/gemma-4-31b" \
+  claude "$@"
+}
+
+# ── Heli · get a key: https://getheli.ru/register
+#    callable ids: z-ai/glm-5.3:free, prime-intellect/intellect-4:free, recursive/flint-v1.1:free, liquid/lfm-3-1.7b:free, particle-ai/particle-1:free, nvidia/nemotron-3.5-super-vl:free, nvidia/nemotron-3.5-lightning:free, nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, google/gemma-4-26b-a4b-it:free, google/gemma-4-31b-it:free
+claude-heli() {
+  if [ -z "${HELI_API_KEY:-}" ]; then
+    echo "claude-heli: set HELI_API_KEY first (configs/free-llm.env.example)" >&2
+    return 1
+  fi
+  ANTHROPIC_BASE_URL="https://getheli.ru" \
+  ANTHROPIC_AUTH_TOKEN="$HELI_API_KEY" \
+  ANTHROPIC_API_KEY="" \
+  ANTHROPIC_MODEL="z-ai/glm-5.3:free" \
   claude "$@"
 }
 
@@ -232,6 +246,21 @@ claude-moark() {
   ANTHROPIC_AUTH_TOKEN="$MOARK_API_KEY" \
   ANTHROPIC_API_KEY="" \
   ANTHROPIC_MODEL="deepseek-v4-flash-0731" \
+  claude "$@"
+}
+
+# ── hackrouter · get a key: https://hackrouter.ai/docs/quickstart
+#    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/hackrouter/
+#    callable ids: deepseek-v4.1-flash, deepseek-v4.1-flash-uncensored, glm-5.3-flash, kimi-k3.1-pro, glm-5.3-uncensored, qwen4-35b-uncensored, kimi-k3.1-pro-uncensored
+claude-hackrouter() {
+  if [ -z "${HACKROUTER_API_KEY:-}" ]; then
+    echo "claude-hackrouter: set HACKROUTER_API_KEY first (configs/free-llm.env.example)" >&2
+    return 1
+  fi
+  ANTHROPIC_BASE_URL="https://api.hackrouter.ai" \
+  ANTHROPIC_AUTH_TOKEN="$HACKROUTER_API_KEY" \
+  ANTHROPIC_API_KEY="" \
+  ANTHROPIC_MODEL="deepseek-v4.1-flash" \
   claude "$@"
 }
 

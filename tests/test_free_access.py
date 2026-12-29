@@ -76,6 +76,8 @@ def test_detailed_access_labels_preserve_the_exact_deadline_precision():
     {"source": PAID["source"], "until_time_quote": "March 31, 2027 13:00 PM (KST)"},
     {"source": PAID["source"], "until_time_quote": "This API will shut down on 10/6/2026 at 1:00 AM PST (08:00 UTC)."},
     {"source": PAID["source"], "until_year": 2026, "until": '2026-10-06'},
+    {"source": PAID["source"], "until_date_quote": "Through Oct 6 UTC."},
+    {"source": PAID["source"], "until_year": 2026, "until_date_quote": "Through Oct 6 PST."},
     {"source": PAID["source"], "until_year": 2026, "until_date_quote": "Free through Monday, October 6."},
     {"source": PAID["source"], "until_year": 2026, "until_date_quote": "Free through Tuesday, October 6 at noon."},
     {"source": PAID["source"], "until_year": 2026, "until_date_quote": "Free through Tuesday, October 6, 2026."},
@@ -215,6 +217,7 @@ async def test_published_utc_deadline_drives_the_probe_and_expiry(tmp_path):
 @pytest.mark.parametrize(('quote', 'year'), [
     ('Requests to preview are free through Tuesday, October 6, after which standard billing begins automatically.', 2026),
     ('The preview is free through Tuesday, October 6, 2026.', None),
+    ('Through Oct 6 UTC.', 2026),
 ])
 async def test_inclusive_announcement_binds_the_catalog_deadline(tmp_path, quote, year):
     from freetier_radar.models import expire_entries
@@ -248,7 +251,7 @@ async def test_inclusive_announcement_binds_the_catalog_deadline(tmp_path, quote
             return await probe_entry(client, entry, backoff=0, today=DAY)
 
     assert (await probe(row, quote)).status is ProbeStatus.PASS
-    changed = quote.replace('Tuesday, October 6', 'Wednesday, October 7')
+    changed = quote.replace('Tuesday, October 6', 'Wednesday, October 7').replace('Oct 6', 'Oct 7')
     result = await probe(row, changed)
     assert result.status is ProbeStatus.STALE_IDS
     assert result.detail == 'api.model_access.preview: deadline source quote missing or changed'
@@ -258,6 +261,16 @@ async def test_inclusive_announcement_binds_the_catalog_deadline(tmp_path, quote
     assert 'preview' not in build_opencode_config([ended], cutoff.date())['provider']['gateway']['models']
     save_registry(path, [ended])
     assert load_registry(path)[0].api.model_access['preview'].source == source
+
+
+def test_provisional_page_only_projects_a_review_date_if_an_offer_survives():
+    row = entry(provisional=True, models=[{"family": "preview"}],
+                api={"base_url": "https://vendor.example/v1", "model_ids": ["preview"],
+                     "model_access": {"preview": PAID}})
+    page = build_provider_page(row, [], DAY)
+    assert "provisional" in page and "2026-10-06" in page
+    assert "a regular row" not in page
+    assert "a regular row" in build_provider_page(entry(provisional=True), [], DAY)
 
 
 def test_shutdown_before_the_final_model_deadline_keeps_its_archive_reason():

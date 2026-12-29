@@ -899,6 +899,7 @@ def test_daily_requests_exclude_the_model_version(tmp_path):
 @pytest.mark.parametrize('quote, period, amount', [
     ('60 requests/minute and 1,800 requests/hour per IP address.', 'hour', 1800),
     ('Free without one 60 requests a minute, 400 a day', 'day', 400),
+    ('60 запросов в минуту и 100 запросов в сутки', 'day', 100),
 ])
 def test_paired_request_rates_follow_one_quote(tmp_path, quote, period, amount):
     from freetier_radar.models import load_registry, save_registry
@@ -908,9 +909,9 @@ def test_paired_request_rates_follow_one_quote(tmp_path, quote, period, amount):
     path = tmp_path / 'registry.yaml'
     save_registry(path, [entry])
     saved = path.read_text()
-    assert 'value_phrase:' not in saved and saved.count('60 requests') == 1
+    assert 'value_phrase:' not in saved and saved.count('60 ') == 1
     assert load_registry(path) == [entry]
-    path.write_text(saved.replace('60 requests', '65 requests'))
+    path.write_text(saved.replace('60 ', '65 '))
     assert [q.amount for q in load_registry(path)[0].quotas] == [65, amount]
     with pytest.raises(ValueError):
         quota_text(dict(rate, period=period, quote=quote + ' and 500 requests/hour'))
@@ -1196,12 +1197,15 @@ def test_amount_and_interval_follow_one_edit_in_either_order():
 
     for quote, unit, period, updated, expected in [
         ('Every 5 hours $2', 'USD', 'hour', 'Every 3 hours $1.50', '$1.5/3 hours'),
+        ('4M tokens in any 5 hours', 'tokens', 'hour',
+         '2M tokens in any 6 hours', '2,000,000 tokens/rolling 6 hours'),
         ('AI Free 3 AI Credits per 30-days', 'credits', 'day',
          'AI Free 4 AI Credits per 14-days', '4 credits/14 days'),
     ]:
         row = Entry.model_validate({**BASE, 'quotas': [{
             'source': QUOTA['source'], 'scope': 'account', 'unit': unit, 'period': period,
             'quote': quote, 'amount_from_quote': True, 'window_from_quote': True,
+            'rolling': 'in any' in quote,
         }]})
         saved = _row_payload(row)
         assert set(saved['quotas'][0]).isdisjoint({'amount', 'window', 'value_phrase', 'period_quote'})
