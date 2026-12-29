@@ -29913,9 +29913,9 @@
         "opencsg.com"
       ],
       "name": "OpenCSG",
-      "checked_on": "2026-12-26",
-      "reason": "The Yancheng hackathon ranks voucher applicants by when they complete account verification, project account binding and proposal submission. The issuer determines the amount and expiry. A valid model voucher can cover eligible API calls even at a low balance. Ordinary signup does not guarantee one. See the event rules at https://opencsg.com/academy/hackathon/b71a9b25-cd68-4632-bc0b-22833e18517a, the benefits policy at https://opencsg.com/policy#benefits and the billing guide at https://opencsg.com/docs/en/billing/.",
-      "reopen_if": "Current terms establish who can obtain a model voucher through signup or an open event, its value, eligible API calls, expiry, and any identity checks or payment requirements.",
+      "checked_on": "2026-12-29",
+      "reason": "OpenCSG announced a ¥30 token voucher for new users after real-name verification (https://opencsg.com/blogs/80cb2ce1-7d0b-4c1b-90ce-720decadf2d4). The separate ¥20 Yancheng hackathon voucher goes to the project account after review, subject to availability. It expires three months after receipt and requires real-name verification before use (https://opencsg.com/blogs/d4e50aec-a34c-4c38-b33e-116c149fd65b). The billing guide at https://opencsg.com/docs/en/billing/ explains how vouchers cover eligible API calls. The exact models and payment requirements for a new account remain unclear.",
+      "reopen_if": "A new user can obtain either voucher with documented validity, eligible model IDs and payment requirements for the API.",
       "current": true
     },
     {
