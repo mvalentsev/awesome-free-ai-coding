@@ -78,6 +78,8 @@ def test_detailed_access_labels_preserve_the_exact_deadline_precision():
     {"source": PAID["source"], "until_year": 2026, "until": '2026-10-06'},
     {"source": PAID["source"], "until_date_quote": "Through Oct 6 UTC."},
     {"source": PAID["source"], "until_year": 2026, "until_date_quote": "Through Oct 6 PST."},
+    {"source": PAID["source"], "until_year": 2026, "until_date_quote": "Free through the end of May or June."},
+    {"source": PAID["source"], "until_year": 9999, "until_date_quote": "Free through the end of December."},
     {"source": PAID["source"], "until_year": 2026, "until_date_quote": "Free through Monday, October 6."},
     {"source": PAID["source"], "until_year": 2026, "until_date_quote": "Free through Tuesday, October 6 at noon."},
     {"source": PAID["source"], "until_year": 2026, "until_date_quote": "Free through Tuesday, October 6, 2026."},

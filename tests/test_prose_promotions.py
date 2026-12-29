@@ -107,6 +107,32 @@ def test_prose_promotion_uses_probe_source_until_the_writer_retires_it(tmp_path,
 def test_prose_deadline_rejects_a_conflicting_manual_value():
     with pytest.raises(ValidationError, match='until does not match deadline_quote'):
         entry(until=END + timedelta(days=1))
+    with pytest.raises(ValidationError, match='until does not match deadline_quote'):
+        entry(deadline='Free through the end of December!', until=date(2026, 12, 1))
+
+
+async def test_one_announcement_supplies_the_family_and_inclusive_month_end(tmp_path):
+    data = entry().model_dump(mode='json')
+    quote = 'Preview Medium is FREE through the end of February!'
+    access = {'quote': quote, 'until_year': 2028}
+    data['model_access']['preview-medium'] = access
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [Entry.model_validate(data)])
+    assert yaml.safe_load(path.read_text())['entries'][0]['model_access']['preview-medium'] == access
+    (row,) = load_registry(path)
+    end = datetime(2028, 3, 1, tzinfo=timezone.utc)
+    assert row.model_access['preview-medium'].ends_at == end
+    assert build_index([row], DAY)['entries'][0]['model_access']['preview-medium']['deadline_quote'] == quote
+    assert expire_entries([row], end)[0].free_part.value == 'unnamed'
+
+    moved = quote.replace('February', 'January')
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, text=f'{REMAINING} {moved}'))
+    async with httpx.AsyncClient(transport=transport) as client:
+        result = await probe_entry(client, row, attempts=1, today=DAY)
+    assert result.status is ProbeStatus.STALE_IDS
+    assert result.detail.count('source quote missing or changed') == 1
+    with pytest.raises(ValidationError, match='until does not match'):
+        Entry.model_validate({**data, 'model_access': {'preview-medium': dict(access, until='2028-02-28')}})
 
 
 @pytest.mark.parametrize(('deadline', 'until'), [

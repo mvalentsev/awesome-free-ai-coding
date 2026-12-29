@@ -607,9 +607,10 @@ entries:
     openai_compatible: true
     model_ids: []
     no_ids: The catalog does not identify models covered by free usage.
-    note: Use your API key with `GET /api/balance` on ollama.com. Look for included
-      credits separately from purchased credits. Confirm the model is covered before
-      sending a request.
+    note: Check `GET /api/balance` on ollama.com with your key. For credit plans,
+      `included.allowance_usd` covers the full period. `included.balance_usd` is what
+      remains. `purchased.balance_usd` is prepaid. Confirm model coverage before sending
+      prompts.
   data_use:
     trains: 'no'
     quote: Prompt or response data is never logged or trained on. … When Ollama partners
@@ -5530,10 +5531,9 @@ entries:
     aa_auto: false
   model_access:
     deepseek-v4.1-flash-1214:
-      until: '2026-12-31'
+      until_year: 2026
       quote: DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy, and FREE through the
         end of December!
-      deadline_quote: FREE through the end of December!
   border:
     left_out: [IN, RU]
     'on': '2026-12-18'

@@ -160,7 +160,7 @@ def access_quotes(entry: Entry) -> dict[str, AccessQuote]:
                 checks[f'{field}.{attribute}'] = AccessQuote(access.source, quote)
         if isinstance(access, ProseModelAccess):
             checks[f'{field}.quote'] = AccessQuote(access.source, access.quote)
-            if access.deadline_quote:
+            if access.deadline_quote and access.deadline_quote != access.quote:
                 checks[f'{field}.deadline_quote'] = AccessQuote(access.source, access.deadline_quote)
     return checks
 

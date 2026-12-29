@@ -437,8 +437,7 @@ def _source_detail_policy(root: Path) -> tuple[str, ...]:
 
 
 def _prose_access_fields(root: Path) -> tuple[str, ...]:
-    from .models import Entry, ProseModelAccess
-    return tuple(name for name in ('model_access', 'quote', 'deadline_quote', 'until', 'expired_models')
+    return tuple(name for name in ('model_access', 'quote', 'until_year', 'until', 'deadline_quote', 'expired_models')
                  if name in (Entry.model_fields if name in ('model_access', 'expired_models')
                              else ProseModelAccess.model_fields))
 
@@ -717,11 +716,11 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           lambda root: MODEL_ORDER_FIELDS, "render.MODEL_ORDER_FIELDS and shared display ordering; tests/test_render.py"),
     Claim('CONTRIBUTING.md',
           r'For a prose-based tool without callable IDs, `(model_access)` on the entry uses\s+'
-          r'the exact family, an eligibility `(quote)` and a `(deadline_quote)` for dated access\.\s+'
-          r'The deadline quote supplies `(until)` when it ends in a date and explicit supported\s+'
-          r'time and zone, or specifies availability through a UTC date\. For other wording,\s+'
-          r'record `until` explicitly along with the quote\. The same source checks, model\s+'
-          r'labels and expiry writer apply\. Ended families remain in `(expired_models)`;',
+          r'the exact family and an eligibility `(quote)`\. If that sentence says “free through\s+'
+          r'the end of February”, record the announcement year in `(until_year)`\. The writer\s+'
+          r'derives `(until)` from the last calendar day of that month\.[^#]*?'
+          r'Use `(deadline_quote)` for separate deadline wording\.[^#]*?'
+          r'Ended families remain in `(expired_models)`;',
           _prose_access_fields,
           'models.Entry and ProseModelAccess; HTTP Free-plan/deadline, writer-clock and scoped-quota controls in tests/test_prose_promotions.py'),
     Claim('CONTRIBUTING.md',

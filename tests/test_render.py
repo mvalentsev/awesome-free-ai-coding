@@ -9,7 +9,7 @@ import yaml
 from freetier_radar.history import Event, EventType
 from freetier_radar.models import ARCHIVE_AFTER_DAYS, WATCH_RECHECK_DAYS, Entry, Watched, is_archived
 from freetier_radar.render import (
-    FEED_ENTRIES, FEED_URL, PAGES_URL, README_CHANGES, README_NOTE_TEASER,
+    CELL_TEASER, FEED_ENTRIES, FEED_URL, PAGES_URL, README_CHANGES,
     build_context, build_env_example, build_feed, build_index, build_litellm_config,
     build_opencode_config, env_var, provider_page_url, render_artifacts, render_readme,
 )
@@ -1184,7 +1184,7 @@ def test_a_long_connection_note_folds_like_the_prose_columns():
     assert note.startswith("<details><summary>") and note.endswith("</details>")
     assert long in note                        # every character survives the fold
     teaser = note.split("<sub>")[1].split("</sub>")[0]
-    assert teaser.endswith(" …") and len(teaser) <= README_NOTE_TEASER + 2
+    assert teaser.endswith(" …") and len(teaser) <= CELL_TEASER + 2
 
 
 def test_render_readme(tmp_path: Path):

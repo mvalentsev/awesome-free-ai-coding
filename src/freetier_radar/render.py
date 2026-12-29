@@ -100,13 +100,11 @@ MODELS_DIR = "models"
 MODEL_PAGE_ROWS = 2
 FEED_ENTRIES = 50
 README_CHANGES = 5
-# Where a prose cell stops showing and starts folding: the README's Archive
-# reasons, and every long cell on the site (`_site_fold`). The teaser is a cut at
-# a word boundary, so the gap between the two is what keeps a cell from folding
-# away a line and a half of text to save half a line.
 # A page's <meta> description, cut at a word to fit in this many characters.
 DESCRIPTION_ROOM = 300
-README_LIMITS_TEASER = 150
+# The site and Markdown tables share a preview length. Connection notes
+# get more room before folding in Markdown.
+CELL_TEASER = 150
 README_LIMITS_COLLAPSE = 260
 # The README is the landing page and the site is the reference. A row is one
 # line, so the page grows a line per row, and the budget keeps what the site
@@ -143,7 +141,6 @@ _CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)", re.S)
 # two endpoints the probe reads. It folds a little later than a prose cell,
 # because half of these notes are one sentence and a fold that hides a single
 # line is worse than the line.
-README_NOTE_TEASER = 150
 README_NOTE_COLLAPSE = 300
 # How many agents the page answers "what do I code with, then?" by name before
 # the list starts. Four is what fits above the fold beside the quickstart; the
@@ -289,18 +286,16 @@ def _readme_families(e: Entry, scores: dict | None = None, *, recorded: bool = F
     return fams[:README_MODELS], max(0, len(fams) - README_MODELS)
 
 
-def _fold(text: str, teaser_at: int, collapse_over: int, small: bool = False) -> str:
-    """A long cell without the wall: what it says first, then all of it, in a
-    <details> fold that keeps every character; `small` sets both in <sub>.
+def _cell_teaser(text: str) -> str:
+    return f"{_cut(text, CELL_TEASER)} …"
 
-    The teaser is a cut at a word boundary (`_cut`), not a summary: no sentence
-    is composed here.
-    """
-    open_, close = ("<sub>", "</sub>") if small else ("", "")
+
+def _fold(text: str, collapse_over: int = README_NOTE_COLLAPSE) -> str:
+    """Keep the entire Markdown cell available below a short preview."""
+    full = f"<sub>{text}</sub>"
     if len(text) <= collapse_over:
-        return f"{open_}{text}{close}"
-    return (f"<details><summary>{open_}{_cut(text, teaser_at)} …{close}</summary>"
-            f"{open_}{text}{close}</details>")
+        return full
+    return f"<details><summary><sub>{_cell_teaser(text)}</sub></summary>{full}</details>"
 
 
 def _cut(text: str, at: int) -> str:
@@ -524,8 +519,7 @@ def _archived_rows(entries: list[Entry], today: date) -> list[dict[str, str]]:
     passing after the vendor's end date."""
     gone = _archive(entries, today)
     return [{"name": e.name, "page": provider_page_url(e.id),
-             "why": _fold(archive_reason(e, today), README_LIMITS_TEASER,
-                          README_LIMITS_COLLAPSE, small=True)}
+             "why": _fold(archive_reason(e, today), README_LIMITS_COLLAPSE)}
             for e in gone]
 
 
@@ -1141,14 +1135,13 @@ def _connection_terms(e: Entry) -> str:
 def _connection_note(e: Entry) -> str:
     """The cell under a provider's name in the connection table: a notice first,
     since it is what a reader copying the base URL most needs to know, then the
-    note, each folded at the README_NOTE_* marks."""
+    note, each folded at the same length."""
     parts = []
     if e.api.notice:
         parts.append(f"⚠️ <sub>**Does not work as published since {_notice_since(e.api.notice)}.**</sub>"
-                     "<br>" + _fold(e.api.notice.text, README_NOTE_TEASER, README_NOTE_COLLAPSE,
-                                    small=True))
+                     "<br>" + _fold(e.api.notice.text))
     if terms := _connection_terms(e):
-        parts.append(_fold(terms, README_NOTE_TEASER, README_NOTE_COLLAPSE, small=True))
+        parts.append(_fold(terms))
     return "<br>".join(parts)
 
 
@@ -1469,9 +1462,9 @@ def _site_fold(text: str) -> dict[str, str]:
     if len(text) <= README_LIMITS_COLLAPSE:
         return {"text": text, "teaser": ""}
     lead, separator, rest = text.partition("\n\n")
-    if separator and len(lead) <= README_LIMITS_TEASER:
+    if separator and len(lead) <= CELL_TEASER:
         return {"text": rest, "teaser": lead + " …"}
-    return {"text": text, "teaser": f"{_cut(text, README_LIMITS_TEASER)} …"}
+    return {"text": text, "teaser": _cell_teaser(text)}
 
 
 def _search_record(e: Entry, reason: str = "") -> dict:
@@ -1517,7 +1510,7 @@ def _site_row(e: Entry, scores: dict | None = None) -> dict:
         "url": e.url,
         "page": provider_page_url(e.id),
         "offering": _site_fold(e.offering),
-        "limits": _site_fold(limits_text(e)) if limits_text(e) else None,
+        "limits": _site_fold(search["limits"]) if search["limits"] else None,
         "models": chips[:SITE_MODELS],
         "more_models": chips[SITE_MODELS:],
         "verified": e.last_verified.isoformat(),
@@ -2796,7 +2789,7 @@ def build_provider_page(e: Entry, events: list[Event], today: date, blocked: boo
                                 else pages, sortable=sortable) if fams else named,
             ""]
     out += ["## Limits, in the vendor's words", "",
-            limits_text(e) if limits_text(e) else "The vendor publishes no figure for this tier.", ""]
+            limits_text(e) or "The vendor publishes no figure for this tier.", ""]
     if e.border is not None and not archived:
         out += ["## Where it is offered", "", border_words(e), ""]
     if e.data_use is not None and not archived:
@@ -3248,8 +3241,7 @@ def _markdown_env(template_dir: Path) -> Environment:
     # paragraph under the curl. The site prints it whole; the README folds it
     # like the connection notes, and the context keeps the sentence whole so the
     # two pages read the same registry field.
-    env.filters["fold_note"] = lambda text: _fold(text, README_NOTE_TEASER,
-                                                  README_NOTE_COLLAPSE, small=True)
+    env.filters["fold_note"] = _fold
     # A list of names as a sentence of code spans: "`a`", "`a` or `b`".
     env.filters["either_code"] = lambda names: series([f"`{n}`" for n in names], "or")
     return env

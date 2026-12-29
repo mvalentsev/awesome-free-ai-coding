@@ -1519,7 +1519,7 @@
         "openai_compatible": true,
         "model_ids": [],
         "no_ids": "The catalog does not identify models covered by free usage.",
-        "note": "Use your API key with `GET /api/balance` on ollama.com. Look for included credits separately from purchased credits. Confirm the model is covered before sending a request."
+        "note": "Check `GET /api/balance` on ollama.com with your key. For credit plans, `included.allowance_usd` covers the full period. `included.balance_usd` is what remains. `purchased.balance_usd` is prepaid. Confirm model coverage before sending prompts."
       },
       "data_use": {
         "trains": "no",
@@ -10093,8 +10093,9 @@
         "deepseek-v4.1-flash-1214": {
           "source": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FWorkBuddy_AI%2Fstatus%2F2132550219271479469",
           "until": "2026-12-31",
+          "until_year": 2026,
           "quote": "DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy, and FREE through the end of December!",
-          "deadline_quote": "FREE through the end of December!"
+          "deadline_quote": "DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy, and FREE through the end of December!"
         }
       },
       "border": {

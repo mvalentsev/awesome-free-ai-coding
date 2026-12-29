@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 import tomllib
+from calendar import monthrange
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, time, timedelta, timezone
@@ -943,24 +944,28 @@ class FreeAccess(BaseModel):
     def _quoted_deadline(self) -> tuple[str, datetime | date] | None:
         if self.until_date_quote and self.until_time_quote:
             raise ValueError("a free deadline needs one source quote")
-        if self.until_year is not None and not self.until_date_quote:
-            raise ValueError("until_year needs an until_date_quote without a year")
+        if self.until_year is not None:
+            if not self.until_date_quote:
+                raise ValueError("until_year needs an until_date_quote without a year")
+            return self._through_date("until_date_quote", self.until_date_quote)
         if self.until_time_quote:
             value = quoted_time_deadline(self.until_time_quote)
             if value is None:
                 raise ValueError("until_time_quote needs a quoted date, time and supported zone")
             return "until_time_quote", value
         if self.until_date_quote:
-            value = quoted_through_day(self.until_date_quote, self.until_year)
-            if self.until_year is None and value is None:
-                value = quoted_utc_deadline(self.until_date_quote)
+            value = quoted_through_day(self.until_date_quote, None) or quoted_utc_deadline(self.until_date_quote)
             if value is None:
-                if self.until_year is not None:
-                    raise ValueError("until_year needs an inclusive through date with a month and day")
                 raise ValueError("until_date_quote needs one inclusive 'free through' date "
                                  "or an explicit UTC date without a time")
             return "until_date_quote", value
         return None
+
+    def _through_date(self, field: str, quote: str) -> tuple[str, date]:
+        value = quoted_through_day(quote, self.until_year)
+        if value is None:
+            raise ValueError("until_year needs an inclusive through date or month end")
+        return field, value
 
     @model_validator(mode="after")
     def _conditions_are_complete(self) -> FreeAccess:
@@ -1004,8 +1009,10 @@ class ProseModelAccess(FreeAccess):
                                        exclude_if=lambda value: value is None)
 
     def _quoted_deadline(self) -> tuple[str, datetime | date] | None:
-        inherited = super()._quoted_deadline()
         quote = self.deadline_quote
+        if self.until_year and not (self.until_date_quote or self.until_time_quote):
+            return self._through_date("deadline_quote" if quote else "quote", quote or self.quote)
+        inherited = super()._quoted_deadline()
         if quote and (value := quoted_time_deadline(quote)
                       or quoted_utc_deadline(quote, require_through=True)):
             if inherited and inherited[1] != value:
@@ -1015,8 +1022,15 @@ class ProseModelAccess(FreeAccess):
 
     @model_validator(mode="after")
     def _dated_offer_has_its_deadline_words(self):
+        if self.until_year and not self.until_date_quote and not self.deadline_quote:
+            self.deadline_quote = self.quote
         if bool(self.until) != bool(self.deadline_quote):
             raise ValueError("a prose promotion needs its until and deadline quote together")
+        # Older rows supplied the whole date alongside a yearless announcement.
+        if self.until and self.deadline_quote and self.until_year is None:
+            implied = quoted_through_day(self.deadline_quote, self.until.year)
+            if implied and implied != self.until:
+                raise ValueError("until does not match deadline_quote")
         if any('...' in text or '…' in text for text in (self.quote, self.deadline_quote or '')):
             raise ValueError("prose model conditions need complete source quotes")
         return self
@@ -1998,6 +2012,12 @@ def quoted_through_day(quote: str, year: int | None) -> date | None:
         return quoted_utc_deadline(f"{short[1]} {year:04d} UTC")
     if '…' in text or '...' in text or text.lower().count('free through ') != 1:
         return None
+    if year and (end := re.search(r"\bfree through the end of ([a-z]+)[.!]?$", text, re.I)):
+        first = announcement_date(f'{end[1]} 1 {year:04d}')
+        if first is None:
+            return None
+        last = first.replace(day=monthrange(year, first.month)[1])
+        return last if last != date.max else None
     match = re.search(r"\bfree through (?:(?P<weekday>[a-z]+), )?(?P<day>[a-z]+ \d{1,2})"
                       r"(?:, (?P<year>\d{4}))?(?:, after which [a-z ,'-]+)?[.!]?$", text, re.I)
     if match is None:
@@ -3328,6 +3348,8 @@ def _row_payload(e: Entry) -> dict:
             for name, access in block.get('model_access', {}).items():
                 access_conditions.append(access)
                 prose = e.model_access.get(name) if block is row else None
+                if prose and prose.until_year and not prose.until_date_quote and prose.deadline_quote == prose.quote:
+                    del access['deadline_quote']
                 if ('until_date_quote' in access or 'until_time_quote' in access
                         or (prose and prose._quoted_deadline())):
                     access.pop('until')
