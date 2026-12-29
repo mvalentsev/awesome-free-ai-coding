@@ -14682,3 +14682,84 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 83
+- id: wireseal
+  name: Wireseal
+  category: aggregator
+  url: https://wireseal.dev/
+  source_urls:
+  - &wireseal-source-1 https://wireseal.dev/pricing
+  - https://wireseal.dev/terms
+  - https://wireseal.dev/providers/kilo-gateway
+  - &wireseal-source-4 https://wireseal.dev/privacy
+  - https://wireseal.dev/guides/free-claude-code-api
+  - &wireseal-source-6 https://wireseal.dev/guides/free-codex-cli-api
+  - https://wireseal.dev/guides/free-opencode-api
+  - &wireseal-source-8 https://kilo.ai/terms
+  - &wireseal-source-9 https://kilo.ai/docs/gateway/usage-and-billing
+  - api.base_url/models
+  card_required: false
+  offering: Shared Kilo Gateway chat and tools
+  limits: Availability changes frequently. The pool is shared, so its capacity estimates
+    do not guarantee a personal allowance. Use only non-sensitive test code. Other
+    routes may require separate credentials.
+  quotas:
+  - unit: requests
+    scope: ip
+    label: Shared Kilo Gateway pool
+    source: *wireseal-source-9
+    quote: 'Anonymous callers: The limit applies per IP address.'
+    reviewed_on: '2026-12-29'
+  free_part: models
+  models: []
+  api:
+    base_url: https://api.wireseal.dev/v1
+    key_url: https://wireseal.dev/keys
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - nvidia/nemotron-3.5-super-vl:free
+    - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+    anthropic_base_url: https://api.wireseal.dev
+    codex:
+      source: *wireseal-source-6
+      quote: How to Run Codex CLI Free (OpenAI /v1/responses Gateway)
+    note: 'Sign in for a Wireseal key. These routes need no separate provider key.
+      Allow the non-ZDR pool and check /v1/models with your key before use. The :zdr
+      option excludes this pool. To restrict Chat Completions to Kilo Gateway, send
+      `"provider": {"only": ["kilo-gateway"]}`.'
+  data_use:
+    trains: 'yes'
+    quote: Non-ZDR / Trains (may archive or train on free traffic)
+    url: *wireseal-source-4
+  border:
+    left_out: [CU, IR, KP, SY]
+    'on': '2026-12-29'
+    source: *wireseal-source-8
+    quote: including Cuba, Iran, North Korea, Syria, or the Crimea, so-called Donetsk
+      People’s Republic, or so-called Luhansk People’s Republic regions of Ukraine
+    also_named: [UA, US, GE, RS, ZA]
+  probe:
+    type: page-keywords
+    endpoint: *wireseal-source-1
+    keywords:
+    - and zero credit card required.
+    - Inference runs on your own connected free-tier quotas or explicit zero-signup
+      pools.
+    free_marker: ''
+    require_zero_price: false
+    catalog: api.base_url/models
+    catalog_requirements:
+      live_available: true
+      capabilities.supports_tools: true
+      routes:
+        provider: kilo-gateway
+        requires_user_credential: false
+        credential_mode: zero-signup
+        live_available: true
+        privacy_policy: upstream-trains
+    machinery_keywords: []
+  first_seen: '2026-12-29'
+  last_verified: '2026-12-29'
+  probe_failures: 0
+  provisional: true
+  rank: 88

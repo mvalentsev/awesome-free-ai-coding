@@ -249,6 +249,20 @@ claude-moark() {
   claude "$@"
 }
 
+# ── Wireseal · get a key: https://wireseal.dev/keys
+#    callable ids: nvidia/nemotron-3.5-super-vl:free, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+claude-wireseal() {
+  if [ -z "${WIRESEAL_API_KEY:-}" ]; then
+    echo "claude-wireseal: set WIRESEAL_API_KEY first (configs/free-llm.env.example)" >&2
+    return 1
+  fi
+  ANTHROPIC_BASE_URL="https://api.wireseal.dev" \
+  ANTHROPIC_AUTH_TOKEN="$WIRESEAL_API_KEY" \
+  ANTHROPIC_API_KEY="" \
+  ANTHROPIC_MODEL="nvidia/nemotron-3.5-super-vl:free" \
+  claude "$@"
+}
+
 # ── hackrouter · get a key: https://hackrouter.ai/docs/quickstart
 #    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/hackrouter/
 #    callable ids: deepseek-v4.1-flash, deepseek-v4.1-flash-uncensored, glm-5.3-flash, kimi-k3.1-pro, glm-5.3-uncensored, qwen4-35b-uncensored, kimi-k3.1-pro-uncensored

@@ -203,7 +203,8 @@
       "AbliteratedAI",
       "Inferaft",
       "hackrouter",
-      "Heli"
+      "Heli",
+      "Wireseal"
     ],
     "sections": [
       {
@@ -24439,6 +24440,133 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/heli/"
+    },
+    {
+      "id": "wireseal",
+      "name": "Wireseal",
+      "category": "aggregator",
+      "url": "https://wireseal.dev/",
+      "source_urls": [
+        "https://wireseal.dev/pricing",
+        "https://wireseal.dev/terms",
+        "https://wireseal.dev/providers/kilo-gateway",
+        "https://wireseal.dev/privacy",
+        "https://wireseal.dev/guides/free-claude-code-api",
+        "https://wireseal.dev/guides/free-codex-cli-api",
+        "https://wireseal.dev/guides/free-opencode-api",
+        "https://kilo.ai/terms",
+        "https://kilo.ai/docs/gateway/usage-and-billing",
+        "https://api.wireseal.dev/v1/models"
+      ],
+      "card_required": false,
+      "offering": "Shared Kilo Gateway chat and tools",
+      "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nAvailability changes frequently. The pool is shared, so its capacity estimates do not guarantee a personal allowance. Use only non-sensitive test code. Other routes may require separate credentials.",
+      "quotas": [
+        {
+          "unit": "requests",
+          "scope": "ip",
+          "label": "Shared Kilo Gateway pool",
+          "source": "https://kilo.ai/docs/gateway/usage-and-billing",
+          "quote": "Anonymous callers: The limit applies per IP address.",
+          "reviewed_on": "2026-12-29",
+          "amount": null,
+          "period": null
+        }
+      ],
+      "free_part": "models",
+      "models": [],
+      "api": {
+        "base_url": "https://api.wireseal.dev/v1",
+        "key_url": "https://wireseal.dev/keys",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "nvidia/nemotron-3.5-super-vl:free",
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+        ],
+        "anthropic_base_url": "https://api.wireseal.dev",
+        "codex": {
+          "base_url": "https://api.wireseal.dev/v1",
+          "source": "https://wireseal.dev/guides/free-codex-cli-api",
+          "quote": "How to Run Codex CLI Free (OpenAI /v1/responses Gateway)"
+        },
+        "note": "Sign in for a Wireseal key. These routes need no separate provider key. Allow the non-ZDR pool and check /v1/models with your key before use. The :zdr option excludes this pool. To restrict Chat Completions to Kilo Gateway, send `\"provider\": {\"only\": [\"kilo-gateway\"]}`."
+      },
+      "data_use": {
+        "trains": "yes",
+        "quote": "Non-ZDR / Trains (may archive or train on free traffic)",
+        "url": "https://wireseal.dev/privacy"
+      },
+      "border": {
+        "left_out": [
+          "CU",
+          "IR",
+          "KP",
+          "SY"
+        ],
+        "on": "2026-12-29",
+        "source": "https://kilo.ai/terms",
+        "quote": "including Cuba, Iran, North Korea, Syria, or the Crimea, so-called Donetsk People’s Republic, or so-called Luhansk People’s Republic regions of Ukraine",
+        "read": "page",
+        "also_named": [
+          "UA",
+          "US",
+          "GE",
+          "RS",
+          "ZA"
+        ]
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://wireseal.dev/pricing",
+        "keywords": [
+          "and zero credit card required.",
+          "Inference runs on your own connected free-tier quotas or explicit zero-signup pools."
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "catalog": "https://api.wireseal.dev/v1/models",
+        "catalog_requirements": {
+          "live_available": true,
+          "capabilities.supports_tools": true,
+          "routes": {
+            "provider": "kilo-gateway",
+            "requires_user_credential": false,
+            "credential_mode": "zero-signup",
+            "live_available": true,
+            "privacy_policy": "upstream-trains"
+          }
+        },
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-29",
+      "last_verified": "2026-12-29",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 88,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "Wireseal",
+        "models": [],
+        "ids": [
+          "nvidia/nemotron-3.5-super-vl:free",
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+        ],
+        "what": "Shared Kilo Gateway chat and tools",
+        "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nAvailability changes frequently. The pool is shared, so its capacity estimates do not guarantee a personal allowance. Use only non-sensitive test code. Other routes may require separate credentials.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "aggregator"
+        },
+        "flags": [
+          "nocard",
+          "claude"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/wireseal/"
     }
   ],
   "countries": [
@@ -25487,6 +25615,7 @@
       "gonka-broker",
       "moark",
       "sarvam",
+      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",
@@ -25576,6 +25705,7 @@
       "gonka-broker",
       "moark",
       "sarvam",
+      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",
@@ -25640,6 +25770,7 @@
       "the-grid",
       "gonka-broker",
       "moark",
+      "wireseal",
       "hackrouter",
       "freeinference",
       "fireworks-ai",
@@ -25694,6 +25825,7 @@
       "gonka-broker",
       "moark",
       "sarvam",
+      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",

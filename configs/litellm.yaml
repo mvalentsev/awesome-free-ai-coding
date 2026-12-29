@@ -1455,6 +1455,18 @@ model_list:
     api_base: https://api.sarvam.ai/v1
     api_key: os.environ/SARVAM_API_KEY
     use_chat_completions_api: true
+- model_name: wireseal/nvidia/nemotron-3.5-super-vl:free
+  litellm_params:
+    model: openai/nvidia/nemotron-3.5-super-vl:free
+    api_base: https://api.wireseal.dev/v1
+    api_key: os.environ/WIRESEAL_API_KEY
+    use_chat_completions_api: true
+- model_name: wireseal/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+  litellm_params:
+    model: openai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+    api_base: https://api.wireseal.dev/v1
+    api_key: os.environ/WIRESEAL_API_KEY
+    use_chat_completions_api: true
 - model_name: zro/deepseek-v4.1-flash
   litellm_params:
     model: openai/deepseek-v4.1-flash
