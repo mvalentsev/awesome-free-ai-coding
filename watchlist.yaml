@@ -8,9 +8,9 @@
 # every run, and a reviewer re-derived the same "no" from scratch.
 #
 # A record here is a verdict on the OFFER, on a DATE. `checked_on` is what makes
-# it different from a quiet blocklist: after WATCH_RECHECK_DAYS (90) it stops
+# it different from a quiet blocklist: after WATCH_RECHECK_DAYS it stops
 # suppressing proposals and is reported as due for a re-check, so a tier that
-# opened in the meantime gets noticed within a quarter. `reopen_if` names the
+# opened in the meantime can be reconsidered. `reopen_if` names the
 # evidence that would change the answer, so the next look starts from the last
 # one instead of from zero.
 #
@@ -3848,6 +3848,18 @@ watched:
     reopen_if: >-
       Recheck for a working coding-compatible Free API and read its direct
       model and activation terms separately from hosting purchases.
+
+  - domains: [remyndai.com]
+    name: ReMynd
+    checked_on: '2026-12-29'
+    reason: >-
+      The free plan covers screen capture, search and questions about screen
+      history (https://remyndai.com/pricing/). The CLI and local MCP server
+      share that context with an agent you already use (https://remyndai.com/cli/).
+      They do not supply the agent's model usage.
+    reopen_if: >-
+      ReMynd offers a free inference API for coding clients or bundles model
+      usage in a coding agent that works on existing projects.
 
   - domains: [onemira.com]
     name: OneMira

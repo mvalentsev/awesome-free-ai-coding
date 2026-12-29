@@ -2442,6 +2442,25 @@ async def test_page_catalog_reports_new_matching_routes_without_verifying_a_miss
     assert catalog.call_count == 2
 
 
+@pytest.mark.parametrize("models", [[], [{"id": "paid", "cost": 1}], [{"id": "new", "cost": 0}]])
+@respx.mock
+async def test_discovery_without_a_configured_route_cannot_earn_verification(models):
+    entry = catalog_entry()
+    entry.free_part = FreePart.MODELS
+    entry.api.no_ids = "The shared pool is offline."
+    entry.probe = type(entry.probe).model_validate({
+        **entry.probe.model_dump(), "discover_catalog_matches": True, "catalog_requirements": {"cost": 0},
+    })
+    respx.get(entry.probe.endpoint).respond(200, text=PAGE_OK)
+    respx.get(entry.probe.catalog).respond(200, json={"data": models})
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, entry, attempts=1, backoff=0)
+    assert result.status is ProbeStatus.INCONCLUSIVE
+    assert result.detail
+    if models and models[0]["cost"] == 0:
+        assert for_a_human(result.detail).endswith("): new")
+
+
 @pytest.mark.parametrize('routes,expected', [
     (None, ProbeStatus.INCONCLUSIVE),
     ([], ProbeStatus.INCONCLUSIVE),

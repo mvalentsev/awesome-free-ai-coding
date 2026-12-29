@@ -14701,8 +14701,7 @@ entries:
   card_required: false
   offering: Shared Kilo Gateway chat and tools
   limits: Availability changes frequently. The pool is shared, so its capacity estimates
-    do not guarantee a personal allowance. Use only non-sensitive test code. Other
-    routes may require separate credentials.
+    do not guarantee a personal allowance. Use only non-sensitive test code.
   quotas:
   - unit: requests
     scope: ip
@@ -14717,16 +14716,19 @@ entries:
     key_url: https://wireseal.dev/keys
     auth: api-key
     openai_compatible: true
-    model_ids:
-    - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+    model_ids: []
+    no_ids: the shared Kilo Gateway pool has no active tool-capable route
     anthropic_base_url: https://api.wireseal.dev
     codex:
       source: *wireseal-source-6
       quote: How to Run Codex CLI Free (OpenAI /v1/responses Gateway)
-    note: 'Sign in for a Wireseal key. These routes need no separate provider key.
-      Allow the non-ZDR pool and check /v1/models with your key before use. The :zdr
-      option excludes this pool. To restrict Chat Completions to Kilo Gateway, send
-      `"provider": {"only": ["kilo-gateway"]}`.'
+    note: 'Sign in for a Wireseal key. Allow the non-ZDR pool and check `/v1/models?provider=kilo-gateway`
+      with your key. To restrict Chat Completions to Kilo Gateway, send `"provider":
+      {"only": ["kilo-gateway"]}`.'
+    notice:
+      since: '2026-12-29'
+      text: The shared Kilo Gateway routes are offline. A model marked live in the
+        general catalog may require a separate provider key.
   data_use:
     trains: 'yes'
     quote: Non-ZDR / Trains (may archive or train on free traffic)

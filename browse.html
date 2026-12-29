@@ -231,15 +231,12 @@ footer ul { margin: 6px 0 0; padding-left: 18px; }
   function keyless(e) { return !!(e.api && e.api.auth === "none"); }
   // A key the vendor prints for anyone is no account to open either.
   function publicKey(e) { return !!(e.api && e.api.public_key); }
-  function noAccount(e) { return e.no_account === true; }
   function openaiCompatible(e) { return !!(e.api && e.api.base_url && e.api.openai_compatible); }
-  function claudeRoute(e) { return !!(e.api && e.api.anthropic_base_url); }
   // The models a reader comes for, the set the front page's "Strong models,
   // free" names. Some weeks no free model reaches the frontier, so its chip
   // shows only while a live row carries a frontier family.
   function isFrontier(m) { return m.tier === "frontier"; }
   function isStrong(m) { return m.tier === "strong" || isFrontier(m); }
-  function hasStrong(e) { return families(e).some(isStrong); }
   function hasFrontier(e) { return families(e).some(isFrontier); }
   // A row reaches a country its allow-list names or its deny-list leaves out;
   // a row with no border recorded reaches anywhere.
@@ -518,22 +515,25 @@ footer ul { margin: 6px 0 0; padding-left: 18px; }
     return tr;
   }
 
-  function render() {
+  function browseQuery() {
     var query = FreeTierSearch.parse(els.q.value, searchConfig);
+    searchConfig.filters.forEach(function (filter) {
+      if (els[filter.id] && els[filter.id].checked) query.picked.filters[filter.id] = true;
+    });
+    return query;
+  }
+
+  function render() {
+    var query = browseQuery();
     var cat = query.picked.section || els.cat.value;
     var shown = entries.filter(function (e) {
       // One service, one line: a row folded into another named a service the
       // table already has. index.json keeps it, so an old id still resolves.
       if (e.duplicate_of) return false;
       if (e.archived && !els.archived.checked) return false;
-      if (cat && e.category !== cat) return false;
       if (els.client.value && !setupClient(e)) return false;
       if (!reaches(e, els.where.value)) return false;
-      if (els.nocard.checked && e.card_required) return false;
-      if (els.nokey.checked && !noAccount(e)) return false;
       if (els.openai.checked && !openaiCompatible(e)) return false;
-      if (els.claude.checked && !claudeRoute(e)) return false;
-      if (els.strong.checked && !hasStrong(e)) return false;
       if (els.frontier.checked && !hasFrontier(e)) return false;
       if (els.notrain.checked && !notTrained(e)) return false;
       if (!FreeTierSearch.wanted(e.search, cat, query.picked.filters)) return false;

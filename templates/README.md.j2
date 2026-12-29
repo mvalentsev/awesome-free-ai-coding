@@ -21,7 +21,7 @@
 > Verified dates cover the offer. A listed model can still fail in your client. Live probes check every row against the vendor's API or pricing page {{ schedule }}. Ended offers move to the [Archive](#-archive); verified dates link to the evidence.
 {% if new_rows %}
 
-🆕 **New this week:** {% for r in new_rows %}[{{ r.name }}]({{ r.page }}){{ dot if not loop.last }}{% endfor %}{{ '' }}
+🆕 **New this week:** {% for r in new_rows %}{{ r.name | page_link(r.page, references) }}{{ dot if not loop.last }}{% endfor %}{{ '' }}
 {% endif %}
 
 ## 🚀 Start here
@@ -29,7 +29,7 @@
 {% if starters %}
 **Free is not the same as weak.** Coding agents on a $0 plan, no card required:
 
-{% for s in starters %}- **[{{ s.name }}]({{ s.url }})** — {% for f in s.families %}`{{ f }}`{% if s.access_labels[f] %} ({{ s.access_labels[f] }}){% endif %}{% if not loop.last %}{{ dot }}{% endif %}{% endfor %}{% if s.more %}{{ dot }}[+{{ s.more }}&nbsp;more]({{ s.page }}){% endif %}<br><sub>{{ s.privacy }}</sub>{{ '' }}
+{% for s in starters %}- **[{{ s.name }}]({{ s.url }})** — {% for f in s.families %}`{{ f }}`{% if s.access_labels[f] %} ({{ s.access_labels[f] }}){% endif %}{% if not loop.last %}{{ dot }}{% endif %}{% endfor %}{% if s.more %}{{ dot }}{{ ("+" ~ s.more ~ "&nbsp;more") | page_link(s.page, references) }}{% endif %}<br><sub>{{ s.privacy }}</sub>{{ '' }}
 {% endfor %}
 
 {% endif %}
@@ -49,7 +49,7 @@
 
 {% endif %}
 {# The '' keeps the line's newline, which trim_blocks takes from a line that ends in a block tag. #}
-{% for m in readme_models %}- {% if m.family in model_link_definitions %}[`{{ m.family }}`][]{% elif m.page %}[`{{ m.family }}`]({{ m.page }}){% else %}`{{ m.family }}`{% endif %}{% if m.frontier %} <sub>frontier</sub>{% endif %} — {% for p in m.providers %}[{{ p.name }}]({{ p.url }}){{ p.card_flag }}{{ dot if not loop.last }}{% endfor %}{{ '' }}
+{% for m in readme_models %}- {{ ("`" ~ m.family ~ "`") | page_link(m.page, references) }}{% if m.frontier %} <sub>frontier</sub>{% endif %} — {% for p in m.providers %}[{{ p.name }}]({{ p.url }}){{ p.card_flag }}{{ dot if not loop.last }}{% endfor %}{{ '' }}
 {% endfor %}
 {% if chart %}
 
@@ -96,7 +96,7 @@
 {% if s.rows %}
 <sub>**{{ s.count }}** live{{ dot }}{% if s.all_no_card %}not one of them asks for a card{% else %}**{{ s.no_card }}** of them ask for no card{% endif %}{{ dot }}sorted by how much work you can get done for free</sub>
 
-{% for r in s.rows %}- **[{{ r.name }}]({{ r.url }})**{{ r.card_flag }}{{ r.data_flag }}{{ r.new_flag }} — {{ r.offering }}<br><sub>[verified {{ r.verified }}]({{ r.page }}){% if r.key_url %}{{ dot }}[🔑 key]({{ r.key_url }}){% endif %}{% if r.models %}{{ dot }}{{ r.models }}{% endif %}</sub>
+{% for r in s.rows %}- **[{{ r.name }}]({{ r.url }})**{{ r.card_flag }}{{ r.data_flag }}{{ r.new_flag }} — {{ r.offering }}<br><sub>{{ ("verified " ~ r.verified) | page_link(r.page, references) }}{% if r.key_url %}{{ dot }}[🔑 key]({{ r.key_url }}){% endif %}{% if r.models %}{{ dot }}{{ r.models }}{% endif %}</sub>
 {% endfor %}{% else %}
 _Nothing verified right now._
 {% endif %}
@@ -198,9 +198,9 @@ Know a legal free offer that's missing? **[Suggest a service](../../issues/new?t
 <sub>MIT{{ dot }}<a href="#top">back to top ↑</a></sub>
 
 </div>
-{% if model_link_definitions %}
+{% if references %}
 
-{% for family, url in model_link_definitions.items() %}
-[`{{ family }}`]: {{ url }}
+{% for url, label in references.items() %}
+[{{ label }}]: {{ url }}
 {% endfor %}
 {% endif %}

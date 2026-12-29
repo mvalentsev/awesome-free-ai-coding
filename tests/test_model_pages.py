@@ -14,6 +14,7 @@ import re
 
 import pytest
 import yaml
+from markdown_it import MarkdownIt
 
 from freetier_radar.history import Event
 from freetier_radar.models import ARCHIVE_AFTER_DAYS, load_registry, save_registry
@@ -331,10 +332,14 @@ def test_the_pages_that_name_a_model_link_its_page(tmp_path):
     reg = tmp_path / "registry.yaml"
     save_registry(reg, entries)
     readme = render_readme(reg, TEMPLATES, tmp_path / "README.md", today=TODAY)
-    assert f"\n- [`glm-5.3`]({PAGES_URL}/models/glm-5.3/) — [A](https://x.ai)\n" in readme
+    url = model_page_url("glm-5.3")
+    assert readme.count(url) == 1
+    rendered = MarkdownIt("commonmark").render(readme)
+    link = f'<a href="{url}"><code>glm-5.3</code></a>'
+    assert f'{link} — <a href="https://x.ai">A</a>' in rendered
     assert f"({PAGES_URL}/models/)" in readme
     # the row's own line in the list, where a reader meets the model by name
-    assert f"\u00a0· [`glm-5.3`]({PAGES_URL}/models/glm-5.3/)\u00a0· `solo`</sub>" in readme
+    assert f"\u00a0· {link}\u00a0· <code>solo</code></sub>" in rendered
     html = render_site(reg, TEMPLATES, tmp_path / SITE_PAGE, today=TODAY)
     assert f'<a class="chip" href="{PAGES_URL}/models/glm-5.3/">glm-5.3</a>' in html
     assert f'<a href="{PAGES_URL}/models/glm-5.3/"><code>glm-5.3</code></a>' in html
@@ -348,8 +353,6 @@ def test_the_pages_that_name_a_model_link_its_page(tmp_path):
 
 
 def test_readme_reuses_one_destination_for_a_model_linked_from_multiple_rows(tmp_path):
-    from markdown_it import MarkdownIt
-
     family = {"family": "kimi-k3"}
     entries = [make(id="a", name="A", models=[family, {"family": "solo"}]),
                make(id="b", name="B", models=[family])]

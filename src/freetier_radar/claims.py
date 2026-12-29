@@ -1012,9 +1012,9 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           lambda root: tuple(field for field in ('table', 'value', 'plan_price')
                              if field in SessionEligibility.model_fields),
           "models.SessionEligibility and scoped HTTP/paid-plan regressions in tests/test_eligibility.py"),
-    Claim("browse.html", r'function noAccount\(e\) \{ return e\.(no_account) === true; \}',
-          lambda root: ('no_account',),
-          "render.build_index publishes render.needs_no_account; actual browser parity in tests/test_evidence_contracts.py"),
+    Claim("browse.html", r'FreeTierSearch\.wanted\(e\.(search), cat, query\.picked\.filters\)',
+          lambda root: ('search',),
+          "render.build_index publishes the shared search flags tested in tests/test_evidence_contracts.py"),
     Claim("browse.html", r'dataUseWords = data\.(data_use_words);',
           lambda root: ('data_use_words',),
           "render.build_index publishes DATA_USE_WORDS; reviewed-copy propagation in tests/test_browse.py"),

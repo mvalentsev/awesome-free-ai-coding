@@ -450,6 +450,15 @@ def border_words(e: Entry) -> str:
     return " ".join(said)
 
 
+def _page_link(label: str, url: str, references: Mapping[str, str] | None = None) -> str:
+    """Keep the label independent of how often the destination is used."""
+    if not url:
+        return label
+    if references and (ref := references.get(url)):
+        return f"[{label}][{'' if ref == label else ref}]"
+    return f"[{label}]({url})"
+
+
 def _row_models(e: Entry, pages: set[str], preview: tuple[list[str], int], *,
                 references: Mapping[str, str] | None = None) -> str:
     """A row's models as a Markdown line names them — the README's list and the
@@ -457,8 +466,10 @@ def _row_models(e: Entry, pages: set[str], preview: tuple[list[str], int], *,
     where it has one (what a reader who stops on a model name came for), then
     a count linking the row's page for the rest."""
     shown, more = preview
-    return DOT.join(([_entry_family_links(e, shown, pages, DOT, references=references)] if shown else [])
-                      + ([f"[+{more}\u00a0more]({provider_page_url(e.id)})"] if more else []))
+    links = [_entry_family_links(e, shown, pages, DOT, references=references)] if shown else []
+    if more:
+        links.append(_page_link(f"+{more}\u00a0more", provider_page_url(e.id), references))
+    return DOT.join(links)
 
 
 def _row(e: Entry, models: str) -> dict[str, str]:
@@ -551,7 +562,7 @@ def _entry_family_links(e: Entry, families: list[str], pages: set[str], sep: str
                         sortable: bool = False, *, references: Mapping[str, str] | None = None) -> str:
     links = []
     for family in families:
-        link = f"[`{family}`][]" if references and family in references else _family_links([family], pages)
+        link = _page_link(f"`{family}`", model_page_url(family) if family in pages else "", references)
         links.append(link + _access_flag(e, family))
     if sortable:
         links = [f'<span data-model-family="{family}">{text}</span>' for family, text in zip(families, links)]
@@ -740,7 +751,7 @@ def _new_rows(active: list[Entry], history: list[Event], today: date) -> list[di
         name = re.sub(r"\s*\([^()]*\)$", "", live[ev.id].name)
         if len(name) <= 24:
             name = name.replace(" ", "\u00a0")
-        seen.setdefault(ev.id, {"name": name, "page": provider_page_url(ev.id)})
+        seen.setdefault(ev.id, {"id": ev.id, "name": name, "page": provider_page_url(ev.id)})
     return list(seen.values())
 
 
@@ -862,7 +873,7 @@ _TIER_FIRST = {tier: position for position, tier in enumerate(_TIER_ORDER)}
 
 def _starter(e: Entry, scores: dict | None = None) -> dict:
     families = [m.family for m in _ordered_models(e, scores) if not restricted_access(e, m.family)]
-    return {"name": e.name, "url": e.url, "families": families[:README_STARTER_MODELS],
+    return {"id": e.id, "name": e.name, "url": e.url, "families": families[:README_STARTER_MODELS],
             "privacy": _data_use(e),
             "access_labels": {f: _access_description(e, f) for f in families[:README_STARTER_MODELS]},
             "more": max(0, len(families) - README_STARTER_MODELS),
@@ -1238,6 +1249,28 @@ def _card_counts(rows: list[Entry]) -> dict:
             "all_no_card": bool(rows) and no_card == len(rows)}
 
 
+def _readme_references(families: Counter[str], providers: Counter[str]) -> dict[str, str]:
+    """Use a definition only when it costs less than repeating the URL.
+
+    GFM full references let dates and overflow links share a destination.
+    Model references collapse to the visible code label (including backticks).
+    https://github.github.com/gfm/#reference-link, checked 2026-12-29.
+    """
+    references = {}
+
+    def add(url: str, label: str, count: int, *, collapsed: bool = False) -> None:
+        saved = count * (len(url.encode()) - (0 if collapsed else len(label.encode())))
+        if saved > len(f"[{label}]: {url}\n".encode()):
+            references[url] = label
+
+    for family, count in sorted(families.items()):
+        add(model_page_url(family), f"`{family}`", count, collapsed=True)
+    for key, count in sorted(providers.items()):
+        if re.fullmatch(r"[a-z0-9-]+", key):
+            add(provider_page_url(key), f"p:{key}", count)
+    return references
+
+
 def build_context(entries: list[Entry], today: date,
                   watchlist: list[Watched] | None = None,
                   history: list[Event] | None = None,
@@ -1247,17 +1280,26 @@ def build_context(entries: list[Entry], today: date,
     active = [e for e in entries if not is_archived(e, today)]
     pages = model_pages(entries, history or [], today) if pages is None else pages
     previews = {e.id: _readme_families(e, scores) for e in active}
-    linked = Counter(f for shown, _ in previews.values() for f in shown if f in pages)
-    # A collapsed GFM reference reuses the visible label, including its code
-    # marks (https://github.github.com/gfm/#collapsed-reference-link, checked 2026-12-02).
-    references = {}
-    for family, count in sorted(linked.items()):
-        if count < 2:
-            continue
-        url = model_page_url(family)
-        savings = count * (len(f"({url})") - len("[]"))
-        if savings > len(f"[`{family}`]: {url}\n"):
-            references[family] = url
+    shared = _shared_facts(entries, today, watchlist, pages, scores)
+    hero = _hero(active, shared)
+    # Reuse the full model index grouping: eligibility and provider conditions
+    # do not depend on whether a measurement earns a Strong label.
+    candidates = [{**model, "frontier": model["tier"] == "frontier"}
+                  for model in shared["model_index"]]
+    measured = [model for model in candidates
+                if model["score"] is not None
+                or model["tier"] in ("strong", "frontier")]
+    comparison = _in_chart_order(measured or candidates, scores)[:README_COMPARISON]
+    chart = _chart(comparison, scores)
+    new_rows = _new_rows(active, history or [], today)
+    families = Counter(f for shown, _ in previews.values() for f in shown if f in pages)
+    families.update(m["family"] for m in comparison if m["page"])
+    # Every active row links its date. Its overflow, starter and new listing
+    # can use that same page with different link text.
+    providers = Counter({key: 1 + bool(more) for key, (_, more) in previews.items()})
+    providers.update(r["id"] for r in new_rows)
+    providers.update(r["id"] for r in shared["starters"] if r["more"])
+    references = _readme_references(families, providers)
     sections = []
     for cat, title in CATEGORY_TITLES.items():
         rows = _ordered(active, cat)
@@ -1276,17 +1318,6 @@ def build_context(entries: list[Entry], today: date,
          "note": _connection_note(e)}
         for e in _connectable(entries, today)
     ]
-    shared = _shared_facts(entries, today, watchlist, pages, scores)
-    hero = _hero(active, shared)
-    # Reuse the full model index grouping: eligibility and provider conditions
-    # do not depend on whether a measurement earns a Strong label.
-    candidates = [{**model, "frontier": model["tier"] == "frontier"}
-                  for model in shared["model_index"]]
-    measured = [model for model in candidates
-                if model["score"] is not None
-                or model["tier"] in ("strong", "frontier")]
-    comparison = _in_chart_order(measured or candidates, scores)[:README_COMPARISON]
-    chart = _chart(comparison, scores)
     return {**shared,
             "dot": DOT,
             "hero": hero,
@@ -1301,8 +1332,8 @@ def build_context(entries: list[Entry], today: date,
             "comparison_has_card": any("💳" in provider["card_flag"]
                                        for model in comparison for provider in model["providers"]),
             "sections": sections,
-            "model_link_definitions": references,
-            "new_rows": _new_rows(active, history or [], today),
+            "references": references,
+            "new_rows": new_rows,
             "archived": _archived_rows(entries, today),
             "connections": connections,
             # The answer to "why isn't X here?", read from the file the scout
@@ -1484,7 +1515,7 @@ def _search_record(e: Entry, reason: str = "") -> dict:
         "section": {"id": e.category.value},
         "flags": [flag for flag, on in (
             ("nocard", not e.card_required), ("nokey", needs_no_account(e)),
-            ("claude", bool(e.api and e.api.anthropic_base_url)),
+            ("claude", bool(e.api and e.api.anthropic_base_url and not e.api.notice)),
             ("strong", any(m.superseded_by is None and m.tier in (Tier.FRONTIER, Tier.STRONG)
                            for m in e.models))) if on],
     }
@@ -1520,7 +1551,7 @@ def _site_row(e: Entry, scores: dict | None = None) -> dict:
         "trains": e.data_use.trains if _trains(e) else "",
         "no_key": bool(api and api.base_url and api.key_kind == "none"),
         "public_key": bool(api and api.base_url and api.key_kind == "public"),
-        "claude_code": bool(api and api.anthropic_base_url),
+        "claude_code": "claude" in search["flags"],
         "codex": codex_ready(e),
         "frontier": any(m.tier is Tier.FRONTIER for m in families),
         # The same answers as the words the page's search filters on, one per
@@ -2437,15 +2468,6 @@ def _last_modified(e: Entry, events: list[Event]) -> date:
                                           for ev in events if ev.id == e.id)])
 
 
-def _family_links(families: list[str], pages: set[str], sep: str = ", ") -> str:
-    """Families as the Markdown pages print them, each linking its own page
-    where it has one — the row's page is a way in to the model's, as the
-    model's is to the row's. The README's row line and the provider pages both
-    print them this way."""
-    return sep.join(f"[`{f}`]({model_page_url(f)})" if f in pages else f"`{f}`"
-                    for f in families)
-
-
 # Each ask as a line of Connect on the row's page and on every model page.
 _ASK_PAGE = {"user-agent": ("- User-Agent: your client's own name and version, such as "
                             "`my-coding-agent/1.0` — not an SDK's or an HTTP library's, which the "
@@ -2740,18 +2762,21 @@ def build_provider_page(e: Entry, events: list[Event], today: date, blocked: boo
         else:
             flags.append(f"provisional — added on {e.first_seen.isoformat()}, a regular row from "
                          f"the first probe it passes on or after {promote.isoformat()}")
+    notice = e.api.notice if e.api and not archived else None
     if archived:
         flags.append(f"**archived** — {archive_reason(e, today)}")
     else:
-        live = f"**live** — last verified by a probe on {verified}"
+        status = f"last verified by a probe on {verified}"
+        if not notice:
+            status = f"**live** — {status}"
         if e.probe_failures:
             # The misses since the last pass are what a reader cannot infer
             # from the date, and the countdown to the Archive.
             n = e.probe_failures
             misses = ("the probe since has not found that evidence" if n == 1
                       else f"the {n} probes since have not found that evidence")
-            live += f"; {misses}, and {ARCHIVE_AFTER_FAILURES} misses in a row archive the row"
-        flags.append(live)
+            status += f"; {misses}, and {ARCHIVE_AFTER_FAILURES} misses in a row archive the row"
+        flags.append(status)
     site = f"`{domain_of(e.url)}`" if blocked else f"[{domain_of(e.url)}]({e.url})"
     out.append(DOT.join(flags + [site, f"[back to the whole list]({PAGES_URL}/)"]))
     # The name this service was also carried under, for the reader who arrives
@@ -2763,11 +2788,11 @@ def build_provider_page(e: Entry, events: list[Event], today: date, blocked: boo
         which = "that row was" if len(folds) == 1 else "those rows were"
         out += ["", f"Also carried as {names}, until {which} folded into this one — "
                     f"one project, one row."]
-    if e.api and e.api.notice and not archived:
+    if notice:
         # Above the offer, not under Connect: a reader who arrives from a search
         # about this vendor should not have to scroll to find out the lane the
         # list publishes does not work right now.
-        out += ["", _notice_quote(e.api.notice)]
+        out += ["", _notice_quote(notice)]
     out += ["", "## What it offered" if archived else "## What you get", "", e.offering, ""]
     fams = live_families(e) if archived else [m.family for m in _ordered_models(e, scores)]
     sortable = not archived and len(fams) >= MODEL_SORT["minimum"]
@@ -3237,6 +3262,7 @@ def _markdown_env(template_dir: Path) -> Environment:
     """The environment of the pages GitHub renders: no autoescaping, because
     every cell is Markdown the template composes from the registry."""
     env = _env(template_dir, autoescape=False)
+    env.filters["page_link"] = _page_link
     # The quickstart's caveat is the lane's own api note, which can run to a
     # paragraph under the curl. The site prints it whole; the README folds it
     # like the connection notes, and the context keeps the sentence whole so the

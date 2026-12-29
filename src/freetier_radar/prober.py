@@ -77,7 +77,8 @@ def _catalog_note_status(entry: Entry, available: bool) -> ProbeStatus:
                           or entry.probe.catalog or entry.probe.authenticated_models
                           or entry.probe.lists_exact_ids)
             and entry.free_part is FreePart.MODELS and entry.api
-            and entry.api.key_kind == 'own' and entry.api.model_ids):
+            and entry.api.key_kind == 'own'
+            and (entry.api.model_ids or entry.probe.discover_catalog_matches)):
         return ProbeStatus.INCONCLUSIVE
     return ProbeStatus.STALE_IDS
 
@@ -235,9 +236,9 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
             ids = api_ids or _catalog_ids(catalog, entry)
             if free_ids is not None:
                 free_ids = free_ids & ids.backed_ids
-            if ids.detail:
+            if ids.detail or (entry.probe.discover_catalog_matches and not ids.backed_ids):
                 status = _catalog_note_status(entry, bool(ids.backed_ids))
-                moved.append(ids.detail)
+                moved.append(ids.detail or "no configured ID matches the catalog access requirements")
             elif gap := codex_endpoint_gap(catalog, entry):
                 moved.append(gap)
         if (free_ids is not None and entry.api and entry.api.model_ids

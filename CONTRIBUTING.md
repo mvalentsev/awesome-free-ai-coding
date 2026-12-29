@@ -529,6 +529,9 @@ Leave it off for capability checks alone. Tool support does not establish free a
 A new match cannot verify a missing configured ID. Check the exact route, prices,
 terms and model purpose before listing it. Record reviewed exclusions such as
 moderation classifiers in `api.ignored_ids` with the reason in the commit message.
+If the last route in a shared pool goes offline, explain the gap in `api.no_ids`
+and set `api.notice` to suspend client setups. Keep discovery enabled. An
+own-key pool needs a matching configured ID to earn verification again.
 
 **A page that moves with every release is read through the index that names
 it.** Set `probe.endpoint` to the index, `probe.follow.field` to the dotted path
@@ -1453,7 +1456,9 @@ with callable ids; list labels use the same access metadata in shorter form.
 Shared limits appear under Provider-wide limits on model pages. The README
 prints `offering`, models and the date; quotas stay on the row page and site.
 `freetier-check` caps `README.md` at 80,000 UTF-8 bytes; the site carries the full
-offer reference.
+offer reference. The README writer shares repeated model and provider page
+destinations through Markdown reference links when that saves bytes. Check the
+rendered targets of dates, model names and overflow links when changing a preview.
 
 **A row of free models leaves them to its Models line.** For `free_part: models`,
 `freetier-check` rejects an `offering` that names a live model family or one of

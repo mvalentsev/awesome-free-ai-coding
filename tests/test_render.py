@@ -1009,7 +1009,7 @@ def test_the_strong_models_on_the_readme_are_capped_and_the_rest_linked(tmp_path
     text = render_readme(reg, Path("templates"), tmp_path / "README.md", today=TODAY)
     start = text.split("## 🚀 Start here")[1].split("## 📋 The list")[0]
     shown = [line for line in start.splitlines() if line.startswith("- [`")]
-    assert shown == [f"- [`glm-5.3`]({PAGES_URL}/models/glm-5.3/) — [A](https://x.ai)"]
+    assert len(shown) == 1 and shown[0].startswith("- [`glm-5.3`]")
     assert f"[All 2 free model families]({PAGES_URL}/#model-index)" in start
 
 
@@ -2138,6 +2138,8 @@ def _noticed(**api) -> Entry:
 def test_broken_routes_stay_out_of_setup_and_pools():
     from freetier_radar.render import build_litellm_config, build_opencode_config, _site_client_configs
     row = _noticed(anthropic_base_url="https://zen.example")
+
+    assert "claude" not in build_index([row], TODAY)["entries"][0]["search"]["flags"]
     assert not build_context([row], TODAY)["quickstart"]
     assert not build_litellm_config([row], TODAY)["model_list"]
     assert not build_opencode_config([row], TODAY)["provider"]
@@ -2158,6 +2160,8 @@ def test_a_notice_reaches_every_place_that_tells_a_reader_how_to_connect(tmp_pat
 
     page = build_provider_page(row, [], TODAY)
     body = page.split("{% raw %}")[1].split("## What you get")[0]
+    assert "**live**" not in body
+    assert f"last verified by a probe on {row.last_verified}" in body
     assert ("> ⚠️ **Does not work as published since [2026-07-18]"
             "(https://github.com/zen/zen/issues/1).** The vendor refuses every client but its own."
             ) in body

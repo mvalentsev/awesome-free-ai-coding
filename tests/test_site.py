@@ -12,10 +12,11 @@ from datetime import date
 from pathlib import Path
 
 import pytest
+from markdown_it import MarkdownIt
 
 from freetier_radar.models import Category, save_registry
 from freetier_radar.render import (
-    SITE_NAV_LABELS, SITE_PAGE, build_site_context, render_readme, render_site,
+    SITE_NAV_LABELS, SITE_PAGE, build_site_context, provider_page_url, render_readme, render_site,
 )
 from test_render import TODAY, make
 
@@ -363,7 +364,12 @@ def test_a_readme_row_previews_families_and_links_the_rest(tmp_path):
     pages = _render_everything([make(id="gw", category="aggregator", models=TEN)], tmp_path)
     row = _readme_row(pages["README.md"])
     assert f"`m-{README_MODELS}`" in row and f"`m-{README_MODELS + 1}`" not in row
-    assert f"[+{len(TEN) - README_MODELS}\u00a0more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/gw/)" in row
+    readme = pages["README.md"]
+    detail = provider_page_url("gw")
+    assert readme.count(detail) == 1
+    html = MarkdownIt("commonmark").render(readme)
+    assert f'<a href="{detail}">verified {TODAY}</a>' in html
+    assert f'<a href="{detail}">+{len(TEN) - README_MODELS}\u00a0more</a>' in html
     reference = pages["README.md"].split("## 📋 The list")[1]
     assert "`m-10`" not in reference
     assert ">m-10<" in pages[SITE_PAGE]
@@ -374,7 +380,7 @@ def test_families_within_the_preview_are_all_on_the_readme_row(tmp_path):
     from freetier_radar.render import README_MODELS
     pages = _render_everything([make(id="gw", category="aggregator", models=TEN[:README_MODELS])], tmp_path)
     row = _readme_row(pages["README.md"])
-    assert f"`m-{README_MODELS}`" in row and "more](" not in row
+    assert f"`m-{README_MODELS}`" in row and "more]" not in row
 
 
 def test_an_agent_in_the_start_block_names_the_same_families_on_both_pages(tmp_path):
@@ -386,8 +392,12 @@ def test_an_agent_in_the_start_block_names_the_same_families_on_both_pages(tmp_p
     pages = _render_everything([make(id="ag", category="agent-cli", models=TEN)], tmp_path)
     start = pages["README.md"].split("## 🚀 Start here")[1].split("**Free models, compared.**")[0]
     assert f"`{last}`" in start and f"`{first_left}`" not in start
-    readme_more = more.replace(" ", "&nbsp;")
-    assert f"[{readme_more}](https://mvalentsev.github.io/awesome-free-ai-coding/providers/ag/)" in start
+    readme = pages["README.md"]
+    detail = provider_page_url("ag")
+    assert readme.count(detail) == 1
+    html = MarkdownIt("commonmark").render(readme).split("Free models, compared.")[0]
+    readme_more = more.replace(" ", "\u00a0")
+    assert f'<a href="{detail}">{readme_more}</a>' in html
     card = pages[SITE_PAGE].split("Agent · no card")[1].split('<p class="sub" style=')[0]
     assert "Training policy not established." in card
     assert f">{last}<" in card and f">{first_left}<" not in card
