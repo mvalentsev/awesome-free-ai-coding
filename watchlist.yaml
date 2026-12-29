@@ -931,22 +931,14 @@ watched:
 
   - domains: [crof.ai, nahcrof.com]
     name: CrofAI
-    checked_on: '2026-09-02'
+    checked_on: '2026-12-29'
     reason: >-
-      A free account is not a free tier. crof.ai/home sells the on-ramp — "Get
-      an API key — free account, no credit card required" — and crof.ai/pricing
-      states the offer in one line: "Pay for what you use. Per-token pricing
-      across every model we serve. No subscriptions, no minimums — only the
-      tokens you actually burn." The catalog behind it, ai.nahcrof.com/v1/models,
-      is public and prices all 23 models; not one is at zero (the cheapest row
-      read on 2026-08-30 was $0.35 in / $0.80 out per 1M). Reached from
-      OmniRoute's provider table, where it is filed under paid.
-      Re-read 2026-09-02: still 23 rows and none at zero, the cheapest still
-      $0.35 in / $0.80 out per 1M, and the only "free" on the pricing page is
-      a JavaScript comment about the billing portal.
+      The former pricing page redirects to the shutdown notice at
+      https://www.nahcrof.com/. The model catalog at
+      https://ai.nahcrof.com/v1/models returns 404.
     reopen_if: >-
-      A model priced at 0 appears in ai.nahcrof.com/v1/models, or the pricing
-      page starts naming a recurring free allowance.
+      The operator restores the API and documents a free allowance or a
+      zero-priced coding model.
 
   - domains: [bluesminds.com]
     name: BluesMinds
@@ -1074,20 +1066,18 @@ watched:
       NavyAI serves a pricing or docs page to an ordinary HTTP client, and that
       page states what the free plan grants and which models it covers.
 
-  - domains: [cto.new]
-    name: cto.new
-    checked_on: '2026-09-16'
+  - domains: [co.new, cto.new]
+    name: co.new (formerly cto.new)
+    checked_on: '2026-12-29'
     reason: >-
-      cto.new has a coding surface now: its changelog reads "Launched the first
-      version of the CTO CLI" (June 5th 2026), and the free tier stands in the
-      fair-use doc: "Use cto completely free. Access to the best value models
-      with generous usage limits that reset every day". No page read says
-      whether the CLI runs on that free tier, and cto.new itself answers
-      ordinary clients with a Vercel Security Checkpoint, so docs.cto.new is the
-      readable surface. It is Engine Labs' product (every docs asset is served
-      from mintcdn.com/enginelabs/).
+      The old site and documentation redirect to co.new. The Free plan at
+      https://co.new/pricing includes a business builder and integrations.
+      The GitHub guide at https://docs.co.new/integrations/API.md explains
+      how to share repositories. Neither page confirms free access to the
+      former coding CLI or a model API for external coding agents.
     reopen_if: >-
-      A cto.new page says the CLI works on the free tier.
+      The operator documents a coding agent or a model API included in the
+      Free plan.
 
   - domains: [gitlab.com]
     name: GitLab Duo Agent Platform
