@@ -2417,6 +2417,31 @@ async def test_page_catalog_requires_exact_access_metadata(models, configured, e
     assert entry.probe_failures == 0
 
 
+@respx.mock
+async def test_page_catalog_reports_new_matching_routes_without_verifying_a_missing_id():
+    entry = catalog_entry('listed')
+    entry.free_part = FreePart.MODELS
+    entry.probe = type(entry.probe).model_validate({
+        **entry.probe.model_dump(), 'discover_catalog_matches': True,
+        'catalog_requirements': {'tools.enabled': True, 'routes': {'pool': 'free', 'live': True}},
+    })
+    entry.api.ignored_ids = ['reviewed']
+    live = {'tools': {'enabled': True}, 'routes': [{'pool': 'free', 'live': True}]}
+    split = {'routes': [{'pool': 'free', 'live': False}, {'pool': 'paid', 'live': True}]}
+    items = [dict(live, id=mid) for mid in ('new', 'reviewed', 'conflict')]
+    items.extend([dict(split, id='conflict'), dict(live, id='down', available=False),
+                  dict(live, id='wrong-tools', tools={'enabled': 1}), dict(live, id='split', **split)])
+    respx.get(entry.probe.endpoint).respond(200, text=PAGE_OK)
+    catalog = respx.get(entry.probe.catalog)
+    async with httpx.AsyncClient() as client:
+        for listed, expected in [(split, ProbeStatus.INCONCLUSIVE), (live, ProbeStatus.STALE_IDS)]:
+            catalog.respond(200, json={'data': [{'id': 'listed', **live, **listed}, *items]})
+            result = await probe_entry(client, entry, attempts=1, backoff=0)
+            assert result.status is expected
+            assert for_a_human(result.detail).endswith('): new')
+    assert catalog.call_count == 2
+
+
 @pytest.mark.parametrize('routes,expected', [
     (None, ProbeStatus.INCONCLUSIVE),
     ([], ProbeStatus.INCONCLUSIVE),

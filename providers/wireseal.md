@@ -41,7 +41,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 - Key: `WIRESEAL_API_KEY` — get one at <https://wireseal.dev/keys>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://api.wireseal.dev`
 - Codex CLI: [`configs/codex/wireseal.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/wireseal.config.toml) — copy it to `~/.codex/`, then `codex -p wireseal`; set up on the lane by the vendor's own page, <https://wireseal.dev/guides/free-codex-cli-api>: "How to Run Codex CLI Free (OpenAI /v1/responses Gateway)"
-- Callable ids: `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, `nvidia/nemotron-3.5-super-vl:free`
+- Callable ids: `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`
 - Note: Sign in for a Wireseal key. These routes need no separate provider key. Allow the non-ZDR pool and check /v1/models with your key before use. The :zdr option excludes this pool. To restrict Chat Completions to Kilo Gateway, send `"provider": {"only": ["kilo-gateway"]}`.
 
 Try it from your terminal with your key in `WIRESEAL_API_KEY` — it goes from your machine to the vendor and nowhere else:
@@ -50,7 +50,7 @@ Try it from your terminal with your key in `WIRESEAL_API_KEY` — it goes from y
 curl -s https://api.wireseal.dev/v1/chat/completions \
   -H "Authorization: Bearer $WIRESEAL_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model":"nvidia/nemotron-3.5-super-vl:free","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+  -d '{"model":"nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
 ```
 
 ## Evidence

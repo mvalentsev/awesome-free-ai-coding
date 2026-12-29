@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Opper free tier: limits, free models, verified 2026-12-28'
-description: 'Model gateway with free API access before adding a card. Free models: gemma-4-31b. Google Cloud hosts the Gemma routes in the US. Both Google Cloud and Poolside retain content for abuse monitoring. Check the provider''s data policy before sending code.'
+description: 'Model gateway with free API access before adding a card. Free models: gemma-4-31b. Google Cloud hosts both Gemma routes in the US and retains content for abuse monitoring. Check the route’s data policy before sending code.'
 permalink: /providers/opper/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-29
 crumb: Opper
 ---
 
@@ -25,7 +25,7 @@ Model gateway with free API access before adding a card
 
 Free API access: Usage allowance: amount not published (period not published); scope not published
 
-Google Cloud hosts the Gemma routes in the US. Both Google Cloud and Poolside retain content for abuse monitoring. Check the provider's data policy before sending code.
+Google Cloud hosts both Gemma routes in the US and retains content for abuse monitoring. Check the route’s data policy before sending code.
 
 ## Where it is offered
 
@@ -41,7 +41,7 @@ Training policy not established. In the vendor's words: “Opper does not use yo
 - Key: `OPPER_API_KEY` — get one at <https://platform.opper.ai/settings/api-keys>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://api.opper.ai/v3/compat`
 - Codex CLI: [`configs/codex/opper.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/opper.config.toml) — copy it to `~/.codex/`, then `codex -p opper`; set up on the lane by the vendor's own page, <https://docs.opper.ai/integrations/coding-agents/codex>: "Run OpenAI's Codex CLI on any model in the Opper catalog"
-- Callable ids: `gemini/gemma-4-31b`, `gemini/gemma-4-26b-moe`, `poolside/laguna-s-2.1`
+- Callable ids: `gemini/gemma-4-31b`, `gemini/gemma-4-26b-moe`
 - Note: Use these exact IDs and confirm the free route in your account before sending requests. Other providers can charge for the same model. For Claude Code, use the Anthropic base without /v1/messages.
 
 Try it from your terminal with your key in `OPPER_API_KEY` — it goes from your machine to the vendor and nowhere else:
@@ -63,7 +63,6 @@ curl -s https://api.opper.ai/v3/compat/chat/completions \
 - Source: <https://opper.ai/models>
 - Source: <https://opper.ai/google/gemma-4-31b-it.md>
 - Source: <https://opper.ai/google/gemma-4-26b-a4b-it.md>
-- Source: <https://opper.ai/poolside/laguna-s-2-1.md>
 
 ## History
 

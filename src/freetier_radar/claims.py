@@ -303,9 +303,8 @@ def _page_catalog_views(entries: list[Entry]) -> tuple[str, ...]:
 
 
 def _catalog_arrival_spelling(root: Path) -> tuple[str, ...]:
-    import httpx
     from .models import Entry
-    from .prober import unlisted_free_ids
+    from .prober import _catalog_availability
     entry = Entry.model_validate({
         'id': 'claim', 'name': 'Claim', 'category': 'api-free-tier',
         'url': 'https://vendor.example', 'source_urls': ['https://vendor.example/models'],
@@ -313,10 +312,9 @@ def _catalog_arrival_spelling(root: Path) -> tuple[str, ...]:
         'api': {'base_url': 'https://vendor.example/v1', 'model_ids': ['known:free']},
         'probe': {'type': 'api-models', 'endpoint': 'https://vendor.example/models',
                   'free_marker': ':free', 'require_zero_price': True}})
-    response = httpx.Response(200, json={'data': [
-        {'id': 'new-free', 'isFree': True, 'pricing': {'input': 0, 'output': 0}},
-        {'id': 'paid', 'isFree': False, 'pricing': {'input': 0, 'output': 0}}]})
-    return ('probe.free_marker',) if unlisted_free_ids(response, entry) == ['new-free'] else ()
+    rows = [{'id': 'new-free', 'isFree': True, 'pricing': {'input': 0, 'output': 0}},
+            {'id': 'paid', 'isFree': False, 'pricing': {'input': 0, 'output': 0}}]
+    return ('probe.free_marker',) if _catalog_availability(rows, entry).arrivals == ['new-free'] else ()
 
 
 def _catalog_chat_operations(root: Path) -> tuple[str, ...]:
@@ -467,10 +465,15 @@ def _named_catalog_policy(root: Path) -> tuple[str, ...]:
 
 
 def _catalog_requirement_fields(root: Path) -> tuple[str, ...]:
+    from .prober import _catalog_availability
     probe = Probe(type='page-keywords', endpoint='https://example.org/offers',
                   keywords=['Models available for free'], catalog='https://example.org/models',
-                  catalog_requirements={'cost': 0})
-    return ('probe.catalog_requirements',) if type(probe.catalog_requirements['cost']) is int else ()
+                  catalog_requirements={'cost': 0}, discover_catalog_matches=True)
+    entry = Entry.model_construct(probe=probe, api=ApiInfo(model_ids=['listed'], base_url='https://example.org'))
+    result = _catalog_availability([{'id': 'new', 'cost': 0}, {'id': 'paid', 'cost': 1}], entry)
+    if type(probe.catalog_requirements['cost']) is int and result.arrivals == ['new'] and not result.backed:
+        return ('probe.catalog_requirements', 'probe.discover_catalog_matches')
+    return ()
 
 
 def _catalog_route_policy(root: Path) -> tuple[str, ...]:
@@ -735,7 +738,8 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           r'Set `(probe\.catalog_requirements)` on a page probe when its catalog publishes\s+'
           r'the access terms for configured model IDs\. Each requirement matches a\s+'
           r'top-level field with the exact string, boolean or integer value\. A missing or changed\s+'
-          r'field means that ID cannot verify the advertised lane\.',
+          r'field means that ID cannot verify the advertised lane\.[\s\S]*?'
+          r'`(probe\.discover_catalog_matches): true` reports new matching IDs for review',
           _catalog_requirement_fields,
           'models.Probe and prober._catalog_ids; HTTP access and earned-field controls in tests/test_prober.py'),
     Claim('CONTRIBUTING.md', r'(One route) must match every condition in the mapping',
@@ -801,7 +805,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           "prober.stale_ids; actual page/catalog HTTP boundary and valid/absent metadata controls in tests/test_catalog_operations.py"),
     Claim("CONTRIBUTING.md", r'Discovery checks every available catalog row marked or priced free, even when\s+its ID does not match `(probe.free_marker)`',
           _catalog_arrival_spelling,
-          "prober.unlisted_free_ids; HTTP alternate-suffix and paid/unavailable controls in tests/test_model_table_inventory.py and tests/test_prober.py"),
+          "prober._catalog_availability; HTTP alternate-suffix and paid/unavailable controls in tests/test_model_table_inventory.py and tests/test_prober.py"),
     Claim("CONTRIBUTING.md", r'`models\[\]\.(table_name)` binds',
           lambda root: tuple(k for k in ModelFamily.model_fields if k == 'table_name'),
           "models.ModelFamily; exact decorated-table-row and new-variant HTTP controls in tests/test_model_table_inventory.py"),

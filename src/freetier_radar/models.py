@@ -503,6 +503,7 @@ class Probe(BaseModel):
     # vendor that keeps its offer on one page and its ids at another url
     catalog: str | None = None
     authenticated_models: bool = Field(default=False, exclude_if=lambda v: not v)
+    discover_catalog_matches: StrictBool = Field(default=False, exclude_if=lambda value: not value)
     catalog_requirements: dict[
         Annotated[str, Field(min_length=1)],
         CatalogValue | Annotated[
@@ -638,6 +639,8 @@ class Probe(BaseModel):
 
     @model_validator(mode="after")
     def _catalog_requirements_need_a_catalog(self) -> Probe:
+        if self.discover_catalog_matches and not self.catalog_requirements:
+            raise ValueError("discover_catalog_matches needs catalog_requirements")
         if self.catalog_requirements and (self.type is not ProbeType.PAGE_KEYWORDS or not self.catalog):
             raise ValueError("catalog_requirements needs a page-keywords probe with probe.catalog")
         return self
@@ -2535,9 +2538,10 @@ class Entry(BaseModel):
         a month sits beside the models it prices at zero, and those are its
         column."""
         p = self.probe
-        reads_free = bool(self.client_lane and self.client_lane.model_ids) or p.model_plan is not None or (
-            p.type is ProbeType.API_MODELS
-            and bool(p.require_zero_price or p.free_marker or p.lane or p.free_list))
+        reads_free = (bool(self.client_lane and self.client_lane.model_ids)
+                      or p.model_plan is not None or p.discover_catalog_matches
+                      or (p.type is ProbeType.API_MODELS
+                          and bool(p.require_zero_price or p.free_marker or p.lane or p.free_list)))
         if reads_free and self.free_part in (FreePart.SUM, FreePart.UNNAMED):
             raise ValueError(
                 f"{self.id}: the probe reads free models — each model's own free mark, or the "
@@ -2586,21 +2590,16 @@ class Entry(BaseModel):
         return self
 
     @model_validator(mode="after")
-    def _ignored_ids_need_a_price_list(self) -> Entry:
-        """`api.ignored_ids` is read where the probe compares a catalog's
-        zero-priced rows with `api.model_ids` — an api-models probe with
-        require_zero_price set. Other probes may retain only IDs with a
-        documented promotion deadline, as the expiry writer's evidence.
-        Undated exclusions there would record a decision nothing acts on.
-        An id in both lists is two decisions about one id."""
+    def _ignored_ids_need_discovery(self) -> Entry:
+        """Undated exclusions need an arrival check. Dated IDs preserve expired offers."""
         if self.api is None or not self.api.ignored_ids:
             return self
         undated = [i for i in self.api.ignored_ids
                    if not ((a := self.api.model_access.get(i)) and a.until)]
-        if undated and not (self.probe.type is ProbeType.API_MODELS and self.probe.require_zero_price):
+        if undated and not (self.probe.require_zero_price or self.probe.discover_catalog_matches):
             raise ValueError(
                 f"{self.id}: api.ignored_ids needs an api-models probe with "
-                "require_zero_price — nothing reads it anywhere else")
+                "require_zero_price or a page probe with discover_catalog_matches")
         both = sorted(set(self.api.ignored_ids) & set(self.api.model_ids))
         if both:
             raise ValueError(

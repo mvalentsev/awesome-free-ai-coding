@@ -25,7 +25,7 @@ from .quotas import json_field
 from .words import contains_phrase
 
 from .models import (
-    CatalogValue, KEYLESS_CLIENT_TOKEN, ModelPlanList,
+    API_MODELS_PATH, CatalogValue, KEYLESS_CLIENT_TOKEN, ModelPlanList,
     utc_today,
     CHALLENGE_MARKERS, DEAD_MARKERS, OPENCODE_OUTPUT_FIELDS,
     Entry, Follow, ModelFamily, Probe, ProbeType,
@@ -143,12 +143,10 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
             return stop
     detail = None if continuing is not None else check_content(resp, entry, today=today)
     api_ids = _catalog_ids(resp, entry) if entry.probe.type is ProbeType.API_MODELS else None
-    if (detail is not None and api_ids is not None
+    # A missing ID needs review. A readable catalog can still explicitly end a free offer.
+    if (detail is not None and api_ids is not None and not api_ids.has_configured_id
             and _catalog_note_status(entry, False) is ProbeStatus.INCONCLUSIVE):
-        # If the offer itself failed, a missing ID or unconfirmed access terms
-        # need review. A readable catalog can still explicitly end a free offer.
-        if not api_ids.has_configured_id or (entry.probe.catalog_requirements and not api_ids.backed_ids):
-            return ProbeResult(ProbeStatus.INCONCLUSIVE, f"{detail} | {api_ids.detail}")
+        return ProbeResult(ProbeStatus.INCONCLUSIVE, f"{detail} | {api_ids.detail}")
     # A catalog that still serves one of the row's families free is a live
     # lane: the families it stopped serving are a Models-column note (the
     # words check_content wrote), not a failure. A lane serving none fails.
@@ -216,7 +214,7 @@ async def _probe_entry(client: httpx.AsyncClient, entry: Entry,
         if api_ids is not None:
             catalog = resp
         elif entry.probe.authenticated_models:
-            url = entry.api.base_url.rstrip("/") + "/models"
+            url = entry.api.base_url.rstrip("/") + API_MODELS_PATH
             catalog, failure = await _fetch_catalog(client, url, attempts, backoff, accept_key_refusal=True)
             if catalog is None:
                 status = ProbeStatus.INCONCLUSIVE
@@ -2533,87 +2531,72 @@ def _matches_catalog_requirement(actual: object, expected: CatalogValue | dict[s
         for route in actual)
 
 
-def _catalog_availability(items: list[dict], entry: Entry) -> tuple[dict[str, dict], list[str], set[str]]:
-    """Index the catalog once for availability, access terms and client limits.
+@dataclass(frozen=True)
+class _CatalogAvailability:
+    rows: dict[str, dict]
+    dead: list[str]
+    backed: set[str]
+    arrivals: list[str]
 
-    Retain the IDs that passed all checks so that a separate plan table
-    must agree with the catalog on at least one callable model.
-    """
+
+def _catalog_availability(items: list[dict], entry: Entry) -> _CatalogAvailability:
+    """Index the catalog and distinguish configured evidence from review candidates."""
     lane = lane_ids(entry)
     if lane is None:
-        return {}, [], set()
+        return _CatalogAvailability({}, [], set(), [])
     catalog: dict[str, dict] = {}
     incompatible: dict[str, set[str]] = {}
-    requirements = entry.probe.catalog_requirements
-    required_ids = set(lane.model_ids) if requirements else set()
+    probe = entry.probe
+    requirements = probe.catalog_requirements
+    configured = set(lane.model_ids)
+    known = configured | set(lane.ignored_ids)
+    arrivals = set()
     for model in items:
         mid = _model_id(model)
-        if mid:
-            catalog.setdefault(mid, model)
-        if mid in required_ids:
+        if not mid:
+            continue
+        catalog.setdefault(mid, model)
+        if requirements and (mid in configured or (probe.discover_catalog_matches and mid not in known)):
             changed = {name for name, expected in requirements.items()
-                       if not _matches_catalog_requirement(model[name] if name in model else json_field(model, name), expected)}
+                       if not _matches_catalog_requirement(
+                           model[name] if name in model else json_field(model, name), expected)}
             if changed:
                 incompatible.setdefault(mid, set()).update(changed)
+        elif (mid not in known and (probe.require_zero_price or probe.lane)
+              and (not probe.require_zero_price or _is_free(model)) and not _is_withdrawn(model)):
+            # A new free ID can have a different spelling from the configured marker.
+            arrivals.add(mid)
+
+    def issue(mid: str, model: dict) -> str:
+        if retired := _retired_on(model):
+            return f"{mid} retired on {retired} by the catalog's own date"
+        if _is_withdrawn(model):
+            return f"{mid} is marked unavailable"
+        if mid in incompatible:
+            fields = ', '.join(sorted(incompatible[mid]))
+            return f"{mid} does not match catalog requirements: {fields}"
+        if probe.require_zero_price and not _is_free(model):
+            return _price_note(model, probe.free_list is not None)
+        if entry.api and entry.api.openai_compatible:
+            for paths in _catalog_endpoint_lists(model):
+                if not _catalog_serves(paths, "chat/completions"):
+                    return f"{mid} is served at {', '.join(paths)} only, not chat completions"
+        return ""
+
     dead = []
     backed = set()
     for wanted in lane.model_ids:
         model = catalog.get(wanted)
         if model is None:
             dead.append(f"{wanted} is not in the catalog{_successor_hint(wanted, catalog)}")
-        elif _retired_on(model) is not None:
-            dead.append(f"{wanted} retired on {_retired_on(model)} by the catalog's own date")
-        elif _is_withdrawn(model):
-            dead.append(f"{wanted} is marked unavailable")
-        elif wanted in incompatible:
-            fields = ', '.join(sorted(incompatible[wanted]))
-            dead.append(f"{wanted} does not match catalog requirements: {fields}")
-        elif entry.probe.require_zero_price and not _is_free(model):
-            dead.append(_price_note(model, entry.probe.free_list is not None))
-        elif (entry.api and entry.api.openai_compatible
-              and (paths := next((p for p in _catalog_endpoint_lists(model)
-                                  if not _catalog_serves(p, "chat/completions")), None))):
-            dead.append(f"{wanted} is served at {', '.join(paths)} only, not chat completions")
+        elif reason := issue(wanted, model):
+            dead.append(reason)
         else:
             backed.add(wanted)
-    return catalog, dead, backed
-
-
-def unlisted_free_ids(resp: httpx.Response, entry: Entry, *, items: list[dict] | None = None) -> list[str]:
-    """Ids the catalog serves free that `api.model_ids` does not carry — the
-    other direction of _catalog_availability, and the one that sees a lane grow.
-
-    Discovery reads the vendor's free flags/prices independently of the
-    spelling of an id. A configured free_marker still scopes qualification,
-    but must not hide a new free route with another suffix. A zero-priced
-    music or decision model needs an explicit human exclusion, not a silent
-    spelling filter. This check is asked only where prices are read, since
-    on a catalog that publishes none every id would be free, or where the
-    vendor lists its free lane under a key of its own (`probe.lane`): that lane
-    is the vendor's whole account of what is free, so its ids count without a
-    price unless the row reads prices too.
-
-    Ids in `api.ignored_ids` are left out: a zero somebody has read and left
-    unlisted, with the reason in the commit message, that would otherwise print on
-    every run.
-
-    Like _catalog_availability it never fails a row and is never handed to the
-    scout: whether to add an id, or record it as ignored, is a judgement about
-    what the row is for.
-    """
-    lane = lane_ids(entry)
-    if (entry.probe.type is not ProbeType.API_MODELS or lane is None
-            or not (entry.probe.require_zero_price or entry.probe.lane)):
-        return []
-    known = set(lane.model_ids) | set(lane.ignored_ids)
-    unlisted = set()
-    for model in items if items is not None else _catalog_items(resp, entry.probe.lane) or []:
-        mid = _model_id(model)
-        if (mid and mid not in known
-                and (_is_free(model) or not entry.probe.require_zero_price)
-                and not _is_withdrawn(model)):
-            unlisted.add(mid)
-    return sorted(unlisted)
+    if probe.discover_catalog_matches:
+        # The plan may impose additional terms. A match can only prompt review.
+        arrivals.update(mid for mid in catalog.keys() - known if not issue(mid, catalog[mid]))
+    return _CatalogAvailability(catalog, dead, backed, sorted(arrivals))
 
 
 def _stale_ids_detail(dead: list[str], unlisted: list[str], entry: Entry) -> str:
@@ -2629,7 +2612,9 @@ def _stale_ids_detail(dead: list[str], unlisted: list[str], entry: Entry) -> str
     if dead:
         parts.append(f"{field}.model_ids the catalog no longer answers for: " + "; ".join(dead))
     if unlisted:
-        if entry.probe.free_list is not None:
+        if entry.probe.catalog_requirements:
+            found = "ids in the catalog matching the access requirements"
+        elif entry.probe.free_list is not None:
             found = "ids the free list marks free"
         elif entry.probe.require_zero_price:
             found = "zero-priced ids in the catalog"
@@ -2699,9 +2684,11 @@ def stale_ids(catalog: httpx.Response, entry: Entry) -> str:
 def _catalog_ids(catalog: httpx.Response, entry: Entry) -> _CatalogIds:
     """Keep ID availability and its detail from the same catalog judgment."""
     items = _catalog_items(catalog, entry.probe.lane) or []
-    rows, dead, backed = _catalog_availability(items, entry)
-    unlisted = unlisted_free_ids(catalog, entry, items=items)
-    notes = [_stale_ids_detail(dead, unlisted, entry)] if dead or unlisted else []
+    availability = _catalog_availability(items, entry)
+    rows = availability.rows
+    notes = []
+    if availability.dead or availability.arrivals:
+        notes.append(_stale_ids_detail(availability.dead, availability.arrivals, entry))
     if entry.api and (entry.api.model_limits or entry.api.opencode_output_tokens):
         for mid, limits in entry.api.model_limits.items():
             if mid not in entry.api.model_ids or mid not in rows or limits.read != "catalog":
@@ -2733,7 +2720,7 @@ def _catalog_ids(catalog: httpx.Response, entry: Entry) -> _CatalogIds:
             if maximum is not None and maximum < budget:
                 notes.append(f"api.opencode_output_tokens {mid}: budget {budget} exceeds output limit {maximum}")
     lane = lane_ids(entry)
-    return _CatalogIds(" | ".join(notes), backed, bool(lane and rows.keys() & set(lane.model_ids)))
+    return _CatalogIds(" | ".join(notes), availability.backed, bool(lane and rows.keys() & set(lane.model_ids)))
 
 
 def _successor_hint(wanted: str, catalog: dict[str, dict]) -> str:

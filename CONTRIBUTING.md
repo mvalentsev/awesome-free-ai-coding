@@ -101,8 +101,8 @@ to a single model alongside an offer-wide top-up. Record each condition at its o
 
 The expiry writer removes an ended ID from callable configurations and retains
 its deadline in `model_access` beside `ignored_ids`. A page-based or unpriced
-catalog probe may retain these dated IDs as evidence; undated exclusions still
-require a catalog probe that reads zero prices.
+catalog probe may retain these dated IDs as evidence. Undated exclusions require a
+zero-price catalog probe or a page probe that checks for new matching IDs.
 
 What does **not** qualify:
 
@@ -522,6 +522,13 @@ Use a dotted path for a field inside an object, such as a model's tool support.
 For a field containing a list of routes, use a mapping of exact conditions.
 One route must match every condition in the mapping. A paused Standard route
 alongside an active Premium route cannot confirm Standard access.
+
+When those requirements identify a free lane,
+`probe.discover_catalog_matches: true` reports new matching IDs for review.
+Leave it off for capability checks alone. Tool support does not establish free access.
+A new match cannot verify a missing configured ID. Check the exact route, prices,
+terms and model purpose before listing it. Record reviewed exclusions such as
+moderation classifiers in `api.ignored_ids` with the reason in the commit message.
 
 **A page that moves with every release is read through the index that names
 it.** Set `probe.endpoint` to the index, `probe.follow.field` to the dotted path

@@ -7179,12 +7179,10 @@ entries:
   - https://opper.ai/models
   - &opper-source-6 https://opper.ai/google/gemma-4-31b-it.md
   - &opper-source-7 https://opper.ai/google/gemma-4-26b-a4b-it.md
-  - &opper-source-8 https://opper.ai/poolside/laguna-s-2-1.md
   card_required: false
   offering: Model gateway with free API access before adding a card
-  limits: Google Cloud hosts the Gemma routes in the US. Both Google Cloud and Poolside
-    retain content for abuse monitoring. Check the provider's data policy before sending
-    code.
+  limits: Google Cloud hosts both Gemma routes in the US and retains content for abuse
+    monitoring. Check the route’s data policy before sending code.
   quotas:
   - unit: usage
     scope: unspecified
@@ -7205,7 +7203,6 @@ entries:
     model_ids:
     - &opper-model-1 gemini/gemma-4-31b
     - &opper-model-2 gemini/gemma-4-26b-moe
-    - &opper-model-3 poolside/laguna-s-2.1
     model_bindings:
       *opper-model-1:
         family: gemma-4-31b
@@ -7215,10 +7212,9 @@ entries:
         family: gemma-4-26b-a4b
         source: *opper-source-7
         quote: Gemma 4 26B A4B IT is a free model on Opper.
-      *opper-model-3:
-        family: laguna-s-2.1
-        source: *opper-source-8
-        quote: Laguna S 2.1 is a free model on Opper.
+    ignored_ids:
+    - ovhcloud/Qwen3Guard-Gen-0.6B
+    - ovhcloud/Qwen3Guard-Gen-8B
     anthropic_base_url: https://api.opper.ai/v3/compat
     codex:
       source: https://docs.opper.ai/integrations/coding-agents/codex
@@ -7245,6 +7241,7 @@ entries:
     free_marker: ''
     require_zero_price: false
     catalog: https://api.opper.ai/v3/models?limit=0
+    discover_catalog_matches: true
     catalog_requirements:
       type: llm
       cost: 0
@@ -14262,6 +14259,7 @@ entries:
     free_marker: ''
     require_zero_price: false
     catalog: *yingsuan-source-3
+    discover_catalog_matches: true
     catalog_requirements:
       input: 0
       output: 0
@@ -14717,7 +14715,6 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - nvidia/nemotron-3.5-super-vl:free
     - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
     anthropic_base_url: https://api.wireseal.dev
     codex:
@@ -14748,6 +14745,7 @@ entries:
     free_marker: ''
     require_zero_price: false
     catalog: api.base_url/models
+    discover_catalog_matches: true
     catalog_requirements:
       live_available: true
       capabilities.supports_tools: true

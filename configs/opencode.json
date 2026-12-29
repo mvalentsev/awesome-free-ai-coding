@@ -928,9 +928,6 @@
         },
         "gemini/gemma-4-26b-moe": {
           "name": "gemini/gemma-4-26b-moe"
-        },
-        "poolside/laguna-s-2.1": {
-          "name": "poolside/laguna-s-2.1"
         }
       }
     },
@@ -1173,9 +1170,6 @@
         "apiKey": "{env:WIRESEAL_API_KEY}"
       },
       "models": {
-        "nvidia/nemotron-3.5-super-vl:free": {
-          "name": "nvidia/nemotron-3.5-super-vl:free"
-        },
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
           "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
         }

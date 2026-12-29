@@ -1226,12 +1226,6 @@ model_list:
     api_base: https://api.opper.ai/v3/compat
     api_key: os.environ/OPPER_API_KEY
     use_chat_completions_api: true
-- model_name: opper/poolside/laguna-s-2.1
-  litellm_params:
-    model: openai/poolside/laguna-s-2.1
-    api_base: https://api.opper.ai/v3/compat
-    api_key: os.environ/OPPER_API_KEY
-    use_chat_completions_api: true
 - model_name: blockrun/nvidia/nemotron-3-super-120b
   litellm_params:
     model: openai/nvidia/nemotron-3-super-120b
@@ -1454,12 +1448,6 @@ model_list:
     model: openai/sarvam-105b
     api_base: https://api.sarvam.ai/v1
     api_key: os.environ/SARVAM_API_KEY
-    use_chat_completions_api: true
-- model_name: wireseal/nvidia/nemotron-3.5-super-vl:free
-  litellm_params:
-    model: openai/nvidia/nemotron-3.5-super-vl:free
-    api_base: https://api.wireseal.dev/v1
-    api_key: os.environ/WIRESEAL_API_KEY
     use_chat_completions_api: true
 - model_name: wireseal/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
   litellm_params:

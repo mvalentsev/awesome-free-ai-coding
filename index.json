@@ -12817,12 +12817,11 @@
         "https://opper.ai/sign-up/free.md",
         "https://opper.ai/models",
         "https://opper.ai/google/gemma-4-31b-it.md",
-        "https://opper.ai/google/gemma-4-26b-a4b-it.md",
-        "https://opper.ai/poolside/laguna-s-2-1.md"
+        "https://opper.ai/google/gemma-4-26b-a4b-it.md"
       ],
       "card_required": false,
       "offering": "Model gateway with free API access before adding a card",
-      "limits": "Free API access: Usage allowance: amount not published (period not published); scope not published\n\nGoogle Cloud hosts the Gemma routes in the US. Both Google Cloud and Poolside retain content for abuse monitoring. Check the provider's data policy before sending code.",
+      "limits": "Free API access: Usage allowance: amount not published (period not published); scope not published\n\nGoogle Cloud hosts both Gemma routes in the US and retains content for abuse monitoring. Check the route’s data policy before sending code.",
       "quotas": [
         {
           "unit": "usage",
@@ -12849,8 +12848,7 @@
         "openai_compatible": true,
         "model_ids": [
           "gemini/gemma-4-31b",
-          "gemini/gemma-4-26b-moe",
-          "poolside/laguna-s-2.1"
+          "gemini/gemma-4-26b-moe"
         ],
         "model_bindings": {
           "gemini/gemma-4-31b": {
@@ -12862,13 +12860,12 @@
             "family": "gemma-4-26b-a4b",
             "source": "https://opper.ai/google/gemma-4-26b-a4b-it.md",
             "quote": "Gemma 4 26B A4B IT is a free model on Opper."
-          },
-          "poolside/laguna-s-2.1": {
-            "family": "laguna-s-2.1",
-            "source": "https://opper.ai/poolside/laguna-s-2-1.md",
-            "quote": "Laguna S 2.1 is a free model on Opper."
           }
         },
+        "ignored_ids": [
+          "ovhcloud/Qwen3Guard-Gen-0.6B",
+          "ovhcloud/Qwen3Guard-Gen-8B"
+        ],
         "anthropic_base_url": "https://api.opper.ai/v3/compat",
         "codex": {
           "base_url": "https://api.opper.ai/v3/compat",
@@ -12900,6 +12897,7 @@
         "free_marker": "",
         "require_zero_price": false,
         "catalog": "https://api.opper.ai/v3/models?limit=0",
+        "discover_catalog_matches": true,
         "catalog_requirements": {
           "type": "llm",
           "cost": 0
@@ -12920,11 +12918,10 @@
         ],
         "ids": [
           "gemini/gemma-4-31b",
-          "gemini/gemma-4-26b-moe",
-          "poolside/laguna-s-2.1"
+          "gemini/gemma-4-26b-moe"
         ],
         "what": "Model gateway with free API access before adding a card",
-        "limits": "Free API access: Usage allowance: amount not published (period not published); scope not published\n\nGoogle Cloud hosts the Gemma routes in the US. Both Google Cloud and Poolside retain content for abuse monitoring. Check the provider's data policy before sending code.",
+        "limits": "Free API access: Usage allowance: amount not published (period not published); scope not published\n\nGoogle Cloud hosts both Gemma routes in the US and retains content for abuse monitoring. Check the route’s data policy before sending code.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -23772,6 +23769,7 @@
         "free_marker": "",
         "require_zero_price": false,
         "catalog": "https://yingsuan.top/v1/pricing",
+        "discover_catalog_matches": true,
         "catalog_requirements": {
           "input": 0,
           "output": 0
@@ -24481,7 +24479,6 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "nvidia/nemotron-3.5-super-vl:free",
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
         ],
         "anthropic_base_url": "https://api.wireseal.dev",
@@ -24526,6 +24523,7 @@
         "free_marker": "",
         "require_zero_price": false,
         "catalog": "https://api.wireseal.dev/v1/models",
+        "discover_catalog_matches": true,
         "catalog_requirements": {
           "live_available": true,
           "capabilities.supports_tools": true,
@@ -24550,7 +24548,6 @@
         "name": "Wireseal",
         "models": [],
         "ids": [
-          "nvidia/nemotron-3.5-super-vl:free",
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
         ],
         "what": "Shared Kilo Gateway chat and tools",

@@ -178,7 +178,7 @@ claude-amd-token-factory() {
 }
 
 # ── Opper · get a key: https://platform.opper.ai/settings/api-keys
-#    callable ids: gemini/gemma-4-31b, gemini/gemma-4-26b-moe, poolside/laguna-s-2.1
+#    callable ids: gemini/gemma-4-31b, gemini/gemma-4-26b-moe
 claude-opper() {
   if [ -z "${OPPER_API_KEY:-}" ]; then
     echo "claude-opper: set OPPER_API_KEY first (configs/free-llm.env.example)" >&2
@@ -250,7 +250,7 @@ claude-moark() {
 }
 
 # ── Wireseal · get a key: https://wireseal.dev/keys
-#    callable ids: nvidia/nemotron-3.5-super-vl:free, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+#    callable ids: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
 claude-wireseal() {
   if [ -z "${WIRESEAL_API_KEY:-}" ]; then
     echo "claude-wireseal: set WIRESEAL_API_KEY first (configs/free-llm.env.example)" >&2
@@ -259,7 +259,7 @@ claude-wireseal() {
   ANTHROPIC_BASE_URL="https://api.wireseal.dev" \
   ANTHROPIC_AUTH_TOKEN="$WIRESEAL_API_KEY" \
   ANTHROPIC_API_KEY="" \
-  ANTHROPIC_MODEL="nvidia/nemotron-3.5-super-vl:free" \
+  ANTHROPIC_MODEL="nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free" \
   claude "$@"
 }
 
