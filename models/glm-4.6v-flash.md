@@ -3,7 +3,7 @@ layout: default
 title: 'glm-4.6v-flash free: 3 providers, limits and ids, provider probes 2026-12-28'
 description: glm-4.6v-flash is served free by Z.ai (Zhipu GLM), NovAI and CrowLLM (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-4.6v-flash/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: glm-4.6v-flash
 ---
 
@@ -78,7 +78,7 @@ Free OpenAI-compatible Chat Completions with an account API key
 
 ## Related models
 
-- [`glm-5.4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/) — free at AIHubMix (free models) and ZCode (Z.ai)
+- [`glm-5.4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/) — free at ZCode (Z.ai)
 - [`glm-5.3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3-flash/) — free at NVIDIA NIM (build.nvidia.com), AIHubMix (free models), AMD Radeon Cloud Token Factory, ZCode (Z.ai), FreeInference (Harvard SEAS), OrcaRouter (free models) and BeatAPI (free models)
 - [`glm-4.6`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.6/) — free at AIHubMix (free models)
 - [`glm-4.7`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.7/) — free at AIHubMix (free models)

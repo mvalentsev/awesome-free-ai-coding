@@ -3923,7 +3923,7 @@
           "condition_quote": "which is separate from the API Key free quota system in the Model Studio console",
           "source": "https://www.alibabacloud.com/help/en/model-studio/new-free-quota",
           "quote": "OAuth authentication provides an independent free quota (2,000 calls per day)",
-          "reviewed_on": "2026-12-23"
+          "reviewed_on": "2026-12-30"
         }
       ],
       "free_part": "models",
@@ -6704,7 +6704,7 @@
       ],
       "card_required": false,
       "offering": "OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients",
-      "limits": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-minimax-m2.1-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply to their named model IDs; the remaining routes have no numerical budget published. Request limits and campaign durations apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI advises against agentic coding with the listed LFM models.",
+      "limits": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-minimax-m2.1-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free. Paid variants are metered at list prices. Each account has separate request and token limits per model. Check the limits for the exact ID, including the Coding prefix. Some routes have no published cap. nemotron-3.5-content-safety-free is a classifier. LiquidAI advises against agentic coding with the listed LFM models.",
       "quotas": [
         {
           "amount": 5.0,
@@ -6725,8 +6725,7 @@
             "coding-minimax-m2.7-free",
             "coding-glm-5-free",
             "coding-glm-5-turbo-free",
-            "coding-minimax-m2.5-free",
-            "coding-glm-5.4-free"
+            "coding-minimax-m2.5-free"
           ],
           "reviewed_on": "2026-10-06"
         },
@@ -6748,8 +6747,7 @@
             "coding-glm-5.1-free",
             "coding-minimax-m2.7-free",
             "coding-glm-5-free",
-            "coding-glm-5-turbo-free",
-            "coding-glm-5.4-free"
+            "coding-glm-5-turbo-free"
           ],
           "reviewed_on": "2026-10-06"
         },
@@ -6783,8 +6781,7 @@
             "coding-glm-5.3-flash-free",
             "coding-glm-5.3-free",
             "coding-glm-5-free",
-            "coding-glm-5-turbo-free",
-            "coding-glm-5.4-free"
+            "coding-glm-5-turbo-free"
           ],
           "reviewed_on": "2026-10-06"
         },
@@ -6948,7 +6945,7 @@
           "model_ids": [
             "agents-a1-free"
           ],
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         },
@@ -6961,7 +6958,7 @@
           "model_ids": [
             "intern-s2-free"
           ],
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         },
@@ -6974,7 +6971,7 @@
           "model_ids": [
             "lfm-2.5-2.6b-free"
           ],
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         },
@@ -6987,7 +6984,7 @@
           "model_ids": [
             "nemotron-3.5-lightning-free"
           ],
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         },
@@ -7000,7 +6997,7 @@
           "model_ids": [
             "nemotron-3-nano-omni-30b-a3b-reasoning-free"
           ],
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         },
@@ -7013,7 +7010,7 @@
           "model_ids": [
             "nemotron-3-ultra-550b-a55b-free"
           ],
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         },
@@ -7026,7 +7023,7 @@
           "model_ids": [
             "north-mini-code-free"
           ],
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         },
@@ -7039,7 +7036,7 @@
           "model_ids": [
             "mimo-v2-flash-free"
           ],
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         },
@@ -7053,7 +7050,7 @@
           "model_ids": [
             "gemma-4-26b-a4b-it-free"
           ],
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         },
@@ -7067,7 +7064,7 @@
           "model_ids": [
             "gemma-4-31b-it-free"
           ],
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         },
@@ -7081,7 +7078,7 @@
           "model_ids": [
             "particle-1-free"
           ],
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         },
@@ -7096,17 +7093,13 @@
           "model_ids": [
             "lfm-3-1.7b-free"
           ],
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
       ],
       "free_part": "models",
       "models": [
-        {
-          "family": "glm-5.4",
-          "aa_model": "glm-5-4"
-        },
         {
           "family": "mimo-v2.6-pro",
           "aa_model": "mimo-v2-6-pro"
@@ -7240,7 +7233,6 @@
           "coding-glm-5-turbo-free",
           "coding-glm-5.3-flash-free",
           "coding-glm-5.3-free",
-          "coding-glm-5.4-free",
           "coding-minimax-m2-free",
           "coding-minimax-m2.1-free",
           "coding-minimax-m2.5-free",
@@ -7349,7 +7341,6 @@
       "search": {
         "name": "AIHubMix (free models)",
         "models": [
-          "glm-5.4",
           "glm-5.3",
           "glm-5.3-flash",
           "glm-5.2",
@@ -7393,7 +7384,6 @@
           "coding-glm-5-turbo-free",
           "coding-glm-5.3-flash-free",
           "coding-glm-5.3-free",
-          "coding-glm-5.4-free",
           "coding-minimax-m2-free",
           "coding-minimax-m2.1-free",
           "coding-minimax-m2.5-free",
@@ -7419,11 +7409,10 @@
           "intellect-4-free"
         ],
         "what": "OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients",
-        "limits": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`, `coding-glm-5.4-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-minimax-m2.1-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply to their named model IDs; the remaining routes have no numerical budget published. Request limits and campaign durations apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI advises against agentic coding with the listed LFM models.",
+        "limits": "Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `xiaomi-mimo-v2.6-pro-free`, `coding-glm-5.3-flash-free`, `coding-glm-5.3-free`, `xiaomi-mimo-v2.6-flash-free`, `coding-glm-5.2-free`, `coding-glm-5.1-free`, `coding-minimax-m2.7-free`, `coding-glm-5-free`, `coding-glm-5-turbo-free`, `coding-minimax-m2.5-free`\n\nCoding routes: 5 requests/minute; 500 requests/day; 1,000,000 tokens/day per account per model; for `coding-minimax-m3-free`, `glm-4.7-flash-free`, `coding-glm-4.7-free`, `coding-minimax-m2.1-free`, `coding-glm-4.6-free`, `coding-minimax-m2-free`\n\nOther free routes: Usage allowance: amount not published (period not published); scope not published; for `agents-a1-free`, `intern-s2-free`, `lfm-2.5-2.6b-free`, `nemotron-3.5-lightning-free`, `nemotron-3-nano-omni-30b-a3b-reasoning-free`, `nemotron-3-ultra-550b-a55b-free`, `north-mini-code-free`, `mimo-v2-flash-free`, `particle-1-free`\n\nGemma 4 free routes: Usage allowance: amount not published (period not published); scope not published; for `gemma-4-26b-a4b-it-free`, `gemma-4-31b-it-free`\n\nLFM3 free route: Usage allowance: amount not published (period not published); scope not published (Prompts and outputs may be retained and used); for `lfm-3-1.7b-free`\n\nFree IDs end in -free. Paid variants are metered at list prices. Each account has separate request and token limits per model. Check the limits for the exact ID, including the Coding prefix. Some routes have no published cap. nemotron-3.5-content-safety-free is a classifier. LiquidAI advises against agentic coding with the listed LFM models.",
         "why": "",
         "access": "",
         "modelAccess": {
-          "glm-5.4": "",
           "glm-5.3": "",
           "glm-5.3-flash": "",
           "glm-5.2": "",
@@ -9325,7 +9314,7 @@
       ],
       "card_required": false,
       "offering": "Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up",
-      "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
+      "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
       "quotas": [
         {
           "unit": "usage",
@@ -9352,21 +9341,6 @@
           "quote": "free of charge with a daily quota",
           "model_ids": [
             "nvidia/nemotron-3.5-super-vl-free"
-          ],
-          "reviewed_on": "2026-12-28",
-          "amount": null
-        },
-        {
-          "unit": "tokens",
-          "period": "one-time",
-          "scope": "unspecified",
-          "label": "LFM3",
-          "condition": "Input and output count together, including reasoning. No refill. The offer can end early.",
-          "condition_quote": "Reasoning tokens count as output against your allowance",
-          "source": "https://llmtr.com/docs/en/gateway/liquid/",
-          "quote": "Free use is limited by an allowance that counts input and output together and does not renew during the offer.",
-          "model_ids": [
-            "liquid/lfm3-1.7b-free"
           ],
           "reviewed_on": "2026-12-28",
           "amount": null
@@ -9425,7 +9399,6 @@
         "model_ids": [
           "nvidia/nemotron-3-ultra-550b-a55b",
           "nvidia/nemotron-3.5-super-vl-free",
-          "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
           "thinkingmachines/inkling-2-mini-free",
           "sybil/north-alpha-1"
@@ -9801,10 +9774,10 @@
           "meta/muse-ember-1.1-free",
           "internlm/sage-s2.1-flash-free",
           "prime-intellect/intellect-4-free",
-          "heabsy/qwen3.8-27b-heabsy-free"
+          "heabsy/qwen3.8-27b-heabsy-free",
+          "liquid/lfm3-1.7b-free"
         ],
         "no_family_ids": [
-          "liquid/lfm3-1.7b-free",
           "parallel/parallel-free"
         ],
         "note": "On Nemotron3.5 VL, omit reasoning_effort and use reasoning: false to disable thinking. North Alpha tool calls may omit arguments."
@@ -9847,13 +9820,12 @@
         "ids": [
           "nvidia/nemotron-3-ultra-550b-a55b",
           "nvidia/nemotron-3.5-super-vl-free",
-          "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
           "thinkingmachines/inkling-2-mini-free",
           "sybil/north-alpha-1"
         ],
         "what": "Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up",
-        "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
+        "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -9878,7 +9850,6 @@
         "ids": {
           "nvidia/nemotron-3-ultra-550b-a55b": "",
           "nvidia/nemotron-3.5-super-vl-free": "",
-          "liquid/lfm3-1.7b-free": "free until 2026-12-30 23:59+03:00",
           "parallel/parallel-free": "free until 2027-01-04 23:59+03:00",
           "thinkingmachines/inkling-2-mini-free": "",
           "sybil/north-alpha-1": ""
@@ -11348,7 +11319,7 @@
           "quote": "AI Free Free 3 AI Credits per 30-days",
           "value_phrase": "3 AI Credits",
           "period_quote": "per 30-days",
-          "reviewed_on": "2026-12-23"
+          "reviewed_on": "2026-12-30"
         },
         {
           "unit": "completions",
@@ -11356,7 +11327,7 @@
           "state": "unmetered",
           "source": "https://www.jetbrains.com/help/ai/ai-service-license.html",
           "quote": "Unlimited local and cloud code completion",
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -13034,7 +13005,7 @@
           "state": "account-specific",
           "source": "https://docs.mixlayer.com/credits-and-limits.md",
           "quote": "Mixlayer does not publish fixed limit values because limits can differ by organization and model",
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -13329,7 +13300,7 @@
           "label": "Introductory promotional credit",
           "source": "https://abliteration.ai/pricing",
           "quote": "Eligible new accounts may receive introductory promotional credit to try the playground or API.",
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null
         }
       ],
@@ -13418,36 +13389,25 @@
       "category": "trial",
       "url": "https://impossibl.com",
       "source_urls": [
+        "https://impossibl.com/docs/api-reference/create-a-funded-account-agent-onboarding.md",
         "https://impossibl.com/llms.txt",
         "https://api.impossibl.com/auth.md",
         "https://impossibl.com/docs/billing",
-        "https://impossibl.com/docs/integrations"
+        "https://impossibl.com/docs/integrations",
+        "https://impossibl.com/privacy"
       ],
       "card_required": false,
-      "offering": "Prepaid API gateway with no-card signup credit and a separate grant for claiming the account by email.",
-      "limits": "Signup credit: $0.05 (period not published) per account\n\nEmail-claim grant: $1 once per account\n\nCreate an account by API and claim it by email. The claim grant applies once per person and mailbox. Some models require a completed credit purchase and return `403 billing_required` without it. A card or promotional credit alone does not qualify. The eligible models are not published. Top-ups start at $5 plus a 5% fee.",
+      "offering": "An OpenAI-compatible gateway with limited starting credit for accounts created through the API.",
+      "limits": "Starting credit: Up to $0.05 once per account\n\nCheck the returned balance before making a request. Daily and per-address limits can leave a new account with no credit. Until someone claims the account or buys credits, only GPT-4o mini is available. Some models still require a purchase after a claim. The email verification bonus depends on an eligible first card top-up. Optional top-ups start “from $5, plus a fixed 5% platform fee” before tax. The gateway may log prompts and responses for debugging.",
       "quotas": [
         {
           "amount": 0.05,
           "unit": "USD",
-          "scope": "account",
-          "label": "Signup credit",
-          "source": "https://impossibl.com/llms.txt",
-          "quote": "an agent-created account has $0.05",
-          "value_phrase": "an agent-created account has $0.05",
-          "reviewed_on": "2026-12-24",
-          "period": null
-        },
-        {
-          "amount": 1.0,
-          "unit": "USD",
           "period": "one-time",
           "scope": "account",
-          "label": "Email-claim grant",
-          "source": "https://api.impossibl.com/auth.md",
-          "quote": "$1 in credits (granted once per human and mailbox)",
-          "value_phrase": "$1 in credits (granted once per human and mailbox)",
-          "reviewed_on": "2026-12-28"
+          "label": "Starting credit",
+          "source": "https://impossibl.com/docs/api-reference/create-a-funded-account-agent-onboarding.md",
+          "quote": "The account starts with up to $0.05"
         }
       ],
       "free_part": "sum",
@@ -13458,12 +13418,15 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "zai/glm-5.3-flash",
-          "deepseek/deepseek-v4.1-flash",
-          "qwen/qwen3.8-27b"
+          "openai/gpt-4o-mini"
         ],
         "anthropic_base_url": "https://api.impossibl.com",
-        "note": "Check the model price and your available credit before use. For Claude Code, set ANTHROPIC_BASE_URL to the Anthropic endpoint and clear ANTHROPIC_API_KEY to use the bearer token."
+        "note": "Run function tools locally. Gateway tools, web search and personal provider keys are unavailable before a claim or purchase. For Claude Code, set ANTHROPIC_BASE_URL to the gateway root and clear ANTHROPIC_API_KEY to use the bearer token."
+      },
+      "data_use": {
+        "trains": "unknown",
+        "quote": "by default, requests can go to providers that are not verified to exclude them from training",
+        "url": "https://api.impossibl.com/auth.md"
       },
       "border": {
         "left_out": [],
@@ -13475,10 +13438,11 @@
       },
       "probe": {
         "type": "page-keywords",
-        "endpoint": "https://impossibl.com/llms.txt",
+        "endpoint": "https://impossibl.com/docs/api-reference/create-a-funded-account-agent-onboarding.md",
         "keywords": [
-          "claiming adds an extra $1",
-          "a $0.05 signup bonus"
+          "The account starts with up to $0.05",
+          "runs openai/gpt-4o-mini only, until a person claims it or credits are bought",
+          "Past that an account starts at $0."
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -13496,12 +13460,10 @@
         "name": "Impossibl",
         "models": [],
         "ids": [
-          "zai/glm-5.3-flash",
-          "deepseek/deepseek-v4.1-flash",
-          "qwen/qwen3.8-27b"
+          "openai/gpt-4o-mini"
         ],
-        "what": "Prepaid API gateway with no-card signup credit and a separate grant for claiming the account by email.",
-        "limits": "Signup credit: $0.05 (period not published) per account\n\nEmail-claim grant: $1 once per account\n\nCreate an account by API and claim it by email. The claim grant applies once per person and mailbox. Some models require a completed credit purchase and return `403 billing_required` without it. A card or promotional credit alone does not qualify. The eligible models are not published. Top-ups start at $5 plus a 5% fee.",
+        "what": "An OpenAI-compatible gateway with limited starting credit for accounts created through the API.",
+        "limits": "Starting credit: Up to $0.05 once per account\n\nCheck the returned balance before making a request. Daily and per-address limits can leave a new account with no credit. Until someone claims the account or buys credits, only GPT-4o mini is available. Some models still require a purchase after a claim. The email verification bonus depends on an eligible first card top-up. Optional top-ups start “from $5, plus a fixed 5% platform fee” before tax. The gateway may log prompts and responses for debugging.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -17575,7 +17537,8 @@
         "https://infron.ai/collections/free-models",
         "https://infronai.gitbook.io/docs/features/zero-data-retention",
         "https://infron.ai/api/market/model/id?id=qwen%2Fqwen4-35b-a3b-uncensored%3Afree",
-        "https://infron.ai/api/market/model/id?id=z-ai%2Fglm-5.3-flash-abliterated%3Afree"
+        "https://infron.ai/api/market/model/id?id=z-ai%2Fglm-5.3-flash-abliterated%3Afree",
+        "https://infron.ai/api/market/model/id?id=qwen%2Fqwen4-35b-a3b-cyber%3Afree"
       ],
       "card_required": false,
       "access": {
@@ -17611,7 +17574,8 @@
         "openai_compatible": true,
         "model_ids": [
           "qwen/qwen4-35b-a3b-uncensored:free",
-          "z-ai/glm-5.3-flash-abliterated:free"
+          "z-ai/glm-5.3-flash-abliterated:free",
+          "qwen/qwen4-35b-a3b-cyber:free"
         ],
         "model_access": {
           "z-ai/glm-5.3-flash-abliterated:free": {
@@ -17674,7 +17638,8 @@
         ],
         "ids": [
           "qwen/qwen4-35b-a3b-uncensored:free",
-          "z-ai/glm-5.3-flash-abliterated:free"
+          "z-ai/glm-5.3-flash-abliterated:free",
+          "qwen/qwen4-35b-a3b-cyber:free"
         ],
         "what": "OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance",
         "limits": "Free models: 1,000 requests/day per team. 00:00 UTC\n\nAll free models and keys on the same team share one daily allowance. Free model tokens do not reduce the balance. Check add-on prices separately. Under Quota Limit, check requests and tokens per minute for your team and model. For pay-as-you-go top-ups the pricing guide lists “Card: 5% + $0.35 per transaction”, “Crypto (USDT or USDC): 4.1%” and “Bank transfer: 3%”. Bank transfer fees reduce the balance received. Other fees are added at checkout. Infron may “expire unused credits 365 days after purchase”. Infron keeps request metadata. Prompt and response logging is off by default at the gateway. Check the provider on the model page and any fallback before sending code. For zero retention, set `zdr: true` and `allow_fallbacks: false` in the `provider` object. This can leave no eligible endpoint. Check training separately.",
@@ -17697,7 +17662,8 @@
         },
         "ids": {
           "qwen/qwen4-35b-a3b-uncensored:free": "requires a balance of at least $5",
-          "z-ai/glm-5.3-flash-abliterated:free": "requires a balance of at least $5; free until 2027-01-01 00:00+00:00"
+          "z-ai/glm-5.3-flash-abliterated:free": "requires a balance of at least $5; free until 2027-01-01 00:00+00:00",
+          "qwen/qwen4-35b-a3b-cyber:free": "requires a balance of at least $5"
         }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/infron/"
@@ -21670,14 +21636,14 @@
       ],
       "card_required": false,
       "offering": "Welcome credit for an OpenAI-compatible gateway",
-      "limits": "Maximum welcome credit: $3 once per account (Across three onboarding steps.)\n\nSign up and create a project to start onboarding. The gateway bills later model calls from the organization's wallet at the applicable model prices.",
+      "limits": "Welcome credit: Up to $3 once per account (Across three onboarding steps.)\n\nSign up and create a project to start onboarding. The gateway bills later model calls from the organization's wallet at the applicable model prices.",
       "quotas": [
         {
           "amount": 3.0,
           "unit": "USD",
           "period": "one-time",
           "scope": "account",
-          "label": "Maximum welcome credit",
+          "label": "Welcome credit",
           "condition": "Across three onboarding steps.",
           "condition_quote": "across 3 onboarding steps",
           "source": "https://vectoree.ai/dashboard/login",
@@ -21719,7 +21685,7 @@
         "models": [],
         "ids": [],
         "what": "Welcome credit for an OpenAI-compatible gateway",
-        "limits": "Maximum welcome credit: $3 once per account (Across three onboarding steps.)\n\nSign up and create a project to start onboarding. The gateway bills later model calls from the organization's wallet at the applicable model prices.",
+        "limits": "Welcome credit: Up to $3 once per account (Across three onboarding steps.)\n\nSign up and create a project to start onboarding. The gateway bills later model calls from the organization's wallet at the applicable model prices.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -22332,7 +22298,7 @@
           "label": "Open beta",
           "source": "https://myspec.dev/",
           "quote": "OPEN BETA - UNLIMITED AI",
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -24440,7 +24406,7 @@
       ],
       "card_required": false,
       "offering": "Shared Kilo Gateway chat and tools",
-      "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nAvailability changes frequently. The pool is shared, so its capacity estimates do not guarantee a personal allowance. Use only non-sensitive test code.",
+      "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nThe shared pool rotates frequently. Its capacity estimates do not guarantee a personal allowance. Use only public examples. A model can be online through a different provider that requires its own key.",
       "quotas": [
         {
           "unit": "requests",
@@ -24461,7 +24427,7 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "particle-ai/particle-1:free"
+          "reflection/beam-contributor"
         ],
         "anthropic_base_url": "https://api.wireseal.dev",
         "codex": {
@@ -24530,10 +24496,10 @@
         "name": "Wireseal",
         "models": [],
         "ids": [
-          "particle-ai/particle-1:free"
+          "reflection/beam-contributor"
         ],
         "what": "Shared Kilo Gateway chat and tools",
-        "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nAvailability changes frequently. The pool is shared, so its capacity estimates do not guarantee a personal allowance. Use only non-sensitive test code.",
+        "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nThe shared pool rotates frequently. Its capacity estimates do not guarantee a personal allowance. Use only public examples. A model can be online through a different provider that requires its own key.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -26069,7 +26035,6 @@
     {
       "family": "glm-5.4",
       "rows": [
-        "aihubmix",
         "zcode"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/"

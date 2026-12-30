@@ -16,7 +16,7 @@
 # quota and every free id are on the row's page,
 # https://mvalentsev.github.io/awesome-free-ai-coding/providers/wireseal/ —
 # codex -p wireseal -m <id> takes another.
-model = "particle-ai/particle-1:free"
+model = "reflection/beam-contributor"
 model_provider = "wireseal"
 # The same three settings in every Codex profile here, so the request Codex
 # sends is the one the list's run checks; each is off for lanes that refuse it

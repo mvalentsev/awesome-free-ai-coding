@@ -264,9 +264,6 @@
         "coding-glm-5.3-free": {
           "name": "coding-glm-5.3-free"
         },
-        "coding-glm-5.4-free": {
-          "name": "coding-glm-5.4-free"
-        },
         "coding-minimax-m2-free": {
           "name": "coding-minimax-m2-free"
         },
@@ -395,9 +392,6 @@
         },
         "nvidia/nemotron-3.5-super-vl-free": {
           "name": "nvidia/nemotron-3.5-super-vl-free"
-        },
-        "liquid/lfm3-1.7b-free": {
-          "name": "liquid/lfm3-1.7b-free (until 2026-12-30 23:59+03:00)"
         },
         "parallel/parallel-free": {
           "name": "parallel/parallel-free (until 2027-01-04 23:59+03:00)",
@@ -1163,8 +1157,8 @@
         "apiKey": "{env:WIRESEAL_API_KEY}"
       },
       "models": {
-        "particle-ai/particle-1:free": {
-          "name": "particle-ai/particle-1:free"
+        "reflection/beam-contributor": {
+          "name": "reflection/beam-contributor"
         }
       }
     },
@@ -1301,6 +1295,9 @@
         },
         "z-ai/glm-5.3-flash-abliterated:free": {
           "name": "z-ai/glm-5.3-flash-abliterated:free (requires a balance of at least $5; until 2027-01-01 00:00+00:00)"
+        },
+        "qwen/qwen4-35b-a3b-cyber:free": {
+          "name": "qwen/qwen4-35b-a3b-cyber:free (requires a balance of at least $5)"
         }
       }
     },
@@ -1482,14 +1479,8 @@
         "apiKey": "{env:IMPOSSIBL_API_KEY}"
       },
       "models": {
-        "zai/glm-5.3-flash": {
-          "name": "zai/glm-5.3-flash"
-        },
-        "deepseek/deepseek-v4.1-flash": {
-          "name": "deepseek/deepseek-v4.1-flash"
-        },
-        "qwen/qwen3.8-27b": {
-          "name": "qwen/qwen3.8-27b"
+        "openai/gpt-4o-mini": {
+          "name": "openai/gpt-4o-mini"
         }
       }
     },

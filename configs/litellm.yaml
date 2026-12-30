@@ -336,12 +336,6 @@ model_list:
     api_base: https://aihubmix.com/v1
     api_key: os.environ/AIHUBMIX_API_KEY
     use_chat_completions_api: true
-- model_name: aihubmix/coding-glm-5.4-free
-  litellm_params:
-    model: openai/coding-glm-5.4-free
-    api_base: https://aihubmix.com/v1
-    api_key: os.environ/AIHUBMIX_API_KEY
-    use_chat_completions_api: true
 - model_name: aihubmix/coding-minimax-m2-free
   litellm_params:
     model: openai/coding-minimax-m2-free
@@ -522,15 +516,6 @@ model_list:
     api_base: https://llmtr.com/v1
     api_key: os.environ/LLMTR_API_KEY
     use_chat_completions_api: true
-- model_name: llmtr/liquid/lfm3-1.7b-free
-  litellm_params:
-    model: openai/liquid/lfm3-1.7b-free
-    api_base: https://llmtr.com/v1
-    api_key: os.environ/LLMTR_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    access: free until 2026-12-30 23:59+03:00
-    source: https://llmtr.com/docs/en/gateway/liquid/
 - model_name: llmtr/parallel/parallel-free
   litellm_params:
     model: openai/parallel/parallel-free
@@ -1441,9 +1426,9 @@ model_list:
     api_base: https://api.sarvam.ai/v1
     api_key: os.environ/SARVAM_API_KEY
     use_chat_completions_api: true
-- model_name: wireseal/particle-ai/particle-1:free
+- model_name: wireseal/reflection/beam-contributor
   litellm_params:
-    model: openai/particle-ai/particle-1:free
+    model: openai/reflection/beam-contributor
     api_base: https://api.wireseal.dev/v1
     api_key: os.environ/WIRESEAL_API_KEY
     use_chat_completions_api: true
@@ -1585,6 +1570,15 @@ model_list:
   model_info:
     access: requires a balance of at least $5; free until 2027-01-01 00:00+00:00
     source: https://infron.ai/api/market/model/id?id=z-ai%2Fglm-5.3-flash-abliterated%3Afree
+- model_name: infron/qwen/qwen4-35b-a3b-cyber:free
+  litellm_params:
+    model: openai/qwen/qwen4-35b-a3b-cyber:free
+    api_base: https://llm.onerouter.pro/v1
+    api_key: os.environ/INFRON_API_KEY
+    use_chat_completions_api: true
+  model_info:
+    access: requires a balance of at least $5
+    source: https://infronai.gitbook.io/docs/models-and-pricing/free-models
 - model_name: freeinference/glm-5.3-flash
   litellm_params:
     model: openai/glm-5.3-flash
@@ -1738,21 +1732,9 @@ model_list:
     api_base: https://api.abliteration.ai/v1
     api_key: os.environ/ABLITERATION_AI_API_KEY
     use_chat_completions_api: true
-- model_name: impossibl/zai/glm-5.3-flash
+- model_name: impossibl/openai/gpt-4o-mini
   litellm_params:
-    model: openai/zai/glm-5.3-flash
-    api_base: https://api.impossibl.com/v1
-    api_key: os.environ/IMPOSSIBL_API_KEY
-    use_chat_completions_api: true
-- model_name: impossibl/deepseek/deepseek-v4.1-flash
-  litellm_params:
-    model: openai/deepseek/deepseek-v4.1-flash
-    api_base: https://api.impossibl.com/v1
-    api_key: os.environ/IMPOSSIBL_API_KEY
-    use_chat_completions_api: true
-- model_name: impossibl/qwen/qwen3.8-27b
-  litellm_params:
-    model: openai/qwen/qwen3.8-27b
+    model: openai/openai/gpt-4o-mini
     api_base: https://api.impossibl.com/v1
     api_key: os.environ/IMPOSSIBL_API_KEY
     use_chat_completions_api: true

@@ -3,7 +3,7 @@ layout: default
 title: 'gemma-4-31b free: 6 providers, limits and ids, provider probes 2026-12-28'
 description: gemma-4-31b is served free by OpenRouter (free models), Requesty, AIHubMix (free models), Regolo AI, AMD Radeon Cloud Token Factory and Opper. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemma-4-31b/
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 crumb: gemma-4-31b
 ---
 
@@ -67,7 +67,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 <details markdown="block">
 <summary>Provider-wide limits</summary>
 
-- Limits, in the vendor's words: Free IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply to their named model IDs; the remaining routes have no numerical budget published. Request limits and campaign durations apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI advises against agentic coding with the listed LFM models.
+- Limits, in the vendor's words: Free IDs end in -free. Paid variants are metered at list prices. Each account has separate request and token limits per model. Check the limits for the exact ID, including the Coding prefix. Some routes have no published cap. nemotron-3.5-content-safety-free is a classifier. LiquidAI advises against agentic coding with the listed LFM models.
 
 </details>
 

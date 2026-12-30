@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'glm-5.4 free: 2 providers, limits and ids, provider probes 2026-12-28'
-description: glm-5.4 is served free by AIHubMix (free models) and ZCode (Z.ai). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'glm-5.4 free: 1 provider, limits and ids, provider probes 2026-12-28'
+description: glm-5.4 is served free by ZCode (Z.ai). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-5.4/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: glm-5.4
 ---
 
@@ -11,32 +11,11 @@ crumb: glm-5.4
 
 # Where glm-5.4 is free
 
-**2 rows on the list serve `glm-5.4` free:** AIHubMix (free models) and ZCode (Z.ai). None asks for a card. The providers' last scheduled probes were on 2026-12-28; their offers are rechecked twice a week.
+**One row on the list serves `glm-5.4` free:** ZCode (Z.ai). It asks for no card. The provider's last scheduled probe was on 2026-12-28; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## Who serves it free
-
-### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
-
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-12-10
-
-OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
-
-- Limits, in the vendor's words: Coding routes: 5 requests/minute; 100 requests/day; 1,000,000 tokens/day per account per model; for `coding-glm-5.4-free`
-
-<details markdown="block">
-<summary>Provider-wide limits</summary>
-
-- Limits, in the vendor's words: Free IDs end in -free; paid twins are metered at list prices. The daily request and token caps are independent per account and model, rather than a pool to split across models. Published caps apply to their named model IDs; the remaining routes have no numerical budget published. Request limits and campaign durations apply to their named IDs. nemotron-3.5-content-safety-free is a classifier; LiquidAI advises against agentic coding with the listed LFM models.
-
-</details>
-
-- Base URL: `https://aihubmix.com/v1`
-- Key: `AIHUBMIX_API_KEY` — get one at <https://console.aihubmix.com/workspaces/default/keys>
-- Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://aihubmix.com`
-- Codex CLI: [`configs/codex/aihubmix.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/aihubmix.config.toml) — copy it to `~/.codex/`, then `codex -p aihubmix -m coding-glm-5.4-free`; set up on the lane by the vendor's own page, <https://docs.aihubmix.com/en/api/Codex-CLI>: "Connect AIHubMix in Codex (CLI and desktop app)"
-- Callable ids: `coding-glm-5.4-free`
 
 ### [ZCode (Z.ai)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zcode/)
 
@@ -52,6 +31,7 @@ Use the Start Plan in the official app. Check the available models and remaining
 
 ## Rows that listed it before
 
+- [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/) — listed 2026-12-10 to 2026-12-30
 - [TheGitAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/) — listed 2026-12-21 to 2026-12-24; the row itself is archived
 
 ## Related models

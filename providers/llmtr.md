@@ -28,8 +28,6 @@ Nemotron Ultra: Daily usage allowance: amount not published; scope not published
 
 Nemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`
 
-LFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`
-
 Parallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`
 
 North Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`
@@ -48,8 +46,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 
 - Base URL: `https://llmtr.com/v1`
 - Key: `LLMTR_API_KEY` — get one at <https://llmtr.com/dashboard/api-keys>
-- Callable ids: `thinkingmachines/inkling-2-mini-free`, `nvidia/nemotron-3.5-super-vl-free`, `nvidia/nemotron-3-ultra-550b-a55b`, `liquid/lfm3-1.7b-free`, `parallel/parallel-free`, `sybil/north-alpha-1`
-- `liquid/lfm3-1.7b-free`: free until 2026-12-30 23:59+03:00 ([conditions](https://llmtr.com/docs/en/gateway/liquid/))
+- Callable ids: `thinkingmachines/inkling-2-mini-free`, `nvidia/nemotron-3.5-super-vl-free`, `nvidia/nemotron-3-ultra-550b-a55b`, `parallel/parallel-free`, `sybil/north-alpha-1`
 - `parallel/parallel-free`: free until 2027-01-04 23:59+03:00 ([conditions](https://llmtr.com/docs/en/gateway/parallel/))
 - Note: On Nemotron3.5 VL, omit reasoning_effort and use reasoning: false to disable thinking. North Alpha tool calls may omit arguments.
 

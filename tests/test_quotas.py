@@ -1054,11 +1054,16 @@ def test_same_label_cannot_share_different_caps_between_models():
     assert '100 requests/hour' in paragraphs[1] and '`two`' in paragraphs[1] and '`one`' not in paragraphs[1]
 
 
-def test_one_time_grant_cannot_look_like_a_recurring_allowance():
-    from freetier_radar.quotas import UsageQuota
-    quota=UsageQuota.model_validate({**QUOTA,'amount':10,'unit':'USD',
-        'period':'one-time','scope':'account','quote':'$10 signup credit'})
-    assert '$10 once per account' == quota_text(quota)
+@pytest.mark.parametrize('quote, expected', [
+    ('$10 signup credit', '$10 once per account'),
+    ('The account starts with up to $0.04', 'Up to $0.04 once per account'),
+])
+def test_one_time_grant_cannot_look_like_a_recurring_allowance(quote, expected):
+    grant = dict(source=QUOTA['source'], unit='USD', period='one-time', scope='account',
+                 quote=quote, amount_from_quote=True)
+    assert quota_text(grant) == expected
+    with pytest.raises(ValueError, match='unit and period'):
+        quota_text({**grant, 'period': 'day'})
 
 
 @pytest.mark.parametrize('amount,unit,expected', [

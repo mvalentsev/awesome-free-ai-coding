@@ -3,7 +3,7 @@ layout: default
 title: 'Vectoree free tier: limits, free models, verified 2026-12-28'
 description: Welcome credit for an OpenAI-compatible gateway. Sign up and create a project to start onboarding. The gateway bills later model calls from the organization's wallet at the applicable model prices.
 permalink: /providers/vectoree/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Vectoree
 ---
 
@@ -23,7 +23,7 @@ The free offer is a budget for model usage across the catalog. See Limits for it
 
 ## Limits, in the vendor's words
 
-Maximum welcome credit: $3 once per account (Across three onboarding steps.)
+Welcome credit: Up to $3 once per account (Across three onboarding steps.)
 
 Sign up and create a project to start onboarding. The gateway bills later model calls from the organization's wallet at the applicable model prices.
 

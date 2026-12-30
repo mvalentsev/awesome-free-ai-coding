@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Impossibl free tier: limits, free models, verified 2026-12-28'
-description: Prepaid API gateway with no-card signup credit and a separate grant for claiming the account by email. Create an account by API and claim it by email. The claim grant applies once per person and mailbox. Some models require a completed credit purchase and return `403 billing_required` without it…
+description: An OpenAI-compatible gateway with limited starting credit for accounts created through the API. Check the returned balance before making a request. Daily and per-address limits can leave a new account with no credit. Until someone claims the account or buys credits, only GPT-4o mini is available…
 permalink: /providers/impossibl/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Impossibl
 ---
 
@@ -15,7 +15,7 @@ crumb: Impossibl
 
 ## What you get
 
-Prepaid API gateway with no-card signup credit and a separate grant for claiming the account by email.
+An OpenAI-compatible gateway with limited starting credit for accounts created through the API.
 
 ## Free models
 
@@ -23,23 +23,25 @@ The free offer is a budget for model usage across the catalog. See Limits for it
 
 ## Limits, in the vendor's words
 
-Signup credit: $0.05 (period not published) per account
+Starting credit: Up to $0.05 once per account
 
-Email-claim grant: $1 once per account
-
-Create an account by API and claim it by email. The claim grant applies once per person and mailbox. Some models require a completed credit purchase and return `403 billing_required` without it. A card or promotional credit alone does not qualify. The eligible models are not published. Top-ups start at $5 plus a 5% fee.
+Check the returned balance before making a request. Daily and per-address limits can leave a new account with no credit. Until someone claims the account or buys credits, only GPT-4o mini is available. Some models still require a purchase after a claim. The email verification bonus depends on an eligible first card top-up. Optional top-ups start “from $5, plus a fixed 5% platform fee” before tax. The gateway may log prompts and responses for debugging.
 
 ## Where it is offered
 
 The vendor names no country it keeps the offer from ([source](https://impossibl.com/terms), read 2026-09-26).
+
+## What happens to what you send
+
+Training policy not established. In the vendor's words: “by default, requests can go to providers that are not verified to exclude them from training” ([source](https://api.impossibl.com/auth.md)).
 
 ## Connect
 
 - Base URL: `https://api.impossibl.com/v1`
 - Key: `IMPOSSIBL_API_KEY` — get one at <https://impossibl.com/dashboard>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://api.impossibl.com`
-- Callable ids: `deepseek/deepseek-v4.1-flash`, `qwen/qwen3.8-27b`, `zai/glm-5.3-flash`
-- Note: Check the model price and your available credit before use. For Claude Code, set ANTHROPIC_BASE_URL to the Anthropic endpoint and clear ANTHROPIC_API_KEY to use the bearer token.
+- Callable ids: `openai/gpt-4o-mini`
+- Note: Run function tools locally. Gateway tools, web search and personal provider keys are unavailable before a claim or purchase. For Claude Code, set ANTHROPIC_BASE_URL to the gateway root and clear ANTHROPIC_API_KEY to use the bearer token.
 
 Try it from your terminal with your key in `IMPOSSIBL_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
@@ -47,16 +49,18 @@ Try it from your terminal with your key in `IMPOSSIBL_API_KEY` — it goes from 
 curl -s https://api.impossibl.com/v1/chat/completions \
   -H "Authorization: Bearer $IMPOSSIBL_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model":"zai/glm-5.3-flash","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+  -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
 ```
 
 ## Evidence
 
-- Probe: the page at <https://impossibl.com/llms.txt>, anchored on `claiming adds an extra $1`, `a $0.05 signup bonus`; ids checked in <https://api.impossibl.com/v1/models>
+- Probe: the page at <https://impossibl.com/docs/api-reference/create-a-funded-account-agent-onboarding.md>, anchored on `The account starts with up to $0.05`, `runs openai/gpt-4o-mini only, until a person claims it or credits are bought`, `Past that an account starts at $0.`; ids checked in <https://api.impossibl.com/v1/models>
+- Source: <https://impossibl.com/docs/api-reference/create-a-funded-account-agent-onboarding.md>
 - Source: <https://impossibl.com/llms.txt>
 - Source: <https://api.impossibl.com/auth.md>
 - Source: <https://impossibl.com/docs/billing>
 - Source: <https://impossibl.com/docs/integrations>
+- Source: <https://impossibl.com/privacy>
 
 ## History
 

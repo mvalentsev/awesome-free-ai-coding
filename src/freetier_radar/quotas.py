@@ -599,7 +599,7 @@ class UsageQuota(BaseModel):
                        'minute':r'\b(?:minutes?|min|menit|rpm|tpm|минуту)\b', 'hour':r'\b(?:hours?|rph)\b|小时',
                        'day':r'\b(?:days?|daily|hari|rpd|günde|günlük|сутки)\b|每天|每日|24小时', 'week':r'\b(?:weeks?|weekly)\b|周',
                        'month':r'\b(?:months?|monthly|mo)\b|每月|月',
-                       'one-time':r'\b(?:one.time|sign.?up|welcome|initial|new accounts?|new users?|registration|trials?|preview|once|first time)\b|注册|首次|试用|仅可领取一次',
+                       'one-time':r'\b(?:one.time|sign.?up|welcome|initial|new accounts?|new users?|registration|trials?|preview|once|first time|account starts with)\b|注册|首次|试用|仅可领取一次',
                        'concurrent':r'\b(?:concurrent|concurrency|simultaneous|simultaneously|in flight|at a time|at once)\b|并发',
                        None:''}[self.period]
             period_evidence = self.period_quote or phrase
@@ -815,6 +815,8 @@ def quota_value(q: UsageQuota) -> str:
     if q.period == 'concurrent':
         value += ' at once'
     elif q.period == 'one-time':
+        if q.unit == 'USD' and re.search(r'\b(?:up to|at most)\s+\$', q.value_phrase or q.quote, re.I):
+            value = 'Up to ' + value
         value += ' once'
     elif q.period is None:
         value += ' (period not published)'
