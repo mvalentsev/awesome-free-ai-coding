@@ -355,6 +355,8 @@ an explicit amount to this form when the selected phrase gives that value alone.
 Leave the amount and the flag out for an unpublished cap. The probe checks the
 whole number in the phrase, so “200 requests” cannot match “1,200 requests”.
 The published quota still includes the numeric amount.
+In a Chinese allowance such as `50w token 免费推理额度`, the amount is
+`500,000` tokens. Preserve the original wording in the quote.
 For a page label such as `Model 1.0: 50 RPD`, keep the full quote and set
 `amount_from_quote: true`. The number immediately before the rate unit
 supplies the cap. The unit must match the quota's period and measure.

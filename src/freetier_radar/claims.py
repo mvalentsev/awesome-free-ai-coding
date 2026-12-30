@@ -593,6 +593,13 @@ def _payment_tiers(root: Path) -> tuple[str, ...]:
     return ("rpm", "rpd", "min_paid_usd", *upgrades)
 
 
+def _chinese_token_allowance(root: Path) -> tuple[str, ...]:
+    trial = UsageQuota(amount_from_quote=True, unit="tokens", scope="account-model", period="one-time",
+                       source="https://example.org/trial", quote="50w token 免费推理额度",
+                       period_quote="在关闭后无法重新开启")
+    return trial.quote, f"{trial.amount:,.0f}"
+
+
 def _request_rates(root: Path, *, table: bool = False) -> tuple[str, ...]:
     rpm, rph, rpd = (("requests", p) for p in ("minute", "hour", "day"))
     examples = {
@@ -903,6 +910,9 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
               amount=30, unit='requests', period='minute', scope='account',
               source='https://example.org/pricing', quote='30 requests per minute').amount_from_quote else (),
           "quotas.UsageQuota; registry round trip and HTTP drift controls in tests/test_quotas.py"),
+    Claim("CONTRIBUTING.md", r'In a Chinese allowance such as `([^`]+)`, the amount is\s+`([^`]+)` tokens',
+          _chinese_token_allowance,
+          "quotas._numbers and the Chinese trial unit controls in tests/test_quotas.py", generated=True),
     Claim("CONTRIBUTING.md", r'For a table, set `(amount_from_quote): true` with the full value\s+in `table\.(cell_part)`',
           lambda root: ('amount_from_quote', 'cell_part') if ('amount_from_quote' in UsageQuota.model_fields
                             and 'cell_part' in QuotaTable.model_fields) else (),

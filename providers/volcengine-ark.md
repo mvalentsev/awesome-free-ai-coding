@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'Volcengine Ark (new-user inference trial) free tier: limits, free models, verified 2026-12-28'
-description: No-card online inference trial for new accounts. Registration requires a phone number that receives SMS at +86. Enable the safe trial mode before opening paid model service and check each model's remaining allowance in the console. Each model's quota is shared by subaccounts and by its base and…
+description: No-card online inference trial for new accounts. Registration requires SMS at +86. Safe Experience Mode is off by default. Enable it before activating any model. Once you turn it off, you cannot re-enable it and overages are billed. The allowance is shared across subaccounts and the base and…
 permalink: /providers/volcengine-ark/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Volcengine Ark (new-user inference trial)
 ---
 
@@ -23,9 +23,9 @@ The vendor does not identify which models the free offer includes. See Limits fo
 
 ## Limits, in the vendor's words
 
-One-time tokens allowance: see your account for values per account per model
+Safe Experience Mode: 500,000 tokens once per account per model
 
-Registration requires a phone number that receives SMS at +86. Enable the safe trial mode before opening paid model service and check each model's remaining allowance in the console. Each model's quota is shared by subaccounts and by its base and fine-tuned models. Trial mode stops inference near exhaustion. Batch inference, plug-ins and cache storage are billed separately.
+Registration requires SMS at +86. Safe Experience Mode is off by default. Enable it before activating any model. Once you turn it off, you cannot re-enable it and overages are billed. The allowance is shared across subaccounts and the base and fine-tuned versions of each eligible model. At exhaustion the API returns `429 SetLimitExceeded`. Check model status because the displayed balance can lag. Batch jobs, plug-ins, knowledge bases and cache storage cost extra.
 
 ## Where it is offered
 
@@ -47,10 +47,11 @@ curl -s https://ark.cn-beijing.volces.com/api/v3/models \
 
 ## Evidence
 
-- Probe: the page at <https://docs.volcengine.com/docs/ark/activation-management?lang=zh>, anchored on `50w token 免费额度`, `接近免费额度后服务将暂停`
+- Probe: the page at <https://docs.volcengine.com/docs/ark/free-tokens-only-mode?lang=zh>, anchored on `模型消耗完平台赠送的 50w token 免费推理额度时对应模型服务将自动暂停`, `免费额度用尽后服务将暂停，避免产生额外费用`, `默认状态下安心体验模式关闭`
 - Source: <https://docs.volcengine.com/docs/ark/activation-management?lang=zh>
 - Source: <https://docs.volcengine.com/docs/ark/quick-start-beginner?lang=zh>
 - Source: <https://docs.volcengine.com/docs/account-related/account-registration-process?lang=zh>
+- Source: <https://docs.volcengine.com/docs/ark/free-tokens-only-mode?lang=zh>
 
 ## History
 

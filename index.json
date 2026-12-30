@@ -20678,21 +20678,22 @@
       "source_urls": [
         "https://docs.volcengine.com/docs/ark/activation-management?lang=zh",
         "https://docs.volcengine.com/docs/ark/quick-start-beginner?lang=zh",
-        "https://docs.volcengine.com/docs/account-related/account-registration-process?lang=zh"
+        "https://docs.volcengine.com/docs/account-related/account-registration-process?lang=zh",
+        "https://docs.volcengine.com/docs/ark/free-tokens-only-mode?lang=zh"
       ],
       "card_required": false,
       "offering": "No-card online inference trial for new accounts",
-      "limits": "One-time tokens allowance: see your account for values per account per model\n\nRegistration requires a phone number that receives SMS at +86. Enable the safe trial mode before opening paid model service and check each model's remaining allowance in the console. Each model's quota is shared by subaccounts and by its base and fine-tuned models. Trial mode stops inference near exhaustion. Batch inference, plug-ins and cache storage are billed separately.",
+      "limits": "Safe Experience Mode: 500,000 tokens once per account per model\n\nRegistration requires SMS at +86. Safe Experience Mode is off by default. Enable it before activating any model. Once you turn it off, you cannot re-enable it and overages are billed. The allowance is shared across subaccounts and the base and fine-tuned versions of each eligible model. At exhaustion the API returns `429 SetLimitExceeded`. Check model status because the displayed balance can lag. Batch jobs, plug-ins, knowledge bases and cache storage cost extra.",
       "quotas": [
         {
+          "amount": 500000.0,
           "unit": "tokens",
           "period": "one-time",
           "scope": "account-model",
-          "state": "account-specific",
-          "source": "https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh",
-          "quote": "免费推理额度，不同模型分别计算，主账号下共享",
-          "reviewed_on": "2026-12-30",
-          "amount": null
+          "label": "Safe Experience Mode",
+          "source": "https://docs.volcengine.com/docs/ark/free-tokens-only-mode?lang=zh",
+          "quote": "模型消耗完平台赠送的 50w token 免费推理额度时对应模型服务将自动暂停",
+          "period_quote": "仅针对新用户体验免费额度，在关闭后无法重新开启"
         }
       ],
       "free_part": "unnamed",
@@ -20718,10 +20719,11 @@
       },
       "probe": {
         "type": "page-keywords",
-        "endpoint": "https://docs.volcengine.com/docs/ark/activation-management?lang=zh",
+        "endpoint": "https://docs.volcengine.com/docs/ark/free-tokens-only-mode?lang=zh",
         "keywords": [
-          "50w token 免费额度",
-          "接近免费额度后服务将暂停"
+          "模型消耗完平台赠送的 50w token 免费推理额度时对应模型服务将自动暂停",
+          "免费额度用尽后服务将暂停，避免产生额外费用",
+          "默认状态下安心体验模式关闭"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -20739,7 +20741,7 @@
         "models": [],
         "ids": [],
         "what": "No-card online inference trial for new accounts",
-        "limits": "One-time tokens allowance: see your account for values per account per model\n\nRegistration requires a phone number that receives SMS at +86. Enable the safe trial mode before opening paid model service and check each model's remaining allowance in the console. Each model's quota is shared by subaccounts and by its base and fine-tuned models. Trial mode stops inference near exhaustion. Batch inference, plug-ins and cache storage are billed separately.",
+        "limits": "Safe Experience Mode: 500,000 tokens once per account per model\n\nRegistration requires SMS at +86. Safe Experience Mode is off by default. Enable it before activating any model. Once you turn it off, you cannot re-enable it and overages are billed. The allowance is shared across subaccounts and the base and fine-tuned versions of each eligible model. At exhaustion the API returns `429 SetLimitExceeded`. Check model status because the displayed balance can lag. Batch jobs, plug-ins, knowledge bases and cache storage cost extra.",
         "why": "",
         "access": "",
         "modelAccess": {},

@@ -301,6 +301,9 @@ _NUMBER_WORDS = {'one':1,'two':2,'three':3,'four':4,'five':5,'six':6,'seven':7,'
 
 
 def _numbers(text: str) -> set[float]:
+    # https://docs.volcengine.com/docs/ark/free-tokens-only-mode?lang=zh
+    # checked 2026-12-30. Only expand w as 万 in a Chinese token allowance.
+    text = re.sub(r'(?<=\d)w(?=\s+tokens?\s+免费(?:推理)?额度)', '万', text)
     # LLMTR uses Turkish "500.000" and "500 bin" for its daily token cap:
     # https://llmtr.com/blog/shanghai-ai-lab-modelleri-intern-s2-atria-dawn-agents-a1-sage
     # checked 2026-10-23. Require Turkish context for ambiguous dot grouping;
@@ -608,7 +611,7 @@ class UsageQuota(BaseModel):
                        'minute':r'\b(?:minutes?|min|menit|rpm|tpm|минуту)\b', 'hour':r'\b(?:hours?|rph)\b|小时',
                        'day':r'\b(?:days?|daily|hari|rpd|günde|günlük|сутки)\b|每天|每日|24小时', 'week':r'\b(?:weeks?|weekly)\b|周',
                        'month':r'\b(?:months?|monthly|mo)\b|每月|月',
-                       'one-time':r'\b(?:one.time|sign.?up|welcome|initial|new accounts?|new users?|registration|trials?|preview|once|first time|account starts with)\b|注册|首次|试用|仅可领取一次',
+                       'one-time':r'\b(?:one.time|sign.?up|welcome|initial|new accounts?|new users?|registration|trials?|preview|once|first time|account starts with)\b|注册|首次|试用|仅可领取一次|在关闭后无法重新开启',
                        'concurrent':r'\b(?:concurrent|concurrency|simultaneous|simultaneously|in flight|at a time|at once)\b|并发',
                        None:''}[self.period]
             period_evidence = self.period_quote or phrase

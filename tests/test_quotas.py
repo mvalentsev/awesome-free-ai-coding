@@ -1294,3 +1294,16 @@ def test_daily_account_caps_share_one_quote_and_cannot_swap_units():
     for change in ({'value_phrase': '25 requests'}, {'scope': 'key'}, {'unit': 'credits'}, {'window': 2}):
         with pytest.raises(ValueError, match='quota'):
             Entry.model_validate({**BASE, 'quotas': [{**quota('tokens'), **change}]})
+
+
+def test_chinese_trial_tokens_use_ten_thousands_only_with_localized_units():
+    from freetier_radar.quotas import _numbers
+    from freetier_radar.models import _row_payload
+
+    trial = dict(amount_from_quote=True, unit='tokens', period='one-time', scope='account-model',
+                 quote='平台赠送的 50w token 免费推理额度', period_quote='在关闭后无法重新开启')
+    row = Entry.model_validate({**BASE, 'quotas': [trial]})
+    assert row.quotas[0].amount == 500000
+    assert 'amount' not in _row_payload(row)['quotas'][0]
+    assert _numbers('75w token 免费额度') == {750000}
+    assert _numbers('50w token') == _numbers('50W power') == {50}
