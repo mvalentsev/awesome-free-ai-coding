@@ -24406,7 +24406,7 @@
       ],
       "card_required": false,
       "offering": "Shared Kilo Gateway chat and tools",
-      "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nThe shared pool rotates frequently. Its capacity estimates do not guarantee a personal allowance. Use only public examples. A model can be online through a different provider that requires its own key.",
+      "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nCapacity estimates do not guarantee a personal allowance. Use only public examples.",
       "quotas": [
         {
           "unit": "requests",
@@ -24426,16 +24426,19 @@
         "key_url": "https://wireseal.dev/keys",
         "auth": "api-key",
         "openai_compatible": true,
-        "model_ids": [
-          "reflection/beam-contributor"
-        ],
+        "model_ids": [],
+        "no_ids": "the available IDs can change between catalog updates",
         "anthropic_base_url": "https://api.wireseal.dev",
         "codex": {
           "base_url": "https://api.wireseal.dev/v1",
           "source": "https://wireseal.dev/guides/free-codex-cli-api",
           "quote": "How to Run Codex CLI Free (OpenAI /v1/responses Gateway)"
         },
-        "note": "Sign in for a Wireseal key. Allow the non-ZDR pool and check `/v1/models?provider=kilo-gateway` with your key. To restrict Chat Completions to Kilo Gateway, send `\"provider\": {\"only\": [\"kilo-gateway\"]}`."
+        "note": "Check `/v1/models?provider=kilo-gateway` with your Wireseal key before each session. Look for a live route with tool support that needs no separate provider key. The `:zdr` option blocks this pool.",
+        "notice": {
+          "since": "2026-12-30",
+          "text": "The shared Kilo Gateway pool has no reliable tool-capable route. A model marked live in the general catalog may require a separate provider key."
+        }
       },
       "data_use": {
         "trains": "yes",
@@ -24495,11 +24498,9 @@
       "search": {
         "name": "Wireseal",
         "models": [],
-        "ids": [
-          "reflection/beam-contributor"
-        ],
+        "ids": [],
         "what": "Shared Kilo Gateway chat and tools",
-        "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nThe shared pool rotates frequently. Its capacity estimates do not guarantee a personal allowance. Use only public examples. A model can be online through a different provider that requires its own key.",
+        "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nCapacity estimates do not guarantee a personal allowance. Use only public examples.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -24507,8 +24508,7 @@
           "id": "aggregator"
         },
         "flags": [
-          "nocard",
-          "claude"
+          "nocard"
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/wireseal/"
@@ -25749,7 +25749,6 @@
       "gonka-broker",
       "moark",
       "sarvam",
-      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",
@@ -25841,7 +25840,6 @@
       "gonka-broker",
       "moark",
       "sarvam",
-      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",
@@ -25907,7 +25905,6 @@
       "the-grid",
       "gonka-broker",
       "moark",
-      "wireseal",
       "hackrouter",
       "freeinference",
       "fireworks-ai",
@@ -25963,7 +25960,6 @@
       "gonka-broker",
       "moark",
       "sarvam",
-      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",

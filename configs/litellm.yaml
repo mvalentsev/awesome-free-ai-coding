@@ -21,6 +21,7 @@
 # Optional groups: free/nokey. A group can send your code to any provider in
 # it. Quota errors stay within the selected group. Choose a named deployment
 # to pin the provider.
+# Left out: Wireseal — the published route is unavailable.
 # Left out: Pollinations.AI — the published route is unavailable.
 # Left out: Kilo Code — its keyless lane rejects the proxy's `Authorization: Bearer none` header.
 # Left out: VLM Run Gateway — its keyless lane rejects the proxy's `Authorization: Bearer none` header.
@@ -1425,12 +1426,6 @@ model_list:
     model: openai/sarvam-105b
     api_base: https://api.sarvam.ai/v1
     api_key: os.environ/SARVAM_API_KEY
-    use_chat_completions_api: true
-- model_name: wireseal/reflection/beam-contributor
-  litellm_params:
-    model: openai/reflection/beam-contributor
-    api_base: https://api.wireseal.dev/v1
-    api_key: os.environ/WIRESEAL_API_KEY
     use_chat_completions_api: true
 - model_name: zro/deepseek-v4.1-flash
   litellm_params:

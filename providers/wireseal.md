@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Wireseal free tier: limits, free models, verified 2026-12-29'
-description: Shared Kilo Gateway chat and tools. The shared pool rotates frequently. Its capacity estimates do not guarantee a personal allowance. Use only public examples. A model can be online through a different provider that requires its own key.
+description: Shared Kilo Gateway chat and tools. Capacity estimates do not guarantee a personal allowance. Use only public examples.
 permalink: /providers/wireseal/
 last_modified_at: 2026-12-30
 crumb: Wireseal
@@ -11,7 +11,9 @@ crumb: Wireseal
 
 # Wireseal free tier
 
-🧭 Aggregators (one key, many providers) · no card · not offered in Iran, Syria, Cuba and 1 more place · provisional — added on 2026-12-29, a regular row from the first probe it passes on or after 2027-01-12 · **live** — last verified by a probe on 2026-12-29 · [wireseal.dev](https://wireseal.dev/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · not offered in Iran, Syria, Cuba and 1 more place · provisional — added on 2026-12-29, a regular row from the first probe it passes on or after 2027-01-12 · last verified by a probe on 2026-12-29 · [wireseal.dev](https://wireseal.dev/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+
+> ⚠️ **Does not work as published since 2026-12-30.** The shared Kilo Gateway pool has no reliable tool-capable route. A model marked live in the general catalog may require a separate provider key.
 
 ## What you get
 
@@ -25,7 +27,7 @@ No free model family is currently listed here; callable ids, where the row has t
 
 Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP
 
-The shared pool rotates frequently. Its capacity estimates do not guarantee a personal allowance. Use only public examples. A model can be online through a different provider that requires its own key.
+Capacity estimates do not guarantee a personal allowance. Use only public examples.
 
 ## Where it is offered
 
@@ -40,18 +42,8 @@ What you send may be used to train or improve models. In the vendor's words: “
 - Base URL: `https://api.wireseal.dev/v1`
 - Key: `WIRESEAL_API_KEY` — get one at <https://wireseal.dev/keys>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://api.wireseal.dev`
-- Codex CLI: [`configs/codex/wireseal.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/wireseal.config.toml) — copy it to `~/.codex/`, then `codex -p wireseal`; set up on the lane by the vendor's own page, <https://wireseal.dev/guides/free-codex-cli-api>: "How to Run Codex CLI Free (OpenAI /v1/responses Gateway)"
-- Callable ids: `reflection/beam-contributor`
-- Note: Sign in for a Wireseal key. Allow the non-ZDR pool and check `/v1/models?provider=kilo-gateway` with your key. To restrict Chat Completions to Kilo Gateway, send `"provider": {"only": ["kilo-gateway"]}`.
-
-Try it from your terminal with your key in `WIRESEAL_API_KEY` — it goes from your machine to the vendor and nowhere else:
-
-```sh
-curl -s https://api.wireseal.dev/v1/chat/completions \
-  -H "Authorization: Bearer $WIRESEAL_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{"model":"reflection/beam-contributor","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
-```
+- Callable ids: none listed — the available IDs can change between catalog updates
+- Note: Check `/v1/models?provider=kilo-gateway` with your Wireseal key before each session. Look for a live route with tool support that needs no separate provider key. The `:zdr` option blocks this pool.
 
 ## Evidence
 
