@@ -1458,6 +1458,22 @@
         }
       }
     },
+    "ai-horde": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "AI Horde",
+      "options": {
+        "baseURL": "https://oai.aihorde.net/v1"
+      },
+      "models": {
+        "Qwen/Qwen4-35B-A3B": {
+          "name": "Qwen/Qwen4-35B-A3B",
+          "options": {
+            "max_completion_tokens": 512,
+            "max_tokens": 512
+          }
+        }
+      }
+    },
     "impossibl": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Impossibl",

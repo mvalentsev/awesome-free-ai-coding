@@ -22,9 +22,10 @@
 # it. Quota errors stay within the selected group. Choose a named deployment
 # to pin the provider.
 # Left out: Pollinations.AI — the published route is unavailable.
-# Left out: Kilo Code — its keyless lane answers only a call with no Authorization header, and LiteLLM sends one on every call.
-# Left out: VLM Run Gateway — its keyless lane answers only a call with no Authorization header, and LiteLLM sends one on every call.
-# Left out: OVHcloud AI Endpoints — its keyless lane answers only a call with no Authorization header, and LiteLLM sends one on every call.
+# Left out: Kilo Code — its keyless lane rejects the proxy's `Authorization: Bearer none` header.
+# Left out: VLM Run Gateway — its keyless lane rejects the proxy's `Authorization: Bearer none` header.
+# Left out: AI Horde — its keyless lane rejects the proxy's `Authorization: Bearer none` header.
+# Left out: OVHcloud AI Endpoints — its keyless lane rejects the proxy's `Authorization: Bearer none` header.
 model_list:
 - model_name: google-ai-studio/gemini-3.8-flash
   litellm_params:

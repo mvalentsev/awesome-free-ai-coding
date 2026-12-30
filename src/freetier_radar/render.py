@@ -29,10 +29,10 @@ from .models import (utc_today, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAILURES, CHEC
                      folded_into, entry_id_family, is_archived,
                      is_archived_for_good, is_blocked, is_watch_current, lane_ids, live_families,
                      load_blocklist, load_registry, load_watchlist, probe_frequency,
-                     access_words, expire_entries, family_access, id_access, restricted_access,
+                     access_words, chat_completions_url, expire_entries, family_access, id_access, restricted_access,
                      save_registry, preferred_ids)
 # The promotion day is the probe's, and the pages say how far off it is.
-from .prober import PROVISIONAL_PROMOTE_DAYS
+from .prober import PROVISIONAL_PROMOTE_DAYS, PROXY_BEARER
 # The bars a family's score must clear to be called frontier or strong, which
 # the pages state beside the answer, and the scores the tiers were read off.
 from .tiers import FRONTIER_WITHIN, LEADERBOARD_URL, SCORES_PATH, STRONG_WITHIN
@@ -981,7 +981,7 @@ def _curl(base_url: str, model_id: str, asks: list[tuple[str, str]],
     one each provider page offers for checking a key — with the key read from
     the reader's own environment, since a key belongs in their terminal and
     nowhere else (`_try_it`)."""
-    lines = [f"curl -s {base_url.rstrip('/')}/chat/completions \\"]
+    lines = [f"curl -s {chat_completions_url(base_url)} \\"]
     if key:
         lines.append(f'  -H "Authorization: Bearer {key}" \\')
     lines.append("  -H 'Content-Type: application/json' \\")
@@ -1988,9 +1988,7 @@ def litellm_command(config: str = "configs/litellm.yaml") -> str:
 
 
 def _litellm_lanes(entries: list[Entry], today: date) -> list[Entry]:
-    """The configurable rows LiteLLM can call. It sends a bearer token on every
-    call — `api_key: none` goes out as "Bearer none" — so a keyless lane that
-    refuses one (`api.refuses_bearer`) cannot be reached through it at all."""
+    """Exclude lanes that reject the proxy's configured placeholder token."""
     return [e for e in _configurable(entries, today) if not e.api.refuses_bearer]
 
 
@@ -3444,8 +3442,8 @@ def _write_artifacts(registry_path: Path, root: Path, inputs: _RenderInputs) -> 
         + _litellm_groups_note(litellm_groups(entries, today))
         + "".join(f"# Left out: {e.name} — {why}.\n"
                   for e in _connectable(entries, today) for why in _static_blockers(e))
-        + "".join(f"# Left out: {e.name} — its keyless lane answers only a call with no "
-                  "Authorization header, and LiteLLM sends one on every call.\n"
+        + "".join(f"# Left out: {e.name} — its keyless lane rejects the proxy's "
+                  f"`Authorization: {PROXY_BEARER}` header.\n"
                   for e in _configurable(entries, today) if e.api.refuses_bearer)
         + yaml.safe_dump(build_litellm_config(entries, today), sort_keys=False,
                          allow_unicode=True),

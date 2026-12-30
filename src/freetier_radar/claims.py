@@ -481,8 +481,25 @@ def _catalog_route_policy(root: Path) -> tuple[str, ...]:
     required = {'access_tier': 'standard', 'paused': False}
     routes = [{'access_tier': 'standard', 'paused': True},
               {'access_tier': 'premium', 'paused': False}]
-    return ('One route',) if (not _matches_catalog_requirement(routes, required)
-                              and _matches_catalog_requirement([*routes, required], required)) else ()
+    names = ['tools', 'tool_choice']
+    if (_matches_catalog_requirement(['extra', *names], names)
+            and not _matches_catalog_requirement(names[:1], names)
+            and not _matches_catalog_requirement(routes, required)
+            and _matches_catalog_requirement([*routes, required], required)):
+        return f"supported_parameters: [{', '.join(names)}]", 'One route'
+    return ()
+
+
+def _review_marker_access(root: Path) -> tuple[str, ...]:
+    from .review import opencode_read_permissions, opencode_run_flags
+    flags = opencode_run_flags('--standalone --auto')
+    rules = opencode_read_permissions(flags, Path('marker.txt'))['permissions']
+    if flags == ['--standalone'] and rules == [
+        {'action': '*', 'resource': '*', 'effect': 'deny'},
+        {'action': 'read', 'resource': 'marker.txt', 'effect': 'allow'},
+    ]:
+        return ('read',)
+    return ()
 
 
 def _catalog_binding_source(root: Path) -> tuple[str, ...]:
@@ -609,6 +626,24 @@ def _shared_output_cap(root: Path) -> tuple[str, ...]:
         {"context_tokens": {"one": 64, "two": 128}, "output_tokens": 32}]})
     pairs = [(m.context_tokens, m.output_tokens) for m in api.model_limits.values()]
     return ("context_tokens", "output_tokens") if pairs == [(64, 32), (128, 32)] else ()
+
+
+def _paired_output_limits(root: Path) -> tuple[str, ...]:
+    from .models import _link_evidence
+    rule = (f"{OPENCODE_LEGACY_OUTPUT_FIELD} and {OPENCODE_OUTPUT_FIELD} accept L to H "
+            "and must agree when both are sent. The default is D when neither is sent.")
+    evidence = {"source": "https://vendor.example/limits",
+                "quote": rule.replace("L", "8").replace("H", "64").replace("D", "32")}
+    name = "opencode_output_sources"
+    api = ApiInfo(base_url="https://vendor.example/v1", model_ids=["one", "two"],
+                  opencode_output_sources={"one": evidence, "two": dict(evidence)})
+    row = {"id": "example", "probe": {}, "source_urls": [], "api": api.model_dump(exclude_none=True)}
+    _link_evidence(row)
+    sources = row["api"][name]
+    if (api.opencode_output_sources["one"].paired_limits == (8, 32)
+            and api.opencode_output_tokens == {"one": 32, "two": 32} and sources["one"] is sources["two"]):
+        return name, rule
+    return ()
 
 
 def _catalog_names(root: Path) -> tuple[str, ...]:
@@ -753,9 +788,11 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           r'`(probe\.discover_catalog_matches): true` reports new matching IDs for review',
           _catalog_requirement_fields,
           'models.Probe and prober._catalog_ids; HTTP access and earned-field controls in tests/test_prober.py'),
-    Claim('CONTRIBUTING.md', r'(One route) must match every condition in the mapping',
+    Claim('CONTRIBUTING.md', r'nonempty list such as `([^`]+)`\.[^#]*?(One route) must match every condition in the mapping',
           _catalog_route_policy,
-          'prober._matches_catalog_requirement; HTTP route controls in tests/test_prober.py'),
+          'prober._matches_catalog_requirement; HTTP route controls in tests/test_prober.py', generated=True),
+    Claim('CONTRIBUTING.md', r'The temporary OpenCode configuration allows only a `(read)` of the marker file\.',
+          _review_marker_access, 'review.opencode_read_permissions and live client tests in tests/test_review.py'),
     Claim('CONTRIBUTING.md', r'Set `probe\.(authenticated_models)` for an own-key OpenAI-compatible lane',
           lambda root: tuple(name for name in ('authenticated_models',) if name in Probe.model_fields),
           'models.Entry and prober.probe_entry; HTTP models reachability and earned-field controls in tests/test_prober.py'),
@@ -985,6 +1022,10 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r"`source` and `quote` in `api\.(opencode_output_sources)\[ID\]`",
           lambda root: tuple(k for k in ("opencode_output_sources",) if k in ApiInfo.model_fields),
           "models.ApiInfo and client_limits.model_limit_changes; documented parameter and changed-source HTTP controls in tests/test_nested_catalog.py"),
+    Claim("CONTRIBUTING.md", r"Identical `(opencode_output_sources)` records share a YAML anchor within a lane\.[^#]*?"
+          r"For `([^`]+)`\s+the keyless check requests the minimum L and OpenCode uses the default D\.",
+          _paired_output_limits, "models.OutputBudgetSource.paired_limits and the keyless HTTP controls",
+          generated=True),
     Claim("CONTRIBUTING.md", r"By default, `read: (catalog)` compares the limits",
           lambda root: (ModelLimits.model_fields['read'].default,),
           "prober._catalog_ids; catalog cap drift and unavailable/noninteger metadata HTTP controls in tests/test_prober.py"),

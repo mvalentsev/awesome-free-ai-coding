@@ -478,6 +478,10 @@ API_MODELS_PATH = "/models"
 API_CATALOG_REFERENCE = "api.base_url" + API_MODELS_PATH
 
 
+def chat_completions_url(base_url: str) -> str:
+    return base_url.rstrip("/") + "/chat/completions"
+
+
 def api_catalog_url(base: str | None) -> str | None:
     if isinstance(base, str) and valid_source_url(base) and "?" not in base and "#" not in base:
         return base.rstrip("/") + API_MODELS_PATH
@@ -489,6 +493,9 @@ def catalog_field(kind: ProbeType | str) -> str:
 
 
 CatalogValue = StrictStr | StrictBool | StrictInt
+CatalogName = Annotated[str, Field(min_length=1)]
+CatalogRequirement = (CatalogValue | Annotated[list[CatalogName], Field(min_length=1)]
+                      | Annotated[dict[CatalogName, CatalogValue], Field(min_length=1)])
 
 
 class Probe(BaseModel):
@@ -504,11 +511,8 @@ class Probe(BaseModel):
     catalog: str | None = None
     authenticated_models: bool = Field(default=False, exclude_if=lambda v: not v)
     discover_catalog_matches: StrictBool = Field(default=False, exclude_if=lambda value: not value)
-    catalog_requirements: dict[
-        Annotated[str, Field(min_length=1)],
-        CatalogValue | Annotated[
-            dict[Annotated[str, Field(min_length=1)], CatalogValue], Field(min_length=1)],
-    ] = Field(default_factory=dict, exclude_if=lambda v: not v)
+    catalog_requirements: dict[CatalogName, CatalogRequirement] = Field(
+        default_factory=dict, exclude_if=lambda v: not v)
     # page-keywords: keywords the vendor serves only inside the page's machinery
     # — a framework state blob, an OpenAPI enum, an i18n bundle. `keywords` is
     # read against what the page renders, because an id left behind in a script
@@ -1445,6 +1449,22 @@ class OutputBudgetSource(BaseModel):
             raise ValueError("output budget source must be a public https URL")
         return value
 
+    @property
+    def paired_limits(self) -> tuple[int, int] | None:
+        """The request minimum and default when both parameter names share a range."""
+        # https://haidra-org.github.io/AI-Horde/how-to/send_chat_completions/
+        # checked 2026-12-30. The model catalog lists only the legacy spelling.
+        match = re.fullmatch(
+            rf"{OPENCODE_LEGACY_OUTPUT_FIELD} and {OPENCODE_OUTPUT_FIELD} accept ([1-9][0-9]*) to ([1-9][0-9]*) "
+            r"and must agree when both are sent\. The default is ([1-9][0-9]*) when neither is sent\.",
+            " ".join(self.quote.split()))
+        if not match:
+            return None
+        minimum, maximum, default = map(int, match.groups())
+        if not minimum <= default <= maximum:
+            raise ValueError("output token default must be within the quoted range")
+        return minimum, default
+
 
 class FreeRouter(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -1598,6 +1618,10 @@ class ApiInfo(BaseModel):
             opencode_output_tokens=self.opencode_output_tokens,
             opencode_output_sources=self.opencode_output_sources)
         for mid, source in self.opencode_output_sources.items():
+            if limits := source.paired_limits:
+                if self.opencode_output_tokens.setdefault(mid, limits[1]) != limits[1]:
+                    raise ValueError("output budget must match the quoted default")
+                continue
             tokens = self.opencode_output_tokens.get(mid)
             if tokens is None or tokens not in _numbers(source.quote):
                 raise ValueError("output budget source must quote its chosen token count")
@@ -3344,6 +3368,13 @@ def _row_payload(e: Entry) -> dict:
         del row['access']['source']
     if e.api and e.api.base_url and e.api.codex and e.api.codex.base_url == e.api.base_url.rstrip("/"):
         row["api"]["codex"].pop("base_url")
+    if e.api and e.api.opencode_output_sources:
+        budgets = row["api"]["opencode_output_tokens"]
+        for mid, source in e.api.opencode_output_sources.items():
+            if source.paired_limits:
+                del budgets[mid]
+        if not budgets:
+            del row["api"]["opencode_output_tokens"]
     access_conditions = [row.get('access'), row.get('remaining_free', {}).get('access')]
     for block in (row, row.get('api'), row.get('client_lane'), row.get('page_catalog')):
         if block:
@@ -3651,14 +3682,15 @@ def _link_evidence(row: dict) -> None:
                 reuse(lane.get(checks, {}).get(mid), "source")
         # Only complete, explicitly sourced conditions within the same lane
         # and lifecycle share a record. An inherited source can vary by ID.
-        shared = {}
-        conditions = lane.get("model_access", {})
-        for i, (mid, condition) in enumerate(conditions.items(), 1):
-            if condition.get("source"):
-                key = (mid in active, tuple(sorted(condition.items())))
-                if key not in shared:
-                    shared[key] = _SharedMapping(condition, f"{row['id']}-{field}-access-{i}")
-                conditions[mid] = shared[key]
+        for role, name in (("model_access", "access"), ("opencode_output_sources", "output")):
+            shared = {}
+            conditions = lane.get(role, {})
+            for i, (mid, condition) in enumerate(conditions.items(), 1):
+                if condition.get("source"):
+                    key = (mid in active, tuple(sorted(condition.items())))
+                    if key not in shared:
+                        shared[key] = _SharedMapping(condition, f"{row['id']}-{field}-{name}-{i}")
+                    conditions[mid] = shared[key]
     if row.get("url") in links:
         row["url"] = links[row["url"]]
 

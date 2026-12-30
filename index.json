@@ -205,7 +205,8 @@
       "hackrouter",
       "Heli",
       "Wireseal",
-      "Modelis"
+      "Modelis",
+      "AI Horde"
     ],
     "sections": [
       {
@@ -24642,6 +24643,98 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/modelis/"
+    },
+    {
+      "id": "ai-horde",
+      "name": "AI Horde",
+      "category": "api-free-tier",
+      "url": "https://aihorde.net/",
+      "source_urls": [
+        "https://haidra-org.github.io/AI-Horde/decisions/0035-keep-anonymous-access-on-the-chat-front/",
+        "https://haidra-org.github.io/AI-Horde/how-to/send_chat_completions/",
+        "https://aihorde.net/api/v2/documents/terms",
+        "https://aihorde.net/api/v2/documents/privacy",
+        "https://haidra-org.github.io/AI-Horde/reference/chat_front/",
+        "https://haidra-org.github.io/AI-Horde/reference/service_limits/",
+        "https://oai.aihorde.net/v1/models"
+      ],
+      "card_required": false,
+      "offering": "Anonymous chat and tool calls on volunteer hardware",
+      "limits": "Workers receive your prompts and tool results. Use only public examples. Anonymous requests have lower priority and may be refused under load. “By default the output allowance is 512 to 4096 tokens and the input allowance is 4096 to 16384 prompt tokens, depending on the load on eligible workers.”",
+      "free_part": "models",
+      "models": [],
+      "api": {
+        "base_url": "https://oai.aihorde.net/v1",
+        "auth": "none",
+        "openai_compatible": true,
+        "model_ids": [
+          "Qwen/Qwen4-35B-A3B"
+        ],
+        "opencode_output_tokens": {
+          "Qwen/Qwen4-35B-A3B": 512
+        },
+        "opencode_output_sources": {
+          "Qwen/Qwen4-35B-A3B": {
+            "source": "https://haidra-org.github.io/AI-Horde/how-to/send_chat_completions/",
+            "quote": "max_tokens and max_completion_tokens accept 16 to 16384 and must agree when both are sent. The default is 512 when neither is sent."
+          }
+        },
+        "refuses_bearer": true,
+        "note": "Omit the Authorization header. Check /v1/models for online workers and tool support before starting. Worker variants and available context can change between requests. Keep the prompt short, including tool definitions."
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-30",
+        "source": "https://aihorde.net/api/v2/documents/terms",
+        "quote": "You are not located in a country that is subject to the United States government embargo",
+        "read": "quote",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://haidra-org.github.io/AI-Horde/decisions/0035-keep-anonymous-access-on-the-chat-front/",
+        "keywords": [
+          "an anonymous chat request is served free up to the free output allowance",
+          "A request without an Authorization header uses the anonymous key"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "catalog": "https://oai.aihorde.net/v1/models",
+        "catalog_requirements": {
+          "supported_parameters": [
+            "tools",
+            "tool_choice"
+          ]
+        },
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-30",
+      "last_verified": "2026-12-30",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 94,
+      "no_account": true,
+      "archived": false,
+      "search": {
+        "name": "AI Horde",
+        "models": [],
+        "ids": [
+          "Qwen/Qwen4-35B-A3B"
+        ],
+        "what": "Anonymous chat and tool calls on volunteer hardware",
+        "limits": "Workers receive your prompts and tool results. Use only public examples. Anonymous requests have lower priority and may be refused under load. “By default the output allowance is 512 to 4096 tokens and the input allowance is 4096 to 16384 prompt tokens, depending on the load on eligible workers.”",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "api-free-tier"
+        },
+        "flags": [
+          "nocard",
+          "nokey"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/ai-horde/"
     }
   ],
   "countries": [
@@ -25705,6 +25798,7 @@
       "routerplex",
       "wallaby",
       "abliteration-ai",
+      "ai-horde",
       "impossibl",
       "onemin-ai",
       "notrack-ai",
@@ -27649,16 +27743,6 @@
       "checked_on": "2026-08-14",
       "reason": "Carried elsewhere as \"a recurring ~10M tokens/month free allocation (no card)\". Its own pricing page says otherwise, twice on one screen: the heading \"Hobbyist (free)\" is followed by \"Just getting started? Start the Hobbyist plan — 3-day free trial, then $5/mo\", and the model table under it is titled \"Hobbyist $5/mo and up ... Token usage billed per rates below\" with a real price on every row (Qwen3 Coder 30B $0.04/$0.04, GPT OSS 120B $0.42/$0.90, Gemma 4 31B $0.99/$1.49, GLM-4.7 Preview $1.25/$2.75). So the free part is a three-day trial on a paid plan that also meters tokens, and the words \"free tier\", \"10M\" and \"no credit card\" appear nowhere on the page. Its keyless api.ainative.studio/api/v1/models does answer 200 with 84 rows, but they carry no prices and include other vendors' catalogs (claude-3-sonnet owned_by anthropic, arcee-trinity owned_by digitalocean) tagged source \"playground\".",
       "reopen_if": "AINative publishes a recurring no-card allowance on a served page, with the models it covers.",
-      "current": false
-    },
-    {
-      "domains": [
-        "aihorde.net"
-      ],
-      "name": "AI Horde",
-      "checked_on": "2026-09-17",
-      "reason": "Genuinely free and legitimate — \"A free, community-powered generation service: volunteers share spare computer power so anyone can generate images and text\" — and OpenAI-shaped at oai.aihorde.net, where anyone may \"use the anonymous API key 0000000000 at the lowest priority\" (a call with no key at all answers 401). It cannot drive a coding agent: the route's ChatCompletionRequest schema has no tools field, and what it serves is a live census of whichever volunteers are online, mostly small roleplay fine-tunes, with no model an agent can count on being there tomorrow. The route calls itself \"a pilot and might be restricted or expanded in the future\" (2026-09-17).",
-      "reopen_if": "AI Horde's OpenAI route accepts tool definitions, or it publishes a set of models it keeps available.",
       "current": false
     },
     {

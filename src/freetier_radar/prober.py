@@ -25,7 +25,7 @@ from .quotas import json_field
 from .words import contains_phrase
 
 from .models import (
-    API_MODELS_PATH, CatalogValue, KEYLESS_CLIENT_TOKEN, ModelPlanList,
+    API_MODELS_PATH, CatalogRequirement, KEYLESS_CLIENT_TOKEN, ModelPlanList, chat_completions_url,
     utc_today,
     CHALLENGE_MARKERS, DEAD_MARKERS, OPENCODE_OUTPUT_FIELDS,
     Entry, Follow, ModelFamily, Probe, ProbeType,
@@ -761,13 +761,13 @@ PROXY_BEARER = f"Bearer {KEYLESS_CLIENT_TOKEN}"
 KEYLESS_IDS_TRIED = 3
 
 
-def keyless_probe_body() -> dict:
+def keyless_probe_body(max_tokens: int = KEYLESS_MAX_TOKENS) -> dict:
     """Ask a fresh question so a cached reply cannot verify a broken lane."""
-    return {"max_tokens": KEYLESS_MAX_TOKENS,
+    return {"max_tokens": max_tokens,
             "messages": [{"role": "user", "content": f"ping {uuid.uuid4().hex[:12]}"}]}
 
 
-async def _keyless_call(client: httpx.AsyncClient, url: str, model: str, headers: dict,
+async def _keyless_call(client: httpx.AsyncClient, entry: Entry, model: str, headers: dict,
                         attempts: int, backoff: float,
                         patient_with_429: bool = False) -> httpx.Response | str:
     """One keyless completion for `model`: the response, or why there was none.
@@ -780,7 +780,11 @@ async def _keyless_call(client: httpx.AsyncClient, url: str, model: str, headers
         if resp.status_code == 429:
             return patient_with_429 and _asks_to_wait_at_most(resp, pause)
         return resp.status_code < 300 and _carried_status(resp) >= 500
-    resp, last = await _ask(lambda: client.post(url, json={"model": model, **keyless_probe_body()},
+    url = chat_completions_url(entry.api.base_url)
+    source = entry.api.opencode_output_sources.get(model)
+    limits = source.paired_limits if source else None
+    budget = limits[0] if limits else KEYLESS_MAX_TOKENS
+    resp, last = await _ask(lambda: client.post(url, json={"model": model, **keyless_probe_body(budget)},
                                                 headers=headers, timeout=TIMEOUT,
                                                 follow_redirects=True),
                             attempts, backoff, again=again)
@@ -986,7 +990,7 @@ async def keyless_lane_verdict(client: httpx.AsyncClient, entry: Entry, attempts
     as a bearer token, and a lane that refuses it — the no-account offer
     ending, or a key the vendor replaced, which only a person reading its page
     can copy — fails the same way."""
-    url = entry.api.base_url.rstrip("/") + "/chat/completions"
+    url = chat_completions_url(entry.api.base_url)
     # A lane that wants an id per conversation (api.session_header) gets a fresh
     # one in every call, under this project's user agent, as the vendor asks any
     # client to.
@@ -1011,7 +1015,7 @@ async def keyless_lane_verdict(client: httpx.AsyncClient, entry: Entry, attempts
         # 5xx, or an upstream's passing 429 would name a different id to put
         # first on every run. A 429 on the ids after it is final: they only tell
         # a rate-limited first id from a rate-limited lane.
-        answer = await _keyless_call(client, url, model, headers, attempts, backoff,
+        answer = await _keyless_call(client, entry, model, headers, attempts, backoff,
                                      patient_with_429=not tried)
         completion = _completion(answer)
         if completion is not None:
@@ -1024,7 +1028,7 @@ async def keyless_lane_verdict(client: httpx.AsyncClient, entry: Entry, attempts
                     notes.append(f"{lane} call to {model} answered HTTP {answer.status_code}")
                 if not public:
                     await asyncio.sleep(backoff)
-                    drift = await _bearer_drift(client, entry, url, model, headers, backoff)
+                    drift = await _bearer_drift(client, entry, model, headers, backoff)
                     if drift:
                         notes.append(drift)
                 await asyncio.sleep(backoff)
@@ -1116,7 +1120,7 @@ async def _codex_drift(client: httpx.AsyncClient, entry: Entry, model: str, head
     return None
 
 
-async def _bearer_drift(client: httpx.AsyncClient, entry: Entry, url: str, model: str,
+async def _bearer_drift(client: httpx.AsyncClient, entry: Entry, model: str,
                         headers: dict, backoff: float) -> str | None:
     """Whether `api.refuses_bearer` still says what the lane does, asked once on
     the id that has just answered a bare call: the same call, carrying the bearer
@@ -1125,7 +1129,7 @@ async def _bearer_drift(client: httpx.AsyncClient, entry: Entry, url: str, model
     wall — says nothing about the header either way. A bearer-only payment
     refusal needs a further fresh bare completion: a 402 alone could be the
     anonymous allowance running out between the two calls."""
-    answer = await _keyless_call(client, url, model, {**headers, "Authorization": PROXY_BEARER},
+    answer = await _keyless_call(client, entry, model, {**headers, "Authorization": PROXY_BEARER},
                                  1, backoff)
     if isinstance(answer, str):
         return None
@@ -1139,7 +1143,7 @@ async def _bearer_drift(client: httpx.AsyncClient, entry: Entry, url: str, model
     refused = answer.status_code in KEYLESS_REFUSED
     if (answer.status_code == 402 and not entry.api.refuses_bearer
             and challenge_marker_hit(answer.text) is None):
-        control = await _keyless_call(client, url, model, headers, 1, backoff)
+        control = await _keyless_call(client, entry, model, headers, 1, backoff)
         if (completion := _completion(control)) is None:
             return None
         if served := _answered_as(model, completion, control.headers):
@@ -2520,7 +2524,9 @@ def family_named(resp: httpx.Response, entry: Entry, family: str) -> bool | None
     return family not in unevidenced_families(resp, entry)
 
 
-def _matches_catalog_requirement(actual: object, expected: CatalogValue | dict[str, CatalogValue]) -> bool:
+def _matches_catalog_requirement(actual: object, expected: CatalogRequirement) -> bool:
+    if isinstance(expected, list):
+        return isinstance(actual, list) and all(name in actual for name in expected)
     if not isinstance(expected, dict):
         return type(actual) is type(expected) and actual == expected
     # One route must meet all the conditions. An active paid route and a
@@ -2714,9 +2720,14 @@ def _catalog_ids(catalog: httpx.Response, entry: Entry) -> _CatalogIds:
             if mid not in entry.api.model_ids or mid not in rows:
                 continue
             parameters = rows[mid].get("supported_parameters")
-            for parameter in OPENCODE_OUTPUT_FIELDS:
-                if not isinstance(parameters, list) or parameter not in parameters:
-                    notes.append(f"api.opencode_output_tokens {mid}: {parameter} unavailable")
+            supported = parameters if isinstance(parameters, list) else []
+            source = entry.api.opencode_output_sources.get(mid)
+            missing = [field for field in OPENCODE_OUTPUT_FIELDS if field not in supported]
+            # A checked shared range can establish a second spelling. The catalog
+            # must still name at least one parameter on this exact model.
+            if len(missing) == 1 and source and source.paired_limits:
+                missing.clear()
+            notes.extend(f"api.opencode_output_tokens {mid}: {field} unavailable" for field in missing)
             maximum = _catalog_output_limit(rows[mid])
             if maximum is not None and maximum < budget:
                 notes.append(f"api.opencode_output_tokens {mid}: budget {budget} exceeds output limit {maximum}")

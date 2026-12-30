@@ -615,3 +615,4 @@
 {"ts": "2026-12-29T15:21:59.246180Z", "event": "added", "id": "wireseal", "name": "Wireseal", "url": "https://wireseal.dev/", "models": [], "detail": "Shared Kilo Gateway chat and tools"}
 {"ts": "2026-12-30T08:50:19.112835Z", "event": "models", "id": "llmtr", "name": "LLMTR", "url": "https://llmtr.com", "models": ["nemotron-3-ultra", "nemotron-3.5-super-vl-120b-a12b", "inkling-2-mini"], "detail": "dropped qwen3.8-27b"}
 {"ts": "2026-12-30T10:00:17.267226Z", "event": "added", "id": "modelis", "name": "Modelis", "url": "https://modelishub.com/pricing", "models": [], "detail": "One-time API credit for new accounts on the direct gateway."}
+{"ts": "2026-12-30T19:15:24.961232Z", "event": "added", "id": "ai-horde", "name": "AI Horde", "url": "https://aihorde.net/", "models": [], "detail": "Anonymous chat and tool calls on volunteer hardware"}

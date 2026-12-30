@@ -524,6 +524,8 @@ the access terms for configured model IDs. Each requirement matches a
 top-level field with the exact string, boolean or integer value. A missing or changed
 field means that ID cannot verify the advertised lane.
 Use a dotted path for a field inside an object, such as a model's tool support.
+For a list of capabilities, require each named item on that model with a
+nonempty list such as `supported_parameters: [tools, tool_choice]`.
 For a field containing a list of routes, use a mapping of exact conditions.
 One route must match every condition in the mapping. A paused Standard route
 alongside an active Premium route cannot confirm Standard access.
@@ -814,9 +816,16 @@ it does not supply a context window or assert an unpublished output limit.
 The probe rechecks support for this parameter in the row's catalog. If the
 vendor documents the output parameter on a page instead, record its exact
 `source` and `quote` in `api.opencode_output_sources[ID]`; the quote must name
-the parameter and chosen token count, and the probe rechecks that page. Verify a
-budget with `freetier-review client`: it records the forwarded request budgets
-and checks the real tool read, final answer and completed session. Recheck on
+the parameter and chosen token count, and the probe rechecks that page.
+Identical `opencode_output_sources` records share a YAML anchor within a lane.
+When both output parameters share a range, quote the full rule once and
+omit the separate budget for that ID.
+For `max_tokens and max_completion_tokens accept L to H and must agree when both are sent. The default is D when neither is sent.`
+the keyless check requests the minimum L and OpenCode uses the default D.
+The catalog must still name at least one of the two parameters for that model.
+
+Use `freetier-review client` to record the forwarded request budgets
+and check the real tool read, final answer and completed session. Recheck on
 client or upstream changes and retain a dated vendor/client review.
 
 For a page listing paid and free models together, `probe.model_prices` binds
@@ -1009,7 +1018,7 @@ check always calls under this project's own `freetier-radar/0.2`.
 ### Keyless access and data use
 
 **`api.auth: none` is checked by calling the lane without a key.** The README's
-zero-signup curl uses this field and the first `api.model_ids` value. Each run
+zero-signup curl uses this field and the first `api.model_ids` value. By default each run
 sends a one-token request to `<base_url>/chat/completions`, without Authorization,
 adding a fresh `api.session_header` value when required. A 2xx must carry a
 message completion without a body or choice error. A model substitution is reported as `stale-ids`
@@ -1038,7 +1047,7 @@ When the vendor says nothing, omit the field. The README marks `yes` and
 `opt-out`, the provider page quotes the sentence, Browse filters `no`, and each
 run reads the quote back.
 
-**`api.refuses_bearer` is a keyless lane that answers only a bare call.** After
+**`api.refuses_bearer` marks a lane that rejects the proxy's placeholder.** After
 the first id answers, the run asks it again with `Authorization: Bearer none`.
 A refusal without this field or an answer with it is `stale-ids`; a rate limit
 says nothing either way. LiteLLM and Claude Code send a bearer token, so their
@@ -1340,6 +1349,8 @@ changed in an existing evidence directory or combined with `--verification-run`.
 `client --client <opencode|codex> --binary <path> --provider <id> --model <id>`
 checks a real keyless lane in an isolated home using the committed configuration,
 a fresh file, a completed tool read and its final answer. Every attempt is kept.
+The temporary OpenCode configuration allows only a `read` of the marker file.
+The published configuration keeps the reader's own tool permissions.
 The browser plan checks each changed page's content once. Shared layout,
 themes and desktop/mobile widths use representative providers and models,
 including archived, folded and empty states where affected. README images still

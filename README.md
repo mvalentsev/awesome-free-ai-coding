@@ -3,7 +3,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/hero-narrow.svg">
-  <img alt="awesome-free-ai-coding — 140 live offers, 134 need no card, 141 free models, 97 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
+  <img alt="awesome-free-ai-coding — 141 live offers, 135 need no card, 141 free models, 98 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
 </picture>
 
 [![pipeline](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml/badge.svg)](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml)
@@ -16,7 +16,7 @@
 
 > Verified dates cover the offer. A listed model can still fail in your client. Live probes check every row against the vendor's API or pricing page twice a week. Ended offers move to the [Archive](#-archive); verified dates link to the evidence.
 
-🆕 **New this week:** [Modelis][p:modelis] · [Wireseal][p:wireseal] · [hackrouter][p:hackrouter] · [Heli][p:heli] · [Inferaft][p:inferaft] · [AbliteratedAI][p:abliteratedai] · [Reflection API][p:reflection] · [YingSuan AI][p:yingsuan] · [Vortex by Mergestorm][p:vortex] · [Arka API][p:arka] · [Omi CLI][p:omi-cli] · [SuperToken][p:supertoken] · [InferAll][p:inferall] · [NexRoute][p:nexroute]
+🆕 **New this week:** [AI Horde][p:ai-horde] · [Modelis][p:modelis] · [Wireseal][p:wireseal] · [hackrouter][p:hackrouter] · [Heli][p:heli] · [Inferaft][p:inferaft] · [AbliteratedAI][p:abliteratedai] · [Reflection API][p:reflection] · [YingSuan AI][p:yingsuan] · [Vortex by Mergestorm][p:vortex] · [Arka API][p:arka] · [Omi CLI][p:omi-cli] · [SuperToken][p:supertoken] · [InferAll][p:inferall] · [NexRoute][p:nexroute]
 
 ## 🚀 Start here
 
@@ -80,7 +80,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 ## 📋 The list
 
-<sub>**💳** — card required: 6 of 140 · **👁** — what you send may be used to train models · **🧪** — provisional for two weeks of probes · **verified** — latest probe date; opens limits, evidence and history</sub>
+<sub>**💳** — card required: 6 of 141 · **👁** — what you send may be used to train models · **🧪** — provisional for two weeks of probes · **verified** — latest probe date; opens limits, evidence and history</sub>
 
 ### 🤖 Coding agents & CLIs
 <sub>**36** live · not one of them asks for a card · sorted by how much work you can get done for free</sub>
@@ -123,7 +123,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[CodeAnt AI](https://codeant.ai)** — CodeAnt Free includes AI pull-request reviews for existing repositories and access through the CLI and IDE, without a card.<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codeant/)</sub>
 
 ### 🔌 LLM APIs with free tier
-<sub>**43** live · **39** of them ask for no card · sorted by how much work you can get done for free</sub>
+<sub>**44** live · **40** of them ask for no card · sorted by how much work you can get done for free</sub>
 
 - **[Google AI Studio (Gemini API)](https://aistudio.google.com)** 👁 — Free tier on the Gemini API, priced model by model rather than as one account quota<br><sub>[verified 2026-12-28][p:google-ai-studio] · [🔑 key](https://aistudio.google.com/apikey) · `gemini-2.5-flash-lite` · [`gemini-3-flash`][] · [`gemini-3.1-flash-lite`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.1-flash-lite/) · [`gemini-3.5-flash-lite`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.5-flash-lite/) · [`gemini-3.6-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.6-flash/) · [`gemini-3.8-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.8-flash/) · [+2 more][p:google-ai-studio]</sub>
 - **[Groq](https://groq.com)** — Fast inference against a free plan Groq publishes as a per-model rate table<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/groq-free/) · [🔑 key](https://console.groq.com/keys) · [`gpt-oss-20b`][] · [`gpt-oss-120b`][] · [`qwen3.8-27b`][]</sub>
@@ -149,6 +149,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[FreeInference (Harvard SEAS)](https://freeinference.org)** — Free access to open models through Harvard SEAS MadSys Lab's OpenAI-compatible and Anthropic-compatible APIs.<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeinference/) · [🔑 key](https://freeinference.org) · [`glm-5.3-flash`][] · [`deepseek-v4-flash`][] · [`qwen3.6`][]</sub>
 - **[Ollama Cloud](https://ollama.com/cloud)** — Cloud models with per-token pricing. A free monthly allowance is unconfirmed.<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/ollama-cloud/) · [🔑 key](https://ollama.com/settings/keys)</sub>
 - **[Qiniu Cloud Conatus](https://www.qiniu.com/ai/free-models/conatus-2026)** — Free chat API for verified mainland China accounts<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/qiniu-conatus/) · [🔑 key](https://portal.qiniu.com/)</sub>
+- **[AI Horde](https://aihorde.net/)** 🧪 — Anonymous chat and tool calls on volunteer hardware<br><sub>[verified 2026-12-30][p:ai-horde]</sub>
 - **[OVHcloud AI Endpoints](https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/)** — EU-hosted serverless API for open models, with anonymous OpenAI-compatible access and no signup, key or card<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/ovh-ai-endpoints/) · [`gpt-oss-120b`][] · [`qwen3.6`][] · [`qwen3.8-27b`][]</sub>
 - **[AetherComputee](https://aethercomputee.com/)** — OpenAI-compatible gateway with a recurring Free token pool for the models included in its base plan.<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aethercomputee/) · [🔑 key](https://aethercomputee.com/)</sub>
 - **[LLM.kiwi](https://llm.kiwi)** — Hosted OpenAI-compatible API with a no-card Free plan and an automatic model router<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llm-kiwi/) · [🔑 key](https://llm.kiwi/login)</sub>
@@ -246,11 +247,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2026-12-30` | ➕ Added **[AI Horde](https://aihorde.net/)** | <sub>Anonymous chat and tool calls on volunteer hardware</sub> |
 | `2026-12-30` | ➕ Added **[Modelis](https://modelishub.com/pricing)** | <sub>One-time API credit for new accounts on the direct gateway.</sub> |
 | `2026-12-30` | 🔄 Free models changed **[LLMTR](https://llmtr.com)** | <sub>dropped qwen3.8-27b</sub> |
 | `2026-12-29` | ➕ Added **[Wireseal](https://wireseal.dev/)** | <sub>Shared Kilo Gateway chat and tools</sub> |
 | `2026-12-29` | 🔄 Free models changed **[AMD Radeon Cloud Token Factory](https://developer.amd.com.cn/login?source=bjOVsdlfc)** | <sub>added qwen4-35b-a3b; dropped hy4-flash</sub> |
-| `2026-12-29` | ➕ Added **[hackrouter](https://hackrouter.ai/)** | <sub>One-time signup credit for a prepaid model API. Each request draws from the same balance at the selected model’s rates.</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 
@@ -304,11 +305,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 </details>
 
-**🔭 Checked and not listed** — 279 services, with dated reasons and conditions for reconsideration: [the whole list of them](https://mvalentsev.github.io/awesome-free-ai-coding/providers/checked/). These reversible verdicts expire after 90 days. Domains rejected for cause are separate: [`blocklist.yaml`](blocklist.yaml).
+**🔭 Checked and not listed** — 278 services, with dated reasons and conditions for reconsideration: [the whole list of them](https://mvalentsev.github.io/awesome-free-ai-coding/providers/checked/). These reversible verdicts expire after 90 days. Domains rejected for cause are separate: [`blocklist.yaml`](blocklist.yaml).
 
 ## 🔧 Plug it into your agent
 
-**[Connection table](configs/README.md)** — base URLs, keys and client notes for 97 live OpenAI-compatible APIs, plus available Claude Code routes and direct Codex profiles. [Copy buttons on the website](https://mvalentsev.github.io/awesome-free-ai-coding/#connections). These configs are regenerated on every update:
+**[Connection table](configs/README.md)** — base URLs, keys and client notes for 98 live OpenAI-compatible APIs, plus available Claude Code routes and direct Codex profiles. [Copy buttons on the website](https://mvalentsev.github.io/awesome-free-ai-coding/#connections). These configs are regenerated on every update:
 
 - [`configs/opencode.json`](configs/opencode.json) — [opencode](https://opencode.ai) providers: keys via `{env:...}`, no key needed on anonymous routes
 - [`configs/litellm.yaml`](configs/litellm.yaml) — [LiteLLM](https://docs.litellm.ai): install with `python -m pip install 'litellm[proxy]>=1.98' 'a2a-sdk>=1.1.0,<2'` in a virtual environment. `env -u OPENAI_API_KEY LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY=true litellm --config configs/litellm.yaml --host 127.0.0.1` serves the listed models locally; `free/nokey` can send code to any provider in the selected group. Choose a named model to pin the provider. Set each lane's own key: otherwise LiteLLM forwards `OPENAI_API_KEY`
@@ -393,6 +394,7 @@ Know a legal free offer that's missing? **[Suggest a service](../../issues/new?t
 [`solar-mini-4.5`]: https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-mini-4.5/
 [`solar-pro-4`]: https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-pro-4/
 [p:abliteratedai]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/abliteratedai/
+[p:ai-horde]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/ai-horde/
 [p:aihubmix]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/
 [p:alibaba-model-studio]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/
 [p:amd-token-factory]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/

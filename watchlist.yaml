@@ -592,24 +592,6 @@ watched:
     reopen_if: >-
       AINative publishes a recurring no-card allowance on a served page, with
       the models it covers.
-  - domains: [aihorde.net]
-    name: AI Horde
-    checked_on: '2026-09-17'
-    reason: >-
-      Genuinely free and legitimate — "A free, community-powered generation
-      service: volunteers share spare computer power so anyone can generate
-      images and text" — and OpenAI-shaped at oai.aihorde.net, where anyone
-      may "use the anonymous API key 0000000000 at the lowest priority" (a
-      call with no key at all answers 401). It cannot drive a coding agent:
-      the route's ChatCompletionRequest schema has no tools field, and what
-      it serves is a live census of whichever volunteers are online, mostly
-      small roleplay fine-tunes, with no model an agent can count on being
-      there tomorrow. The route calls itself "a pilot and might be
-      restricted or expanded in the future" (2026-09-17).
-    reopen_if: >-
-      AI Horde's OpenAI route accepts tool definitions, or it publishes a
-      set of models it keeps available.
-
   - domains: [perplexity.ai]
     name: Perplexity (Sonar API)
     checked_on: '2026-08-14'

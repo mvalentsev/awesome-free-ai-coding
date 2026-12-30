@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-30T10:00:17Z</updated>
+  <updated>2026-12-30T19:15:24Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/ai-horde/20261230T191524Z</id>
+    <title>Added: AI Horde</title>
+    <link rel="alternate" href="https://aihorde.net/"/>
+    <updated>2026-12-30T19:15:24Z</updated>
+    <summary type="text">Anonymous chat and tool calls on volunteer hardware</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/modelis/20261230T100017Z</id>
     <title>Added: Modelis</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://infron.ai"/>
     <updated>2026-12-19T02:58:09Z</updated>
     <summary type="text">added qwen4-35b-a3b-uncensored · free models: qwen4-35b-a3b-uncensored</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/nvidia-nim/20261218T214614Z</id>
-    <title>Free models changed: NVIDIA NIM (build.nvidia.com)</title>
-    <link rel="alternate" href="https://build.nvidia.com"/>
-    <updated>2026-12-18T21:46:14Z</updated>
-    <summary type="text">added inkling-2-small, kimi-k3.1-pro · free models: glm-5.3-flash, nemotron-3-ultra, laguna-xs-2.1, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, step-5-preview-600b-a27b, minimax-m3.1-flash, nemotron-3.5-bolt-e4b, kimi-k3.1-pro, inkling-2-small</summary>
   </entry>
 </feed>

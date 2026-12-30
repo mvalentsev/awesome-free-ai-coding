@@ -45,7 +45,7 @@ from typing import Iterator
 import httpx
 import yaml
 
-from .prober import (CODEX_DONE, chat_response_models, codex_completion, codex_probe_body,
+from .prober import (CODEX_DONE, PROXY_BEARER, chat_response_models, codex_completion, codex_probe_body,
                      is_router_id, retry_after_seconds)
 from . import git
 from .layout import workflow_paths_match
@@ -105,9 +105,8 @@ SENTENCES: dict[str, Sentence] = {
     "bridge": Sentence(LITELLM_YAML, r"The flag makes the proxy's /v1/responses — the only API "
                                      r"Codex CLI speaks — call each lane's chat completions"),
     "groups": Sentence(LITELLM_YAML, r"Quota errors stay within the selected group\."),
-    "authorization": Sentence(LITELLM_YAML, r"its keyless lane answers only a call with no "
-                                            r"Authorization header, and LiteLLM sends one on "
-                                            r"every call\."),
+    "authorization": Sentence(LITELLM_YAML, r"its keyless lane rejects the proxy's "
+                                            rf"`Authorization: {re.escape(PROXY_BEARER)}` header\."),
     "routing": Sentence(CONTRIBUTING, r"LiteLLM forwards the routing header only to the selected provider\."),
     "own-keys": Sentence(CONTRIBUTING, r"A key the reader has not set never becomes another of "
                                        r"theirs\."),
@@ -879,12 +878,13 @@ def _check_keys_set(run: _Run, version: str, binary: str, config: Path, lanes_: 
             run.note("own-keys", "violation" if foreign else "ok", v,
                      "; ".join(foreign[:6]) if foreign else
                      f"each of {len(records)} requests carried its own lane's key")
-            keyless = [r for r in records if r.lane.isdigit() and not by_index[int(r.lane)].key]
-            bare_ = [by_index[int(r.lane)].name for r in keyless if not r.authorization]
-            which = f" ({', '.join(sorted(set(bare_))[:5])})" if bare_ else ""
-            run.note("authorization", "drift" if bare_ or not keyless else "ok", v,
-                     f"{len(keyless)} calls to keyless lanes, {len(bare_)} without "
-                     f"Authorization{which}")
+            keyless = [r for r in records if r.lane.isdigit()
+                       and not by_index[int(r.lane)].key and not by_index[int(r.lane)].public_key]
+            wrong = [by_index[int(r.lane)].name for r in keyless if r.authorization != PROXY_BEARER]
+            which = f" ({', '.join(sorted(set(wrong))[:5])})" if wrong else ""
+            run.note("authorization", "drift" if wrong or not keyless else "ok", v,
+                     f"{len(keyless)} calls to keyless lanes, {len(wrong)} without "
+                     f"the configured placeholder{which}")
             _check_bridge(run, v, served, lanes_)
             _check_fallback(run, v, served, lanes_)
     except _Unstarted as exc:

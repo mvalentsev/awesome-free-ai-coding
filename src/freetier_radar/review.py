@@ -716,16 +716,20 @@ def client_result(client: str, code: int, events: list[dict], marker: str) -> di
 
 
 def opencode_run_flags(help_text: str) -> list[str]:
-    """Select an isolated, noninteractive invocation from the supplied CLI help."""
-    if '--standalone' in help_text:
-        flags = ['--standalone']
-    elif '--pure' in help_text:
-        flags = ['--pure']
-    else:
-        raise ValueError('OpenCode advertises no supported isolated run mode')
-    if '--auto' in help_text:
-        flags.append('--auto')
-    return flags
+    """Select an isolated invocation without approving arbitrary tool calls."""
+    for flag in ('--standalone', '--pure'):
+        if flag in help_text.split():
+            return [flag]
+    raise ValueError('OpenCode advertises no supported isolated run mode')
+
+
+def opencode_read_permissions(flags: list[str], marker: Path) -> dict:
+    # https://opencode.ai/docs/permissions/ and OpenCode 2.7.0, checked 2026-12-30.
+    # V2 rules need a resource even for a wildcard denial. V1 uses a permission map.
+    if '--standalone' in flags:
+        return {'permissions': [{'action': '*', 'resource': '*', 'effect': 'deny'},
+                                {'action': 'read', 'resource': marker.name, 'effect': 'allow'}]}
+    return {'permission': {'*': 'deny', 'read': {'*': 'deny', str(marker.resolve()): 'allow'}}}
 
 
 def opencode_session_result(bundle: Bundle, prefix: str, binary: str, project: Path,
@@ -780,9 +784,12 @@ def _live_client(bundle: Bundle, client: str, binary: str, provider: str, model:
     home.mkdir(parents=True)
     project.mkdir()
     marker = 'review-' + uuid.uuid4().hex
-    (project / 'audit-marker.txt').write_text(marker + '\n')
+    marker_file = project / 'audit-marker.txt'
+    marker_file.write_text(marker + '\n')
     env = {'PATH': os.environ['PATH'], 'HOME': str(home), 'LANG': 'C.UTF-8'}
-    prompt = 'Read audit-marker.txt using a tool or shell command, then reply with exactly its contents. Do not edit files or inspect any other paths.'
+    method = 'the read tool' if client == 'opencode' else 'a tool or shell command'
+    prompt = (f'Read {marker_file.name} using {method}, then reply with exactly its contents. '
+              'Do not edit files or inspect any other paths.')
     prefix = 'client/' + attempt + '/'
     launch_error = None
     argv = []
@@ -831,6 +838,7 @@ def _live_client(bundle: Bundle, client: str, binary: str, provider: str, model:
                     router=model in entry.api.free_routers))
                 bundle.write(prefix + 'committed-opencode.json', config.read_bytes())
                 options['baseURL'] = local
+                config_body.update(opencode_read_permissions(flags, marker_file))
                 config.write_text(json.dumps(config_body, indent=2) + '\n')
             try:
                 done = subprocess.run(argv, cwd=project, env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=120)

@@ -79,14 +79,13 @@ async def test_protocol_labels_do_not_withdraw_a_documented_chat_id(endpoints, e
 @pytest.mark.asyncio
 @pytest.mark.parametrize('published_maximum, expected', [(2000, ProbeStatus.PASS), (1000, ProbeStatus.STALE_IDS)])
 async def test_documented_request_budgets_are_rechecked_at_the_http_boundary(published_maximum, expected):
-    from types import SimpleNamespace
-
-    configured = entry()
-    configured.api = configured.api.model_copy(update={
+    row = entry().model_dump(exclude_none=True)
+    row['api'].update({
         'opencode_output_tokens': {'fixture-free': 2000},
-        'opencode_output_sources': {'fixture-free': SimpleNamespace(
-            source='https://vendor.example/parameters', quote='max_tokens integer Optional 50-2000')},
+        'opencode_output_sources': {'fixture-free': {
+            'source': 'https://vendor.example/parameters', 'quote': 'max_tokens integer Optional 50-2000'}},
     })
+    configured = Entry.model_validate(row)
     catalog = {'data': [{'id': 'fixture-free', 'pricing': {'prompt': '0', 'completion': '0'},
                          'supported_parameters': ['max_tokens', 'max_completion_tokens'],
                          'max_output_tokens': 2000}]}

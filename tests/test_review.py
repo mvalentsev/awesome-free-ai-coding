@@ -1037,27 +1037,31 @@ def test_client_success_requires_the_fresh_answer_a_tool_and_no_error():
     assert not review.client_result('opencode', 0, good, 'different-marker')['passed']
 
 
-@pytest.mark.parametrize('mode,auto', [('--standalone', True), ('--pure', True), ('--pure', False), (None, False)])
-@pytest.mark.parametrize('help_stream', ['stdout', 'stderr'])
-def test_live_client_uses_the_binarys_isolated_run_mode(tmp_path, opencode_peer, mode, auto, help_stream):
+@pytest.mark.parametrize('mode, help_stream', [
+    ('--standalone', 'stdout'), ('--pure', 'stderr'), (None, 'stdout'),
+])
+def test_live_client_uses_the_binarys_isolated_run_mode(tmp_path, opencode_peer, mode, help_stream):
     binary = tmp_path / 'opencode'
-    supported = [*([mode] if mode else []), *(['--auto'] if auto else [])]
     binary.write_text('''#!/usr/bin/env python3
-import json, sys
+import json, os, sys
 from pathlib import Path
 args = sys.argv[1:]
-supported = ''' + repr(supported) + '''
+mode = ''' + repr(mode) + '''
 help_stream = ''' + repr(help_stream) + '''
 if args == ['run', '--help']:
-    print('\\n'.join(supported), file=getattr(sys, help_stream))
+    print((mode or '') + '\\n--auto', file=getattr(sys, help_stream))
     sys.exit(0)
-if any(flag in args for flag in ('--standalone', '--pure', '--auto') if flag not in supported):
-    print('Unrecognized flag', file=sys.stderr)
-    sys.exit(2)
-if not all(flag in args for flag in supported):
-    print('Isolation or noninteractive permission flag missing', file=sys.stderr)
-    sys.exit(3)
-marker = Path('audit-marker.txt').read_text().strip()
+assert mode in args and '--auto' not in args
+config = json.loads(Path(os.environ['OPENCODE_CONFIG']).read_text())
+path = Path('audit-marker.txt').resolve()
+if mode == '--standalone':
+    assert config['permissions'] == [
+        {'action': '*', 'resource': '*', 'effect': 'deny'},
+        {'action': 'read', 'resource': path.name, 'effect': 'allow'},
+    ]
+else:
+    assert config['permission'] == {'*': 'deny', 'read': {'*': 'deny', str(path): 'allow'}}
+marker = path.read_text().strip()
 ''' + opencode_peer + '''for event in [
     {'type':'tool_use','part':{'type':'tool','state':{'status':'completed','output':marker}}},
     {'type':'text','part':{'type':'text','text':marker}},

@@ -5303,22 +5303,13 @@ entries:
       saanora/mark-1x-27b-free: 65536
       heabsy/qwen3.8-27b-heabsy-free: 32768
     opencode_output_sources:
-      creekside/qwen3.8-27b-creekside-free:
+      creekside/qwen3.8-27b-creekside-free: &llmtr-api-output-1
         source: https://llmtr.com/docs/en/gateway/creekside/
         quote: Without max_tokens, an answer is at most 32,768 tokens; set max_tokens
           for a longer one.
-      creekside/qwen3.6-35b-a3b-creekside-free:
-        source: https://llmtr.com/docs/en/gateway/creekside/
-        quote: Without max_tokens, an answer is at most 32,768 tokens; set max_tokens
-          for a longer one.
-      creekside/gemma-4-31b-it-creekside-free:
-        source: https://llmtr.com/docs/en/gateway/creekside/
-        quote: Without max_tokens, an answer is at most 32,768 tokens; set max_tokens
-          for a longer one.
-      creekside/muse-glimmer-30b-creekside-free:
-        source: https://llmtr.com/docs/en/gateway/creekside/
-        quote: Without max_tokens, an answer is at most 32,768 tokens; set max_tokens
-          for a longer one.
+      creekside/qwen3.6-35b-a3b-creekside-free: *llmtr-api-output-1
+      creekside/gemma-4-31b-it-creekside-free: *llmtr-api-output-1
+      creekside/muse-glimmer-30b-creekside-free: *llmtr-api-output-1
       saanora/mark-1x-27b-free:
         source: https://llmtr.com/docs/en/gateway/saanora/
         quote: Set max_tokens for a longer one; a value above 65,536 is lowered to
@@ -14820,3 +14811,64 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 109
+- id: ai-horde
+  name: AI Horde
+  category: api-free-tier
+  url: https://aihorde.net/
+  source_urls:
+  - &ai-horde-source-1 https://haidra-org.github.io/AI-Horde/decisions/0035-keep-anonymous-access-on-the-chat-front/
+  - &ai-horde-source-2 https://haidra-org.github.io/AI-Horde/how-to/send_chat_completions/
+  - &ai-horde-source-3 https://aihorde.net/api/v2/documents/terms
+  - https://aihorde.net/api/v2/documents/privacy
+  - https://haidra-org.github.io/AI-Horde/reference/chat_front/
+  - https://haidra-org.github.io/AI-Horde/reference/service_limits/
+  - api.base_url/models
+  card_required: false
+  offering: Anonymous chat and tool calls on volunteer hardware
+  limits: Workers receive your prompts and tool results. Use only public examples.
+    Anonymous requests have lower priority and may be refused under load. “By default
+    the output allowance is 512 to 4096 tokens and the input allowance is 4096 to
+    16384 prompt tokens, depending on the load on eligible workers.”
+  free_part: models
+  models: []
+  api:
+    base_url: https://oai.aihorde.net/v1
+    auth: none
+    openai_compatible: true
+    model_ids:
+    - &ai-horde-model-1 Qwen/Qwen4-35B-A3B
+    opencode_output_sources:
+      *ai-horde-model-1:
+        source: *ai-horde-source-2
+        quote: max_tokens and max_completion_tokens accept 16 to 16384 and must agree
+          when both are sent. The default is 512 when neither is sent.
+    refuses_bearer: true
+    note: Omit the Authorization header. Check /v1/models for online workers and tool
+      support before starting. Worker variants and available context can change between
+      requests. Keep the prompt short, including tool definitions.
+  border:
+    left_out: []
+    'on': '2026-12-30'
+    source: *ai-horde-source-3
+    quote: You are not located in a country that is subject to the United States government
+      embargo
+    read: quote
+  probe:
+    type: page-keywords
+    endpoint: *ai-horde-source-1
+    keywords:
+    - an anonymous chat request is served free up to the free output allowance
+    - A request without an Authorization header uses the anonymous key
+    free_marker: ''
+    require_zero_price: false
+    catalog: api.base_url/models
+    catalog_requirements:
+      supported_parameters:
+      - tools
+      - tool_choice
+    machinery_keywords: []
+  first_seen: '2026-12-30'
+  last_verified: '2026-12-30'
+  probe_failures: 0
+  provisional: true
+  rank: 94

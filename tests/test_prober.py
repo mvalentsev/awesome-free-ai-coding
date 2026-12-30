@@ -2371,6 +2371,12 @@ async def test_page_catalog_gap_does_not_verify_named_free_access(free_part, ava
 @pytest.mark.parametrize('models,configured,expected,field', [
     ([{'id': 'other'}], ['published'], ProbeStatus.INCONCLUSIVE, 'not in the catalog'),
     ([{'id': 'published'}], ['published'], ProbeStatus.PASS, ''),
+    ([{'id': 'published', 'supported_parameters': ['tools', 'extra', 'tool_choice']}],
+     ['published'], ProbeStatus.PASS, ''),
+    ([{'id': 'published', 'supported_parameters': ['tool_choice', 'parallel_tool_calls']},
+      {'id': 'peer'}], ['published'], ProbeStatus.INCONCLUSIVE, 'supported_parameters'),
+    ([{'id': 'published', 'supported_parameters': 'tools,tool_choice'}],
+     ['published'], ProbeStatus.INCONCLUSIVE, 'supported_parameters'),
     ([{'id': 'published', 'access_tier': 'premium'}], ['published'],
      ProbeStatus.INCONCLUSIVE, 'access_tier'),
     ([{'id': 'published', 'requires_training_optin': True}, {'id': 'other'}], ['published'],
@@ -2397,7 +2403,8 @@ async def test_page_catalog_requires_exact_access_metadata(models, configured, e
     entry.provisional = True
     entry.first_seen = date(2026, 7, 1)
     entry.last_verified = date(2026, 7, 10)
-    requirements = {'cost': 0, 'access_tier': 'standard', 'requires_training_optin': False,
+    requirements = {'cost': 0, 'access_tier': 'standard', 'supported_parameters': ['tools', 'tool_choice'],
+                    'requires_training_optin': False,
                     'requires_data_sale_optin': False, 'chat_only': False}
     entry.probe = type(entry.probe).model_validate(
         {**entry.probe.model_dump(), 'catalog_requirements': requirements})
@@ -3112,6 +3119,54 @@ def no_codex_route(base: str = "https://open.x.ai/v1") -> respx.Route:
     that answers a chat call is then asked the request Codex CLI sends (see
     test_codex.py)."""
     return respx.post(f"{base}/responses").mock(return_value=httpx.Response(404))
+
+
+@pytest.mark.parametrize("parameters, changed, issue", [
+    (["max_tokens"], False, ""),
+    (["max_completion_tokens"], True, "documented output parameter changed"),
+    ([], False, "max_tokens unavailable"),
+])
+@respx.mock
+async def test_keyless_checks_follow_the_documented_token_range(parameters, changed, issue):
+    from freetier_radar.models import _row_payload
+
+    row = keyless_entry().model_dump(exclude_none=True)
+    mid = row["api"]["model_ids"][0]
+    url = "https://open.x.ai/limits"
+    quote = ("max_tokens and max_completion_tokens accept 8 to 1024 and must agree when both are sent. "
+             "The default is 256 when neither is sent.")
+    row["api"].update(refuses_bearer=True, opencode_output_tokens={mid: 256},
+                      opencode_output_sources={mid: {"source": url, "quote": quote}})
+    entry = Entry.model_validate(row)
+    respx.get(url).respond(200, text=quote.replace("8 to", "9 to") if changed else quote)
+    catalog = [{"id": mid, "supported_parameters": parameters}, KEYLESS_CATALOG["data"][1]]
+    respx.get(entry.probe.endpoint).respond(200, json={"data": catalog})
+    no_codex_route()
+
+    def answer(request):
+        if json.loads(request.content)["max_tokens"] != 8:
+            return httpx.Response(400, json={"error": "unusable token budget"})
+        return _refuses_a_bearer(401)(request)
+
+    calls = respx.post("https://open.x.ai/v1/chat/completions").mock(side_effect=answer)
+    async with httpx.AsyncClient() as client:
+        result = await probe_entry(client, entry, backoff=0)
+    assert result.status is (ProbeStatus.STALE_IDS if issue else ProbeStatus.PASS), result.detail
+    assert [json.loads(call.request.content)["max_tokens"] for call in calls.calls] == [8, 8]
+    if issue:
+        assert issue in result.detail
+    else:
+        saved = _row_payload(entry)
+        assert "opencode_output_tokens" not in saved["api"]
+        assert Entry.model_validate(saved) == entry
+        source = saved["api"]["opencode_output_sources"][mid]
+        source["quote"] = quote.replace("8 to 1024", "18 to 2048").replace("256", "512")
+        updated = Entry.model_validate(saved).api
+        assert updated.opencode_output_tokens == {mid: 512}
+        assert updated.opencode_output_sources[mid].paired_limits == (18, 512)
+        source["quote"] = quote.replace("256", "2048")
+        with pytest.raises(ValueError, match="within the quoted range"):
+            Entry.model_validate(saved)
 
 
 @respx.mock
