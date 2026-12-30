@@ -21789,8 +21789,8 @@
         "model_access": {
           "qiniu/conatus-free": {
             "source": "https://www.qiniu.com/ai/free-models/conatus-2026",
-            "until": "2026-12-31T23:59:00+08:00",
-            "until_time_quote": "本期活动于 2026 年 12 月 31 日 23:59（北京时间）结束"
+            "until": "2027-01-31T23:59:00+08:00",
+            "until_time_quote": "本期活动于 2027 年 1 月 31 日 23:59（北京时间）结束"
           }
         },
         "no_family_ids": [
@@ -21849,7 +21849,7 @@
         "offer": "",
         "models": {},
         "ids": {
-          "qiniu/conatus-free": "free until 2026-12-31 23:59+08:00"
+          "qiniu/conatus-free": "free until 2027-01-31 23:59+08:00"
         }
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/qiniu-conatus/"

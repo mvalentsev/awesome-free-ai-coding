@@ -548,13 +548,24 @@ def _shared_quota_quote(root: Path) -> tuple[str, ...]:
     return ()
 
 
-def _request_tier(root: Path) -> tuple[str, ...]:
+def _payment_tiers(root: Path) -> tuple[str, ...]:
     quota = dict(source="https://example.org/limits", quote='"min_paid_usd":5,"rpm":20,"rpd":800}',
                  amount_from_quote=True, condition="$5 lifetime spend", scope="account", unit="requests")
     minute, day = (UsageQuota(**quota, period=period) for period in ("minute", "day"))
-    if (minute.amount, day.amount) == (20, 800) and minute.condition_quote == day.condition_quote == '"min_paid_usd":5,':
-        return ("rpm", "rpd", "min_paid_usd")
-    return ()
+    if (minute.amount, day.amount) != (20, 800) or not (
+            minute.condition_quote == day.condition_quote == '"min_paid_usd":5,'):
+        return ()
+    upgrades = {
+        "the $N starter pack raises that to M chat calls a day": ("requests", 7, "After the $3 starter pack"),
+        "任意一笔大于 N 元且已到账的充值（多笔不累计）后提升至每日 M 亿 Token":
+            ("tokens", 700_000_000, "After a single settled top-up above CNY 3"),
+    }
+    for phrase, (unit, amount, condition) in upgrades.items():
+        example = UsageQuota(unit=unit, quote=phrase.replace("N", "3").replace("M", "7"),
+                             period="day", amount_from_quote=True, scope="account", source=quota["source"])
+        if (example.amount, example.condition) != (amount, condition):
+            return ()
+    return ("rpm", "rpd", "min_paid_usd", *upgrades)
 
 
 def _request_rates(root: Path, *, table: bool = False) -> tuple[str, ...]:
@@ -905,8 +916,10 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
               "until_time_quote": "本期活动于 2026 年 8 月 20 日 11:15（北京时间）结束",
           }).ends_at.isoformat() == "2026-08-20T11:15:00+08:00" else (),
           "models.quoted_time_deadline, bars.arrivals and the expiry and renewal tests"),
-    Claim("CONTRIBUTING.md", r"selects `(rpm)` for minute quotas and `(rpd)` for day quotas\. Any number in the\s+condition must match `(min_paid_usd)`",
-          _request_tier, "quotas.UsageQuota.request_tier and payment threshold controls in tests/test_quotas.py"),
+    Claim("CONTRIBUTING.md", r"selects `(rpm)` for minute quotas and `(rpd)` for day quotas\. Any number in the\s+"
+          r"condition must match `(min_paid_usd)`[^#]*?allowance for these forms\.\s+- `([^`]+)`\s+- `([^`]+)`",
+          _payment_tiers, "quotas.UsageQuota.payment_tier and payment threshold controls in tests/test_quotas.py",
+          generated=True),
     Claim("CONTRIBUTING.md", r"The writer derives `(value_phrase)` from the unit and period\s+"
           r"for `([^`]+)`, `([^`]+)`,\s+`([^`]+)`,\s+`([^`]+)` and `([^`]+)`\.",
           _request_rates, "quotas.UsageQuota.quoted_rate and period isolation tests in tests/test_quotas.py",

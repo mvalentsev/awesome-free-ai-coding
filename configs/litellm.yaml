@@ -1663,7 +1663,7 @@ model_list:
     api_key: os.environ/QINIU_CONATUS_API_KEY
     use_chat_completions_api: true
   model_info:
-    access: free until 2026-12-31 23:59+08:00
+    access: free until 2027-01-31 23:59+08:00
     source: https://www.qiniu.com/ai/free-models/conatus-2026
 - model_name: routerplex/deepseek-v4-flash
   litellm_params:

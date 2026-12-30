@@ -3,7 +3,7 @@ layout: default
 title: 'Qiniu Cloud Conatus free tier: limits, free models, verified 2026-12-28'
 description: Free chat API for verified mainland China accounts. Complete real-name verification before calling Conatus. Input and output, including cached input, share the daily account quota across all API keys. Calls stop when the quota is spent. The promotion has no paid overage.
 permalink: /providers/qiniu-conatus/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Qiniu Cloud Conatus
 ---
 
@@ -38,7 +38,7 @@ Offered only in mainland China ([source](https://developer.qiniu.com/aitokenapi/
 - Base URL: `https://api.qnaigc.com/v1`
 - Key: `QINIU_CONATUS_API_KEY` — get one at <https://portal.qiniu.com/>
 - Callable ids: `qiniu/conatus-free`
-- `qiniu/conatus-free`: free until 2026-12-31 23:59+08:00 ([conditions](https://www.qiniu.com/ai/free-models/conatus-2026))
+- `qiniu/conatus-free`: free until 2027-01-31 23:59+08:00 ([conditions](https://www.qiniu.com/ai/free-models/conatus-2026))
 - Note: Conatus is an anonymous blend of models. Use its exact public API ID.
 
 Try it from your terminal with your key in `QINIU_CONATUS_API_KEY` — it goes from your machine to the vendor and nowhere else:

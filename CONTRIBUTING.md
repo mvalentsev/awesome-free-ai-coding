@@ -363,9 +363,14 @@ For a page fragment of the form `"min_paid_usd":5,"rpm":20,"rpd":800}`,
 set `amount_from_quote: true` and describe the spending condition. The writer
 selects `rpm` for minute quotas and `rpd` for day quotas. Any number in the
 condition must match `min_paid_usd`. Keep separate fragments for different tiers.
-For a daily chat upgrade phrased as “the $… starter pack raises that to …
-chat calls a day”, quote the whole clause once. With `amount_from_quote: true`
-the writer derives the payment condition and daily allowance together.
+For a daily upgrade, quote the whole clause once. With `amount_from_quote: true`
+the writer derives both the payment condition and the allowance for these forms.
+
+- `the $N starter pack raises that to M chat calls a day`
+- `任意一笔大于 N 元且已到账的充值（多笔不累计）后提升至每日 M 亿 Token`
+
+The second form requires a single settled top-up strictly above N yuan.
+Multiple smaller deposits do not count. Keep the base allowance separate.
 
 For multiple rates on a page, reuse the same quote for each quota and set
 `amount_from_quote: true`. The writer derives `value_phrase` from the unit and period

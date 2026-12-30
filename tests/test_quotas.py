@@ -1213,25 +1213,35 @@ def test_amount_and_interval_follow_one_edit_in_either_order():
         assert expected in quota_summary(Entry.model_validate(saved))
 
 
-def test_paid_daily_upgrade_uses_one_quote_for_price_and_cap(tmp_path):
+@pytest.mark.parametrize('unit, quote, changed, cap, condition, wrong', [
+    ('requests', 'the $5 starter pack raises that to 50 chat calls a day',
+     'the $7 starter pack raises that to 63 chat calls a day',
+     63, 'After the $7 starter pack', 'After the $50 starter pack'),
+    ('tokens', '任意一笔大于 100 元且已到账的充值（多笔不累计）后提升至每日 10 亿 Token',
+     '任意一笔大于 120 元且已到账的充值（多笔不累计）后提升至每日 12 亿 Token',
+     1_200_000_000, 'After a single settled top-up above CNY 120',
+     'After a single settled top-up above CNY 1000000000'),
+], ids=['starter-pack', 'single-top-up'])
+def test_paid_daily_upgrade_uses_one_quote_for_price_and_cap(tmp_path, unit, quote, changed,
+                                                            cap, condition, wrong):
     from freetier_radar.models import load_registry, save_registry
 
-    quote = 'the $5 starter pack raises that to 50 chat calls a day'
-    raw = {**QUOTA, 'period': 'day', 'scope': 'account', 'quote': quote,
+    raw = {'unit': unit, 'period': 'day', 'scope': 'account', 'quote': quote, 'source': QUOTA['source'],
            'amount_from_quote': True}
-    del raw['amount']
     entry = Entry.model_validate({**BASE, 'quotas': [raw]})
     path = tmp_path / 'registry.yaml'
     save_registry(path, [entry])
     saved = path.read_text()
-    assert saved.count('$5') == saved.count('50') == 1
+    assert saved.count(quote) == 1
+    assert 'condition' not in saved and 'value_phrase' not in saved
     assert load_registry(path) == [entry]
-    path.write_text(saved.replace('$5', '$7').replace('50 chat', '63 chat'))
+    path.write_text(saved.replace(quote, changed))
     updated = load_registry(path)[0].quotas[0]
-    assert updated.amount == 63
-    assert updated.condition == 'After the $7 starter pack'
+    assert (updated.amount, updated.condition) == (cap, condition)
     with pytest.raises(ValueError, match='condition'):
-        Entry.model_validate({**BASE, 'quotas': [{**raw, 'condition': 'After the $50 starter pack'}]})
+        Entry.model_validate({**BASE, 'quotas': [{**raw, 'condition': wrong}]})
+    with pytest.raises(ValueError, match='daily upgrade'):
+        Entry.model_validate({**BASE, 'quotas': [{**raw, 'window': 2}]})
 
 
 @respx.mock

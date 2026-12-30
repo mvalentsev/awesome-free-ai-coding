@@ -12952,11 +12952,8 @@ entries:
     unit: tokens
     period: day
     scope: account
-    condition: After a single settled top-up above CNY 100
-    condition_quote: 任意一笔大于 100 元且已到账的充值（多笔不累计）
     reset: *qiniu-conatus-quota-1-reset
     quote: 任意一笔大于 100 元且已到账的充值（多笔不累计）后提升至每日 10 亿 Token
-    value_phrase: 每日 10 亿 Token
     model_ids:
     - *qiniu-conatus-model-1
     reviewed_on: '2026-11-30'
@@ -12971,7 +12968,7 @@ entries:
     - *qiniu-conatus-model-1
     model_access:
       *qiniu-conatus-model-1:
-        until_time_quote: 本期活动于 2026 年 12 月 31 日 23:59（北京时间）结束
+        until_time_quote: 本期活动于 2027 年 1 月 31 日 23:59（北京时间）结束
     no_family_ids:
     - *qiniu-conatus-model-1
     note: Conatus is an anonymous blend of models. Use its exact public API ID.

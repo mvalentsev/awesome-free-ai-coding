@@ -330,20 +330,30 @@ class UsageQuota(BaseModel):
                 return match[1]
         return None
 
-    def request_tier(self) -> tuple[str, str, str] | None:
+    def payment_tier(self) -> tuple[str, str, str] | None:
         """Return exact selectors from a single quoted payment tier."""
-        if self.read != 'page' or self.unit != 'requests' or self.period not in ('minute', 'day'):
+        if self.read != 'page':
             return None
         tier = re.fullmatch(r'("min_paid_usd":(?:0|[1-9][0-9]*),)("rpm":[1-9][0-9]*),("rpd":[1-9][0-9]*)}', self.quote)
         if tier:
+            if self.unit != 'requests' or self.period not in ('minute', 'day') or self.window != 1:
+                raise ValueError('quota unit and period must match the quoted request tier')
             return tier[1], tier[2 if self.period == 'minute' else 3], ''
         # https://inferall.ai/docs/rate-limits, checked 2026-12-24.
-        upgrade = re.fullmatch(rf'(the \${_COUNT} [a-z -]+) raises that to ({_COUNT} (?:chat )?(?:calls|requests) a day)', self.quote)
-        if upgrade:
-            if self.period != 'day' or self.window != 1:
-                raise ValueError('quota period must match the daily upgrade')
-            return upgrade[1], upgrade[2], f'After {upgrade[1]}'
-        return None
+        if upgrade := re.fullmatch(
+                rf'(the \${_COUNT} [a-z -]+) raises that to (?P<rate>{_COUNT} (?:chat )?(?:calls|requests) a day)',
+                self.quote):
+            unit, condition = 'requests', f'After {upgrade[1]}'
+        # https://www.qiniu.com/ai/free-models/conatus-2026, checked 2026-12-30.
+        elif upgrade := re.fullmatch(
+                rf'(任意一笔大于 (?P<cny>{_COUNT}) 元且已到账的充值（多笔不累计）)后提升至(?P<rate>每日 {_COUNT} 亿 Token)',
+                self.quote):
+            unit, condition = 'tokens', f'After a single settled top-up above CNY {upgrade["cny"]}'
+        else:
+            return None
+        if self.unit != unit or self.period != 'day' or self.window != 1:
+            raise ValueError('quota unit and period must match the daily upgrade')
+        return upgrade[1], upgrade['rate'], condition
 
     def quoted_interval(self) -> tuple[str, str] | None:
         """Select the value and window together, so neither needs a second copy."""
@@ -495,7 +505,7 @@ class UsageQuota(BaseModel):
             if self.value_phrase and self.value_phrase != selected:
                 raise ValueError('quota value_phrase must match the rate for its period')
             self.value_phrase = selected
-        if fixed and (tier := self.request_tier()):
+        if fixed and (tier := self.payment_tier()):
             threshold, rate, condition = tier
             if self.condition_quote and self.condition_quote != threshold:
                 raise ValueError('quota condition must match the quoted payment threshold')

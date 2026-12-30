@@ -3378,7 +3378,7 @@ def _row_payload(e: Entry) -> dict:
             quota_payload["table"] = quota.table.model_dump(mode="json", exclude_defaults=True)
         if quota.amount_from_quote:
             del quota_payload["amount"]
-            if tier := quota.request_tier():
+            if tier := quota.payment_tier():
                 del quota_payload["condition_quote"], quota_payload["value_phrase"]
                 if tier[2]:
                     del quota_payload["condition"]
