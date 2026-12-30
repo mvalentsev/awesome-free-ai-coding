@@ -6,6 +6,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from .layout import CONFIGS_README
+
 
 class Links(HTMLParser):
     def __init__(self, text: str):
@@ -21,7 +23,7 @@ class Links(HTMLParser):
 def is_setup(target: str) -> bool:
     url = urlsplit(target)
     return url.fragment in {'plug', 'connections', '-plug-it-into-your-agent'} or \
-        url.path.rstrip('/').endswith('configs/README.md')
+        url.path.rstrip('/').endswith(CONFIGS_README)
 
 
 def check_presentation(root: Path) -> list[str]:

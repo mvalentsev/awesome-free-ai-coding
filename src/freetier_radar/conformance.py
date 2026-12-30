@@ -48,10 +48,11 @@ import yaml
 from .prober import (CODEX_DONE, PROXY_BEARER, chat_response_models, codex_completion, codex_probe_body,
                      is_router_id, retry_after_seconds)
 from . import git
-from .layout import workflow_paths_match
+from .layout import CODEX_DIR, ENV_EXAMPLE, LITELLM_YAML, OPENCODE_JSON, workflow_paths_match
 from .models import Entry, KEYLESS_CLIENT_TOKEN, OPENCODE_OUTPUT_FIELD, OPENCODE_OUTPUT_FIELDS, load_registry
-from .render import (CODEX_SINCE, FREE_GROUPS, MEASURED_POOLS, LITELLM_BRIDGE_SINCE,
-                     LITELLM_REQUIREMENTS, REPO_URL, litellm_command)
+from .render import (CODEX_LITELLM_PATH as LITELLM_PROFILE, CODEX_SINCE, FREE_GROUPS, MEASURED_POOLS,
+                     LITELLM_BRIDGE_SINCE, LITELLM_PORT as PROXY_PORT, LITELLM_REQUIREMENTS,
+                     REPO_URL, litellm_command)
 
 __all__ = ["Sentence", "SENTENCES", "Finding", "Lane", "floors", "comment_text",
            "keyed_profile", "missing_sentences", "printed_run", "printed_profile", "as_run",
@@ -60,16 +61,11 @@ __all__ = ["Sentence", "SENTENCES", "Finding", "Lane", "floors", "comment_text",
            "opencode_output_budget",
            "dispatch"]
 
-LITELLM_YAML = "configs/litellm.yaml"
-LITELLM_PROFILE = "configs/codex/litellm.config.toml"
-KILO_PROFILE = "configs/codex/kilo-code.config.toml"
+KILO_PROFILE = f"{CODEX_DIR}/kilo-code.config.toml"
 # Where the sentences a keyed lane's profile prints are read: the first such
 # profile by name (see keyed_profile), since one function writes them all.
-KEYED_PROFILE = "configs/codex/<a keyed lane>.config.toml"
-ENV_EXAMPLE = "configs/free-llm.env.example"
+KEYED_PROFILE = f"{CODEX_DIR}/<a keyed lane>.config.toml"
 CONTRIBUTING = "CONTRIBUTING.md"
-# The port the printed command leaves LiteLLM on, and the one the profile calls.
-PROXY_PORT = 4000
 # What a reader's shell may hold beside the lanes' keys: the key LiteLLM hands
 # an entry whose own variable is not set.
 READER_KEY = "sk-reader-own-openai-key-canary"
@@ -91,7 +87,7 @@ class Sentence:
 
 
 SENTENCES: dict[str, Sentence] = {
-    "run": Sentence(LITELLM_YAML, r"Run: " + re.escape(litellm_command("litellm.yaml"))),
+    "run": Sentence(LITELLM_YAML, r"Run: " + re.escape(litellm_command(Path(LITELLM_YAML).name))),
     "reader-key": Sentence(LITELLM_YAML, r"LiteLLM gives an entry whose key variable is not set "
                                          r"the OPENAI_API_KEY it runs with and sends it to that "
                                          r"lane, so the command runs it without one\."),
@@ -351,7 +347,7 @@ def keyed_profile(root: Path) -> str | None:
     one."""
     env = (root / ENV_EXAMPLE).read_text(encoding="utf-8")
     empty = set(re.findall(r'(?m)^export (\w+)=""$', env))
-    for path in sorted((root / "configs/codex").glob("*.config.toml")):
+    for path in sorted((root / CODEX_DIR).glob("*.config.toml")):
         found = re.search(r'(?m)^env_key = "(\w+)"$', path.read_text(encoding="utf-8"))
         if found and found.group(1) in empty:
             return path.relative_to(root).as_posix()
@@ -1332,7 +1328,7 @@ def run_checks(root: Path, litellm: dict[str, str], codex: dict[str, str],
     violations = routed_pool_violations(entries, config)
     run.note('router-pools', 'violation' if violations else 'ok', 'configuration',
              '; '.join(violations) if violations else 'automatic selection stays outside measured model pools')
-    opencode = json.loads((root / 'configs/opencode.json').read_text(encoding='utf-8'))['provider']
+    opencode = json.loads((root / OPENCODE_JSON).read_text(encoding='utf-8'))['provider']
     routing = {}
     for entry in entries:
         if entry.api and entry.api.exact_routing_header:

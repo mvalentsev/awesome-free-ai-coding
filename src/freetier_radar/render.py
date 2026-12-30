@@ -46,7 +46,8 @@ from .page_catalog import availability_words, catalog_index, catalog_words, fami
 # The log a commit will be made on, and the map of the repository, which
 # CONTRIBUTING.md prints.
 from .gate import committed_log
-from .layout import ATOM_FEED, BROWSE_PAGE, MAP, SITE_PAGE, TEXT_LIST, markdown_table
+from .layout import (ATOM_FEED, BROWSE_PAGE, CLAUDE_SHELL, CODEX_DIR, CONFIGS_DIR, CONFIGS_README,
+                     ENV_EXAMPLE, LITELLM_YAML, MAP, OPENCODE_JSON, SITE_PAGE, TEXT_LIST, markdown_table)
 from .page_dates import PageDates
 
 __all__ = ["FEED_ENTRIES", "FEED_URL",
@@ -131,7 +132,6 @@ HERO_ARCS: dict[Category, tuple[str, str]] = {
     Category.AGGREGATOR: ("aggregators", "aggregators"),
 }
 # The connection table, beside the files it describes (`render_configs_readme`).
-CONFIGS_README = "configs/README.md"
 CONFIGS_TEMPLATE = "configs-README.md.j2"
 # A code span as CommonMark reads one: a run of backticks, closed only by a run
 # of the same length.
@@ -1219,7 +1219,7 @@ def _shared_facts(entries: list[Entry], today: date,
         # and from configs/, the name `codex -p` takes, and the versions it needs.
         "codex": {"path": CODEX_LITELLM_PATH,
                   "default": _proxy_default(entries, today)[1],
-                  "here": CODEX_LITELLM_PATH.removeprefix("configs/"),
+                  "here": CODEX_LITELLM_PATH.removeprefix(CONFIGS_DIR + "/"),
                   "name": CODEX_LITELLM_PROFILE, "since": CODEX_SINCE,
                   "litellm_since": LITELLM_BRIDGE_SINCE},
         "has_provisional": any(e.provisional for e in active),
@@ -1237,6 +1237,8 @@ def _shared_facts(entries: list[Entry], today: date,
         "pages_url": PAGES_URL,
         "repo_url": REPO_URL,
         "client_docs": CLIENT_DOCS,
+        "config_paths": {"opencode": OPENCODE_JSON, "litellm": LITELLM_YAML, "claude": CLAUDE_SHELL,
+                         "env": ENV_EXAMPLE, "readme": CONFIGS_README},
     }
 
 
@@ -1625,25 +1627,25 @@ def _site_client_configs(entries: list[Entry], today: date) -> dict[str, list[di
             "note": e.api.note,
         }
         if e.id in opencode:
-            clients["opencode"].append({**common, "files": ["configs/opencode.json"],
-                "setup": "Save opencode.json in your project. Append your task to the launch command.",
+            clients["opencode"].append({**common, "files": [OPENCODE_JSON],
+                "setup": f"Save {Path(OPENCODE_JSON).name} in your project. Append your task to the launch command.",
                 "route": "Direct"})
         if e.id in direct:
             clients["codex"].append({**common, "files": [codex_profile_path(e)],
                 "route": "Direct",
                 "setup": f"Copy the profile to ~/.codex/. Requires Codex CLI {CODEX_SINCE} or later."})
         elif proxied:
-            clients["codex"].append({**common, "files": ["configs/litellm.yaml", CODEX_LITELLM_PATH],
+            clients["codex"].append({**common, "files": [LITELLM_YAML, CODEX_LITELLM_PATH],
                 "proxy_command": litellm_command(), "route": "Via LiteLLM",
-                "setup": f"Save litellm.yaml under configs/, copy the profile to ~/.codex/, then start the proxy. Requires Codex CLI {CODEX_SINCE} and LiteLLM {LITELLM_BRIDGE_SINCE} or later."})
+                "setup": f"Save {Path(LITELLM_YAML).name} under {CONFIGS_DIR}/, copy the profile to ~/.codex/, then start the proxy. Requires Codex CLI {CODEX_SINCE} and LiteLLM {LITELLM_BRIDGE_SINCE} or later."})
         if e.id in anthropic:
-            clients["claude"].append({**common, "files": ["configs/claude-code.sh"],
+            clients["claude"].append({**common, "files": [CLAUDE_SHELL],
                 "route": "Direct",
-                "setup": "Save the file under configs/ and run source configs/claude-code.sh in bash or zsh."})
+                "setup": f"Save the file under {CONFIGS_DIR}/ and run source {CLAUDE_SHELL} in bash or zsh."})
         if proxied:
-            clients["litellm"].append({**common, "files": ["configs/litellm.yaml"],
+            clients["litellm"].append({**common, "files": [LITELLM_YAML],
                 "route": "Local proxy",
-                "setup": f"Save the file under configs/. Point your client at {LITELLM_LOCAL_URL} and choose this model."})
+                "setup": f"Save the file under {CONFIGS_DIR}/. Point your client at {LITELLM_LOCAL_URL} and choose this model."})
         for client, rows in clients.items():
             if not rows or rows[-1]["id"] != e.id:
                 continue
@@ -1890,6 +1892,10 @@ def build_llms_txt(entries: list[Entry], today: date, pages: set[str] | None = N
         for e in gone:
             lines.append(f"- [{e.name}]({provider_page_url(e.id)}): no longer listed — "
                          f"{archive_reason(e, today)}")
+
+    def config_link(path: str) -> str:
+        return f"[{path}]({REPO_URL}/blob/main/{path})"
+
     lines += [
         "", "## Machine-readable", "",
         f"- [index.json]({PAGES_URL}/index.json): every row with its connection details and "
@@ -1901,16 +1907,11 @@ def build_llms_txt(entries: list[Entry], today: date, pages: set[str] | None = N
         f"that serve it, and a page of its own for each model once {_model_page_rule()}",
         f"- [Filterable table]({BROWSE_URL}): the same rows filtered by category, "
         "card, key and API format",
-        f"- [configs/opencode.json]({REPO_URL}/blob/main/configs/opencode.json): opencode "
-        "config with every OpenAI-compatible row wired up",
-        f"- [configs/claude-code.sh]({REPO_URL}/blob/main/configs/claude-code.sh): one shell "
-        "function per gateway that serves the Anthropic Messages format, for Claude Code",
-        f"- [configs/litellm.yaml]({REPO_URL}/blob/main/configs/litellm.yaml): LiteLLM proxy "
-        "config over the same rows"
+        f"- {config_link(OPENCODE_JSON)}: OpenCode providers and their configured model IDs",
+        f"- {config_link(CLAUDE_SHELL)}: Claude Code functions for supported Messages endpoints",
+        f"- {config_link(LITELLM_YAML)}: proxy deployments for compatible chat models"
         + (f", with optional model groups ({', '.join(groups)})" if groups else ""),
-        f"- [{CODEX_LITELLM_PATH}]({REPO_URL}/blob/main/{CODEX_LITELLM_PATH}): Codex CLI "
-        "profile over litellm.yaml — Codex speaks only the Responses API, which the proxy "
-        "answers from each lane's chat completions",
+        f"- {config_link(CODEX_LITELLM_PATH)}: Codex CLI profile for the models in {Path(LITELLM_YAML).name}",
         f"- [README]({REPO_URL}): the list itself, with the picks table and how it stays fresh",
         f"- [CONTRIBUTING]({REPO_URL}/blob/main/CONTRIBUTING.md): what qualifies, how rows are "
         "ranked, how the probes work",
@@ -1970,14 +1971,14 @@ LITELLM_BRIDGE_SINCE = "1.98"
 LITELLM_REQUIREMENTS = (f"litellm[proxy]>={LITELLM_BRIDGE_SINCE}", "a2a-sdk>=1.1.0,<2")
 LITELLM_INSTALL = shlex.join(["python", "-m", "pip", "install", *LITELLM_REQUIREMENTS])
 CODEX_SINCE = "0.134"
-CODEX_DIR = "configs/codex"
 CODEX_LITELLM_PATH = f"{CODEX_DIR}/{CODEX_LITELLM_PROFILE}.config.toml"
 # Where the proxy listens when started the way this repo prints the command:
 # on the loopback address, at LiteLLM's own default port.
-LITELLM_LOCAL_URL = "http://127.0.0.1:4000/v1"
+LITELLM_PORT = 4000
+LITELLM_LOCAL_URL = f"http://127.0.0.1:{LITELLM_PORT}/v1"
 
 
-def litellm_command(config: str = "configs/litellm.yaml") -> str:
+def litellm_command(config: str = LITELLM_YAML) -> str:
     """The local proxy command used by every page and profile."""
     # LiteLLM 1.104.0 requires this explicit local-development opt-in when no
     # master key is set. GeneralSettings in the official release's _types.py,
@@ -2368,8 +2369,8 @@ def build_claude_code_sh(entries: list[Entry], today: date) -> str:
         "# Claude Code on a free lane — generated from registry.yaml, do not edit by hand.",
         f"# Each function points Claude Code at a gateway this list verifies {probe_frequency()}:",
         "# the vendor documents the Anthropic-format route, and the probe confirms it still",
-        "# answers. Usage:  source configs/free-llm.env.example  (fill the key you use),",
-        "# then  source configs/claude-code.sh  and run the function named after the row"
+        f"# answers. Usage:  source {ENV_EXAMPLE}  (fill the key you use),",
+        f"# then  source {CLAUDE_SHELL}  and run the function named after the row"
         + example,
         "# A function stops while its key is not set: without one, Claude Code sends the",
         "# gateway the next credential it holds, your own sign-in included.",
@@ -2391,7 +2392,7 @@ def build_claude_code_sh(entries: list[Entry], today: date) -> str:
         if e.api.key_kind != "none":
             var = env_var(e.id)
             lines += [f'  if [ -z "${{{var}:-}}" ]; then',
-                      f'    echo "claude-{e.id}: set {var} first (configs/free-llm.env.example)" >&2',
+                      f'    echo "claude-{e.id}: set {var} first ({ENV_EXAMPLE})" >&2',
                       "    return 1",
                       "  fi"]
         lines.append(f'  ANTHROPIC_BASE_URL="{e.api.anthropic_base_url}" \\')
@@ -3266,6 +3267,8 @@ def _markdown_env(template_dir: Path) -> Environment:
     # like the connection notes, and the context keeps the sentence whole so the
     # two pages read the same registry field.
     env.filters["fold_note"] = _fold
+    env.filters["config_link"] = lambda path: f"[`{path}`]({path})"
+    env.filters["beside_configs"] = lambda path: path.removeprefix(CONFIGS_DIR + "/")
     # A list of names as a sentence of code spans: "`a`", "`a` or `b`".
     env.filters["either_code"] = lambda names: series([f"`{n}`" for n in names], "or")
     return env
@@ -3409,20 +3412,19 @@ def _write_artifacts(registry_path: Path, root: Path, inputs: _RenderInputs) -> 
                    ensure_ascii=False) + "\n",
         encoding="utf-8")
     (root / TEXT_LIST).write_text(build_llms_txt(entries, today, pages, scores), encoding="utf-8")
-    configs = root / "configs"
-    configs.mkdir(parents=True, exist_ok=True)
-    (configs / "opencode.json").write_text(
+    (root / CONFIGS_DIR).mkdir(parents=True, exist_ok=True)
+    (root / OPENCODE_JSON).write_text(
         json.dumps(build_opencode_config(entries, today), indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8")
-    (configs / "free-llm.env.example").write_text(
+    (root / ENV_EXAMPLE).write_text(
         build_env_example(entries, today) + "\n", encoding="utf-8")
-    (configs / "claude-code.sh").write_text(
+    (root / CLAUDE_SHELL).write_text(
         build_claude_code_sh(entries, today) + "\n", encoding="utf-8")
-    (configs / "litellm.yaml").write_text(
+    (root / LITELLM_YAML).write_text(
         "# Free LLM providers as a LiteLLM proxy config — generated from\n"
         "# registry.yaml, do not edit by hand.\n"
         f"# Install: {LITELLM_INSTALL}\n"
-        f"# Run: {litellm_command('litellm.yaml')}\n"
+        f"# Run: {litellm_command(Path(LITELLM_YAML).name)}\n"
         "# This command opts in to a keyless local-development proxy on loopback.\n"
         "# LiteLLM gives an entry whose key variable is not set the OPENAI_API_KEY it\n"
         "# runs with and sends it to that lane, so the command runs it without one.\n"

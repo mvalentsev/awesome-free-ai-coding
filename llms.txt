@@ -295,9 +295,9 @@ A model gets a page of its own once two rows or more serve it free, or it measur
 - [Provider pages](https://mvalentsev.github.io/awesome-free-ai-coding/providers/): one page per row, live and archived
 - [Model pages](https://mvalentsev.github.io/awesome-free-ai-coding/models/): every free model on the list and the rows that serve it, and a page of its own for each model once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion
 - [Filterable table](https://mvalentsev.github.io/awesome-free-ai-coding/browse.html): the same rows filtered by category, card, key and API format
-- [configs/opencode.json](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/opencode.json): opencode config with every OpenAI-compatible row wired up
-- [configs/claude-code.sh](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/claude-code.sh): one shell function per gateway that serves the Anthropic Messages format, for Claude Code
-- [configs/litellm.yaml](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/litellm.yaml): LiteLLM proxy config over the same rows, with optional model groups (free/nokey)
-- [configs/codex/litellm.config.toml](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/litellm.config.toml): Codex CLI profile over litellm.yaml — Codex speaks only the Responses API, which the proxy answers from each lane's chat completions
+- [configs/opencode.json](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/opencode.json): OpenCode providers and their configured model IDs
+- [configs/claude-code.sh](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/claude-code.sh): Claude Code functions for supported Messages endpoints
+- [configs/litellm.yaml](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/litellm.yaml): proxy deployments for compatible chat models, with optional model groups (free/nokey)
+- [configs/codex/litellm.config.toml](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/litellm.config.toml): Codex CLI profile for the models in litellm.yaml
 - [README](https://github.com/mvalentsev/awesome-free-ai-coding): the list itself, with the picks table and how it stays fresh
 - [CONTRIBUTING](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/CONTRIBUTING.md): what qualifies, how rows are ranked, how the probes work

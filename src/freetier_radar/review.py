@@ -22,7 +22,8 @@ import httpx
 from . import git
 from .yaml_data import load_yaml
 from .indexnow import index_at
-from .layout import node_for, workflow_paths_match
+from .layout import (ATOM_FEED, CODEX_DIR, CONFIGS_DIR, ENV_EXAMPLE, LITELLM_YAML, OPENCODE_JSON,
+                     SITE_PAGE, TEXT_LIST, node_for, workflow_paths_match)
 from .models import Entry
 from .prober import CONCURRENCY, TIMEOUT, UA, _ask, page_response_ok, probe_document
 from .quotes import (catalog_urls, checked_quotes, remaining_free_finding,
@@ -657,9 +658,9 @@ async def publication(bundle: Bundle) -> dict:
                         workflow_state(runs, scope['sha'], set(scope['workflows'])) == 'passed')
     public = [p for p in scope['paths'] if Path(p).name == 'README.md' or
               ((node := node_for(p)) and node.published)]
-    static = ['index.html', 'index.json', 'llms.txt', 'registry.yaml', 'history.jsonl',
-              'configs/opencode.json', 'configs/litellm.yaml', 'configs/free-llm.env.example', 'feed.xml']
-    static += [p for p in scope['paths'] if p.startswith(('assets/', 'configs/')) and p not in static
+    static = [SITE_PAGE, 'index.json', TEXT_LIST, 'registry.yaml', 'history.jsonl',
+              OPENCODE_JSON, LITELLM_YAML, ENV_EXAMPLE, ATOM_FEED]
+    static += [p for p in scope['paths'] if p.startswith(('assets/', CONFIGS_DIR + '/')) and p not in static
                and (node := node_for(p)) and node.published]
     previous = bundle.load('publication', {})
     cached = {r['url']: r for r in previous.get('checks', []) if r.get('kind') == 'source'}
@@ -794,7 +795,8 @@ def _live_client(bundle: Bundle, client: str, binary: str, provider: str, model:
     launch_error = None
     argv = []
     if client == 'opencode':
-        config = work / 'opencode.json'; config.write_bytes(blob(bundle.repo, scope['sha'], 'configs/opencode.json'))
+        config = work / Path(OPENCODE_JSON).name
+        config.write_bytes(blob(bundle.repo, scope['sha'], OPENCODE_JSON))
         env.update(OPENCODE_CONFIG=str(config), XDG_CONFIG_HOME=str(home / 'config'),
                    XDG_DATA_HOME=str(home / 'data'), XDG_CACHE_HOME=str(home / 'cache'))
         try:
@@ -816,7 +818,8 @@ def _live_client(bundle: Bundle, client: str, binary: str, provider: str, model:
                 launch_error = str(exc)
     else:
         config = home / '.codex'; config.mkdir()
-        (config / (provider + '.config.toml')).write_bytes(blob(bundle.repo, scope['sha'], 'configs/codex/' + provider + '.config.toml'))
+        profile = f'{provider}.config.toml'
+        (config / profile).write_bytes(blob(bundle.repo, scope['sha'], f'{CODEX_DIR}/{profile}'))
         env['CODEX_HOME'] = str(config)
         argv = [binary, 'exec', '--json', '-p', provider, '-m', model, '--sandbox', 'read-only', '--skip-git-repo-check', prompt]
     trace = None

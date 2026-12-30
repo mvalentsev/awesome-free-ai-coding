@@ -24,7 +24,8 @@ from pathlib import Path
 import yaml
 
 __all__ = ["Kind", "Node", "MAP", "node_for", "tracked_files", "check_layout", "run_paths",
-           "markdown_table", "main"]
+           "markdown_table", "main", "CONFIGS_DIR", "CONFIGS_README", "CODEX_DIR", "OPENCODE_JSON",
+           "LITELLM_YAML", "CLAUDE_SHELL", "ENV_EXAMPLE"]
 
 
 class Kind(str, Enum):
@@ -73,6 +74,13 @@ SITE_PAGE = "index.html"
 BROWSE_PAGE = "browse.html"
 ATOM_FEED = "feed.xml"
 TEXT_LIST = "llms.txt"
+CONFIGS_DIR = "configs"
+OPENCODE_JSON = f"{CONFIGS_DIR}/opencode.json"
+LITELLM_YAML = f"{CONFIGS_DIR}/litellm.yaml"
+CLAUDE_SHELL = f"{CONFIGS_DIR}/claude-code.sh"
+ENV_EXAMPLE = f"{CONFIGS_DIR}/free-llm.env.example"
+CONFIGS_README = f"{CONFIGS_DIR}/README.md"
+CODEX_DIR = f"{CONFIGS_DIR}/codex"
 PROJECT_FILE = "pyproject.toml"
 CI_WORKFLOW = ".github/workflows/ci.yml"
 INDEXNOW_WORKFLOW = ".github/workflows/indexnow.yml"
@@ -105,19 +113,19 @@ MAP: tuple[Node, ...] = (
     Node(SITE_PAGE, Kind.GENERATED, "the Pages site's front page",
          made_from=("templates/index.html.j2", "assets/model-name.js", "assets/search.js", *_PAGES), written_by=("freetier-render",),
          published=True),
-    Node("configs/README.md", Kind.GENERATED, "the connection table, beside the configs",
+    Node(CONFIGS_README, Kind.GENERATED, "the connection table, beside the configs",
          made_from=("templates/configs-README.md.j2", *_PAGES),
          written_by=("freetier-render",)),
-    Node("configs/opencode.json", Kind.GENERATED, "the opencode config",
+    Node(OPENCODE_JSON, Kind.GENERATED, "the opencode config",
          made_from=("registry.yaml",), written_by=("freetier-render",), published=True),
-    Node("configs/litellm.yaml", Kind.GENERATED, "the LiteLLM proxy config and its groups",
+    Node(LITELLM_YAML, Kind.GENERATED, "the LiteLLM proxy config and its groups",
          made_from=("registry.yaml",), written_by=("freetier-render",), published=True),
-    Node("configs/free-llm.env.example", Kind.GENERATED, "one export per key",
+    Node(ENV_EXAMPLE, Kind.GENERATED, "one export per key",
          made_from=("registry.yaml",), written_by=("freetier-render",), published=True),
-    Node("configs/claude-code.sh", Kind.GENERATED,
+    Node(CLAUDE_SHELL, Kind.GENERATED,
          "one Claude Code shell function per Anthropic-format lane",
          made_from=("registry.yaml",), written_by=("freetier-render",), published=True),
-    Node("configs/codex/*.config.toml", Kind.GENERATED,
+    Node(f"{CODEX_DIR}/*.config.toml", Kind.GENERATED,
          "Codex CLI profiles: one over the LiteLLM config, one per lane Codex calls directly",
          made_from=("registry.yaml",), written_by=("freetier-render",), published=True),
     Node("index.json", Kind.GENERATED, "every row and the watchlist, for machines",

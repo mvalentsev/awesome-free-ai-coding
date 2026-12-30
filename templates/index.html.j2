@@ -715,13 +715,13 @@ tr.flash { animation: flash 1.6s ease-out; }
     <h3 style="margin-top:26px">Ready-made files, regenerated on every update</h3>
     <table class="files">
       <tbody>
-        <tr><th scope="row"><a href="{{ repo_url }}/blob/main/configs/opencode.json">configs/opencode.json</a></th>
+        <tr><th scope="row"><a href="{{ repo_url }}/blob/main/{{ config_paths.opencode }}">{{ config_paths.opencode }}</a></th>
           <td>Drop-in <a href="{{ client_docs.opencode }}">opencode</a> config for supported routes — keys via <code>{env:…}</code>, anonymous routes need no key.</td></tr>
-        <tr><th scope="row"><a href="{{ repo_url }}/blob/main/configs/free-llm.env.example">configs/free-llm.env.example</a></th>
+        <tr><th scope="row"><a href="{{ repo_url }}/blob/main/{{ config_paths.env }}">{{ config_paths.env }}</a></th>
           <td>Commented env exports for any OpenAI-compatible tool.</td></tr>
-        <tr><th scope="row"><a href="{{ repo_url }}/blob/main/configs/claude-code.sh">configs/claude-code.sh</a></th>
-          <td>One shell function per gateway that serves the Anthropic Messages format — <code>source</code> it and {% if claude_example %}<code>{{ claude_example }}</code> runs <a href="{{ client_docs.claude_code }}">Claude Code</a> on that lane{% else %}run the function named after a row to start <a href="{{ client_docs.claude_code }}">Claude Code</a> on its lane{% endif %}.</td></tr>
-        <tr><th scope="row"><a href="{{ repo_url }}/blob/main/configs/litellm.yaml">configs/litellm.yaml</a></th>
+        <tr><th scope="row"><a href="{{ repo_url }}/blob/main/{{ config_paths.claude }}">{{ config_paths.claude }}</a></th>
+          <td>Shell functions for supported Anthropic Messages endpoints — <code>source</code> it and {% if claude_example %}<code>{{ claude_example }}</code> runs <a href="{{ client_docs.claude_code }}">Claude Code</a> on that lane{% else %}run the function named after a row to start <a href="{{ client_docs.claude_code }}">Claude Code</a> on its lane{% endif %}.</td></tr>
+        <tr><th scope="row"><a href="{{ repo_url }}/blob/main/{{ config_paths.litellm }}">{{ config_paths.litellm }}</a></th>
           <td><a href="{{ client_docs.litellm }}">LiteLLM</a> proxy for compatible free models{% if litellm_groups %}; {% for g in litellm_groups %}<code>{{ g }}</code>{{ ', ' if loop.revindex > 2 else (' or ' if loop.revindex == 2 else '') }}{% endfor %} can send code to any provider in the selected group. Choose a named model to pin the provider{% endif %}. In a virtual environment, run <code>{{ litellm_install | e }}</code>. Start with <code>{{ litellm_command }}</code> to bind to loopback and prevent fallback to your <code>OPENAI_API_KEY</code>. No proxy master key is configured.</td></tr>
         <tr><th scope="row"><a href="{{ repo_url }}/blob/main/{{ codex.path }}">{{ codex.path }}</a></th>
           <td><a href="{{ client_docs.codex }}">Codex CLI</a> profile: LiteLLM converts chat completions to the Responses API required by Codex. Run the proxy, copy the file to <code>~/.codex/</code>, then <code>codex -p {{ codex.name }}</code> (Codex CLI {{ codex.since }} and LiteLLM {{ codex.litellm_since }} or later).</td></tr>
