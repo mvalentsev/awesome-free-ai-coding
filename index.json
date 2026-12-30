@@ -16039,11 +16039,12 @@
         "https://agent.minimax.cn/docs/code/account/usage",
         "https://agent.minimaxi.com/docs/cli/quick-start",
         "https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/packages/tui/src/checkin/application.ts",
-        "https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/packages/tui/src/checkin/presentation.ts"
+        "https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/packages/tui/src/checkin/presentation.ts",
+        "https://agent.minimax.io/docs/cli/features.md"
       ],
       "card_required": false,
       "offering": "Daily coding credits via check-in. Eligibility for free accounts is disputed.",
-      "limits": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Check your credit balance in desktop Settings before starting a task. In the terminal, /checkin can claim an available reward and show the credits earned. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
+      "limits": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Check your credit balance in desktop Settings before starting a task. In CLI 0.9.4, /checkin directs you to Desktop or the web portal to claim credits. Older versions may claim the reward directly. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
       "quotas": [
         {
           "unit": "points",
@@ -16089,7 +16090,7 @@
         "models": [],
         "ids": [],
         "what": "Daily coding credits via check-in. Eligibility for free accounts is disputed.",
-        "limits": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Check your credit balance in desktop Settings before starting a task. In the terminal, /checkin can claim an available reward and show the credits earned. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
+        "limits": "Check-in: Daily points per account (published sources disagree)\n\nGlobal users report failed check-ins on free accounts. Check your credit balance in desktop Settings before starting a task. In CLI 0.9.4, /checkin directs you to Desktop or the web portal to claim credits. Older versions may claim the reward directly. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -18908,7 +18909,8 @@
         "https://jzstoken.com/docs/quick-start",
         "https://jzstoken.com/docs/faq",
         "https://jzstoken.com/terms",
-        "https://jzstoken.com/privacy"
+        "https://jzstoken.com/privacy",
+        "https://jzstoken.com/blog/jzs-token-vs-openrouter-payment-methods"
       ],
       "card_required": false,
       "access": {
@@ -18917,7 +18919,7 @@
         "initial_payment_quote": "Buy credits (minimum $1.50)."
       },
       "offering": "A temporary free model API with a dedicated key and prepaid account",
-      "limits": "$5/day per account per model; for `jzs-max-3.0`\n\nCredits do not expire and there is no monthly subscription. Any top-up fee is unpublished. The gateway forwards API content to upstream providers under their own policies; its no-content-storage statement covers the gateway. The daily allowance covers usage at list rates. Output and request limits are unpublished.",
+      "limits": "$5/day per account per model; for `jzs-max-3.0`\n\nCredits do not expire and there is no monthly subscription. JZS lists no platform fee for buying credits. Check for a card conversion fee at checkout. The gateway forwards API content to upstream providers under their own policies; its no-content-storage statement covers the gateway. The daily allowance covers usage at list rates. Output and request limits are unpublished.",
       "quotas": [
         {
           "amount": 5.0,
@@ -18988,7 +18990,7 @@
           "jzs-max-3.0"
         ],
         "what": "A temporary free model API with a dedicated key and prepaid account",
-        "limits": "$5/day per account per model; for `jzs-max-3.0`\n\nCredits do not expire and there is no monthly subscription. Any top-up fee is unpublished. The gateway forwards API content to upstream providers under their own policies; its no-content-storage statement covers the gateway. The daily allowance covers usage at list rates. Output and request limits are unpublished.",
+        "limits": "$5/day per account per model; for `jzs-max-3.0`\n\nCredits do not expire and there is no monthly subscription. JZS lists no platform fee for buying credits. Check for a card conversion fee at checkout. The gateway forwards API content to upstream providers under their own policies; its no-content-storage statement covers the gateway. The daily allowance covers usage at list rates. Output and request limits are unpublished.",
         "why": "",
         "access": "requires $1.5 top-up",
         "modelAccess": {},

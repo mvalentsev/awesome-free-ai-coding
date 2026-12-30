@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'MiniMax Code free tier: limits, free models, verified 2026-12-28'
-description: Daily coding credits via check-in. Eligibility for free accounts is disputed. Global users report failed check-ins on free accounts. Check your credit balance in desktop Settings before starting a task. In the terminal, /checkin can claim an available reward and show the credits earned. The usage…
+description: Daily coding credits via check-in. Eligibility for free accounts is disputed. Global users report failed check-ins on free accounts. Check your credit balance in desktop Settings before starting a task. In CLI 0.9.4, /checkin directs you to Desktop or the web portal to claim credits. Older…
 permalink: /providers/minimax-code/
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 crumb: MiniMax Code
 ---
 
@@ -25,7 +25,7 @@ The free offer is a budget for model usage across the catalog. See Limits for it
 
 Check-in: Daily points per account (published sources disagree)
 
-Global users report failed check-ins on free accounts. Check your credit balance in desktop Settings before starting a task. In the terminal, /checkin can claim an available reward and show the credits earned. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.
+Global users report failed check-ins on free accounts. Check your credit balance in desktop Settings before starting a task. In CLI 0.9.4, /checkin directs you to Desktop or the web portal to claim credits. Older versions may claim the reward directly. The usage guide gives no fixed point-to-token rate. The CLI also supports a separate account plan and BYOK. Global and mainland accounts use separate sites. Users must be at least 16.
 
 ## Where it is offered
 
@@ -48,6 +48,7 @@ The vendor names no country it keeps the offer from ([source](https://agent.mini
 - Source: <https://agent.minimaxi.com/docs/cli/quick-start>
 - Source: <https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/packages/tui/src/checkin/application.ts>
 - Source: <https://raw.githubusercontent.com/MiniMax-AI/minimax-code/main/packages/tui/src/checkin/presentation.ts>
+- Source: <https://agent.minimax.io/docs/cli/features.md>
 
 ## History
 

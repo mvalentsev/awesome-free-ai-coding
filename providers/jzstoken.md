@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'JZS Token free tier: limits, free models, verified 2026-12-28'
-description: A temporary free model API with a dedicated key and prepaid account. Credits do not expire and there is no monthly subscription. Any top-up fee is unpublished. The gateway forwards API content to upstream providers under their own policies; its no-content-storage statement covers the gateway. The…
+description: A temporary free model API with a dedicated key and prepaid account. Credits do not expire and there is no monthly subscription. JZS lists no platform fee for buying credits. Check for a card conversion fee at checkout. The gateway forwards API content to upstream providers under their own…
 permalink: /providers/jzstoken/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: JZS Token
 ---
 
@@ -25,7 +25,7 @@ No free model family is currently listed here; callable ids, where the row has t
 
 $5/day per account per model; for `jzs-max-3.0`
 
-Credits do not expire and there is no monthly subscription. Any top-up fee is unpublished. The gateway forwards API content to upstream providers under their own policies; its no-content-storage statement covers the gateway. The daily allowance covers usage at list rates. Output and request limits are unpublished.
+Credits do not expire and there is no monthly subscription. JZS lists no platform fee for buying credits. Check for a card conversion fee at checkout. The gateway forwards API content to upstream providers under their own policies; its no-content-storage statement covers the gateway. The daily allowance covers usage at list rates. Output and request limits are unpublished.
 
 ## Where it is offered
 
@@ -55,6 +55,7 @@ curl -s https://jzstoken.com/api/v1/chat/completions \
 - Source: <https://jzstoken.com/docs/faq>
 - Source: <https://jzstoken.com/terms>
 - Source: <https://jzstoken.com/privacy>
+- Source: <https://jzstoken.com/blog/jzs-token-vs-openrouter-payment-methods>
 
 ## History
 
