@@ -204,7 +204,8 @@
       "Inferaft",
       "hackrouter",
       "Heli",
-      "Wireseal"
+      "Wireseal",
+      "Modelis"
     ],
     "sections": [
       {
@@ -9323,7 +9324,7 @@
       ],
       "card_required": false,
       "offering": "Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up",
-      "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (Tool calls may omit arguments. The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
+      "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
       "quotas": [
         {
           "unit": "usage",
@@ -9388,10 +9389,10 @@
           "unit": "usage",
           "scope": "unspecified",
           "label": "North Alpha preview",
-          "condition": "Tool calls may omit arguments. The provider may store prompts and responses for training.",
-          "condition_quote": "tool calling is not reliable on this model: a returned call may have missing arguments",
+          "condition": "The provider may store prompts and responses for training.",
+          "condition_quote": "Prompts and responses may be stored by the provider and used to train models.",
           "source": "https://llmtr.com/docs/en/gateway/sybil/",
-          "quote": "is free while Sybil's free preview lasts. It may close when the preview ends. Prompts and responses may be stored by the provider and used to train models",
+          "quote": "is free while Sybil's free preview lasts",
           "model_ids": [
             "sybil/north-alpha-1"
           ],
@@ -9805,7 +9806,7 @@
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free"
         ],
-        "note": "On Nemotron3.5 VL, omit reasoning_effort and use reasoning: false to disable thinking. Tool calling is unreliable on North Alpha."
+        "note": "On Nemotron3.5 VL, omit reasoning_effort and use reasoning: false to disable thinking. North Alpha tool calls may omit arguments."
       },
       "data_use": {
         "trains": "yes",
@@ -9851,7 +9852,7 @@
           "sybil/north-alpha-1"
         ],
         "what": "Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up",
-        "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (Tool calls may omit arguments. The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
+        "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -24544,6 +24545,103 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/wireseal/"
+    },
+    {
+      "id": "modelis",
+      "name": "Modelis",
+      "category": "trial",
+      "url": "https://modelishub.com/pricing",
+      "source_urls": [
+        "https://modelishub.com/pricing",
+        "https://modelishub.com/llm/guides/",
+        "https://modelishub.com/llm/",
+        "https://modelishub.com/llm/deepseek-v4-flash/",
+        "https://modelishub.com/llm/deepseek-v4-pro/",
+        "https://modelishub.com/llm/guides/cline/",
+        "https://modelishub.com/llm/guides/claude-code/",
+        "https://modelishub.com/llm/guides/codex-cli/",
+        "https://modelishub.com/privacy-policy",
+        "https://modelishub.com/user-agreement"
+      ],
+      "card_required": false,
+      "offering": "One-time API credit for new accounts on the direct gateway.",
+      "limits": "$0.2 once per account\n\nNamed models draw from the same balance at their token rates. Modelis keeps usage metadata and sends requests to upstream providers under their own policies. Check the price before sending a large context.",
+      "quotas": [
+        {
+          "amount": 0.2,
+          "unit": "USD",
+          "period": "one-time",
+          "scope": "account",
+          "source": "https://modelishub.com/pricing",
+          "quote": "New accounts receive $0.20 of free credit"
+        }
+      ],
+      "free_part": "sum",
+      "models": [],
+      "api": {
+        "base_url": "https://modelishub.com/v1",
+        "key_url": "https://modelishub.com/keys",
+        "auth": "api-key",
+        "openai_compatible": true,
+        "model_ids": [
+          "deepseek-v4-flash",
+          "deepseek-v4-pro"
+        ],
+        "anthropic_base_url": "https://modelishub.com",
+        "codex": {
+          "base_url": "https://modelishub.com/v1",
+          "source": "https://modelishub.com/llm/guides/codex-cli/",
+          "quote": "the router rewrites only POST /v1/chat/completions, and Codex calls /v1/responses"
+        },
+        "note": "Sign in and create a direct API key. RapidAPI uses a separate key and plan. Use the listed model IDs with Chat Completions, Messages or Responses."
+      },
+      "border": {
+        "left_out": [],
+        "on": "2026-12-30",
+        "source": "https://modelishub.com/user-agreement",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://modelishub.com/pricing",
+        "keywords": [
+          "New accounts receive $0.20 of free credit",
+          "Card payments are not available yet."
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2026-12-30",
+      "last_verified": "2026-12-30",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 109,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "Modelis",
+        "models": [],
+        "ids": [
+          "deepseek-v4-flash",
+          "deepseek-v4-pro"
+        ],
+        "what": "One-time API credit for new accounts on the direct gateway.",
+        "limits": "$0.2 once per account\n\nNamed models draw from the same balance at their token rates. Modelis keeps usage metadata and sends requests to upstream providers under their own policies. Check the price before sending a large context.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "trial"
+        },
+        "flags": [
+          "nocard",
+          "claude"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/modelis/"
     }
   ],
   "countries": [
@@ -25634,6 +25732,7 @@
       "abliteratedai",
       "reflection",
       "arka",
+      "modelis",
       "abliterator-ai",
       "uncensoredlabs",
       "nexroute",
@@ -25723,6 +25822,7 @@
       "abliteratedai",
       "reflection",
       "arka",
+      "modelis",
       "abliterator-ai",
       "uncensoredlabs",
       "nexroute",
@@ -25759,6 +25859,7 @@
       "modelscope",
       "tencent-tokenhub",
       "siliconflow-cn",
+      "modelis",
       "abliterator-ai"
     ],
     "litellm": [
@@ -25843,6 +25944,7 @@
       "abliteratedai",
       "reflection",
       "arka",
+      "modelis",
       "abliterator-ai",
       "uncensoredlabs",
       "nexroute",
@@ -28597,16 +28699,6 @@
       "checked_on": "2026-09-17",
       "reason": "A Prague-hosted API whose one chat model is Qwen3.8 27B, beside Whisper and text-to-speech models, offering \"€10 in free credits when you sign up to try our API for free\". Nothing on the home page or on any page its docs index lists says whether a card is needed before the credit is spent — the question that decides a one-off credit here, as it does on SiliconFlow.",
       "reopen_if": "A Kosmik page says the €10 is spent without a payment method on file.",
-      "current": false
-    },
-    {
-      "domains": [
-        "modelishub.com"
-      ],
-      "name": "Modelis",
-      "checked_on": "2026-09-17",
-      "reason": "An OpenAI-compatible gateway whose free tier is a RapidAPI listing: modelishub.com/pricing says \"Subscribe on RapidAPI (free tier, no card to start)\", and the listing's BASIC plan is $0 with a hard limit of 100 requests a month. The same listing says tools and function calling are not supported on current plans and \"Output is capped at 1024 tokens\" — a lane that cannot call a tool cannot drive a coding agent, the AI Horde case.",
-      "reopen_if": "The free plan accepts tool definitions and allows more than 100 requests a month.",
       "current": false
     },
     {

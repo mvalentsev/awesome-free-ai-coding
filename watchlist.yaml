@@ -2233,21 +2233,6 @@ watched:
     reopen_if: >-
       A Kosmik page says the €10 is spent without a payment method on file.
 
-  - domains: [modelishub.com]
-    name: Modelis
-    checked_on: '2026-09-17'
-    reason: >-
-      An OpenAI-compatible gateway whose free tier is a RapidAPI listing:
-      modelishub.com/pricing says "Subscribe on RapidAPI (free tier, no card to
-      start)", and the listing's BASIC plan is $0 with a hard limit of 100
-      requests a month. The same listing says tools and function calling are
-      not supported on current plans and "Output is capped at 1024 tokens" — a
-      lane that cannot call a tool cannot drive a coding agent, the AI Horde
-      case.
-    reopen_if: >-
-      The free plan accepts tool definitions and allows more than 100 requests
-      a month.
-
   - domains: [trustedrouter.com]
     name: TrustedRouter
     checked_on: '2026-09-17'

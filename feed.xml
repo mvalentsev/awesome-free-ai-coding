@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-30T08:50:19Z</updated>
+  <updated>2026-12-30T10:00:17Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/modelis/20261230T100017Z</id>
+    <title>Added: Modelis</title>
+    <link rel="alternate" href="https://modelishub.com/pricing"/>
+    <updated>2026-12-30T10:00:17Z</updated>
+    <summary type="text">One-time API credit for new accounts on the direct gateway.</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/llmtr/20261230T085019Z</id>
     <title>Free models changed: LLMTR</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://build.nvidia.com"/>
     <updated>2026-12-18T21:46:14Z</updated>
     <summary type="text">added inkling-2-small, kimi-k3.1-pro · free models: glm-5.3-flash, nemotron-3-ultra, laguna-xs-2.1, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, step-5-preview-600b-a27b, minimax-m3.1-flash, nemotron-3.5-bolt-e4b, kimi-k3.1-pro, inkling-2-small</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/vercel-ai-gateway/20261218T212348Z</id>
-    <title>Free models changed: Vercel AI Gateway</title>
-    <link rel="alternate" href="https://vercel.com/ai-gateway"/>
-    <updated>2026-12-18T21:23:48Z</updated>
-    <summary type="text">dropped arrow-2.5 · free models: nemotron-3.5-lightning, beam-1.0, flint-v1.1</summary>
   </entry>
 </feed>

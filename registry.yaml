@@ -5090,14 +5090,11 @@ entries:
   - unit: usage
     scope: unspecified
     label: North Alpha preview
-    condition: Tool calls may omit arguments. The provider may store prompts and responses
-      for training.
-    condition_quote: 'tool calling is not reliable on this model: a returned call
-      may have missing arguments'
+    condition: The provider may store prompts and responses for training.
+    condition_quote: Prompts and responses may be stored by the provider and used
+      to train models.
     source: *llmtr-source-60
-    quote: is free while Sybil's free preview lasts. It may close when the preview
-      ends. Prompts and responses may be stored by the provider and used to train
-      models
+    quote: is free while Sybil's free preview lasts
     model_ids:
     - &llmtr-model-6 sybil/north-alpha-1
     reviewed_on: '2026-12-30'
@@ -5383,7 +5380,7 @@ entries:
     - *llmtr-model-3
     - *llmtr-model-4
     note: 'On Nemotron3.5 VL, omit reasoning_effort and use reasoning: false to disable
-      thinking. Tool calling is unreliable on North Alpha.'
+      thinking. North Alpha tool calls may omit arguments.'
   data_use:
     trains: 'yes'
     quote: Training is decided per model, not per gateway
@@ -14766,3 +14763,63 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 88
+- id: modelis
+  name: Modelis
+  category: trial
+  url: &modelis-source-1 https://modelishub.com/pricing
+  source_urls:
+  - *modelis-source-1
+  - https://modelishub.com/llm/guides/
+  - https://modelishub.com/llm/
+  - https://modelishub.com/llm/deepseek-v4-flash/
+  - https://modelishub.com/llm/deepseek-v4-pro/
+  - https://modelishub.com/llm/guides/cline/
+  - https://modelishub.com/llm/guides/claude-code/
+  - &modelis-source-8 https://modelishub.com/llm/guides/codex-cli/
+  - https://modelishub.com/privacy-policy
+  - &modelis-source-10 https://modelishub.com/user-agreement
+  card_required: false
+  offering: One-time API credit for new accounts on the direct gateway.
+  limits: Named models draw from the same balance at their token rates. Modelis keeps
+    usage metadata and sends requests to upstream providers under their own policies.
+    Check the price before sending a large context.
+  quotas:
+  - amount_from_quote: true
+    unit: USD
+    period: one-time
+    scope: account
+    quote: &modelis-quota-1-quote New accounts receive $0.20 of free credit
+  free_part: sum
+  models: []
+  api:
+    base_url: https://modelishub.com/v1
+    key_url: https://modelishub.com/keys
+    auth: api-key
+    openai_compatible: true
+    model_ids:
+    - deepseek-v4-flash
+    - deepseek-v4-pro
+    anthropic_base_url: https://modelishub.com
+    codex:
+      source: *modelis-source-8
+      quote: the router rewrites only POST /v1/chat/completions, and Codex calls /v1/responses
+    note: Sign in and create a direct API key. RapidAPI uses a separate key and plan.
+      Use the listed model IDs with Chat Completions, Messages or Responses.
+  border:
+    left_out: []
+    'on': '2026-12-30'
+    source: *modelis-source-10
+  probe:
+    type: page-keywords
+    endpoint: *modelis-source-1
+    keywords:
+    - *modelis-quota-1-quote
+    - Card payments are not available yet.
+    free_marker: ''
+    require_zero_price: false
+    machinery_keywords: []
+  first_seen: '2026-12-30'
+  last_verified: '2026-12-30'
+  probe_failures: 0
+  provisional: true
+  rank: 109

@@ -125,6 +125,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [DeepSource](https://mvalentsev.github.io/awesome-free-ai-coding/providers/deepsource/) — verified 2026-12-28
 - [Arka API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/arka/) — verified 2026-12-28
 - [Vectoree](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vectoree/) — verified 2026-12-28
+- [Modelis](https://mvalentsev.github.io/awesome-free-ai-coding/providers/modelis/) — verified 2026-12-30
 - [Abliterator.ai](https://mvalentsev.github.io/awesome-free-ai-coding/providers/abliterator-ai/) — verified 2026-12-28
 - [UncensoredLabs](https://mvalentsev.github.io/awesome-free-ai-coding/providers/uncensoredlabs/) — verified 2026-12-28
 - [NexRoute](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nexroute/) — verified 2026-12-28

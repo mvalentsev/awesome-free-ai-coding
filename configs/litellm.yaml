@@ -2218,6 +2218,18 @@ model_list:
     api_base: https://api.builditomi.com/v1
     api_key: os.environ/ARKA_API_KEY
     use_chat_completions_api: true
+- model_name: modelis/deepseek-v4-flash
+  litellm_params:
+    model: openai/deepseek-v4-flash
+    api_base: https://modelishub.com/v1
+    api_key: os.environ/MODELIS_API_KEY
+    use_chat_completions_api: true
+- model_name: modelis/deepseek-v4-pro
+  litellm_params:
+    model: openai/deepseek-v4-pro
+    api_base: https://modelishub.com/v1
+    api_key: os.environ/MODELIS_API_KEY
+    use_chat_completions_api: true
 - model_name: abliterator-ai/deepseek-v4.1-flash-abliterated
   litellm_params:
     model: openai/deepseek-v4.1-flash-abliterated

@@ -2004,6 +2004,22 @@
       },
       "models": {}
     },
+    "modelis": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Modelis",
+      "options": {
+        "baseURL": "https://modelishub.com/v1",
+        "apiKey": "{env:MODELIS_API_KEY}"
+      },
+      "models": {
+        "deepseek-v4-flash": {
+          "name": "deepseek-v4-flash"
+        },
+        "deepseek-v4-pro": {
+          "name": "deepseek-v4-pro"
+        }
+      }
+    },
     "abliterator-ai": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Abliterator.ai",

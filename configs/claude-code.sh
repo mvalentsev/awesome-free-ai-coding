@@ -425,6 +425,21 @@ claude-siliconflow-cn() {
   claude "$@"
 }
 
+# ── Modelis · get a key: https://modelishub.com/keys
+#    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/modelis/
+#    callable ids: deepseek-v4-flash, deepseek-v4-pro
+claude-modelis() {
+  if [ -z "${MODELIS_API_KEY:-}" ]; then
+    echo "claude-modelis: set MODELIS_API_KEY first (configs/free-llm.env.example)" >&2
+    return 1
+  fi
+  ANTHROPIC_BASE_URL="https://modelishub.com" \
+  ANTHROPIC_AUTH_TOKEN="$MODELIS_API_KEY" \
+  ANTHROPIC_API_KEY="" \
+  ANTHROPIC_MODEL="deepseek-v4-flash" \
+  claude "$@"
+}
+
 # ── Abliterator.ai · get a key: https://abliterator.ai/keys
 #    Free offer conditions: https://mvalentsev.github.io/awesome-free-ai-coding/providers/abliterator-ai/
 #    callable ids: deepseek-v4.1-flash-abliterated, kimi-k3.1-pro-abliterated
