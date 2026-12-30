@@ -113,3 +113,38 @@ def test_documented_request_budget_requires_an_https_parameter_source(overrides)
         ApiInfo(base_url='https://vendor.example/v1', model_ids=['fixture-free'],
                 opencode_output_tokens={'fixture-free': 2000},
                 opencode_output_sources={'fixture-free': source})
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('fields, altered, passes', [
+    ({}, '', True), ({}, 'alias', False), ({}, 'cap', False),
+    ({'supported_parameters': []}, '', False),
+    ({'supported_parameters': None}, '', False),
+    ({'supported_parameters': ['max_tokens']}, '', False),
+    ({'max_output_tokens': 128}, '', False),
+])
+async def test_documented_output_alias_only_fills_absent_metadata(fields, altered, passes):
+    from freetier_radar.models import _row_payload
+
+    mid = 'fixture-free'
+    alias = 'max_tokens Limit on the number of response tokens. max_completion_tokens is understood the same way.'
+    cap = 'A max_tokens above 256 is answered with 400'
+    row = entry().model_dump(exclude_none=True)
+    row['api']['opencode_output_sources'] = {mid: {
+        'source': 'https://vendor.example/parameters', 'quote': cap, 'alias_quote': alias,
+    }}
+    configured = Entry.model_validate(row)
+    assert configured.api.opencode_output_tokens == {mid: 256}
+    saved = _row_payload(configured)
+    assert 'opencode_output_tokens' not in saved['api']
+    catalog = {'data': [{'id': mid, 'pricing': {'prompt': '0', 'completion': '0'}, **fields}]}
+
+    def answer(request):
+        if request.url.path.endswith('/models'):
+            return httpx.Response(200, json=catalog)
+        text = (alias if altered != 'alias' else '') + ' ' + (cap if altered != 'cap' else cap.replace('256', '128'))
+        return httpx.Response(200, text=text)
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(answer)) as client:
+        result = await probe_entry(client, Entry.model_validate(saved), attempts=1)
+    assert result.status is (ProbeStatus.PASS if passes else ProbeStatus.STALE_IDS)

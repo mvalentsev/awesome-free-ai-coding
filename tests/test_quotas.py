@@ -1278,3 +1278,19 @@ async def test_script_amount_tracks_the_selected_plan_not_a_matching_neighbor(tm
     async with httpx.AsyncClient() as client:
         changes = await quota_moved(client, row, None, 1, 0, date(2026, 11, 2))
     assert 'JSON plan field' in ' '.join(changes)
+
+
+def test_daily_account_caps_share_one_quote_and_cannot_swap_units():
+    from freetier_radar.models import _row_payload
+
+    def quota(unit):
+        return dict(amount_from_quote=True, unit=unit, period='day', scope='account',
+                    quote='Per day by e-mail 12,000 tokens 25 requests', period_quote='Per day')
+
+    row = Entry.model_validate({**BASE, 'quotas': [quota('tokens'), quota('requests')]})
+    saved = _row_payload(row)
+    assert all('value_phrase' not in q for q in saved['quotas'])
+    assert [q.amount for q in Entry.model_validate(saved).quotas] == [12000, 25]
+    for change in ({'value_phrase': '25 requests'}, {'scope': 'key'}, {'unit': 'credits'}, {'window': 2}):
+        with pytest.raises(ValueError, match='quota'):
+            Entry.model_validate({**BASE, 'quotas': [{**quota('tokens'), **change}]})

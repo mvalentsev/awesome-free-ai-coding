@@ -2723,9 +2723,11 @@ def _catalog_ids(catalog: httpx.Response, entry: Entry) -> _CatalogIds:
             supported = parameters if isinstance(parameters, list) else []
             source = entry.api.opencode_output_sources.get(mid)
             missing = [field for field in OPENCODE_OUTPUT_FIELDS if field not in supported]
-            # A checked shared range can establish a second spelling. The catalog
-            # must still name at least one parameter on this exact model.
-            if len(missing) == 1 and source and source.paired_limits:
+            # An explicit API-wide equivalence can fill an omitted field.
+            # An incomplete, malformed or empty parameter list still disagrees.
+            if source and source.alias_quote and "supported_parameters" not in rows[mid]:
+                missing.clear()
+            elif len(missing) == 1 and source and source.paired_limits:
                 missing.clear()
             notes.extend(f"api.opencode_output_tokens {mid}: {field} unavailable" for field in missing)
             maximum = _catalog_output_limit(rows[mid])

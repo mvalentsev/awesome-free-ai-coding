@@ -1435,11 +1435,34 @@ class ModelBinding(BaseModel):
         return self
 
 
+OUTPUT_ALIAS_QUOTE = (f"{OPENCODE_LEGACY_OUTPUT_FIELD} Limit on the number of response tokens. "
+                      f"{OPENCODE_OUTPUT_FIELD} is understood the same way.")
+
+
 class OutputBudgetSource(BaseModel):
     """An official parameter description backing a chosen request budget."""
     model_config = ConfigDict(extra="forbid")
     source: str
     quote: str = Field(min_length=3)
+    alias_quote: str | None = Field(default=None, min_length=3)
+
+    @property
+    def evidence(self) -> dict[str, str]:
+        quotes = {"quote": self.quote}
+        if self.alias_quote:
+            quotes["alias_quote"] = self.alias_quote
+        return quotes
+
+    @property
+    def request_budget(self) -> int | None:
+        if not self.alias_quote:
+            return limits[1] if (limits := self.paired_limits) else None
+        # https://nexroute.run/docs, checked 2026-12-30. The HTTP error code
+        # is not an alternative output budget. Both clauses must still hold.
+        cap = re.fullmatch(rf"A {OPENCODE_LEGACY_OUTPUT_FIELD} above ([1-9][0-9]*) is answered with 400", self.quote)
+        if not cap or self.alias_quote != OUTPUT_ALIAS_QUOTE:
+            raise ValueError("output alias needs both the equivalence and rejection threshold")
+        return int(cap[1])
 
     @field_validator("source")
     @classmethod
@@ -1502,6 +1525,11 @@ class ApiInfo(BaseModel):
         default_factory=dict, exclude_if=lambda v: not v)
     opencode_output_sources: dict[str, OutputBudgetSource] = Field(
         default_factory=dict, exclude_if=lambda v: not v)
+    def request_cap(self, mid: str) -> int | None:
+        """Only an explicit rejection threshold caps other clients' requests."""
+        source = self.opencode_output_sources.get(mid)
+        return source.request_budget if source and source.alias_quote else None
+
     # A dated failure of the normal OpenCode agent request. The API can still
     # serve smaller requests, so other clients keep their own compatibility.
     opencode_unavailable: Notice | None = Field(default=None, exclude_if=lambda v: v is None)
@@ -1617,9 +1645,9 @@ class ApiInfo(BaseModel):
             opencode_output_tokens=self.opencode_output_tokens,
             opencode_output_sources=self.opencode_output_sources)
         for mid, source in self.opencode_output_sources.items():
-            if limits := source.paired_limits:
-                if self.opencode_output_tokens.setdefault(mid, limits[1]) != limits[1]:
-                    raise ValueError("output budget must match the quoted default")
+            if budget := source.request_budget:
+                if self.opencode_output_tokens.setdefault(mid, budget) != budget:
+                    raise ValueError("output budget must match the quoted default or cap")
                 continue
             tokens = self.opencode_output_tokens.get(mid)
             if tokens is None or tokens not in _numbers(source.quote):
@@ -3370,7 +3398,7 @@ def _row_payload(e: Entry) -> dict:
     if e.api and e.api.opencode_output_sources:
         budgets = row["api"]["opencode_output_tokens"]
         for mid, source in e.api.opencode_output_sources.items():
-            if source.paired_limits:
+            if source.request_budget:
                 del budgets[mid]
         if not budgets:
             del row["api"]["opencode_output_tokens"]

@@ -210,8 +210,9 @@ def row_quotes(entry: Entry, *, access: dict[str, AccessQuote] | None = None) ->
         found.extend((f"{field}.model_bindings.{mid}.quote", b.quote)
                      for mid,b in lane.model_bindings.items() if mid in lane.model_ids)
         if entry.api:
-            found.extend((f"api.opencode_output_sources.{mid}.quote", s.quote)
-                         for mid, s in entry.api.opencode_output_sources.items() if mid in lane.model_ids)
+            found.extend((f"api.opencode_output_sources.{mid}.{name}", quote)
+                         for mid, s in entry.api.opencode_output_sources.items() if mid in lane.model_ids
+                         for name, quote in s.evidence.items())
     if entry.page_catalog:
         from .page_catalog import catalog_quotes
         found.extend(catalog_quotes(entry.page_catalog))
@@ -240,7 +241,7 @@ def row_quote_source(entry: Entry, field: str, *, access: dict[str, AccessQuote]
         return entry.api.codex.source
     if field.startswith('api.free_routers.') and field.endswith('.quote'):
         return entry.probe.endpoint
-    if (match := re.fullmatch(r"api\.opencode_output_sources\.(.+)\.quote", field)) and entry.api:
+    if (match := re.fullmatch(r"api\.opencode_output_sources\.(.+)\.(?:alias_)?quote", field)) and entry.api:
         return entry.api.opencode_output_sources[match[1]].source
     if field == "remaining_free.quote" and entry.remaining_free:
         return entry.remaining_free.source

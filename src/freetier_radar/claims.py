@@ -600,6 +600,7 @@ def _request_rates(root: Path, *, table: bool = False) -> tuple[str, ...]:
         "N requests a minute, M a day": (rpm, rpd),
         "N requests per minute M requests per hour D requests per day": (rpm, rph, rpd),
         "N tokens a day and M requests a minute per account": (("tokens", "day"), rpm),
+        "Per day by e-mail N tokens M requests": (("tokens", "day"), rpd),
         "Free: N RPM, M TPM": (rpm, ("tokens", "minute")),
     }
     if table:
@@ -607,7 +608,7 @@ def _request_rates(root: Path, *, table: bool = False) -> tuple[str, ...]:
     amounts = {"N": 12, "M": 350, "D": 2500}
     for example, selected in examples.items():
         quote = re.sub(r"\b[NMD]\b", lambda m: f"{amounts[m[0]]:,}", example)
-        binding = {}
+        binding = {"period_quote": "Per day"} if quote.startswith("Per day ") else {}
         if table:
             cell = QuotaTable(headers=["Plan", "Rates"], column="Rates", rows=["Free"], cell_part=quote)
             binding = dict(read="table", table=cell)
@@ -652,6 +653,16 @@ def _paired_output_limits(root: Path) -> tuple[str, ...]:
             and api.opencode_output_tokens == {"one": 32, "two": 32} and sources["one"] is sources["two"]):
         return name, rule
     return ()
+
+
+def _documented_output_alias(root: Path) -> tuple[str, ...]:
+    from .models import OUTPUT_ALIAS_QUOTE
+
+    rule = f"A {OPENCODE_LEGACY_OUTPUT_FIELD} above N is answered with 400"
+    evidence = {"source": "https://vendor.example/limits", "quote": rule.replace("N", "64"),
+                "alias_quote": OUTPUT_ALIAS_QUOTE}
+    api = ApiInfo(base_url="https://vendor.example/v1", model_ids=["one"], opencode_output_sources={"one": evidence})
+    return ("alias_quote", rule) if api.opencode_output_tokens == {"one": 64} else ()
 
 
 def _catalog_names(root: Path) -> tuple[str, ...]:
@@ -968,7 +979,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           _payment_tiers, "quotas.UsageQuota.payment_tier and payment threshold controls in tests/test_quotas.py",
           generated=True),
     Claim("CONTRIBUTING.md", r"The writer derives `(value_phrase)` from the unit and period\s+"
-          r"for `([^`]+)`, `([^`]+)`,\s+`([^`]+)`,\s+`([^`]+)` and `([^`]+)`\.",
+          r"for `([^`]+)`, `([^`]+)`,\s+`([^`]+)`,\s+`([^`]+)`,\s+`([^`]+)` and `([^`]+)`\.",
           _request_rates, "quotas.UsageQuota.quoted_rate and period isolation tests in tests/test_quotas.py",
           generated=True),
     Claim("CONTRIBUTING.md", r"Keep each shared evidence URL in `(source_urls)`\.[^#]*?output budgets and model exclusions", _shared_source,
@@ -1035,6 +1046,10 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r"Identical `(opencode_output_sources)` records share a YAML anchor within a lane\.[^#]*?"
           r"For `([^`]+)`\s+the keyless check requests the minimum L and OpenCode uses the default D\.",
           _paired_output_limits, "models.OutputBudgetSource.paired_limits and the keyless HTTP controls",
+          generated=True),
+    Claim("CONTRIBUTING.md", r"If the catalog omits its parameter list, an explicit `(alias_quote)`[^#]*?"
+          r"Pair it with `([^`]+)` to set the request\s+budget to N\.",
+          _documented_output_alias, "models.OutputBudgetSource.request_budget and tests/test_nested_catalog.py",
           generated=True),
     Claim("CONTRIBUTING.md", r"By default, `read: (catalog)` compares the limits",
           lambda root: (ModelLimits.model_fields['read'].default,),

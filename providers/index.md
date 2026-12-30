@@ -95,6 +95,7 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [SiliconFlow (China)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/siliconflow-cn/) — verified 2026-12-28 · `deepseek-r1-0528-qwen3-8b` · `glm-4-9b-0414` · `glm-z1-9b-0414` · `qwen2.5-7b` · [`qwen3-8b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3-8b/) · [`qwen3.5-4b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen3.5-4b/) · [+1 more](https://mvalentsev.github.io/awesome-free-ai-coding/providers/siliconflow-cn/)
 - [AbliteratedAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/abliteratedai/) — verified 2026-12-28
 - [Reflection API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/reflection/) 💳 — verified 2026-12-28
+- [NexRoute](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nexroute/) — verified 2026-12-28
 - [iFlytek Spark Lite (讯飞星火)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/iflytek-spark/) — verified 2026-12-28
 - [Together AI (free model)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/together-ai/) — verified 2026-12-28 · `ternary-bonsai-27b` (requires $15 top-up)
 
@@ -129,7 +130,6 @@ Each page is generated from the same registry as [the list](https://mvalentsev.g
 - [Modelis](https://mvalentsev.github.io/awesome-free-ai-coding/providers/modelis/) — verified 2026-12-30
 - [Abliterator.ai](https://mvalentsev.github.io/awesome-free-ai-coding/providers/abliterator-ai/) — verified 2026-12-28
 - [UncensoredLabs](https://mvalentsev.github.io/awesome-free-ai-coding/providers/uncensoredlabs/) — verified 2026-12-28
-- [NexRoute](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nexroute/) — verified 2026-12-28
 - [Volcengine Ark (new-user inference trial)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/volcengine-ark/) — verified 2026-12-28
 
 ## 🧭 Aggregators (one key, many providers)

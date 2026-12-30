@@ -957,7 +957,7 @@ def _quickstart(connectable: list[Entry]) -> dict | None:
             start = {"name": e.name, "url": e.url,
                      "base_url": e.api.base_url.rstrip("/"),
                      "model_id": preferred_ids(e)[0],
-                     "note": e.api.note,
+                     "note": _setup_note(e),
                      "asks": e.api.asks()}
             return {**start, "curl": _quickstart_curl(start)}
     return None
@@ -1138,9 +1138,15 @@ def _auth_cell(e: Entry) -> str:
     return cell + "<br><sub>" + "; ".join(subs) + "</sub>"
 
 
+def _setup_note(e: Entry) -> str:
+    caps = [f"For {mid}, set max_tokens to {cap} or less."
+            for mid in e.api.model_ids if (cap := e.api.request_cap(mid))]
+    return " ".join(filter(None, (e.api.note, *caps)))
+
+
 def _connection_terms(e: Entry) -> str:
     words = access_words(e.access)
-    return " ".join(filter(None, (words.capitalize() + "." if words else "", e.api.note)))
+    return " ".join(filter(None, (words.capitalize() + "." if words else "", _setup_note(e))))
 
 
 def _connection_note(e: Entry) -> str:
@@ -1624,7 +1630,7 @@ def _site_client_configs(entries: list[Entry], today: date) -> dict[str, list[di
             "keyless": e.api.key_kind == "none", "public_key": e.api.public_key or "",
             "card": _card_words(e),
             "limits": " ".join(filter(None, (quota_summary(e), e.limits, availability_words(e)))),
-            "note": e.api.note,
+            "note": _setup_note(e),
         }
         if e.id in opencode:
             clients["opencode"].append({**common, "files": [OPENCODE_JSON],
@@ -2049,7 +2055,9 @@ def build_litellm_config(entries: list[Entry], today: date) -> dict:
                       "api_key": _litellm_key(e), "use_chat_completions_api": True}
             if headers := e.api.routing_headers:
                 params["extra_headers"] = headers
-            if limits := e.api.model_limits.get(model_id):
+            if cap := e.api.request_cap(model_id):
+                params["max_tokens"] = cap
+            elif limits := e.api.model_limits.get(model_id):
                 params["max_tokens"] = limits.output_tokens
             access = id_access(e, model_id)
             words = access_words(access)
@@ -2136,7 +2144,7 @@ def _proxy_default(entries: list[Entry], today: date) -> tuple[str | None, str]:
     e, mid = choice
     model = f"{e.id}/{mid}"
     about = f"The default sends your code to {e.name} via {model}."
-    return model, " ".join(filter(None, (about, e.api.note, _data_use(e))))
+    return model, " ".join(filter(None, (about, _setup_note(e), _data_use(e))))
 
 
 def build_codex_litellm_profile(entries: list[Entry], today: date) -> str:
@@ -2323,8 +2331,8 @@ def build_env_example(entries: list[Entry], today: date) -> str:
             lines.append(f"# ── {e.name} — base: {e.api.base_url}{key_hint}")
             lines.append(f'export {env_var(e.id)}=""')
         lines += [_ASK_ENV[name].format(value) for name, value in e.api.asks() if _ASK_ENV[name]]
-        if e.api.note:
-            lines.append(f"#    note: {e.api.note}")
+        if note := _setup_note(e):
+            lines.append(f"#    note: {note}")
         lines += _access_comments(e)
         lines.append("")
     return "\n".join(lines)
@@ -2557,8 +2565,8 @@ def _connect_section(e: Entry, scores: dict | None = None) -> list[str]:
     if e.api and (notice := e.api.opencode_unavailable):
         source = f" ([source]({notice.url}))" if notice.url else ""
         out.append(f"- OpenCode: {notice.text}{source}")
-    if e.api and e.api.base_url and e.api.note:
-        out.append(f"- Note: {e.api.note}")
+    if e.api and e.api.base_url and (note := _setup_note(e)):
+        out.append(f"- Note: {note}")
     return out + [""] + _try_it(e)
 
 

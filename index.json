@@ -22374,7 +22374,7 @@
       ],
       "card_required": false,
       "offering": "Terminal coding agent with an ad-funded daily allowance and a personal inference API.",
-      "limits": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff: 4 sessions at once per account\n\nSign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance. “Particle-1 and GLM 5.3 Flash are on the same uncounted lane while the server labels them Free Unlimited.” Check the picker before use. Separate stream limits apply. Guests, Web, Bots and the inference API are excluded from the promotion. Free prompts and source code can be retained, licensed or sold. Purchased credits have a separate data-use policy.",
+      "limits": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff on daily credits: 4 sessions at once per account\n\nSign in with GitHub, Google or email. Account age can affect the allowance. Check `/usage` for the balance and refill time. “Unlimited free Particle-1 (limited time)” applies only to signed-in CLI and Desktop users without account restrictions. Separate stream limits apply. Guests, Web, Handoff, Bots and the API are excluded. DeepSeek V4.1 Flash and GLM 5.3 Flash use daily credits. Free prompts and code may be retained, licensed or sold. Purchased credits have a separate data policy.",
       "quotas": [
         {
           "unit": "credits",
@@ -22386,7 +22386,7 @@
           "condition_quote": "when your daily allowance refills (in Eastern Time)",
           "source": "https://freepi.ai/docs/models-and-limits",
           "quote": "Each account gets a free allowance every day.",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null
         },
         {
@@ -22394,7 +22394,7 @@
           "unit": "sessions",
           "period": "concurrent",
           "scope": "account",
-          "label": "CLI and Handoff",
+          "label": "CLI and Handoff on daily credits",
           "source": "https://freepi.ai/docs/models-and-limits",
           "quote": "Inside the free daily allowance, signed-in accounts can run up to 4 concurrent sessions across the CLI and Handoff combined."
         }
@@ -22415,7 +22415,7 @@
           "source": "https://freepi.ai/docs/api",
           "quote": "Current Codex CLI releases use the OpenAI Responses API"
         },
-        "note": "The vendor documents a \"free, ad-supported inference API\" for personal use. A new session requires \"explicit consent to the Terms of Service and Privacy Policy\" before the API answers or calls tools. Read the terms and reply `I agree` in the session to continue. API replies may include labeled sponsored suggestions."
+        "note": "Freepi is retiring its personal inference API. “Rate limits have been tightened and the service will be retired soon.” No date is given. Each new session requires consent to data use for advertising and training before replies or tool calls. Read the terms before sharing code. The API may pause for a sponsored suggestion."
       },
       "data_use": {
         "trains": "yes",
@@ -22434,7 +22434,7 @@
         "type": "page-keywords",
         "endpoint": "https://freepi.ai/cli",
         "keywords": [
-          "Unlimited free DeepSeek V4.1 Flash, no card.",
+          "Unlimited free Particle-1, no card.",
           "Other models draw on a daily allowance.",
           "No payment details needed."
         ],
@@ -22457,7 +22457,7 @@
           "deepseek-v4.1-flash"
         ],
         "what": "Terminal coding agent with an ad-funded daily allowance and a personal inference API.",
-        "limits": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff: 4 sessions at once per account\n\nSign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance. “Particle-1 and GLM 5.3 Flash are on the same uncounted lane while the server labels them Free Unlimited.” Check the picker before use. Separate stream limits apply. Guests, Web, Bots and the inference API are excluded from the promotion. Free prompts and source code can be retained, licensed or sold. Purchased credits have a separate data-use policy.",
+        "limits": "CLI: Daily credits allowance: amount varies per account (Refill time shown in Eastern Time)\n\nCLI and Handoff on daily credits: 4 sessions at once per account\n\nSign in with GitHub, Google or email. Account age can affect the allowance. Check `/usage` for the balance and refill time. “Unlimited free Particle-1 (limited time)” applies only to signed-in CLI and Desktop users without account restrictions. Separate stream limits apply. Guests, Web, Handoff, Bots and the API are excluded. DeepSeek V4.1 Flash and GLM 5.3 Flash use daily credits. Free prompts and code may be retained, licensed or sold. Purchased credits have a separate data policy.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -23024,7 +23024,7 @@
     {
       "id": "nexroute",
       "name": "NexRoute",
-      "category": "trial",
+      "category": "api-free-tier",
       "url": "https://nexroute.run/",
       "source_urls": [
         "https://nexroute.run/register",
@@ -23035,9 +23035,41 @@
         "https://nexroute.run/v1/models"
       ],
       "card_required": false,
-      "offering": "One-time API credit for linking Telegram after email registration.",
-      "limits": "Telegram bonus: $0.3 once per account (Once per Telegram account)\n\nTrial: 3 requests/second per key\n\nRegistration alone adds no credit. Check your dashboard balance before sending a request. The service limits signups from the same IP address. Calls spend the balance at each model’s listed rate. The gateway records usage metadata and sends prompts to the selected provider, whose retention policy may differ.",
+      "offering": "Daily chat API quota with email signup. Linking Telegram triples both daily limits.",
+      "limits": "Free tier by email: 10,000 tokens/day per account\n\nFree tier by email: 20 requests/day per account. The quota resets daily at 00:00 UTC\n\nFree models: 1 request/second per key\n\nTelegram bonus: $0.3 once per account (Once per Telegram account)\n\nPaid models before the first top-up: 3 requests/second per key\n\nAll keys share the daily allowance for chat and embeddings. Send one request at a time. Once either limit is reached, further calls automatically spend any available balance at the listed rates. With no balance, the API returns `429 free_quota_exceeded`. Check `Retry-After` before trying again. The gateway records usage metadata and forwards prompts to the selected provider, whose retention policy may differ.",
       "quotas": [
+        {
+          "amount": 10000.0,
+          "unit": "tokens",
+          "period": "day",
+          "scope": "account",
+          "label": "Free tier by email",
+          "source": "https://nexroute.run/",
+          "quote": "Per day by e-mail 10,000 tokens 20 requests",
+          "value_phrase": "10,000 tokens",
+          "period_quote": "Per day"
+        },
+        {
+          "amount": 20.0,
+          "unit": "requests",
+          "period": "day",
+          "scope": "account",
+          "label": "Free tier by email",
+          "reset": "The quota resets daily at 00:00 UTC",
+          "source": "https://nexroute.run/",
+          "quote": "Per day by e-mail 10,000 tokens 20 requests",
+          "value_phrase": "20 requests",
+          "period_quote": "Per day"
+        },
+        {
+          "amount": 1.0,
+          "unit": "requests",
+          "period": "second",
+          "scope": "key",
+          "label": "Free models",
+          "source": "https://nexroute.run/",
+          "quote": "1 request per second per key"
+        },
         {
           "amount": 0.3,
           "unit": "USD",
@@ -23055,12 +23087,12 @@
           "unit": "requests",
           "period": "second",
           "scope": "key",
-          "label": "Trial",
+          "label": "Paid models before the first top-up",
           "source": "https://nexroute.run/",
-          "quote": "Without a top-up (Trial) 3 RPS"
+          "quote": "Without a top-up (Trial) 3 requests per second (RPS)"
         }
       ],
-      "free_part": "sum",
+      "free_part": "models",
       "models": [],
       "api": {
         "base_url": "https://nexroute.run/v1",
@@ -23068,19 +23100,19 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "glm-4.7-flash",
-          "gemma-sea-lion-v4-27b-it",
-          "granite-4.0-h-micro",
-          "llama-3.3-70b-instruct-fp8-fast",
-          "phonellm-mini-alpha-2",
-          "gemma-4-26b-a4b-it",
-          "gpt-oss-120b",
-          "gpt-oss-20b",
-          "qwen2.5-coder-32b-instruct",
-          "qwen3.8-27b",
-          "llama-4-scout-17b-16e-instruct"
+          "granite-4.0-h-micro"
         ],
-        "note": "Create an API key in the dashboard and use it with Chat Completions."
+        "opencode_output_tokens": {
+          "granite-4.0-h-micro": 512
+        },
+        "opencode_output_sources": {
+          "granite-4.0-h-micro": {
+            "source": "https://nexroute.run/docs",
+            "quote": "A max_tokens above 512 is answered with 400",
+            "alias_quote": "max_tokens Limit on the number of response tokens. max_completion_tokens is understood the same way."
+          }
+        },
+        "note": "Create a key in the dashboard. Check the remaining quota before sending requests."
       },
       "data_use": {
         "trains": "unknown",
@@ -23099,13 +23131,20 @@
         "type": "page-keywords",
         "endpoint": "https://nexroute.run/",
         "keywords": [
+          "A permanent free level alongside the trial credit.",
+          "always free Models granite-4.0-h-micro",
+          "With Telegram × 3 more tokens and requests",
+          "Past the quota the free models continue for the balance",
           "No balance is credited at sign-up: link Telegram in your dashboard, and $0.30 will land in your balance — one per Telegram account.",
-          "Without a top-up (Trial) 3 RPS",
+          "Without a top-up (Trial) 3 requests per second (RPS)",
           "No cards and no subscriptions"
         ],
         "free_marker": "",
         "require_zero_price": false,
         "catalog": "https://nexroute.run/v1/models",
+        "catalog_requirements": {
+          "type": "chat"
+        },
         "machinery_keywords": []
       },
       "first_seen": "2026-12-24",
@@ -23119,25 +23158,15 @@
         "name": "NexRoute",
         "models": [],
         "ids": [
-          "glm-4.7-flash",
-          "gemma-sea-lion-v4-27b-it",
-          "granite-4.0-h-micro",
-          "llama-3.3-70b-instruct-fp8-fast",
-          "phonellm-mini-alpha-2",
-          "gemma-4-26b-a4b-it",
-          "gpt-oss-120b",
-          "gpt-oss-20b",
-          "qwen2.5-coder-32b-instruct",
-          "qwen3.8-27b",
-          "llama-4-scout-17b-16e-instruct"
+          "granite-4.0-h-micro"
         ],
-        "what": "One-time API credit for linking Telegram after email registration.",
-        "limits": "Telegram bonus: $0.3 once per account (Once per Telegram account)\n\nTrial: 3 requests/second per key\n\nRegistration alone adds no credit. Check your dashboard balance before sending a request. The service limits signups from the same IP address. Calls spend the balance at each model’s listed rate. The gateway records usage metadata and sends prompts to the selected provider, whose retention policy may differ.",
+        "what": "Daily chat API quota with email signup. Linking Telegram triples both daily limits.",
+        "limits": "Free tier by email: 10,000 tokens/day per account\n\nFree tier by email: 20 requests/day per account. The quota resets daily at 00:00 UTC\n\nFree models: 1 request/second per key\n\nTelegram bonus: $0.3 once per account (Once per Telegram account)\n\nPaid models before the first top-up: 3 requests/second per key\n\nAll keys share the daily allowance for chat and embeddings. Send one request at a time. Once either limit is reached, further calls automatically spend any available balance at the listed rates. With no balance, the API returns `429 free_quota_exceeded`. Check `Retry-After` before trying again. The gateway records usage metadata and forwards prompts to the selected provider, whose retention policy may differ.",
         "why": "",
         "access": "",
         "modelAccess": {},
         "section": {
-          "id": "trial"
+          "id": "api-free-tier"
         },
         "flags": [
           "nocard"

@@ -110,7 +110,8 @@ def model_limit_changes(entry: Entry, bodies: dict[str, str]) -> list[str]:
         if mid not in entry.api.model_ids:
             continue
         body = bodies.get(source.source)
-        if body is None or not any(flatten(source.quote) in text for text in page_texts(body)):
+        texts = page_texts(body) if body is not None else []
+        if not all(any(flatten(quote) in text for text in texts) for quote in source.evidence.values()):
             findings.append(f"api.opencode_output_tokens {mid}: documented output parameter changed or unavailable")
     examples = {}
     for mid, limits in entry.api.model_limits.items():

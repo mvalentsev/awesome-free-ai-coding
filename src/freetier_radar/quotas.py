@@ -393,6 +393,14 @@ class UsageQuota(BaseModel):
                     or (self.unit, self.period) not in (('tokens', 'day'), ('requests', 'minute'))):
                 raise ValueError('quota must match the quoted account rate, unit and period')
             return match[self.period]
+        # https://nexroute.run/, checked 2026-12-30. Both account limits
+        # have the same period, so select the amount by unit.
+        daily = rf'Per day by e-mail (?P<tokens>{count} tokens) (?P<requests>{count} requests)'
+        if match := re.fullmatch(daily, self.quote, re.I):
+            if (self.scope != 'account' or self.period != 'day' or self.window != 1
+                    or self.unit not in match.groupdict()):
+                raise ValueError('quota must match the daily account limits')
+            return match[self.unit]
         if self.unit != 'requests':
             return None
         for pattern in (

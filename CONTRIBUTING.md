@@ -376,7 +376,9 @@ For multiple rates on a page, reuse the same quote for each quota and set
 `amount_from_quote: true`. The writer derives `value_phrase` from the unit and period
 for `N requests/minute and M requests/hour`, `N requests a minute, M a day`,
 `N requests per minute M requests per hour D requests per day`,
-`N tokens a day and M requests a minute per account` and `Free: N RPM, M TPM`.
+`N tokens a day and M requests a minute per account`,
+`Per day by e-mail N tokens M requests` and `Free: N RPM, M TPM`.
+Keep the shared daily prefix in `period_quote` for the email allowance.
 Prefer the plan's own terms when a comparison lists the same amount for another service.
 Check a separate concurrency column with its own table selector.
 Keep any account or IP qualifier in the quote. Give each quota its own scope.
@@ -823,6 +825,12 @@ omit the separate budget for that ID.
 For `max_tokens and max_completion_tokens accept L to H and must agree when both are sent. The default is D when neither is sent.`
 the keyless check requests the minimum L and OpenCode uses the default D.
 The catalog must still name at least one of the two parameters for that model.
+
+If the catalog omits its parameter list, an explicit `alias_quote` on the
+same page can establish that the two output parameters are equivalent.
+Pair it with `A max_tokens above N is answered with 400` to set the request
+budget to N. The connection note and LiteLLM default share this cap.
+An explicit incomplete list still triggers review.
 
 Use `freetier-review client` to record the forwarded request budgets
 and check the real tool read, final answer and completed session. Recheck on

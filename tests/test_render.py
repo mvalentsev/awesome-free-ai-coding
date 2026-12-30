@@ -2615,3 +2615,24 @@ def test_a_wrapped_readme_line_keeps_its_names_whole(tmp_path):
     assert "[🔌&nbsp;APIs]" in text and "[🔧&nbsp;Plug&nbsp;it&nbsp;in]" in text
     assert "`a`\u00a0· `b`" in text
     assert " · " not in text.split("```mermaid")[0] + text.split("```mermaid")[1].split("```", 1)[1]
+
+
+def test_documented_output_cap_follows_the_exact_client_id():
+    from freetier_radar.render import build_provider_page
+
+    row = api_entry(api={
+        "base_url": "https://api.x.ai/v1", "model_ids": ["alpha", "beta"],
+        "note": "Use your dashboard key.",
+        "opencode_output_sources": {"alpha": {
+            "source": "https://x.ai/docs", "quote": "A max_tokens above 768 is answered with 400",
+            "alias_quote": "max_tokens Limit on the number of response tokens. max_completion_tokens is understood the same way.",
+        }},
+    })
+    models = build_opencode_config([row], TODAY)["provider"][row.id]["models"]
+    assert models["alpha"]["options"] == {"max_completion_tokens": 768, "max_tokens": 768}
+    assert "limit" not in models["alpha"] and "options" not in models["beta"]
+    deployments = build_litellm_config([row], TODAY)["model_list"]
+    assert [d["litellm_params"].get("max_tokens") for d in deployments] == [768, None]
+    page = build_provider_page(row, [], TODAY)
+    assert "Use your dashboard key. For alpha, set max_tokens to 768 or less." in page
+    assert "For beta" not in page

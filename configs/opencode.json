@@ -2054,38 +2054,12 @@
         "apiKey": "{env:NEXROUTE_API_KEY}"
       },
       "models": {
-        "glm-4.7-flash": {
-          "name": "glm-4.7-flash"
-        },
-        "gemma-sea-lion-v4-27b-it": {
-          "name": "gemma-sea-lion-v4-27b-it"
-        },
         "granite-4.0-h-micro": {
-          "name": "granite-4.0-h-micro"
-        },
-        "llama-3.3-70b-instruct-fp8-fast": {
-          "name": "llama-3.3-70b-instruct-fp8-fast"
-        },
-        "phonellm-mini-alpha-2": {
-          "name": "phonellm-mini-alpha-2"
-        },
-        "gemma-4-26b-a4b-it": {
-          "name": "gemma-4-26b-a4b-it"
-        },
-        "gpt-oss-120b": {
-          "name": "gpt-oss-120b"
-        },
-        "gpt-oss-20b": {
-          "name": "gpt-oss-20b"
-        },
-        "qwen2.5-coder-32b-instruct": {
-          "name": "qwen2.5-coder-32b-instruct"
-        },
-        "qwen3.8-27b": {
-          "name": "qwen3.8-27b"
-        },
-        "llama-4-scout-17b-16e-instruct": {
-          "name": "llama-4-scout-17b-16e-instruct"
+          "name": "granite-4.0-h-micro",
+          "options": {
+            "max_completion_tokens": 512,
+            "max_tokens": 512
+          }
         }
       }
     },
