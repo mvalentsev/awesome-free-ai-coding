@@ -1237,7 +1237,7 @@
           "label": "Vibe Free",
           "source": "https://docs.mistral.ai/admin/billing-usage/usage-limits",
           "quote": "Free mode includes a monthly allowance for trying Vibe and Studio, but no API usage.",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null
         }
       ],
@@ -2348,7 +2348,7 @@
           "condition_quote": "using a model that is free for your plan does not count against your quota",
           "source": "https://docs.devin.ai/desktop/accounts/quota",
           "quote": "daily and weekly allowances",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null
         },
         {
@@ -2360,7 +2360,7 @@
           "condition_quote": "using a model that is free for your plan does not count against your quota",
           "source": "https://docs.devin.ai/desktop/accounts/quota",
           "quote": "daily and weekly allowances",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null
         },
         {
@@ -2370,7 +2370,7 @@
           "label": "Tab",
           "source": "https://devin.ai/pricing",
           "quote": "Unlimited Tab completions",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         },
@@ -2381,7 +2381,7 @@
           "label": "Inline edits",
           "source": "https://devin.ai/pricing",
           "quote": "Unlimited inline edits",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -2563,7 +2563,7 @@
           "source": "https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals",
           "quote": "Copilot Free and Copilot Student both have an allowance of AI credits",
           "period_quote": "monthly GitHub AI Credits allowance that varies by plan",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null
         }
       ],
@@ -3000,7 +3000,7 @@
           "label": "Free plan",
           "source": "https://learn.chatgpt.com/docs/pricing",
           "quote": "Explore Codex capabilities on quick coding tasks",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         },
@@ -3014,7 +3014,7 @@
           "reset": "expire 12 months after the grant date",
           "source": "https://chatgpt.com/codex/students/",
           "quote": "$100 in Codex credits for verified university students in the United States and Canada.",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "period": null
         }
       ],
@@ -5012,7 +5012,7 @@
           "condition_quote": "The 2-week Pro Trial includes 300 credits",
           "source": "https://docs.qoder.com/account/pricing",
           "quote": "Unlimited completions & next edits",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null
         }
       ],
@@ -5236,7 +5236,7 @@
           "condition_quote": "Lower limit per model",
           "source": "https://vercel.com/docs/ai-gateway/rate-limits",
           "quote": "The free tier has lower per-model limits.",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -5822,7 +5822,7 @@
           "label": "Rate-limits documentation",
           "source": "https://docs.routeway.ai/getting-started/rate-limits.md",
           "quote": "5 Requests Per Minute (RPM)",
-          "reviewed_on": "2026-12-24"
+          "reviewed_on": "2026-12-30"
         },
         {
           "amount": 20.0,
@@ -5833,7 +5833,7 @@
           "label": "FAQ",
           "source": "https://docs.routeway.ai/getting-started/faq.md",
           "quote": "20 requests/minute",
-          "reviewed_on": "2026-12-24"
+          "reviewed_on": "2026-12-30"
         },
         {
           "amount": 200.0,
@@ -9887,7 +9887,7 @@
           "condition_quote": "$0 for 14 days",
           "source": "https://www.qodo.ai/pricing/",
           "quote": "Unlimited reviews and credits",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null
         },
         {
@@ -9898,7 +9898,7 @@
           "condition_quote": "Qualified open source projects can apply to the Qodo for Open Source program for free access.",
           "source": "https://www.qodo.ai/pricing/",
           "quote": "Qualified open source projects can apply to the Qodo for Open Source program for free access.",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -10991,7 +10991,7 @@
           "label": "Free model promotions",
           "source": "https://raw.githubusercontent.com/cline/cline/main/apps/cli/src/utils/cline-pass-errors.ts",
           "quote": "You've reached today's free usage limit for this model.",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null
         }
       ],
@@ -11095,7 +11095,7 @@
           "label": "Allowed and effective text rates for default users",
           "source": "https://wiki.agnes-ai.com/en/docs/tokenplan",
           "quote": "adjusted dynamically based on platform capacity and service conditions",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null
         }
       ],
@@ -11639,7 +11639,7 @@
           "condition_quote": "for 14 days from when you start the trial",
           "source": "https://zed.dev/docs/account/plans-and-pricing",
           "quote": "unlimited Edit Predictions for 14 days from when you start the trial",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null
         },
         {
@@ -11664,7 +11664,7 @@
           "condition_quote": "The plan is free for one year for verified university students. New applications are currently paused.",
           "source": "https://zed.dev/docs/account/plans-and-pricing",
           "quote": "The Zed Student Plan includes unlimited Edit Predictions",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -12203,7 +12203,7 @@
           "source": "https://docs.fireworks.ai/faq-new/billing-pricing/what-happens-when-i-finish-my-1-dollar-credit",
           "quote": "$1 credit",
           "value_phrase": "$1 credit",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "period": null
         },
         {
@@ -13512,7 +13512,7 @@
           "source": "https://thegrid.ai/terms-of-use",
           "quote": "All unused signup credits and bonuses expire 14 days after signup.",
           "period_quote": "signup credits",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null
         },
         {
@@ -14269,7 +14269,7 @@
           "label": "New-user voucher",
           "source": "https://docs.novita.ai/guides/LLM-FAQ",
           "quote": "for trying out services of various types of models",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null
         }
       ],
@@ -15083,7 +15083,7 @@
             "field": "Data.TargetPrefix",
             "suffix": "/dist/magicube/intro/intro_CN.md"
           },
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -15746,7 +15746,7 @@
           "label": "Basic-model fallback",
           "source": "https://docs.qoder.cn/product-overview/billing-description",
           "quote": "有限次数的补全",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -15851,7 +15851,7 @@
           "label": "Personal Standard completion",
           "source": "https://cloud.baidu.com/doc/COMATE/s/rlnvnio4a",
           "quote": "智能补全 免费",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -15925,7 +15925,7 @@
           "condition_quote": "Lite 30 days Free claim, 1,000 slots/day",
           "source": "https://atomcode.atomgit.com/docs/en/login.html",
           "quote": "Quota is measured on a rolling 5-hour window",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null
         }
       ],
@@ -16110,7 +16110,7 @@
           "label": "Trial rate limit",
           "source": "https://wallabytoken.com/terms",
           "quote": "may be restricted to specific models and lower rate limits",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -16667,7 +16667,7 @@
           "label": "Retained Auto allowance",
           "source": "https://iteracompute.com/free-tier-terms/",
           "quote": "You keep your tier's monthly Auto allowance if the total of your top-ups completed before the free promotion ended remains positive after refunds.",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null
         }
       ],
@@ -17279,7 +17279,7 @@
           "label": "Interactive CLI during alpha",
           "source": "https://docs.cubic.dev/ide/cli-review",
           "quote": "CLI usage is unlimited during alpha, subject to rate limits that ensure fair access.",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -17711,7 +17711,7 @@
           "label": "Free rate limit",
           "source": "https://kiosapi.id/docs",
           "quote": "Rate limit free: 5 req/menit",
-          "reviewed_on": "2026-12-24"
+          "reviewed_on": "2026-12-30"
         }
       ],
       "free_part": "models",
@@ -17826,7 +17826,7 @@
           "label": "Free credits",
           "source": "https://1min.ai/free-credits",
           "quote": "1min.AI offers numerous ways for users to obtain free credits without making a purchase, and these credits never expire.",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         },
@@ -17930,7 +17930,7 @@
           "quote": "Your first key comes with $0.50 of free credit, good for 7 days — enough to integrate and test.",
           "value_phrase": "$0.50 of free credit",
           "period_quote": "Trial keys (before the first top-up)",
-          "reviewed_on": "2026-12-24"
+          "reviewed_on": "2026-12-30"
         },
         {
           "amount": 60.0,
@@ -18038,7 +18038,7 @@
           "label": "Hobby AI reviews",
           "source": "https://graphite.com/pricing",
           "quote": "Limited AI Reviews",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         },
@@ -18048,7 +18048,7 @@
           "label": "Hobby chat",
           "source": "https://graphite.com/pricing",
           "quote": "Limited access to Graphite Chat",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -18129,7 +18129,7 @@
           "label": "Public repositories",
           "source": "https://www.sourcery.ai/pricing",
           "quote": "10,000 lines reviewed a month on public repos",
-          "reviewed_on": "2026-12-24"
+          "reviewed_on": "2026-12-30"
         }
       ],
       "free_part": "unnamed",
@@ -18205,7 +18205,7 @@
           "label": "Trial AI Review credits",
           "source": "https://deepsource.com/pricing",
           "quote": "up to $50 in bundled AI Review credits, no credit card required.",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null
         }
       ],
@@ -18385,7 +18385,7 @@
           "label": "Free API allowance",
           "source": "https://docs.llm.kiwi/limits.md",
           "quote": "Free access does not mean unlimited capacity.",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -18554,7 +18554,7 @@
           "label": "Open-source AI Reviewer",
           "source": "https://www.codacy.com/pricing",
           "quote": "Free forever for open-source projects",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -19264,7 +19264,7 @@
           "source": "https://miapi.uk",
           "quote": "Free $0 100 queries / month 1 API key 60 req/min All endpoints Refills monthly",
           "value_phrase": "60 req/min",
-          "reviewed_on": "2026-12-24"
+          "reviewed_on": "2026-12-30"
         }
       ],
       "free_part": "sum",
@@ -20603,7 +20603,7 @@
           "scope": "account-model",
           "source": "https://www.xfyun.cn/doc/spark/HTTP%E8%B0%83%E7%94%A8%E6%96%87%E6%A1%A3.html",
           "quote": "具有更高的响应速度,支持 免费使用",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -20691,7 +20691,7 @@
           "state": "account-specific",
           "source": "https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh",
           "quote": "免费推理额度，不同模型分别计算，主账号下共享",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null
         }
       ],
@@ -21076,7 +21076,7 @@
           "label": "Local inference",
           "source": "https://nandai.org/ai",
           "quote": "unlimited local Apple Silicon inference",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -21269,7 +21269,7 @@
           "state": "account-specific",
           "source": "https://raon.krafton.ai/en/docs/rate-limits",
           "quote": "Your current limits are on the console's Capacity page.",
-          "reviewed_on": "2026-12-24",
+          "reviewed_on": "2026-12-30",
           "amount": null
         }
       ],

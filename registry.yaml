@@ -438,7 +438,7 @@ entries:
     label: Vibe Free
     quote: Free mode includes a monthly allowance for trying Vibe and Studio, but
       no API usage.
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: sum
   models: []
   data_use:
@@ -986,7 +986,7 @@ entries:
       for your plan does not count against your quota
     source: *windsurf-source-2
     quote: &windsurf-quota-1-quote daily and weekly allowances
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   - unit: usage
     period: week
     scope: account
@@ -995,21 +995,21 @@ entries:
     condition_quote: *windsurf-quota-1-condition_quote
     source: *windsurf-source-2
     quote: *windsurf-quota-1-quote
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   - unit: completions
     scope: account
     state: unmetered
     label: Tab
     source: *windsurf-source-1
     quote: Unlimited Tab completions
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   - unit: interactions
     scope: account
     state: unmetered
     label: Inline edits
     source: *windsurf-source-1
     quote: Unlimited inline edits
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: models
   models:
   - family: swe-1.6
@@ -1115,7 +1115,7 @@ entries:
     source: *github-copilot-free-source-2
     quote: Copilot Free and Copilot Student both have an allowance of AI credits
     period_quote: monthly GitHub AI Credits allowance that varies by plan
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: unnamed
   models: []
   data_use:
@@ -1355,7 +1355,7 @@ entries:
     scope: account
     label: Free plan
     quote: Explore Codex capabilities on quick coding tasks
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   - amount_from_quote: true
     unit: USD
     scope: person
@@ -1369,7 +1369,7 @@ entries:
     source: *openai-codex-cli-source-4
     quote: $100 in Codex credits for verified university students in the United States
       and Canada.
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: models
   models:
   - family: gpt-6-luna
@@ -2317,7 +2317,7 @@ entries:
     condition: Valid for 2 weeks
     condition_quote: *qoder-quota-1-quote
     quote: Unlimited completions & next edits
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   - unit: requests
     period: day
     scope: account-model
@@ -2488,7 +2488,7 @@ entries:
     condition_quote: *vercel-ai-gateway-quota-2-condition_quote
     source: *vercel-ai-gateway-source-3
     quote: The free tier has lower per-model limits.
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: models
   models:
   - family: nemotron-3.5-lightning
@@ -2848,7 +2848,7 @@ entries:
     label: Rate-limits documentation
     source: *routeway-source-4
     quote: 5 Requests Per Minute (RPM)
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   - amount_from_quote: true
     unit: requests
     period: minute
@@ -2857,7 +2857,7 @@ entries:
     label: FAQ
     source: *routeway-source-3
     quote: 20 requests/minute
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   - amount_from_quote: true
     unit: requests
     period: day
@@ -5415,7 +5415,7 @@ entries:
     condition: Free for 14 days
     condition_quote: $0 for 14 days
     quote: &qodo-quota-1-quote Unlimited reviews and credits
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   - unit: usage
     scope: project
     label: Open Source program
@@ -5423,7 +5423,7 @@ entries:
     condition_quote: &qodo-quota-2-quote Qualified open source projects can apply
       to the Qodo for Open Source program for free access.
     quote: *qodo-quota-2-quote
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: unnamed
   models: []
   border:
@@ -6125,7 +6125,7 @@ entries:
     label: Free model promotions
     source: *cline-source-6
     quote: You've reached today's free usage limit for this model.
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: models
   models:
   - family: nemotron-3.5-super-vl-120b-a12b
@@ -6189,7 +6189,7 @@ entries:
     label: Allowed and effective text rates for default users
     source: *agnes-ai-source-3
     quote: adjusted dynamically based on platform capacity and service conditions
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: models
   models:
   - family: agnes-3.0-flash
@@ -6421,7 +6421,7 @@ entries:
     condition: Valid for 14 days
     condition_quote: *zed-quota-1-condition_quote
     quote: unlimited Edit Predictions for 14 days from when you start the trial
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   - amount_from_quote: true
     unit: USD
     period: month
@@ -6440,7 +6440,7 @@ entries:
     condition: Existing verified students for one year. New applications paused
     condition_quote: *zed-quota-3-condition_quote
     quote: The Zed Student Plan includes unlimited Edit Predictions
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: sum
   models: []
   data_use:
@@ -6809,7 +6809,7 @@ entries:
     label: Documented credit; signup eligibility unverified
     quote: &fireworks-ai-quota-1-quote $1 credit
     value_phrase: *fireworks-ai-quota-1-quote
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   - amount_from_quote: true
     unit: requests
     period: minute
@@ -7660,7 +7660,7 @@ entries:
     source: &the-grid-evidence-7 https://thegrid.ai/terms-of-use
     quote: *the-grid-quota-1-quote
     period_quote: signup credits
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   - amount_from_quote: true
     unit: requests
     period: day
@@ -8142,7 +8142,7 @@ entries:
     scope: account
     label: New-user voucher
     quote: for trying out services of various types of models
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: sum
   models: []
   api:
@@ -8691,7 +8691,7 @@ entries:
     follow:
       field: Data.TargetPrefix
       suffix: /dist/magicube/intro/intro_CN.md
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: sum
   models: []
   api:
@@ -9089,7 +9089,7 @@ entries:
     scope: account
     label: Basic-model fallback
     quote: 有限次数的补全
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   - unit: requests
     period: day
     scope: account-model
@@ -9154,7 +9154,7 @@ entries:
     scope: account
     label: Personal Standard completion
     quote: 智能补全 免费
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: unnamed
   models: []
   border:
@@ -9201,7 +9201,7 @@ entries:
     condition: Valid for 30 days
     condition_quote: Lite 30 days Free claim, 1,000 slots/day
     quote: Quota is measured on a rolling 5-hour window
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: models
   models:
   - family: deepseek-v4-flash
@@ -9314,7 +9314,7 @@ entries:
     label: Trial rate limit
     source: *wallaby-source-5
     quote: may be restricted to specific models and lower rate limits
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: sum
   models: []
   api:
@@ -9692,7 +9692,7 @@ entries:
     label: Retained Auto allowance
     quote: You keep your tier's monthly Auto allowance if the total of your top-ups
       completed before the free promotion ended remains positive after refunds.
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: sum
   models: []
   api:
@@ -10104,7 +10104,7 @@ entries:
     source: *cubic-source-2
     quote: CLI usage is unlimited during alpha, subject to rate limits that ensure
       fair access.
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: unnamed
   models: []
   data_use:
@@ -10390,7 +10390,7 @@ entries:
     label: Free rate limit
     source: *kiosapi-id-source-1
     quote: 'Rate limit free: 5 req/menit'
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: models
   models:
   - family: glm-4.7-flash
@@ -10464,7 +10464,7 @@ entries:
     label: Free credits
     quote: 1min.AI offers numerous ways for users to obtain free credits without making
       a purchase, and these credits never expire.
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   - amount_from_quote: true
     unit: requests
     period: minute
@@ -10541,7 +10541,7 @@ entries:
     quote: *notrack-ai-quota-1-quote
     value_phrase: $0.50 of free credit
     period_quote: &notrack-ai-quota-1-period_quote Trial keys (before the first top-up)
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   - amount_from_quote: true
     unit: requests
     period: minute
@@ -10617,12 +10617,12 @@ entries:
     scope: unspecified
     label: Hobby AI reviews
     quote: &graphite-quota-1-quote Limited AI Reviews
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   - unit: messages
     scope: unspecified
     label: Hobby chat
     quote: Limited access to Graphite Chat
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: unnamed
   models: []
   data_use:
@@ -10675,7 +10675,7 @@ entries:
     scope: unspecified
     label: Public repositories
     quote: 10,000 lines reviewed a month on public repos
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: unnamed
   models: []
   data_use:
@@ -10726,7 +10726,7 @@ entries:
     scope: unspecified
     label: Trial AI Review credits
     quote: up to $50 in bundled AI Review credits, no credit card required.
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: sum
   models: []
   data_use:
@@ -10845,7 +10845,7 @@ entries:
     scope: unspecified
     label: Free API allowance
     quote: &llm-kiwi-quota-1-quote Free access does not mean unlimited capacity.
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: unnamed
   models: []
   api:
@@ -10966,7 +10966,7 @@ entries:
     scope: unspecified
     label: Open-source AI Reviewer
     quote: &codacy-quota-1-quote Free forever for open-source projects
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: unnamed
   models: []
   data_use:
@@ -11424,7 +11424,7 @@ entries:
     scope: unspecified
     quote: *miapi-quota-1-quote
     value_phrase: 60 req/min
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: sum
   models: []
   api:
@@ -12268,7 +12268,7 @@ entries:
   - unit: tokens
     scope: account-model
     quote: &iflytek-spark-quota-1-quote 具有更高的响应速度,支持 免费使用
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: models
   models: []
   api:
@@ -12324,7 +12324,7 @@ entries:
     state: account-specific
     source: *volcengine-ark-evidence-4
     quote: 免费推理额度，不同模型分别计算，主账号下共享
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: unnamed
   models: []
   api:
@@ -12543,7 +12543,7 @@ entries:
     label: Local inference
     source: *destiny-evidence-9
     quote: unlimited local Apple Silicon inference
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: models
   models:
   - family: lfm2-8b-a1b
@@ -12654,7 +12654,7 @@ entries:
     state: account-specific
     source: https://raon.krafton.ai/en/docs/rate-limits
     quote: Your current limits are on the console's Capacity page.
-    reviewed_on: '2026-12-24'
+    reviewed_on: '2026-12-30'
   free_part: models
   models:
   - family: raon-1-mini
