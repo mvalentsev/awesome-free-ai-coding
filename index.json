@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -4713,7 +4713,7 @@
         "why": "",
         "access": "",
         "modelAccess": {
-          "solar-pro-4": "until 2027-03-31"
+          "solar-pro-4": "until 2027-03-31 23:00+09:00"
         },
         "section": {
           "id": "trial"
@@ -4725,7 +4725,7 @@
       "access_labels": {
         "offer": "",
         "models": {
-          "solar-pro-4": "until 2027-03-31"
+          "solar-pro-4": "until 2027-03-31 23:00+09:00"
         },
         "ids": {
           "solar-pro4": "free until 2027-03-31 23:00+09:00"
@@ -9323,7 +9323,7 @@
       ],
       "card_required": false,
       "offering": "Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up",
-      "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nHeabsy Qwen3.8 27B: Daily usage allowance: amount not published per account (Text only. Allow data transfer to Heabsy in Settings. Omit reasoning_effort.); for `heabsy/qwen3.8-27b-heabsy-free`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
+      "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (Tool calls may omit arguments. The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
       "quotas": [
         {
           "unit": "usage",
@@ -9336,22 +9336,7 @@
           "model_ids": [
             "nvidia/nemotron-3-ultra-550b-a55b"
           ],
-          "reviewed_on": "2026-12-23",
-          "amount": null
-        },
-        {
-          "unit": "usage",
-          "period": "day",
-          "scope": "account",
-          "label": "Heabsy Qwen3.8 27B",
-          "condition": "Text only. Allow data transfer to Heabsy in Settings. Omit reasoning_effort.",
-          "condition_quote": "The data-transfer consent is required for this row too.",
-          "source": "https://llmtr.com/docs/en/gateway/heabsy/",
-          "quote": "Use is limited per account per day",
-          "model_ids": [
-            "heabsy/qwen3.8-27b-heabsy-free"
-          ],
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null
         },
         {
@@ -9403,14 +9388,14 @@
           "unit": "usage",
           "scope": "unspecified",
           "label": "North Alpha preview",
-          "condition": "The provider may store prompts and responses for training.",
-          "condition_quote": "Prompts and responses may be stored by the provider and used to train models.",
+          "condition": "Tool calls may omit arguments. The provider may store prompts and responses for training.",
+          "condition_quote": "tool calling is not reliable on this model: a returned call may have missing arguments",
           "source": "https://llmtr.com/docs/en/gateway/sybil/",
-          "quote": "is free while Sybil's free preview lasts",
+          "quote": "is free while Sybil's free preview lasts. It may close when the preview ends. Prompts and responses may be stored by the provider and used to train models",
           "model_ids": [
             "sybil/north-alpha-1"
           ],
-          "reviewed_on": "2026-12-23",
+          "reviewed_on": "2026-12-30",
           "amount": null,
           "period": null
         }
@@ -9428,10 +9413,6 @@
         {
           "family": "nemotron-3-ultra",
           "aa_model": "nvidia-nemotron-3-ultra-550b-a55b"
-        },
-        {
-          "family": "qwen3.8-27b",
-          "aa_model": "qwen3-8-27b"
         }
       ],
       "api": {
@@ -9445,7 +9426,6 @@
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
           "thinkingmachines/inkling-2-mini-free",
-          "heabsy/qwen3.8-27b-heabsy-free",
           "sybil/north-alpha-1"
         ],
         "model_bindings": {
@@ -9818,7 +9798,8 @@
           "aleph-alpha/bienenelfe-1.1",
           "meta/muse-ember-1.1-free",
           "internlm/sage-s2.1-flash-free",
-          "prime-intellect/intellect-4-free"
+          "prime-intellect/intellect-4-free",
+          "heabsy/qwen3.8-27b-heabsy-free"
         ],
         "no_family_ids": [
           "liquid/lfm3-1.7b-free",
@@ -9858,7 +9839,6 @@
         "name": "LLMTR",
         "models": [
           "nemotron-3-ultra",
-          "qwen3.8-27b",
           "nemotron-3.5-super-vl-120b-a12b",
           "inkling-2-mini"
         ],
@@ -9868,16 +9848,14 @@
           "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
           "thinkingmachines/inkling-2-mini-free",
-          "heabsy/qwen3.8-27b-heabsy-free",
           "sybil/north-alpha-1"
         ],
         "what": "Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up",
-        "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nHeabsy Qwen3.8 27B: Daily usage allowance: amount not published per account (Text only. Allow data transfer to Heabsy in Settings. Omit reasoning_effort.); for `heabsy/qwen3.8-27b-heabsy-free`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
+        "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (Tool calls may omit arguments. The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
         "why": "",
         "access": "",
         "modelAccess": {
           "nemotron-3-ultra": "",
-          "qwen3.8-27b": "until 2026-12-30",
           "nemotron-3.5-super-vl-120b-a12b": "",
           "inkling-2-mini": ""
         },
@@ -9892,7 +9870,6 @@
         "offer": "",
         "models": {
           "nemotron-3-ultra": "",
-          "qwen3.8-27b": "until 2026-12-30",
           "nemotron-3.5-super-vl-120b-a12b": "",
           "inkling-2-mini": ""
         },
@@ -9902,7 +9879,6 @@
           "liquid/lfm3-1.7b-free": "free until 2026-12-30 23:59+03:00",
           "parallel/parallel-free": "free until 2027-01-04 23:59+03:00",
           "thinkingmachines/inkling-2-mini-free": "",
-          "heabsy/qwen3.8-27b-heabsy-free": "free until 2026-12-30 07:31+03:00",
           "sybil/north-alpha-1": ""
         }
       },
@@ -10139,7 +10115,7 @@
         "why": "",
         "access": "",
         "modelAccess": {
-          "deepseek-v4.1-flash-1214": "until 2026-12-31"
+          "deepseek-v4.1-flash-1214": "until 2026-12-31 UTC"
         },
         "section": {
           "id": "agent-cli"
@@ -10151,7 +10127,7 @@
       "access_labels": {
         "offer": "",
         "models": {
-          "deepseek-v4.1-flash-1214": "until 2026-12-31"
+          "deepseek-v4.1-flash-1214": "until 2026-12-31 UTC"
         },
         "ids": {}
       },
@@ -24154,7 +24130,7 @@
         "why": "",
         "access": "",
         "modelAccess": {
-          "deepseek-v4.1-flash-1214": "until 2027-01-08"
+          "deepseek-v4.1-flash-1214": "until 2027-01-08 UTC"
         },
         "section": {
           "id": "api-free-tier"
@@ -24166,7 +24142,7 @@
       "access_labels": {
         "offer": "",
         "models": {
-          "deepseek-v4.1-flash-1214": "until 2027-01-08"
+          "deepseek-v4.1-flash-1214": "until 2027-01-08 UTC"
         },
         "ids": {
           "deepseek-v4.1-flash": "free until 2027-01-08 UTC"
@@ -24480,19 +24456,16 @@
         "key_url": "https://wireseal.dev/keys",
         "auth": "api-key",
         "openai_compatible": true,
-        "model_ids": [],
-        "no_ids": "the shared Kilo Gateway pool has no active tool-capable route",
+        "model_ids": [
+          "particle-ai/particle-1:free"
+        ],
         "anthropic_base_url": "https://api.wireseal.dev",
         "codex": {
           "base_url": "https://api.wireseal.dev/v1",
           "source": "https://wireseal.dev/guides/free-codex-cli-api",
           "quote": "How to Run Codex CLI Free (OpenAI /v1/responses Gateway)"
         },
-        "note": "Sign in for a Wireseal key. Allow the non-ZDR pool and check `/v1/models?provider=kilo-gateway` with your key. To restrict Chat Completions to Kilo Gateway, send `\"provider\": {\"only\": [\"kilo-gateway\"]}`.",
-        "notice": {
-          "since": "2026-12-29",
-          "text": "The shared Kilo Gateway routes are offline. A model marked live in the general catalog may require a separate provider key."
-        }
+        "note": "Sign in for a Wireseal key. Allow the non-ZDR pool and check `/v1/models?provider=kilo-gateway` with your key. To restrict Chat Completions to Kilo Gateway, send `\"provider\": {\"only\": [\"kilo-gateway\"]}`."
       },
       "data_use": {
         "trains": "yes",
@@ -24552,7 +24525,9 @@
       "search": {
         "name": "Wireseal",
         "models": [],
-        "ids": [],
+        "ids": [
+          "particle-ai/particle-1:free"
+        ],
         "what": "Shared Kilo Gateway chat and tools",
         "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nAvailability changes frequently. The pool is shared, so its capacity estimates do not guarantee a personal allowance. Use only non-sensitive test code.",
         "why": "",
@@ -24562,7 +24537,8 @@
           "id": "aggregator"
         },
         "flags": [
-          "nocard"
+          "nocard",
+          "claude"
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/wireseal/"
@@ -25614,6 +25590,7 @@
       "gonka-broker",
       "moark",
       "sarvam",
+      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",
@@ -25703,6 +25680,7 @@
       "gonka-broker",
       "moark",
       "sarvam",
+      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",
@@ -25767,6 +25745,7 @@
       "the-grid",
       "gonka-broker",
       "moark",
+      "wireseal",
       "hackrouter",
       "freeinference",
       "fireworks-ai",
@@ -25821,6 +25800,7 @@
       "gonka-broker",
       "moark",
       "sarvam",
+      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",
@@ -26774,7 +26754,6 @@
       "family": "qwen3.8-27b",
       "rows": [
         "groq-free",
-        "llmtr",
         "alibaba-model-studio",
         "regolo",
         "amd-token-factory",
@@ -29654,7 +29633,7 @@
       "checked_on": "2026-09-30",
       "reason": "Its no-card free tier is speech. The pricing page answers \"Can I sign up for free?\" with \"You can create an account and start transcribing immediately with no credit card required. The free tier includes up to 185 hours of pre-recorded transcription and up to 333 hours of streaming transcription.\" Its LLM Gateway is OpenAI-compatible, at https://llm-gateway.assemblyai.com/v1, \"One API for Claude, GPT, Gemini, Qwen, Kimi, and more\", but the gateway's rate-limit page gives the Free account type \"Not available\" and a Paid one 30 requests a minute per model (assemblyai.com/pricing, docs/llm-gateway/rate-limits, read 2026-09-30). pacocartones/free-llm-api-hub lists the signup credit beside the gateway as though the one reached the other.",
       "reopen_if": "The LLM Gateway's rate-limit page gives free accounts a limit, or an AssemblyAI page says the free tier reaches the gateway.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -29664,7 +29643,7 @@
       "checked_on": "2026-09-30",
       "reason": "A RAG platform: its pricing page offers \"Claim your $25 in free credits\" on the on-demand plan, spent on datastores, agents and component APIs for parsing, reranking and grounded generation. Text comes out of its agents and out of Generate, a POST to https://api.contextual.ai/v1/generate for its Grounded Language Model, \"an LLM engineered specifically to prioritize faithfulness to in-context retrievals\", capped at 32,000 tokens a request; nothing in its documentation index (docs.contextual.ai/llms.txt, read 2026-09-30) is a chat-completions or messages endpoint a coding agent could be pointed at, so the credit buys nothing this list carries.",
       "reopen_if": "Contextual AI documents an OpenAI- or Anthropic-compatible chat endpoint that the free credit reaches.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -29674,7 +29653,7 @@
       "checked_on": "2026-09-30",
       "reason": "Known only from three repositories an account opened on 2026-06-03 — willianhecaiyan/claude-no-creditcard-demo, TOKENTOWORLD and fix-openai-429-demo — which sell it as Claude 3, GPT-4o, DeepSeek, Kimi and Qwen for developers \"lacking US credit card\", with a \"Stable multi-source balance to avoid interface blocking\", wholesale and affiliate terms, and \"trial tokens\" of no stated size. Nothing answers to read: tokentoworld.com and www refuse HTTPS here and from a GitHub runner on 2026-09-30, and plain HTTP returns nginx's 404 page.",
       "reopen_if": "Read current official HTTPS terms and a callable coding trial offer. Resolve concrete evidence of unofficial access for that offer.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -29684,7 +29663,7 @@
       "checked_on": "2026-09-30",
       "reason": "Its Model APIs are OpenAI-compatible, take Claude Code through ANTHROPIC_BASE_URL, and \"Users get up to 40 million free tokens to start\" at 15 requests a minute on the Free plan (docs/platform/inference/model-apis). The account is free — \"no credit card required\" to create it, a non-virtual phone number to verify it — and \"Eligible free plan users receive complimentary credits\", which \"can be used for compute, inference, and storage\" and are \"promotional\" (the getting-started, FAQ and billing pages, read 2026-09-30). No page says the credits reach an account without a card, and the console offers them beside a card: its billing panel pairs \"Claim your … free credits\" with an \"Add card\" button, and its sign-up promises \"up to 30 free credits\". The 44 models of the keyless catalog at lightning.ai/api/v1/models are all priced, Claude Opus 4.8 and GPT-6 Astra among them, so the credit is the whole offer — the SiliconFlow record, the card question open.",
       "reopen_if": "A Lightning page says the free credits reach an account without a card, or a model in its catalog is priced at zero.",
-      "current": true
+      "current": false
     },
     {
       "domains": [
@@ -29695,7 +29674,7 @@
       "checked_on": "2026-09-30",
       "reason": "Alibaba's developer platform for Qwen and third-party models, run by Intelligent Cloud Computing (Singapore), OpenAI-compatible at https://maas.qwencloudapi.com/compatible-mode/v1 with Claude Code and Codex guides. Its homepage says \"Most models offer free API credits\", and its free-quota page gives each model a quota valid 90 days from activation, but the way in is \"Sign up for QwenCloud and complete your payment information to activate your free quota\" (docs.qwencloud.com/resources/free-quota, read 2026-09-30) — a credit behind payment details, which CONTRIBUTING does not take. Alibaba Cloud Model Studio's international free quota is a row.",
       "reopen_if": "A QwenCloud page grants the free quota before any payment information is given.",
-      "current": true
+      "current": false
     },
     {
       "domains": [

@@ -3,7 +3,7 @@ layout: default
 title: 'Inferaft free tier: limits, free models, verified 2026-12-29'
 description: 'Daily token allowance for coding and chat with Google sign-in, subject to available capacity. Free models: deepseek-v4.1-flash-1214. One account per person. Check eligibility in the console. Input and output count together. The reserved speed option and other models require a plan or prepaid…'
 permalink: /providers/inferaft/
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 crumb: Inferaft
 ---
 
@@ -19,7 +19,7 @@ Daily token allowance for coding and chat with Google sign-in, subject to availa
 
 ## Free models
 
-[`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) (until 2027-01-08)
+[`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) (until 2027-01-08 UTC)
 
 ## Limits, in the vendor's words
 

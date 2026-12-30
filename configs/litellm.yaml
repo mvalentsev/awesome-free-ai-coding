@@ -21,7 +21,6 @@
 # Optional groups: free/nokey. A group can send your code to any provider in
 # it. Quota errors stay within the selected group. Choose a named deployment
 # to pin the provider.
-# Left out: Wireseal — the published route is unavailable.
 # Left out: Pollinations.AI — the published route is unavailable.
 # Left out: Kilo Code — its keyless lane answers only a call with no Authorization header, and LiteLLM sends one on every call.
 # Left out: VLM Run Gateway — its keyless lane answers only a call with no Authorization header, and LiteLLM sends one on every call.
@@ -547,15 +546,6 @@ model_list:
     api_base: https://llmtr.com/v1
     api_key: os.environ/LLMTR_API_KEY
     use_chat_completions_api: true
-- model_name: llmtr/heabsy/qwen3.8-27b-heabsy-free
-  litellm_params:
-    model: openai/heabsy/qwen3.8-27b-heabsy-free
-    api_base: https://llmtr.com/v1
-    api_key: os.environ/LLMTR_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    access: free until 2026-12-30 07:31+03:00
-    source: https://llmtr.com/docs/en/gateway/heabsy/
 - model_name: llmtr/sybil/north-alpha-1
   litellm_params:
     model: openai/sybil/north-alpha-1
@@ -1449,6 +1439,12 @@ model_list:
     model: openai/sarvam-105b
     api_base: https://api.sarvam.ai/v1
     api_key: os.environ/SARVAM_API_KEY
+    use_chat_completions_api: true
+- model_name: wireseal/particle-ai/particle-1:free
+  litellm_params:
+    model: openai/particle-ai/particle-1:free
+    api_base: https://api.wireseal.dev/v1
+    api_key: os.environ/WIRESEAL_API_KEY
     use_chat_completions_api: true
 - model_name: zro/deepseek-v4.1-flash
   litellm_params:

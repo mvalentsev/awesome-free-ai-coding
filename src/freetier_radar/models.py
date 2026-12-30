@@ -2796,6 +2796,14 @@ def family_access(entry: Entry, family: str) -> FreeAccess | None:
         -(a.ends_at.timestamp() if a and a.until else float("inf"))))
 
 
+def _deadline_label(until: datetime | date) -> str:
+    """Keep the vendor's offset and precision even in compact model labels."""
+    if isinstance(until, datetime):
+        precision = 'auto' if until.second or until.microsecond else 'minutes'
+        return until.isoformat(sep=' ', timespec=precision)
+    return f"{until.isoformat()} UTC"
+
+
 def access_words(access: FreeAccess | None, *, compact: bool = False) -> str:
     if access is None:
         return ""
@@ -2814,13 +2822,8 @@ def access_words(access: FreeAccess | None, *, compact: bool = False) -> str:
     if access.minimum_balance_usd:
         words.append(f"requires a balance of at least ${access.minimum_balance_usd:g}")
     if access.until:
-        if isinstance(access.until, datetime):
-            precision = 'auto' if access.until.second or access.until.microsecond else 'minutes'
-            words.append(f"until {access.until.date().isoformat()}" if compact else
-                         f"free until {access.until.isoformat(sep=' ', timespec=precision)}")
-        else:
-            words.append(f"until {access.until.isoformat()}" if compact else
-                         f"free until {access.until.isoformat()} UTC")
+        prefix = "until" if compact else "free until"
+        words.append(f"{prefix} {_deadline_label(access.until)}")
     return "; ".join(words)
 
 

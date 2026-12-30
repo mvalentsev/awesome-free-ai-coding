@@ -44,7 +44,7 @@ def test_payment_and_deadline_survive_the_registry_and_reach_consumers(tmp_path)
     assert "$5" not in models["steady"]["name"]
 
 
-def test_detailed_access_labels_preserve_the_exact_deadline_precision():
+def test_access_labels_preserve_the_exact_deadline_precision():
     for until, label in [
         ('2026-10-06T23:59:00+03:00', '2026-10-06 23:59+03:00'),
         ('2026-10-06T23:59:37+03:00', '2026-10-06 23:59:37+03:00'),
@@ -56,6 +56,8 @@ def test_detailed_access_labels_preserve_the_exact_deadline_precision():
                          'model_access': {'preview': {**PAID, 'until': until}}})
         page = build_provider_page(row, [], DAY)
         assert f'free until {label}' in page
+        preview = build_opencode_config([row], DAY)['provider']['gateway']['models']['preview']
+        assert f'until {label})' in preview['name']
         assert build_index([row], DAY)['entries'][0]['api']['model_access']['preview']['until'] == until
 
 
@@ -488,7 +490,7 @@ def test_compact_list_labels_keep_payment_and_fee_with_full_details_on_the_page(
                      "model_access": {"preview": {**PAID, "topup_fee_percent": 8}}})
     rendered = next(r for s in build_site_context([row], DAY)["sections"] for r in s["rows"])
     label = next(model["access"] for model in rendered["models"] if model["family"] == "preview")
-    assert label == "requires $5 top-up + 8% fee; until 2026-10-06"
+    assert label == "requires $5 top-up + 8% fee; until 2026-10-06 23:59+03:00"
     assert build_index([row], DAY)["entries"][0]["access_labels"]["models"]["preview"] == label
     assert access_words(row.api.model_access["preview"]) == (
         "requires $5 one-time top-up + 8% fee; free until 2026-10-06 23:59+03:00")

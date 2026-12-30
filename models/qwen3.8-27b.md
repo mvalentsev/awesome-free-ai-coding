@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'qwen3.8-27b free: 7 providers, limits and ids, provider probes 2026-12-28'
-description: qwen3.8-27b is served free by Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, AMD Radeon Cloud Token Factory, OVHcloud AI Endpoints and AnyAPI. None asks for a card; OVHcloud AI Endpoints answers with no account at all. Each one's limits in the vendor's words, the…
+title: 'qwen3.8-27b free: 6 providers, limits and ids, provider probes 2026-12-28'
+description: qwen3.8-27b is served free by Groq, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, AMD Radeon Cloud Token Factory, OVHcloud AI Endpoints and AnyAPI. None asks for a card; OVHcloud AI Endpoints answers with no account at all. Each one's limits in the vendor's words, the ids to…
 permalink: /models/qwen3.8-27b/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: qwen3.8-27b
 ---
 
@@ -11,7 +11,7 @@ crumb: qwen3.8-27b
 
 # Where qwen3.8-27b is free
 
-**7 rows on the list serve `qwen3.8-27b` free:** Groq, LLMTR, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, AMD Radeon Cloud Token Factory, OVHcloud AI Endpoints and AnyAPI. None asks for a card; OVHcloud AI Endpoints answers with no account at all. The providers' last scheduled probes were on 2026-12-28; their offers are rechecked twice a week.
+**6 rows on the list serve `qwen3.8-27b` free:** Groq, Alibaba Cloud Model Studio (DashScope, international), Regolo AI, AMD Radeon Cloud Token Factory, OVHcloud AI Endpoints and AnyAPI. None asks for a card; OVHcloud AI Endpoints answers with no account at all. The providers' last scheduled probes were on 2026-12-28; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -36,21 +36,6 @@ Fast inference against a free plan Groq publishes as a per-model rate table
 - Key: `GROQ_API_KEY` — get one at <https://console.groq.com/keys>
 - Callable ids: `qwen/qwen3.8-27b`
 - What you send is not used to train models ([the vendor's words](https://console.groq.com/docs/legal/services-agreement)).
-
-### [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/)
-
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-10-05
-
-Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up
-
-- Limits, in the vendor's words: Heabsy Qwen3.8 27B: Daily usage allowance: amount not published per account (Text only. Allow data transfer to Heabsy in Settings. Omit reasoning_effort.); for `heabsy/qwen3.8-27b-heabsy-free`
-
-Some free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.
-- Base URL: `https://llmtr.com/v1`
-- Key: `LLMTR_API_KEY` — get one at <https://llmtr.com/dashboard/api-keys>
-- Callable ids: `heabsy/qwen3.8-27b-heabsy-free`
-- `heabsy/qwen3.8-27b-heabsy-free`: free until 2026-12-30 07:31+03:00 ([conditions](https://llmtr.com/docs/en/gateway/heabsy/))
-- What you send may be used to train or improve models ([the vendor's words](https://llmtr.com/en/blog/veri-egitim-riski-olmadan-coklu-llm-gateway)).
 
 ### [Alibaba Cloud Model Studio (DashScope, international)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/alibaba-model-studio/)
 
@@ -154,6 +139,7 @@ AnyTokens are internal billing units, not model tokens. The daily wallet does no
 
 ## Rows that listed it before
 
+- [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/) — listed 2026-10-05 to 2026-12-30
 - [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/) — listed 2026-12-14 to 2026-12-24
 - [VLM Run Gateway](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vlm-run-gateway/) — listed 2026-09-17 to 2026-12-17
 - [Hetzner Inference API](https://mvalentsev.github.io/awesome-free-ai-coding/providers/hetzner-inference/) — listed 2026-09-17 to 2026-12-08; the row itself is archived

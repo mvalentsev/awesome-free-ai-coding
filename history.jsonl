@@ -613,3 +613,4 @@
 {"ts": "2026-12-29T01:03:40.650449Z", "event": "added", "id": "heli", "name": "Heli", "url": "https://getheli.ru/free", "models": [], "detail": "OpenAI-compatible API for testing and prototyping after email verification."}
 {"ts": "2026-12-29T01:03:40.650449Z", "event": "added", "id": "inferaft", "name": "Inferaft", "url": "https://inferaft.com/", "models": ["deepseek-v4.1-flash-1214"], "detail": "Daily token allowance for coding and chat with Google sign-in, subject to available capacity."}
 {"ts": "2026-12-29T15:21:59.246180Z", "event": "added", "id": "wireseal", "name": "Wireseal", "url": "https://wireseal.dev/", "models": [], "detail": "Shared Kilo Gateway chat and tools"}
+{"ts": "2026-12-30T08:50:19.112835Z", "event": "models", "id": "llmtr", "name": "LLMTR", "url": "https://llmtr.com", "models": ["nemotron-3-ultra", "nemotron-3.5-super-vl-120b-a12b", "inkling-2-mini"], "detail": "dropped qwen3.8-27b"}

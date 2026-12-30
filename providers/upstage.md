@@ -3,7 +3,7 @@ layout: default
 title: 'Upstage (Solar API) free tier: limits, free models, verified 2026-12-28'
 description: 'Schools, universities, university hospitals and nonprofits can apply for free API access. Free models: solar-pro-4. Apply through the program page. Upstage reviews applications and emails instructions to approved institutions. Browser trials and document processing have separate terms.'
 permalink: /providers/upstage/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Upstage (Solar API)
 ---
 
@@ -19,7 +19,7 @@ Schools, universities, university hospitals and nonprofits can apply for free AP
 
 ## Free models
 
-[`solar-pro-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-pro-4/) (until 2027-03-31)
+[`solar-pro-4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/solar-pro-4/) (until 2027-03-31 23:00+09:00)
 
 ## Limits, in the vendor's words
 

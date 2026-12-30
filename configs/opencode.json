@@ -397,10 +397,10 @@
           "name": "nvidia/nemotron-3.5-super-vl-free"
         },
         "liquid/lfm3-1.7b-free": {
-          "name": "liquid/lfm3-1.7b-free (until 2026-12-30)"
+          "name": "liquid/lfm3-1.7b-free (until 2026-12-30 23:59+03:00)"
         },
         "parallel/parallel-free": {
-          "name": "parallel/parallel-free (until 2027-01-04)",
+          "name": "parallel/parallel-free (until 2027-01-04 23:59+03:00)",
           "limit": {
             "context": 20000,
             "output": 20000
@@ -408,13 +408,6 @@
         },
         "thinkingmachines/inkling-2-mini-free": {
           "name": "thinkingmachines/inkling-2-mini-free"
-        },
-        "heabsy/qwen3.8-27b-heabsy-free": {
-          "name": "heabsy/qwen3.8-27b-heabsy-free (until 2026-12-30)",
-          "options": {
-            "max_completion_tokens": 32768,
-            "max_tokens": 32768
-          }
         },
         "sybil/north-alpha-1": {
           "name": "sybil/north-alpha-1"
@@ -487,7 +480,7 @@
       },
       "models": {
         "deepseek-v4.1-flash": {
-          "name": "deepseek-v4.1-flash (until 2027-01-08)"
+          "name": "deepseek-v4.1-flash (until 2027-01-08 UTC)"
         }
       }
     },
@@ -1162,6 +1155,19 @@
         }
       }
     },
+    "wireseal": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Wireseal",
+      "options": {
+        "baseURL": "https://api.wireseal.dev/v1",
+        "apiKey": "{env:WIRESEAL_API_KEY}"
+      },
+      "models": {
+        "particle-ai/particle-1:free": {
+          "name": "particle-ai/particle-1:free"
+        }
+      }
+    },
     "zro": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Zro (MoonMath)",
@@ -1294,7 +1300,7 @@
           "name": "qwen/qwen4-35b-a3b-uncensored:free (requires a balance of at least $5)"
         },
         "z-ai/glm-5.3-flash-abliterated:free": {
-          "name": "z-ai/glm-5.3-flash-abliterated:free (requires a balance of at least $5; until 2027-01-01)"
+          "name": "z-ai/glm-5.3-flash-abliterated:free (requires a balance of at least $5; until 2027-01-01 00:00+00:00)"
         }
       }
     },
@@ -1382,7 +1388,7 @@
       },
       "models": {
         "qiniu/conatus-free": {
-          "name": "qiniu/conatus-free (until 2026-12-31)"
+          "name": "qiniu/conatus-free (until 2026-12-31 23:59+08:00)"
         }
       }
     },
@@ -1744,7 +1750,7 @@
       },
       "models": {
         "solar-pro4": {
-          "name": "solar-pro4 (until 2027-03-31)"
+          "name": "solar-pro4 (until 2027-03-31 23:00+09:00)"
         }
       }
     },
@@ -1785,7 +1791,7 @@
       },
       "models": {
         "jzs-max-3.0": {
-          "name": "jzs-max-3.0 (requires $1.5 top-up; requires a balance of at least $10; until 2027-01-31)"
+          "name": "jzs-max-3.0 (requires $1.5 top-up; requires a balance of at least $10; until 2027-01-31 UTC)"
         }
       }
     },

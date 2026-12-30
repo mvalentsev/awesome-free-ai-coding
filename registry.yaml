@@ -4865,7 +4865,7 @@ entries:
     read: catalog
     model_ids:
     - &llmtr-model-1 nvidia/nemotron-3-ultra-550b-a55b
-    reviewed_on: '2026-12-23'
+    reviewed_on: '2026-12-30'
   - unit: usage
     period: day
     scope: account-model
@@ -4902,7 +4902,7 @@ entries:
     source: *llmtr-source-18
     quote: Use is limited per account per day
     model_ids:
-    - &llmtr-model-6 heabsy/qwen3.8-27b-heabsy-free
+    - heabsy/qwen3.8-27b-heabsy-free
     reviewed_on: '2026-12-23'
   - unit: usage
     period: day
@@ -5090,20 +5090,21 @@ entries:
   - unit: usage
     scope: unspecified
     label: North Alpha preview
-    condition: The provider may store prompts and responses for training.
-    condition_quote: Prompts and responses may be stored by the provider and used
-      to train models.
+    condition: Tool calls may omit arguments. The provider may store prompts and responses
+      for training.
+    condition_quote: 'tool calling is not reliable on this model: a returned call
+      may have missing arguments'
     source: *llmtr-source-60
-    quote: is free while Sybil's free preview lasts
+    quote: is free while Sybil's free preview lasts. It may close when the preview
+      ends. Prompts and responses may be stored by the provider and used to train
+      models
     model_ids:
-    - &llmtr-model-7 sybil/north-alpha-1
-    reviewed_on: '2026-12-23'
+    - &llmtr-model-6 sybil/north-alpha-1
+    reviewed_on: '2026-12-30'
   free_part: models
   models:
   - family: nemotron-3-ultra
     aa_model: nvidia-nemotron-3-ultra-550b-a55b
-  - family: qwen3.8-27b
-    aa_model: qwen3-8-27b
   - family: nemotron-3.5-super-vl-120b-a12b
     aa_model: nemotron-3-5-super-vl
   - family: inkling-2-mini
@@ -5120,7 +5121,6 @@ entries:
     - *llmtr-model-4
     - &llmtr-model-5 thinkingmachines/inkling-2-mini-free
     - *llmtr-model-6
-    - *llmtr-model-7
     model_bindings:
       internlm/intern-s2-free:
         family: intern-s2-397b
@@ -5184,8 +5184,8 @@ entries:
       deepseek/deepseek-v4.1-flash-free:
         source: https://llmtr.com/models/deepseek/deepseek-v4.1-flash-free
         until: '2026-10-16T23:59:00+03:00'
-      *llmtr-model-6:
-        source: *llmtr-source-18
+      heabsy/qwen3.8-27b-heabsy-free:
+        source: https://llmtr.com/docs/en/gateway/heabsy/
         until_time_quote: is free until 30 December 2026, 07:31 (TRT)
       reflection/beam-1.0-501b-a23b:
         source: https://llmtr.com/models/reflection/beam-1.0-501b-a23b
@@ -5304,7 +5304,7 @@ entries:
       creekside/gemma-4-31b-it-creekside-free: 32768
       creekside/muse-glimmer-30b-creekside-free: 32768
       saanora/mark-1x-27b-free: 65536
-      *llmtr-model-6: 32768
+      heabsy/qwen3.8-27b-heabsy-free: 32768
     opencode_output_sources:
       creekside/qwen3.8-27b-creekside-free:
         source: https://llmtr.com/docs/en/gateway/creekside/
@@ -5378,6 +5378,7 @@ entries:
     - meta/muse-ember-1.1-free
     - internlm/sage-s2.1-flash-free
     - prime-intellect/intellect-4-free
+    - heabsy/qwen3.8-27b-heabsy-free
     no_family_ids:
     - *llmtr-model-3
     - *llmtr-model-4
@@ -14716,8 +14717,8 @@ entries:
     key_url: https://wireseal.dev/keys
     auth: api-key
     openai_compatible: true
-    model_ids: []
-    no_ids: the shared Kilo Gateway pool has no active tool-capable route
+    model_ids:
+    - particle-ai/particle-1:free
     anthropic_base_url: https://api.wireseal.dev
     codex:
       source: *wireseal-source-6
@@ -14725,10 +14726,6 @@ entries:
     note: 'Sign in for a Wireseal key. Allow the non-ZDR pool and check `/v1/models?provider=kilo-gateway`
       with your key. To restrict Chat Completions to Kilo Gateway, send `"provider":
       {"only": ["kilo-gateway"]}`.'
-    notice:
-      since: '2026-12-29'
-      text: The shared Kilo Gateway routes are offline. A model marked live in the
-        general catalog may require a separate provider key.
   data_use:
     trains: 'yes'
     quote: Non-ZDR / Trains (may archive or train on free traffic)
