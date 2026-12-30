@@ -521,15 +521,6 @@ model_list:
     api_base: https://llmtr.com/v1
     api_key: os.environ/LLMTR_API_KEY
     use_chat_completions_api: true
-- model_name: llmtr/liquid/lfm3-1.7b-free
-  litellm_params:
-    model: openai/liquid/lfm3-1.7b-free
-    api_base: https://llmtr.com/v1
-    api_key: os.environ/LLMTR_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    access: free until 2026-12-30 23:59+03:00
-    source: https://llmtr.com/docs/en/gateway/liquid/
 - model_name: llmtr/parallel/parallel-free
   litellm_params:
     model: openai/parallel/parallel-free

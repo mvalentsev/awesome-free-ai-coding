@@ -396,9 +396,6 @@
         "nvidia/nemotron-3.5-super-vl-free": {
           "name": "nvidia/nemotron-3.5-super-vl-free"
         },
-        "liquid/lfm3-1.7b-free": {
-          "name": "liquid/lfm3-1.7b-free (until 2026-12-30 23:59+03:00)"
-        },
         "parallel/parallel-free": {
           "name": "parallel/parallel-free (until 2027-01-04 23:59+03:00)",
           "limit": {

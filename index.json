@@ -9324,7 +9324,7 @@
       ],
       "card_required": false,
       "offering": "Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up",
-      "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
+      "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
       "quotas": [
         {
           "unit": "usage",
@@ -9351,21 +9351,6 @@
           "quote": "free of charge with a daily quota",
           "model_ids": [
             "nvidia/nemotron-3.5-super-vl-free"
-          ],
-          "reviewed_on": "2026-12-28",
-          "amount": null
-        },
-        {
-          "unit": "tokens",
-          "period": "one-time",
-          "scope": "unspecified",
-          "label": "LFM3",
-          "condition": "Input and output count together, including reasoning. No refill. The offer can end early.",
-          "condition_quote": "Reasoning tokens count as output against your allowance",
-          "source": "https://llmtr.com/docs/en/gateway/liquid/",
-          "quote": "Free use is limited by an allowance that counts input and output together and does not renew during the offer.",
-          "model_ids": [
-            "liquid/lfm3-1.7b-free"
           ],
           "reviewed_on": "2026-12-28",
           "amount": null
@@ -9424,7 +9409,6 @@
         "model_ids": [
           "nvidia/nemotron-3-ultra-550b-a55b",
           "nvidia/nemotron-3.5-super-vl-free",
-          "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
           "thinkingmachines/inkling-2-mini-free",
           "sybil/north-alpha-1"
@@ -9800,10 +9784,10 @@
           "meta/muse-ember-1.1-free",
           "internlm/sage-s2.1-flash-free",
           "prime-intellect/intellect-4-free",
-          "heabsy/qwen3.8-27b-heabsy-free"
+          "heabsy/qwen3.8-27b-heabsy-free",
+          "liquid/lfm3-1.7b-free"
         ],
         "no_family_ids": [
-          "liquid/lfm3-1.7b-free",
           "parallel/parallel-free"
         ],
         "note": "On Nemotron3.5 VL, omit reasoning_effort and use reasoning: false to disable thinking. North Alpha tool calls may omit arguments."
@@ -9846,13 +9830,12 @@
         "ids": [
           "nvidia/nemotron-3-ultra-550b-a55b",
           "nvidia/nemotron-3.5-super-vl-free",
-          "liquid/lfm3-1.7b-free",
           "parallel/parallel-free",
           "thinkingmachines/inkling-2-mini-free",
           "sybil/north-alpha-1"
         ],
         "what": "Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up",
-        "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nLFM3: One-time tokens allowance: amount not published; scope not published (Input and output count together, including reasoning. No refill. The offer can end early.); for `liquid/lfm3-1.7b-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
+        "limits": "Nemotron Ultra: Daily usage allowance: amount not published; scope not published; for `nvidia/nemotron-3-ultra-550b-a55b`\n\nNemotron3.5 Super VL: Daily usage allowance: amount not published; scope not published (The provider may retain text, images and videos to improve the model.); for `nvidia/nemotron-3.5-super-vl-free`\n\nParallel: Usage allowance: amount not published (period not published) per account (Shared with Parallel Search. Up to 20,000 characters across all messages. Chat ignores tools. Inputs and outputs may be stored and used for training. The offer can end early.); for `parallel/parallel-free`\n\nNorth Alpha preview: Usage allowance: amount not published (period not published); scope not published (The provider may store prompts and responses for training.); for `sybil/north-alpha-1`\n\nSome free chat routes are available with zero balance before a top-up. Paid use is prepaid; an 8% margin applies once at top-up, not to model prices. Prompt and response bodies are not permanently written to the usage and billing database.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -9877,7 +9860,6 @@
         "ids": {
           "nvidia/nemotron-3-ultra-550b-a55b": "",
           "nvidia/nemotron-3.5-super-vl-free": "",
-          "liquid/lfm3-1.7b-free": "free until 2026-12-30 23:59+03:00",
           "parallel/parallel-free": "free until 2027-01-04 23:59+03:00",
           "thinkingmachines/inkling-2-mini-free": "",
           "sybil/north-alpha-1": ""

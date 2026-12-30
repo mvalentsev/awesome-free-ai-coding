@@ -5011,7 +5011,7 @@ entries:
     quote: Free use is limited by an allowance that counts input and output together
       and does not renew during the offer.
     model_ids:
-    - &llmtr-model-3 liquid/lfm3-1.7b-free
+    - liquid/lfm3-1.7b-free
     reviewed_on: '2026-12-28'
   - unit: usage
     scope: account
@@ -5024,7 +5024,7 @@ entries:
     source: *llmtr-source-57
     quote: Free use is limited per account, and the two models share one allowance.
     model_ids:
-    - &llmtr-model-4 parallel/parallel-free
+    - &llmtr-model-3 parallel/parallel-free
     reviewed_on: '2026-12-28'
   - amount_from_quote: true
     unit: tokens
@@ -5096,7 +5096,7 @@ entries:
     source: *llmtr-source-60
     quote: is free while Sybil's free preview lasts
     model_ids:
-    - &llmtr-model-6 sybil/north-alpha-1
+    - &llmtr-model-5 sybil/north-alpha-1
     reviewed_on: '2026-12-30'
   free_part: models
   models:
@@ -5115,9 +5115,8 @@ entries:
     - *llmtr-model-1
     - *llmtr-model-2
     - *llmtr-model-3
-    - *llmtr-model-4
-    - &llmtr-model-5 thinkingmachines/inkling-2-mini-free
-    - *llmtr-model-6
+    - &llmtr-model-4 thinkingmachines/inkling-2-mini-free
+    - *llmtr-model-5
     model_bindings:
       internlm/intern-s2-free:
         family: intern-s2-397b
@@ -5152,7 +5151,7 @@ entries:
         family: bienenelfe-1.1
         source: https://llmtr.com/en/models/aleph-alpha/bienenelfe-1.1
         quote: Canonical ID aleph-alpha/bienenelfe-1.1
-      *llmtr-model-5:
+      *llmtr-model-4:
         family: inkling-2-mini
         source: https://llmtr.com/en/models/thinkingmachines/inkling-2-mini-free
         quote: Canonical ID thinkingmachines/inkling-2-mini-free
@@ -5214,10 +5213,10 @@ entries:
       internlm/sage-a1.5-free:
         source: https://llmtr.com/models/internlm/sage-a1.5-free
         until: '2026-10-31T23:59:00+03:00'
-      *llmtr-model-3:
-        source: *llmtr-source-56
+      liquid/lfm3-1.7b-free:
+        source: https://llmtr.com/docs/en/gateway/liquid/
         until_time_quote: is free until 30 December 2026, 23:59 (TRT)
-      *llmtr-model-4:
+      *llmtr-model-3:
         source: *llmtr-source-57
         until_time_quote: are free until 4 January 2027, 23:59 (TRT)
       qwen/qwen3.8-max-free:
@@ -5276,7 +5275,7 @@ entries:
         internlm/sage-a1.5-free: 262144
       output_tokens: 262144
     - context_tokens:
-        *llmtr-model-4: 20000
+        *llmtr-model-3: 20000
       output_tokens: 20000
     - context_tokens:
         qwen/qwen3.8-max-free: 262144
@@ -5376,9 +5375,9 @@ entries:
     - internlm/sage-s2.1-flash-free
     - prime-intellect/intellect-4-free
     - heabsy/qwen3.8-27b-heabsy-free
+    - liquid/lfm3-1.7b-free
     no_family_ids:
     - *llmtr-model-3
-    - *llmtr-model-4
     note: 'On Nemotron3.5 VL, omit reasoning_effort and use reasoning: false to disable
       thinking. North Alpha tool calls may omit arguments.'
   data_use:
