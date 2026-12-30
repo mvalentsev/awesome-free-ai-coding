@@ -3,7 +3,7 @@ layout: default
 title: 'hackrouter free tier: limits, free models, verified 2026-12-29'
 description: One-time signup credit for a prepaid model API. Each request draws from the same balance at the selected model’s rates. One grant per email address. Promotional credit may expire or be withdrawn. Requests stop when the balance runs out. The gateway keeps request metadata and retains uploaded files…
 permalink: /providers/hackrouter/
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-30
 crumb: hackrouter
 ---
 
@@ -19,7 +19,7 @@ One-time signup credit for a prepaid model API. Each request draws from the same
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

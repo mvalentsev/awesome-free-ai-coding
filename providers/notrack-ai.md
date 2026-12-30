@@ -3,7 +3,7 @@ layout: default
 title: 'NoTrack API free tier: limits, free models, verified 2026-12-28'
 description: Operator-hosted OpenAI-compatible API with a first-key trial budget for its single NoTrack Uncensored model. The API pages describe the trial before any top-up; an account and confirmed email are required. Paid keys have separate higher rate and concurrency limits. The combined input and output…
 permalink: /providers/notrack-ai/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: NoTrack API
 ---
 
@@ -19,7 +19,7 @@ Operator-hosted OpenAI-compatible API with a first-key trial budget for its sing
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

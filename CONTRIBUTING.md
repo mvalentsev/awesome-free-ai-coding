@@ -426,8 +426,8 @@ Set `window_from_quote: true` when `period_quote` selects one
 whole interval in the quota quote, such as “2 seconds” or “every 5 hours.” The
 writer derives `window` from that phrase in the recorded unit. With
 `amount_from_quote` and `window_from_quote` together, the writer can also
-derive both selectors for quotes such as “Every 5 hours $2” and
-“3 AI Credits per 30-days”. For “N tokens in any M hours”, also set
+derive both selectors for quotes such as “Every 5 hours $2”,
+“3 AI Credits per 30-days” and “N credits / M hours”. For “N tokens in any M hours”, also set
 `rolling: true`. Keep the full quote and omit the duplicate
 selectors. The scheduled
 probe flags changed or unreadable quotas beside a
@@ -678,9 +678,9 @@ cell flags the free-model claim; a matching promotion sentence cannot replace it
 
 **A sum to spend names no model.** The Models column lists models the vendor
 serves free in their own right: a free lane, a free tier or trial that names its
-models, or a free quota per model. When the free part is an amount the account
-spends across the catalog, the column stays empty; the prose says what the
-amount buys and `api.model_ids` carries exact ids to paste. If the vendor names
+models, or a free quota per model. When the free part is a spending budget,
+the column stays empty even if only one model accepts the credit. Explain what the
+amount buys and list eligible callable IDs in `api.model_ids`. If the vendor names
 no id a request carries, use `api.no_ids`; a connectable row must have either
 that field or an id list.
 

@@ -2800,8 +2800,7 @@ def build_provider_page(e: Entry, events: list[Event], today: date, blocked: boo
     if archived:
         named = "The row named no free model."
     elif e.free_part is FreePart.SUM:
-        named = ("The free offer is a budget for model usage across the catalog. "
-                 "See Limits for its conditions and Connect for API details, where available.")
+        named = "The offer provides a budget for eligible model usage. See Limits for the conditions."
     elif e.free_part is FreePart.UNNAMED:
         named = ("The vendor does not identify which models the free offer includes. "
                  "See Limits for the published conditions.")

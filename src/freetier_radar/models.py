@@ -148,9 +148,8 @@ class FreePart(str, Enum):
     # them — or caps it counts the same on every model it serves, which limit a
     # free tier rather than spend a sum. The column names them.
     MODELS = "models"
-    # An amount the account spends across the catalog: a signup credit, a grant
-    # of tokens every model draws on, an allowance at each model's own price. No
-    # model is free by itself, so the column names none.
+    # A budget spent on eligible models. A signup grant can restrict the
+    # account to a single model that still charges for every call.
     SUM = "sum"
     # The vendor does not say which models the free part reaches — Copilot Free's
     # "auto model selection only". A family would be a claim it never makes.

@@ -3,7 +3,7 @@ layout: default
 title: 'Gonka Broker free tier: limits, free models, verified 2026-12-28'
 description: Monthly inference credit on the Gonka network. Activate the grant by verifying a mobile number by SMS. Free funds are spent first and expire at renewal. Free-only accounts have a lower request rate shown in the dashboard. The catalog charges its per-model rates against the allowance.
 permalink: /providers/gonka-broker/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Gonka Broker
 ---
 
@@ -19,7 +19,7 @@ Monthly inference credit on the Gonka network
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

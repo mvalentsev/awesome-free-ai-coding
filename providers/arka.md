@@ -3,7 +3,7 @@ layout: default
 title: 'Arka API free tier: limits, free models, verified 2026-12-28'
 description: One-time token grant for the BuildItOmi API and playground. No top-up required. Input and output share the grant. “The balance and the free tokens do not expire while your account is open.” A request that exceeds the remaining grant can spend your prepaid balance. If funds are insufficient, the…
 permalink: /providers/arka/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Arka API
 ---
 
@@ -19,7 +19,7 @@ One-time token grant for the BuildItOmi API and playground. No top-up required.
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

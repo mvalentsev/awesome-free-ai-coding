@@ -3,7 +3,7 @@ layout: default
 title: '1min.AI free tier: limits, free models, verified 2026-12-28'
 description: Multi-provider AI platform with a no-card Free plan, credits obtainable without purchase, and an OpenAI-compatible API that spends the same credit balance. Free credits never expire and can be obtained through daily visits and other published activities; their amount is not published. API use…
 permalink: /providers/onemin-ai/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: 1min.AI
 ---
 
@@ -19,7 +19,7 @@ Multi-provider AI platform with a no-card Free plan, credits obtainable without 
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

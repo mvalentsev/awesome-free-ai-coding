@@ -3,7 +3,7 @@ layout: default
 title: 'Dahl Inference free tier: limits, free models, verified 2026-12-28'
 description: An OpenAI-compatible gateway to open models served by the Gonka decentralized GPU network — GLM-5.3-Flash, DeepSeek V4 Flash and MiniMax M2.7 — whose sign-up asks for a username and nothing else and puts 100 million tokens in the account. Signup tokens enter the account pool; a new key starts…
 permalink: /providers/dahl-inference/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Dahl Inference
 ---
 
@@ -19,7 +19,7 @@ An OpenAI-compatible gateway to open models served by the Gonka decentralized GP
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

@@ -3,7 +3,7 @@ layout: default
 title: 'UncensoredLabs free tier: limits, free models, verified 2026-12-28'
 description: One-time signup credit for an OpenAI-compatible coding API. Eligible new accounts can sign up with an anonymous account key. Repeat trial claims may require email verification. Requests spend the credit at published model prices. The configured inference provider receives prompts and generates…
 permalink: /providers/uncensoredlabs/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: UncensoredLabs
 ---
 
@@ -19,7 +19,7 @@ One-time signup credit for an OpenAI-compatible coding API
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

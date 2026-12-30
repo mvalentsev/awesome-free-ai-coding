@@ -258,7 +258,8 @@ def test_a_provider_page_says_why_its_row_names_no_model():
     from freetier_radar.render import build_provider_page
 
     credit = build_provider_page(make(id="credit", free_part="sum"), [], TODAY)
-    assert "budget for model usage across the catalog" in credit
+    assert "budget for eligible model usage" in credit
+    assert "across the catalog" not in credit
     assert "names no free model" not in credit
     auto = build_provider_page(make(id="auto", free_part="unnamed"), [], TODAY)
     assert "The vendor does not identify which models" in auto

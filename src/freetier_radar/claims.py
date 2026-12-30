@@ -464,6 +464,14 @@ def _named_catalog_policy(root: Path) -> tuple[str, ...]:
                                   for row, available, expected in cases) else ()
 
 
+def _credit_interval(root: Path) -> tuple[str, ...]:
+    example = "N credits / M hours"
+    row = UsageQuota(source="https://example.org/free", unit="credits", period="hour",
+                     scope="account", amount_from_quote=True, window_from_quote=True,
+                     quote=example.replace("N", "300").replace("M", "4"))
+    return (example,) if (row.amount, row.window) == (300, 4) else ()
+
+
 def _catalog_requirement_fields(root: Path) -> tuple[str, ...]:
     from .prober import _catalog_availability
     probe = Probe(type='page-keywords', endpoint='https://example.org/offers',
@@ -922,6 +930,8 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           r'[^.]+\. For “N tokens in any M hours”, also set\s+`(rolling): true`',
           lambda root: tuple(k for k in UsageQuota.model_fields if k.endswith('_from_quote') or k == 'rolling'),
           "quotas.UsageQuota.quoted_interval and registry round trips in tests/test_quotas.py"),
+    Claim("CONTRIBUTING.md", r'and “([^”]+)”\. For “N tokens in any M hours”',
+          _credit_interval, "quotas.UsageQuota.quoted_interval for credit windows", generated=True),
     Claim("CONTRIBUTING.md", r'`(until_date_quote)` supplies `(until)`\s+and is rechecked on its source',
           lambda root: ('until_date_quote', 'until')
           if {'until_date_quote', 'until'} <= FreeAccess.model_fields.keys() else (),

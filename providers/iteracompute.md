@@ -3,7 +3,7 @@ layout: default
 title: 'IteraCompute free tier: limits, free models, verified 2026-12-28'
 description: An OpenAI-compatible Auto router with a retained monthly token allowance for eligible existing accounts. Eligibility depends on the positive balance of top-ups completed before the promotion ended, after refunds. Later top-ups cannot unlock or increase that allowance. The billing dashboard…
 permalink: /providers/iteracompute/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: IteraCompute
 ---
 
@@ -19,7 +19,7 @@ An OpenAI-compatible Auto router with a retained monthly token allowance for eli
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

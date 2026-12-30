@@ -3,7 +3,7 @@ layout: default
 title: 'AetherComputee free tier: limits, free models, verified 2026-12-28'
 description: OpenAI-compatible gateway with a recurring Free token pool for the models included in its base plan. Sign in, create a key and claim the daily allocation in the console. Calls draw from the shared pool, subject to its monthly cap. The catalog publishes separate metered rates. The terms say request…
 permalink: /providers/aethercomputee/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: AetherComputee
 ---
 
@@ -19,7 +19,7 @@ OpenAI-compatible gateway with a recurring Free token pool for the models includ
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

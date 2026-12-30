@@ -3,7 +3,7 @@ layout: default
 title: 'Bytez free tier: limits, free models, verified 2026-12-28'
 description: Serverless API over open models, whose Free plan grants $1 of credit every four weeks for open models of up to 7B parameters, one request at a time, with no billing. Credits expire four weeks after grant. The free balance supports open models up to 7B parameters. Closed-model docs conflict between…
 permalink: /providers/bytez/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Bytez
 ---
 
@@ -19,7 +19,7 @@ Serverless API over open models, whose Free plan grants $1 of credit every four 
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

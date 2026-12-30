@@ -3,7 +3,7 @@ layout: default
 title: 'Fireworks AI free tier: limits, free models, verified 2026-12-28'
 description: Serverless inference on open-weight models with a $1 trial credit documented in the billing FAQ; current pricing no longer advertises a signup grant. The billing FAQ describes a credit and account suspension after exhaustion without a payment method. Current pricing instead emphasizes prepaid…
 permalink: /providers/fireworks-ai/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Fireworks AI
 ---
 
@@ -19,7 +19,7 @@ Serverless inference on open-weight models with a $1 trial credit documented in 
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

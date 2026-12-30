@@ -3,7 +3,7 @@ layout: default
 title: 'Standard Compute free tier: limits, free models, verified 2026-12-28'
 description: One-time trial for eligible accounts on a model gateway supporting OpenAI Chat Completions and Anthropic Messages. A finite platform-compute trial, not a recurring budget or fixed token count. No card is required, but eligibility and availability are discretionary; contact support if activation…
 permalink: /providers/standardcompute/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Standard Compute
 ---
 
@@ -19,7 +19,7 @@ One-time trial for eligible accounts on a model gateway supporting OpenAI Chat C
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

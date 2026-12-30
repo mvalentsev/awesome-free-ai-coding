@@ -3,7 +3,7 @@ layout: default
 title: 'MIAPI free tier: limits, free models, verified 2026-12-28'
 description: A monthly free API allowance for web-grounded answers with citations. The Free plan covers all endpoints. Query packs are a separate paid mode and do not expire. Questions are limited to 2,000 characters and output budgets to 50–2,000 tokens; no token-based context limit is published. The public…
 permalink: /providers/miapi/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: MIAPI
 ---
 
@@ -19,7 +19,7 @@ A monthly free API allowance for web-grounded answers with citations
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

@@ -3,7 +3,7 @@ layout: default
 title: 'Mistral Vibe and Studio free tier: limits, free models, verified 2026-12-28'
 description: Free monthly usage for Vibe for Code in your terminal. Pricing lists access to the Studio web console. Mistral's guides differ on whether the plan includes usage in Studio. The usage guide says calls with a Free-mode API key return HTTP 402 unless billing is enabled or the organization has a plan…
 permalink: /providers/mistral-free/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Mistral Vibe and Studio
 ---
 
@@ -19,7 +19,7 @@ Free monthly usage for Vibe for Code in your terminal.
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

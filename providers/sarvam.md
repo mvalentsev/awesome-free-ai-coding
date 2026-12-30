@@ -3,7 +3,7 @@ layout: default
 title: 'Sarvam AI free tier: limits, free models, verified 2026-12-28'
 description: India's Sarvam AI grants verified users ₹100 in credits that never expire, spendable across its APIs, including Sarvam-105B chat through an OpenAI-compatible endpoint. Signup credit requires a verified user, applies across APIs and never expires; its value is in INR, with no guaranteed token…
 permalink: /providers/sarvam/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Sarvam AI
 ---
 
@@ -19,7 +19,7 @@ India's Sarvam AI grants verified users ₹100 in credits that never expire, spe
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

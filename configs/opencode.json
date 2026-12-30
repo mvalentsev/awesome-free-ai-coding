@@ -1891,6 +1891,9 @@
       "models": {
         "sensenova-6.8-flash-lite": {
           "name": "sensenova-6.8-flash-lite"
+        },
+        "sensenova-6.9-flash": {
+          "name": "sensenova-6.9-flash"
         }
       }
     },

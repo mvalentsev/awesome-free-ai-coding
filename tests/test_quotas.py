@@ -1206,6 +1206,8 @@ def test_amount_and_interval_follow_one_edit_in_either_order():
          '2M tokens in any 6 hours', '2,000,000 tokens/rolling 6 hours'),
         ('AI Free 3 AI Credits per 30-days', 'credits', 'day',
          'AI Free 4 AI Credits per 14-days', '4 credits/14 days'),
+        ('The Free beta shows 60,000 credits / 5 hours.', 'credits', 'hour',
+         'The Free beta shows 75,000 credits / 6 hours.', '75,000 credits/6 hours'),
     ]:
         row = Entry.model_validate({**BASE, 'quotas': [{
             'source': QUOTA['source'], 'scope': 'account', 'unit': unit, 'period': period,

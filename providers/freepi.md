@@ -3,7 +3,7 @@ layout: default
 title: 'Freepi free tier: limits, free models, verified 2026-12-28'
 description: Terminal coding agent with an ad-funded daily allowance and a personal inference API. Sign in with GitHub, Google or email. Use `/usage` for credits and refill time. During the promotion, eligible signed-in CLI and Desktop users can use DeepSeek V4.1 Flash without spending their daily allowance…
 permalink: /providers/freepi/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Freepi
 ---
 
@@ -19,7 +19,7 @@ Terminal coding agent with an ad-funded daily allowance and a personal inference
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

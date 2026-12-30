@@ -3,7 +3,7 @@ layout: default
 title: 'abliteration.ai free tier: limits, free models, verified 2026-12-28'
 description: OpenAI- and Anthropic-compatible API for uncensored reasoning models, with possible promotional credit for eligible new accounts. A free account can explore the console without a card. The vendor gives no public eligibility criteria for promotional credit. API usage outside the credit requires a…
 permalink: /providers/abliteration-ai/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: abliteration.ai
 ---
 
@@ -19,7 +19,7 @@ OpenAI- and Anthropic-compatible API for uncensored reasoning models, with possi
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

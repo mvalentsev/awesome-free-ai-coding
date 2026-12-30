@@ -3,7 +3,7 @@ layout: default
 title: 'Inferbase free tier: limits, free models, verified 2026-12-28'
 description: Managed chat, embeddings and reranking on a card-free trial for new organizations. The daily managed allowance covers chat, embeddings and rerank on models priced up to $2 per million output tokens. Managed inference is free for a new organization’s first 10 days. A purchase of $10 or more in…
 permalink: /providers/inferbase/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Inferbase
 ---
 
@@ -19,7 +19,7 @@ Managed chat, embeddings and reranking on a card-free trial for new organization
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

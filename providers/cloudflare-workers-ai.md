@@ -3,7 +3,7 @@ layout: default
 title: 'Cloudflare Workers AI free tier: limits, free models, verified 2026-12-28'
 description: Serverless model inference on Cloudflare, with an OpenAI-compatible API and a daily free allowance. Past the free allowance "further operations will fail with an error". Some models require a paid billing method through the Workers Paid plan or prepaid AI Gateway credits even if neurons remain…
 permalink: /providers/cloudflare-workers-ai/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Cloudflare Workers AI
 ---
 
@@ -19,7 +19,7 @@ Serverless model inference on Cloudflare, with an OpenAI-compatible API and a da
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

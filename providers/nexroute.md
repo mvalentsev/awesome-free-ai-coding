@@ -3,7 +3,7 @@ layout: default
 title: 'NexRoute free tier: limits, free models, verified 2026-12-28'
 description: One-time API credit for linking Telegram after email registration. Registration alone adds no credit. Check your dashboard balance before sending a request. The service limits signups from the same IP address. Calls spend the balance at each model’s listed rate. The gateway records usage metadata…
 permalink: /providers/nexroute/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: NexRoute
 ---
 
@@ -19,7 +19,7 @@ One-time API credit for linking Telegram after email registration.
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

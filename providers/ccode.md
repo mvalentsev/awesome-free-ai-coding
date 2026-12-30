@@ -3,7 +3,7 @@ layout: default
 title: 'CCode free tier: limits, free models, verified 2026-12-28'
 description: Terminal coding agent with hosted model credits that renew on the Free plan. Link a GitHub account to activate Free. Credits are shared across eligible models at their token prices. The Free allowance works in CCode. The API reference says "Other tools need a paid plan."
 permalink: /providers/ccode/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: CCode
 ---
 
@@ -19,7 +19,7 @@ Terminal coding agent with hosted model credits that renew on the Free plan.
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

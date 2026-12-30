@@ -3,7 +3,7 @@ layout: default
 title: 'Aion Labs free tier: limits, free models, verified 2026-12-28'
 description: OpenAI-compatible text generation with a daily token allowance shared across the API and browser chat. New accounts activate Free by verifying a card without a charge. One card can activate one account. Aion says “Accounts created before verification became mandatory keep working without a card”…
 permalink: /providers/aion-labs/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Aion Labs
 ---
 
@@ -19,7 +19,7 @@ OpenAI-compatible text generation with a daily token allowance shared across the
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

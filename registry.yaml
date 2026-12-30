@@ -4015,23 +4015,30 @@ entries:
   category: api-free-tier
   url: https://www.sensenova.cn
   source_urls:
-  - &sensenova-source-1 https://www.sensenova.cn/token-plan
-  - https://www.sensenova.cn/en/token-plan
+  - https://www.sensenova.cn/token-plan
+  - &sensenova-source-2 https://www.sensenova.cn/en/token-plan
   - &sensenova-source-3 https://raw.githubusercontent.com/OpenSenseNova/SenseNova6.8/main/API.md
+  - https://platform.sensenova.cn/en/docs
   card_required: false
-  offering: SenseTime's SenseNova API, with a $0 Free plan during public beta; registration
-    and identity verification required
-  limits: The public beta plan names SenseNova 6.8 Flash and SenseNova U1.6 Lite.
-    The separate API guide documents the Flash Lite preview with a free token plan.
-    Registration and identity verification are required. The plan does not publish
-    a numerical allowance or reset time.
+  offering: SenseNova chat API during public beta. Registration and identity verification
+    required.
+  limits: The Free plan card lists SenseNova 6.9 Flash. Its FAQ still names Flash
+    Lite. The API guide lists two rolling allowances during the public beta. General
+    points cover unlocked models, up to 120,000 in five hours and 1,200,000 a week.
+    Flash Lite draws first from its own pool, with the five-hour limit above and a
+    weekly limit of 600,000 points. It then uses general points. Check both balances
+    and model access in the console.
   quotas:
-  - unit: usage
+  - amount_from_quote: true
+    unit: credits
+    period: hour
+    window_from_quote: true
     scope: account
-    label: Public beta
-    source: *sensenova-source-1
-    quote: 公测期完全免费开放，付费档位即将上线
-    reviewed_on: '2026-12-24'
+    state: disputed
+    label: Free plan FAQ
+    source: *sensenova-source-2
+    quote: The Free beta shows 60,000 credits / 5 hours.
+    reviewed_on: '2026-12-30'
   free_part: models
   models:
   - family: sensenova-6.8-flash-lite
@@ -4042,8 +4049,9 @@ entries:
     openai_compatible: true
     model_ids:
     - &sensenova-model-1 sensenova-6.8-flash-lite
-    note: The API guide uses this exact Flash Lite preview ID. It does not give callable
-      IDs for the two models named on the current plan card.
+    - sensenova-6.9-flash
+    note: Copy the model ID from the console. The U1.6 Lite option on the Free plan
+      is for images.
   border:
     served: [CN]
     'on': '2026-09-26'

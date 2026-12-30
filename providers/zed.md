@@ -3,7 +3,7 @@ layout: default
 title: 'Zed free tier: limits, free models, verified 2026-12-28'
 description: A cardless Pro trial for the Zed coding agent. Existing Student plans continue, and new student applications are paused. The Pro trial uses GPT-6 Luna and ends when its shared Zed and Delta balance or trial period runs out. It converts to Free with your own API keys or external agents. The…
 permalink: /providers/zed/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Zed
 ---
 
@@ -19,7 +19,7 @@ A cardless Pro trial for the Zed coding agent. Existing Student plans continue, 
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

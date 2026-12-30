@@ -19,7 +19,7 @@ An OpenAI-compatible gateway with limited starting credit for accounts created t
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

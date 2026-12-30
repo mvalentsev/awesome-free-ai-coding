@@ -3,7 +3,7 @@ layout: default
 title: 'Wallaby free tier: limits, free models, verified 2026-12-24'
 description: OpenAI-compatible Kimi API with no-card trial credit after email verification. One trial per person or organisation. A human check may apply. The credit does not expire. Requests stop when the balance runs out. Trial access may be limited to selected models. Wallaby says it does not log or train…
 permalink: /providers/wallaby/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: Wallaby
 ---
 
@@ -19,7 +19,7 @@ OpenAI-compatible Kimi API with no-card trial credit after email verification.
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

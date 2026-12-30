@@ -3,7 +3,7 @@ layout: default
 title: 'HPC-AI Model APIs free tier: limits, free models, verified 2026-12-28'
 description: OpenAI-compatible inference with $2 of signup credit, or $4 in total with the vendor invite code, before any deposit. The invite-code grant is the total signup balance, not an extra amount added to the standard grant; supplies are limited. Credit spends at model list prices. L0 applies before the…
 permalink: /providers/hpc-ai/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: HPC-AI Model APIs
 ---
 
@@ -19,7 +19,7 @@ OpenAI-compatible inference with $2 of signup credit, or $4 in total with the ve
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 

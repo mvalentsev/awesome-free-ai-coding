@@ -362,12 +362,13 @@ class UsageQuota(BaseModel):
         pattern = {
             'requests': r'(?P<value>\w+ requests?) every (?P<period>\w+ \w+)',
             'USD': rf'(?P<period>every [1-9]\d* [a-z]+) (?P<value>[$]{_COUNT}(?:\.\d+)?)',
-            'credits': rf'(?:[a-z ]+ )?(?P<value>{_COUNT} (?:AI )?credits?) (?P<period>per [1-9]\d*[ -][a-z]+)',
+            'credits': (rf'(?:[a-z ]+ )?(?P<value>{_COUNT} (?:AI )?credits?) '
+                        r'(?P<period>(?:per |/ )[1-9]\d*[ -][a-z]+)\.?'),
             'tokens': (rf'(?P<value>{_COUNT}[KM]? tokens) in any (?P<period>[1-9]\d* [a-z]+)'
                        if self.rolling else None),
         }.get(self.unit)
         if pattern and (parts := re.fullmatch(pattern, self.quote, re.I)):
-            return parts['value'], parts['period']
+            return parts['value'], parts['period'].removeprefix('/ ')
         return None
 
     def quoted_rate(self) -> str | None:

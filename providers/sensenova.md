@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'SenseNova (SenseTime 商汤) free tier: limits, free models, verified 2026-12-28'
-description: 'SenseTime''s SenseNova API, with a $0 Free plan during public beta; registration and identity verification required. Free models: sensenova-6.8-flash-lite. The public beta plan names SenseNova 6.8 Flash and SenseNova U1.6 Lite. The separate API guide documents the Flash Lite preview with a free…'
+description: 'SenseNova chat API during public beta. Registration and identity verification required. Free models: sensenova-6.8-flash-lite. The Free plan card lists SenseNova 6.9 Flash. Its FAQ still names Flash Lite. The API guide lists two rolling allowances during the public beta. General points cover…'
 permalink: /providers/sensenova/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: SenseNova (SenseTime 商汤)
 ---
 
@@ -15,7 +15,7 @@ crumb: SenseNova (SenseTime 商汤)
 
 ## What you get
 
-SenseTime's SenseNova API, with a $0 Free plan during public beta; registration and identity verification required
+SenseNova chat API during public beta. Registration and identity verification required.
 
 ## Free models
 
@@ -23,9 +23,9 @@ SenseTime's SenseNova API, with a $0 Free plan during public beta; registration 
 
 ## Limits, in the vendor's words
 
-Public beta: Usage allowance: amount not published (period not published) per account
+Free plan FAQ: 60,000 credits/5 hours per account (published sources disagree)
 
-The public beta plan names SenseNova 6.8 Flash and SenseNova U1.6 Lite. The separate API guide documents the Flash Lite preview with a free token plan. Registration and identity verification are required. The plan does not publish a numerical allowance or reset time.
+The Free plan card lists SenseNova 6.9 Flash. Its FAQ still names Flash Lite. The API guide lists two rolling allowances during the public beta. General points cover unlocked models, up to 120,000 in five hours and 1,200,000 a week. Flash Lite draws first from its own pool, with the five-hour limit above and a weekly limit of 600,000 points. It then uses general points. Check both balances and model access in the console.
 
 ## Where it is offered
 
@@ -35,8 +35,8 @@ Offered only in mainland China ([source](https://platform.sensenova.cn/login), r
 
 - Base URL: `https://token.sensenova.cn/v1`
 - Key: `SENSENOVA_API_KEY` — get one at <https://platform.sensenova.cn>
-- Callable ids: `sensenova-6.8-flash-lite`
-- Note: The API guide uses this exact Flash Lite preview ID. It does not give callable IDs for the two models named on the current plan card.
+- Callable ids: `sensenova-6.8-flash-lite`, `sensenova-6.9-flash`
+- Note: Copy the model ID from the console. The U1.6 Lite option on the Free plan is for images.
 
 Try it from your terminal with your key in `SENSENOVA_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
@@ -53,6 +53,7 @@ curl -s https://token.sensenova.cn/v1/chat/completions \
 - Source: <https://www.sensenova.cn/token-plan>
 - Source: <https://www.sensenova.cn/en/token-plan>
 - Source: <https://raw.githubusercontent.com/OpenSenseNova/SenseNova6.8/main/API.md>
+- Source: <https://platform.sensenova.cn/en/docs>
 
 ## History
 

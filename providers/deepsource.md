@@ -3,7 +3,7 @@ layout: default
 title: 'DeepSource free tier: limits, free models, verified 2026-12-28'
 description: AI code review and suggested fixes on existing repositories, with a no-card introductory trial and bundled AI Review credits. The trial lasts 14 days and includes up to $50 in AI Review credits; the actual grant is not guaranteed to equal that ceiling. Repository installation and permissions are…
 permalink: /providers/deepsource/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 crumb: DeepSource
 ---
 
@@ -19,7 +19,7 @@ AI code review and suggested fixes on existing repositories, with a no-card intr
 
 ## Free models
 
-The free offer is a budget for model usage across the catalog. See Limits for its conditions and Connect for API details, where available.
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 
