@@ -23210,6 +23210,7 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
+          "nvidia/nemotron-3.5-super-vl-120b-a12b",
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
           "nvidia/nemotron-3.5-lightning-30b-a3b",
           "poolside/laguna-xs-2.1",
@@ -23250,6 +23251,7 @@
         "name": "InferAll",
         "models": [],
         "ids": [
+          "nvidia/nemotron-3.5-super-vl-120b-a12b",
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
           "nvidia/nemotron-3.5-lightning-30b-a3b",
           "poolside/laguna-xs-2.1",

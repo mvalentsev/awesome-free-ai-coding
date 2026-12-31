@@ -746,6 +746,9 @@
         "apiKey": "{env:INFERALL_API_KEY}"
       },
       "models": {
+        "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+          "name": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+        },
         "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning": {
           "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
         },
