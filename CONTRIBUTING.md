@@ -826,6 +826,8 @@ When both output parameters share a range, quote the full rule once and
 omit the separate budget for that ID.
 For `max_tokens and max_completion_tokens accept L to H and must agree when both are sent. The default is D when neither is sent.`
 the keyless check requests the minimum L and OpenCode uses the default D.
+For this rule, the client check applies the minimum on every request and
+requires equal values when both fields are sent.
 The catalog must still name at least one of the two parameters for that model.
 
 If the catalog omits its parameter list, an explicit `alias_quote` on the

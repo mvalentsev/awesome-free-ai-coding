@@ -120,6 +120,9 @@ def test_output_budget_recorder_preserves_requests_and_honors_upstream_waits(sta
     ({"max_completion_tokens": 8001}, '{"model":"alpha"}', {}, False, False),
     ({"max_tokens": 8001}, '{"model":"alpha"}', {}, False, False),
     ({"max_completion_tokens": 8000}, '{"model":"alpha"}', {}, False, True),
+    ({"max_completion_tokens": 7}, '{"model":"alpha"}', {}, False, False),
+    ({"max_tokens": 8, "max_completion_tokens": 9}, '{"model":"alpha"}', {}, False, False),
+    ({"max_tokens": 8, "max_completion_tokens": 8}, '{"model":"alpha"}', {}, False, True),
     ({}, 'data: {"model":"alpha"}\n\ndata: {"model":"beta"}\n\n', {}, False, False),
     ({}, '{"model":"alpha"}', {"X-Original-Model": "alpha", "X-Served-Model": "beta"}, False, False),
     ({}, '{"model":"alpha"}', {"X-Original-Model": "alpha", "X-Fallback-Used": "true",
@@ -145,7 +148,7 @@ def test_tool_read_and_follow_up_must_use_the_selected_route(follow_up, second, 
 
     with _serve(Upstream) as server:
         with record_opencode_output_budget(f"http://127.0.0.1:{server.server_port}/v1",
-                                           "alpha", 8000, router=router) as (base, result):
+                                           "alpha", 8000, router=router, paired_minimum=8) as (base, result):
             with httpx.Client(trust_env=False) as client:
                 for final in (False, True):
                     response = client.post(base + "/chat/completions", json={

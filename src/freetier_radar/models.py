@@ -1437,6 +1437,18 @@ class ModelBinding(BaseModel):
 
 OUTPUT_ALIAS_QUOTE = (f"{OPENCODE_LEGACY_OUTPUT_FIELD} Limit on the number of response tokens. "
                       f"{OPENCODE_OUTPUT_FIELD} is understood the same way.")
+OUTPUT_CAP_RULE = f"A {OPENCODE_LEGACY_OUTPUT_FIELD} above {{}} is answered with 400"
+OUTPUT_RANGE_RULE = (f"{OPENCODE_LEGACY_OUTPUT_FIELD} and {OPENCODE_OUTPUT_FIELD} accept {{}} to {{}} "
+                     "and must agree when both are sent. The default is {} when neither is sent.")
+
+
+def _output_pattern(rule: str) -> re.Pattern[str]:
+    """Capture only the numeric slots in the documented rule, keeping literal numbers intact."""
+    return re.compile(r"([1-9][0-9]*)".join(map(re.escape, rule.split("{}"))))
+
+
+_OUTPUT_CAP = _output_pattern(OUTPUT_CAP_RULE)
+_OUTPUT_RANGE = _output_pattern(OUTPUT_RANGE_RULE)
 
 
 class OutputBudgetSource(BaseModel):
@@ -1459,7 +1471,7 @@ class OutputBudgetSource(BaseModel):
             return limits[1] if (limits := self.paired_limits) else None
         # https://nexroute.run/docs, checked 2026-12-30. The HTTP error code
         # is not an alternative output budget. Both clauses must still hold.
-        cap = re.fullmatch(rf"A {OPENCODE_LEGACY_OUTPUT_FIELD} above ([1-9][0-9]*) is answered with 400", self.quote)
+        cap = _OUTPUT_CAP.fullmatch(self.quote)
         if not cap or self.alias_quote != OUTPUT_ALIAS_QUOTE:
             raise ValueError("output alias needs both the equivalence and rejection threshold")
         return int(cap[1])
@@ -1476,10 +1488,7 @@ class OutputBudgetSource(BaseModel):
         """The request minimum and default when both parameter names share a range."""
         # https://haidra-org.github.io/AI-Horde/how-to/send_chat_completions/
         # checked 2026-12-30. The model catalog lists only the legacy spelling.
-        match = re.fullmatch(
-            rf"{OPENCODE_LEGACY_OUTPUT_FIELD} and {OPENCODE_OUTPUT_FIELD} accept ([1-9][0-9]*) to ([1-9][0-9]*) "
-            r"and must agree when both are sent\. The default is ([1-9][0-9]*) when neither is sent\.",
-            " ".join(self.quote.split()))
+        match = _OUTPUT_RANGE.fullmatch(" ".join(self.quote.split()))
         if not match:
             return None
         minimum, maximum, default = map(int, match.groups())
@@ -1525,6 +1534,13 @@ class ApiInfo(BaseModel):
         default_factory=dict, exclude_if=lambda v: not v)
     opencode_output_sources: dict[str, OutputBudgetSource] = Field(
         default_factory=dict, exclude_if=lambda v: not v)
+
+    def paired_output_minimum(self, mid: str) -> int | None:
+        """Minimum under a quoted rule requiring both output fields to agree."""
+        source = self.opencode_output_sources.get(mid)
+        limits = source.paired_limits if source else None
+        return limits[0] if limits else None
+
     def request_cap(self, mid: str) -> int | None:
         """Only an explicit rejection threshold caps other clients' requests."""
         source = self.opencode_output_sources.get(mid)

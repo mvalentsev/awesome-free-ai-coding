@@ -838,6 +838,7 @@ def _live_client(bundle: Bundle, client: str, binary: str, provider: str, model:
                     raise ValueError('committed OpenCode endpoint differs from the registry')
                 local, trace = stack.enter_context(record_opencode_output_budget(
                     options['baseURL'], model, opencode_output_budget(entry, model),
+                    paired_minimum=entry.api.paired_output_minimum(model),
                     router=model in entry.api.free_routers))
                 bundle.write(prefix + 'committed-opencode.json', config.read_bytes())
                 options['baseURL'] = local

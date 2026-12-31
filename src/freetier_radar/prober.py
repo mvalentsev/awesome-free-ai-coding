@@ -781,9 +781,7 @@ async def _keyless_call(client: httpx.AsyncClient, entry: Entry, model: str, hea
             return patient_with_429 and _asks_to_wait_at_most(resp, pause)
         return resp.status_code < 300 and _carried_status(resp) >= 500
     url = chat_completions_url(entry.api.base_url)
-    source = entry.api.opencode_output_sources.get(model)
-    limits = source.paired_limits if source else None
-    budget = limits[0] if limits else KEYLESS_MAX_TOKENS
+    budget = entry.api.paired_output_minimum(model) or KEYLESS_MAX_TOKENS
     resp, last = await _ask(lambda: client.post(url, json={"model": model, **keyless_probe_body(budget)},
                                                 headers=headers, timeout=TIMEOUT,
                                                 follow_redirects=True),
@@ -2727,7 +2725,7 @@ def _catalog_ids(catalog: httpx.Response, entry: Entry) -> _CatalogIds:
             # An incomplete, malformed or empty parameter list still disagrees.
             if source and source.alias_quote and "supported_parameters" not in rows[mid]:
                 missing.clear()
-            elif len(missing) == 1 and source and source.paired_limits:
+            elif len(missing) == 1 and entry.api.paired_output_minimum(mid) is not None:
                 missing.clear()
             notes.extend(f"api.opencode_output_tokens {mid}: {field} unavailable" for field in missing)
             maximum = _catalog_output_limit(rows[mid])

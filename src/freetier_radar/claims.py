@@ -645,31 +645,28 @@ def _shared_output_cap(root: Path) -> tuple[str, ...]:
 
 
 def _paired_output_limits(root: Path) -> tuple[str, ...]:
-    from .models import _link_evidence
-    rule = (f"{OPENCODE_LEGACY_OUTPUT_FIELD} and {OPENCODE_OUTPUT_FIELD} accept L to H "
-            "and must agree when both are sent. The default is D when neither is sent.")
+    from .models import OUTPUT_RANGE_RULE, _link_evidence
     evidence = {"source": "https://vendor.example/limits",
-                "quote": rule.replace("L", "8").replace("H", "64").replace("D", "32")}
+                "quote": OUTPUT_RANGE_RULE.format(8, 64, 32)}
     name = "opencode_output_sources"
     api = ApiInfo(base_url="https://vendor.example/v1", model_ids=["one", "two"],
                   opencode_output_sources={"one": evidence, "two": dict(evidence)})
     row = {"id": "example", "probe": {}, "source_urls": [], "api": api.model_dump(exclude_none=True)}
     _link_evidence(row)
     sources = row["api"][name]
-    if (api.opencode_output_sources["one"].paired_limits == (8, 32)
+    if (api.paired_output_minimum("one") == 8
             and api.opencode_output_tokens == {"one": 32, "two": 32} and sources["one"] is sources["two"]):
-        return name, rule
+        return name, OUTPUT_RANGE_RULE.format("L", "H", "D")
     return ()
 
 
 def _documented_output_alias(root: Path) -> tuple[str, ...]:
-    from .models import OUTPUT_ALIAS_QUOTE
+    from .models import OUTPUT_ALIAS_QUOTE, OUTPUT_CAP_RULE
 
-    rule = f"A {OPENCODE_LEGACY_OUTPUT_FIELD} above N is answered with 400"
-    evidence = {"source": "https://vendor.example/limits", "quote": rule.replace("N", "64"),
+    evidence = {"source": "https://vendor.example/limits", "quote": OUTPUT_CAP_RULE.format(64),
                 "alias_quote": OUTPUT_ALIAS_QUOTE}
     api = ApiInfo(base_url="https://vendor.example/v1", model_ids=["one"], opencode_output_sources={"one": evidence})
-    return ("alias_quote", rule) if api.opencode_output_tokens == {"one": 64} else ()
+    return ("alias_quote", OUTPUT_CAP_RULE.format("N")) if api.opencode_output_tokens == {"one": 64} else ()
 
 
 def _catalog_names(root: Path) -> tuple[str, ...]:
@@ -1054,8 +1051,10 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           lambda root: tuple(k for k in ("opencode_output_sources",) if k in ApiInfo.model_fields),
           "models.ApiInfo and client_limits.model_limit_changes; documented parameter and changed-source HTTP controls in tests/test_nested_catalog.py"),
     Claim("CONTRIBUTING.md", r"Identical `(opencode_output_sources)` records share a YAML anchor within a lane\.[^#]*?"
-          r"For `([^`]+)`\s+the keyless check requests the minimum L and OpenCode uses the default D\.",
-          _paired_output_limits, "models.OutputBudgetSource.paired_limits and the keyless HTTP controls",
+          r"For `([^`]+)`\s+the keyless check requests the minimum L and OpenCode uses the default D\.\s+"
+          r"For this rule, the client check applies the minimum on every request and\s+"
+          r"requires equal values when both fields are sent\.",
+          _paired_output_limits, "ApiInfo.paired_output_minimum, keyless HTTP and OpenCode recorder controls",
           generated=True),
     Claim("CONTRIBUTING.md", r"If the catalog omits its parameter list, an explicit `(alias_quote)`[^#]*?"
           r"Pair it with `([^`]+)` to set the request\s+budget to N\.",

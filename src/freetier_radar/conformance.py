@@ -156,7 +156,8 @@ def opencode_output_budget(entry: Entry, model: str) -> int | None:
     return None
 
 
-def check_opencode_output_budget(records: list[dict], model: str, tokens: int | None, *, router: bool = False) -> dict:
+def check_opencode_output_budget(records: list[dict], model: str, tokens: int | None, *,
+                                 router: bool = False, paired_minimum: int | None = None) -> dict:
     """Require a tool request and check the route and any explicit budget on every turn."""
     router = router or is_router_id(model)
     failures = []
@@ -179,8 +180,10 @@ def check_opencode_output_budget(records: list[dict], model: str, tokens: int | 
             if not required and key not in request:
                 continue
             value = request.get(key)
-            if type(value) is not int or not 0 < value <= tokens:
+            if type(value) is not int or not (paired_minimum or 1) <= value <= tokens:
                 failures.append(f"request {i}: {key}={value!r}")
+            elif paired_minimum is not None and value != request.get(OPENCODE_OUTPUT_FIELD, value):
+                failures.append(f"request {i}: output token counts disagree")
     return {"passed": checked > 0 and not failures, "checked_requests": checked,
             "tokens": tokens, "router": router, "failures": failures}
 
@@ -200,7 +203,8 @@ def _serve(handler: type[BaseHTTPRequestHandler]) -> Iterator[ThreadingHTTPServe
 
 
 @contextmanager
-def record_opencode_output_budget(base_url: str, model: str, tokens: int | None, *, router: bool = False):
+def record_opencode_output_budget(base_url: str, model: str, tokens: int | None, *,
+                                  router: bool = False, paired_minimum: int | None = None):
     """Inspect the request budget and the actual upstream IDs without recording keys or prompts."""
     records, errors = [], []
     prefix = "/" + os.urandom(16).hex()
@@ -252,8 +256,9 @@ def record_opencode_output_budget(base_url: str, model: str, tokens: int | None,
         with _serve(Recorder) as server:
             yield f"http://127.0.0.1:{server.server_port}{prefix}", result
     finally:
-        result.update(check_opencode_output_budget(records, model, tokens, router=router), records=records,
-                      errors=errors, rate_limited=limited.is_set())
+        result.update(check_opencode_output_budget(records, model, tokens, router=router,
+                                                   paired_minimum=paired_minimum),
+                      records=records, errors=errors, rate_limited=limited.is_set())
         tool_reply = any(r["tools"] and "served_models" in r for r in records)
         result["passed"] = result["passed"] and tool_reply and not errors and not limited.is_set()
 

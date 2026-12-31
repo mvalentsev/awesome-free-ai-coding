@@ -3,7 +3,7 @@ layout: default
 title: 'Freepi free tier: limits, free models, verified 2026-12-28'
 description: Terminal coding agent with an ad-funded daily allowance and a personal inference API. Sign in with GitHub, Google or email. Account age can affect the allowance. Check `/usage` for the balance and refill time. “Unlimited free Particle-1 (limited time)” applies only to signed-in CLI and Desktop…
 permalink: /providers/freepi/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: Freepi
 ---
 
@@ -27,7 +27,7 @@ CLI: Daily credits allowance: amount varies per account (Refill time shown in Ea
 
 CLI and Handoff on daily credits: 4 sessions at once per account
 
-Sign in with GitHub, Google or email. Account age can affect the allowance. Check `/usage` for the balance and refill time. “Unlimited free Particle-1 (limited time)” applies only to signed-in CLI and Desktop users without account restrictions. Separate stream limits apply. Guests, Web, Handoff, Bots and the API are excluded. DeepSeek V4.1 Flash and GLM 5.3 Flash use daily credits. Free prompts and code may be retained, licensed or sold. Purchased credits have a separate data policy.
+Sign in with GitHub, Google or email. Account age can affect the allowance. Check `/usage` for the balance and refill time. “Unlimited free Particle-1 (limited time)” applies only to signed-in CLI and Desktop users without account restrictions. Separate stream limits apply. Guests, Web, Handoff, Bots and the API are excluded. DeepSeek V4.1 Flash and GLM 5.3 Flash use daily credits. Freepi may rebuild your project in a cloud sandbox and save a snapshot for training. There is “no self-service opt-out” and you cannot withdraw consent for data already submitted. Use only code you can share and license. Requests using purchased credits are “excluded from model training and from licensing or sale to third parties for training”. This exception does not cover bonus credits.
 
 ## Where it is offered
 
@@ -35,7 +35,7 @@ The vendor names no country it keeps the offer from ([source](https://freepi.ai/
 
 ## What happens to what you send
 
-What you send may be used to train or improve models. In the vendor's words: “Training and sharing are on by default and are part of the free, ad-supported bargain.” ([source](https://freepi.ai/terms)).
+What you send may be used to train or improve models. In the vendor's words: “We save your traces and use them to train models. We may share or sell that data and derived artifacts to third parties.” ([source](https://freepi.ai/privacy)).
 
 ## Connect
 
@@ -44,7 +44,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://inference.freepi.ai`
 - Codex CLI: [`configs/codex/freepi.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/freepi.config.toml) — copy it to `~/.codex/`, then `codex -p freepi`; set up on the lane by the vendor's own page, <https://freepi.ai/docs/api>: "Current Codex CLI releases use the OpenAI Responses API"
 - Callable ids: `deepseek-v4.1-flash`
-- Note: Freepi is retiring its personal inference API. “Rate limits have been tightened and the service will be retired soon.” No date is given. Each new session requires consent to data use for advertising and training before replies or tool calls. Read the terms before sharing code. The API may pause for a sponsored suggestion.
+- Note: Each new session pauses for consent before replies or tool calls. Freepi may use your code and tool output for ads and training, and may sell the data. A sponsored recommendation can pause the session again until you choose or skip it.
 
 Try it from your terminal with your key in `FREEPI_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
