@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30",
+  "generated": "2026-12-31",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -407,6 +407,10 @@
           "aa_model": "gemma-4-31b"
         },
         {
+          "family": "glm-5.3",
+          "aa_auto": false
+        },
+        {
           "family": "nemotron-3-nano-omni",
           "aa_model": "nemotron-3-nano-omni-30b-a3b"
         },
@@ -520,7 +524,8 @@
           "nemotron-3.5-lightning",
           "nemotron-3-nano-omni",
           "nemotron-3.5-super-vl-120b-a12b",
-          "flint-v1.1"
+          "flint-v1.1",
+          "glm-5.3"
         ],
         "ids": [
           "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -547,7 +552,8 @@
           "nemotron-3.5-lightning": "",
           "nemotron-3-nano-omni": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "flint-v1.1": ""
+          "flint-v1.1": "",
+          "glm-5.3": ""
         },
         "section": {
           "id": "aggregator"
@@ -1797,6 +1803,10 @@
         {
           "family": "nemotron-3.5-lightning",
           "aa_model": "nemotron-3-5-lightning"
+        },
+        {
+          "family": "solar-mini-4.5",
+          "aa_auto": false
         }
       ],
       "api": {
@@ -1910,7 +1920,8 @@
           "nemotron-3.5-lightning",
           "nemotron-3-nano-omni",
           "nemotron-3.5-super-vl-120b-a12b",
-          "flint-v1.1"
+          "flint-v1.1",
+          "solar-mini-4.5"
         ],
         "ids": [
           "openrouter/free",
@@ -1931,7 +1942,8 @@
           "nemotron-3.5-lightning": "",
           "nemotron-3-nano-omni": "",
           "nemotron-3.5-super-vl-120b-a12b": "",
-          "flint-v1.1": ""
+          "flint-v1.1": "",
+          "solar-mini-4.5": ""
         },
         "section": {
           "id": "agent-cli"
@@ -5586,7 +5598,7 @@
       ],
       "card_required": false,
       "offering": "OpenAI-compatible gateway with zero-priced models in the default group alongside metered models",
-      "limits": "Free routes: Usage allowance: amount not published (period not published) per account\n\nUse the exact free IDs. Concurrency depends on account balance. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”",
+      "limits": "Free routes: Usage allowance: amount not published (period not published) per account\n\nUse the exact free IDs. Concurrency depends on account balance. The published limits start above zero. Check access before relying on a key with a zero balance. Upstream providers may apply their own data policies. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”",
       "quotas": [
         {
           "unit": "usage",
@@ -5602,6 +5614,10 @@
       "free_part": "models",
       "models": [
         {
+          "family": "deepseek-v4.1-flash-1214",
+          "aa_auto": false
+        },
+        {
           "family": "nemotron-3-nano-omni",
           "aa_model": "nemotron-3-nano-omni-30b-a3b"
         }
@@ -5614,13 +5630,6 @@
         "model_ids": [
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "deepseek/deepseek-v4.1-flash-1214-free"
-        ],
-        "free_since": [
-          {
-            "id": "deepseek/deepseek-v4.1-flash-1214-free",
-            "on": "2026-12-17",
-            "source": "https://api.tokenrouter.com/api/pricing"
-          }
         ],
         "note": "Create a key at tokenrouter.com and select a listed free ID. Similar names on other domains refer to separate services."
       },
@@ -5667,18 +5676,20 @@
       "search": {
         "name": "TokenRouter",
         "models": [
-          "nemotron-3-nano-omni"
+          "nemotron-3-nano-omni",
+          "deepseek-v4.1-flash-1214"
         ],
         "ids": [
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
           "deepseek/deepseek-v4.1-flash-1214-free"
         ],
         "what": "OpenAI-compatible gateway with zero-priced models in the default group alongside metered models",
-        "limits": "Free routes: Usage allowance: amount not published (period not published) per account\n\nUse the exact free IDs. Concurrency depends on account balance. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”",
+        "limits": "Free routes: Usage allowance: amount not published (period not published) per account\n\nUse the exact free IDs. Concurrency depends on account balance. The published limits start above zero. Check access before relying on a key with a zero balance. Upstream providers may apply their own data policies. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”",
         "why": "",
         "access": "",
         "modelAccess": {
-          "nemotron-3-nano-omni": ""
+          "nemotron-3-nano-omni": "",
+          "deepseek-v4.1-flash-1214": ""
         },
         "section": {
           "id": "aggregator"
@@ -19580,6 +19591,10 @@
       "free_part": "models",
       "models": [
         {
+          "family": "deepseek-v4.1-flash-1214",
+          "aa_auto": false
+        },
+        {
           "family": "glm-5.3-flash",
           "aa_auto": false
         }
@@ -19597,13 +19612,6 @@
           "orca/orcaverify-text1.0-free",
           "tencent/hy3-free",
           "tencent/hy4-preview-free"
-        ],
-        "free_since": [
-          {
-            "id": "deepseek/deepseek-v4.1-flash-1214-free",
-            "on": "2026-12-17",
-            "source": "https://api.orcarouter.ai/v1/models"
-          }
         ],
         "note": "Create an OrcaRouter key and use the exact -free ID for Chat Completions. A rejected request can indicate a rate limit, a prompt size limit, capacity or GitHub eligibility."
       },
@@ -19633,7 +19641,8 @@
       "search": {
         "name": "OrcaRouter (free models)",
         "models": [
-          "glm-5.3-flash"
+          "glm-5.3-flash",
+          "deepseek-v4.1-flash-1214"
         ],
         "ids": [
           "z-ai/glm-5.3-flash-free",
@@ -19644,7 +19653,8 @@
         "why": "",
         "access": "",
         "modelAccess": {
-          "glm-5.3-flash": ""
+          "glm-5.3-flash": "",
+          "deepseek-v4.1-flash-1214": ""
         },
         "section": {
           "id": "aggregator"
@@ -26053,8 +26063,10 @@
         "opencode",
         "freebuff",
         "inferaft",
+        "tokenrouter",
         "amd-token-factory",
-        "codebuddy"
+        "codebuddy",
+        "orcarouter"
       ],
       "tier": "notable",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/"
@@ -26505,6 +26517,7 @@
     {
       "family": "glm-5.3",
       "rows": [
+        "openrouter-free",
         "aihubmix",
         "alibaba-model-studio"
       ],
@@ -27027,6 +27040,7 @@
     {
       "family": "solar-mini-4.5",
       "rows": [
+        "kilo-code",
         "freebuff",
         "nous-portal"
       ],

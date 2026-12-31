@@ -3,7 +3,7 @@ layout: default
 title: 'glm-5 free: 2 providers, limits and ids, provider probes 2026-12-28'
 description: glm-5 is served free by Kiro and AIHubMix (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-5/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: glm-5
 ---
 
@@ -71,7 +71,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 - [`glm-5-turbo`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5-turbo/) — free at AIHubMix (free models)
 - [`glm-5.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.1/) — free at AIHubMix (free models) and Alibaba Cloud Model Studio (DashScope, international) (existing quota only)
 - [`glm-5.2`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.2/) — free at AIHubMix (free models), AtomCode and Alibaba Cloud Model Studio (DashScope, international) (existing quota only)
-- [`glm-5.3`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3/) — free at AIHubMix (free models) and Alibaba Cloud Model Studio (DashScope, international) (existing quota only)
+- [`glm-5.3`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3/) — free at OpenRouter (free models), AIHubMix (free models) and Alibaba Cloud Model Studio (DashScope, international) (existing quota only)
 
 ---
 

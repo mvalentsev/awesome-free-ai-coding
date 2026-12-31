@@ -3,7 +3,7 @@ layout: default
 title: 'nemotron-3-nano-omni free: 6 providers, limits and ids, provider probes 2026-12-28'
 description: nemotron-3-nano-omni is served free by OpenRouter (free models), Kilo Code, Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models) and TokenRouter. None asks for a card; Kilo Code answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's…
 permalink: /models/nemotron-3-nano-omni/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: nemotron-3-nano-omni
 ---
 
@@ -126,9 +126,15 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 OpenAI-compatible gateway with zero-priced models in the default group alongside metered models
 
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
 - Limits, in the vendor's words: Free routes: Usage allowance: amount not published (period not published) per account
 
-Use the exact free IDs. Concurrency depends on account balance. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”
+Use the exact free IDs. Concurrency depends on account balance. The published limits start above zero. Check access before relying on a key with a zero balance. Upstream providers may apply their own data policies. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”
+
+</details>
+
 - Base URL: `https://api.tokenrouter.com/v1`
 - Key: `TOKENROUTER_API_KEY` — get one at <https://www.tokenrouter.com/console/token>
 - Callable ids: `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`

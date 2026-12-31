@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'deepseek-v4.1-flash-1214 free: 5 providers, limits and ids, provider probes 2026-12-28 or later'
-description: deepseek-v4.1-flash-1214 is served free by opencode, Freebuff, Inferaft, AMD Radeon Cloud Token Factory and WorkBuddy (Tencent). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'deepseek-v4.1-flash-1214 free: 7 providers, limits and ids, provider probes 2026-12-28 or later'
+description: deepseek-v4.1-flash-1214 is served free by opencode, Freebuff, Inferaft, TokenRouter, AMD Radeon Cloud Token Factory, WorkBuddy (Tencent) and OrcaRouter (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4.1-flash-1214/
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-31
 crumb: deepseek-v4.1-flash-1214
 ---
 
@@ -11,7 +11,7 @@ crumb: deepseek-v4.1-flash-1214
 
 # Where deepseek-v4.1-flash-1214 is free
 
-**5 rows on the list serve `deepseek-v4.1-flash-1214` free:** opencode, Freebuff, Inferaft, AMD Radeon Cloud Token Factory and WorkBuddy (Tencent). None asks for a card. The providers' last scheduled probes were on 2026-12-28 or later; their offers are rechecked twice a week. It measures **notable**: in the upper half of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/deepseek-v4-1-flash), below its strong bar.
+**7 rows on the list serve `deepseek-v4.1-flash-1214` free:** opencode, Freebuff, Inferaft, TokenRouter, AMD Radeon Cloud Token Factory, WorkBuddy (Tencent) and OrcaRouter (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-28 or later; their offers are rechecked twice a week. It measures **notable**: in the upper half of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/deepseek-v4-1-flash), below its strong bar.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -79,6 +79,25 @@ One account per person. Check eligibility in the console. Input and output count
 - Callable ids: `deepseek-v4.1-flash`
 - `deepseek-v4.1-flash`: free until 2027-01-08 UTC ([conditions](https://inferaft.com/))
 
+### [TokenRouter](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/)
+
+🧭 Aggregators (one key, many providers) · no card · not offered in Russia, Iran, Belarus and 3 more places · last probe 2026-12-28 · listed since 2026-12-31
+
+OpenAI-compatible gateway with zero-priced models in the default group alongside metered models
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: Free routes: Usage allowance: amount not published (period not published) per account
+
+Use the exact free IDs. Concurrency depends on account balance. The published limits start above zero. Check access before relying on a key with a zero balance. Upstream providers may apply their own data policies. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”
+
+</details>
+
+- Base URL: `https://api.tokenrouter.com/v1`
+- Key: `TOKENROUTER_API_KEY` — get one at <https://www.tokenrouter.com/console/token>
+- Callable ids: `deepseek/deepseek-v4.1-flash-1214-free`
+
 ### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
 
 🔌 LLM APIs with free tier · no card · last probe 2026-12-28 · listed since 2026-12-18
@@ -118,6 +137,29 @@ Signup credit: 250 credits once per account. The Credits are added immediately o
 
 Select DeepSeek Flash in the international WorkBuddy desktop app and check its free label before sending. WorkBuddy Code Free includes a subset of models and automatic model selection. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn additional rewards on monthly milestones. Rewards are tied to the calendar month. Users must be at least 18.
 - No API endpoint to paste: this row is a tool you install or sign in to.
+
+### [OrcaRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/orcarouter/)
+
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-12-31
+
+Free model APIs for accounts with established GitHub linkage
+
+- Limits, in the vendor's words: DeepSeek tier: 100 requests/minute; 500 requests/day per workspace ($20 lifetime spend); for `deepseek/deepseek-v4.1-flash-1214-free`
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: 10 requests/minute; 50 requests/day per workspace (before any top-up)
+
+20 requests/minute; 800 requests/day per workspace ($20 lifetime spend)
+
+The workspace owner must link a GitHub account registered for some time, unless lifetime spend exempts the workspace. The lowest tier also has a small unpublished per-request prompt cap. Day buckets reset at 00:00 UTC. Free models never fall back to a paid model; availability and limits can change. Requests are routed to upstream providers under their own policies. Keys share workspace limits. Individual keys can have tighter per-minute limits. The public package lists a separate DeepSeek tier for funded workspaces. The guide does not explain how it interacts with the general limits.
+
+</details>
+
+- Base URL: `https://api.orcarouter.ai/v1`
+- Key: `ORCAROUTER_API_KEY` — get one at <https://www.orcarouter.ai>
+- Callable ids: `deepseek/deepseek-v4.1-flash-1214-free`
 
 ## Related models
 

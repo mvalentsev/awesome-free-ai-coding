@@ -1,10 +1,11 @@
 ---
 layout: default
 title: 'TokenRouter free tier: limits, free models, verified 2026-12-28'
-description: 'OpenAI-compatible gateway with zero-priced models in the default group alongside metered models. Free models: nemotron-3-nano-omni. Use the exact free IDs. Concurrency depends on account balance. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”'
+description: 'OpenAI-compatible gateway with zero-priced models in the default group alongside metered models. Free models: deepseek-v4.1-flash-1214, nemotron-3-nano-omni. Use the exact free IDs. Concurrency depends on account balance. The published limits start above zero. Check access before relying on a key…'
 permalink: /providers/tokenrouter/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-31
 crumb: TokenRouter
+model_sort: true
 ---
 
 {% raw %}
@@ -19,13 +20,13 @@ OpenAI-compatible gateway with zero-priced models in the default group alongside
 
 ## Free models
 
-[`nemotron-3-nano-omni`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-nano-omni/)
+<span data-model-sort-inline><span data-model-family="deepseek-v4.1-flash-1214">[`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/)</span>, <span data-model-family="nemotron-3-nano-omni">[`nemotron-3-nano-omni`](https://mvalentsev.github.io/awesome-free-ai-coding/models/nemotron-3-nano-omni/)</span></span>
 
 ## Limits, in the vendor's words
 
 Free routes: Usage allowance: amount not published (period not published) per account
 
-Use the exact free IDs. Concurrency depends on account balance. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”
+Use the exact free IDs. Concurrency depends on account balance. The published limits start above zero. Check access before relying on a key with a zero balance. Upstream providers may apply their own data policies. “TokenRouter API Keys are not permanent and have a maximum validity period of 30 days.”
 
 ## Where it is offered
 
@@ -35,7 +36,7 @@ Not offered in Russia, Iran, Belarus, Syria, Cuba and North Korea ([source](http
 
 - Base URL: `https://api.tokenrouter.com/v1`
 - Key: `TOKENROUTER_API_KEY` — get one at <https://www.tokenrouter.com/console/token>
-- Callable ids: `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, `deepseek/deepseek-v4.1-flash-1214-free`
+- Callable ids: `deepseek/deepseek-v4.1-flash-1214-free`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`
 - Note: Create a key at tokenrouter.com and select a listed free ID. Similar names on other domains refer to separate services.
 
 Try it from your terminal with your key in `TOKENROUTER_API_KEY` — it goes from your machine to the vendor and nowhere else:
@@ -58,6 +59,7 @@ curl -s https://api.tokenrouter.com/v1/chat/completions \
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2026-12-31` — Free models changed: added deepseek-v4.1-flash-1214
 - `2026-12-21` — Free models changed: dropped deepseek-v4.1-flash-1017
 - `2026-12-18` — Free models changed: added deepseek-v4.1-flash-1017
 - `2026-08-14` — Free models changed: dropped kimi-k3

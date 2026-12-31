@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'solar-mini-4.5 free: 2 providers, limits and ids, provider probes 2026-12-28'
-description: solar-mini-4.5 is served free by Freebuff and Nous Portal (Hermes Agent). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'solar-mini-4.5 free: 3 providers, limits and ids, provider probes 2026-12-28'
+description: solar-mini-4.5 is served free by Kilo Code, Freebuff and Nous Portal (Hermes Agent). None asks for a card; Kilo Code answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/solar-mini-4.5/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: solar-mini-4.5
 ---
 
@@ -11,11 +11,34 @@ crumb: solar-mini-4.5
 
 # Where solar-mini-4.5 is free
 
-**2 rows on the list serve `solar-mini-4.5` free:** Freebuff and Nous Portal (Hermes Agent). None asks for a card. The providers' last scheduled probes were on 2026-12-28; their offers are rechecked twice a week.
+**3 rows on the list serve `solar-mini-4.5` free:** Kilo Code, Freebuff and Nous Portal (Hermes Agent). None asks for a card; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-28; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## Who serves it free
+
+### [Kilo Code](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/)
+
+🤖 Coding agents & CLIs · no card · not offered in Iran, Syria, Cuba and 1 more place · last probe 2026-12-28 · listed since 2026-12-31
+
+Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: Anonymous: Requests allowance: amount not published (period not published) per IP
+
+Signed in: Requests allowance: amount not published (period not published) per account
+
+Free models share a request allowance. If the gateway returns HTTP 429 with `x-should-retry: false`, wait before retrying. Auto Free chooses from the rotating autoRouting list. Other models use pay-as-you-go credits or a Kilo Pass subscription.
+
+</details>
+
+- Base URL: `https://api.kilo.ai/api/gateway`
+- Key: none — the lane is anonymous
+- Codex CLI: [`configs/codex/kilo-code.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/kilo-code.config.toml) — copy it to `~/.codex/`, then `codex -p kilo-code -m upstage/solar-mini-4-5-free`
+- Callable ids: `upstage/solar-mini-4-5-free`
+- What you send may be used to train or improve models ([the vendor's words](https://api.kilo.ai/api/gateway/models)).
 
 ### [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/)
 

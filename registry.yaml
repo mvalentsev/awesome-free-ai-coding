@@ -76,6 +76,8 @@ entries:
   - family: nemotron-3.5-super-vl-120b-a12b
     aa_model: nemotron-3-5-super-vl
   - family: flint-v1.1
+  - family: glm-5.3
+    aa_auto: false
   api:
     base_url: https://openrouter.ai/api/v1
     key_url: https://openrouter.ai/settings/keys
@@ -776,6 +778,8 @@ entries:
   - family: nemotron-3.5-super-vl-120b-a12b
     aa_model: nemotron-3-5-super-vl
   - family: flint-v1.1
+  - family: solar-mini-4.5
+    aa_auto: false
   api:
     base_url: https://api.kilo.ai/api/gateway
     key_url: https://app.kilo.ai/profile
@@ -2713,8 +2717,10 @@ entries:
   card_required: false
   offering: OpenAI-compatible gateway with zero-priced models in the default group
     alongside metered models
-  limits: Use the exact free IDs. Concurrency depends on account balance. “TokenRouter
-    API Keys are not permanent and have a maximum validity period of 30 days.”
+  limits: Use the exact free IDs. Concurrency depends on account balance. The published
+    limits start above zero. Check access before relying on a key with a zero balance.
+    Upstream providers may apply their own data policies. “TokenRouter API Keys are
+    not permanent and have a maximum validity period of 30 days.”
   quotas:
   - unit: usage
     scope: account
@@ -2726,6 +2732,8 @@ entries:
   models:
   - family: nemotron-3-nano-omni
     aa_model: nemotron-3-nano-omni-30b-a3b
+  - family: deepseek-v4.1-flash-1214
+    aa_auto: false
   api:
     base_url: https://api.tokenrouter.com/v1
     key_url: https://www.tokenrouter.com/console/token
@@ -2734,9 +2742,6 @@ entries:
     model_ids:
     - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
     - deepseek/deepseek-v4.1-flash-1214-free
-    free_since:
-    - id: deepseek/deepseek-v4.1-flash-1214-free
-      'on': '2026-12-17'
     note: Create a key at tokenrouter.com and select a listed free ID. Similar names
       on other domains refer to separate services.
   border:
@@ -11628,6 +11633,8 @@ entries:
   models:
   - family: glm-5.3-flash
     aa_auto: false
+  - family: deepseek-v4.1-flash-1214
+    aa_auto: false
   api:
     base_url: https://api.orcarouter.ai/v1
     key_url: https://www.orcarouter.ai
@@ -11640,9 +11647,6 @@ entries:
     - orca/orcaverify-text1.0-free
     - tencent/hy3-free
     - tencent/hy4-preview-free
-    free_since:
-    - id: deepseek/deepseek-v4.1-flash-1214-free
-      'on': '2026-12-17'
     note: Create an OrcaRouter key and use the exact -free ID for Chat Completions.
       A rejected request can indicate a rate limit, a prompt size limit, capacity
       or GitHub eligibility.

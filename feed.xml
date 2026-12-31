@@ -5,8 +5,36 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-30T20:46:31Z</updated>
+  <updated>2026-12-31T00:00:20Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/kilo-code/20261231T000020Z</id>
+    <title>Free models changed: Kilo Code</title>
+    <link rel="alternate" href="https://kilo.ai"/>
+    <updated>2026-12-31T00:00:20Z</updated>
+    <summary type="text">added solar-mini-4.5 · free models: nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, flint-v1.1, solar-mini-4.5</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/openrouter-free/20261231T000020Z</id>
+    <title>Free models changed: OpenRouter (free models)</title>
+    <link rel="alternate" href="https://openrouter.ai"/>
+    <updated>2026-12-31T00:00:20Z</updated>
+    <summary type="text">added glm-5.3 · free models: nemotron-3-ultra, gemma-4-31b, gemma-4-26b-a4b, nemotron-3.5-lightning, nemotron-3-nano-omni, nemotron-3.5-super-vl-120b-a12b, flint-v1.1, glm-5.3</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/orcarouter/20261231T000020Z</id>
+    <title>Free models changed: OrcaRouter (free models)</title>
+    <link rel="alternate" href="https://www.orcarouter.ai"/>
+    <updated>2026-12-31T00:00:20Z</updated>
+    <summary type="text">added deepseek-v4.1-flash-1214 · free models: glm-5.3-flash, deepseek-v4.1-flash-1214</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/tokenrouter/20261231T000020Z</id>
+    <title>Free models changed: TokenRouter</title>
+    <link rel="alternate" href="https://www.tokenrouter.com"/>
+    <updated>2026-12-31T00:00:20Z</updated>
+    <summary type="text">added deepseek-v4.1-flash-1214 · free models: nemotron-3-nano-omni, deepseek-v4.1-flash-1214</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/aihubmix/20261230T204631Z</id>
     <title>Free models changed: AIHubMix (free models)</title>
@@ -328,33 +356,5 @@
     <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/"/>
     <updated>2026-12-21T07:52:53Z</updated>
     <summary type="text">added claude-haiku-5.5, glm-5.3-flash, glm-5.4, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, grok-4.7, inkling-2-small, kimi-k3.1-pro, minimax-m3.1-flash · free models: gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, claude-haiku-5.5, kimi-k3.1-pro, glm-5.4, glm-5.3-flash, minimax-m3.1-flash, inkling-2-small, grok-4.7</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/merkium/20261220T151808Z</id>
-    <title>Free models changed: Merkium</title>
-    <link rel="alternate" href="https://www.merkium.nl"/>
-    <updated>2026-12-20T15:18:08Z</updated>
-    <summary type="text">dropped ceres-1.0, ceres-1.0-pro, ganymede-1.1, pluto-1.1-flash, pluto-1.1-pro, pluto-1.2-flash, pluto-1.2-pro</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/llmtr/20261219T195859Z</id>
-    <title>Free models changed: LLMTR</title>
-    <link rel="alternate" href="https://llmtr.com"/>
-    <updated>2026-12-19T19:58:59Z</updated>
-    <summary type="text">added intellect-4 · free models: nemotron-3-ultra, qwen3.8-27b, nemotron-3.5-super-vl-120b-a12b, inkling-2-mini, intellect-4</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/vaaya/20261219T144716Z</id>
-    <title>Added: Vaaya</title>
-    <link rel="alternate" href="https://vaaya.ai/free-llm-api"/>
-    <updated>2026-12-19T14:47:16Z</updated>
-    <summary type="text">OpenAI-compatible chat with a shared daily allowance for open models</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/bazaarlink/20261219T025809Z</id>
-    <title>Free models changed: BazaarLink</title>
-    <link rel="alternate" href="https://bazaarlink.ai"/>
-    <updated>2026-12-19T02:58:09Z</updated>
-    <summary type="text">dropped deepseek-v4-flash · free models: nemotron-3.5-lightning, qwen3.7-flash</summary>
   </entry>
 </feed>

@@ -3,7 +3,7 @@ layout: default
 title: 'glm-5.2 free: 3 providers, limits and ids, provider probes 2026-12-28'
 description: glm-5.2 is served free by AIHubMix (free models), AtomCode and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-5.2/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: glm-5.2
 ---
 
@@ -94,7 +94,7 @@ Complete your account information before activation. Model snapshots have separa
 - [`glm-5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5/) — free at Kiro and AIHubMix (free models)
 - [`glm-5-turbo`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5-turbo/) — free at AIHubMix (free models)
 - [`glm-5.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.1/) — free at AIHubMix (free models) and Alibaba Cloud Model Studio (DashScope, international) (existing quota only)
-- [`glm-5.3`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3/) — free at AIHubMix (free models) and Alibaba Cloud Model Studio (DashScope, international) (existing quota only)
+- [`glm-5.3`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.3/) — free at OpenRouter (free models), AIHubMix (free models) and Alibaba Cloud Model Studio (DashScope, international) (existing quota only)
 
 ---
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'glm-5.3 free: 2 providers, limits and ids, provider probes 2026-12-28'
-description: glm-5.3 is served free by AIHubMix (free models) and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'glm-5.3 free: 3 providers, limits and ids, provider probes 2026-12-28'
+description: glm-5.3 is served free by OpenRouter (free models), AIHubMix (free models) and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-5.3/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: glm-5.3
 ---
 
@@ -11,11 +11,35 @@ crumb: glm-5.3
 
 # Where glm-5.3 is free
 
-**2 rows on the list serve `glm-5.3` free:** AIHubMix (free models) and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. The providers' last scheduled probes were on 2026-12-28; their offers are rechecked twice a week.
+**3 rows on the list serve `glm-5.3` free:** OpenRouter (free models), AIHubMix (free models) and Alibaba Cloud Model Studio (DashScope, international). Free usage is subject to the access conditions below. The providers' last scheduled probes were on 2026-12-28; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## Who serves it free
+
+### [OpenRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/)
+
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-12-31
+
+One API key for a rotating set of :free model variants, open-weight and stealth models among them
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: 50 requests/day; 20 requests/minute per account
+
+1,000 requests/day per account (with at least 9 credits purchased all-time)
+
+OpenRouter's FAQ says its free models "have low rate limits" and "are usually not suitable for production use", and its limits page warns that a negative credit balance can produce errors "including for free models" and that a 429 can come from the upstream provider rather than the platform (read 2026-09-27). The docs define the daily counter as "Free-model requests recorded so far in the current UTC day".
+
+</details>
+
+- Base URL: `https://openrouter.ai/api/v1`
+- Key: `OPENROUTER_API_KEY` — get one at <https://openrouter.ai/settings/keys>
+- Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://openrouter.ai/api`
+- Codex CLI: [`configs/codex/openrouter-free.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/openrouter-free.config.toml) — copy it to `~/.codex/`, then `codex -p openrouter-free -m z-ai/glm-5.3:free`; set up on the lane by the vendor's own page, <https://openrouter.ai/docs/cookbook/coding-agents/codex-cli>: "Configure Codex for OpenRouter"
+- Callable ids: `z-ai/glm-5.3:free`
+- What you send may be used to train or improve models unless you turn that off ([the vendor's words](https://openrouter.ai/docs/guides/privacy/provider-logging)).
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
