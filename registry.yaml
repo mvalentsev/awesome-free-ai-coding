@@ -6740,12 +6740,12 @@ entries:
   category: api-free-tier
   url: https://llm7.io
   source_urls:
-  - &llm7-source-1 https://docs.llm7.io/limits.md
+  - https://docs.llm7.io/limits.md
   - https://docs.llm7.io/guides/models.md
   - https://docs.llm7.io/quickstart.md
   - &llm7-source-4 https://github.com/chigwell/llm7.io/blob/main/TERMS.md
   - https://docs.llm7.io/guides/models-api.md
-  - api.base_url/models
+  - https://api.llm7.io/v1/models
   - https://docs.llm7.io/llms.txt
   card_required: false
   offering: OpenAI-compatible API with dashboard tokens; the free allowance is unconfirmed
@@ -6772,14 +6772,11 @@ entries:
     source: *llm7-source-4
   probe:
     type: page-keywords
-    endpoint: *llm7-source-1
+    endpoint: *llm7-source-4
     keywords:
-    - Free token
-    - 100,000 tokens per 24 hours
-    - provided at no charge
+    - Pay-as-you-go usage is charged at the applicable model rates
     free_marker: ''
     require_zero_price: false
-    catalog: api.base_url/models
     machinery_keywords: []
   first_seen: '2026-09-16'
   last_verified: '2026-11-16'
@@ -7107,8 +7104,8 @@ entries:
   category: api-free-tier
   url: https://www.arliai.com
   source_urls:
-  - https://www.arliai.com/pricing
-  - &arli-ai-source-2 https://www.arliai.com/docs/textgen
+  - &arli-ai-source-1 https://www.arliai.com/pricing
+  - https://www.arliai.com/docs/textgen
   - https://www.arliai.com/quick-start
   - https://api.arliai.com/model/all
   card_required: false
@@ -7148,10 +7145,9 @@ entries:
     source: *arli-ai-evidence-5
   probe:
     type: page-keywords
-    endpoint: *arli-ai-source-2
+    endpoint: *arli-ai-source-1
     keywords:
-    - Free accounts are able to use each model for a maximum of 5 requests every 2
-      days
+    - Personal Core $15 /month
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -14397,8 +14393,7 @@ entries:
     unit: requests
     scope: ip
     label: Short requests shared with the website before verification
-    quote: &abliteratedai-quota-1-quote The website and public trial key share three
-      short requests.
+    quote: The website and public trial key share three short requests.
     value_phrase: three short requests
     reviewed_on: '2026-12-28'
   - amount_from_quote: true
@@ -14431,8 +14426,10 @@ entries:
     type: page-keywords
     endpoint: *abliteratedai-source-1
     keywords:
-    - *abliteratedai-quota-1-quote
-    - Personal keys use paid balance.
+    - Try up to 3 short requests without signing up.
+    - After verification in the Playground, the limit is 20 requests per IP per UTC
+      day, while shared credit lasts.
+    - Personal API keys use your paid balance.
     free_marker: ''
     require_zero_price: false
     catalog: api.base_url/models

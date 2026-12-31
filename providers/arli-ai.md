@@ -27,7 +27,7 @@ The earlier offer applied separately to each model. The current text generation 
 
 ## Evidence
 
-- Probe: the page at <https://www.arliai.com/docs/textgen>, anchored on `Free accounts are able to use each model for a maximum of 5 requests every 2 days`
+- Probe: the page at <https://www.arliai.com/pricing>, anchored on `Personal Core $15 /month`
 - Source: <https://www.arliai.com/pricing>
 - Source: <https://www.arliai.com/docs/textgen>
 - Source: <https://www.arliai.com/quick-start>

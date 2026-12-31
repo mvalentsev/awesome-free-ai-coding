@@ -51,7 +51,7 @@ curl -s https://api.abliteratedai.io/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://abliteratedai.io/free-abliterated-model>, anchored on `The website and public trial key share three short requests.`, `Personal keys use paid balance.`; ids checked in <https://api.abliteratedai.io/v1/models>
+- Probe: the page at <https://abliteratedai.io/free-abliterated-model>, anchored on `Try up to 3 short requests without signing up.`, `After verification in the Playground, the limit is 20 requests per IP per UTC day, while shared credit lasts.`, `Personal API keys use your paid balance.`; ids checked in <https://api.abliteratedai.io/v1/models>
 - Source: <https://abliteratedai.io/free-abliterated-model>
 - Source: <https://abliteratedai.io/docs>
 - Source: <https://abliteratedai.io/pricing>

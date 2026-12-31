@@ -27,7 +27,7 @@ The quickstart directs users to obtain a dashboard token. The previous limits pa
 
 ## Evidence
 
-- Probe: the page at <https://docs.llm7.io/limits.md>, anchored on `Free token`, `100,000 tokens per 24 hours`, `provided at no charge`; ids checked in <https://api.llm7.io/v1/models>
+- Probe: the page at <https://github.com/chigwell/llm7.io/blob/main/TERMS.md>, anchored on `Pay-as-you-go usage is charged at the applicable model rates`
 - Source: <https://docs.llm7.io/limits.md>
 - Source: <https://docs.llm7.io/guides/models.md>
 - Source: <https://docs.llm7.io/quickstart.md>

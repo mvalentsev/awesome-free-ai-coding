@@ -12147,15 +12147,12 @@
       },
       "probe": {
         "type": "page-keywords",
-        "endpoint": "https://docs.llm7.io/limits.md",
+        "endpoint": "https://github.com/chigwell/llm7.io/blob/main/TERMS.md",
         "keywords": [
-          "Free token",
-          "100,000 tokens per 24 hours",
-          "provided at no charge"
+          "Pay-as-you-go usage is charged at the applicable model rates"
         ],
         "free_marker": "",
         "require_zero_price": false,
-        "catalog": "https://api.llm7.io/v1/models",
         "machinery_keywords": []
       },
       "first_seen": "2026-09-16",
@@ -12738,9 +12735,9 @@
       },
       "probe": {
         "type": "page-keywords",
-        "endpoint": "https://www.arliai.com/docs/textgen",
+        "endpoint": "https://www.arliai.com/pricing",
         "keywords": [
-          "Free accounts are able to use each model for a maximum of 5 requests every 2 days"
+          "Personal Core $15 /month"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -23981,8 +23978,9 @@
         "type": "page-keywords",
         "endpoint": "https://abliteratedai.io/free-abliterated-model",
         "keywords": [
-          "The website and public trial key share three short requests.",
-          "Personal keys use paid balance."
+          "Try up to 3 short requests without signing up.",
+          "After verification in the Playground, the limit is 20 requests per IP per UTC day, while shared credit lasts.",
+          "Personal API keys use your paid balance."
         ],
         "free_marker": "",
         "require_zero_price": false,
