@@ -3,7 +3,7 @@ layout: default
 title: 'BlockRun (free models) free tier: limits, free models, verified 2026-12-28'
 description: Keyless OpenAI-compatible chat and tools. Both IP limits apply across all free models. HTTP 429 can mean an IP limit or exhausted capacity. Follow `Retry-After`. On a rerouted request, compare `X-Original-Model` with `X-Served-Model` or `X-Fallback-Model`. Paid models use a separate x402 payment…
 permalink: /providers/blockrun/
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-31
 crumb: BlockRun (free models)
 ---
 
@@ -11,7 +11,7 @@ crumb: BlockRun (free models)
 
 # BlockRun (free models) free tier
 
-🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-28 · [blockrun.ai](https://blockrun.ai/free) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-28; the probe since has not found that evidence, and 3 misses in a row archive the row · [blockrun.ai](https://blockrun.ai/free) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

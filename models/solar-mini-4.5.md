@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'solar-mini-4.5 free: 3 providers, limits and ids, provider probes 2026-12-28'
+title: 'solar-mini-4.5 free: 3 providers, limits and ids, provider probes 2026-12-31'
 description: solar-mini-4.5 is served free by Kilo Code, Freebuff and Nous Portal (Hermes Agent). None asks for a card; Kilo Code answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/solar-mini-4.5/
 last_modified_at: 2026-12-31
@@ -11,7 +11,7 @@ crumb: solar-mini-4.5
 
 # Where solar-mini-4.5 is free
 
-**3 rows on the list serve `solar-mini-4.5` free:** Kilo Code, Freebuff and Nous Portal (Hermes Agent). None asks for a card; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-28; their offers are rechecked twice a week.
+**3 rows on the list serve `solar-mini-4.5` free:** Kilo Code, Freebuff and Nous Portal (Hermes Agent). None asks for a card; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-31; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: solar-mini-4.5
 
 ### [Kilo Code](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/)
 
-🤖 Coding agents & CLIs · no card · not offered in Iran, Syria, Cuba and 1 more place · last probe 2026-12-28 · listed since 2026-12-31
+🤖 Coding agents & CLIs · no card · not offered in Iran, Syria, Cuba and 1 more place · last probe 2026-12-31 · listed since 2026-12-31
 
 Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models
 
@@ -42,7 +42,7 @@ Free models share a request allowance. If the gateway returns HTTP 429 with `x-s
 
 ### [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/)
 
-🤖 Coding agents & CLIs · no card · Unmetered offer · last probe 2026-12-28 · listed since 2026-12-18
+🤖 Coding agents & CLIs · no card · Unmetered offer · last probe 2026-12-31 · listed since 2026-12-18
 
 Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.
 
@@ -66,7 +66,7 @@ DeepSeek V4.1 Flash Fast is the default at full access. At limited access the de
 
 ### [Nous Portal (Hermes Agent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nous-portal/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-12-18
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-31 · listed since 2026-12-18
 
 Nous Research's inference portal with a $0 Free plan for :free models, accessible through an OpenAI-compatible API and Hermes Agent
 

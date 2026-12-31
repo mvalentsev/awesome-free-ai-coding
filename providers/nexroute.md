@@ -3,7 +3,7 @@ layout: default
 title: 'NexRoute free tier: limits, free models, verified 2026-12-28'
 description: Daily chat API quota with email signup. Linking Telegram triples both daily limits. All keys share the daily allowance for chat and embeddings. Send one request at a time. Once either limit is reached, further calls automatically spend any available balance at the listed rates. With no balance…
 permalink: /providers/nexroute/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: NexRoute
 ---
 
@@ -11,7 +11,7 @@ crumb: NexRoute
 
 # NexRoute free tier
 
-🔌 LLM APIs with free tier · no card · provisional — added on 2026-12-24, a regular row from the first probe it passes on or after 2027-01-07 · **live** — last verified by a probe on 2026-12-28 · [nexroute.run](https://nexroute.run/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · provisional — added on 2026-12-24, a regular row from the first probe it passes on or after 2027-01-07 · **live** — last verified by a probe on 2026-12-28; the probe since has not found that evidence, and 3 misses in a row archive the row · [nexroute.run](https://nexroute.run/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

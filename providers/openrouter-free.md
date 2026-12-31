@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'OpenRouter (free models) free tier: limits, free models, verified 2026-12-28'
+title: 'OpenRouter (free models) free tier: limits, free models, verified 2026-12-31'
 description: 'One API key for a rotating set of :free model variants, open-weight and stealth models among them. Free models: nemotron-3.5-super-vl-120b-a12b, flint-v1.1, gemma-4-26b-a4b, gemma-4-31b, glm-5.3, nemotron-3-nano-omni and 2 more. OpenRouter''s FAQ says its free models "have low rate limits" and "are…'
 permalink: /providers/openrouter-free/
 last_modified_at: 2026-12-31
@@ -12,7 +12,7 @@ model_sort: true
 
 # OpenRouter (free models) free tier
 
-🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-28 · [openrouter.ai](https://openrouter.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-31 · [openrouter.ai](https://openrouter.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

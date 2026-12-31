@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'hackrouter free tier: limits, free models, verified 2026-12-29'
+title: 'hackrouter free tier: limits, free models, verified 2026-12-31'
 description: One-time signup credit for a prepaid model API. Each request draws from the same balance at the selected model’s rates. One grant per email address. Promotional credit may expire or be withdrawn. Requests stop when the balance runs out. The gateway keeps request metadata and retains uploaded files…
 permalink: /providers/hackrouter/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: hackrouter
 ---
 
@@ -11,7 +11,7 @@ crumb: hackrouter
 
 # hackrouter free tier
 
-🎁 Trials (no card when possible) · no card · not offered in mainland China · provisional — added on 2026-12-29, a regular row from the first probe it passes on or after 2027-01-12 · **live** — last verified by a probe on 2026-12-29 · [hackrouter.ai](https://hackrouter.ai/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · not offered in mainland China · provisional — added on 2026-12-29, a regular row from the first probe it passes on or after 2027-01-12 · **live** — last verified by a probe on 2026-12-31 · [hackrouter.ai](https://hackrouter.ai/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

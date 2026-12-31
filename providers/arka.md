@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Arka API free tier: limits, free models, verified 2026-12-28'
+title: 'Arka API free tier: limits, free models, verified 2026-12-31'
 description: One-time token grant for the BuildItOmi API and playground. No top-up required. Input and output share the grant. “The balance and the free tokens do not expire while your account is open.” A request that exceeds the remaining grant can spend your prepaid balance. If funds are insufficient, the…
 permalink: /providers/arka/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: Arka API
 ---
 
@@ -11,7 +11,7 @@ crumb: Arka API
 
 # Arka API free tier
 
-🎁 Trials (no card when possible) · no card · provisional — added on 2026-12-26, a regular row from the first probe it passes on or after 2027-01-09 · **live** — last verified by a probe on 2026-12-28 · [arka.builditomi.com](https://arka.builditomi.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · provisional — added on 2026-12-26, a regular row from the first probe it passes on or after 2027-01-09 · **live** — last verified by a probe on 2026-12-31 · [arka.builditomi.com](https://arka.builditomi.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

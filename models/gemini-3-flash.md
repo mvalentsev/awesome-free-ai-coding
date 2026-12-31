@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'gemini-3-flash free: 2 providers, limits and ids, provider probes 2026-12-28'
+title: 'gemini-3-flash free: 2 providers, limits and ids, provider probes 2026-12-31'
 description: gemini-3-flash is served free by Google AI Studio (Gemini API) and Gemini Enterprise Agent Platform express mode (formerly Vertex AI). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemini-3-flash/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-31
 crumb: gemini-3-flash
 ---
 
@@ -11,7 +11,7 @@ crumb: gemini-3-flash
 
 # Where gemini-3-flash is free
 
-**2 rows on the list serve `gemini-3-flash` free:** Google AI Studio (Gemini API) and Gemini Enterprise Agent Platform express mode (formerly Vertex AI). None asks for a card. The providers' last scheduled probes were on 2026-12-28; their offers are rechecked twice a week.
+**2 rows on the list serve `gemini-3-flash` free:** Google AI Studio (Gemini API) and Gemini Enterprise Agent Platform express mode (formerly Vertex AI). None asks for a card. The providers' last scheduled probes were on 2026-12-31; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: gemini-3-flash
 
 ### [Google AI Studio (Gemini API)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/google-ai-studio/)
 
-🔌 LLM APIs with free tier · no card · not offered in mainland China, Russia, Hong Kong and 12 more places · last probe 2026-12-28 · listed since 2026-09-25
+🔌 LLM APIs with free tier · no card · not offered in mainland China, Russia, Hong Kong and 12 more places · last probe 2026-12-31 · listed since 2026-09-25
 
 Free tier on the Gemini API, priced model by model rather than as one account quota
 
@@ -39,7 +39,7 @@ Free eligibility is priced per model. The current Flash, Flash-Lite and Gemma ro
 
 ### [Gemini Enterprise Agent Platform express mode (formerly Vertex AI)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vertex-ai-express/)
 
-🎁 Trials (no card when possible) · no card · last probe 2026-12-28 · listed since 2026-09-23
+🎁 Trials (no card when possible) · no card · last probe 2026-12-31 · listed since 2026-09-23
 
 A Google Cloud express mode API key for new users with a Gmail account. Try Gemini within the free quotas for up to 90 days without billing information.
 

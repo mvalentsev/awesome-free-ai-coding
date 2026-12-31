@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'nemotron-3-ultra free: 6 providers, limits and ids, provider probes 2026-12-28'
+title: 'nemotron-3-ultra free: 6 providers, limits and ids, provider probes 2026-12-31'
 description: nemotron-3-ultra is served free by OpenRouter (free models), Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models), LLMTR and CrowLLM (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/nemotron-3-ultra/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: nemotron-3-ultra
 ---
 
@@ -11,7 +11,7 @@ crumb: nemotron-3-ultra
 
 # Where nemotron-3-ultra is free
 
-**6 rows on the list serve `nemotron-3-ultra` free:** OpenRouter (free models), Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models), LLMTR and CrowLLM (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-28; their offers are rechecked twice a week.
+**6 rows on the list serve `nemotron-3-ultra` free:** OpenRouter (free models), Requesty, NVIDIA NIM (build.nvidia.com), AIHubMix (free models), LLMTR and CrowLLM (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-31; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: nemotron-3-ultra
 
 ### [OpenRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-07-19
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-31 · listed since 2026-07-19
 
 One API key for a rotating set of :free model variants, open-weight and stealth models among them
 
@@ -43,7 +43,7 @@ OpenRouter's FAQ says its free models "have low rate limits" and "are usually no
 
 ### [Requesty](https://mvalentsev.github.io/awesome-free-ai-coding/providers/requesty/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-08-11
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-31 · listed since 2026-08-11
 
 OpenAI-compatible router with free models beside a metered catalog, routing, caching and fallbacks
 
@@ -58,7 +58,7 @@ No credit card for the Free plan, which serves free models only. Routing, cachin
 
 ### [NVIDIA NIM (build.nvidia.com)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/)
 
-🔌 LLM APIs with free tier · no card · not offered in Russia, Pakistan, Bangladesh and 11 more places · last probe 2026-12-28 · listed since 2026-09-22
+🔌 LLM APIs with free tier · no card · not offered in Russia, Pakistan, Bangladesh and 11 more places · last probe 2026-12-31 · listed since 2026-09-22
 
 Free endpoints for the models build.nvidia.com marks "Free Endpoint", open-weight models from several labs among them, called with a free NVIDIA Developer Program key at integrate.api.nvidia.com/v1 (OpenAI-compatible)
 
@@ -78,7 +78,7 @@ No card, but an API key requires an NVIDIA Developer Program account and phone v
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-09-24
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-31 · listed since 2026-09-24
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
@@ -99,7 +99,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 ### [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-09-02
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-31 · listed since 2026-09-02
 
 Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up
 
@@ -113,7 +113,7 @@ Some free chat routes are available with zero balance before a top-up. Paid use 
 
 ### [CrowLLM (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-12-25
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-31 · listed since 2026-12-25
 
 Free OpenAI-compatible Chat Completions with an account API key
 

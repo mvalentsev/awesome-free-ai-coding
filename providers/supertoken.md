@@ -3,7 +3,7 @@ layout: default
 title: 'SuperToken free tier: limits, free models, verified 2026-12-28'
 description: Free chat models with a personal API key for Chat Completions and Messages. Sign in with Google or Telegram. The public demo shares a daily quota across users. SuperToken does not specify a quota for personal keys. It records usage counts and says “Request contents are forwarded to the upstream…
 permalink: /providers/supertoken/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-31
 crumb: SuperToken
 ---
 
@@ -11,7 +11,7 @@ crumb: SuperToken
 
 # SuperToken free tier
 
-🧭 Aggregators (one key, many providers) · no card · provisional — added on 2026-12-25, a regular row from the first probe it passes on or after 2027-01-08 · **live** — last verified by a probe on 2026-12-28 · [std.ai.id](https://std.ai.id/en/free/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · provisional — added on 2026-12-25, a regular row from the first probe it passes on or after 2027-01-08 · **live** — last verified by a probe on 2026-12-28; the probe since has not found that evidence, and 3 misses in a row archive the row · [std.ai.id](https://std.ai.id/en/free/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Standard Compute free tier: limits, free models, verified 2026-12-28'
+title: 'Standard Compute free tier: limits, free models, verified 2026-12-31'
 description: One-time trial for eligible accounts on a model gateway supporting OpenAI Chat Completions and Anthropic Messages. A finite platform-compute trial, not a recurring budget or fixed token count. No card is required, but eligibility and availability are discretionary; contact support if activation…
 permalink: /providers/standardcompute/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: Standard Compute
 ---
 
@@ -11,7 +11,7 @@ crumb: Standard Compute
 
 # Standard Compute free tier
 
-🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-28 · [standardcompute.com](https://standardcompute.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-31 · [standardcompute.com](https://standardcompute.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

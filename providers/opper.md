@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Opper free tier: limits, free models, verified 2026-12-28'
+title: 'Opper free tier: limits, free models, verified 2026-12-31'
 description: 'Model gateway with free API access before adding a card. Free models: gemma-4-31b. Google Cloud hosts both Gemma routes in the US and retains content for abuse monitoring. Check the route’s data policy before sending code.'
 permalink: /providers/opper/
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-31
 crumb: Opper
 ---
 
@@ -11,7 +11,7 @@ crumb: Opper
 
 # Opper free tier
 
-🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-28 · [opper.ai](https://opper.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-31 · [opper.ai](https://opper.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

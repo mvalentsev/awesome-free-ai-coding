@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'grok-4.7 free: 1 provider, limits and ids, provider probes 2026-12-28'
+title: 'grok-4.7 free: 1 provider, limits and ids, provider probes 2026-12-31'
 description: grok-4.7 is served free by Grok Build (Free). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/grok-4.7/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-31
 crumb: grok-4.7
 ---
 
@@ -11,7 +11,7 @@ crumb: grok-4.7
 
 # Where grok-4.7 is free
 
-**One row on the list serves `grok-4.7` free:** Grok Build (Free). It asks for no card. The provider's last scheduled probe was on 2026-12-28; its offer is rechecked twice a week.
+**One row on the list serves `grok-4.7` free:** Grok Build (Free). It asks for no card. The provider's last scheduled probe was on 2026-12-31; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: grok-4.7
 
 ### [Grok Build (Free)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cursor-hobby/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-28 · listed since 2026-11-03
+🤖 Coding agents & CLIs · no card · last probe 2026-12-31 · listed since 2026-11-03
 
 A free coding plan for the desktop IDE formerly known as Cursor
 

@@ -3,7 +3,7 @@ layout: default
 title: 'TRAE (TraeCode) free tier: limits, free models, verified 2026-12-28'
 description: 'Free plan of TRAE''s AI IDE, TraeCode: Auto mode only, a one-time Basic usage allowance and limited autocompletion. The Basic grant varies across versions of the pricing page. TRAE does not say which models Auto selects or how the advanced request limit applies in Auto mode.'
 permalink: /providers/trae/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-31
 crumb: TRAE (TraeCode)
 ---
 
@@ -11,7 +11,7 @@ crumb: TRAE (TraeCode)
 
 # TRAE (TraeCode) free tier
 
-🤖 Coding agents & CLIs · no card · not offered in mainland China, Russia, Canada and 11 more places · **live** — last verified by a probe on 2026-12-28 · [trae.ai](https://www.trae.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · not offered in mainland China, Russia, Canada and 11 more places · **live** — last verified by a probe on 2026-12-28; the probe since has not found that evidence, and 3 misses in a row archive the row · [trae.ai](https://www.trae.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

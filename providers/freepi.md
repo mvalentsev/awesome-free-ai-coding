@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'Freepi free tier: limits, free models, verified 2026-12-28'
+title: 'Freepi free tier: limits, free models, verified 2026-12-31'
 description: Terminal coding agent with an ad-funded daily allowance and a personal inference API. Sign in with GitHub, Google or email. Account age can affect the allowance. Check `/usage` for the balance and refill time. “Unlimited free Particle-1 (limited time)” applies only to signed-in CLI and Desktop…
 permalink: /providers/freepi/
 last_modified_at: 2026-12-31
@@ -11,7 +11,7 @@ crumb: Freepi
 
 # Freepi free tier
 
-🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-28 · [freepi.ai](https://freepi.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-31 · [freepi.ai](https://freepi.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

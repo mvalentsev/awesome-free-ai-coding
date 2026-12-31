@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'glm-4.6v-flash free: 3 providers, limits and ids, provider probes 2026-12-28'
+title: 'glm-4.6v-flash free: 3 providers, limits and ids, provider probes 2026-12-31'
 description: glm-4.6v-flash is served free by Z.ai (Zhipu GLM), NovAI and CrowLLM (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/glm-4.6v-flash/
 last_modified_at: 2026-12-31
@@ -11,7 +11,7 @@ crumb: glm-4.6v-flash
 
 # Where glm-4.6v-flash is free
 
-**3 rows on the list serve `glm-4.6v-flash` free:** Z.ai (Zhipu GLM), NovAI and CrowLLM (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-28; their offers are rechecked twice a week.
+**3 rows on the list serve `glm-4.6v-flash` free:** Z.ai (Zhipu GLM), NovAI and CrowLLM (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-31; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: glm-4.6v-flash
 
 ### [Z.ai (Zhipu GLM)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zai-glm/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-28 · listed since 2026-08-14
+🔌 LLM APIs with free tier · no card · last probe 2026-12-31 · listed since 2026-08-14
 
 Free text and vision models on the OpenAI-compatible GLM Flash API
 
@@ -40,7 +40,7 @@ Input and output are free for the listed models. Free cached storage alone does 
 
 ### [NovAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/novai/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-11-05
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-31 · listed since 2026-11-05
 
 Hong Kong OpenAI-compatible gateway with a recurring free allowance on selected text and vision models, separate from its signup credit
 
@@ -63,7 +63,7 @@ The daily cap includes free text and image calls. Video has a separate limit and
 
 ### [CrowLLM (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-12-25
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-31 · listed since 2026-12-25
 
 Free OpenAI-compatible Chat Completions with an account API key
 

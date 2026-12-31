@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'JZS Token free tier: limits, free models, verified 2026-12-28'
+title: 'JZS Token free tier: limits, free models, verified 2026-12-31'
 description: A temporary free model API with a dedicated key and prepaid account. Credits do not expire and there is no monthly subscription. JZS lists no platform fee for buying credits. Check for a card conversion fee at checkout. The gateway forwards API content to upstream providers under their own…
 permalink: /providers/jzstoken/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: JZS Token
 ---
 
@@ -11,7 +11,7 @@ crumb: JZS Token
 
 # JZS Token free tier
 
-🧭 Aggregators (one key, many providers) · no card · requires $1.5 one-time top-up · **live** — last verified by a probe on 2026-12-28 · [jzstoken.com](https://jzstoken.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · requires $1.5 one-time top-up · **live** — last verified by a probe on 2026-12-31 · [jzstoken.com](https://jzstoken.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

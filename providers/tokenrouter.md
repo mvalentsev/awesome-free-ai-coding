@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'TokenRouter free tier: limits, free models, verified 2026-12-28'
+title: 'TokenRouter free tier: limits, free models, verified 2026-12-31'
 description: 'OpenAI-compatible gateway with zero-priced models in the default group alongside metered models. Free models: deepseek-v4.1-flash-1214, nemotron-3-nano-omni. Use the exact free IDs. Concurrency depends on account balance. The published limits start above zero. Check access before relying on a key…'
 permalink: /providers/tokenrouter/
 last_modified_at: 2026-12-31
@@ -12,7 +12,7 @@ model_sort: true
 
 # TokenRouter free tier
 
-🧭 Aggregators (one key, many providers) · no card · not offered in Russia, Iran, Belarus and 3 more places · **live** — last verified by a probe on 2026-12-28 · [tokenrouter.com](https://www.tokenrouter.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · not offered in Russia, Iran, Belarus and 3 more places · **live** — last verified by a probe on 2026-12-31 · [tokenrouter.com](https://www.tokenrouter.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

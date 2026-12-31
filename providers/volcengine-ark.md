@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Volcengine Ark (new-user inference trial) free tier: limits, free models, verified 2026-12-28'
+title: 'Volcengine Ark (new-user inference trial) free tier: limits, free models, verified 2026-12-31'
 description: No-card online inference trial for new accounts. Registration requires SMS at +86. Safe Experience Mode is off by default. Enable it before activating any model. Once you turn it off, you cannot re-enable it and overages are billed. The allowance is shared across subaccounts and the base and…
 permalink: /providers/volcengine-ark/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: Volcengine Ark (new-user inference trial)
 ---
 
@@ -11,7 +11,7 @@ crumb: Volcengine Ark (new-user inference trial)
 
 # Volcengine Ark (new-user inference trial) free tier
 
-🎁 Trials (no card when possible) · no card · offered only in mainland China · **live** — last verified by a probe on 2026-12-28 · [docs.volcengine.com](https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · offered only in mainland China · **live** — last verified by a probe on 2026-12-31 · [docs.volcengine.com](https://docs.volcengine.com/docs/ark/free-inference-quota?lang=zh) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

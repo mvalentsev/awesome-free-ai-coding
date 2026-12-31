@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Impossibl free tier: limits, free models, verified 2026-12-28'
+title: 'Impossibl free tier: limits, free models, verified 2026-12-31'
 description: An OpenAI-compatible gateway with limited starting credit for accounts created through the API. Check the returned balance before making a request. Daily and per-address limits can leave a new account with no credit. Until someone claims the account or buys credits, only GPT-4o mini is available…
 permalink: /providers/impossibl/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: Impossibl
 ---
 
@@ -11,7 +11,7 @@ crumb: Impossibl
 
 # Impossibl free tier
 
-🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-28 · [impossibl.com](https://impossibl.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-31 · [impossibl.com](https://impossibl.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Wallaby free tier: limits, free models, verified 2026-12-24'
+title: 'Wallaby free tier: limits, free models, verified 2026-12-31'
 description: OpenAI-compatible Kimi API with no-card trial credit after email verification. One trial per person or organisation. A human check may apply. The credit does not expire. Requests stop when the balance runs out. Trial access may be limited to selected models. Wallaby says it does not log or train…
 permalink: /providers/wallaby/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: Wallaby
 ---
 
@@ -11,7 +11,7 @@ crumb: Wallaby
 
 # Wallaby free tier
 
-🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-24; the probe since has not found that evidence, and 3 misses in a row archive the row · [wallabytoken.com](https://wallabytoken.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-31 · [wallabytoken.com](https://wallabytoken.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

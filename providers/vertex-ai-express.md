@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Gemini Enterprise Agent Platform express mode (formerly Vertex AI) free tier: limits, free models, verified 2026-12-28'
+title: 'Gemini Enterprise Agent Platform express mode (formerly Vertex AI) free tier: limits, free models, verified 2026-12-31'
 description: 'A Google Cloud express mode API key for new users with a Gmail account. Try Gemini within the free quotas for up to 90 days without billing information. Free models: gemini-2.5-flash, gemini-2.5-pro, gemini-3-flash, gemini-3.1-pro. The Express table still lists Gemini 2.5 Pro, 2.5 Flash and 2.5…'
 permalink: /providers/vertex-ai-express/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-31
 crumb: Gemini Enterprise Agent Platform express mode (formerly Vertex AI)
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # Gemini Enterprise Agent Platform express mode (formerly Vertex AI) free tier
 
-🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-28 · [docs.cloud.google.com](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · **live** — last verified by a probe on 2026-12-31 · [docs.cloud.google.com](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

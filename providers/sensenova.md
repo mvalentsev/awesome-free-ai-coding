@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'SenseNova (SenseTime 商汤) free tier: limits, free models, verified 2026-12-28'
+title: 'SenseNova (SenseTime 商汤) free tier: limits, free models, verified 2026-12-31'
 description: 'SenseNova chat API during public beta. Registration and identity verification required. Free models: sensenova-6.8-flash-lite. The Free plan card lists SenseNova 6.9 Flash. Its FAQ still names Flash Lite. The API guide lists two rolling allowances during the public beta. General points cover…'
 permalink: /providers/sensenova/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: SenseNova (SenseTime 商汤)
 ---
 
@@ -11,7 +11,7 @@ crumb: SenseNova (SenseTime 商汤)
 
 # SenseNova (SenseTime 商汤) free tier
 
-🔌 LLM APIs with free tier · no card · offered only in mainland China · **live** — last verified by a probe on 2026-12-28 · [sensenova.cn](https://www.sensenova.cn) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · offered only in mainland China · **live** — last verified by a probe on 2026-12-31 · [sensenova.cn](https://www.sensenova.cn) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

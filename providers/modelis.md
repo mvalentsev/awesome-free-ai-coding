@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Modelis free tier: limits, free models, verified 2026-12-30'
+title: 'Modelis free tier: limits, free models, verified 2026-12-31'
 description: One-time API credit for new accounts on the direct gateway. Named models draw from the same balance at their token rates. Modelis keeps usage metadata and sends requests to upstream providers under their own policies. Check the price before sending a large context.
 permalink: /providers/modelis/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: Modelis
 ---
 
@@ -11,7 +11,7 @@ crumb: Modelis
 
 # Modelis free tier
 
-🎁 Trials (no card when possible) · no card · provisional — added on 2026-12-30, a regular row from the first probe it passes on or after 2027-01-13 · **live** — last verified by a probe on 2026-12-30 · [modelishub.com](https://modelishub.com/pricing) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🎁 Trials (no card when possible) · no card · provisional — added on 2026-12-30, a regular row from the first probe it passes on or after 2027-01-13 · **live** — last verified by a probe on 2026-12-31 · [modelishub.com](https://modelishub.com/pricing) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

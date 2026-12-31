@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'OrcaRouter (free models) free tier: limits, free models, verified 2026-12-28'
+title: 'OrcaRouter (free models) free tier: limits, free models, verified 2026-12-31'
 description: 'Free model APIs for accounts with established GitHub linkage. Free models: deepseek-v4.1-flash-1214, glm-5.3-flash. The workspace owner must link a GitHub account registered for some time, unless lifetime spend exempts the workspace. The lowest tier also has a small unpublished per-request prompt…'
 permalink: /providers/orcarouter/
 last_modified_at: 2026-12-31
@@ -12,7 +12,7 @@ model_sort: true
 
 # OrcaRouter (free models) free tier
 
-🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-28 · [orcarouter.ai](https://www.orcarouter.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-31 · [orcarouter.ai](https://www.orcarouter.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

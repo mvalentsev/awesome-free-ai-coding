@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'nemotron-3.5-super-vl-120b-a12b free: 8 providers, limits and ids, provider probes 2026-12-28'
+title: 'nemotron-3.5-super-vl-120b-a12b free: 8 providers, limits and ids, provider probes 2026-12-31'
 description: nemotron-3.5-super-vl-120b-a12b is served free by opencode, OpenRouter (free models), Kilo Code, NVIDIA NIM (build.nvidia.com), Cline, AIHubMix (free models), LLMTR and CrowLLM (free models). None asks for a card; Kilo Code answers with no account at all. Each one's limits in the vendor's words…
 permalink: /models/nemotron-3.5-super-vl-120b-a12b/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: nemotron-3.5-super-vl-120b-a12b
 ---
 
@@ -11,7 +11,7 @@ crumb: nemotron-3.5-super-vl-120b-a12b
 
 # Where nemotron-3.5-super-vl-120b-a12b is free
 
-**8 rows on the list serve `nemotron-3.5-super-vl-120b-a12b` free:** opencode, OpenRouter (free models), Kilo Code, NVIDIA NIM (build.nvidia.com), Cline, AIHubMix (free models), LLMTR and CrowLLM (free models). None asks for a card; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-28; their offers are rechecked twice a week.
+**8 rows on the list serve `nemotron-3.5-super-vl-120b-a12b` free:** opencode, OpenRouter (free models), Kilo Code, NVIDIA NIM (build.nvidia.com), Cline, AIHubMix (free models), LLMTR and CrowLLM (free models). None asks for a card; Kilo Code answers with no account at all. The providers' last scheduled probes were on 2026-12-31; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: nemotron-3.5-super-vl-120b-a12b
 
 ### [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-28 · listed since 2026-11-02
+🤖 Coding agents & CLIs · no card · last probe 2026-12-31 · listed since 2026-11-02
 
 Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK
 
@@ -38,7 +38,7 @@ Select the Free variant in OpenCode. Offers rotate. NVIDIA trials exclude person
 
 ### [OpenRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/openrouter-free/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-10-29
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-31 · listed since 2026-10-29
 
 One API key for a rotating set of :free model variants, open-weight and stealth models among them
 
@@ -62,7 +62,7 @@ OpenRouter's FAQ says its free models "have low rate limits" and "are usually no
 
 ### [Kilo Code](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/)
 
-🤖 Coding agents & CLIs · no card · not offered in Iran, Syria, Cuba and 1 more place · last probe 2026-12-28 · listed since 2026-10-29
+🤖 Coding agents & CLIs · no card · not offered in Iran, Syria, Cuba and 1 more place · last probe 2026-12-31 · listed since 2026-10-29
 
 Open-source coding agent with an Auto Free mode and a keyless OpenAI-compatible gateway, alongside BYOK and local models
 
@@ -85,7 +85,7 @@ Free models share a request allowance. If the gateway returns HTTP 429 with `x-s
 
 ### [NVIDIA NIM (build.nvidia.com)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/)
 
-🔌 LLM APIs with free tier · no card · not offered in Russia, Pakistan, Bangladesh and 11 more places · last probe 2026-12-28 · listed since 2026-10-29
+🔌 LLM APIs with free tier · no card · not offered in Russia, Pakistan, Bangladesh and 11 more places · last probe 2026-12-31 · listed since 2026-10-29
 
 Free endpoints for the models build.nvidia.com marks "Free Endpoint", open-weight models from several labs among them, called with a free NVIDIA Developer Program key at integrate.api.nvidia.com/v1 (OpenAI-compatible)
 
@@ -105,7 +105,7 @@ No card, but an API key requires an NVIDIA Developer Program account and phone v
 
 ### [Cline](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cline/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-28 · listed since 2026-10-29
+🤖 Coding agents & CLIs · no card · last probe 2026-12-31 · listed since 2026-10-29
 
 Existing Cline accounts can use rotating free models in the coding agent for VS Code, JetBrains, the terminal and Cline Desktop. New account registration is closed.
 
@@ -120,7 +120,7 @@ The vendor announced a shutdown on 2027-01-15.
 
 ### [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-11-09
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-31 · listed since 2026-11-09
 
 OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients
 
@@ -139,7 +139,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 ### [LLMTR](https://mvalentsev.github.io/awesome-free-ai-coding/providers/llmtr/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-10-29
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-31 · listed since 2026-10-29
 
 Turkish OpenAI-compatible gateway with free models on a zero balance and dated previews; some previews require a previous top-up
 
@@ -153,7 +153,7 @@ Some free chat routes are available with zero balance before a top-up. Paid use 
 
 ### [CrowLLM (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-12-25
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-31 · listed since 2026-12-25
 
 Free OpenAI-compatible Chat Completions with an account API key
 

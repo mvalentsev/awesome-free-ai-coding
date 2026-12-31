@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'deepseek-v4.1-flash-1214 free: 7 providers, limits and ids, provider probes 2026-12-28 or later'
+title: 'deepseek-v4.1-flash-1214 free: 7 providers, limits and ids, provider probes 2026-12-29 or later'
 description: deepseek-v4.1-flash-1214 is served free by opencode, Freebuff, Inferaft, TokenRouter, AMD Radeon Cloud Token Factory, WorkBuddy (Tencent) and OrcaRouter (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4.1-flash-1214/
 last_modified_at: 2026-12-31
@@ -11,7 +11,7 @@ crumb: deepseek-v4.1-flash-1214
 
 # Where deepseek-v4.1-flash-1214 is free
 
-**7 rows on the list serve `deepseek-v4.1-flash-1214` free:** opencode, Freebuff, Inferaft, TokenRouter, AMD Radeon Cloud Token Factory, WorkBuddy (Tencent) and OrcaRouter (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-28 or later; their offers are rechecked twice a week. It measures **notable**: in the upper half of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/deepseek-v4-1-flash), below its strong bar.
+**7 rows on the list serve `deepseek-v4.1-flash-1214` free:** opencode, Freebuff, Inferaft, TokenRouter, AMD Radeon Cloud Token Factory, WorkBuddy (Tencent) and OrcaRouter (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-29 or later; their offers are rechecked twice a week. It measures **notable**: in the upper half of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/deepseek-v4-1-flash), below its strong bar.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: deepseek-v4.1-flash-1214
 
 ### [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-28 · listed since 2026-12-18
+🤖 Coding agents & CLIs · no card · last probe 2026-12-31 · listed since 2026-12-18
 
 Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK
 
@@ -38,7 +38,7 @@ Select the Free variant in OpenCode. Offers rotate. NVIDIA trials exclude person
 
 ### [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/)
 
-🤖 Coding agents & CLIs · no card · last probe 2026-12-28 · listed since 2026-12-18
+🤖 Coding agents & CLIs · no card · last probe 2026-12-31 · listed since 2026-12-18
 
 Ad-funded coding agent for CLI, desktop, web, cloud and chat, with a daily hour allowance and a choice of free models.
 
@@ -81,7 +81,7 @@ One account per person. Check eligibility in the console. Input and output count
 
 ### [TokenRouter](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/)
 
-🧭 Aggregators (one key, many providers) · no card · not offered in Russia, Iran, Belarus and 3 more places · last probe 2026-12-28 · listed since 2026-12-31
+🧭 Aggregators (one key, many providers) · no card · not offered in Russia, Iran, Belarus and 3 more places · last probe 2026-12-31 · listed since 2026-12-31
 
 OpenAI-compatible gateway with zero-priced models in the default group alongside metered models
 
@@ -100,7 +100,7 @@ Use the exact free IDs. Concurrency depends on account balance. The published li
 
 ### [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/)
 
-🔌 LLM APIs with free tier · no card · last probe 2026-12-28 · listed since 2026-12-18
+🔌 LLM APIs with free tier · no card · last probe 2026-12-31 · listed since 2026-12-18
 
 Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance
 
@@ -125,7 +125,7 @@ China-site AMD AI Developer Program account and API key required. Registration a
 
 ### [WorkBuddy (Tencent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/)
 
-🤖 Coding agents & CLIs · no card · free until 2026-12-31 UTC · not offered in India and Russia · last probe 2026-12-28 · listed since 2026-12-28
+🤖 Coding agents & CLIs · no card · free until 2026-12-31 UTC · not offered in India and Russia · last probe 2026-12-31 · listed since 2026-12-28
 
 Tencent’s WorkBuddy desktop agent and WorkBuddy Code (formerly CodeBuddy), with Free plan credits and optional desktop check-in rewards
 
@@ -140,7 +140,7 @@ Select DeepSeek Flash in the international WorkBuddy desktop app and check its f
 
 ### [OrcaRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/orcarouter/)
 
-🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-28 · listed since 2026-12-31
+🧭 Aggregators (one key, many providers) · no card · last probe 2026-12-31 · listed since 2026-12-31
 
 Free model APIs for accounts with established GitHub linkage
 

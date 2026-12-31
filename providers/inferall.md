@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'InferAll free tier: limits, free models, verified 2026-12-28'
+title: 'InferAll free tier: limits, free models, verified 2026-12-31'
 description: Open models hosted on NVIDIA NIM with a shared daily allowance and an account API key. The daily allowance is shared across keys and models. Burst and shared-network limits also apply. Starting checkout can interrupt free access. An optional starter purchase becomes spendable credit. The gateway…
 permalink: /providers/inferall/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-31
 crumb: InferAll
 ---
 
@@ -11,7 +11,7 @@ crumb: InferAll
 
 # InferAll free tier
 
-🧭 Aggregators (one key, many providers) · no card · provisional — added on 2026-12-25, a regular row from the first probe it passes on or after 2027-01-08 · **live** — last verified by a probe on 2026-12-28 · [inferall.ai](https://inferall.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · provisional — added on 2026-12-25, a regular row from the first probe it passes on or after 2027-01-08 · **live** — last verified by a probe on 2026-12-31 · [inferall.ai](https://inferall.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'inkling-2-small free: 1 provider, limits and ids, provider probes 2026-12-28'
+title: 'inkling-2-small free: 1 provider, limits and ids, provider probes 2026-12-31'
 description: inkling-2-small is served free by NVIDIA NIM (build.nvidia.com). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/inkling-2-small/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-31
 crumb: inkling-2-small
 ---
 
@@ -11,7 +11,7 @@ crumb: inkling-2-small
 
 # Where inkling-2-small is free
 
-**One row on the list serves `inkling-2-small` free:** NVIDIA NIM (build.nvidia.com). It asks for no card. The provider's last scheduled probe was on 2026-12-28; its offer is rechecked twice a week.
+**One row on the list serves `inkling-2-small` free:** NVIDIA NIM (build.nvidia.com). It asks for no card. The provider's last scheduled probe was on 2026-12-31; its offer is rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -19,7 +19,7 @@ crumb: inkling-2-small
 
 ### [NVIDIA NIM (build.nvidia.com)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/nvidia-nim/)
 
-🔌 LLM APIs with free tier · no card · not offered in Russia, Pakistan, Bangladesh and 11 more places · last probe 2026-12-28 · listed since 2026-12-18
+🔌 LLM APIs with free tier · no card · not offered in Russia, Pakistan, Bangladesh and 11 more places · last probe 2026-12-31 · listed since 2026-12-18
 
 Free endpoints for the models build.nvidia.com marks "Free Endpoint", open-weight models from several labs among them, called with a free NVIDIA Developer Program key at integrate.api.nvidia.com/v1 (OpenAI-compatible)
 

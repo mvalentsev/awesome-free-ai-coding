@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'AIHubMix (free models) free tier: limits, free models, verified 2026-12-28'
+title: 'AIHubMix (free models) free tier: limits, free models, verified 2026-12-31'
 description: 'OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format endpoint for coding clients. Free models: mimo-v2.6-pro, glm-5.3-flash, north-mini-code, agents-a1, ernie-5.5-flash-preview, flint-v1.0 and 24 more. Free IDs end in -free. Paid variants are metered at list prices. Each…'
 permalink: /providers/aihubmix/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: AIHubMix (free models)
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # AIHubMix (free models) free tier
 
-🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-28 · [aihubmix.com](https://aihubmix.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-31 · [aihubmix.com](https://aihubmix.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

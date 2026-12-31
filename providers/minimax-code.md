@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'MiniMax Code free tier: limits, free models, verified 2026-12-28'
+title: 'MiniMax Code free tier: limits, free models, verified 2026-12-31'
 description: Daily coding credits via check-in. Eligibility for free accounts is disputed. Global users report failed check-ins on free accounts. Check your credit balance in desktop Settings before starting a task. In CLI 0.9.4, /checkin directs you to Desktop or the web portal to claim credits. Older…
 permalink: /providers/minimax-code/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: MiniMax Code
 ---
 
@@ -11,7 +11,7 @@ crumb: MiniMax Code
 
 # MiniMax Code free tier
 
-🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-28 · [code.minimax.io](https://code.minimax.io/about) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · **live** — last verified by a probe on 2026-12-31 · [code.minimax.io](https://code.minimax.io/about) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Omi CLI free tier: limits, free models, verified 2026-12-28'
+title: 'Omi CLI free tier: limits, free models, verified 2026-12-31'
 description: Terminal coding agent for your own projects. A free BuildItOmi account includes access to Arka 1.2 Max. Run `npm install -g @builditomi/cli`, then `omi login`. Check the code in your browser before approving. You can sign in on two devices. Use `omi logout` to sign out locally. Omi CLI shares the…
 permalink: /providers/omi-cli/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: Omi CLI
 ---
 
@@ -11,7 +11,7 @@ crumb: Omi CLI
 
 # Omi CLI free tier
 
-🤖 Coding agents & CLIs · no card · provisional — added on 2026-12-26, a regular row from the first probe it passes on or after 2027-01-09 · **live** — last verified by a probe on 2026-12-28 · [cli.builditomi.com](https://cli.builditomi.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🤖 Coding agents & CLIs · no card · provisional — added on 2026-12-26, a regular row from the first probe it passes on or after 2027-01-09 · **live** — last verified by a probe on 2026-12-31 · [cli.builditomi.com](https://cli.builditomi.com) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

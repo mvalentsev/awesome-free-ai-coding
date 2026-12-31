@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'Zro (MoonMath) free tier: limits, free models, verified 2026-12-28'
+title: 'Zro (MoonMath) free tier: limits, free models, verified 2026-12-31'
 description: 'OpenAI-compatible inference for coding agents from MoonMath, with a recurring Free plan on selected Flash models. Free models: deepseek-v4.1-flash-0910. An account and API key are required. Zro does not specify the reset hour or rate limits. It may retain request content and logs from the free…'
 permalink: /providers/zro/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-31
 crumb: Zro (MoonMath)
 ---
 
@@ -11,7 +11,7 @@ crumb: Zro (MoonMath)
 
 # Zro (MoonMath) free tier
 
-🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-28 · [zro.moonmath.ai](https://zro.moonmath.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · **live** — last verified by a probe on 2026-12-31 · [zro.moonmath.ai](https://zro.moonmath.ai) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

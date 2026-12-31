@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'AI Horde free tier: limits, free models, verified 2026-12-30'
+title: 'AI Horde free tier: limits, free models, verified 2026-12-31'
 description: Anonymous chat and tool calls on volunteer hardware. Workers receive your prompts and tool results. Use only public examples. Anonymous requests have lower priority and may be refused under load. “By default the output allowance is 512 to 4096 tokens and the input allowance is 4096 to 16384 prompt…
 permalink: /providers/ai-horde/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 crumb: AI Horde
 ---
 
@@ -11,7 +11,7 @@ crumb: AI Horde
 
 # AI Horde free tier
 
-🔌 LLM APIs with free tier · no card · provisional — added on 2026-12-30, a regular row from the first probe it passes on or after 2027-01-13 · **live** — last verified by a probe on 2026-12-30 · [aihorde.net](https://aihorde.net/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · provisional — added on 2026-12-30, a regular row from the first probe it passes on or after 2027-01-13 · **live** — last verified by a probe on 2026-12-31 · [aihorde.net](https://aihorde.net/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

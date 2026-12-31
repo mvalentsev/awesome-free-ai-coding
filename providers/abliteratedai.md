@@ -3,7 +3,7 @@ layout: default
 title: 'AbliteratedAI free tier: limits, free models, verified 2026-12-28'
 description: Shared trial for short OpenAI-compatible chat requests without signup. Personal API keys use paid credit. The public key and website share a daily pool. A network can hit its own limit before the pool runs out. Long inputs or unusual traffic can trigger earlier verification. Trial messages may go…
 permalink: /providers/abliteratedai/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-31
 crumb: AbliteratedAI
 ---
 
@@ -11,7 +11,7 @@ crumb: AbliteratedAI
 
 # AbliteratedAI free tier
 
-🔌 LLM APIs with free tier · no card · provisional — added on 2026-12-28, a regular row from the first probe it passes on or after 2027-01-11 · **live** — last verified by a probe on 2026-12-28 · [abliteratedai.io](https://abliteratedai.io/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🔌 LLM APIs with free tier · no card · provisional — added on 2026-12-28, a regular row from the first probe it passes on or after 2027-01-11 · **live** — last verified by a probe on 2026-12-28; the probe since has not found that evidence, and 3 misses in a row archive the row · [abliteratedai.io](https://abliteratedai.io/) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

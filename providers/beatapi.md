@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'BeatAPI (free models) free tier: limits, free models, verified 2026-12-28'
+title: 'BeatAPI (free models) free tier: limits, free models, verified 2026-12-31'
 description: 'A no-top-up API for free text-model variants. Free models: deepseek-v4.1-flash, glm-5.3-flash. Only successful calls count. Free requests have a separate counter, but reaching the ordinary account limit can also block them. On HTTP 429, wait for `Retry-After`. The paid versions have different…'
 permalink: /providers/beatapi/
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-31
 crumb: BeatAPI (free models)
 model_sort: true
 ---
@@ -12,7 +12,7 @@ model_sort: true
 
 # BeatAPI (free models) free tier
 
-🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-28 · [beatapi.io](https://beatapi.io) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · **live** — last verified by a probe on 2026-12-31 · [beatapi.io](https://beatapi.io) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 
