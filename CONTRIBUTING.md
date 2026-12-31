@@ -1361,6 +1361,8 @@ changed in an existing evidence directory or combined with `--verification-run`.
 `client --client <opencode|codex> --binary <path> --provider <id> --model <id>`
 checks a real keyless lane in an isolated home using the committed configuration,
 a fresh file, a completed tool read and its final answer. Every attempt is kept.
+The client task has 120 seconds by default, including queue time.
+Use `client --timeout <seconds>` to change the wait for one attempt.
 The temporary OpenCode configuration allows only a `read` of the marker file.
 The published configuration keeps the reader's own tool permissions.
 The browser plan checks each changed page's content once. Shared layout,

@@ -1080,6 +1080,23 @@ marker = path.read_text().strip()
     assert result['passed'], (bundle.out / result['evidence'] / 'stderr.log').read_text()
 
 
+def test_live_client_records_the_selected_timeout_and_keeps_partial_output(tmp_path, opencode_peer, monkeypatch):
+    def run(args, **kwargs):
+        if '--help' in args:
+            return subprocess.CompletedProcess(args, 0, b'--standalone', b'')
+        assert kwargs['timeout'] == 345
+        raise subprocess.TimeoutExpired(args, kwargs['timeout'], output=b'partial')
+
+    bundle = review.Bundle(tmp_path / 'evidence', tmp_path)
+    monkeypatch.setattr(review.subprocess, 'run', run)
+    result = review.live_client(bundle, 'opencode', 'opencode', 'vendor', 'alpha', timeout=345)
+    assert not result['passed'] and result['timed_out']
+    assert result['timeout_seconds'] == 345 and result['elapsed_seconds'] >= 0
+    files = bundle.out / result['evidence']
+    assert (files / 'stdout.jsonl').read_bytes() == b'partial'
+    assert b'345-second timeout' in (files / 'stderr.log').read_bytes()
+
+
 def test_report_keeps_missing_phases_and_failed_live_calls_visible(tmp_path):
     bundle = review.Bundle(tmp_path / 'evidence', tmp_path)
     bundle.save('scope', {'sha': 'a' * 40})

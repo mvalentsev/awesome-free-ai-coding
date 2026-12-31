@@ -33,6 +33,7 @@ from .render import PAGES_URL, REPO_URL
 PUSH_BASE_FLAG = '--push-base'
 WORKFLOW_POLL_SECONDS = 15
 WORKFLOW_WAIT_SECONDS = 900
+CLIENT_TIMEOUT_SECONDS = 120
 PAGES_WORKFLOW = 'pages build and deployment'
 RUN_FIELDS = 'databaseId,name,status,conclusion,headSha,url,attempt'
 PRODUCER_WORKFLOWS = {'verification': ('update.yml', 'verification'),
@@ -765,14 +766,18 @@ def opencode_session_result(bundle: Bundle, prefix: str, binary: str, project: P
     return check_opencode_session_export(exported, session, provider, model, project, marker, answer)
 
 
-def live_client(bundle: Bundle, client: str, binary: str, provider: str, model: str) -> dict:
+def live_client(bundle: Bundle, client: str, binary: str, provider: str, model: str, *,
+                timeout: float = CLIENT_TIMEOUT_SECONDS) -> dict:
+    if not math.isfinite(timeout) or timeout <= 0:
+        raise ValueError('client timeout must be positive and finite')
     # A private evidence directory can still be inside a repository whose
     # instructions and project settings would follow the client into its prompt.
     with TemporaryDirectory(prefix=f'freetier-{client}-') as directory:
-        return _live_client(bundle, client, binary, provider, model, Path(directory))
+        return _live_client(bundle, client, binary, provider, model, Path(directory), timeout)
 
 
-def _live_client(bundle: Bundle, client: str, binary: str, provider: str, model: str, work: Path) -> dict:
+def _live_client(bundle: Bundle, client: str, binary: str, provider: str, model: str,
+                 work: Path, timeout: float) -> dict:
     scope = scoped(bundle)
     rows = load_yaml(blob(bundle.repo, scope['sha'], 'registry.yaml'))['entries']
     entry = next((Entry.model_validate(e) for e in rows if e['id'] == provider), None)
@@ -823,6 +828,8 @@ def _live_client(bundle: Bundle, client: str, binary: str, provider: str, model:
         env['CODEX_HOME'] = str(config)
         argv = [binary, 'exec', '--json', '-p', provider, '-m', model, '--sandbox', 'read-only', '--skip-git-repo-check', prompt]
     trace = None
+    timed_out = False
+    elapsed = None
     if launch_error:
         code, stdout, stderr = 1, b'', launch_error.encode()
     else:
@@ -844,11 +851,14 @@ def _live_client(bundle: Bundle, client: str, binary: str, provider: str, model:
                 options['baseURL'] = local
                 config_body.update(opencode_read_permissions(flags, marker_file))
                 config.write_text(json.dumps(config_body, indent=2) + '\n')
+            started = time.monotonic()
             try:
-                done = subprocess.run(argv, cwd=project, env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=120)
+                done = subprocess.run(argv, cwd=project, env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=timeout)
                 code, stdout, stderr = done.returncode, done.stdout, done.stderr
             except subprocess.TimeoutExpired as exc:
-                code, stdout, stderr = -1, exc.stdout or b'', (exc.stderr or b'') + b'\n120-second timeout'
+                timed_out = True
+                code, stdout, stderr = -1, exc.stdout or b'', (exc.stderr or b'') + f'\n{timeout:g}-second timeout'.encode()
+            elapsed = time.monotonic() - started
     bundle.write(prefix + 'stdout.jsonl', stdout)
     bundle.write(prefix + 'stderr.log', stderr)
     events = []
@@ -872,6 +882,7 @@ def _live_client(bundle: Bundle, client: str, binary: str, provider: str, model:
         result['passed'] = result['task_passed'] and trace['passed']
     phase = 'client-' + attempt
     return bundle.save(phase, {**result, 'sha': scope['sha'], 'provider': provider, 'phase': phase,
+                                          'timeout_seconds': timeout, 'elapsed_seconds': elapsed, 'timed_out': timed_out,
                                           'command': argv, 'launch_error': launch_error,
                                           'model': model, 'at': now(), 'evidence': prefix})
 
@@ -923,6 +934,8 @@ def main() -> None:
     client_parser = sub.add_parser('client'); client_parser.add_argument('--client', choices=('opencode', 'codex'), required=True)
     client_parser.add_argument('--binary', required=True); client_parser.add_argument('--provider', required=True)
     client_parser.add_argument('--model', required=True)
+    client_parser.add_argument('--timeout', type=float, default=CLIENT_TIMEOUT_SECONDS,
+                               help='seconds for the client task, including queue time (default: %(default)s)')
     sub.add_parser('report')
     args = parser.parse_args()
     bundle = None
@@ -943,7 +956,8 @@ def main() -> None:
                 result = bundle.save('publication', {'sha': result['sha'], 'passed': False,
                                                      'error': 'required workflows did not pass'})
         elif args.phase == 'client':
-            result = live_client(bundle, args.client, str(Path(args.binary).resolve()), args.provider, args.model)
+            result = live_client(bundle, args.client, str(Path(args.binary).resolve()), args.provider, args.model,
+                                 timeout=args.timeout)
         elif args.phase == 'browser':
             from .review_browser import accept_browser, browser_script
             scope = scoped(bundle)

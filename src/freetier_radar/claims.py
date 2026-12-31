@@ -224,6 +224,11 @@ def _review_push_base(root: Path) -> tuple[str, ...]:
     return (PUSH_BASE_FLAG,)
 
 
+def _review_client_timeout(root: Path) -> tuple[str, ...]:
+    from .review import CLIENT_TIMEOUT_SECONDS
+    return (str(CLIENT_TIMEOUT_SECONDS),)
+
+
 def _review_producer_workflows(root: Path) -> tuple[str, ...]:
     from .review import PRODUCER_WORKFLOWS
     return tuple(PRODUCER_WORKFLOWS)
@@ -1162,6 +1167,9 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           "models.CatalogCondition and PageCatalog.independently_free; HTTP zero-hour offer and changed-source controls in tests/test_page_catalog.py"),
     Claim("CONTRIBUTING.md", r"`prepare (--push-base) <commit>` records the commit immediately before the final",
           _review_push_base, "review.PUSH_BASE_FLAG and prepare; push-range regressions in tests/test_review.py"),
+    Claim("CONTRIBUTING.md", r"The client task has (\d+) seconds by default, including queue time\.\s+"
+          r"Use `client --timeout <seconds>` to change the wait for one attempt\.",
+          _review_client_timeout, "review.CLIENT_TIMEOUT_SECONDS and live_client timeout recording", generated=True),
     Claim("CONTRIBUTING.md", r"For a bot (verification) or (expiry) commit, add `prepare --verification-run",
           _review_producer_workflows,
           "review.PRODUCER_WORKFLOWS and prepare; matching main-writer receipt regressions in tests/test_review.py"),
