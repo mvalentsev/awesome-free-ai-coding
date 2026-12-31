@@ -13965,10 +13965,7 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - supertoken/step-3.5-flash
-    - supertoken/step-3.5-flash-2603
     - supertoken/step-3.7-flash
-    - supertoken/step-5
     anthropic_base_url: https://api.supertoken.id
     note: Create a private key under Dashboard → API keys. Copy the full ID from the
       Free Models list. A similar name can require prepaid credit.
@@ -14012,17 +14009,17 @@ entries:
   card_required: false
   offering: One-time token grant for the BuildItOmi API and playground. No top-up
     required.
-  limits: Input and output share the grant. “The balance and the free tokens do not
-    expire while your account is open.” A request that exceeds the remaining grant
-    can spend your prepaid balance. If funds are insufficient, the API returns `429
-    insufficient_quota`. BuildItOmi keeps token counts, timestamps, model names and
-    account details for billing.
+  limits: Input and output share the grant. “Your balance and your free tokens do
+    not expire.” A request that exceeds the remaining grant can spend your prepaid
+    balance. If funds are insufficient, the API returns `429 insufficient_quota`.
+    BuildItOmi keeps token counts, timestamps, model names and account details for
+    billing.
   quotas:
   - amount_from_quote: true
     unit: tokens
     period: one-time
     scope: account
-    quote: &arka-quota-1-quote Every account gets 1,000,000 tokens once (input plus
+    quote: &arka-quota-1-quote Every account gets 10,000,000 tokens once (input plus
       output)
   free_part: sum
   models: []
@@ -14032,7 +14029,8 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - &arka-model-1 arka-1.2-max
+    - &arka-model-1 arka-1.3-max
+    - &arka-model-2 arka-1.2-max
     note: Sign up with Google or an email link. Copy the key when it appears and send
       it as a Bearer token. Use Chat Completions for streaming and tool calls. Set
       `max_tokens` to limit the amount reserved for output.
@@ -14052,6 +14050,7 @@ entries:
     - *arka-quota-1-quote
     - No card needed
     - *arka-model-1
+    - *arka-model-2
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -14067,21 +14066,22 @@ entries:
   source_urls:
   - &omi-cli-source-1 https://builditomi.com/one-plan
   - https://cli.builditomi.com/docs
+  - https://cli.builditomi.com/llms.txt
   - https://help.builditomi.com/articles/what-we-keep-and-never-keep
-  - &omi-cli-source-4 https://builditomi.com/privacy
-  - &omi-cli-source-5 https://builditomi.com/terms
+  - &omi-cli-source-5 https://builditomi.com/privacy
+  - &omi-cli-source-6 https://builditomi.com/terms
   card_required: false
-  offering: Terminal coding agent for your own projects. A free BuildItOmi account
-    includes access to Arka 1.2 Max.
+  offering: Terminal coding agent for your own projects. “Omi CLI runs on Arka 1.3
+    Max.” Sign in with a free BuildItOmi account.
   limits: Run `npm install -g @builditomi/cli`, then `omi login`. Check the code in
     your browser before approving. You can sign in on two devices. Use `omi logout`
-    to sign out locally. Omi CLI shares the free budget with Omi Build, Work and Done.
-    Your first request starts both windows. BuildItOmi estimates “About 52 in 5 hours,
-    150 a week” for typical CLI tasks. Actual use depends on tokens. Work pauses at
-    either limit. Check reset times with `omi usage`. Sessions stay on your computer.
-    Each turn can send file contents, command output, screenshots and repository metadata
-    to BuildItOmi. The service keeps usage records and any cross-project memories
-    you save.
+    to sign out locally. Omi CLI shares the free budget with Omi Work, Omi Done and
+    Omi TeamUp. Your first request starts both windows. BuildItOmi estimates “About
+    52 in 5 hours, 150 a week” for typical CLI tasks. Actual use depends on tokens.
+    Work pauses at either limit. Check reset times with `omi usage`. Sessions stay
+    on your computer. Each turn can send file contents, command output, screenshots
+    and repository metadata to BuildItOmi. The service keeps usage records and any
+    cross-project memories you save.
   quotas:
   - unit: usage
     period: hour
@@ -14090,23 +14090,23 @@ entries:
     quote: &omi-cli-quota-1-quote Every plan, Free included, has one usage for all
       four products, with a 5-hour limit and a weekly limit.
     period_quote: 5-hour
-    reviewed_on: '2026-12-26'
+    reviewed_on: '2026-12-31'
   - unit: usage
     period: week
     scope: account
     quote: *omi-cli-quota-1-quote
-    reviewed_on: '2026-12-26'
+    reviewed_on: '2026-12-31'
   free_part: sum
   models: []
   data_use:
     trains: 'no'
     quote: We don't save your code or conversations, and we don't train models on
       them.
-    url: *omi-cli-source-4
+    url: *omi-cli-source-5
   border:
     left_out: []
     'on': '2026-12-26'
-    source: *omi-cli-source-5
+    source: *omi-cli-source-6
   probe:
     type: page-keywords
     endpoint: *omi-cli-source-1
@@ -14750,7 +14750,7 @@ entries:
     - upstage/solar-mini-4-5-free
     - liquid/lfm-3-1.7b:free
     - &wireseal-model-8 stealth/glyph-cluster
-    - prime-intellect/intellect-4:free
+    - particle-ai/particle-1:free
     no_family_ids:
     - *wireseal-model-8
     anthropic_base_url: https://api.wireseal.dev

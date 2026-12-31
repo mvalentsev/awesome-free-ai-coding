@@ -1036,27 +1036,9 @@ model_list:
     use_chat_completions_api: true
     extra_headers:
       X-Inferall-Routing: exact
-- model_name: supertoken/supertoken/step-3.5-flash
-  litellm_params:
-    model: openai/supertoken/step-3.5-flash
-    api_base: https://api.supertoken.id/v1
-    api_key: os.environ/SUPERTOKEN_API_KEY
-    use_chat_completions_api: true
-- model_name: supertoken/supertoken/step-3.5-flash-2603
-  litellm_params:
-    model: openai/supertoken/step-3.5-flash-2603
-    api_base: https://api.supertoken.id/v1
-    api_key: os.environ/SUPERTOKEN_API_KEY
-    use_chat_completions_api: true
 - model_name: supertoken/supertoken/step-3.7-flash
   litellm_params:
     model: openai/supertoken/step-3.7-flash
-    api_base: https://api.supertoken.id/v1
-    api_key: os.environ/SUPERTOKEN_API_KEY
-    use_chat_completions_api: true
-- model_name: supertoken/supertoken/step-5
-  litellm_params:
-    model: openai/supertoken/step-5
     api_base: https://api.supertoken.id/v1
     api_key: os.environ/SUPERTOKEN_API_KEY
     use_chat_completions_api: true
@@ -1475,9 +1457,9 @@ model_list:
     api_base: https://api.wireseal.dev/v1
     api_key: os.environ/WIRESEAL_API_KEY
     use_chat_completions_api: true
-- model_name: wireseal/prime-intellect/intellect-4:free
+- model_name: wireseal/particle-ai/particle-1:free
   litellm_params:
-    model: openai/prime-intellect/intellect-4:free
+    model: openai/particle-ai/particle-1:free
     api_base: https://api.wireseal.dev/v1
     api_key: os.environ/WIRESEAL_API_KEY
     use_chat_completions_api: true
@@ -2237,6 +2219,12 @@ model_list:
     model: openai/Beam-1.0-501B-A23B
     api_base: https://api.reflection.ai/openai/v1
     api_key: os.environ/REFLECTION_API_KEY
+    use_chat_completions_api: true
+- model_name: arka/arka-1.3-max
+  litellm_params:
+    model: openai/arka-1.3-max
+    api_base: https://api.builditomi.com/v1
+    api_key: os.environ/ARKA_API_KEY
     use_chat_completions_api: true
 - model_name: arka/arka-1.2-max
   litellm_params:

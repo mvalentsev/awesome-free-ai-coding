@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Arka API free tier: limits, free models, verified 2026-12-31'
-description: One-time token grant for the BuildItOmi API and playground. No top-up required. Input and output share the grant. “The balance and the free tokens do not expire while your account is open.” A request that exceeds the remaining grant can spend your prepaid balance. If funds are insufficient, the…
+description: One-time token grant for the BuildItOmi API and playground. No top-up required. Input and output share the grant. “Your balance and your free tokens do not expire.” A request that exceeds the remaining grant can spend your prepaid balance. If funds are insufficient, the API returns `429…
 permalink: /providers/arka/
 last_modified_at: 2026-12-31
 crumb: Arka API
@@ -23,9 +23,9 @@ The offer provides a budget for eligible model usage. See Limits for the conditi
 
 ## Limits, in the vendor's words
 
-1,000,000 tokens once per account
+10,000,000 tokens once per account
 
-Input and output share the grant. “The balance and the free tokens do not expire while your account is open.” A request that exceeds the remaining grant can spend your prepaid balance. If funds are insufficient, the API returns `429 insufficient_quota`. BuildItOmi keeps token counts, timestamps, model names and account details for billing.
+Input and output share the grant. “Your balance and your free tokens do not expire.” A request that exceeds the remaining grant can spend your prepaid balance. If funds are insufficient, the API returns `429 insufficient_quota`. BuildItOmi keeps token counts, timestamps, model names and account details for billing.
 
 ## Where it is offered
 
@@ -39,7 +39,7 @@ What you send is not used to train models. In the vendor's words: “We do not t
 
 - Base URL: `https://api.builditomi.com/v1`
 - Key: `ARKA_API_KEY` — get one at <https://arka.builditomi.com/keys>
-- Callable ids: `arka-1.2-max`
+- Callable ids: `arka-1.2-max`, `arka-1.3-max`
 - Note: Sign up with Google or an email link. Copy the key when it appears and send it as a Bearer token. Use Chat Completions for streaming and tool calls. Set `max_tokens` to limit the amount reserved for output.
 
 Try it from your terminal with your key in `ARKA_API_KEY` — it goes from your machine to the vendor and nowhere else:
@@ -48,12 +48,12 @@ Try it from your terminal with your key in `ARKA_API_KEY` — it goes from your 
 curl -s https://api.builditomi.com/v1/chat/completions \
   -H "Authorization: Bearer $ARKA_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model":"arka-1.2-max","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+  -d '{"model":"arka-1.3-max","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
 ```
 
 ## Evidence
 
-- Probe: the page at <https://arka.builditomi.com/llms.txt>, anchored on `Every account gets 1,000,000 tokens once (input plus output)`, `No card needed`, `arka-1.2-max`
+- Probe: the page at <https://arka.builditomi.com/llms.txt>, anchored on `Every account gets 10,000,000 tokens once (input plus output)`, `No card needed`, `arka-1.3-max`, `arka-1.2-max`
 - Source: <https://arka.builditomi.com/llms.txt>
 - Source: <https://arka.builditomi.com/pricing>
 - Source: <https://arka.builditomi.com/docs>

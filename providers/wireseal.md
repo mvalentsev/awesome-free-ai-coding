@@ -41,7 +41,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 - Key: `WIRESEAL_API_KEY` — get one at <https://wireseal.dev/keys>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://api.wireseal.dev`
 - Codex CLI: [`configs/codex/wireseal.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/wireseal.config.toml) — copy it to `~/.codex/`, then `codex -p wireseal`; set up on the lane by the vendor's own page, <https://wireseal.dev/guides/free-codex-cli-api>: "How to Run Codex CLI Free (OpenAI /v1/responses Gateway)"
-- Callable ids: `liquid/lfm-3-1.7b:free`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, `nvidia/nemotron-3.5-lightning:free`, `nvidia/nemotron-3.5-super-vl:free`, `prime-intellect/intellect-4:free`, `recursive/flint-v1.1:free`, `reflection/beam-contributor`, `stealth/glyph-cluster`, `upstage/solar-mini-4-5-free`
+- Callable ids: `liquid/lfm-3-1.7b:free`, `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`, `nvidia/nemotron-3.5-lightning:free`, `nvidia/nemotron-3.5-super-vl:free`, `particle-ai/particle-1:free`, `recursive/flint-v1.1:free`, `reflection/beam-contributor`, `stealth/glyph-cluster`, `upstage/solar-mini-4-5-free`
 - Note: Check `/v1/models?provider=kilo-gateway` before each session. The shared routes change frequently. Choose a live model with tool support that needs no separate provider key. The `:zdr` option blocks this pool.
 
 Try it from your terminal with your key in `WIRESEAL_API_KEY` — it goes from your machine to the vendor and nowhere else:

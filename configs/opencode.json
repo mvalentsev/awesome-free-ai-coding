@@ -780,17 +780,8 @@
         "apiKey": "{env:SUPERTOKEN_API_KEY}"
       },
       "models": {
-        "supertoken/step-3.5-flash": {
-          "name": "supertoken/step-3.5-flash"
-        },
-        "supertoken/step-3.5-flash-2603": {
-          "name": "supertoken/step-3.5-flash-2603"
-        },
         "supertoken/step-3.7-flash": {
           "name": "supertoken/step-3.7-flash"
-        },
-        "supertoken/step-5": {
-          "name": "supertoken/step-5"
         }
       }
     },
@@ -1171,8 +1162,8 @@
         "stealth/glyph-cluster": {
           "name": "stealth/glyph-cluster"
         },
-        "prime-intellect/intellect-4:free": {
-          "name": "prime-intellect/intellect-4:free"
+        "particle-ai/particle-1:free": {
+          "name": "particle-ai/particle-1:free"
         }
       }
     },
@@ -2008,6 +1999,9 @@
         "apiKey": "{env:ARKA_API_KEY}"
       },
       "models": {
+        "arka-1.3-max": {
+          "name": "arka-1.3-max"
+        },
         "arka-1.2-max": {
           "name": "arka-1.2-max"
         }
