@@ -586,15 +586,20 @@ def _payment_tiers(root: Path) -> tuple[str, ...]:
             minute.condition_quote == day.condition_quote == '"min_paid_usd":5,'):
         return ()
     upgrades = {
-        "the $N starter pack raises that to M chat calls a day": ("requests", 7, "After the $3 starter pack"),
+        "после пополнения баланса — N запросов/мин и M запросов/сутки":
+            ("requests", {"minute": 3, "day": 7}, "After a top-up"),
+        "the $N starter pack raises that to M chat calls a day":
+            ("requests", {"day": 7}, "After the $3 starter pack"),
         "任意一笔大于 N 元且已到账的充值（多笔不累计）后提升至每日 M 亿 Token":
-            ("tokens", 700_000_000, "After a single settled top-up above CNY 3"),
+            ("tokens", {"day": 700_000_000}, "After a single settled top-up above CNY 3"),
     }
-    for phrase, (unit, amount, condition) in upgrades.items():
-        example = UsageQuota(unit=unit, quote=phrase.replace("N", "3").replace("M", "7"),
-                             period="day", amount_from_quote=True, scope="account", source=quota["source"])
-        if (example.amount, example.condition) != (amount, condition):
-            return ()
+    for phrase, (unit, rates, condition) in upgrades.items():
+        quote = phrase.replace("N", "3").replace("M", "7")
+        for period, amount in rates.items():
+            example = UsageQuota(unit=unit, quote=quote, period=period, amount_from_quote=True,
+                                 scope="account", source=quota["source"])
+            if (example.amount, example.condition) != (amount, condition):
+                return ()
     return ("rpm", "rpd", "min_paid_usd", *upgrades)
 
 
@@ -991,7 +996,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           }).ends_at.isoformat() == "2026-08-20T11:15:00+08:00" else (),
           "models.quoted_time_deadline, bars.arrivals and the expiry and renewal tests"),
     Claim("CONTRIBUTING.md", r"selects `(rpm)` for minute quotas and `(rpd)` for day quotas\. Any number in the\s+"
-          r"condition must match `(min_paid_usd)`[^#]*?allowance for these forms\.\s+- `([^`]+)`\s+- `([^`]+)`",
+          r"condition must match `(min_paid_usd)`[^#]*?whole clause\s+`([^`]+)`[^#]*?allowance for these forms\.\s+- `([^`]+)`\s+- `([^`]+)`",
           _payment_tiers, "quotas.UsageQuota.payment_tier and payment threshold controls in tests/test_quotas.py",
           generated=True),
     Claim("CONTRIBUTING.md", r"The writer derives `(value_phrase)` from the unit and period\s+"

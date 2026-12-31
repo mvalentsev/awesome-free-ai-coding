@@ -1307,3 +1307,31 @@ def test_chinese_trial_tokens_use_ten_thousands_only_with_localized_units():
     assert 'amount' not in _row_payload(row)['quotas'][0]
     assert _numbers('75w token 免费额度') == {750000}
     assert _numbers('50w token') == _numbers('50W power') == {50}
+
+
+@respx.mock
+async def test_top_up_request_pair_keeps_both_limits_with_the_payment_condition(tmp_path):
+    from freetier_radar.models import load_registry, save_registry
+    from freetier_radar.quotas import quota_summary
+
+    quote = 'после пополнения баланса — 15 запросов/мин и 90 запросов/сутки'
+    tier = dict(quote=quote, unit='requests', scope='account', amount_from_quote=True)
+    entry = Entry.model_validate({**BASE, 'quotas': [dict(tier, period=p) for p in ('minute', 'day')]})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [entry])
+    assert path.read_text().count(quote) == 1
+    restored = load_registry(path)[0]
+    assert quota_summary(restored) == '15 requests/minute; 90 requests/day per account (After a top-up)'
+    with pytest.raises(ValueError, match='request tier'):
+        quota_text(dict(tier, period='hour'))
+    with pytest.raises(ValueError, match='condition'):
+        quota_text(dict(tier, period='day', condition='No payment needed'))
+    terms = respx.get(entry.probe.endpoint)
+    async with httpx.AsyncClient() as client:
+        for published, expected in [(quote, ProbeStatus.PASS),
+                                    (quote.replace('90', '80'), ProbeStatus.STALE_IDS),
+                                    (quote.split(' — ')[1], ProbeStatus.STALE_IDS)]:
+            terms.respond(200, text=entry.probe.keywords[0] + ' ' + published)
+            result = await probe_entry(client, restored, attempts=1)
+            assert result.status is expected
+    assert terms.call_count == 3

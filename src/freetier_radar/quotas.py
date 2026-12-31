@@ -337,11 +337,20 @@ class UsageQuota(BaseModel):
         """Return exact selectors from a single quoted payment tier."""
         if self.read != 'page':
             return None
-        tier = re.fullmatch(r'("min_paid_usd":(?:0|[1-9][0-9]*),)("rpm":[1-9][0-9]*),("rpd":[1-9][0-9]*)}', self.quote)
+        # https://getheli.ru/free, checked 2026-12-31. The second pair
+        # applies only after funding the account.
+        tier = re.fullmatch(
+            rf'(после пополнения баланса) — (?P<minute>{_COUNT} запросов/мин) и (?P<day>{_COUNT} запросов/сутки)',
+            self.quote)
+        condition = 'After a top-up' if tier else ''
+        if not tier:
+            tier = re.fullmatch(
+                r'("min_paid_usd":(?:0|[1-9][0-9]*),)(?P<minute>"rpm":[1-9][0-9]*),(?P<day>"rpd":[1-9][0-9]*)}',
+                self.quote)
         if tier:
-            if self.unit != 'requests' or self.period not in ('minute', 'day') or self.window != 1:
+            if self.unit != 'requests' or self.period not in tier.groupdict() or self.window != 1:
                 raise ValueError('quota unit and period must match the quoted request tier')
-            return tier[1], tier[2 if self.period == 'minute' else 3], ''
+            return tier[1], tier[self.period], condition
         # https://inferall.ai/docs/rate-limits, checked 2026-12-24.
         if upgrade := re.fullmatch(
                 rf'(the \${_COUNT} [a-z -]+) raises that to (?P<rate>{_COUNT} (?:chat )?(?:calls|requests) a day)',
@@ -608,7 +617,7 @@ class UsageQuota(BaseModel):
                      'one-hour sessions':r'\bone.hour sessions?\b', 'sessions':r'\bsessions?\b',
                      'list-price value':r'\b(?:list.price|value.based)\b'}.get(self.unit, r'\b' + self.unit + r'\b')
             periods = {'second':r'\b(?:seconds?|secs?|rps)\b',
-                       'minute':r'\b(?:minutes?|min|menit|rpm|tpm|минуту)\b', 'hour':r'\b(?:hours?|rph)\b|小时',
+                       'minute':r'\b(?:minutes?|min|menit|rpm|tpm|минуту|мин)\b', 'hour':r'\b(?:hours?|rph)\b|小时',
                        'day':r'\b(?:days?|daily|hari|rpd|günde|günlük|сутки)\b|每天|每日|24小时', 'week':r'\b(?:weeks?|weekly)\b|周',
                        'month':r'\b(?:months?|monthly|mo)\b|每月|月',
                        'one-time':r'\b(?:one.time|sign.?up|welcome|initial|new accounts?|new users?|registration|trials?|preview|once|first time|account starts with)\b|注册|首次|试用|仅可领取一次|在关闭后无法重新开启',

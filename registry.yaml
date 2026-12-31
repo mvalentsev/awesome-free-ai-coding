@@ -14638,12 +14638,24 @@ entries:
     unit: requests
     period: minute
     scope: account
-    quote: &heli-quota-1-quote 10 запросов в минуту и 100 запросов в сутки
+    label: Before a top-up
+    quote: &heli-quota-1-quote 4 запросов в минуту и 20 запросов в сутки
   - amount_from_quote: true
     unit: requests
     period: day
     scope: account
+    label: Before a top-up
     quote: *heli-quota-1-quote
+  - amount_from_quote: true
+    unit: requests
+    period: minute
+    scope: account
+    quote: &heli-quota-3-quote после пополнения баланса — 10 запросов/мин и 60 запросов/сутки
+  - amount_from_quote: true
+    unit: requests
+    period: day
+    scope: account
+    quote: *heli-quota-3-quote
   free_part: models
   models: []
   api:

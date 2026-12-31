@@ -3,7 +3,7 @@ layout: default
 title: 'Heli free tier: limits, free models, verified 2026-12-29'
 description: OpenAI-compatible API for testing and prototyping after email verification. The free model guide allows a zero balance with verified email. The general terms say zero-balance calls return HTTP 402. Check the free route before funding an account. Models can change without notice. Upstream providers…
 permalink: /providers/heli/
-last_modified_at: 2026-12-29
+last_modified_at: 2026-12-31
 crumb: Heli
 ---
 
@@ -23,7 +23,9 @@ No free model family is currently listed here; callable ids, where the row has t
 
 ## Limits, in the vendor's words
 
-10 requests/minute; 100 requests/day per account
+Before a top-up: 4 requests/minute; 20 requests/day per account
+
+10 requests/minute; 60 requests/day per account (After a top-up)
 
 The free model guide allows a zero balance with verified email. The general terms say zero-balance calls return HTTP 402. Check the free route before funding an account. Models can change without notice. Upstream providers receive request content and may process it abroad.
 

@@ -365,6 +365,9 @@ For a page fragment of the form `"min_paid_usd":5,"rpm":20,"rpd":800}`,
 set `amount_from_quote: true` and describe the spending condition. The writer
 selects `rpm` for minute quotas and `rpd` for day quotas. Any number in the
 condition must match `min_paid_usd`. Keep separate fragments for different tiers.
+For paired rates after a top-up, use the whole clause
+`после пополнения баланса — N запросов/мин и M запросов/сутки`
+for both periods. The writer derives the condition and both limits.
 For a daily upgrade, quote the whole clause once. With `amount_from_quote: true`
 the writer derives both the payment condition and the allowance for these forms.
 

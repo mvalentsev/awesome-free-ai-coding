@@ -24299,25 +24299,49 @@
       ],
       "card_required": false,
       "offering": "OpenAI-compatible API for testing and prototyping after email verification.",
-      "limits": "10 requests/minute; 100 requests/day per account\n\nThe free model guide allows a zero balance with verified email. The general terms say zero-balance calls return HTTP 402. Check the free route before funding an account. Models can change without notice. Upstream providers receive request content and may process it abroad.",
+      "limits": "Before a top-up: 4 requests/minute; 20 requests/day per account\n\n10 requests/minute; 60 requests/day per account (After a top-up)\n\nThe free model guide allows a zero balance with verified email. The general terms say zero-balance calls return HTTP 402. Check the free route before funding an account. Models can change without notice. Upstream providers receive request content and may process it abroad.",
       "quotas": [
+        {
+          "amount": 4.0,
+          "unit": "requests",
+          "period": "minute",
+          "scope": "account",
+          "label": "Before a top-up",
+          "source": "https://getheli.ru/free",
+          "quote": "4 запросов в минуту и 20 запросов в сутки",
+          "value_phrase": "4 запросов в минуту"
+        },
+        {
+          "amount": 20.0,
+          "unit": "requests",
+          "period": "day",
+          "scope": "account",
+          "label": "Before a top-up",
+          "source": "https://getheli.ru/free",
+          "quote": "4 запросов в минуту и 20 запросов в сутки",
+          "value_phrase": "20 запросов в сутки"
+        },
         {
           "amount": 10.0,
           "unit": "requests",
           "period": "minute",
           "scope": "account",
+          "condition": "After a top-up",
+          "condition_quote": "после пополнения баланса",
           "source": "https://getheli.ru/free",
-          "quote": "10 запросов в минуту и 100 запросов в сутки",
-          "value_phrase": "10 запросов в минуту"
+          "quote": "после пополнения баланса — 10 запросов/мин и 60 запросов/сутки",
+          "value_phrase": "10 запросов/мин"
         },
         {
-          "amount": 100.0,
+          "amount": 60.0,
           "unit": "requests",
           "period": "day",
           "scope": "account",
+          "condition": "After a top-up",
+          "condition_quote": "после пополнения баланса",
           "source": "https://getheli.ru/free",
-          "quote": "10 запросов в минуту и 100 запросов в сутки",
-          "value_phrase": "100 запросов в сутки"
+          "quote": "после пополнения баланса — 10 запросов/мин и 60 запросов/сутки",
+          "value_phrase": "60 запросов/сутки"
         }
       ],
       "free_part": "models",
@@ -24396,7 +24420,7 @@
           "google/gemma-4-31b-it:free"
         ],
         "what": "OpenAI-compatible API for testing and prototyping after email verification.",
-        "limits": "10 requests/minute; 100 requests/day per account\n\nThe free model guide allows a zero balance with verified email. The general terms say zero-balance calls return HTTP 402. Check the free route before funding an account. Models can change without notice. Upstream providers receive request content and may process it abroad.",
+        "limits": "Before a top-up: 4 requests/minute; 20 requests/day per account\n\n10 requests/minute; 60 requests/day per account (After a top-up)\n\nThe free model guide allows a zero balance with verified email. The general terms say zero-balance calls return HTTP 402. Check the free route before funding an account. Models can change without notice. Upstream providers receive request content and may process it abroad.",
         "why": "",
         "access": "",
         "modelAccess": {},
