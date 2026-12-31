@@ -4005,3 +4005,14 @@ watched:
       about supplied text, without a general coding model or agent.
     reopen_if: >-
       Inola offers free generative chat or an agent for working on existing code.
+  - domains: [inferaft.com]
+    name: Inferaft
+    checked_on: '2026-12-31'
+    reason: >-
+      The pricing FAQ at https://inferaft.com/pricing and the API guide at
+      https://inferaft.com/llms.txt confirm that daily free text tokens ended
+      before the advertised deadline. Plans and prepaid credits are paid.
+      The site lists no generally available free pass for new accounts.
+    reopen_if: >-
+      Inferaft announces a new free API allowance or a publicly available
+      no-card pass and documents the eligible models and limits.

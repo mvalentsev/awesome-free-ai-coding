@@ -17,7 +17,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, ValidationInfo, field_validator, model_validator
 
 from .words import number
-from .quotas import QuotaScriptField, UsageQuota, QuotaTable, _numbers
+from .quotas import QuotaScriptField, UsageQuota, QuotaTable, _COUNT, _numbers
 from .source_urls import valid_source_url
 from .countries import ordered_quoted_codes, quoted_codes
 from .yaml_data import load_yaml
@@ -1438,16 +1438,19 @@ class ModelBinding(BaseModel):
 OUTPUT_ALIAS_QUOTE = (f"{OPENCODE_LEGACY_OUTPUT_FIELD} Limit on the number of response tokens. "
                       f"{OPENCODE_OUTPUT_FIELD} is understood the same way.")
 OUTPUT_CAP_RULE = f"A {OPENCODE_LEGACY_OUTPUT_FIELD} above {{}} is answered with 400"
+OUTPUT_CLAMP_RULE = ("The output is capped at {} tokens: a "
+                     f"{OPENCODE_LEGACY_OUTPUT_FIELD} larger than that or missing is treated as {{}}")
 OUTPUT_RANGE_RULE = (f"{OPENCODE_LEGACY_OUTPUT_FIELD} and {OPENCODE_OUTPUT_FIELD} accept {{}} to {{}} "
                      "and must agree when both are sent. The default is {} when neither is sent.")
 
 
-def _output_pattern(rule: str) -> re.Pattern[str]:
+def _output_pattern(rule: str, count: str = r"[1-9][0-9]*") -> re.Pattern[str]:
     """Capture only the numeric slots in the documented rule, keeping literal numbers intact."""
-    return re.compile(r"([1-9][0-9]*)".join(map(re.escape, rule.split("{}"))))
+    return re.compile(f"({count})".join(map(re.escape, rule.split("{}"))))
 
 
 _OUTPUT_CAP = _output_pattern(OUTPUT_CAP_RULE)
+_OUTPUT_CLAMP = _output_pattern(OUTPUT_CLAMP_RULE, _COUNT)
 _OUTPUT_RANGE = _output_pattern(OUTPUT_RANGE_RULE)
 
 
@@ -1469,12 +1472,12 @@ class OutputBudgetSource(BaseModel):
     def request_budget(self) -> int | None:
         if not self.alias_quote:
             return limits[1] if (limits := self.paired_limits) else None
-        # https://nexroute.run/docs, checked 2026-12-30. The HTTP error code
-        # is not an alternative output budget. Both clauses must still hold.
-        cap = _OUTPUT_CAP.fullmatch(self.quote)
-        if not cap or self.alias_quote != OUTPUT_ALIAS_QUOTE:
-            raise ValueError("output alias needs both the equivalence and rejection threshold")
-        return int(cap[1])
+        # https://nexroute.run/docs, checked 2026-12-31. The service now
+        # clamps large requests. Keep the older rejection rule for history.
+        cap = _OUTPUT_CAP.fullmatch(self.quote) or _OUTPUT_CLAMP.fullmatch(self.quote)
+        if not cap or len(set(cap.groups())) != 1 or self.alias_quote != OUTPUT_ALIAS_QUOTE:
+            raise ValueError("output alias needs equivalent parameters and one consistent cap")
+        return int(cap[1].replace(",", ""))
 
     @field_validator("source")
     @classmethod
@@ -1542,7 +1545,7 @@ class ApiInfo(BaseModel):
         return limits[0] if limits else None
 
     def request_cap(self, mid: str) -> int | None:
-        """Only an explicit rejection threshold caps other clients' requests."""
+        """Use a shared parameter cap across clients, leaving defaults client-specific."""
         source = self.opencode_output_sources.get(mid)
         return source.request_budget if source and source.alias_quote else None
 
@@ -2871,7 +2874,7 @@ def _deadline_label(until: datetime | date) -> str:
     return f"{until.isoformat()} UTC"
 
 
-def access_words(access: FreeAccess | None, *, compact: bool = False) -> str:
+def access_words(access: FreeAccess | None, *, compact: bool = False, historical: bool = False) -> str:
     if access is None:
         return ""
     words = []
@@ -2889,7 +2892,7 @@ def access_words(access: FreeAccess | None, *, compact: bool = False) -> str:
     if access.minimum_balance_usd:
         words.append(f"requires a balance of at least ${access.minimum_balance_usd:g}")
     if access.until:
-        prefix = "until" if compact else "free until"
+        prefix = "original deadline" if historical else ("until" if compact else "free until")
         words.append(f"{prefix} {_deadline_label(access.until)}")
     return "; ".join(words)
 

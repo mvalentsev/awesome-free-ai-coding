@@ -734,6 +734,11 @@ entries:
       quote: Tidepool Alpha Free is a stealth model that's free on OpenCode for a
         limited time.
       reviewed_on: '2026-12-29'
+    - name: Crux-Alpha Free
+      source: *opencode-source-1
+      quote: Crux-Alpha Free is a stealth model that's free on OpenCode for a limited
+        time.
+      reviewed_on: '2026-12-31'
   first_seen: '2026-07-19'
   last_verified: '2026-12-31'
   probe_failures: 0
@@ -4021,29 +4026,17 @@ entries:
   url: https://www.sensenova.cn
   source_urls:
   - https://www.sensenova.cn/token-plan
-  - &sensenova-source-2 https://www.sensenova.cn/en/token-plan
+  - https://www.sensenova.cn/en/token-plan
   - &sensenova-source-3 https://raw.githubusercontent.com/OpenSenseNova/SenseNova6.8/main/API.md
   - https://platform.sensenova.cn/en/docs
   card_required: false
   offering: SenseNova chat API during public beta. Registration and identity verification
     required.
-  limits: The Free plan card lists SenseNova 6.9 Flash. Its FAQ still names Flash
-    Lite. The API guide lists two rolling allowances during the public beta. General
-    points cover unlocked models, up to 120,000 in five hours and 1,200,000 a week.
-    Flash Lite draws first from its own pool, with the five-hour limit above and a
-    weekly limit of 600,000 points. It then uses general points. Check both balances
-    and model access in the console.
-  quotas:
-  - amount_from_quote: true
-    unit: credits
-    period: hour
-    window_from_quote: true
-    scope: account
-    state: disputed
-    label: Free plan FAQ
-    source: *sensenova-source-2
-    quote: The Free beta shows 60,000 credits / 5 hours.
-    reviewed_on: '2026-12-30'
+  limits: The Free plan lists SenseNova 6.9 Flash. The API guide describes two rolling
+    budgets during the public beta. Unlocked models share 120,000 general points per
+    five hours and 1,200,000 per week. Flash Lite uses its own 60,000 points per five
+    hours and 600,000 per week first, then draws on general points. Check which models
+    your account has unlocked and both balances in the console.
   free_part: models
   models:
   - family: sensenova-6.8-flash-lite
@@ -12448,7 +12441,6 @@ entries:
     models in the same account group may be metered.
   free_part: models
   models:
-  - family: glm-4.6v-flash
   - family: laguna-xs-2.1
   - family: nemotron-3-ultra-550b-a55b-uncensored
     aa_auto: false
@@ -12471,7 +12463,6 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - glm-4.6v-flash:free
     - laguna-xs-2.1:free
     - nemotron-3-ultra-550b-a55b-uncensored:free
     - nemotron-3-ultra-550b-a55b:free
@@ -12479,17 +12470,12 @@ entries:
     - nemotron-3.5-lightning-30b-a3b-uncensored:free
     - nemotron-3.5-lightning-30b-a3b:free
     - nemotron-3.5-super-vl-120b-a12b:free
-    - &crowllm-model-9 nemotron-3.5-super-vl:free
-    - &crowllm-model-10 step-5-preview:free
+    - &crowllm-model-8 step-5-preview:free
     - typhoon-v2.5-30b-a3b-instruct
     - glm-5.3-flash:free
     - deepseek-v4-flash-0731:free
     model_bindings:
-      *crowllm-model-9:
-        family: nemotron-3.5-super-vl-120b-a12b
-        source: https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/modelcard
-        quote: NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4
-      *crowllm-model-10:
+      *crowllm-model-8:
         family: step-5-preview-600b-a27b
         source: https://build.nvidia.com/stepfun-ai/step-5-preview
         quote: 'Preview of StepFun''s Step 5: ~600B-total / 27B-active multimodal
@@ -13430,7 +13416,7 @@ entries:
     scope: person
     label: Guest
     source: *scoutcode-source-2
-    quote: &scoutcode-quota-1-quote Free without one 10 requests a minute, 200 a day
+    quote: &scoutcode-quota-1-quote Free without one 10 requests a minute, 50 a day
   - amount_from_quote: true
     unit: requests
     period: day
@@ -13782,8 +13768,8 @@ entries:
   - https://nexroute.run/api/public/config
   - api.base_url/models
   card_required: false
-  offering: Daily chat API quota with email signup. Linking Telegram triples both
-    daily limits.
+  offering: Daily free API quota with email signup. The Telegram bonus applies only
+    to paid models.
   limits: All keys share the daily allowance for chat and embeddings. Send one request
     at a time. Once either limit is reached, further calls automatically spend any
     available balance at the listed rates. With no balance, the API returns `429 free_quota_exceeded`.
@@ -13795,7 +13781,7 @@ entries:
     period: day
     scope: account
     label: Free tier by email
-    quote: &nexroute-quota-1-quote Per day by e-mail 10,000 tokens 20 requests
+    quote: &nexroute-quota-1-quote Per day by e-mail 100,000 tokens 200 requests
     period_quote: &nexroute-quota-1-period_quote Per day
   - amount_from_quote: true
     unit: requests
@@ -13840,7 +13826,8 @@ entries:
     opencode_output_sources:
       *nexroute-model-1:
         source: *nexroute-source-2
-        quote: A max_tokens above 512 is answered with 400
+        quote: 'The output is capped at 2,048 tokens: a max_tokens larger than that
+          or missing is treated as 2,048'
         alias_quote: max_tokens Limit on the number of response tokens. max_completion_tokens
           is understood the same way.
     note: Create a key in the dashboard. Check the remaining quota before sending
@@ -13860,7 +13847,7 @@ entries:
     keywords:
     - A permanent free level alongside the trial credit.
     - always free Models granite-4.0-h-micro
-    - With Telegram × 3 more tokens and requests
+    - credit for the paid models; the free quota stays the same
     - Past the quota the free models continue for the balance
     - *nexroute-quota-4-quote
     - *nexroute-quota-5-quote
@@ -13920,12 +13907,13 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - nvidia/nemotron-3.5-super-vl-120b-a12b
     - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
     - nvidia/nemotron-3.5-lightning-30b-a3b
     - poolside/laguna-xs-2.1
     - thinkingmachines/inkling-2-mini
     - qwen/qwen4-35b-a3b
+    - nvidia/nemotron-3-ultra-550b-a55b
+    - thinkingmachines/inkling-2-small
     anthropic_base_url: https://api.inferall.ai
     exact_routing_header: 'X-Inferall-Routing: exact'
     note: By default the gateway may switch models. The generated configurations disable
@@ -13950,63 +13938,59 @@ entries:
 - id: supertoken
   name: SuperToken
   category: aggregator
-  url: &supertoken-source-1 https://std.ai.id/en/free/
+  url: &supertoken-source-1 https://supertoken.id/en/free/
   source_urls:
   - *supertoken-source-1
-  - &supertoken-source-2 https://std.ai.id/en/models/
-  - https://std.ai.id/en/docs/
-  - https://std.ai.id/en/about/
-  - https://std.ai.id/en/pricing/
-  - https://std.ai.id/en/privacy/
-  - &supertoken-source-7 https://std.ai.id/en/terms/
-  - https://std.ai.id/models.json
+  - https://supertoken.id/en/models/
+  - https://supertoken.id/en/docs/
+  - https://supertoken.id/en/about/
+  - https://supertoken.id/en/pricing/
+  - https://supertoken.id/en/privacy/
+  - &supertoken-source-7 https://supertoken.id/en/terms/
+  - &supertoken-source-8 https://supertoken.id/api/models
+  - https://supertoken.id/api/free
   card_required: false
-  offering: Free chat models with a personal API key for Chat Completions and Messages.
-  limits: Sign in with Google or Telegram. The public demo shares a daily quota across
-    users. SuperToken does not specify a quota for personal keys. It records usage
-    counts and says “Request contents are forwarded to the upstream model provider
-    and not kept.” Check upstream policies before sending private code.
+  offering: Free chat models with a private API key for registered accounts.
+  limits: Sign in with Google or Telegram. Free Models use a daily allowance per account.
+    The separate Free Tier pool is shared across users. Use the access label and quota
+    multiplier in the live list. The ID prefix alone can be misleading. SuperToken
+    records usage counts and says “Request contents are forwarded to the upstream
+    model provider and not kept.” Check upstream policies before sending private code.
   free_part: models
   models: []
   api:
-    base_url: https://std.ai.id/v1
-    key_url: https://std.ai.id/login
+    base_url: https://api.supertoken.id/v1
+    key_url: https://supertoken.id/login
     auth: api-key
     openai_compatible: true
     model_ids:
-    - st/deepseek-v4.1-flash-free
-    - st/MiniMaxAI/MiniMax-M2.7:FREE
-    - st/deepseek-ai/DeepSeek-V4-Flash-0731-free
-    - st/zai-org/GLM-5.3-Flash:FREE
-    - &supertoken-model-5 st/auto
-    no_family_ids:
-    - *supertoken-model-5
-    anthropic_base_url: https://std.ai.id
-    note: Create a key under Dashboard → API keys. Copy the full ID from a “Registered
-      Free Models” row. Similar IDs can require prepaid credit. The automatic option
-      lets the gateway choose the model.
+    - supertoken/step-3.5-flash
+    - supertoken/step-3.5-flash-2603
+    - supertoken/step-3.7-flash
+    - supertoken/step-5
+    anthropic_base_url: https://api.supertoken.id
+    note: Create a private key under Dashboard → API keys. Copy the full ID from the
+      Free Models list. A similar name can require prepaid credit.
   border:
     left_out: []
-    'on': '2026-12-25'
+    'on': '2026-12-31'
     source: *supertoken-source-7
   probe:
     type: page-keywords
     endpoint: *supertoken-source-1
     keywords:
-    - Free models with your own key
-    - Sign in and use an API key from the dashboard for these models.
+    - The SuperToken free AI API requires a registered account and a private API key
+      from the dashboard
+    - Free Models (st/*:FREE) use a per-account daily allowance.
     free_marker: ''
     require_zero_price: false
-    authenticated_models: true
+    catalog: *supertoken-source-8
+    discover_catalog_matches: true
+    catalog_requirements:
+      enabled: true
+      access: free_user
+      health.health: ok
     machinery_keywords: []
-    model_plan:
-      headers:
-      - &supertoken-model_plan-1 Model ID
-      - &supertoken-model_plan-2 Access
-      name_column: *supertoken-model_plan-1
-      plan_column: *supertoken-model_plan-2
-      included_value: Registered Free Models
-      source: *supertoken-source-2
   first_seen: '2026-12-25'
   last_verified: '2026-12-28'
   probe_failures: 1
@@ -14397,18 +14381,18 @@ entries:
     unit: requests
     scope: ip
     label: Short requests shared with the website before verification
-    quote: &abliteratedai-quota-1-quote The website and public trial key share three
-      short requests.
-    value_phrase: three short requests
-    reviewed_on: '2026-12-28'
+    quote: &abliteratedai-quota-1-quote Try up to 3 short requests without signing
+      up.
+    reviewed_on: '2026-12-31'
   - amount_from_quote: true
     unit: requests
     period: day
     scope: ip
     condition: after Playground verification, while shared credit lasts
-    condition_quote: After verification in the Playground
+    condition_quote: while shared credit lasts
     reset: Both reset at midnight UTC
-    quote: the daily limit is 20 requests per IP (UTC), subject to available credit.
+    quote: After verification in the Playground, the limit is 20 requests per IP per
+      UTC day, while shared credit lasts.
     reviewed_on: '2026-12-28'
   free_part: models
   models: []
@@ -14432,7 +14416,8 @@ entries:
     endpoint: *abliteratedai-source-1
     keywords:
     - *abliteratedai-quota-1-quote
-    - Personal keys use paid balance.
+    - Chat and the public trial key share an allowance.
+    - Personal API keys use your paid balance.
     free_marker: ''
     require_zero_price: false
     catalog: api.base_url/models
@@ -14534,6 +14519,10 @@ entries:
     machinery_keywords: []
   first_seen: '2026-12-29'
   last_verified: '2026-12-29'
+  delisted:
+    'on': '2026-12-31'
+    reason: the free daily text allowance ended early and new text requests require
+      credits, a paid plan or an eligible pass
   probe_failures: 1
   provisional: true
   rank: 57
@@ -14739,19 +14728,25 @@ entries:
     key_url: https://wireseal.dev/keys
     auth: api-key
     openai_compatible: true
-    model_ids: []
-    no_ids: the available IDs can change between catalog updates
+    model_ids:
+    - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+    - nvidia/nemotron-3.5-lightning:free
+    - nvidia/nemotron-3.5-super-vl:free
+    - reflection/beam-contributor
+    - recursive/flint-v1.1:free
+    - upstage/solar-mini-4-5-free
+    - liquid/lfm-3-1.7b:free
+    - &wireseal-model-8 stealth/glyph-cluster
+    - prime-intellect/intellect-4:free
+    no_family_ids:
+    - *wireseal-model-8
     anthropic_base_url: https://api.wireseal.dev
     codex:
       source: *wireseal-source-6
       quote: How to Run Codex CLI Free (OpenAI /v1/responses Gateway)
-    note: Check `/v1/models?provider=kilo-gateway` with your Wireseal key before each
-      session. Look for a live route with tool support that needs no separate provider
-      key. The `:zdr` option blocks this pool.
-    notice:
-      since: '2026-12-30'
-      text: The shared Kilo Gateway pool has no reliable tool-capable route. A model
-        marked live in the general catalog may require a separate provider key.
+    note: Check `/v1/models?provider=kilo-gateway` before each session. The shared
+      routes change frequently. Choose a live model with tool support that needs no
+      separate provider key. The `:zdr` option blocks this pool.
   data_use:
     trains: 'yes'
     quote: Non-ZDR / Trains (may archive or train on free traffic)

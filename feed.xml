@@ -5,8 +5,22 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-31T00:00:20Z</updated>
+  <updated>2026-12-31T14:34:53Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/crowllm/20261231T143453Z</id>
+    <title>Free models changed: CrowLLM (free models)</title>
+    <link rel="alternate" href="https://crowllm.com"/>
+    <updated>2026-12-31T14:34:53Z</updated>
+    <summary type="text">dropped glm-4.6v-flash · free models: laguna-xs-2.1, nemotron-3-ultra-550b-a55b-uncensored, nemotron-3-ultra, nemotron-3.5-bolt-e4b, nemotron-3.5-lightning-30b-a3b-uncensored, nemotron-3.5-lightning, nemotron-3.5-super-vl-120b-a12b, step-5-preview-600b-a27b, typhoon-v2.5-30b-a3b-instruct</summary>
+  </entry>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/inferaft/20261231T143453Z</id>
+    <title>Archived: Inferaft</title>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferaft/"/>
+    <updated>2026-12-31T14:34:53Z</updated>
+    <summary type="text">delisted on 2026-12-31: the free daily text allowance ended early and new text requests require credits, a paid plan or an eligible pass</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/kilo-code/20261231T000020Z</id>
     <title>Free models changed: Kilo Code</title>
@@ -94,7 +108,7 @@
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/inferaft/20261229T010340Z</id>
     <title>Added: Inferaft</title>
-    <link rel="alternate" href="https://inferaft.com/"/>
+    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferaft/"/>
     <updated>2026-12-29T01:03:40Z</updated>
     <summary type="text">Daily token allowance for coding and chat with Google sign-in, subject to available capacity. · free models: deepseek-v4.1-flash-1214</summary>
   </entry>
@@ -206,7 +220,7 @@
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/supertoken/20261225T200646Z</id>
     <title>Added: SuperToken</title>
-    <link rel="alternate" href="https://std.ai.id/en/free/"/>
+    <link rel="alternate" href="https://supertoken.id/en/free/"/>
     <updated>2026-12-25T20:06:46Z</updated>
     <summary type="text">Free chat models with a personal API key for Chat Completions and Messages.</summary>
   </entry>
@@ -342,19 +356,5 @@
     <link rel="alternate" href="https://nandai.org/ai"/>
     <updated>2026-12-21T07:52:53Z</updated>
     <summary type="text">added qwen4-35b-a3b · free models: lfm2-8b-a1b, inkling-2-mini, qwen3.8-27b, qwen4-35b-a3b</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/freeai/20261221T075253Z</id>
-    <title>Added: FreeAI.com</title>
-    <link rel="alternate" href="https://www.freeai.com/"/>
-    <updated>2026-12-21T07:52:53Z</updated>
-    <summary type="text">OpenAI-compatible Chat Completions with automatic routing across available free models.</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/thegitai/20261221T075253Z</id>
-    <title>Free models changed: TheGitAI</title>
-    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/thegitai/"/>
-    <updated>2026-12-21T07:52:53Z</updated>
-    <summary type="text">added claude-haiku-5.5, glm-5.3-flash, glm-5.4, gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, grok-4.7, inkling-2-small, kimi-k3.1-pro, minimax-m3.1-flash · free models: gpt-6-luna, gpt-6.1-terra, gpt-6.2-sol, claude-haiku-5.5, kimi-k3.1-pro, glm-5.4, glm-5.3-flash, minimax-m3.1-flash, inkling-2-small, grok-4.7</summary>
   </entry>
 </feed>

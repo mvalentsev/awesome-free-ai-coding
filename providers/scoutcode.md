@@ -25,7 +25,7 @@ No free model family is currently listed here; callable ids, where the row has t
 
 Guest: 10 requests/minute per person
 
-Guest: 200 requests/day per person. The limits reset at midnight UTC.
+Guest: 50 requests/day per person. The limits reset at midnight UTC.
 
 Verified: 15 requests/minute per account
 

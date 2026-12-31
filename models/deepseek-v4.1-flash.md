@@ -104,7 +104,7 @@ Complete your account information before activation. Model snapshots have separa
 
 ## Related models
 
-- [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) — free at opencode, Freebuff, Inferaft (until 2027-01-08 UTC), TokenRouter, AMD Radeon Cloud Token Factory, WorkBuddy (Tencent) (until 2026-12-31 UTC) and OrcaRouter (free models)
+- [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) — free at opencode, Freebuff, TokenRouter, AMD Radeon Cloud Token Factory, WorkBuddy (Tencent) (until 2026-12-31 UTC) and OrcaRouter (free models)
 - [`deepseek-v3.2`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v3.2/) — free at Kiro
 - [`deepseek-v4-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-flash/) — free at AtomCode, FreeInference (Harvard SEAS) and Alibaba Cloud Model Studio (DashScope, international) (existing quota only)
 - [`deepseek-v4-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4-pro/) — free at Alibaba Cloud Model Studio (DashScope, international) (existing quota only)

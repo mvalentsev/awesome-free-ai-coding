@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Free LLM models by name: who serves each one free, provider probes 2026-12-28 or later'
-description: 141 model families the list's 141 live rows serve free, and every row that serves each one; 88 of them have a page of their own with the limits in the vendor's words and the ids to call.
+description: 141 model families the list's 140 live rows serve free, and every row that serves each one; 88 of them have a page of their own with the limits in the vendor's words and the ids to call.
 permalink: /models/
 last_modified_at: 2026-12-31
 model_sort: true
@@ -18,7 +18,7 @@ sortable_model_index: true
 
 | Model | Free at |
 |---|---|
-| [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) <small>Index 39.6</small> · notable | [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/), [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/), [Inferaft](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferaft/) (until 2027-01-08 UTC), [TokenRouter](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/), [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/), [WorkBuddy (Tencent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/) (until 2026-12-31 UTC), [OrcaRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/orcarouter/) |
+| [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) <small>Index 39.6</small> · notable | [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/), [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/), [TokenRouter](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/), [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/), [WorkBuddy (Tencent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/) (until 2026-12-31 UTC), [OrcaRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/orcarouter/) |
 | [`muse-ember-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/) <small>Index 37.4</small> | [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) |
 | [`glm-5.4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/) <small>Index 37.2</small> | [ZCode (Z.ai)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zcode/) |
 | [`mimo-v2.6-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-pro/) <small>Index 27.5</small> | [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/) |
@@ -72,7 +72,7 @@ sortable_model_index: true
 | `glm-4.1v-thinking-flash` | [NovAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/novai/) |
 | `glm-4.5-flash` | [Z.ai (Zhipu GLM)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zai-glm/) |
 | [`glm-4.6`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.6/) | [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/) |
-| [`glm-4.6v-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.6v-flash/) | [Z.ai (Zhipu GLM)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zai-glm/), [NovAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/novai/), [CrowLLM (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/crowllm/) |
+| [`glm-4.6v-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.6v-flash/) | [Z.ai (Zhipu GLM)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zai-glm/), [NovAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/novai/) |
 | [`glm-4.7`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.7/) | [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/) |
 | [`glm-4.7-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.7-flash/) | [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/), [Z.ai (Zhipu GLM)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zai-glm/), [Kiosapi.id](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kiosapi-id/), [NovAI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/novai/), [MegaNova](https://mvalentsev.github.io/awesome-free-ai-coding/providers/meganova/) (requires $1 top-up) |
 | [`glm-5`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5/) | [Kiro](https://mvalentsev.github.io/awesome-free-ai-coding/providers/kiro/), [AIHubMix (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/aihubmix/) |

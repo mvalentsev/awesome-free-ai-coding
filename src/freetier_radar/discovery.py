@@ -75,7 +75,9 @@ CURATED_FEEDS = [
     # OpenAI-format APIs only, so every row arrives with a base URL. Leads only,
     # twice over: the maintainer says the table is LLM-generated, and it lists
     # gateways serving gpt-5.x and claude-* "free", G4F (blocklisted here) among them.
-    "https://raw.githubusercontent.com/for-the-zero/Free-LLM-Collection/HEAD/README.md",
+    # Keep the rules, directory and trailing sources through EOF (2026-12-31).
+    *_sections("https://raw.githubusercontent.com/for-the-zero/Free-LLM-Collection/HEAD/README.md",
+               "free-llm-collection", "markdown", ""),
     # A "Credit Card?" column and a base URL per row, so a lead arrives already
     # shaped like an entry. Leads only: its limits can contradict the vendor's own
     # docs. The directory now needs two bounded reads, followed by its base-URL

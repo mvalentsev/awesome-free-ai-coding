@@ -52,6 +52,16 @@ def test_prose_promotion_uses_the_shared_labels_and_its_own_model_page():
     assert not data['entries'][0]['access_labels']['models']['steady']
 
 
+def test_early_withdrawal_keeps_the_planned_deadline_as_history():
+    row = entry(remaining=False)
+    gone = Entry.model_validate({**row.model_dump(exclude_none=True),
+                                 'delisted': {'on': DAY, 'reason': 'the free preview ended early'}})
+    for record in (row, gone):
+        page = build_provider_page(record, [], DAY)
+        label = 'until' if record is row else 'original deadline'
+        assert f'{label} {END.date()}' in page
+
+
 def test_prose_promotion_expires_at_the_writer_clock_and_preserves_the_free_plan(tmp_path):
     path = tmp_path / 'registry.yaml'
     original = entry().model_copy(update={'offering': 'Code with Preview Medium for free', 'limits': QUOTE})

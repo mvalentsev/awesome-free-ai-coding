@@ -160,7 +160,7 @@ Free OpenAI-compatible Chat Completions with an account API key
 - Limits, in the vendor's words: The Free account queues requests with a low request ceiling and no burst headroom. The free model cards specify no credit card and no trial timer. Other models in the same account group may be metered.
 - Base URL: `https://crowllm.com/v1`
 - Key: `CROWLLM_API_KEY` — get one at <https://crowllm.com/keys>
-- Callable ids: `nemotron-3.5-super-vl-120b-a12b:free`, `nemotron-3.5-super-vl:free`
+- Callable ids: `nemotron-3.5-super-vl-120b-a12b:free`
 
 ## Related models
 

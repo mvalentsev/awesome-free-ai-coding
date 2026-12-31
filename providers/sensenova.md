@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'SenseNova (SenseTime 商汤) free tier: limits, free models, verified 2026-12-31'
-description: 'SenseNova chat API during public beta. Registration and identity verification required. Free models: sensenova-6.8-flash-lite. The Free plan card lists SenseNova 6.9 Flash. Its FAQ still names Flash Lite. The API guide lists two rolling allowances during the public beta. General points cover…'
+description: 'SenseNova chat API during public beta. Registration and identity verification required. Free models: sensenova-6.8-flash-lite. The Free plan lists SenseNova 6.9 Flash. The API guide describes two rolling budgets during the public beta. Unlocked models share 120,000 general points per five hours…'
 permalink: /providers/sensenova/
 last_modified_at: 2026-12-31
 crumb: SenseNova (SenseTime 商汤)
@@ -23,9 +23,7 @@ SenseNova chat API during public beta. Registration and identity verification re
 
 ## Limits, in the vendor's words
 
-Free plan FAQ: 60,000 credits/5 hours per account (published sources disagree)
-
-The Free plan card lists SenseNova 6.9 Flash. Its FAQ still names Flash Lite. The API guide lists two rolling allowances during the public beta. General points cover unlocked models, up to 120,000 in five hours and 1,200,000 a week. Flash Lite draws first from its own pool, with the five-hour limit above and a weekly limit of 600,000 points. It then uses general points. Check both balances and model access in the console.
+The Free plan lists SenseNova 6.9 Flash. The API guide describes two rolling budgets during the public beta. Unlocked models share 120,000 general points per five hours and 1,200,000 per week. Flash Lite uses its own 60,000 points per five hours and 600,000 per week first, then draws on general points. Check which models your account has unlocked and both balances in the console.
 
 ## Where it is offered
 

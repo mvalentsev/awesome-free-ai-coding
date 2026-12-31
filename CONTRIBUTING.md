@@ -832,8 +832,9 @@ The catalog must still name at least one of the two parameters for that model.
 
 If the catalog omits its parameter list, an explicit `alias_quote` on the
 same page can establish that the two output parameters are equivalent.
-Pair it with `A max_tokens above N is answered with 400` to set the request
-budget to N. The connection note and LiteLLM default share this cap.
+Pair it with `A max_tokens above N is answered with 400` or
+`The output is capped at N tokens: a max_tokens larger than that or missing is treated as N`
+to set the request budget to N. The connection note and LiteLLM default share this cap.
 An explicit incomplete list still triggers review.
 
 Use `freetier-review client` to record the forwarded request budgets
@@ -1097,7 +1098,14 @@ evidence and a live probe. The `scout-discovery` artifact records
 collected links and page-read coverage before the model runs. If the proposal
 cannot pass the branch checks, the `scout-proposal` artifact keeps its base
 commit, registry patch and report for review. Scout runs discovery before
-repairs. Failed or missing discovery makes the run fail. Sections from the same document
+repairs. It accepts repairs only for the rows sent for correction. Archived
+offers and exact ID findings stay in the report for manual review. Proposed
+repairs must still pass the active quota checks. When a plan and its quotas
+share a version index, Scout reads it once for that proposal. A passing
+probe can restore an archived offer, so changing its evidence requires checking
+the free terms again.
+
+Failed or missing discovery makes the run fail. Sections from the same document
 share their combined prompt budget. If they exceed it, Scout keeps both ends of
 each long section within its individual allowance. For these sections, the
 `scout-discovery` artifact keeps the omitted

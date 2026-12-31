@@ -234,7 +234,7 @@ def test_browser_client_content_tracks_actual_config_changes(tmp_path, client_co
                for key, value in coverage.items())
 
 
-@pytest.mark.parametrize('consumer', ['probe', 'quotes', 'review'])
+@pytest.mark.parametrize('consumer', ['probe', 'scout', 'quotes', 'review'])
 @respx.mock
 async def test_catalog_quota_sources_keep_original_transport(quota_transport_repo, tmp_path, monkeypatch, consumer):
     import curl_cffi
@@ -266,7 +266,13 @@ async def test_catalog_quota_sources_keep_original_transport(quota_transport_rep
             for entry in entries:
                 result = await probe_entry(client, entry, attempts=1, backoff=0)
                 assert result.status is ProbeStatus.STALE_IDS
-                assert f'{expected[entry.id]} could not be checked' in result.detail
+                assert f'{expected[entry.id]}: could not be checked' in result.detail
+                assert 'HTTP 403' in result.detail
+        elif consumer == 'scout':
+            from freetier_radar.scout import probe_check_sync
+            with httpx.Client() as sync:
+                for entry in entries:
+                    assert f'{expected[entry.id]}: source unreadable' in probe_check_sync(entry, sync)
         elif consumer == 'quotes':
             missing, unread = await check_entries(entries, client)
             assert len(missing) == 2 and all(m.unverified for m in missing)

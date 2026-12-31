@@ -1708,6 +1708,12 @@
             "source": "https://opencode.ai/v2/docs/console/models/",
             "quote": "Tidepool Alpha Free is a stealth model that's free on OpenCode for a limited time.",
             "reviewed_on": "2026-12-29"
+          },
+          {
+            "name": "Crux-Alpha Free",
+            "source": "https://opencode.ai/v2/docs/console/models/",
+            "quote": "Crux-Alpha Free is a stealth model that's free on OpenCode for a limited time.",
+            "reviewed_on": "2026-12-31"
           }
         ]
       },
@@ -7844,23 +7850,7 @@
       ],
       "card_required": false,
       "offering": "SenseNova chat API during public beta. Registration and identity verification required.",
-      "limits": "Free plan FAQ: 60,000 credits/5 hours per account (published sources disagree)\n\nThe Free plan card lists SenseNova 6.9 Flash. Its FAQ still names Flash Lite. The API guide lists two rolling allowances during the public beta. General points cover unlocked models, up to 120,000 in five hours and 1,200,000 a week. Flash Lite draws first from its own pool, with the five-hour limit above and a weekly limit of 600,000 points. It then uses general points. Check both balances and model access in the console.",
-      "quotas": [
-        {
-          "amount": 60000.0,
-          "unit": "credits",
-          "period": "hour",
-          "window": 5,
-          "scope": "account",
-          "state": "disputed",
-          "label": "Free plan FAQ",
-          "source": "https://www.sensenova.cn/en/token-plan",
-          "quote": "The Free beta shows 60,000 credits / 5 hours.",
-          "value_phrase": "60,000 credits",
-          "period_quote": "5 hours",
-          "reviewed_on": "2026-12-30"
-        }
-      ],
+      "limits": "The Free plan lists SenseNova 6.9 Flash. The API guide describes two rolling budgets during the public beta. Unlocked models share 120,000 general points per five hours and 1,200,000 per week. Flash Lite uses its own 60,000 points per five hours and 600,000 per week first, then draws on general points. Check which models your account has unlocked and both balances in the console.",
       "free_part": "models",
       "models": [
         {
@@ -7917,7 +7907,7 @@
           "sensenova-6.9-flash"
         ],
         "what": "SenseNova chat API during public beta. Registration and identity verification required.",
-        "limits": "Free plan FAQ: 60,000 credits/5 hours per account (published sources disagree)\n\nThe Free plan card lists SenseNova 6.9 Flash. Its FAQ still names Flash Lite. The API guide lists two rolling allowances during the public beta. General points cover unlocked models, up to 120,000 in five hours and 1,200,000 a week. Flash Lite draws first from its own pool, with the five-hour limit above and a weekly limit of 600,000 points. It then uses general points. Check both balances and model access in the console.",
+        "limits": "The Free plan lists SenseNova 6.9 Flash. The API guide describes two rolling budgets during the public beta. Unlocked models share 120,000 general points per five hours and 1,200,000 per week. Flash Lite uses its own 60,000 points per five hours and 600,000 per week first, then draws on general points. Check which models your account has unlocked and both balances in the console.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -20907,9 +20897,6 @@
           "aa_model": "nemotron-3-5-super-vl"
         },
         {
-          "family": "glm-4.6v-flash"
-        },
-        {
           "family": "laguna-xs-2.1"
         },
         {
@@ -20946,7 +20933,6 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "glm-4.6v-flash:free",
           "laguna-xs-2.1:free",
           "nemotron-3-ultra-550b-a55b-uncensored:free",
           "nemotron-3-ultra-550b-a55b:free",
@@ -20954,18 +20940,12 @@
           "nemotron-3.5-lightning-30b-a3b-uncensored:free",
           "nemotron-3.5-lightning-30b-a3b:free",
           "nemotron-3.5-super-vl-120b-a12b:free",
-          "nemotron-3.5-super-vl:free",
           "step-5-preview:free",
           "typhoon-v2.5-30b-a3b-instruct",
           "glm-5.3-flash:free",
           "deepseek-v4-flash-0731:free"
         ],
         "model_bindings": {
-          "nemotron-3.5-super-vl:free": {
-            "family": "nemotron-3.5-super-vl-120b-a12b",
-            "source": "https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/modelcard",
-            "quote": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4"
-          },
           "step-5-preview:free": {
             "family": "step-5-preview-600b-a27b",
             "source": "https://build.nvidia.com/stepfun-ai/step-5-preview",
@@ -21004,7 +20984,6 @@
       "search": {
         "name": "CrowLLM (free models)",
         "models": [
-          "glm-4.6v-flash",
           "laguna-xs-2.1",
           "nemotron-3-ultra-550b-a55b-uncensored",
           "nemotron-3-ultra",
@@ -21016,7 +20995,6 @@
           "typhoon-v2.5-30b-a3b-instruct"
         ],
         "ids": [
-          "glm-4.6v-flash:free",
           "laguna-xs-2.1:free",
           "nemotron-3-ultra-550b-a55b-uncensored:free",
           "nemotron-3-ultra-550b-a55b:free",
@@ -21024,7 +21002,6 @@
           "nemotron-3.5-lightning-30b-a3b-uncensored:free",
           "nemotron-3.5-lightning-30b-a3b:free",
           "nemotron-3.5-super-vl-120b-a12b:free",
-          "nemotron-3.5-super-vl:free",
           "step-5-preview:free",
           "typhoon-v2.5-30b-a3b-instruct",
           "glm-5.3-flash:free",
@@ -21035,7 +21012,6 @@
         "why": "",
         "access": "",
         "modelAccess": {
-          "glm-4.6v-flash": "",
           "laguna-xs-2.1": "",
           "nemotron-3-ultra-550b-a55b-uncensored": "",
           "nemotron-3-ultra": "",
@@ -22497,7 +22473,7 @@
       ],
       "card_required": false,
       "offering": "Desktop coding agent for Windows, macOS and Linux with free requests, no API key or sign-in required",
-      "limits": "Guest: 10 requests/minute per person\n\nGuest: 200 requests/day per person. The limits reset at midnight UTC.\n\nVerified: 15 requests/minute per account\n\nVerified: 400 requests/day per account. The limits reset at midnight UTC.\n\nEach agent step, including a tool call, counts as a request. Scout can silently switch models or providers and send the same files and conversation to the fallback. The selected model and the name in the response do not guarantee which model ran. Verify a free account for the higher limits. Paid models use separate credit.",
+      "limits": "Guest: 10 requests/minute per person\n\nGuest: 50 requests/day per person. The limits reset at midnight UTC.\n\nVerified: 15 requests/minute per account\n\nVerified: 400 requests/day per account. The limits reset at midnight UTC.\n\nEach agent step, including a tool call, counts as a request. Scout can silently switch models or providers and send the same files and conversation to the fallback. The selected model and the name in the response do not guarantee which model ran. Verify a free account for the higher limits. Paid models use separate credit.",
       "quotas": [
         {
           "amount": 10.0,
@@ -22506,19 +22482,19 @@
           "scope": "person",
           "label": "Guest",
           "source": "https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214",
-          "quote": "Free without one 10 requests a minute, 200 a day",
+          "quote": "Free without one 10 requests a minute, 50 a day",
           "value_phrase": "10 requests a minute"
         },
         {
-          "amount": 200.0,
+          "amount": 50.0,
           "unit": "requests",
           "period": "day",
           "scope": "person",
           "label": "Guest",
           "reset": "The limits reset at midnight UTC.",
           "source": "https://www.scoutcode.dev/models/deepseek-v4.1-flash-1214",
-          "quote": "Free without one 10 requests a minute, 200 a day",
-          "value_phrase": "200 a day"
+          "quote": "Free without one 10 requests a minute, 50 a day",
+          "value_phrase": "50 a day"
         },
         {
           "amount": 15.0,
@@ -22580,7 +22556,7 @@
         "models": [],
         "ids": [],
         "what": "Desktop coding agent for Windows, macOS and Linux with free requests, no API key or sign-in required",
-        "limits": "Guest: 10 requests/minute per person\n\nGuest: 200 requests/day per person. The limits reset at midnight UTC.\n\nVerified: 15 requests/minute per account\n\nVerified: 400 requests/day per account. The limits reset at midnight UTC.\n\nEach agent step, including a tool call, counts as a request. Scout can silently switch models or providers and send the same files and conversation to the fallback. The selected model and the name in the response do not guarantee which model ran. Verify a free account for the higher limits. Paid models use separate credit.",
+        "limits": "Guest: 10 requests/minute per person\n\nGuest: 50 requests/day per person. The limits reset at midnight UTC.\n\nVerified: 15 requests/minute per account\n\nVerified: 400 requests/day per account. The limits reset at midnight UTC.\n\nEach agent step, including a tool call, counts as a request. Scout can silently switch models or providers and send the same files and conversation to the fallback. The selected model and the name in the response do not guarantee which model ran. Verify a free account for the higher limits. Paid models use separate credit.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -23047,30 +23023,30 @@
         "https://nexroute.run/v1/models"
       ],
       "card_required": false,
-      "offering": "Daily chat API quota with email signup. Linking Telegram triples both daily limits.",
-      "limits": "Free tier by email: 10,000 tokens/day per account\n\nFree tier by email: 20 requests/day per account. The quota resets daily at 00:00 UTC\n\nFree models: 1 request/second per key\n\nTelegram bonus: $0.3 once per account (Once per Telegram account)\n\nPaid models before the first top-up: 3 requests/second per key\n\nAll keys share the daily allowance for chat and embeddings. Send one request at a time. Once either limit is reached, further calls automatically spend any available balance at the listed rates. With no balance, the API returns `429 free_quota_exceeded`. Check `Retry-After` before trying again. The gateway records usage metadata and forwards prompts to the selected provider, whose retention policy may differ.",
+      "offering": "Daily free API quota with email signup. The Telegram bonus applies only to paid models.",
+      "limits": "Free tier by email: 100,000 tokens/day per account\n\nFree tier by email: 200 requests/day per account. The quota resets daily at 00:00 UTC\n\nFree models: 1 request/second per key\n\nTelegram bonus: $0.3 once per account (Once per Telegram account)\n\nPaid models before the first top-up: 3 requests/second per key\n\nAll keys share the daily allowance for chat and embeddings. Send one request at a time. Once either limit is reached, further calls automatically spend any available balance at the listed rates. With no balance, the API returns `429 free_quota_exceeded`. Check `Retry-After` before trying again. The gateway records usage metadata and forwards prompts to the selected provider, whose retention policy may differ.",
       "quotas": [
         {
-          "amount": 10000.0,
+          "amount": 100000.0,
           "unit": "tokens",
           "period": "day",
           "scope": "account",
           "label": "Free tier by email",
           "source": "https://nexroute.run/",
-          "quote": "Per day by e-mail 10,000 tokens 20 requests",
-          "value_phrase": "10,000 tokens",
+          "quote": "Per day by e-mail 100,000 tokens 200 requests",
+          "value_phrase": "100,000 tokens",
           "period_quote": "Per day"
         },
         {
-          "amount": 20.0,
+          "amount": 200.0,
           "unit": "requests",
           "period": "day",
           "scope": "account",
           "label": "Free tier by email",
           "reset": "The quota resets daily at 00:00 UTC",
           "source": "https://nexroute.run/",
-          "quote": "Per day by e-mail 10,000 tokens 20 requests",
-          "value_phrase": "20 requests",
+          "quote": "Per day by e-mail 100,000 tokens 200 requests",
+          "value_phrase": "200 requests",
           "period_quote": "Per day"
         },
         {
@@ -23115,12 +23091,12 @@
           "granite-4.0-h-micro"
         ],
         "opencode_output_tokens": {
-          "granite-4.0-h-micro": 512
+          "granite-4.0-h-micro": 2048
         },
         "opencode_output_sources": {
           "granite-4.0-h-micro": {
             "source": "https://nexroute.run/docs",
-            "quote": "A max_tokens above 512 is answered with 400",
+            "quote": "The output is capped at 2,048 tokens: a max_tokens larger than that or missing is treated as 2,048",
             "alias_quote": "max_tokens Limit on the number of response tokens. max_completion_tokens is understood the same way."
           }
         },
@@ -23145,7 +23121,7 @@
         "keywords": [
           "A permanent free level alongside the trial credit.",
           "always free Models granite-4.0-h-micro",
-          "With Telegram × 3 more tokens and requests",
+          "credit for the paid models; the free quota stays the same",
           "Past the quota the free models continue for the balance",
           "No balance is credited at sign-up: link Telegram in your dashboard, and $0.30 will land in your balance — one per Telegram account.",
           "Without a top-up (Trial) 3 requests per second (RPS)",
@@ -23172,8 +23148,8 @@
         "ids": [
           "granite-4.0-h-micro"
         ],
-        "what": "Daily chat API quota with email signup. Linking Telegram triples both daily limits.",
-        "limits": "Free tier by email: 10,000 tokens/day per account\n\nFree tier by email: 20 requests/day per account. The quota resets daily at 00:00 UTC\n\nFree models: 1 request/second per key\n\nTelegram bonus: $0.3 once per account (Once per Telegram account)\n\nPaid models before the first top-up: 3 requests/second per key\n\nAll keys share the daily allowance for chat and embeddings. Send one request at a time. Once either limit is reached, further calls automatically spend any available balance at the listed rates. With no balance, the API returns `429 free_quota_exceeded`. Check `Retry-After` before trying again. The gateway records usage metadata and forwards prompts to the selected provider, whose retention policy may differ.",
+        "what": "Daily free API quota with email signup. The Telegram bonus applies only to paid models.",
+        "limits": "Free tier by email: 100,000 tokens/day per account\n\nFree tier by email: 200 requests/day per account. The quota resets daily at 00:00 UTC\n\nFree models: 1 request/second per key\n\nTelegram bonus: $0.3 once per account (Once per Telegram account)\n\nPaid models before the first top-up: 3 requests/second per key\n\nAll keys share the daily allowance for chat and embeddings. Send one request at a time. Once either limit is reached, further calls automatically spend any available balance at the listed rates. With no balance, the API returns `429 free_quota_exceeded`. Check `Retry-After` before trying again. The gateway records usage metadata and forwards prompts to the selected provider, whose retention policy may differ.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -23234,12 +23210,13 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "nvidia/nemotron-3.5-super-vl-120b-a12b",
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
           "nvidia/nemotron-3.5-lightning-30b-a3b",
           "poolside/laguna-xs-2.1",
           "thinkingmachines/inkling-2-mini",
-          "qwen/qwen4-35b-a3b"
+          "qwen/qwen4-35b-a3b",
+          "nvidia/nemotron-3-ultra-550b-a55b",
+          "thinkingmachines/inkling-2-small"
         ],
         "anthropic_base_url": "https://api.inferall.ai",
         "exact_routing_header": "X-Inferall-Routing: exact",
@@ -23273,12 +23250,13 @@
         "name": "InferAll",
         "models": [],
         "ids": [
-          "nvidia/nemotron-3.5-super-vl-120b-a12b",
           "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
           "nvidia/nemotron-3.5-lightning-30b-a3b",
           "poolside/laguna-xs-2.1",
           "thinkingmachines/inkling-2-mini",
-          "qwen/qwen4-35b-a3b"
+          "qwen/qwen4-35b-a3b",
+          "nvidia/nemotron-3-ultra-550b-a55b",
+          "thinkingmachines/inkling-2-small"
         ],
         "what": "Open models hosted on NVIDIA NIM with a shared daily allowance and an account API key.",
         "limits": "Free without payment: 25 requests/day per account. The daily count starts at 00:00 UTC and includes any trial calls made that day.\n\nChat: 50 requests/day per account (After the $5 starter pack)\n\nThe daily allowance is shared across keys and models. Burst and shared-network limits also apply. Starting checkout can interrupt free access. An optional starter purchase becomes spendable credit. The gateway logs metadata and has not confirmed how long request content is retained.",
@@ -23299,69 +23277,62 @@
       "id": "supertoken",
       "name": "SuperToken",
       "category": "aggregator",
-      "url": "https://std.ai.id/en/free/",
+      "url": "https://supertoken.id/en/free/",
       "source_urls": [
-        "https://std.ai.id/en/free/",
-        "https://std.ai.id/en/models/",
-        "https://std.ai.id/en/docs/",
-        "https://std.ai.id/en/about/",
-        "https://std.ai.id/en/pricing/",
-        "https://std.ai.id/en/privacy/",
-        "https://std.ai.id/en/terms/",
-        "https://std.ai.id/models.json"
+        "https://supertoken.id/en/free/",
+        "https://supertoken.id/en/models/",
+        "https://supertoken.id/en/docs/",
+        "https://supertoken.id/en/about/",
+        "https://supertoken.id/en/pricing/",
+        "https://supertoken.id/en/privacy/",
+        "https://supertoken.id/en/terms/",
+        "https://supertoken.id/api/models",
+        "https://supertoken.id/api/free"
       ],
       "card_required": false,
-      "offering": "Free chat models with a personal API key for Chat Completions and Messages.",
-      "limits": "Sign in with Google or Telegram. The public demo shares a daily quota across users. SuperToken does not specify a quota for personal keys. It records usage counts and says “Request contents are forwarded to the upstream model provider and not kept.” Check upstream policies before sending private code.",
+      "offering": "Free chat models with a private API key for registered accounts.",
+      "limits": "Sign in with Google or Telegram. Free Models use a daily allowance per account. The separate Free Tier pool is shared across users. Use the access label and quota multiplier in the live list. The ID prefix alone can be misleading. SuperToken records usage counts and says “Request contents are forwarded to the upstream model provider and not kept.” Check upstream policies before sending private code.",
       "free_part": "models",
       "models": [],
       "api": {
-        "base_url": "https://std.ai.id/v1",
-        "key_url": "https://std.ai.id/login",
+        "base_url": "https://api.supertoken.id/v1",
+        "key_url": "https://supertoken.id/login",
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "st/deepseek-v4.1-flash-free",
-          "st/MiniMaxAI/MiniMax-M2.7:FREE",
-          "st/deepseek-ai/DeepSeek-V4-Flash-0731-free",
-          "st/zai-org/GLM-5.3-Flash:FREE",
-          "st/auto"
+          "supertoken/step-3.5-flash",
+          "supertoken/step-3.5-flash-2603",
+          "supertoken/step-3.7-flash",
+          "supertoken/step-5"
         ],
-        "no_family_ids": [
-          "st/auto"
-        ],
-        "anthropic_base_url": "https://std.ai.id",
-        "note": "Create a key under Dashboard → API keys. Copy the full ID from a “Registered Free Models” row. Similar IDs can require prepaid credit. The automatic option lets the gateway choose the model."
+        "anthropic_base_url": "https://api.supertoken.id",
+        "note": "Create a private key under Dashboard → API keys. Copy the full ID from the Free Models list. A similar name can require prepaid credit."
       },
       "border": {
         "left_out": [],
-        "on": "2026-12-25",
-        "source": "https://std.ai.id/en/terms/",
+        "on": "2026-12-31",
+        "source": "https://supertoken.id/en/terms/",
         "quote": "",
         "read": "page",
         "also_named": []
       },
       "probe": {
         "type": "page-keywords",
-        "endpoint": "https://std.ai.id/en/free/",
+        "endpoint": "https://supertoken.id/en/free/",
         "keywords": [
-          "Free models with your own key",
-          "Sign in and use an API key from the dashboard for these models."
+          "The SuperToken free AI API requires a registered account and a private API key from the dashboard",
+          "Free Models (st/*:FREE) use a per-account daily allowance."
         ],
         "free_marker": "",
         "require_zero_price": false,
-        "authenticated_models": true,
-        "machinery_keywords": [],
-        "model_plan": {
-          "headers": [
-            "Model ID",
-            "Access"
-          ],
-          "name_column": "Model ID",
-          "plan_column": "Access",
-          "included_value": "Registered Free Models",
-          "source": "https://std.ai.id/en/models/"
-        }
+        "catalog": "https://supertoken.id/api/models",
+        "discover_catalog_matches": true,
+        "catalog_requirements": {
+          "enabled": true,
+          "access": "free_user",
+          "health.health": "ok"
+        },
+        "machinery_keywords": []
       },
       "first_seen": "2026-12-25",
       "last_verified": "2026-12-28",
@@ -23374,14 +23345,13 @@
         "name": "SuperToken",
         "models": [],
         "ids": [
-          "st/deepseek-v4.1-flash-free",
-          "st/MiniMaxAI/MiniMax-M2.7:FREE",
-          "st/deepseek-ai/DeepSeek-V4-Flash-0731-free",
-          "st/zai-org/GLM-5.3-Flash:FREE",
-          "st/auto"
+          "supertoken/step-3.5-flash",
+          "supertoken/step-3.5-flash-2603",
+          "supertoken/step-3.7-flash",
+          "supertoken/step-5"
         ],
-        "what": "Free chat models with a personal API key for Chat Completions and Messages.",
-        "limits": "Sign in with Google or Telegram. The public demo shares a daily quota across users. SuperToken does not specify a quota for personal keys. It records usage counts and says “Request contents are forwarded to the upstream model provider and not kept.” Check upstream policies before sending private code.",
+        "what": "Free chat models with a private API key for registered accounts.",
+        "limits": "Sign in with Google or Telegram. Free Models use a daily allowance per account. The separate Free Tier pool is shared across users. Use the access label and quota multiplier in the live list. The ID prefix alone can be misleading. SuperToken records usage counts and says “Request contents are forwarded to the upstream model provider and not kept.” Check upstream policies before sending private code.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -23933,14 +23903,13 @@
       "limits": "Short requests shared with the website before verification: 3 requests (period not published) per IP\n\n20 requests/day per IP (after Playground verification, while shared credit lasts). Both reset at midnight UTC\n\nThe public key and website share a daily pool. A network can hit its own limit before the pool runs out. Long inputs or unusual traffic can trigger earlier verification. Trial messages may go to Waffo Prompt Sift for screening. The gateway logs IP addresses and request metadata. Keep private code and credentials out of prompts. Users must be at least 18.",
       "quotas": [
         {
-          "amount": 3,
+          "amount": 3.0,
           "unit": "requests",
           "scope": "ip",
           "label": "Short requests shared with the website before verification",
           "source": "https://abliteratedai.io/free-abliterated-model",
-          "quote": "The website and public trial key share three short requests.",
-          "value_phrase": "three short requests",
-          "reviewed_on": "2026-12-28",
+          "quote": "Try up to 3 short requests without signing up.",
+          "reviewed_on": "2026-12-31",
           "period": null
         },
         {
@@ -23949,10 +23918,10 @@
           "period": "day",
           "scope": "ip",
           "condition": "after Playground verification, while shared credit lasts",
-          "condition_quote": "After verification in the Playground",
+          "condition_quote": "while shared credit lasts",
           "reset": "Both reset at midnight UTC",
           "source": "https://abliteratedai.io/free-abliterated-model",
-          "quote": "the daily limit is 20 requests per IP (UTC), subject to available credit.",
+          "quote": "After verification in the Playground, the limit is 20 requests per IP per UTC day, while shared credit lasts.",
           "reviewed_on": "2026-12-28"
         }
       ],
@@ -23981,8 +23950,9 @@
         "type": "page-keywords",
         "endpoint": "https://abliteratedai.io/free-abliterated-model",
         "keywords": [
-          "The website and public trial key share three short requests.",
-          "Personal keys use paid balance."
+          "Try up to 3 short requests without signing up.",
+          "Chat and the public trial key share an allowance.",
+          "Personal API keys use your paid balance."
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -24130,11 +24100,15 @@
       },
       "first_seen": "2026-12-29",
       "last_verified": "2026-12-29",
+      "delisted": {
+        "on": "2026-12-31",
+        "reason": "the free daily text allowance ended early and new text requests require credits, a paid plan or an eligible pass"
+      },
       "probe_failures": 1,
       "provisional": true,
       "rank": 57,
       "no_account": false,
-      "archived": false,
+      "archived": true,
       "search": {
         "name": "Inferaft",
         "models": [
@@ -24145,10 +24119,10 @@
         ],
         "what": "Daily token allowance for coding and chat with Google sign-in, subject to available capacity.",
         "limits": "10,000,000 tokens/day per workspace (Limited to the first 25,000 workspaces, subject to capacity). reset at 00:00 UTC\n\n4,000,000 tokens/rolling 5 hours per workspace\n\nQueued and running combined: 2 requests at once per workspace\n\nOne account per person. Check eligibility in the console. Input and output count together. The reserved speed option and other models require a plan or prepaid credit. Request metadata is logged. Keep confidential material out of prompts.",
-        "why": "",
+        "why": "delisted on 2026-12-31: the free daily text allowance ended early and new text requests require credits, a paid plan or an eligible pass",
         "access": "",
         "modelAccess": {
-          "deepseek-v4.1-flash-1214": "until 2027-01-08 UTC"
+          "deepseek-v4.1-flash-1214": "original deadline 2027-01-08 UTC"
         },
         "section": {
           "id": "api-free-tier"
@@ -24160,12 +24134,13 @@
       "access_labels": {
         "offer": "",
         "models": {
-          "deepseek-v4.1-flash-1214": "until 2027-01-08 UTC"
+          "deepseek-v4.1-flash-1214": "original deadline 2027-01-08 UTC"
         },
         "ids": {
           "deepseek-v4.1-flash": "free until 2027-01-08 UTC"
         }
       },
+      "archived_because": "delisted on 2026-12-31: the free daily text allowance ended early and new text requests require credits, a paid plan or an eligible pass",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferaft/"
     },
     {
@@ -24474,19 +24449,27 @@
         "key_url": "https://wireseal.dev/keys",
         "auth": "api-key",
         "openai_compatible": true,
-        "model_ids": [],
-        "no_ids": "the available IDs can change between catalog updates",
+        "model_ids": [
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "nvidia/nemotron-3.5-lightning:free",
+          "nvidia/nemotron-3.5-super-vl:free",
+          "reflection/beam-contributor",
+          "recursive/flint-v1.1:free",
+          "upstage/solar-mini-4-5-free",
+          "liquid/lfm-3-1.7b:free",
+          "stealth/glyph-cluster",
+          "prime-intellect/intellect-4:free"
+        ],
+        "no_family_ids": [
+          "stealth/glyph-cluster"
+        ],
         "anthropic_base_url": "https://api.wireseal.dev",
         "codex": {
           "base_url": "https://api.wireseal.dev/v1",
           "source": "https://wireseal.dev/guides/free-codex-cli-api",
           "quote": "How to Run Codex CLI Free (OpenAI /v1/responses Gateway)"
         },
-        "note": "Check `/v1/models?provider=kilo-gateway` with your Wireseal key before each session. Look for a live route with tool support that needs no separate provider key. The `:zdr` option blocks this pool.",
-        "notice": {
-          "since": "2026-12-30",
-          "text": "The shared Kilo Gateway pool has no reliable tool-capable route. A model marked live in the general catalog may require a separate provider key."
-        }
+        "note": "Check `/v1/models?provider=kilo-gateway` before each session. The shared routes change frequently. Choose a live model with tool support that needs no separate provider key. The `:zdr` option blocks this pool."
       },
       "data_use": {
         "trains": "yes",
@@ -24546,7 +24529,17 @@
       "search": {
         "name": "Wireseal",
         "models": [],
-        "ids": [],
+        "ids": [
+          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+          "nvidia/nemotron-3.5-lightning:free",
+          "nvidia/nemotron-3.5-super-vl:free",
+          "reflection/beam-contributor",
+          "recursive/flint-v1.1:free",
+          "upstage/solar-mini-4-5-free",
+          "liquid/lfm-3-1.7b:free",
+          "stealth/glyph-cluster",
+          "prime-intellect/intellect-4:free"
+        ],
         "what": "Shared Kilo Gateway chat and tools",
         "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nCapacity estimates do not guarantee a personal allowance. Use only public examples.",
         "why": "",
@@ -24556,7 +24549,8 @@
           "id": "aggregator"
         },
         "flags": [
-          "nocard"
+          "nocard",
+          "claude"
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/wireseal/"
@@ -25767,7 +25761,6 @@
       "llmtr",
       "vercel-ai-gateway",
       "vaaya",
-      "inferaft",
       "alibaba-model-studio",
       "bazaarlink",
       "inferbase",
@@ -25797,6 +25790,7 @@
       "gonka-broker",
       "moark",
       "sarvam",
+      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",
@@ -25859,7 +25853,6 @@
       "llmtr",
       "vercel-ai-gateway",
       "vaaya",
-      "inferaft",
       "alibaba-model-studio",
       "bazaarlink",
       "inferbase",
@@ -25888,6 +25881,7 @@
       "gonka-broker",
       "moark",
       "sarvam",
+      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",
@@ -25953,6 +25947,7 @@
       "the-grid",
       "gonka-broker",
       "moark",
+      "wireseal",
       "hackrouter",
       "freeinference",
       "fireworks-ai",
@@ -25979,7 +25974,6 @@
       "llmtr",
       "vercel-ai-gateway",
       "vaaya",
-      "inferaft",
       "alibaba-model-studio",
       "bazaarlink",
       "inferbase",
@@ -26008,6 +26002,7 @@
       "gonka-broker",
       "moark",
       "sarvam",
+      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",
@@ -26062,7 +26057,6 @@
       "rows": [
         "opencode",
         "freebuff",
-        "inferaft",
         "tokenrouter",
         "amd-token-factory",
         "codebuddy",
@@ -26459,8 +26453,7 @@
       "family": "glm-4.6v-flash",
       "rows": [
         "zai-glm",
-        "novai",
-        "crowllm"
+        "novai"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-4.6v-flash/"
     },
@@ -30186,6 +30179,16 @@
       "checked_on": "2026-12-29",
       "reason": "The free plan covers document checks and classification. The compatibility guide at https://inola.ai/docs/reference/compatibility/ describes decisions about supplied text, without a general coding model or agent.",
       "reopen_if": "Inola offers free generative chat or an agent for working on existing code.",
+      "current": true
+    },
+    {
+      "domains": [
+        "inferaft.com"
+      ],
+      "name": "Inferaft",
+      "checked_on": "2026-12-31",
+      "reason": "The pricing FAQ at https://inferaft.com/pricing and the API guide at https://inferaft.com/llms.txt confirm that daily free text tokens ended before the advertised deadline. Plans and prepaid credits are paid. The site lists no generally available free pass for new accounts.",
+      "reopen_if": "Inferaft announces a new free API allowance or a publicly available no-card pass and documents the eligible models and limits.",
       "current": true
     }
   ]

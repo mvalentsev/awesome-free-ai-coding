@@ -21,7 +21,6 @@
 # Optional groups: free/nokey. A group can send your code to any provider in
 # it. Quota errors stay within the selected group. Choose a named deployment
 # to pin the provider.
-# Left out: Wireseal — the published route is unavailable.
 # Left out: Pollinations.AI — the published route is unavailable.
 # Left out: Kilo Code — its keyless lane rejects the proxy's `Authorization: Bearer none` header.
 # Left out: VLM Run Gateway — its keyless lane rejects the proxy's `Authorization: Bearer none` header.
@@ -585,15 +584,6 @@ model_list:
     api_key: os.environ/VAAYA_API_KEY
     use_chat_completions_api: true
     max_tokens: 8192
-- model_name: inferaft/deepseek-v4.1-flash
-  litellm_params:
-    model: openai/deepseek-v4.1-flash
-    api_base: https://inferaft.com/v1
-    api_key: os.environ/INFERAFT_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    access: free until 2027-01-08 UTC
-    source: https://inferaft.com/
 - model_name: alibaba-model-studio/qwen3.8-max
   litellm_params:
     model: openai/qwen3.8-max
@@ -982,14 +972,6 @@ model_list:
     api_base: https://api.tokenrouter.com/v1
     api_key: os.environ/TOKENROUTER_API_KEY
     use_chat_completions_api: true
-- model_name: inferall/nvidia/nemotron-3.5-super-vl-120b-a12b
-  litellm_params:
-    model: openai/nvidia/nemotron-3.5-super-vl-120b-a12b
-    api_base: https://api.inferall.ai/v1
-    api_key: os.environ/INFERALL_API_KEY
-    use_chat_completions_api: true
-    extra_headers:
-      X-Inferall-Routing: exact
 - model_name: inferall/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
   litellm_params:
     model: openai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning
@@ -1030,34 +1012,44 @@ model_list:
     use_chat_completions_api: true
     extra_headers:
       X-Inferall-Routing: exact
-- model_name: supertoken/st/deepseek-v4.1-flash-free
+- model_name: inferall/nvidia/nemotron-3-ultra-550b-a55b
   litellm_params:
-    model: openai/st/deepseek-v4.1-flash-free
-    api_base: https://std.ai.id/v1
+    model: openai/nvidia/nemotron-3-ultra-550b-a55b
+    api_base: https://api.inferall.ai/v1
+    api_key: os.environ/INFERALL_API_KEY
+    use_chat_completions_api: true
+    extra_headers:
+      X-Inferall-Routing: exact
+- model_name: inferall/thinkingmachines/inkling-2-small
+  litellm_params:
+    model: openai/thinkingmachines/inkling-2-small
+    api_base: https://api.inferall.ai/v1
+    api_key: os.environ/INFERALL_API_KEY
+    use_chat_completions_api: true
+    extra_headers:
+      X-Inferall-Routing: exact
+- model_name: supertoken/supertoken/step-3.5-flash
+  litellm_params:
+    model: openai/supertoken/step-3.5-flash
+    api_base: https://api.supertoken.id/v1
     api_key: os.environ/SUPERTOKEN_API_KEY
     use_chat_completions_api: true
-- model_name: supertoken/st/MiniMaxAI/MiniMax-M2.7:FREE
+- model_name: supertoken/supertoken/step-3.5-flash-2603
   litellm_params:
-    model: openai/st/MiniMaxAI/MiniMax-M2.7:FREE
-    api_base: https://std.ai.id/v1
+    model: openai/supertoken/step-3.5-flash-2603
+    api_base: https://api.supertoken.id/v1
     api_key: os.environ/SUPERTOKEN_API_KEY
     use_chat_completions_api: true
-- model_name: supertoken/st/deepseek-ai/DeepSeek-V4-Flash-0731-free
+- model_name: supertoken/supertoken/step-3.7-flash
   litellm_params:
-    model: openai/st/deepseek-ai/DeepSeek-V4-Flash-0731-free
-    api_base: https://std.ai.id/v1
+    model: openai/supertoken/step-3.7-flash
+    api_base: https://api.supertoken.id/v1
     api_key: os.environ/SUPERTOKEN_API_KEY
     use_chat_completions_api: true
-- model_name: supertoken/st/zai-org/GLM-5.3-Flash:FREE
+- model_name: supertoken/supertoken/step-5
   litellm_params:
-    model: openai/st/zai-org/GLM-5.3-Flash:FREE
-    api_base: https://std.ai.id/v1
-    api_key: os.environ/SUPERTOKEN_API_KEY
-    use_chat_completions_api: true
-- model_name: supertoken/st/auto
-  litellm_params:
-    model: openai/st/auto
-    api_base: https://std.ai.id/v1
+    model: openai/supertoken/step-5
+    api_base: https://api.supertoken.id/v1
     api_key: os.environ/SUPERTOKEN_API_KEY
     use_chat_completions_api: true
 - model_name: amd-token-factory/MiMo-V2.6-Flash
@@ -1426,6 +1418,60 @@ model_list:
     model: openai/sarvam-105b
     api_base: https://api.sarvam.ai/v1
     api_key: os.environ/SARVAM_API_KEY
+    use_chat_completions_api: true
+- model_name: wireseal/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+  litellm_params:
+    model: openai/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+    api_base: https://api.wireseal.dev/v1
+    api_key: os.environ/WIRESEAL_API_KEY
+    use_chat_completions_api: true
+- model_name: wireseal/nvidia/nemotron-3.5-lightning:free
+  litellm_params:
+    model: openai/nvidia/nemotron-3.5-lightning:free
+    api_base: https://api.wireseal.dev/v1
+    api_key: os.environ/WIRESEAL_API_KEY
+    use_chat_completions_api: true
+- model_name: wireseal/nvidia/nemotron-3.5-super-vl:free
+  litellm_params:
+    model: openai/nvidia/nemotron-3.5-super-vl:free
+    api_base: https://api.wireseal.dev/v1
+    api_key: os.environ/WIRESEAL_API_KEY
+    use_chat_completions_api: true
+- model_name: wireseal/reflection/beam-contributor
+  litellm_params:
+    model: openai/reflection/beam-contributor
+    api_base: https://api.wireseal.dev/v1
+    api_key: os.environ/WIRESEAL_API_KEY
+    use_chat_completions_api: true
+- model_name: wireseal/recursive/flint-v1.1:free
+  litellm_params:
+    model: openai/recursive/flint-v1.1:free
+    api_base: https://api.wireseal.dev/v1
+    api_key: os.environ/WIRESEAL_API_KEY
+    use_chat_completions_api: true
+- model_name: wireseal/upstage/solar-mini-4-5-free
+  litellm_params:
+    model: openai/upstage/solar-mini-4-5-free
+    api_base: https://api.wireseal.dev/v1
+    api_key: os.environ/WIRESEAL_API_KEY
+    use_chat_completions_api: true
+- model_name: wireseal/liquid/lfm-3-1.7b:free
+  litellm_params:
+    model: openai/liquid/lfm-3-1.7b:free
+    api_base: https://api.wireseal.dev/v1
+    api_key: os.environ/WIRESEAL_API_KEY
+    use_chat_completions_api: true
+- model_name: wireseal/stealth/glyph-cluster
+  litellm_params:
+    model: openai/stealth/glyph-cluster
+    api_base: https://api.wireseal.dev/v1
+    api_key: os.environ/WIRESEAL_API_KEY
+    use_chat_completions_api: true
+- model_name: wireseal/prime-intellect/intellect-4:free
+  litellm_params:
+    model: openai/prime-intellect/intellect-4:free
+    api_base: https://api.wireseal.dev/v1
+    api_key: os.environ/WIRESEAL_API_KEY
     use_chat_completions_api: true
 - model_name: zro/deepseek-v4.1-flash
   litellm_params:
@@ -1956,12 +2002,6 @@ model_list:
     access: requires $1.5 one-time top-up; requires a balance of at least $10; free
       until 2027-01-31 UTC
     source: https://jzstoken.com/model-pricing/jzs-max-3.0
-- model_name: crowllm/glm-4.6v-flash:free
-  litellm_params:
-    model: openai/glm-4.6v-flash:free
-    api_base: https://crowllm.com/v1
-    api_key: os.environ/CROWLLM_API_KEY
-    use_chat_completions_api: true
 - model_name: crowllm/laguna-xs-2.1:free
   litellm_params:
     model: openai/laguna-xs-2.1:free
@@ -2001,12 +2041,6 @@ model_list:
 - model_name: crowllm/nemotron-3.5-super-vl-120b-a12b:free
   litellm_params:
     model: openai/nemotron-3.5-super-vl-120b-a12b:free
-    api_base: https://crowllm.com/v1
-    api_key: os.environ/CROWLLM_API_KEY
-    use_chat_completions_api: true
-- model_name: crowllm/nemotron-3.5-super-vl:free
-  litellm_params:
-    model: openai/nemotron-3.5-super-vl:free
     api_base: https://crowllm.com/v1
     api_key: os.environ/CROWLLM_API_KEY
     use_chat_completions_api: true
@@ -2238,7 +2272,7 @@ model_list:
     api_base: https://nexroute.run/v1
     api_key: os.environ/NEXROUTE_API_KEY
     use_chat_completions_api: true
-    max_tokens: 512
+    max_tokens: 2048
 - model_name: iflytek-spark/lite
   litellm_params:
     model: openai/lite

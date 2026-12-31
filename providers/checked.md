@@ -3,15 +3,16 @@ layout: default
 title: Services checked and not listed on the free AI coding list
 description: Every service this list checked and did not list, with the reason on the date it was read and what would change the answer.
 permalink: /providers/checked/
-last_modified_at: 2026-12-30
+last_modified_at: 2026-12-31
 ---
 
 {% raw %}
 
 # Checked and not listed
 
-278 services whose free tier [the list](https://mvalentsev.github.io/awesome-free-ai-coding/) could not find or could not verify on the date checked. Nothing here is disqualified — domains rejected for cause are in [`blocklist.yaml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/blocklist.yaml) — and each verdict expires after 90 days and is asked again. The records live in [`watchlist.yaml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/watchlist.yaml).
+279 services whose free tier [the list](https://mvalentsev.github.io/awesome-free-ai-coding/) could not find or could not verify on the date checked. Nothing here is disqualified — domains rejected for cause are in [`blocklist.yaml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/blocklist.yaml) — and each verdict expires after 90 days and is asked again. The records live in [`watchlist.yaml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/watchlist.yaml).
 
+- **Inferaft**, checked `2026-12-31` — The pricing FAQ at https://inferaft.com/pricing and the API guide at https://inferaft.com/llms.txt confirm that daily free text tokens ended before the advertised deadline. Plans and prepaid credits are paid. The site lists no generally available free pass for new accounts. <sub>**Reopens if:** Inferaft announces a new free API allowance or a publicly available no-card pass and documents the eligible models and limits.</sub>
 - **co.new (formerly cto.new)**, checked `2026-12-29` — The old site and documentation redirect to co.new. The Free plan at https://co.new/pricing includes a business builder and integrations. The GitHub guide at https://docs.co.new/integrations/API.md explains how to share repositories. Neither page confirms free access to the former coding CLI or a model API for external coding agents. <sub>**Reopens if:** The operator documents a coding agent or a model API included in the Free plan.</sub>
 - **CrofAI**, checked `2026-12-29` — The former pricing page redirects to the shutdown notice at https://www.nahcrof.com/. The model catalog at https://ai.nahcrof.com/v1/models returns 404. <sub>**Reopens if:** The operator restores the API and documents a free allowance or a zero-priced coding model.</sub>
 - **Inola**, checked `2026-12-29` — The free plan covers document checks and classification. The compatibility guide at https://inola.ai/docs/reference/compatibility/ describes decisions about supplied text, without a general coding model or agent. <sub>**Reopens if:** Inola offers free generative chat or an agent for working on existing code.</sub>

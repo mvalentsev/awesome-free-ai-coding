@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'NexRoute free tier: limits, free models, verified 2026-12-28'
-description: Daily chat API quota with email signup. Linking Telegram triples both daily limits. All keys share the daily allowance for chat and embeddings. Send one request at a time. Once either limit is reached, further calls automatically spend any available balance at the listed rates. With no balance…
+description: Daily free API quota with email signup. The Telegram bonus applies only to paid models. All keys share the daily allowance for chat and embeddings. Send one request at a time. Once either limit is reached, further calls automatically spend any available balance at the listed rates. With no…
 permalink: /providers/nexroute/
 last_modified_at: 2026-12-31
 crumb: NexRoute
@@ -15,7 +15,7 @@ crumb: NexRoute
 
 ## What you get
 
-Daily chat API quota with email signup. Linking Telegram triples both daily limits.
+Daily free API quota with email signup. The Telegram bonus applies only to paid models.
 
 ## Free models
 
@@ -23,9 +23,9 @@ No free model family is currently listed here; callable ids, where the row has t
 
 ## Limits, in the vendor's words
 
-Free tier by email: 10,000 tokens/day per account
+Free tier by email: 100,000 tokens/day per account
 
-Free tier by email: 20 requests/day per account. The quota resets daily at 00:00 UTC
+Free tier by email: 200 requests/day per account. The quota resets daily at 00:00 UTC
 
 Free models: 1 request/second per key
 
@@ -48,7 +48,7 @@ Training policy not established. In the vendor's words: “The Service does not 
 - Base URL: `https://nexroute.run/v1`
 - Key: `NEXROUTE_API_KEY` — get one at <https://nexroute.run/register>
 - Callable ids: `granite-4.0-h-micro`
-- Note: Create a key in the dashboard. Check the remaining quota before sending requests. For granite-4.0-h-micro, set max_tokens to 512 or less.
+- Note: Create a key in the dashboard. Check the remaining quota before sending requests. For granite-4.0-h-micro, set max_tokens to 2048 or less.
 
 Try it from your terminal with your key in `NEXROUTE_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
@@ -61,7 +61,7 @@ curl -s https://nexroute.run/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://nexroute.run/>, anchored on `A permanent free level alongside the trial credit.`, `always free Models granite-4.0-h-micro`, `With Telegram × 3 more tokens and requests`, `Past the quota the free models continue for the balance`, `No balance is credited at sign-up: link Telegram in your dashboard, and $0.30 will land in your balance — one per Telegram account.`, `Without a top-up (Trial) 3 requests per second (RPS)`, `No cards and no subscriptions`; ids checked in <https://nexroute.run/v1/models>
+- Probe: the page at <https://nexroute.run/>, anchored on `A permanent free level alongside the trial credit.`, `always free Models granite-4.0-h-micro`, `credit for the paid models; the free quota stays the same`, `Past the quota the free models continue for the balance`, `No balance is credited at sign-up: link Telegram in your dashboard, and $0.30 will land in your balance — one per Telegram account.`, `Without a top-up (Trial) 3 requests per second (RPS)`, `No cards and no subscriptions`; ids checked in <https://nexroute.run/v1/models>
 - Source: <https://nexroute.run/register>
 - Source: <https://nexroute.run/docs>
 - Source: <https://nexroute.run/terms>

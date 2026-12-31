@@ -128,13 +128,13 @@ async def test_documented_output_alias_only_fills_absent_metadata(fields, altere
 
     mid = 'fixture-free'
     alias = 'max_tokens Limit on the number of response tokens. max_completion_tokens is understood the same way.'
-    cap = 'A max_tokens above 256 is answered with 400'
+    cap = 'The output is capped at 2,048 tokens: a max_tokens larger than that or missing is treated as 2,048'
     row = entry().model_dump(exclude_none=True)
     row['api']['opencode_output_sources'] = {mid: {
         'source': 'https://vendor.example/parameters', 'quote': cap, 'alias_quote': alias,
     }}
     configured = Entry.model_validate(row)
-    assert configured.api.opencode_output_tokens == {mid: 256}
+    assert configured.api.opencode_output_tokens == {mid: 2048}
     saved = _row_payload(configured)
     assert 'opencode_output_tokens' not in saved['api']
     catalog = {'data': [{'id': mid, 'pricing': {'prompt': '0', 'completion': '0'}, **fields}]}
@@ -142,9 +142,20 @@ async def test_documented_output_alias_only_fills_absent_metadata(fields, altere
     def answer(request):
         if request.url.path.endswith('/models'):
             return httpx.Response(200, json=catalog)
-        text = (alias if altered != 'alias' else '') + ' ' + (cap if altered != 'cap' else cap.replace('256', '128'))
+        text = (alias if altered != 'alias' else '') + ' ' + (cap if altered != 'cap' else cap.replace('2,048', '1,024'))
         return httpx.Response(200, text=text)
 
     async with httpx.AsyncClient(transport=httpx.MockTransport(answer)) as client:
         result = await probe_entry(client, Entry.model_validate(saved), attempts=1)
     assert result.status is (ProbeStatus.PASS if passes else ProbeStatus.STALE_IDS)
+
+
+def test_output_clamp_requires_one_consistent_budget():
+    from pydantic import ValidationError
+    from freetier_radar.models import OUTPUT_ALIAS_QUOTE, OUTPUT_CLAMP_RULE, ApiInfo
+
+    source = {'source': 'https://vendor.example/parameters', 'alias_quote': OUTPUT_ALIAS_QUOTE,
+              'quote': OUTPUT_CLAMP_RULE.format('2,048', '1,024')}
+    with pytest.raises(ValidationError, match='one consistent cap'):
+        ApiInfo(base_url='https://vendor.example/v1', model_ids=['fixture-free'],
+                opencode_output_sources={'fixture-free': source})

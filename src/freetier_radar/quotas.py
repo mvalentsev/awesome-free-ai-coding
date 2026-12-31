@@ -740,11 +740,15 @@ def quota_changes(body: str | SourceDocument | None, quota: UsageQuota) -> list[
     return notes
 
 
-def quota_review_changes(quota: UsageQuota, today: date) -> list[str]:
-    """A matching source cannot renew a manual unit, scope or allowance review."""
+def quota_findings(document: SourceDocument | None, quota: UsageQuota, today: date,
+                   *, failure: str = '') -> list[str]:
+    """Apply the same evidence and review deadlines to proposals and published limits."""
+    notes = ([f'could not be checked against {quota.source}: {failure}']
+             if document is None and failure and not quota.follow else quota_changes(document, quota))
+    # Matching text cannot renew a manual unit, scope or allowance review.
     if quota.reviewed_on and quota.needs_review and review_due(quota.reviewed_on, today):
-        return ['unresolved quota needs a fresh dated review']
-    return []
+        notes.append('unresolved quota needs a fresh dated review')
+    return notes
 
 
 def source_index_urls(entry: Entry) -> set[str]:
@@ -783,11 +787,7 @@ async def quota_moved(client, entry: Entry, probed, attempts: int, backoff: floa
             page, failure = await read_source(q.source, page=not q.is_catalog)
             documents[key] = (SourceDocument(page.text) if page is not None else None, failure)
         doc, failure = documents.get(key, (None, ''))
-        if doc is None and not q.follow:
-            notes.append(f'quotas[{i}] could not be checked against {q.source}: {failure}')
-        else:
-            notes.extend(f'quotas[{i}]: {n}' for n in quota_changes(doc, q))
-        notes.extend(f'quotas[{i}]: {n}' for n in quota_review_changes(q, today))
+        notes.extend(f'quotas[{i}]: {n}' for n in quota_findings(doc, q, today, failure=failure))
     return notes
 
 

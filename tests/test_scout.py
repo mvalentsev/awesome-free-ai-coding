@@ -859,6 +859,48 @@ def test_the_fix_phase_reports_a_missing_family_without_withdrawing_it():
     assert route.call_count == 0
 
 
+@respx.mock
+def test_scout_rejects_repaired_keywords_that_leave_a_stale_shared_quota():
+    current = "Up to 3 short requests without signing up."
+    entry = make(quotas=[{"amount": 10, "unit": "requests", "period": "day", "scope": "ip",
+                          "quote": "10 requests a day"}])
+    route = respx.get(entry.probe.endpoint).respond(200, text=current)
+    entries = [entry]
+    with httpx.Client() as client:
+        applied, rejected = apply_updates(
+            entries, [{"id": entry.id, "probe": {"keywords": [current]}}],
+            verifier=lambda candidate: scout.probe_check_sync(candidate, client, today=TODAY),
+        )
+    assert route.call_count == 1
+    assert not applied and entries == [entry]
+    assert "quotas[0]: quota quote no longer on its source" in rejected[0]
+
+
+@respx.mock
+def test_scout_repairs_only_rows_sent_for_repair():
+    from freetier_radar.models import ARCHIVE_AFTER_FAILURES
+
+    entries = [make(id="gone", probe_failures=ARCHIVE_AFTER_FAILURES),
+               make(id="ids"), make(id="healthy"), make(id="broken")]
+    failures = [{"id": "gone", "status": "fail"}, {"id": "ids", "status": "stale-ids"},
+                {"id": "broken", "status": "fail"}]
+    paid = "Personal Core $15 /month"
+    free = "Ten free requests per account"
+    page = f"<p>{paid}</p><p>{free}</p>"
+    route = respx.get("https://x.ai").respond(200, html=page)
+    updates = [{"id": e.id, "probe": {"keywords": [free if e.id == "broken" else paid]}}
+               for e in entries]
+    llm = StubLLM({"FIX-FAILED": json.dumps({"updates": updates})})
+    with httpx.Client() as client:
+        result = run_scout(llm, entries, failures, lambda urls: {u: page for u in urls}, TODAY,
+                           verifier=lambda e: scout.probe_check_sync(e, client))
+    assert result["updates"] == ["broken"]
+    assert result["unfixed"] == ["gone: fail", "ids: stale-ids"]
+    assert route.call_count == 1
+    assert all(e.probe.keywords == BASE["probe"]["keywords"] for e in entries[:-1])
+    assert not any("id: gone" in p for p in llm.prompts if "FIX-FAILED" in p)
+
+
 def test_a_stale_ids_row_is_reported_rather_than_handed_to_the_model():
     """What that row needs is an exact id copied out of a vendor catalog, and
     `api` is not a key the fix prompt may write — so every correction the model

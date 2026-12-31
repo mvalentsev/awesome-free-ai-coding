@@ -552,7 +552,8 @@ def _access_flag(e: Entry, family: str | None = None, *, compact: bool = True) -
 
 def _access_description(e: Entry, family: str | None = None, *, compact: bool = True) -> str:
     return "; ".join(text for text in (
-        access_words(family_access(e, family) if family else e.access, compact=compact),
+        access_words(family_access(e, family) if family else e.access, compact=compact,
+                     historical=e.delisted is not None),
         family_condition(e, family) if family else "",
         next((f"via {model.router.id}; the router chooses the model"
               for model in e.models if model.family == family and model.router), "")) if text)

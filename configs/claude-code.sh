@@ -135,7 +135,7 @@ claude-token-harbor() {
 }
 
 # ── InferAll · get a key: https://inferall.ai/keys
-#    callable ids: nvidia/nemotron-3.5-super-vl-120b-a12b, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, nvidia/nemotron-3.5-lightning-30b-a3b, poolside/laguna-xs-2.1, thinkingmachines/inkling-2-mini, qwen/qwen4-35b-a3b
+#    callable ids: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, nvidia/nemotron-3.5-lightning-30b-a3b, poolside/laguna-xs-2.1, thinkingmachines/inkling-2-mini, qwen/qwen4-35b-a3b, nvidia/nemotron-3-ultra-550b-a55b, thinkingmachines/inkling-2-small
 claude-inferall() {
   if [ -z "${INFERALL_API_KEY:-}" ]; then
     echo "claude-inferall: set INFERALL_API_KEY first (configs/free-llm.env.example)" >&2
@@ -145,21 +145,21 @@ claude-inferall() {
   ANTHROPIC_AUTH_TOKEN="$INFERALL_API_KEY" \
   ANTHROPIC_API_KEY="" \
   ANTHROPIC_CUSTOM_HEADERS='X-Inferall-Routing: exact' \
-  ANTHROPIC_MODEL="nvidia/nemotron-3.5-super-vl-120b-a12b" \
+  ANTHROPIC_MODEL="nvidia/nemotron-3-nano-omni-30b-a3b-reasoning" \
   claude "$@"
 }
 
-# ── SuperToken · get a key: https://std.ai.id/login
-#    callable ids: st/deepseek-v4.1-flash-free, st/MiniMaxAI/MiniMax-M2.7:FREE, st/deepseek-ai/DeepSeek-V4-Flash-0731-free, st/zai-org/GLM-5.3-Flash:FREE, st/auto
+# ── SuperToken · get a key: https://supertoken.id/login
+#    callable ids: supertoken/step-3.5-flash, supertoken/step-3.5-flash-2603, supertoken/step-3.7-flash, supertoken/step-5
 claude-supertoken() {
   if [ -z "${SUPERTOKEN_API_KEY:-}" ]; then
     echo "claude-supertoken: set SUPERTOKEN_API_KEY first (configs/free-llm.env.example)" >&2
     return 1
   fi
-  ANTHROPIC_BASE_URL="https://std.ai.id" \
+  ANTHROPIC_BASE_URL="https://api.supertoken.id" \
   ANTHROPIC_AUTH_TOKEN="$SUPERTOKEN_API_KEY" \
   ANTHROPIC_API_KEY="" \
-  ANTHROPIC_MODEL="st/deepseek-v4.1-flash-free" \
+  ANTHROPIC_MODEL="supertoken/step-3.5-flash" \
   claude "$@"
 }
 
@@ -246,6 +246,20 @@ claude-moark() {
   ANTHROPIC_AUTH_TOKEN="$MOARK_API_KEY" \
   ANTHROPIC_API_KEY="" \
   ANTHROPIC_MODEL="deepseek-v4-flash-0731" \
+  claude "$@"
+}
+
+# ── Wireseal · get a key: https://wireseal.dev/keys
+#    callable ids: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free, nvidia/nemotron-3.5-lightning:free, nvidia/nemotron-3.5-super-vl:free, reflection/beam-contributor, recursive/flint-v1.1:free, upstage/solar-mini-4-5-free, liquid/lfm-3-1.7b:free, stealth/glyph-cluster, prime-intellect/intellect-4:free
+claude-wireseal() {
+  if [ -z "${WIRESEAL_API_KEY:-}" ]; then
+    echo "claude-wireseal: set WIRESEAL_API_KEY first (configs/free-llm.env.example)" >&2
+    return 1
+  fi
+  ANTHROPIC_BASE_URL="https://api.wireseal.dev" \
+  ANTHROPIC_AUTH_TOKEN="$WIRESEAL_API_KEY" \
+  ANTHROPIC_API_KEY="" \
+  ANTHROPIC_MODEL="nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free" \
   claude "$@"
 }
 

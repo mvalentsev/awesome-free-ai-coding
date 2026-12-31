@@ -487,15 +487,16 @@ def probe_document(probe: Probe, indices: dict[str, httpx.Response | None]) -> s
     return index_target(indices[probe.endpoint], probe.follow) if probe.follow else probe.endpoint
 
 
-def probe_page_url_sync(client: httpx.Client, probe: Probe) -> str:
+def probe_page_url_sync(client: httpx.Client, probe: Probe, *,
+                        indices: dict[str, httpx.Response | None] | None = None) -> str:
     """The scout reads the original endpoint when the index cannot name a page."""
-    if probe.follow is None:
-        return probe.endpoint
-    try:
-        resp = client.get(probe.endpoint, follow_redirects=True)
-    except httpx.HTTPError:
-        return probe.endpoint
-    return index_target(resp, probe.follow) or probe.endpoint
+    indices = {} if indices is None else indices
+    if probe.follow and probe.endpoint not in indices:
+        try:
+            indices[probe.endpoint] = client.get(probe.endpoint, follow_redirects=True)
+        except httpx.HTTPError:
+            indices[probe.endpoint] = None
+    return probe_document(probe, indices) or probe.endpoint
 
 
 # Never completes: no key, one token, a model id no vendor has. The only

@@ -6,7 +6,7 @@ import os
 import re
 import time
 import traceback
-from collections.abc import Mapping
+from collections.abc import Collection, Mapping
 from functools import partial
 from datetime import date
 from pathlib import Path
@@ -26,7 +26,7 @@ from .prober import (TIMEOUT, UA, ProbeStatus, border_changes, challenge_marker_
                      for_a_human, join_free_list_sync, page_response_ok, probe_page_url_sync,
                      model_inventory_findings, retry_after_seconds)
 from .page_reader import recover_page_sync
-from .quotas import SourceDocument, active_quotas, quota_changes, quota_review_changes, resolved_quota_entry
+from .quotas import SourceDocument, active_quotas, quota_findings, resolved_quota_entry
 from .quotes import (access_quote_changes, access_quotes, catalog_urls, flatten, model_exclusion_changes,
                      remaining_free_finding, row_urls)
 from .validate import live_entry_problems
@@ -788,8 +788,10 @@ def probe_check_sync(entry: Entry, client: httpx.Client,
     """The run's probe, synchronous and single-shot, for vetting a proposal or a
     corrected row: None when the entry passes, else why it fails."""
     today = today or utc_today()
+    reads: dict[str, httpx.Response | None] = {}
     try:
-        resp = client.get(probe_page_url_sync(client, entry.probe), follow_redirects=True)
+        url = probe_page_url_sync(client, entry.probe, indices=reads)
+        resp = client.get(url, follow_redirects=True)
         if entry.probe.type is ProbeType.PAGE_KEYWORDS:
             resp = recover_page_sync(client, resp,
                 time_left=time_left() if time_left is not None else None)
@@ -797,6 +799,7 @@ def probe_check_sync(entry: Entry, client: httpx.Client,
         return f"unreachable: {exc}"
     if not page_response_ok(resp):
         return f"HTTP {resp.status_code}"
+    reads.setdefault(url, resp)
     if entry.probe.free_list is not None:
         resp, failure = join_free_list_sync(client, entry, resp, today=today)
         if resp is None:
@@ -808,9 +811,6 @@ def probe_check_sync(entry: Entry, client: httpx.Client,
         # The run only flags a live row for this (see `unevidenced_families`); a
         # proposal or a correction has nothing live to protect and is refused.
         catalogs = catalog_urls(entry)
-        reads: dict[str, httpx.Response | None] = {}
-        if entry.probe.follow is None:
-            reads[entry.probe.endpoint] = resp
 
         def read_source(url: str) -> httpx.Response | None:
             if url not in reads:
@@ -836,11 +836,12 @@ def probe_check_sync(entry: Entry, client: httpx.Client,
             notes.insert(0, "listed families the page does not name: " + ", ".join(inventory.missing))
         access_checks = access_quotes(entry)
         indices = {q.source: read_source(q.source) for _, q in active_quotas(entry)
-                   if q.script_field and q.follow}
-        resolved = resolved_quota_entry(entry, indices) if indices else entry
-        scripts = [(i, q) for i, q in active_quotas(resolved) if q.script_field]
+                   if q.follow}
+        quotas = list(active_quotas(resolved_quota_entry(entry, indices)))
+        catalogs.update(q.source for _, q in quotas if q.is_catalog)
+        quota_urls = {q.source for _, q in quotas if not q.follow}
         sources = [exclusion.source for exclusion in entry.probe.model_exclusions]
-        sources.extend(q.source for _, q in scripts)
+        sources.extend(sorted(quota_urls))
         sources.extend(check.source for check in access_checks.values())
         if entry.remaining_free:
             sources.append(entry.remaining_free.source)
@@ -848,11 +849,9 @@ def probe_check_sync(entry: Entry, client: httpx.Client,
                   if (page := read_source(url)) is not None}
         notes.extend(access_quote_changes(access_checks, bodies))
         notes.extend(model_exclusion_changes(entry, bodies))
-        documents = {url: SourceDocument(bodies[url]) for url in {q.source for _, q in scripts}
-                     if url in bodies}
-        for i, quota in scripts:
-            changes = quota_changes(documents.get(quota.source), quota)
-            changes.extend(quota_review_changes(quota, today))
+        documents = {url: SourceDocument(bodies[url]) for url in quota_urls if url in bodies}
+        for i, quota in quotas:
+            changes = quota_findings(documents.get(quota.source), quota, today)
             notes.extend(f'quotas[{i}]: {note}' for note in changes)
         if entry.remaining_free:
             finding = remaining_free_finding(entry.remaining_free, bodies.get(entry.remaining_free.source))
@@ -915,6 +914,7 @@ def _changes_free_model_evidence(current: Entry, proposal: Entry) -> bool:
 
 def apply_updates(entries: list[Entry], updates: list[dict],
                   verifier: Callable[[Entry], str | None] | None = None,
+                  *, allowed_ids: Collection[str] | None = None,
                   ) -> tuple[list[str], list[str]]:
     """Apply the LLM's corrections to flagged entries.
 
@@ -929,6 +929,8 @@ def apply_updates(entries: list[Entry], updates: list[dict],
     authorized by that family's superseded_by field."""
     applied, rejected = [], []
     for i, e in enumerate(entries):
+        if allowed_ids is not None and e.id not in allowed_ids:
+            continue
         upd = next((u for u in updates if isinstance(u, dict) and u.get("id") == e.id), None)
         if not upd:
             continue
@@ -1266,15 +1268,11 @@ def run_scout(llm, entries: list[Entry], failures: list[dict],
         except RuntimeError as exc:
             lost_to_backends("discovery", exc)
 
-    # A stale-ids row is not sent to the model. It needs an exact id copied out
-    # of a vendor catalog into or out of `api.model_ids` (or `api.ignored_ids`),
-    # `api` is not a key the prompt may write, and every key it may write is
-    # still correct on that row. It reaches the PR through `unfixed` below.
-    fixable = {f["id"]: f for f in failures
-               if f.get("status") != ProbeStatus.STALE_IDS.value}
-    if fixable and within_budget("fixes"):
-        flagged = fixable
-        ctx_entries = [e for e in entries if e.id in flagged]
+    # A passing probe can restore an archived offer. Keep its reviewed
+    # evidence intact. Exact ID corrections also belong to a human.
+    flagged = {f["id"]: f for f in failures if f.get("status") != ProbeStatus.STALE_IDS.value}
+    ctx_entries = [e for e in entries if e.id in flagged and not is_archived(e, today)]
+    if ctx_entries and within_budget("fixes"):
         urls_by_entry = {e.id: row_urls(e) for e in ctx_entries}
         pages = page_fetcher(list(dict.fromkeys(u for urls in urls_by_entry.values() for u in urls)))
         context = "\n\n".join(
@@ -1286,7 +1284,9 @@ def run_scout(llm, entries: list[Entry], failures: list[dict],
         try:
             data = _ask(llm, FIX_PROMPT.format(context=context,
                                              anchor_phrase_words=number(ANCHOR_PHRASE_WORDS)))
-            result["updates"], rejected = apply_updates(entries, data.get("updates") or [], verifier)
+            # A reply can name rows outside the supplied context.
+            result["updates"], rejected = apply_updates(
+                entries, data.get("updates") or [], verifier, allowed_ids=urls_by_entry.keys())
             result["rejected"] += rejected
         except RuntimeError as exc:
             lost_to_backends("fixes", exc)

@@ -46,7 +46,7 @@ async def test_continuing_eligibility_quote_is_checked_at_http_boundary(state):
     assert result.status is (ProbeStatus.PASS if state == 'current' else ProbeStatus.STALE_IDS)
     if state != 'current':
         assert 'remaining free offer' in result.detail
-    assert ('quotas[0] could not be checked' in result.detail) is (state == 'unreadable')
+    assert ('quotas[0]: could not be checked' in result.detail) is (state == 'unreadable')
     assert terms.call_count == 1
 
 

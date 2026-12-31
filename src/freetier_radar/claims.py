@@ -436,7 +436,7 @@ def _source_detail_policy(root: Path) -> tuple[str, ...]:
                   and node.name == 'sources')
     calls = {node.func.id for node in ast.walk(source)
              if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)}
-    return ('rechecks' if {'quota_review_changes', 'border_changes'} <= calls else 'omits',)
+    return ('rechecks' if {'quota_findings', 'border_changes'} <= calls else 'omits',)
 
 
 def _prose_access_fields(root: Path) -> tuple[str, ...]:
@@ -666,12 +666,16 @@ def _paired_output_limits(root: Path) -> tuple[str, ...]:
 
 
 def _documented_output_alias(root: Path) -> tuple[str, ...]:
-    from .models import OUTPUT_ALIAS_QUOTE, OUTPUT_CAP_RULE
+    from .models import OUTPUT_ALIAS_QUOTE, OUTPUT_CAP_RULE, OUTPUT_CLAMP_RULE
 
-    evidence = {"source": "https://vendor.example/limits", "quote": OUTPUT_CAP_RULE.format(64),
-                "alias_quote": OUTPUT_ALIAS_QUOTE}
-    api = ApiInfo(base_url="https://vendor.example/v1", model_ids=["one"], opencode_output_sources={"one": evidence})
-    return ("alias_quote", OUTPUT_CAP_RULE.format("N")) if api.opencode_output_tokens == {"one": 64} else ()
+    rules = (OUTPUT_CAP_RULE, OUTPUT_CLAMP_RULE)
+    for rule in rules:
+        evidence = {"source": "https://vendor.example/limits", "quote": rule.format(64, 64),
+                    "alias_quote": OUTPUT_ALIAS_QUOTE}
+        api = ApiInfo(base_url="https://vendor.example/v1", model_ids=["one"], opencode_output_sources={"one": evidence})
+        if api.request_cap("one") != 64:
+            return ()
+    return ("alias_quote", *(rule.format("N", "N") for rule in rules))
 
 
 def _catalog_names(root: Path) -> tuple[str, ...]:
@@ -803,7 +807,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim('CONTRIBUTING.md',
           r'The sources phase (rechecks) quota review deadlines and recorded territory lists',
           _source_detail_policy,
-          'review.sources uses quotas.quota_review_changes and prober.border_changes; HTTP expiry and region controls in tests/test_review.py'),
+          'review.sources uses quotas.quota_findings and prober.border_changes; HTTP expiry and region controls in tests/test_review.py'),
     Claim('CONTRIBUTING.md',
           r'no backed ID leaves verification (inconclusive), without incrementing\s+failures',
           _named_catalog_policy,
@@ -1062,7 +1066,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           _paired_output_limits, "ApiInfo.paired_output_minimum, keyless HTTP and OpenCode recorder controls",
           generated=True),
     Claim("CONTRIBUTING.md", r"If the catalog omits its parameter list, an explicit `(alias_quote)`[^#]*?"
-          r"Pair it with `([^`]+)` to set the request\s+budget to N\.",
+          r"Pair it with `([^`]+)` or\s+`([^`]+)`\s+to set the request budget to N\.",
           _documented_output_alias, "models.OutputBudgetSource.request_budget and tests/test_nested_catalog.py",
           generated=True),
     Claim("CONTRIBUTING.md", r"By default, `read: (catalog)` compares the limits",

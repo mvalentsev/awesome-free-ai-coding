@@ -1,7 +1,7 @@
 ---
 layout: default
-title: 'deepseek-v4.1-flash-1214 free: 7 providers, limits and ids, provider probes 2026-12-29 or later'
-description: deepseek-v4.1-flash-1214 is served free by opencode, Freebuff, Inferaft, TokenRouter, AMD Radeon Cloud Token Factory, WorkBuddy (Tencent) and OrcaRouter (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'deepseek-v4.1-flash-1214 free: 6 providers, limits and ids, provider probes 2026-12-31'
+description: deepseek-v4.1-flash-1214 is served free by opencode, Freebuff, TokenRouter, AMD Radeon Cloud Token Factory, WorkBuddy (Tencent) and OrcaRouter (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/deepseek-v4.1-flash-1214/
 last_modified_at: 2026-12-31
 crumb: deepseek-v4.1-flash-1214
@@ -11,7 +11,7 @@ crumb: deepseek-v4.1-flash-1214
 
 # Where deepseek-v4.1-flash-1214 is free
 
-**7 rows on the list serve `deepseek-v4.1-flash-1214` free:** opencode, Freebuff, Inferaft, TokenRouter, AMD Radeon Cloud Token Factory, WorkBuddy (Tencent) and OrcaRouter (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-29 or later; their offers are rechecked twice a week. It measures **notable**: in the upper half of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/deepseek-v4-1-flash), below its strong bar.
+**6 rows on the list serve `deepseek-v4.1-flash-1214` free:** opencode, Freebuff, TokenRouter, AMD Radeon Cloud Token Factory, WorkBuddy (Tencent) and OrcaRouter (free models). None asks for a card. The providers' last scheduled probes were on 2026-12-31; their offers are rechecked twice a week. It measures **notable**: in the upper half of the [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/deepseek-v4-1-flash), below its strong bar.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -59,25 +59,6 @@ DeepSeek V4.1 Flash Fast is the default at full access. At limited access the de
 
 - No API endpoint to paste: this row is a tool you install or sign in to.
 - What you send may be used to train or improve models ([the vendor's words](https://freebuff.com/privacy-policy)).
-
-### [Inferaft](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferaft/)
-
-🔌 LLM APIs with free tier · no card · provisional since 2026-12-29 · last probe 2026-12-29 · listed since 2026-12-29
-
-Daily token allowance for coding and chat with Google sign-in, subject to available capacity.
-
-- Limits, in the vendor's words: 10,000,000 tokens/day per workspace (Limited to the first 25,000 workspaces, subject to capacity). reset at 00:00 UTC
-
-4,000,000 tokens/rolling 5 hours per workspace
-
-Queued and running combined: 2 requests at once per workspace
-
-One account per person. Check eligibility in the console. Input and output count together. The reserved speed option and other models require a plan or prepaid credit. Request metadata is logged. Keep confidential material out of prompts.
-- Base URL: `https://inferaft.com/v1`
-- Key: `INFERAFT_API_KEY` — get one at <https://inferaft.com/dashboard/keys>
-- Codex CLI: [`configs/codex/inferaft.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/inferaft.config.toml) — copy it to `~/.codex/`, then `codex -p inferaft`; set up on the lane by the vendor's own page, <https://inferaft.com/docs/agents/codex.md>: "Codex speaks the Responses API, which Inferaft serves statelessly."
-- Callable ids: `deepseek-v4.1-flash`
-- `deepseek-v4.1-flash`: free until 2027-01-08 UTC ([conditions](https://inferaft.com/))
 
 ### [TokenRouter](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/)
 
@@ -160,6 +141,10 @@ The workspace owner must link a GitHub account registered for some time, unless 
 - Base URL: `https://api.orcarouter.ai/v1`
 - Key: `ORCAROUTER_API_KEY` — get one at <https://www.orcarouter.ai>
 - Callable ids: `deepseek/deepseek-v4.1-flash-1214-free`
+
+## Rows that listed it before
+
+- [Inferaft](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferaft/) — listed 2026-12-29 to 2026-12-31; the row itself is archived
 
 ## Related models
 

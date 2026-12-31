@@ -421,10 +421,9 @@ async def sources(bundle: Bundle, extra: list[str]) -> dict:
             notes = check_page_catalog(body, entry.page_catalog, raw_bodies) if body is not None else ['source unreadable']
             catalogs.append({'row': entry.id, 'source': entry.page_catalog.source, 'notes': notes,
                              'passed': not notes})
-        from .quotas import active_quotas, quota_changes, quota_review_changes
+        from .quotas import active_quotas, quota_findings
         for i, quota in active_quotas(entry):
-            notes = quota_changes(bodies.get(quota.source), quota)
-            notes.extend(quota_review_changes(quota, today))
+            notes = quota_findings(bodies.get(quota.source), quota, today)
             quotas.append({'row': entry.id, 'field': f'quotas[{i}]', 'source': quota.source,
                            'notes': notes, 'passed': not notes})
     # CONTRIBUTING preserves a delisted row's last published offer. Keep its
