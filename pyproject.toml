@@ -6,12 +6,12 @@ dependencies = [
   "certifi>=2026.11.20",
   "httpx>=0.29.0",
   "pydantic>=2.14.4",
-  "pygments>=2.21.0",
-  "pyyaml>=6.0.4",
+  "pygments>=2.21.1",
+  "pyyaml>=6.0.5",
   "jinja2>=3.1",
-  "curl-cffi>=0.17.0,<0.18",
-  "cryptography>=50.0.2",
-  "markdown-it-py>=4.3.0,<5",
+  "curl-cffi>=0.17.1,<0.18",
+  "cryptography>=51.0.1",
+  "markdown-it-py>=4.4.0,<5",
 ]
 
 [dependency-groups]
