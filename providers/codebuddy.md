@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'WorkBuddy (Tencent) free tier: limits, free models, verified 2026-12-31'
-description: A separately documented free allowance continues after the named model promotions. When a paid plan expires, your account moves to Free automatically, the 100 Credits are granted monthly as usual, and check-in Credits follow the Free rates. Current model IDs and account eligibility must be…
+description: WorkBuddy desktop agent and WorkBuddy Code with monthly credits and optional check-in rewards. The Free plan supports automatic model selection and a subset of models. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn extra credits at monthly milestones. Check the model and credit…
 permalink: /providers/codebuddy/
 last_modified_at: 2027-01-01
 crumb: WorkBuddy (Tencent)
@@ -15,7 +15,7 @@ crumb: WorkBuddy (Tencent)
 
 ## What you get
 
-A separately documented free allowance continues after the named model promotions
+WorkBuddy desktop agent and WorkBuddy Code with monthly credits and optional check-in rewards
 
 ## Free models
 
@@ -29,7 +29,7 @@ Desktop check-in: 25 credits/day per account
 
 Signup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.
 
-When a paid plan expires, your account moves to Free automatically, the 100 Credits are granted monthly as usual, and check-in Credits follow the Free rates. Current model IDs and account eligibility must be confirmed with the provider.
+The Free plan supports automatic model selection and a subset of models. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn extra credits at monthly milestones. Check the model and credit cost before sending a request. The terms require that “you are at least 18 years old or the legal minimum age in your jurisdiction”.
 
 ## Where it is offered
 

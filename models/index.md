@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 'Free LLM models by name: who serves each one free, provider probes 2026-12-28 or later'
-description: 141 model families the list's 140 live rows serve free, and every row that serves each one; 88 of them have a page of their own with the limits in the vendor's words and the ids to call.
+description: 142 model families the list's 139 live rows serve free, and every row that serves each one; 89 of them have a page of their own with the limits in the vendor's words and the ids to call.
 permalink: /models/
 last_modified_at: 2027-01-01
 model_sort: true
@@ -12,12 +12,13 @@ sortable_model_index: true
 
 # Every free model on the list
 
-141 model families, and every row that serves each one free, matching measured scores first, then retained tier and model name. A model gets a page of its own once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion: every row that serves it, the limits in the vendor's words and the ids to call. It keeps the page when fewer rows serve it, and when none does the page says since when and which rows listed it. A live probe reads every row again twice a week.
+142 model families, and every row that serves each one free, matching measured scores first, then retained tier and model name. A model gets a page of its own once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion: every row that serves it, the limits in the vendor's words and the ids to call. It keeps the page when fewer rows serve it, and when none does the page says since when and which rows listed it. A live probe reads every row again twice a week.
 
 [The whole list](https://mvalentsev.github.io/awesome-free-ai-coding/) · [Every provider](https://mvalentsev.github.io/awesome-free-ai-coding/providers/)
 
 | Model | Free at |
 |---|---|
+| [`gemini-helium`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-helium/) <small>Index 50.1</small> · strong | [Google Antigravity](https://mvalentsev.github.io/awesome-free-ai-coding/providers/antigravity/) |
 | [`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) <small>Index 39.6</small> · notable | [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/), [Freebuff](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freebuff/), [TokenRouter](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/), [AMD Radeon Cloud Token Factory](https://mvalentsev.github.io/awesome-free-ai-coding/providers/amd-token-factory/), [OrcaRouter (free models)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/orcarouter/) |
 | [`muse-ember-1.1`](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/) <small>Index 37.4</small> | [opencode](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opencode/) |
 | [`glm-5.4`](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/) <small>Index 37.2</small> | [ZCode (Z.ai)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/zcode/) |

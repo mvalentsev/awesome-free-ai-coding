@@ -769,6 +769,9 @@
         },
         "thinkingmachines/inkling-2-small": {
           "name": "thinkingmachines/inkling-2-small"
+        },
+        "z-ai/glm-5.3-flash": {
+          "name": "z-ai/glm-5.3-flash"
         }
       }
     },
@@ -1127,43 +1130,6 @@
       "models": {
         "sarvam-105b": {
           "name": "sarvam-105b"
-        }
-      }
-    },
-    "wireseal": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Wireseal",
-      "options": {
-        "baseURL": "https://api.wireseal.dev/v1",
-        "apiKey": "{env:WIRESEAL_API_KEY}"
-      },
-      "models": {
-        "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
-          "name": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
-        },
-        "nvidia/nemotron-3.5-lightning:free": {
-          "name": "nvidia/nemotron-3.5-lightning:free"
-        },
-        "nvidia/nemotron-3.5-super-vl:free": {
-          "name": "nvidia/nemotron-3.5-super-vl:free"
-        },
-        "reflection/beam-contributor": {
-          "name": "reflection/beam-contributor"
-        },
-        "recursive/flint-v1.1:free": {
-          "name": "recursive/flint-v1.1:free"
-        },
-        "upstage/solar-mini-4-5-free": {
-          "name": "upstage/solar-mini-4-5-free"
-        },
-        "liquid/lfm-3-1.7b:free": {
-          "name": "liquid/lfm-3-1.7b:free"
-        },
-        "stealth/glyph-cluster": {
-          "name": "stealth/glyph-cluster"
-        },
-        "particle-ai/particle-1:free": {
-          "name": "particle-ai/particle-1:free"
         }
       }
     },
@@ -1903,28 +1869,6 @@
         },
         "sensenova-6.9-flash": {
           "name": "sensenova-6.9-flash"
-        }
-      }
-    },
-    "tencent-tokenhub": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Tencent Cloud TokenHub",
-      "options": {
-        "baseURL": "https://tokenhub.tencentmaas.com/v1",
-        "apiKey": "{env:TENCENT_TOKENHUB_API_KEY}"
-      },
-      "models": {
-        "kimi-k3": {
-          "name": "kimi-k3"
-        },
-        "glm-5.3": {
-          "name": "glm-5.3"
-        },
-        "hy3": {
-          "name": "hy3"
-        },
-        "minimax-m3": {
-          "name": "minimax-m3"
         }
       }
     },

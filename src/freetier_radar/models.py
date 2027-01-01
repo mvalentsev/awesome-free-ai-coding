@@ -2046,8 +2046,10 @@ class Delisting(BaseModel):
         return value
 
 
+_CHINESE_DATE = r"(?<![0-9])([0-9]{4}) ?年 ?([0-9]{1,2}) ?月 ?([0-9]{1,2}) ?日"
 _ANNOUNCEMENT_DATE = re.compile(
-    r"\b(?:\d{4}-\d{2}-\d{2}|(?:\d{1,2} [a-z]+|[a-z]+ \d{1,2},?) \d{4})\b", re.I)
+    r"\b(?:\d{4}-\d{2}-\d{2}|(?:\d{1,2} [a-z]+|[a-z]+ \d{1,2},?) \d{4})\b"
+    rf"|{_CHINESE_DATE}", re.I)
 _ANNOUNCEMENT_DATE_FORMATS = ("%Y-%m-%d", "%d %B %Y", "%B %d %Y", "%d %b %Y", "%b %d %Y")
 
 
@@ -2055,9 +2057,10 @@ def announcement_date(quote: str) -> date | None:
     """Return the one explicit date in the vendor's words, if unambiguous."""
     dates = set()
     for match in _ANNOUNCEMENT_DATE.finditer(' '.join(quote.split())):
+        value = "-".join(match.groups()) if match[1] else match[0].replace(",", "")
         for fmt in _ANNOUNCEMENT_DATE_FORMATS:
             try:
-                dates.add(datetime.strptime(match[0].replace(',', ''), fmt).date())
+                dates.add(datetime.strptime(value, fmt).date())
             except ValueError:
                 continue
             break
@@ -2133,8 +2136,7 @@ def quoted_time_deadline(quote: str) -> datetime | None:
     text = " ".join(quote.split())
     if "…" in text or "..." in text:
         return None
-    beijing = re.fullmatch(r"本期活动于 ?([0-9]{4}) ?年 ?([0-9]{1,2}) ?月 ?([0-9]{1,2}) ?日 "
-                           r"([0-9]{2}):([0-9]{2})（北京时间）结束", text)
+    beijing = re.fullmatch(r"本期活动于 ?" + _CHINESE_DATE + r" ([0-9]{2}):([0-9]{2})（北京时间）结束", text)
     if beijing:
         return datetime(*map(int, beijing.groups()), tzinfo=timezone(timedelta(hours=8)))
     clock = re.search(r"(?: at |,? )([0-9]{1,2}):([0-9]{2}) (?:([AP]M) )?"
@@ -3586,7 +3588,7 @@ def _link_evidence(row: dict) -> None:
     for exclusion in row["probe"].get("model_exclusions", []):
         reuse(exclusion, "source")
     for fact in (*row.get("quotas", []), row.get("border"), row.get("access"),
-                 row.get("remaining_free")):
+                 row.get("remaining_free"), row.get("available_through"), row.get("shutdown_notice")):
         reuse(fact, "source")
     probe = row["probe"]
     for kind in ("model_prices", "model_plan"):

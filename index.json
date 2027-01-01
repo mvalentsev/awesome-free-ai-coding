@@ -6055,17 +6055,17 @@
         "https://antigravity.google/pricing",
         "https://antigravity.google/docs/plans",
         "https://antigravity.google/docs/models",
-        "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/"
+        "https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+        "https://antigravity.google/docs/changelog"
       ],
       "card_required": false,
       "offering": "Google's agent-first app, IDE and CLI with a $0 Individual plan",
-      "limits": "Agent allowance: Weekly usage allowance: amount not published per account\n\nTab: Unmetered completions per account\n\nFollow the Free & Google AI Plus column of the model table. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity.",
+      "limits": "Weekly usage allowance: amount not published per account\n\nTab: Unmetered completions per account\n\nChoose Gemini Helium with High thinking to match the measured variant. Check the Free & Google AI Plus column before switching models. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity.",
       "quotas": [
         {
           "unit": "usage",
           "period": "week",
           "scope": "account",
-          "label": "Agent allowance",
           "source": "https://antigravity.google/pricing",
           "quote": "Baseline agent quota refreshed weekly",
           "reviewed_on": "2026-12-28",
@@ -6085,6 +6085,12 @@
       ],
       "free_part": "models",
       "models": [
+        {
+          "family": "gemini-helium",
+          "table_name": "Gemini Helium",
+          "tier": "strong",
+          "aa_model": "gemini-helium-high"
+        },
         {
           "family": "gemini-4-hydrogen",
           "table_name": "Gemini Hydrogen",
@@ -6122,14 +6128,6 @@
         "claude-sonnet-4.6",
         "gemini-3.8-flash",
         "gpt-oss-120b"
-      ],
-      "newcomers": [
-        {
-          "family": "gemini-helium",
-          "on": "2026-12-18",
-          "source": "https://antigravity.google/docs/changelog",
-          "table_name": "Gemini Helium"
-        }
       ],
       "data_use": {
         "trains": "opt-out",
@@ -6374,7 +6372,8 @@
         "endpoint": "https://antigravity.google/docs/models",
         "keywords": [
           "Choose a model",
-          "Free & Google AI Plus"
+          "Free & Google AI Plus",
+          "Gemini Helium (both defaulting to High)"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -6402,26 +6401,30 @@
       "search": {
         "name": "Google Antigravity",
         "models": [
+          "gemini-helium",
           "gemini-4-hydrogen"
         ],
         "ids": [],
         "what": "Google's agent-first app, IDE and CLI with a $0 Individual plan",
-        "limits": "Agent allowance: Weekly usage allowance: amount not published per account\n\nTab: Unmetered completions per account\n\nFollow the Free & Google AI Plus column of the model table. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity.",
+        "limits": "Weekly usage allowance: amount not published per account\n\nTab: Unmetered completions per account\n\nChoose Gemini Helium with High thinking to match the measured variant. Check the Free & Google AI Plus column before switching models. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity.",
         "why": "",
         "access": "",
         "modelAccess": {
+          "gemini-helium": "",
           "gemini-4-hydrogen": ""
         },
         "section": {
           "id": "agent-cli"
         },
         "flags": [
-          "nocard"
+          "nocard",
+          "strong"
         ]
       },
       "access_labels": {
         "offer": "",
         "models": {
+          "gemini-helium": "",
           "gemini-4-hydrogen": ""
         },
         "ids": {}
@@ -9969,8 +9972,8 @@
         "quote": "When a paid plan expires, your account moves to Free automatically, the 100 Credits are granted monthly as usual, and check-in Credits follow the Free rates.",
         "free_part": "sum"
       },
-      "offering": "A separately documented free allowance continues after the named model promotions",
-      "limits": "Base Free plan: 100 credits/month per account. Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over.\n\nDesktop check-in: 25 credits/day per account\n\nSignup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.\n\nWhen a paid plan expires, your account moves to Free automatically, the 100 Credits are granted monthly as usual, and check-in Credits follow the Free rates. Current model IDs and account eligibility must be confirmed with the provider.",
+      "offering": "WorkBuddy desktop agent and WorkBuddy Code with monthly credits and optional check-in rewards",
+      "limits": "Base Free plan: 100 credits/month per account. Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over.\n\nDesktop check-in: 25 credits/day per account\n\nSignup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.\n\nThe Free plan supports automatic model selection and a subset of models. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn extra credits at monthly milestones. Check the model and credit cost before sending a request. The terms require that “you are at least 18 years old or the legal minimum age in your jurisdiction”.",
       "quotas": [
         {
           "amount": 100.0,
@@ -10086,8 +10089,8 @@
         "name": "WorkBuddy (Tencent)",
         "models": [],
         "ids": [],
-        "what": "A separately documented free allowance continues after the named model promotions",
-        "limits": "Base Free plan: 100 credits/month per account. Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over.\n\nDesktop check-in: 25 credits/day per account\n\nSignup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.\n\nWhen a paid plan expires, your account moves to Free automatically, the 100 Credits are granted monthly as usual, and check-in Credits follow the Free rates. Current model IDs and account eligibility must be confirmed with the provider.",
+        "what": "WorkBuddy desktop agent and WorkBuddy Code with monthly credits and optional check-in rewards",
+        "limits": "Base Free plan: 100 credits/month per account. Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over.\n\nDesktop check-in: 25 credits/day per account\n\nSignup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.\n\nThe Free plan supports automatic model selection and a subset of models. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn extra credits at monthly milestones. Check the model and credit cost before sending a request. The terms require that “you are at least 18 years old or the legal minimum age in your jurisdiction”.",
         "why": "",
         "access": "",
         "modelAccess": {},
@@ -12478,8 +12481,8 @@
         "https://cloud.tencent.com/document/product/1823/131903"
       ],
       "card_required": false,
-      "offering": "Tencent Cloud's model platform, with a one-time grant of a million tokens on each of its language models, valid a year and no card, on an account that has passed Tencent Cloud real-name verification",
-      "limits": "Claimed promotional package: 1,000,000 tokens once per account per model (Valid for 1 year)\n\nThe claiming promotion runs through December 31, 2026. Grants are selected per model or claimed on its first call; one note instead says models share the account's quota, so confirm the console's scope. Exhaustion stops usage unless post-payment is enabled. Real-name verification accepts residents of mainland China, Hong Kong, Macau and Taiwan; other identity documents are directed to the international service.",
+      "offering": "A one-time language model trial for accounts with Tencent Cloud real-name verification",
+      "limits": "Claimed promotional package: 1,000,000 tokens once per account per model (Valid for 1 year)\n\nThe deadline applied to claiming a package. Check the console for the expiry and balance of a package you already claimed. The guide describes claims per model but also says models share the account quota. Usage stops when the quota runs out unless you enable postpaid billing.\n\nThe vendor says the last day of availability is 2026-12-31.",
       "quotas": [
         {
           "amount": 1000000.0,
@@ -12490,10 +12493,9 @@
           "condition": "Valid for 1 year",
           "condition_quote": "有效期 1 年",
           "source": "https://cloud.tencent.com/document/product/1823/130053",
-          "quote": "所有语言模型均提供 100 万 Tokens 的免费体验额度，有效期 1 年",
-          "value_phrase": "所有语言模型均提供 100 万 Tokens 的免费体验额度，有效期 1 年",
+          "quote": "所有语言模型均提供 100 万 Tokens 的免费体验额度",
           "period_quote": "免费体验包每个账号每个模型仅可领取一次",
-          "reviewed_on": "2026-10-06"
+          "reviewed_on": "2027-01-01"
         }
       ],
       "free_part": "models",
@@ -12516,7 +12518,7 @@
           "minimax-m3"
         ],
         "anthropic_base_url": "https://tokenhub.tencentmaas.com",
-        "note": "Use the IDs in the models page's 调用参数 column; /v1/models requires a key. For Claude Code, set ANTHROPIC_BASE_URL=https://tokenhub.tencentmaas.com and ANTHROPIC_MODEL=hy3."
+        "note": "Use the ID in the 调用参数 column of the model list. The catalog requires a key."
       },
       "data_use": {
         "trains": "no",
@@ -12540,8 +12542,7 @@
         "type": "page-keywords",
         "endpoint": "https://cloud.tencent.com/document/product/1823/130053",
         "keywords": [
-          "100 万 Tokens 的免费体验额度",
-          "2026 年 12 月 31 日"
+          "所有语言模型均提供 100 万 Tokens 的免费体验额度"
         ],
         "free_marker": "",
         "require_zero_price": false,
@@ -12549,11 +12550,24 @@
       },
       "first_seen": "2026-09-17",
       "last_verified": "2026-12-31",
+      "available_through": {
+        "source": "https://cloud.tencent.com/document/product/1823/130053",
+        "quote": "本期活动时间截至 2026 年 12 月 31 日，后续安排将根据运营情况延续或调整，具体以页面展示或平台公告为准"
+      },
+      "archive_review": {
+        "checked_on": "2027-01-01",
+        "sources": [
+          "https://cloud.tencent.com/document/product/1823/130675",
+          "https://cloud.tencent.com/document/product/1823/130758",
+          "https://cloud.tencent.com/document/product/1823/130054"
+        ]
+      },
       "probe_failures": 0,
       "provisional": false,
       "rank": 102,
+      "retired_on": "2027-01-01",
       "no_account": false,
-      "archived": false,
+      "archived": true,
       "search": {
         "name": "Tencent Cloud TokenHub",
         "models": [],
@@ -12563,9 +12577,9 @@
           "hy3",
           "minimax-m3"
         ],
-        "what": "Tencent Cloud's model platform, with a one-time grant of a million tokens on each of its language models, valid a year and no card, on an account that has passed Tencent Cloud real-name verification",
-        "limits": "Claimed promotional package: 1,000,000 tokens once per account per model (Valid for 1 year)\n\nThe claiming promotion runs through December 31, 2026. Grants are selected per model or claimed on its first call; one note instead says models share the account's quota, so confirm the console's scope. Exhaustion stops usage unless post-payment is enabled. Real-name verification accepts residents of mainland China, Hong Kong, Macau and Taiwan; other identity documents are directed to the international service.",
-        "why": "",
+        "what": "A one-time language model trial for accounts with Tencent Cloud real-name verification",
+        "limits": "Claimed promotional package: 1,000,000 tokens once per account per model (Valid for 1 year)\n\nThe deadline applied to claiming a package. Check the console for the expiry and balance of a package you already claimed. The guide describes claims per model but also says models share the account quota. Usage stops when the quota runs out unless you enable postpaid billing.\n\nThe vendor says the last day of availability is 2026-12-31.",
+        "why": "vendor announced availability through 2026-12-31",
         "access": "",
         "modelAccess": {},
         "section": {
@@ -12576,6 +12590,7 @@
           "claude"
         ]
       },
+      "archived_because": "vendor announced availability through 2026-12-31",
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/tencent-tokenhub/"
     },
     {
@@ -23200,7 +23215,8 @@
           "thinkingmachines/inkling-2-mini",
           "qwen/qwen4-35b-a3b",
           "nvidia/nemotron-3-ultra-550b-a55b",
-          "thinkingmachines/inkling-2-small"
+          "thinkingmachines/inkling-2-small",
+          "z-ai/glm-5.3-flash"
         ],
         "anthropic_base_url": "https://api.inferall.ai",
         "exact_routing_header": "X-Inferall-Routing: exact",
@@ -23241,7 +23257,8 @@
           "thinkingmachines/inkling-2-mini",
           "qwen/qwen4-35b-a3b",
           "nvidia/nemotron-3-ultra-550b-a55b",
-          "thinkingmachines/inkling-2-small"
+          "thinkingmachines/inkling-2-small",
+          "z-ai/glm-5.3-flash"
         ],
         "what": "Open models hosted on NVIDIA NIM with a shared daily allowance and an account API key.",
         "limits": "Free without payment: 25 requests/day per account. The daily count starts at 00:00 UTC and includes any trial calls made that day.\n\nChat: 50 requests/day per account (After the $5 starter pack)\n\nThe daily allowance is shared across keys and models. Burst and shared-network limits also apply. Starting checkout can interrupt free access. An optional starter purchase becomes spendable credit. The gateway logs metadata and has not confirmed how long request content is retained.",
@@ -24456,27 +24473,19 @@
         "key_url": "https://wireseal.dev/keys",
         "auth": "api-key",
         "openai_compatible": true,
-        "model_ids": [
-          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-          "nvidia/nemotron-3.5-lightning:free",
-          "nvidia/nemotron-3.5-super-vl:free",
-          "reflection/beam-contributor",
-          "recursive/flint-v1.1:free",
-          "upstage/solar-mini-4-5-free",
-          "liquid/lfm-3-1.7b:free",
-          "stealth/glyph-cluster",
-          "particle-ai/particle-1:free"
-        ],
-        "no_family_ids": [
-          "stealth/glyph-cluster"
-        ],
+        "model_ids": [],
+        "no_ids": "the available IDs can change between catalog updates",
         "anthropic_base_url": "https://api.wireseal.dev",
         "codex": {
           "base_url": "https://api.wireseal.dev/v1",
           "source": "https://wireseal.dev/guides/free-codex-cli-api",
           "quote": "How to Run Codex CLI Free (OpenAI /v1/responses Gateway)"
         },
-        "note": "Check `/v1/models?provider=kilo-gateway` before each session. The shared routes change frequently. Choose a live model with tool support that needs no separate provider key. The `:zdr` option blocks this pool."
+        "note": "Check `/v1/models?provider=kilo-gateway` with your Wireseal key before each session. Look for a live route with tool support that needs no separate provider key. The `:zdr` option blocks this pool.",
+        "notice": {
+          "since": "2027-01-01",
+          "text": "The shared Kilo Gateway pool currently has no live route with tool support. A model listed elsewhere in the catalog may require your own upstream key."
+        }
       },
       "data_use": {
         "trains": "yes",
@@ -24536,17 +24545,7 @@
       "search": {
         "name": "Wireseal",
         "models": [],
-        "ids": [
-          "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
-          "nvidia/nemotron-3.5-lightning:free",
-          "nvidia/nemotron-3.5-super-vl:free",
-          "reflection/beam-contributor",
-          "recursive/flint-v1.1:free",
-          "upstage/solar-mini-4-5-free",
-          "liquid/lfm-3-1.7b:free",
-          "stealth/glyph-cluster",
-          "particle-ai/particle-1:free"
-        ],
+        "ids": [],
         "what": "Shared Kilo Gateway chat and tools",
         "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nCapacity estimates do not guarantee a personal allowance. Use only public examples.",
         "why": "",
@@ -24556,8 +24555,7 @@
           "id": "aggregator"
         },
         "flags": [
-          "nocard",
-          "claude"
+          "nocard"
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/wireseal/"
@@ -25797,7 +25795,6 @@
       "gonka-broker",
       "moark",
       "sarvam",
-      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",
@@ -25835,7 +25832,6 @@
       "crowllm",
       "modelscope",
       "sensenova",
-      "tencent-tokenhub",
       "siliconflow-cn",
       "abliteratedai",
       "reflection",
@@ -25888,7 +25884,6 @@
       "gonka-broker",
       "moark",
       "sarvam",
-      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",
@@ -25924,7 +25919,6 @@
       "crowllm",
       "modelscope",
       "sensenova",
-      "tencent-tokenhub",
       "siliconflow-cn",
       "abliteratedai",
       "reflection",
@@ -25954,7 +25948,6 @@
       "the-grid",
       "gonka-broker",
       "moark",
-      "wireseal",
       "hackrouter",
       "freeinference",
       "fireworks-ai",
@@ -25964,7 +25957,6 @@
       "standardcompute",
       "freepi",
       "modelscope",
-      "tencent-tokenhub",
       "siliconflow-cn",
       "modelis",
       "abliterator-ai"
@@ -26009,7 +26001,6 @@
       "gonka-broker",
       "moark",
       "sarvam",
-      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",
@@ -26045,7 +26036,6 @@
       "crowllm",
       "modelscope",
       "sensenova",
-      "tencent-tokenhub",
       "siliconflow-cn",
       "abliteratedai",
       "reflection",
@@ -26059,6 +26049,14 @@
     ]
   },
   "models": [
+    {
+      "family": "gemini-helium",
+      "rows": [
+        "antigravity"
+      ],
+      "tier": "strong",
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-helium/"
+    },
     {
       "family": "deepseek-v4.1-flash-1214",
       "rows": [
@@ -29680,9 +29678,9 @@
         "tencentcloud.com"
       ],
       "name": "Tencent Cloud TokenHub (international)",
-      "checked_on": "2026-12-26",
-      "reason": "The international trial includes a million tokens per language model for one year. Claiming a model requires enough balance or credit for a hold of $30 for Hunyuan or $10 for other language models. The hold is released after you delete all endpoints for that model. See https://indonesia.tencentcloud.com/document/product/1300/80423 and https://indonesia.tencentcloud.com/document/product/1300/78936.",
-      "reopen_if": "The international trial becomes available without a funded balance or credit line. Check both the claim rules and the billing guide.",
+      "checked_on": "2027-01-01",
+      "reason": "The published campaign ended in December. Already claimed language model packages last one year from the claim. The billing guide requires enough balance or credit for a hold of $30 for Hunyuan or $10 for other language models. Delete all endpoints for that model to release the hold. See https://indonesia.tencentcloud.com/document/product/1300/80423 and https://indonesia.tencentcloud.com/document/product/1300/78936.",
+      "reopen_if": "Tencent announces a new claim window or another free allowance. Check the terms for each model and any balance or credit requirement.",
       "current": true
     },
     {

@@ -3,7 +3,7 @@ layout: default
 title: 'gemini-2.5-flash free: 1 provider, limits and ids, provider probes 2026-12-31'
 description: gemini-2.5-flash is served free by Gemini Enterprise Agent Platform express mode (formerly Vertex AI). It asks for no card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemini-2.5-flash/
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 crumb: gemini-2.5-flash
 ---
 
@@ -43,6 +43,7 @@ A Google Cloud express mode API key for new users with a Gmail account. Try Gemi
 
 ## Related models
 
+- [`gemini-helium`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-helium/) — free at Google Antigravity
 - [`gemini-2.5-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-2.5-pro/) — free at Gemini Enterprise Agent Platform express mode (formerly Vertex AI)
 - [`gemini-3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3-flash/) — free at Google AI Studio (Gemini API) and Gemini Enterprise Agent Platform express mode (formerly Vertex AI)
 - [`gemini-3.1-flash-lite`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3.1-flash-lite/) — free at Google AI Studio (Gemini API)

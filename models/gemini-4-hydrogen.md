@@ -3,7 +3,7 @@ layout: default
 title: 'gemini-4-hydrogen free: 2 providers, limits and ids, provider probes 2026-12-31'
 description: gemini-4-hydrogen is served free by Google AI Studio (Gemini API) and Google Antigravity. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemini-4-hydrogen/
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 crumb: gemini-4-hydrogen
 ---
 
@@ -43,17 +43,24 @@ Free eligibility is priced per model. The current Flash, Flash-Lite and Gemma ro
 
 Google's agent-first app, IDE and CLI with a $0 Individual plan
 
-- Limits, in the vendor's words: Agent allowance: Weekly usage allowance: amount not published per account
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: Weekly usage allowance: amount not published per account
 
 Tab: Unmetered completions per account
 
-Follow the Free & Google AI Plus column of the model table. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity.
+Choose Gemini Helium with High thinking to match the measured variant. Check the Free & Google AI Plus column before switching models. Third-party agent models require an eligible paid plan. Baseline usage depends on capacity and task complexity.
+
+</details>
+
 - No API endpoint to paste: this row is a tool you install or sign in to.
 - In Google Antigravity's own model list: `Gemini Hydrogen`
 - What you send may be used to train or improve models unless you turn that off ([the vendor's words](https://antigravity.google/terms)).
 
 ## Related models
 
+- [`gemini-helium`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-helium/) — free at Google Antigravity
 - [`gemini-2.5-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-2.5-flash/) — free at Gemini Enterprise Agent Platform express mode (formerly Vertex AI)
 - [`gemini-2.5-pro`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-2.5-pro/) — free at Gemini Enterprise Agent Platform express mode (formerly Vertex AI)
 - [`gemini-3-flash`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemini-3-flash/) — free at Google AI Studio (Gemini API) and Gemini Enterprise Agent Platform express mode (formerly Vertex AI)

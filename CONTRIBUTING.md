@@ -272,7 +272,11 @@ proposal under an archived row's id instead of dropping it.
 
 When a vendor states the last available day, `available_through` reads the
 inclusive date from its `quote` and rechecks the `source`. The next UTC day is
-the archive boundary. When a vendor names the day it shuts down, `shutdown_notice`
+the archive boundary. Keep Chinese calendar dates in the original wording
+with `年`, `月` and `日`. For a signup campaign, distinguish the last day
+to claim the grant from the validity of a balance already issued. Check for
+other ongoing free access before archiving the offer.
+When a vendor names the day it shuts down, `shutdown_notice`
 uses the quoted date as the first inactive day. The published limits and archive
 reason keep the vendor's date.
 

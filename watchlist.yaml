@@ -3330,17 +3330,17 @@ watched:
 
   - domains: [tencentcloud.com]
     name: Tencent Cloud TokenHub (international)
-    checked_on: '2026-12-26'
+    checked_on: '2027-01-01'
     reason: >-
-      The international trial includes a million tokens per language
-      model for one year. Claiming a model requires enough balance or
-      credit for a hold of $30 for Hunyuan or $10 for other language
-      models. The hold is released after you delete all endpoints for
-      that model. See https://indonesia.tencentcloud.com/document/product/1300/80423
+      The published campaign ended in December. Already claimed
+      language model packages last one year from the claim. The billing
+      guide requires enough balance or credit for a hold of $30 for
+      Hunyuan or $10 for other language models. Delete all endpoints for
+      that model to release the hold. See https://indonesia.tencentcloud.com/document/product/1300/80423
       and https://indonesia.tencentcloud.com/document/product/1300/78936.
     reopen_if: >-
-      The international trial becomes available without a funded balance
-      or credit line. Check both the claim rules and the billing guide.
+      Tencent announces a new claim window or another free allowance.
+      Check the terms for each model and any balance or credit requirement.
 
   # Read 2026-09-27 from the originals of a promoter's forks of AI-tool and
   # free-API lists: offers those lists carry that this one does not.

@@ -288,17 +288,21 @@ async def test_prose_free_plan_and_deadline_quotes_are_rechecked_at_http_boundar
         assert 'model_access' in result.detail
 
 
-@pytest.mark.parametrize('published', [True, False])
-async def test_shutdown_evidence_uses_its_own_current_page(published):
+@pytest.mark.parametrize('notice,published', [
+    ('The API is available through December 28, 2026.', True),
+    ('The API is available through December 28, 2026.', False),
+    ('本期活动时间截至 2026 年 12 月 28 日。', True),
+])
+async def test_shutdown_evidence_uses_its_own_current_page(notice, published):
     from freetier_radar.prober import for_a_human
     from freetier_radar.quotas import SourceDocument
     from freetier_radar.quotes import checked_quotes
 
     terms = 'https://vendor.example/wind-down'
-    notice = 'The API is available through December 28, 2026.'
     data = entry(remaining=False).model_dump(mode='json')
     data['available_through'] = {'source': terms, 'quote': notice}
     row = Entry.model_validate(data)
+    assert row.retirement_date == date(2026, 12, 29)
     pages = {SOURCE: f'{REMAINING} {QUOTE} {DEADLINE} {notice}',
              terms: notice if published else f'Extended to January 5, 2027.<script>{notice}</script>'}
     hits = []

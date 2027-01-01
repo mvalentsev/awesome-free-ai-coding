@@ -2991,16 +2991,16 @@ entries:
   - &antigravity-source-2 https://antigravity.google/docs/plans
   - &antigravity-source-3 https://antigravity.google/docs/models
   - https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
+  - https://antigravity.google/docs/changelog
   card_required: false
   offering: Google's agent-first app, IDE and CLI with a $0 Individual plan
-  limits: Follow the Free & Google AI Plus column of the model table. Third-party
-    agent models require an eligible paid plan. Baseline usage depends on capacity
-    and task complexity.
+  limits: Choose Gemini Helium with High thinking to match the measured variant. Check
+    the Free & Google AI Plus column before switching models. Third-party agent models
+    require an eligible paid plan. Baseline usage depends on capacity and task complexity.
   quotas:
   - unit: usage
     period: week
     scope: account
-    label: Agent allowance
     source: *antigravity-source-1
     quote: Baseline agent quota refreshed weekly
     reviewed_on: '2026-12-28'
@@ -3013,6 +3013,10 @@ entries:
     reviewed_on: '2026-12-29'
   free_part: models
   models:
+  - family: gemini-helium
+    table_name: Gemini Helium
+    tier: strong
+    aa_model: gemini-helium-high
   - family: gemini-4-hydrogen
     table_name: Gemini Hydrogen
     aa_auto: false
@@ -3042,11 +3046,6 @@ entries:
   - claude-sonnet-4.6
   - gemini-3.8-flash
   - gpt-oss-120b
-  newcomers:
-  - family: gemini-helium
-    'on': '2026-12-18'
-    source: https://antigravity.google/docs/changelog
-    table_name: Gemini Helium
   data_use:
     trains: opt-out
     quote: We use Interactions to evaluate, develop, and improve Google and Alphabet
@@ -3076,6 +3075,7 @@ entries:
     keywords:
     - Choose a model
     - Free & Google AI Plus
+    - Gemini Helium (both defaulting to High)
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
@@ -5460,8 +5460,13 @@ entries:
       100 Credits are granted monthly as usual, and check-in Credits follow the Free
       rates.
     free_part: sum
-  offering: A separately documented free allowance continues after the named model
-    promotions
+  offering: WorkBuddy desktop agent and WorkBuddy Code with monthly credits and optional
+    check-in rewards
+  limits: The Free plan supports automatic model selection and a subset of models.
+    GPT, Gemini and Grok require a paid plan. Desktop check-ins earn extra credits
+    at monthly milestones. Check the model and credit cost before sending a request.
+    The terms require that “you are at least 18 years old or the legal minimum age
+    in your jurisdiction”.
   quotas:
   - amount_from_quote: true
     unit: credits
@@ -6953,27 +6958,23 @@ entries:
   - https://cloud.tencent.com/document/product/1823/130051
   - https://cloud.tencent.com/document/product/1823/131903
   card_required: false
-  offering: Tencent Cloud's model platform, with a one-time grant of a million tokens
-    on each of its language models, valid a year and no card, on an account that has
-    passed Tencent Cloud real-name verification
-  limits: The claiming promotion runs through December 31, 2026. Grants are selected
-    per model or claimed on its first call; one note instead says models share the
-    account's quota, so confirm the console's scope. Exhaustion stops usage unless
-    post-payment is enabled. Real-name verification accepts residents of mainland
-    China, Hong Kong, Macau and Taiwan; other identity documents are directed to the
-    international service.
+  offering: A one-time language model trial for accounts with Tencent Cloud real-name
+    verification
+  limits: The deadline applied to claiming a package. Check the console for the expiry
+    and balance of a package you already claimed. The guide describes claims per model
+    but also says models share the account quota. Usage stops when the quota runs
+    out unless you enable postpaid billing.
   quotas:
-  - amount: 1000000.0
+  - amount_from_quote: true
     unit: tokens
     period: one-time
     scope: account-model
     label: Claimed promotional package
     condition: Valid for 1 year
     condition_quote: 有效期 1 年
-    quote: &tencent-tokenhub-quota-1-quote 所有语言模型均提供 100 万 Tokens 的免费体验额度，有效期 1 年
-    value_phrase: *tencent-tokenhub-quota-1-quote
+    quote: &tencent-tokenhub-quota-1-quote 所有语言模型均提供 100 万 Tokens 的免费体验额度
     period_quote: 免费体验包每个账号每个模型仅可领取一次
-    reviewed_on: '2026-10-06'
+    reviewed_on: '2027-01-01'
   free_part: models
   models: []
   api:
@@ -6992,9 +6993,8 @@ entries:
     - *tencent-tokenhub-model-3
     - *tencent-tokenhub-model-4
     anthropic_base_url: https://tokenhub.tencentmaas.com
-    note: Use the IDs in the models page's 调用参数 column; /v1/models requires a key.
-      For Claude Code, set ANTHROPIC_BASE_URL=https://tokenhub.tencentmaas.com and
-      ANTHROPIC_MODEL=hy3.
+    note: Use the ID in the 调用参数 column of the model list. The catalog requires a
+      key.
   data_use:
     trains: 'no'
     quote: 不会，我们非常重视您的隐私保护，不会将您的数据用于为您提供服务以外的场景，更不会用于训练。
@@ -7008,13 +7008,21 @@ entries:
     type: page-keywords
     endpoint: *tencent-tokenhub-source-1
     keywords:
-    - 100 万 Tokens 的免费体验额度
-    - 2026 年 12 月 31 日
+    - *tencent-tokenhub-quota-1-quote
     free_marker: ''
     require_zero_price: false
     machinery_keywords: []
   first_seen: '2026-09-17'
   last_verified: '2026-12-31'
+  available_through:
+    source: *tencent-tokenhub-source-1
+    quote: 本期活动时间截至 2026 年 12 月 31 日，后续安排将根据运营情况延续或调整，具体以页面展示或平台公告为准
+  archive_review:
+    checked_on: '2027-01-01'
+    sources:
+    - https://cloud.tencent.com/document/product/1823/130675
+    - https://cloud.tencent.com/document/product/1823/130758
+    - https://cloud.tencent.com/document/product/1823/130054
   probe_failures: 0
   provisional: false
   rank: 102
@@ -11719,7 +11727,7 @@ entries:
   category: aggregator
   url: https://logfare.ai
   source_urls:
-  - https://logfare.ai/
+  - &logfare-source-1 https://logfare.ai/
   - &logfare-source-2 https://logfare.ai/docs
   - api.base_url/models
   - &logfare-source-4 https://logfare.ai/tos
@@ -11894,7 +11902,7 @@ entries:
   first_seen: '2026-11-11'
   last_verified: '2026-12-14'
   shutdown_notice:
-    source: https://logfare.ai/
+    source: *logfare-source-1
     quote: Logfare is shutting down on 17 December 2026
   probe_failures: 0
   provisional: false
@@ -13902,6 +13910,7 @@ entries:
     - qwen/qwen4-35b-a3b
     - nvidia/nemotron-3-ultra-550b-a55b
     - thinkingmachines/inkling-2-small
+    - z-ai/glm-5.3-flash
     anthropic_base_url: https://api.inferall.ai
     exact_routing_header: 'X-Inferall-Routing: exact'
     note: By default the gateway may switch models. The generated configurations disable
@@ -14728,25 +14737,19 @@ entries:
     key_url: https://wireseal.dev/keys
     auth: api-key
     openai_compatible: true
-    model_ids:
-    - nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
-    - nvidia/nemotron-3.5-lightning:free
-    - nvidia/nemotron-3.5-super-vl:free
-    - reflection/beam-contributor
-    - recursive/flint-v1.1:free
-    - upstage/solar-mini-4-5-free
-    - liquid/lfm-3-1.7b:free
-    - &wireseal-model-8 stealth/glyph-cluster
-    - particle-ai/particle-1:free
-    no_family_ids:
-    - *wireseal-model-8
+    model_ids: []
+    no_ids: the available IDs can change between catalog updates
     anthropic_base_url: https://api.wireseal.dev
     codex:
       source: *wireseal-source-6
       quote: How to Run Codex CLI Free (OpenAI /v1/responses Gateway)
-    note: Check `/v1/models?provider=kilo-gateway` before each session. The shared
-      routes change frequently. Choose a live model with tool support that needs no
-      separate provider key. The `:zdr` option blocks this pool.
+    note: Check `/v1/models?provider=kilo-gateway` with your Wireseal key before each
+      session. Look for a live route with tool support that needs no separate provider
+      key. The `:zdr` option blocks this pool.
+    notice:
+      since: '2027-01-01'
+      text: The shared Kilo Gateway pool currently has no live route with tool support.
+        A model listed elsewhere in the catalog may require your own upstream key.
   data_use:
     trains: 'yes'
     quote: Non-ZDR / Trains (may archive or train on free traffic)

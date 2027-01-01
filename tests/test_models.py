@@ -1026,6 +1026,7 @@ def test_shared_evidence_url_is_edited_once_per_provider(tmp_path, listed):
 def test_offer_page_tracks_its_sources_without_moving_the_key_url(tmp_path):
     url = "https://example.org/free"
     row = {**sample_entry(), "url": url, "source_urls": [url], "models": [],
+           "available_through": {"source": url, "quote": "Claims close on 2028年2月29日。"},
            "probe": {"type": "page-keywords", "endpoint": url, "keywords": ["Free chat for developers"]},
            "api": {"key_url": url, "model_ids": ["chat"],
                    "codex": {"base_url": url, "source": url, "quote": "Configure Codex with this endpoint"}}}
@@ -1036,6 +1037,8 @@ def test_offer_page_tracks_its_sources_without_moving_the_key_url(tmp_path):
     edited, = load_registry(path)
     assert edited.url == edited.source_urls[0] == edited.probe.endpoint == new
     assert edited.api.codex.source == new
+    assert edited.available_through.source == new
+    assert edited.retirement_date == date(2028, 3, 1)
     assert edited.api.key_url == edited.api.codex.base_url == url
 
 
