@@ -23215,8 +23215,7 @@
           "thinkingmachines/inkling-2-mini",
           "qwen/qwen4-35b-a3b",
           "nvidia/nemotron-3-ultra-550b-a55b",
-          "thinkingmachines/inkling-2-small",
-          "z-ai/glm-5.3-flash"
+          "thinkingmachines/inkling-2-small"
         ],
         "anthropic_base_url": "https://api.inferall.ai",
         "exact_routing_header": "X-Inferall-Routing: exact",
@@ -23257,8 +23256,7 @@
           "thinkingmachines/inkling-2-mini",
           "qwen/qwen4-35b-a3b",
           "nvidia/nemotron-3-ultra-550b-a55b",
-          "thinkingmachines/inkling-2-small",
-          "z-ai/glm-5.3-flash"
+          "thinkingmachines/inkling-2-small"
         ],
         "what": "Open models hosted on NVIDIA NIM with a shared daily allowance and an account API key.",
         "limits": "Free without payment: 25 requests/day per account. The daily count starts at 00:00 UTC and includes any trial calls made that day.\n\nChat: 50 requests/day per account (After the $5 starter pack)\n\nThe daily allowance is shared across keys and models. Burst and shared-network limits also apply. Starting checkout can interrupt free access. An optional starter purchase becomes spendable credit. The gateway logs metadata and has not confirmed how long request content is retained.",

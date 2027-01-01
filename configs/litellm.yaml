@@ -1037,14 +1037,6 @@ model_list:
     use_chat_completions_api: true
     extra_headers:
       X-Inferall-Routing: exact
-- model_name: inferall/z-ai/glm-5.3-flash
-  litellm_params:
-    model: openai/z-ai/glm-5.3-flash
-    api_base: https://api.inferall.ai/v1
-    api_key: os.environ/INFERALL_API_KEY
-    use_chat_completions_api: true
-    extra_headers:
-      X-Inferall-Routing: exact
 - model_name: supertoken/supertoken/step-3.7-flash
   litellm_params:
     model: openai/supertoken/step-3.7-flash

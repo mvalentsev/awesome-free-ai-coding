@@ -13910,7 +13910,6 @@ entries:
     - qwen/qwen4-35b-a3b
     - nvidia/nemotron-3-ultra-550b-a55b
     - thinkingmachines/inkling-2-small
-    - z-ai/glm-5.3-flash
     anthropic_base_url: https://api.inferall.ai
     exact_routing_header: 'X-Inferall-Routing: exact'
     note: By default the gateway may switch models. The generated configurations disable
