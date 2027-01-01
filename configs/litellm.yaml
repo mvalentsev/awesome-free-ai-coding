@@ -1592,15 +1592,6 @@ model_list:
   model_info:
     access: requires a balance of at least $5
     source: https://infronai.gitbook.io/docs/models-and-pricing/free-models
-- model_name: infron/z-ai/glm-5.3-flash-abliterated:free
-  litellm_params:
-    model: openai/z-ai/glm-5.3-flash-abliterated:free
-    api_base: https://llm.onerouter.pro/v1
-    api_key: os.environ/INFRON_API_KEY
-    use_chat_completions_api: true
-  model_info:
-    access: requires a balance of at least $5; free until 2027-01-01 00:00+00:00
-    source: https://infron.ai/api/market/model/id?id=z-ai%2Fglm-5.3-flash-abliterated%3Afree
 - model_name: infron/qwen/qwen4-35b-a3b-cyber:free
   litellm_params:
     model: openai/qwen/qwen4-35b-a3b-cyber:free

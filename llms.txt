@@ -1,6 +1,6 @@
 # awesome-free-ai-coding
 
-> Legal free LLM APIs and coding agents for AI coding — free tiers, no-card trials and free models, probe-verified twice a week against live model catalogs and pricing pages. Generated 2026-12-31 from the registry; every offer above the Archived heading passed a probe in the last 60 days and has not failed 3 in a row.
+> Legal free LLM APIs and coding agents for AI coding — free tiers, no-card trials and free models, probe-verified twice a week against live model catalogs and pricing pages. Generated 2027-01-01 from the registry; every offer above the Archived heading passed a probe in the last 60 days and has not failed 3 in a row.
 
 Each offer links to a page with the free tier in the vendor's own words, the connection details (base URL, where to get a key, model ids, an Anthropic-format URL where the vendor documents one), the evidence the probe reads and the row's history. "No card" means the vendor asks for no payment method; "no key" means the endpoint answers without an account; "no account" means the vendor prints a key anyone may call it with. Offers the list carried and carries no more are listed last, under Archived, each with why it left.
 
@@ -28,7 +28,7 @@ Each offer links to a page with the free tier in the vendor's own words, the con
 - [Mistral Vibe and Studio](https://mvalentsev.github.io/awesome-free-ai-coding/providers/mistral-free/): Free monthly usage for Vibe for Code in your terminal; no card; not offered in Iran, Syria, Cuba and 1 more place; what you send may be used to train or improve models unless you turn that off
 - [TRAE (TraeCode)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/trae/): Free plan of TRAE's AI IDE, TraeCode: Auto mode only, a one-time Basic usage allowance and limited autocompletion; no card; not offered in mainland China, Russia, Canada and 11 more places; what you send may be used to train or improve models unless you turn that off
 - [Destiny](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/): Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories; no card; free models: `lfm2-8b-a1b`, `qwen4-35b-a3b`
-- [WorkBuddy (Tencent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/): Tencent’s WorkBuddy desktop agent and WorkBuddy Code (formerly CodeBuddy), with Free plan credits and optional desktop check-in rewards; no card; not offered in India and Russia; free models: `deepseek-v4.1-flash-1214` (free until 2026-12-31 UTC)
+- [WorkBuddy (Tencent)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/): A separately documented free allowance continues after the named model promotions; no card; not offered in India and Russia
 - [Qoder CN (formerly Lingma)](https://mvalentsev.github.io/awesome-free-ai-coding/providers/qoder-cn/): Alibaba Cloud's coding apps for China, formerly Tongyi Lingma, with limited free usage and an introductory Pro trial; no card
 - [CodeRabbit](https://mvalentsev.github.io/awesome-free-ai-coding/providers/coderabbit/): Code reviews for local Git changes through an installed CLI or VS Code extension, with an ongoing Free plan alongside a separate introductory trial; no card; what you send may be used to train or improve models
 - [cubic](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cubic/): AI reviews for existing repositories, with an ongoing Free PR allowance and an included model for interactive local CLI reviews during alpha; no card; what you send may be used to train or improve models
@@ -160,7 +160,7 @@ Each offer links to a page with the free tier in the vendor's own words, the con
 
 A model gets a page of its own once two rows or more serve it free, or it measures notable, strong or frontier, or it has a dated free promotion: every row that serves it, the limits in the vendor's words and the ids to call. Every other model is named on the one row above that serves it.
 
-- [deepseek-v4.1-flash-1214](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/): notable; opencode, Freebuff, TokenRouter, AMD Radeon Cloud Token Factory, WorkBuddy (Tencent) (free until 2026-12-31 UTC), OrcaRouter (free models)
+- [deepseek-v4.1-flash-1214](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/): notable; opencode, Freebuff, TokenRouter, AMD Radeon Cloud Token Factory, OrcaRouter (free models)
 - [muse-ember-1.1](https://mvalentsev.github.io/awesome-free-ai-coding/models/muse-ember-1.1/): opencode
 - [glm-5.4](https://mvalentsev.github.io/awesome-free-ai-coding/models/glm-5.4/): ZCode (Z.ai)
 - [mimo-v2.6-pro](https://mvalentsev.github.io/awesome-free-ai-coding/models/mimo-v2.6-pro/): AIHubMix (free models)

@@ -16,7 +16,7 @@
 
 > Verified dates cover the offer. A listed model can still fail in your client. Live probes check every row against the vendor's API or pricing page twice a week. Ended offers move to the [Archive](#-archive); verified dates link to the evidence.
 
-🆕 **New this week:** [AI Horde][p:ai-horde] · [Modelis][p:modelis] · [Wireseal][p:wireseal] · [hackrouter][p:hackrouter] · [Heli][p:heli] · [AbliteratedAI][p:abliteratedai] · [Reflection API][p:reflection] · [YingSuan AI][p:yingsuan] · [Vortex by Mergestorm][p:vortex] · [Arka API][p:arka] · [Omi CLI][p:omi-cli] · [SuperToken][p:supertoken] · [InferAll][p:inferall]
+🆕 **New this week:** [AI Horde][p:ai-horde] · [Modelis][p:modelis] · [Wireseal][p:wireseal] · [hackrouter][p:hackrouter] · [Heli][p:heli] · [AbliteratedAI][p:abliteratedai] · [Reflection API][p:reflection] · [YingSuan AI][p:yingsuan] · [Vortex by Mergestorm][p:vortex] · [Arka API][p:arka] · [Omi CLI][p:omi-cli]
 
 ## 🚀 Start here
 
@@ -32,7 +32,7 @@
 <div align="center">
 <a href="https://mvalentsev.github.io/awesome-free-ai-coding/models/"><picture>
   <source media="(max-width: 600px)" srcset="assets/readme/strong-narrow.svg">
-  <img alt="Bar chart of the 10 models live offers here serve free, by Artificial Analysis Intelligence Index v5.1.1 score read 2026-12-31: the strongest, deepseek-v4.1-flash-1214, scores 39.6 and is free on 6 offers; the top of the index, Claude Opus 5.6, 65.2" src="assets/readme/strong.svg" width="860">
+  <img alt="Bar chart of the 10 models live offers here serve free, by Artificial Analysis Intelligence Index v5.1.1 score read 2026-12-31: the strongest, deepseek-v4.1-flash-1214, scores 39.6 and is free on 5 offers; the top of the index, Claude Opus 5.6, 65.2" src="assets/readme/strong.svg" width="860">
 </picture></a>
 </div>
 
@@ -40,7 +40,7 @@
 <summary><b>Where each one is free</b> — every live offer beside its model, in the chart's order</summary>
 <br>
 
-- [`deepseek-v4.1-flash-1214`][] — [opencode](https://opencode.ai) · [Freebuff](https://freebuff.com) · [TokenRouter](https://www.tokenrouter.com) · [AMD Radeon Cloud Token Factory](https://developer.amd.com.cn/login?source=bjOVsdlfc) · [WorkBuddy (Tencent)](https://www.workbuddy.ai/) (until 2026-12-31 UTC) · [OrcaRouter (free models)](https://www.orcarouter.ai)
+- [`deepseek-v4.1-flash-1214`][] — [opencode](https://opencode.ai) · [Freebuff](https://freebuff.com) · [TokenRouter](https://www.tokenrouter.com) · [AMD Radeon Cloud Token Factory](https://developer.amd.com.cn/login?source=bjOVsdlfc) · [OrcaRouter (free models)](https://www.orcarouter.ai)
 - [`muse-ember-1.1`][] — [opencode](https://opencode.ai)
 - [`glm-5.4`][] — [ZCode (Z.ai)](https://zcode.z.ai/en)
 - [`mimo-v2.6-pro`][] — [AIHubMix (free models)](https://aihubmix.com)
@@ -107,7 +107,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Mistral Vibe and Studio](https://mistral.ai)** 👁 — Free monthly usage for Vibe for Code in your terminal.<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/mistral-free/)</sub>
 - **[TRAE (TraeCode)](https://www.trae.ai)** 👁 — Free plan of TRAE's AI IDE, TraeCode: Auto mode only, a one-time Basic usage allowance and limited autocompletion<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/trae/)</sub>
 - **[Destiny](https://nandai.org/ai)** — Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/) · `lfm2-8b-a1b` · [`qwen4-35b-a3b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen4-35b-a3b/)</sub>
-- **[WorkBuddy (Tencent)](https://www.workbuddy.ai/)** — Tencent’s WorkBuddy desktop agent and WorkBuddy Code (formerly CodeBuddy), with Free plan credits and optional desktop check-in rewards<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/) · [`deepseek-v4.1-flash-1214`][] (until 2026-12-31 UTC)</sub>
+- **[WorkBuddy (Tencent)](https://www.workbuddy.ai/)** — A separately documented free allowance continues after the named model promotions<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/)</sub>
 - **[Qoder CN (formerly Lingma)](https://qoder.cn)** — Alibaba Cloud's coding apps for China, formerly Tongyi Lingma, with limited free usage and an introductory Pro trial<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/qoder-cn/)</sub>
 - **[CodeRabbit](https://www.coderabbit.ai)** 👁 — Code reviews for local Git changes through an installed CLI or VS Code extension, with an ongoing Free plan alongside a separate introductory trial<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/coderabbit/)</sub>
 - **[cubic](https://cubic.dev)** 👁 — AI reviews for existing repositories, with an ongoing Free PR allowance and an included model for interactive local CLI reviews during alpha<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/cubic/)</sub>
@@ -219,8 +219,8 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[dl.new](https://dl.new/free)** 🧪 — DeepSeek coding API with a shared weekly allowance for Chat Completions and Messages<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/dl-new/) · [🔑 key](https://dl.new/keys)</sub>
 - **[Token Harbor](https://tokenharbor.ai)** 👁 — OpenAI- and Anthropic-compatible gateway with a standing $0 plan: a rotating lineup of :free ids on a value-based allowance per rolling 7-day period, no card<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/token-harbor/) · [🔑 key](https://tokenharbor.ai/dashboard/api-keys) · [`deepseek-v4.1-flash`][] · [`mimo-v2.6-flash`][]</sub>
 - **[TokenRouter](https://www.tokenrouter.com)** — OpenAI-compatible gateway with zero-priced models in the default group alongside metered models<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tokenrouter/) · [🔑 key](https://www.tokenrouter.com/console/token) · [`deepseek-v4.1-flash-1214`][] · [`nemotron-3-nano-omni`][]</sub>
-- **[InferAll](https://inferall.ai)** 🧪 — Open models hosted on NVIDIA NIM with a shared daily allowance and an account API key.<br><sub>[verified 2026-12-31][p:inferall] · [🔑 key](https://inferall.ai/keys)</sub>
-- **[SuperToken](https://supertoken.id/en/free/)** 🧪 — Free chat models with a private API key for registered accounts.<br><sub>[verified 2026-12-28][p:supertoken] · [🔑 key](https://supertoken.id/login)</sub>
+- **[InferAll](https://inferall.ai)** 🧪 — Open models hosted on NVIDIA NIM with a shared daily allowance and an account API key.<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferall/) · [🔑 key](https://inferall.ai/keys)</sub>
+- **[SuperToken](https://supertoken.id/en/free/)** 🧪 — Free chat models with a private API key for registered accounts.<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/supertoken/) · [🔑 key](https://supertoken.id/login)</sub>
 - **[Opper](https://opper.ai)** — Model gateway with free API access before adding a card<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/opper/) · [🔑 key](https://platform.opper.ai/settings/api-keys) · [`gemma-4-31b`][]</sub>
 - **[BlockRun (free models)](https://blockrun.ai/free)** 👁 — Keyless OpenAI-compatible chat and tools<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/blockrun/)</sub>
 - **[FreeAI.com](https://www.freeai.com/)** 👁 🧪 — OpenAI-compatible Chat Completions with automatic routing across available free models.<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/freeai/) · [🔑 key](https://www.freeai.com/settings/api)</sub>
@@ -246,11 +246,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2027-01-01` | 🔄 Free models changed **[WorkBuddy (Tencent)](https://www.workbuddy.ai/)** | <sub>dropped deepseek-v4.1-flash-1214</sub> |
 | `2026-12-31` | 🔄 Free models changed **[CrowLLM (free models)](https://crowllm.com)** | <sub>dropped glm-4.6v-flash</sub> |
 | `2026-12-31` | 📦 Archived **[Inferaft](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferaft/)** | <sub>delisted on 2026-12-31: the free daily text allowance ended early and new text requests require credits, a paid plan or an eligible pass</sub> |
 | `2026-12-31` | 🔄 Free models changed **[Kilo Code](https://kilo.ai)** | <sub>added solar-mini-4.5</sub> |
 | `2026-12-31` | 🔄 Free models changed **[OpenRouter (free models)](https://openrouter.ai)** | <sub>added glm-5.3</sub> |
-| `2026-12-31` | 🔄 Free models changed **[OrcaRouter (free models)](https://www.orcarouter.ai)** | <sub>added deepseek-v4.1-flash-1214</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 
@@ -405,7 +405,6 @@ Know a legal free offer that's missing? **[Suggest a service](../../issues/new?t
 [p:google-ai-studio]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/google-ai-studio/
 [p:hackrouter]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/hackrouter/
 [p:heli]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/heli/
-[p:inferall]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferall/
 [p:kilo-code]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/kilo-code/
 [p:kiro]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/kiro/
 [p:modelis]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/modelis/
@@ -416,7 +415,6 @@ Know a legal free offer that's missing? **[Suggest a service](../../issues/new?t
 [p:reflection]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/reflection/
 [p:regolo]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/regolo/
 [p:siliconflow-cn]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/siliconflow-cn/
-[p:supertoken]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/supertoken/
 [p:vortex]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/vortex/
 [p:wireseal]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/wireseal/
 [p:yingsuan]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/yingsuan/

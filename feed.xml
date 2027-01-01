@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2026-12-31T14:34:53Z</updated>
+  <updated>2027-01-01T01:32:26Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/codebuddy/20270101T013226Z</id>
+    <title>Free models changed: WorkBuddy (Tencent)</title>
+    <link rel="alternate" href="https://www.workbuddy.ai/"/>
+    <updated>2027-01-01T01:32:26Z</updated>
+    <summary type="text">dropped deepseek-v4.1-flash-1214</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/crowllm/20261231T143453Z</id>
     <title>Free models changed: CrowLLM (free models)</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://www.tokenrouter.com"/>
     <updated>2026-12-21T15:15:18Z</updated>
     <summary type="text">dropped deepseek-v4.1-flash-1017 · free models: nemotron-3-nano-omni</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/destiny/20261221T075253Z</id>
-    <title>Free models changed: Destiny</title>
-    <link rel="alternate" href="https://nandai.org/ai"/>
-    <updated>2026-12-21T07:52:53Z</updated>
-    <summary type="text">added qwen4-35b-a3b · free models: lfm2-8b-a1b, inkling-2-mini, qwen3.8-27b, qwen4-35b-a3b</summary>
   </entry>
 </feed>

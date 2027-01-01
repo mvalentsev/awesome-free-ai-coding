@@ -1,9 +1,9 @@
 ---
 layout: default
 title: 'WorkBuddy (Tencent) free tier: limits, free models, verified 2026-12-31'
-description: 'Tencent’s WorkBuddy desktop agent and WorkBuddy Code (formerly CodeBuddy), with Free plan credits and optional desktop check-in rewards. Free models: deepseek-v4.1-flash-1214. Select DeepSeek Flash in the international WorkBuddy desktop app and check its free label before sending. WorkBuddy Code…'
+description: A separately documented free allowance continues after the named model promotions. When a paid plan expires, your account moves to Free automatically, the 100 Credits are granted monthly as usual, and check-in Credits follow the Free rates. Current model IDs and account eligibility must be…
 permalink: /providers/codebuddy/
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 crumb: WorkBuddy (Tencent)
 ---
 
@@ -15,11 +15,11 @@ crumb: WorkBuddy (Tencent)
 
 ## What you get
 
-Tencent’s WorkBuddy desktop agent and WorkBuddy Code (formerly CodeBuddy), with Free plan credits and optional desktop check-in rewards
+A separately documented free allowance continues after the named model promotions
 
 ## Free models
 
-[`deepseek-v4.1-flash-1214`](https://mvalentsev.github.io/awesome-free-ai-coding/models/deepseek-v4.1-flash-1214/) (until 2026-12-31 UTC)
+The offer provides a budget for eligible model usage. See Limits for the conditions.
 
 ## Limits, in the vendor's words
 
@@ -29,7 +29,7 @@ Desktop check-in: 25 credits/day per account
 
 Signup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.
 
-Select DeepSeek Flash in the international WorkBuddy desktop app and check its free label before sending. WorkBuddy Code Free includes a subset of models and automatic model selection. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn additional rewards on monthly milestones. Rewards are tied to the calendar month. Users must be at least 18.
+When a paid plan expires, your account moves to Free automatically, the 100 Credits are granted monthly as usual, and check-in Credits follow the Free rates. Current model IDs and account eligibility must be confirmed with the provider.
 
 ## Where it is offered
 
@@ -38,11 +38,10 @@ Not offered in India and Russia ([the host's DNS answer](https://dns.google/reso
 ## Connect
 
 - No API endpoint to paste: this row is a tool you install or sign in to.
-- deepseek-v4.1-flash-1214: free until 2026-12-31 UTC ([conditions](https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FWorkBuddy_AI%2Fstatus%2F2132550219271479469))
 
 ## Evidence
 
-- Probe: the page at <https://www.workbuddy.ai/docs/ide/Account/Subscription>, anchored on `When a paid plan expires, your account moves to Free automatically, the 100 Credits are granted monthly as usual, and check-in Credits follow the Free rates.`; model names checked in <https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FWorkBuddy_AI%2Fstatus%2F2132550219271479469>
+- Probe: the page at <https://www.workbuddy.ai/docs/ide/Account/Subscription>, anchored on `When a paid plan expires, your account moves to Free automatically, the 100 Credits are granted monthly as usual, and check-in Credits follow the Free rates.`
 - Source: <https://www.workbuddy.ai/docs/ide/Account/Subscription>
 - Source: <https://www.workbuddy.ai/docs/workbuddy/check-in-credits>
 - Source: <https://www.workbuddy.ai/document/term>
@@ -54,6 +53,7 @@ Not offered in India and Russia ([the host's DNS answer](https://dns.google/reso
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2027-01-01` — Free models changed: dropped deepseek-v4.1-flash-1214
 - `2026-12-28` — Restored: Tencent’s WorkBuddy desktop agent and WorkBuddy Code (formerly CodeBuddy), with Free plan credits and optional desktop check-in rewards
 - `2026-12-24` — Archived: 3 failed probes in a row, last passed 2026-12-17
 - `2026-12-18` — Free models changed: added deepseek-v4.1-flash-1214

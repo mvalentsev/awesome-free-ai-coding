@@ -3,7 +3,7 @@ layout: default
 title: 'Infron free tier: limits, free models, verified 2026-12-31'
 description: 'OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance. Free models: qwen4-35b-a3b-uncensored. All free models and keys on the same team share one daily allowance. Free model tokens do not reduce the balance. Check add-on prices…'
 permalink: /providers/infron/
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 crumb: Infron
 ---
 
@@ -39,8 +39,7 @@ Training policy not established. In the vendor's words: “Where training restri
 
 - Base URL: `https://llm.onerouter.pro/v1`
 - Key: `INFRON_API_KEY` — get one at <https://infron.ai/dashboard/apiKeys>
-- Callable ids: `qwen/qwen4-35b-a3b-uncensored:free`, `qwen/qwen4-35b-a3b-cyber:free`, `z-ai/glm-5.3-flash-abliterated:free`
-- `z-ai/glm-5.3-flash-abliterated:free`: free until 2027-01-01 00:00+00:00 ([conditions](https://infron.ai/api/market/model/id?id=z-ai%2Fglm-5.3-flash-abliterated%3Afree))
+- Callable ids: `qwen/qwen4-35b-a3b-uncensored:free`, `qwen/qwen4-35b-a3b-cyber:free`
 - Note: Use a key belonging to the team whose balance and allowance you intend to use. Select the exact `:free` ID.
 
 Try it from your terminal with your key in `INFRON_API_KEY` — it goes from your machine to the vendor and nowhere else:
@@ -67,7 +66,6 @@ curl -s https://llm.onerouter.pro/v1/chat/completions \
 - Source: <https://infron.ai/collections/free-models>
 - Source: <https://infronai.gitbook.io/docs/features/zero-data-retention>
 - Source: <https://infron.ai/api/market/model/id?id=qwen%2Fqwen4-35b-a3b-uncensored%3Afree>
-- Source: <https://infron.ai/api/market/model/id?id=z-ai%2Fglm-5.3-flash-abliterated%3Afree>
 - Source: <https://infron.ai/api/market/model/id?id=qwen%2Fqwen4-35b-a3b-cyber%3Afree>
 
 ## History

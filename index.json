@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31",
+  "generated": "2027-01-01",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -9969,8 +9969,8 @@
         "quote": "When a paid plan expires, your account moves to Free automatically, the 100 Credits are granted monthly as usual, and check-in Credits follow the Free rates.",
         "free_part": "sum"
       },
-      "offering": "Tencent’s WorkBuddy desktop agent and WorkBuddy Code (formerly CodeBuddy), with Free plan credits and optional desktop check-in rewards",
-      "limits": "Base Free plan: 100 credits/month per account. Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over.\n\nDesktop check-in: 25 credits/day per account\n\nSignup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.\n\nSelect DeepSeek Flash in the international WorkBuddy desktop app and check its free label before sending. WorkBuddy Code Free includes a subset of models and automatic model selection. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn additional rewards on monthly milestones. Rewards are tied to the calendar month. Users must be at least 18.",
+      "offering": "A separately documented free allowance continues after the named model promotions",
+      "limits": "Base Free plan: 100 credits/month per account. Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over.\n\nDesktop check-in: 25 credits/day per account\n\nSignup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.\n\nWhen a paid plan expires, your account moves to Free automatically, the 100 Credits are granted monthly as usual, and check-in Credits follow the Free rates. Current model IDs and account eligibility must be confirmed with the provider.",
       "quotas": [
         {
           "amount": 100.0,
@@ -10040,13 +10040,8 @@
           "quote": "New users receive 250 Credits on sign-up."
         }
       ],
-      "free_part": "models",
-      "models": [
-        {
-          "family": "deepseek-v4.1-flash-1214",
-          "aa_auto": false
-        }
-      ],
+      "free_part": "sum",
+      "models": [],
       "model_access": {
         "deepseek-v4.1-flash-1214": {
           "source": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FWorkBuddy_AI%2Fstatus%2F2132550219271479469",
@@ -10056,6 +10051,9 @@
           "deadline_quote": "DeepSeek-V4.1-Flash-1214 is now live on WorkBuddy, and FREE through the end of December!"
         }
       },
+      "expired_models": [
+        "deepseek-v4.1-flash-1214"
+      ],
       "border": {
         "left_out": [
           "IN",
@@ -10075,8 +10073,7 @@
         ],
         "free_marker": "",
         "require_zero_price": false,
-        "machinery_keywords": [],
-        "model_name_source": "https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2FWorkBuddy_AI%2Fstatus%2F2132550219271479469"
+        "machinery_keywords": []
       },
       "first_seen": "2026-09-02",
       "last_verified": "2026-12-31",
@@ -10087,17 +10084,13 @@
       "archived": false,
       "search": {
         "name": "WorkBuddy (Tencent)",
-        "models": [
-          "deepseek-v4.1-flash-1214"
-        ],
+        "models": [],
         "ids": [],
-        "what": "Tencent’s WorkBuddy desktop agent and WorkBuddy Code (formerly CodeBuddy), with Free plan credits and optional desktop check-in rewards",
-        "limits": "Base Free plan: 100 credits/month per account. Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over.\n\nDesktop check-in: 25 credits/day per account\n\nSignup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.\n\nSelect DeepSeek Flash in the international WorkBuddy desktop app and check its free label before sending. WorkBuddy Code Free includes a subset of models and automatic model selection. GPT, Gemini and Grok require a paid plan. Desktop check-ins earn additional rewards on monthly milestones. Rewards are tied to the calendar month. Users must be at least 18.",
+        "what": "A separately documented free allowance continues after the named model promotions",
+        "limits": "Base Free plan: 100 credits/month per account. Plan Credits (Base and Bonus) reset at the start of each plan cycle and do not roll over.\n\nDesktop check-in: 25 credits/day per account\n\nSignup credit: 250 credits once per account. The Credits are added immediately on first sign-in and are valid for 14 days.\n\nWhen a paid plan expires, your account moves to Free automatically, the 100 Credits are granted monthly as usual, and check-in Credits follow the Free rates. Current model IDs and account eligibility must be confirmed with the provider.",
         "why": "",
         "access": "",
-        "modelAccess": {
-          "deepseek-v4.1-flash-1214": "until 2026-12-31 UTC"
-        },
+        "modelAccess": {},
         "section": {
           "id": "agent-cli"
         },
@@ -10107,9 +10100,7 @@
       },
       "access_labels": {
         "offer": "",
-        "models": {
-          "deepseek-v4.1-flash-1214": "until 2026-12-31 UTC"
-        },
+        "models": {},
         "ids": {}
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/"
@@ -17545,7 +17536,6 @@
         "https://infron.ai/collections/free-models",
         "https://infronai.gitbook.io/docs/features/zero-data-retention",
         "https://infron.ai/api/market/model/id?id=qwen%2Fqwen4-35b-a3b-uncensored%3Afree",
-        "https://infron.ai/api/market/model/id?id=z-ai%2Fglm-5.3-flash-abliterated%3Afree",
         "https://infron.ai/api/market/model/id?id=qwen%2Fqwen4-35b-a3b-cyber%3Afree"
       ],
       "card_required": false,
@@ -17582,7 +17572,6 @@
         "openai_compatible": true,
         "model_ids": [
           "qwen/qwen4-35b-a3b-uncensored:free",
-          "z-ai/glm-5.3-flash-abliterated:free",
           "qwen/qwen4-35b-a3b-cyber:free"
         ],
         "model_access": {
@@ -17591,12 +17580,8 @@
             "until": "2027-01-01T00:00:00Z"
           }
         },
-        "free_since": [
-          {
-            "id": "z-ai/glm-5.3-flash-abliterated:free",
-            "on": "2026-12-18",
-            "source": "https://llm.onerouter.pro/v1/models"
-          }
+        "ignored_ids": [
+          "z-ai/glm-5.3-flash-abliterated:free"
         ],
         "note": "Use a key belonging to the team whose balance and allowance you intend to use. Select the exact `:free` ID."
       },
@@ -17646,7 +17631,6 @@
         ],
         "ids": [
           "qwen/qwen4-35b-a3b-uncensored:free",
-          "z-ai/glm-5.3-flash-abliterated:free",
           "qwen/qwen4-35b-a3b-cyber:free"
         ],
         "what": "OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance",
@@ -17670,7 +17654,6 @@
         },
         "ids": {
           "qwen/qwen4-35b-a3b-uncensored:free": "requires a balance of at least $5",
-          "z-ai/glm-5.3-flash-abliterated:free": "requires a balance of at least $5; free until 2027-01-01 00:00+00:00",
           "qwen/qwen4-35b-a3b-cyber:free": "requires a balance of at least $5"
         }
       },
@@ -26083,7 +26066,6 @@
         "freebuff",
         "tokenrouter",
         "amd-token-factory",
-        "codebuddy",
         "orcarouter"
       ],
       "tier": "notable",
