@@ -538,7 +538,8 @@ Use a dotted path for a field inside an object, such as a model's tool support.
 For a list of capabilities, require each named item on that model with a
 nonempty list such as `supported_parameters: [tools, tool_choice]`.
 For a field containing a list of routes, use a mapping of exact conditions.
-One route must match every condition in the mapping. A paused Standard route
+One route must match every condition in the mapping. When an ID appears
+more than once, each record must support its availability and access terms. A paused Standard route
 alongside an active Premium route cannot confirm Standard access.
 
 When those requirements identify a free lane,
@@ -1276,12 +1277,13 @@ cannot print two versions of it.
 | `.gitignore` | **config** — what git leaves alone · not on the site | — | `hand` |
 | `.imgbotconfig` | **config** — the images ImgBot leaves alone — all of them: the README's pictures are generated, the favicon and the preview's source keep their comments, and the preview's PNG is the one uploaded to GitHub · not on the site | — | `hand` |
 | `.githooks/*` | **config** — the git hooks that run freetier-gate — `git config core.hooksPath .githooks` · not on the site | — | `hand` |
-| `.github/workflows/indexnow.yml` | **config** — IndexNow after publication; its push filter follows the published files and Pages inputs · not on the site | `src/freetier_radar/layout.py`, `pyproject.toml`, `src/freetier_radar/claims.py` | `hand`, `freetier-render` |
-| `.github/workflows/update.yml` | **config** — scheduled verification, model measurements and scouting; the cron rule is generated from the shared schedule · not on the site | `src/freetier_radar/models.py`, `pyproject.toml`, `src/freetier_radar/claims.py` | `hand`, `freetier-render` |
+| `.github/actions/setup-uv/action.yml` | **config** — the shared uv version and default Python · not on the site | `pyproject.toml`, `src/freetier_radar/claims.py` | `hand`, `freetier-render` |
 | `.github/workflows/ci.yml` | **config** — registry, generated output and package compatibility checks · not on the site | `pyproject.toml`, `src/freetier_radar/claims.py` | `hand`, `freetier-render` |
-| `.github/workflows/conformance.yml` | **config** — client compatibility on the generated configs · not on the site | `pyproject.toml`, `src/freetier_radar/claims.py` | `hand`, `freetier-render` |
-| `.github/workflows/expire.yml` | **config** — publish only model promotions whose deadlines have passed · not on the site | `pyproject.toml`, `src/freetier_radar/claims.py` | `hand`, `freetier-render` |
-| `.github/workflows/read-page.yml` | **config** — read primary pages with the project HTTP client · not on the site | `pyproject.toml`, `src/freetier_radar/claims.py` | `hand`, `freetier-render` |
+| `.github/workflows/indexnow.yml` | **config** — IndexNow after publication; its push filter follows the published files and Pages inputs · not on the site | `src/freetier_radar/layout.py`, `src/freetier_radar/claims.py` | `hand`, `freetier-render` |
+| `.github/workflows/update.yml` | **config** — scheduled verification, model measurements and scouting; the cron rule is generated from the shared schedule · not on the site | `src/freetier_radar/models.py`, `src/freetier_radar/claims.py` | `hand`, `freetier-render` |
+| `.github/workflows/conformance.yml` | **config** — client compatibility on the generated configs · not on the site | — | `hand` |
+| `.github/workflows/expire.yml` | **config** — publish only model promotions whose deadlines have passed · not on the site | — | `hand` |
+| `.github/workflows/read-page.yml` | **config** — read primary pages with the project HTTP client · not on the site | — | `hand` |
 | `.github/dependabot.yml` | **config** — the watcher of the pinned actions and of uv.lock · not on the site | — | `hand` |
 | `.github/ISSUE_TEMPLATE/*.yml` | **config** — the suggest-a-service form · not on the site | — | `hand` |
 
@@ -1332,6 +1334,11 @@ TZ=UTC uv run freetier-render         # after changing a source used by generate
 uv run freetier-check
 uv run pytest
 ```
+
+The workflows share the uv pin in `.github/actions/setup-uv/action.yml`.
+The renderer derives its default Python from `requires-python` in `pyproject.toml`.
+Only the CI matrix overrides that default. Review changes to dependency floors
+alongside the lockfile when updating packages.
 
 Hooks choose a writable uv cache when `UV_CACHE_DIR` is unset. Other commands
 remain available as needed:
@@ -1562,8 +1569,8 @@ also check earned fields against the first parent of the test merge.
 
 Python code and test changes also run the suite on the newest Python and
 exercise the lowest allowed direct dependencies on the oldest Python.
-Changes to `pyproject.toml`, `uv.lock`, workflows, Git hooks or the CI selection
-rules run every supported Python plus the minimum dependencies. The oldest
+Changes to `pyproject.toml`, `uv.lock`, workflows, local actions, Git hooks or the
+CI selection rules run every supported Python plus the minimum dependencies. The oldest
 Python runs `freetier-check` and `freetier-render --check` with each selected
 dependency set.
 

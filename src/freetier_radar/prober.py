@@ -2551,57 +2551,52 @@ def _catalog_availability(items: list[dict], entry: Entry) -> _CatalogAvailabili
     if lane is None:
         return _CatalogAvailability({}, [], set(), [])
     catalog: dict[str, dict] = {}
-    incompatible: dict[str, set[str]] = {}
     probe = entry.probe
-    requirements = probe.catalog_requirements
     configured = set(lane.model_ids)
     known = configured | set(lane.ignored_ids)
-    arrivals = set()
-    for model in items:
-        mid = _model_id(model)
-        if not mid:
-            continue
-        catalog.setdefault(mid, model)
-        if requirements and (mid in configured or (probe.discover_catalog_matches and mid not in known)):
-            changed = {name for name, expected in requirements.items()
-                       if not _matches_catalog_requirement(
-                           model[name] if name in model else json_field(model, name), expected)}
-            if changed:
-                incompatible.setdefault(mid, set()).update(changed)
-        elif (mid not in known and (probe.require_zero_price or probe.lane)
-              and (not probe.require_zero_price or _is_free(model)) and not _is_withdrawn(model)):
-            # A new free ID can have a different spelling from the configured marker.
-            arrivals.add(mid)
+    discover = probe.discover_catalog_matches or probe.require_zero_price or probe.lane
+    issues: dict[str, str] = {}
 
     def issue(mid: str, model: dict) -> str:
         if retired := _retired_on(model):
             return f"{mid} retired on {retired} by the catalog's own date"
         if _is_withdrawn(model):
             return f"{mid} is marked unavailable"
-        if mid in incompatible:
-            fields = ', '.join(sorted(incompatible[mid]))
-            return f"{mid} does not match catalog requirements: {fields}"
         if probe.require_zero_price and not _is_free(model):
             return _price_note(model, probe.free_list is not None)
+        if mid not in configured and not probe.discover_catalog_matches:
+            # A new zero price or lane entry merits review even for non-chat models.
+            return ""
+        changed = [name for name, expected in probe.catalog_requirements.items()
+                   if not _matches_catalog_requirement(
+                       model[name] if name in model else json_field(model, name), expected)]
+        if changed:
+            return f"{mid} does not match catalog requirements: {', '.join(sorted(changed))}"
         if entry.api and entry.api.openai_compatible:
             for paths in _catalog_endpoint_lists(model):
                 if not _catalog_serves(paths, "chat/completions"):
                     return f"{mid} is served at {', '.join(paths)} only, not chat completions"
         return ""
 
+    # Keep one representative for metadata and spelling hints. Every occurrence
+    # must support access, regardless of which duplicate the catalog sends first.
+    for model in items:
+        mid = _model_id(model)
+        if not mid:
+            continue
+        catalog.setdefault(mid, model)
+        if mid in configured or (discover and mid not in known):
+            if reason := issue(mid, model):
+                issues.setdefault(mid, reason)
+
     dead = []
-    backed = set()
     for wanted in lane.model_ids:
-        model = catalog.get(wanted)
-        if model is None:
+        if wanted not in catalog:
             dead.append(f"{wanted} is not in the catalog{_successor_hint(wanted, catalog)}")
-        elif reason := issue(wanted, model):
-            dead.append(reason)
-        else:
-            backed.add(wanted)
-    if probe.discover_catalog_matches:
-        # The plan may impose additional terms. A match can only prompt review.
-        arrivals.update(mid for mid in catalog.keys() - known if not issue(mid, catalog[mid]))
+        elif wanted in issues:
+            dead.append(issues[wanted])
+    backed = configured.intersection(catalog).difference(issues)
+    arrivals = catalog.keys() - known - issues.keys() if discover else set()
     return _CatalogAvailability(catalog, dead, backed, sorted(arrivals))
 
 

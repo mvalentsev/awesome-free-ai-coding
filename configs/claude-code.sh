@@ -150,7 +150,7 @@ claude-inferall() {
 }
 
 # ── SuperToken · get a key: https://supertoken.id/login
-#    callable ids: supertoken/step-3.7-flash
+#    the row lists no callable id: pass ANTHROPIC_MODEL=<model id> before the function, or set it inside
 claude-supertoken() {
   if [ -z "${SUPERTOKEN_API_KEY:-}" ]; then
     echo "claude-supertoken: set SUPERTOKEN_API_KEY first (configs/free-llm.env.example)" >&2
@@ -159,7 +159,6 @@ claude-supertoken() {
   ANTHROPIC_BASE_URL="https://api.supertoken.id" \
   ANTHROPIC_AUTH_TOKEN="$SUPERTOKEN_API_KEY" \
   ANTHROPIC_API_KEY="" \
-  ANTHROPIC_MODEL="supertoken/step-3.7-flash" \
   claude "$@"
 }
 
@@ -246,6 +245,20 @@ claude-moark() {
   ANTHROPIC_AUTH_TOKEN="$MOARK_API_KEY" \
   ANTHROPIC_API_KEY="" \
   ANTHROPIC_MODEL="deepseek-v4-flash-0731" \
+  claude "$@"
+}
+
+# ── Wireseal · get a key: https://wireseal.dev/keys
+#    callable ids: liquid/lfm-3-1.7b:free, prime-intellect/intellect-4:free
+claude-wireseal() {
+  if [ -z "${WIRESEAL_API_KEY:-}" ]; then
+    echo "claude-wireseal: set WIRESEAL_API_KEY first (configs/free-llm.env.example)" >&2
+    return 1
+  fi
+  ANTHROPIC_BASE_URL="https://api.wireseal.dev" \
+  ANTHROPIC_AUTH_TOKEN="$WIRESEAL_API_KEY" \
+  ANTHROPIC_API_KEY="" \
+  ANTHROPIC_MODEL="liquid/lfm-3-1.7b:free" \
   claude "$@"
 }
 

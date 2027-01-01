@@ -4392,7 +4392,7 @@ entries:
         kind: paid
         note: These models require a paid plan for newer accounts; earlier accounts
           retain eligible selections until retirement.
-        reviewed_on: '2026-12-25'
+        reviewed_on: '2027-01-01'
         source: *freebuff-source-3
       terra:
         kind: paid
@@ -4402,7 +4402,7 @@ entries:
         kind: wallet
         note: MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker
           lists it.
-        reviewed_on: '2026-12-25'
+        reviewed_on: '2027-01-01'
         source: *freebuff-source-9
       specialist:
         kind: specialist
@@ -4555,7 +4555,7 @@ entries:
     - DeepSeek V4.1 Flash Fast is the default at full access.
     - At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek
       V4.1 Flash with a paid plan.
-    reviewed_on: '2026-12-25'
+    reviewed_on: '2027-01-01'
   data_use:
     trains: 'yes'
     quote: Some models and features collect Prompt and Project Data, including agent
@@ -11478,33 +11478,38 @@ entries:
     unit: requests
     period: minute
     scope: account
-    condition: before the first top-up
-    condition_quote: &beatapi-quota-1-quote Each account is limited to 1 successful
-      request per minute before the first top-up and up to 10 per minute after.
-    quote: *beatapi-quota-1-quote
-    value_phrase: 1 successful request per minute
-  - amount: 10.0
+    condition: &beatapi-table-1-cell-1 Before the first top-up
+    condition_quote: *beatapi-table-1-cell-1
+    quote: &beatapi-table-1-2 Successful requests per minute
+    read: table
+    table:
+      headers: &beatapi-table-1-headers
+      - Account state
+      - *beatapi-table-1-2
+      column: *beatapi-table-1-2
+      rows:
+      - *beatapi-table-1-cell-1
+      cell_part: '1'
+  - amount_from_quote: true
     unit: requests
     period: minute
     scope: account
-    condition: after any top-up
-    condition_quote: After any top-up Up to 10
-    quote: Account state Successful requests per minute Before the first top-up 1
-      After any top-up Up to 10
+    condition: &beatapi-table-2-cell-2 After any top-up
+    condition_quote: *beatapi-table-2-cell-2
+    quote: *beatapi-table-1-2
     read: table
     table:
-      headers:
-      - Account state
-      - &beatapi-table-2-2 Successful requests per minute
-      column: *beatapi-table-2-2
+      headers: *beatapi-table-1-headers
+      column: *beatapi-table-1-2
       rows:
-      - After any top-up
+      - *beatapi-table-2-cell-2
+      cell_part: Up to 10
   - unit: requests
     period: day
     scope: account
     label: Possible daily cap
     quote: A daily cap on successful free requests may also apply.
-    reviewed_on: '2026-12-26'
+    reviewed_on: '2027-01-01'
   free_part: models
   models:
   - family: glm-5.3-flash
@@ -11520,11 +11525,9 @@ entries:
     - &beatapi-model-1 glm-5.3-flash-free
     - &beatapi-model-2 deepseek-v4.1-flash-free
     - &beatapi-model-3 hy4.1-flash-free
-    - &beatapi-model-4 kimi-k3.2-flash-free
     note: Use Chat Completions with a key in the default `auto` group, even at zero
-      balance. Keep the `-free` suffix. Hunyuan and Kimi use part of the output budget
-      for reasoning. BeatAPI recommends setting `max_tokens` to “2000 or more” for
-      those models.
+      balance. Keep the `-free` suffix. Hunyuan counts reasoning toward the output
+      budget. BeatAPI recommends setting `max_tokens` to “2000 or more” for it.
   border:
     left_out: []
     'on': '2026-11-08'
@@ -11537,10 +11540,14 @@ entries:
     - *beatapi-model-1
     - *beatapi-model-2
     - *beatapi-model-3
-    - *beatapi-model-4
     free_marker: ''
     require_zero_price: false
     catalog: https://api.beatapi.io/v1/text/models
+    discover_catalog_matches: true
+    catalog_requirements:
+      family: free
+      endpoints:
+      - openai
     machinery_keywords: []
   first_seen: '2026-11-08'
   last_verified: '2026-12-31'
@@ -13959,11 +13966,12 @@ entries:
     key_url: https://supertoken.id/login
     auth: api-key
     openai_compatible: true
-    model_ids:
-    - supertoken/step-3.7-flash
+    model_ids: []
+    no_ids: SuperToken currently reports degraded service for all models in the per-account
+      free list.
     anthropic_base_url: https://api.supertoken.id
-    note: Create a private key under Dashboard → API keys. Copy the full ID from the
-      Free Models list. A similar name can require prepaid credit.
+    note: Create a private key under Dashboard → API keys. Check the status on the
+      Free Models list and copy the full ID. A similar name can require prepaid credit.
   border:
     left_out: []
     'on': '2026-12-31'
@@ -14728,7 +14736,7 @@ entries:
     label: Shared Kilo Gateway pool
     source: *wireseal-source-9
     quote: 'Anonymous callers: The limit applies per IP address.'
-    reviewed_on: '2026-12-29'
+    reviewed_on: '2027-01-01'
   free_part: models
   models: []
   api:
@@ -14736,19 +14744,16 @@ entries:
     key_url: https://wireseal.dev/keys
     auth: api-key
     openai_compatible: true
-    model_ids: []
-    no_ids: the available IDs can change between catalog updates
+    model_ids:
+    - liquid/lfm-3-1.7b:free
+    - prime-intellect/intellect-4:free
     anthropic_base_url: https://api.wireseal.dev
     codex:
       source: *wireseal-source-6
       quote: How to Run Codex CLI Free (OpenAI /v1/responses Gateway)
-    note: Check `/v1/models?provider=kilo-gateway` with your Wireseal key before each
-      session. Look for a live route with tool support that needs no separate provider
-      key. The `:zdr` option blocks this pool.
-    notice:
-      since: '2027-01-01'
-      text: The shared Kilo Gateway pool currently has no live route with tool support.
-        A model listed elsewhere in the catalog may require your own upstream key.
+    note: Before each session, check `/v1/models?provider=kilo-gateway` for a live
+      route with tool support that needs no separate provider key. Shared routes change
+      frequently. The `:zdr` option blocks this pool.
   data_use:
     trains: 'yes'
     quote: Non-ZDR / Trains (may archive or train on free traffic)

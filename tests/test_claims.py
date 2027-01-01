@@ -213,16 +213,11 @@ def test_render_projects_the_python_floor_and_publication_paths_to_workflows(ren
     assert claims.check_claims(root, (path_claim,), scheduled=())
     render_all(root / 'registry.yaml', ROOT / 'templates', root, today=TODAY)
 
-    for name in ('ci', 'conformance', 'expire', 'indexnow', 'read-page', 'update'):
-        workflow = yaml.safe_load((root / f'.github/workflows/{name}.yml').read_text())
-        jobs = workflow['jobs']
-        concrete = [step['with']['python-version']
-                    for job in jobs.values() for step in job['steps']
-                    if step.get('with', {}).get('python-version', '').startswith('3.')]
-        assert concrete == ['3.13'] * (2 if name == 'update' else 1), name
-        if name == 'ci':
-            select, = (s for s in jobs['plan']['steps'] if s.get('id') == 'select')
-            assert json.loads(select['env']['PYTHONS']) == ['3.13', '3.14', '3.15']
+    action = yaml.safe_load((root / claims.UV_ACTION).read_text())
+    assert action['inputs']['python-version']['default'] == '3.13'
+    ci = yaml.safe_load((root / claims.CI_WORKFLOW).read_text())
+    select, = (s for s in ci['jobs']['plan']['steps'] if s.get('id') == 'select')
+    assert json.loads(select['env']['PYTHONS']) == ['3.13', '3.14', '3.15']
     assert 'Python 3.13 to 3.15' in (root / 'CONTRIBUTING.md').read_text()
     before = yaml.safe_load(original)
     rendered = indexnow.read_text()
@@ -231,8 +226,6 @@ def test_render_projects_the_python_floor_and_publication_paths_to_workflows(ren
     assert {'_config.yml', '_layouts/*.html'} <= set(after[True]['push']['paths'])
     assert not claims.check_claims(root, (path_claim,), scheduled=())
     assert after[True]['push']['paths'].pop() == new_page.path
-    setup = next(step for step in after['jobs']['ping']['steps'] if step.get('with', {}).get('python-version'))
-    setup['with']['python-version'] = '3.12'
     assert after == before
     assert 'on:\n' in rendered
 

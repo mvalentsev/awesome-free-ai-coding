@@ -75,12 +75,8 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      # Exact by necessity — see the note in ci.yml.
-      - uses: astral-sh/setup-uv@v10.4.2
-        with:
-          python-version: "3.12"
-
-      - run: uv sync
+      - uses: ./.github/actions/setup-uv
+      - run: uv sync --locked
 
       - name: Tell search engines what changed (IndexNow)
         env:

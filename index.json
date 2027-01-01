@@ -8472,7 +8472,7 @@
           "paid": {
             "kind": "paid",
             "note": "These models require a paid plan for newer accounts; earlier accounts retain eligible selections until retirement.",
-            "reviewed_on": "2026-12-25",
+            "reviewed_on": "2027-01-01",
             "source": "https://freebuff.com/plans"
           },
           "terra": {
@@ -8483,7 +8483,7 @@
           "legacy-mimo": {
             "kind": "wallet",
             "note": "MiMo v2.6 Flash Fast remains admitted for saved selections, but no picker lists it.",
-            "reviewed_on": "2026-12-25",
+            "reviewed_on": "2027-01-01",
             "source": "https://raw.githubusercontent.com/CodebuffAI/codebuff/main/common/src/constants/freebuff-model-retirement-schedule.ts"
           },
           "specialist": {
@@ -8711,7 +8711,7 @@
           "DeepSeek V4.1 Flash Fast is the default at full access.",
           "At limited access the default is DeepSeek V4.1 Flash Efficient, or DeepSeek V4.1 Flash with a paid plan."
         ],
-        "reviewed_on": "2026-12-25"
+        "reviewed_on": "2027-01-01"
       },
       "data_use": {
         "trains": "yes",
@@ -19351,28 +19351,43 @@
       ],
       "card_required": false,
       "offering": "A no-top-up API for free text-model variants",
-      "limits": "1 request/minute per account (before the first top-up)\n\n10 requests/minute per account (after any top-up)\n\nPossible daily cap: Daily requests allowance: amount not published per account\n\nOnly successful calls count. Free requests have a separate counter, but reaching the ordinary account limit can also block them. On HTTP 429, wait for `Retry-After`. The paid versions have different limits and can incur charges.",
+      "limits": "1 request/minute per account (Before the first top-up)\n\n10 requests/minute per account (After any top-up)\n\nPossible daily cap: Daily requests allowance: amount not published per account\n\nOnly successful calls count. Free requests have a separate counter, but reaching the ordinary account limit can also block them. On HTTP 429, wait for `Retry-After`. The paid versions have different limits and can incur charges.",
       "quotas": [
         {
           "amount": 1.0,
           "unit": "requests",
           "period": "minute",
           "scope": "account",
-          "condition": "before the first top-up",
-          "condition_quote": "Each account is limited to 1 successful request per minute before the first top-up and up to 10 per minute after.",
+          "condition": "Before the first top-up",
+          "condition_quote": "Before the first top-up",
           "source": "https://docs.beatapi.io/free-models",
-          "quote": "Each account is limited to 1 successful request per minute before the first top-up and up to 10 per minute after.",
-          "value_phrase": "1 successful request per minute"
+          "quote": "Successful requests per minute",
+          "read": "table",
+          "table": {
+            "headers": [
+              "Account state",
+              "Successful requests per minute"
+            ],
+            "column": "Successful requests per minute",
+            "rows": [
+              "Before the first top-up"
+            ],
+            "row_column": 0,
+            "where": {},
+            "cell_part": "1",
+            "active_tab": "",
+            "active_class": ""
+          }
         },
         {
           "amount": 10.0,
           "unit": "requests",
           "period": "minute",
           "scope": "account",
-          "condition": "after any top-up",
-          "condition_quote": "After any top-up Up to 10",
+          "condition": "After any top-up",
+          "condition_quote": "After any top-up",
           "source": "https://docs.beatapi.io/free-models",
-          "quote": "Account state Successful requests per minute Before the first top-up 1 After any top-up Up to 10",
+          "quote": "Successful requests per minute",
           "read": "table",
           "table": {
             "headers": [
@@ -19385,7 +19400,7 @@
             ],
             "row_column": 0,
             "where": {},
-            "cell_part": "",
+            "cell_part": "Up to 10",
             "active_tab": "",
             "active_class": ""
           }
@@ -19397,7 +19412,7 @@
           "label": "Possible daily cap",
           "source": "https://docs.beatapi.io/free-models",
           "quote": "A daily cap on successful free requests may also apply.",
-          "reviewed_on": "2026-12-26",
+          "reviewed_on": "2027-01-01",
           "amount": null
         }
       ],
@@ -19420,10 +19435,9 @@
         "model_ids": [
           "glm-5.3-flash-free",
           "deepseek-v4.1-flash-free",
-          "hy4.1-flash-free",
-          "kimi-k3.2-flash-free"
+          "hy4.1-flash-free"
         ],
-        "note": "Use Chat Completions with a key in the default `auto` group, even at zero balance. Keep the `-free` suffix. Hunyuan and Kimi use part of the output budget for reasoning. BeatAPI recommends setting `max_tokens` to “2000 or more” for those models."
+        "note": "Use Chat Completions with a key in the default `auto` group, even at zero balance. Keep the `-free` suffix. Hunyuan counts reasoning toward the output budget. BeatAPI recommends setting `max_tokens` to “2000 or more” for it."
       },
       "border": {
         "left_out": [],
@@ -19440,12 +19454,18 @@
           "A zero balance is fine, and so is an account that has never topped up",
           "glm-5.3-flash-free",
           "deepseek-v4.1-flash-free",
-          "hy4.1-flash-free",
-          "kimi-k3.2-flash-free"
+          "hy4.1-flash-free"
         ],
         "free_marker": "",
         "require_zero_price": false,
         "catalog": "https://api.beatapi.io/v1/text/models",
+        "discover_catalog_matches": true,
+        "catalog_requirements": {
+          "family": "free",
+          "endpoints": [
+            "openai"
+          ]
+        },
         "machinery_keywords": []
       },
       "first_seen": "2026-11-08",
@@ -19464,11 +19484,10 @@
         "ids": [
           "glm-5.3-flash-free",
           "deepseek-v4.1-flash-free",
-          "hy4.1-flash-free",
-          "kimi-k3.2-flash-free"
+          "hy4.1-flash-free"
         ],
         "what": "A no-top-up API for free text-model variants",
-        "limits": "1 request/minute per account (before the first top-up)\n\n10 requests/minute per account (after any top-up)\n\nPossible daily cap: Daily requests allowance: amount not published per account\n\nOnly successful calls count. Free requests have a separate counter, but reaching the ordinary account limit can also block them. On HTTP 429, wait for `Retry-After`. The paid versions have different limits and can incur charges.",
+        "limits": "1 request/minute per account (Before the first top-up)\n\n10 requests/minute per account (After any top-up)\n\nPossible daily cap: Daily requests allowance: amount not published per account\n\nOnly successful calls count. Free requests have a separate counter, but reaching the ordinary account limit can also block them. On HTTP 429, wait for `Retry-After`. The paid versions have different limits and can incur charges.",
         "why": "",
         "access": "",
         "modelAccess": {
@@ -23299,11 +23318,10 @@
         "key_url": "https://supertoken.id/login",
         "auth": "api-key",
         "openai_compatible": true,
-        "model_ids": [
-          "supertoken/step-3.7-flash"
-        ],
+        "model_ids": [],
+        "no_ids": "SuperToken currently reports degraded service for all models in the per-account free list.",
         "anthropic_base_url": "https://api.supertoken.id",
-        "note": "Create a private key under Dashboard → API keys. Copy the full ID from the Free Models list. A similar name can require prepaid credit."
+        "note": "Create a private key under Dashboard → API keys. Check the status on the Free Models list and copy the full ID. A similar name can require prepaid credit."
       },
       "border": {
         "left_out": [],
@@ -23341,9 +23359,7 @@
       "search": {
         "name": "SuperToken",
         "models": [],
-        "ids": [
-          "supertoken/step-3.7-flash"
-        ],
+        "ids": [],
         "what": "Free chat models with a private API key for registered accounts.",
         "limits": "Sign in with Google or Telegram. Free Models use a daily allowance per account. The separate Free Tier pool is shared across users. Use the access label and quota multiplier in the live list. The ID prefix alone can be misleading. SuperToken records usage counts and says “Request contents are forwarded to the upstream model provider and not kept.” Check upstream policies before sending private code.",
         "why": "",
@@ -24459,7 +24475,7 @@
           "label": "Shared Kilo Gateway pool",
           "source": "https://kilo.ai/docs/gateway/usage-and-billing",
           "quote": "Anonymous callers: The limit applies per IP address.",
-          "reviewed_on": "2026-12-29",
+          "reviewed_on": "2027-01-01",
           "amount": null,
           "period": null
         }
@@ -24471,19 +24487,17 @@
         "key_url": "https://wireseal.dev/keys",
         "auth": "api-key",
         "openai_compatible": true,
-        "model_ids": [],
-        "no_ids": "the available IDs can change between catalog updates",
+        "model_ids": [
+          "liquid/lfm-3-1.7b:free",
+          "prime-intellect/intellect-4:free"
+        ],
         "anthropic_base_url": "https://api.wireseal.dev",
         "codex": {
           "base_url": "https://api.wireseal.dev/v1",
           "source": "https://wireseal.dev/guides/free-codex-cli-api",
           "quote": "How to Run Codex CLI Free (OpenAI /v1/responses Gateway)"
         },
-        "note": "Check `/v1/models?provider=kilo-gateway` with your Wireseal key before each session. Look for a live route with tool support that needs no separate provider key. The `:zdr` option blocks this pool.",
-        "notice": {
-          "since": "2027-01-01",
-          "text": "The shared Kilo Gateway pool currently has no live route with tool support. A model listed elsewhere in the catalog may require your own upstream key."
-        }
+        "note": "Before each session, check `/v1/models?provider=kilo-gateway` for a live route with tool support that needs no separate provider key. Shared routes change frequently. The `:zdr` option blocks this pool."
       },
       "data_use": {
         "trains": "yes",
@@ -24543,7 +24557,10 @@
       "search": {
         "name": "Wireseal",
         "models": [],
-        "ids": [],
+        "ids": [
+          "liquid/lfm-3-1.7b:free",
+          "prime-intellect/intellect-4:free"
+        ],
         "what": "Shared Kilo Gateway chat and tools",
         "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nCapacity estimates do not guarantee a personal allowance. Use only public examples.",
         "why": "",
@@ -24553,7 +24570,8 @@
           "id": "aggregator"
         },
         "flags": [
-          "nocard"
+          "nocard",
+          "claude"
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/wireseal/"
@@ -25776,7 +25794,6 @@
       "token-harbor",
       "tokenrouter",
       "inferall",
-      "supertoken",
       "vlm-run-gateway",
       "amd-token-factory",
       "cohere",
@@ -25793,6 +25810,7 @@
       "gonka-broker",
       "moark",
       "sarvam",
+      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",
@@ -25866,7 +25884,6 @@
       "token-harbor",
       "tokenrouter",
       "inferall",
-      "supertoken",
       "amd-token-factory",
       "cohere",
       "opper",
@@ -25882,6 +25899,7 @@
       "gonka-broker",
       "moark",
       "sarvam",
+      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",
@@ -25939,13 +25957,13 @@
       "dl-new",
       "token-harbor",
       "inferall",
-      "supertoken",
       "amd-token-factory",
       "opper",
       "heli",
       "the-grid",
       "gonka-broker",
       "moark",
+      "wireseal",
       "hackrouter",
       "freeinference",
       "fireworks-ai",
@@ -25983,7 +26001,6 @@
       "token-harbor",
       "tokenrouter",
       "inferall",
-      "supertoken",
       "amd-token-factory",
       "cohere",
       "opper",
@@ -25999,6 +26016,7 @@
       "gonka-broker",
       "moark",
       "sarvam",
+      "wireseal",
       "zro",
       "hackrouter",
       "kiosapi-id",

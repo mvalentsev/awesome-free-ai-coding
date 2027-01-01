@@ -3,7 +3,7 @@ layout: default
 title: 'glm-5.3-flash free: 7 providers, limits and ids, provider probes 2026-12-31'
 description: glm-5.3-flash is served free by NVIDIA NIM (build.nvidia.com), AIHubMix (free models), AMD Radeon Cloud Token Factory, ZCode (Z.ai), FreeInference (Harvard SEAS), OrcaRouter (free models) and BeatAPI (free models). None asks for a card. Each one's limits in the vendor's words, the ids to call and…
 permalink: /models/glm-5.3-flash/
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 crumb: glm-5.3-flash
 ---
 
@@ -139,9 +139,9 @@ A no-top-up API for free text-model variants
 <details markdown="block">
 <summary>Provider-wide limits</summary>
 
-- Limits, in the vendor's words: 1 request/minute per account (before the first top-up)
+- Limits, in the vendor's words: 1 request/minute per account (Before the first top-up)
 
-10 requests/minute per account (after any top-up)
+10 requests/minute per account (After any top-up)
 
 Possible daily cap: Daily requests allowance: amount not published per account
 

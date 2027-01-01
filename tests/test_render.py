@@ -1623,19 +1623,16 @@ def test_the_render_draws_the_pictures_beside_the_readme(tmp_path: Path):
         assert svg.count('<circle class="dot ') == 3
 
 
-def test_the_check_reports_a_picture_drawn_from_another_list(tmp_path: Path):
-    import shutil
-    from freetier_radar.models import save_registry
+def test_the_check_reports_a_picture_drawn_from_another_list(render_source):
     from freetier_radar.render import check_rendered, render_all
-    reg = tmp_path / "registry.yaml"
-    save_registry(reg, [make(id="a", name="A")])
-    render_all(reg, Path("templates"), tmp_path, today=TODAY, contributing_from=Path("."))
-    shutil.copyfile(Path('pyproject.toml'), tmp_path / 'pyproject.toml')
-    hero = tmp_path / "assets" / "readme" / "hero.svg"
+
+    reg = render_source / "registry.yaml"
+    render_all(reg, Path("templates"), render_source, today=TODAY)
+    hero = render_source / "assets" / "readme" / "hero.svg"
     hero.write_text(hero.read_text(encoding="utf-8").replace("live offers", "live deals"),
                     encoding="utf-8")
-    (tmp_path / "assets" / "readme" / "hero-old.svg").write_text("<svg/>", encoding="utf-8")
-    stale = check_rendered(reg, Path("templates"), tmp_path, today=TODAY)
+    (render_source / "assets" / "readme" / "hero-old.svg").write_text("<svg/>", encoding="utf-8")
+    stale = check_rendered(reg, Path("templates"), render_source, today=TODAY)
     assert "assets/readme/hero.svg" in stale and "assets/readme/hero-old.svg" in stale
 
 

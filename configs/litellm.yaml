@@ -21,7 +21,6 @@
 # Optional groups: free/nokey. A group can send your code to any provider in
 # it. Quota errors stay within the selected group. Choose a named deployment
 # to pin the provider.
-# Left out: Wireseal — the published route is unavailable.
 # Left out: Pollinations.AI — the published route is unavailable.
 # Left out: Kilo Code — its keyless lane rejects the proxy's `Authorization: Bearer none` header.
 # Left out: VLM Run Gateway — its keyless lane rejects the proxy's `Authorization: Bearer none` header.
@@ -1037,12 +1036,6 @@ model_list:
     use_chat_completions_api: true
     extra_headers:
       X-Inferall-Routing: exact
-- model_name: supertoken/supertoken/step-3.7-flash
-  litellm_params:
-    model: openai/supertoken/step-3.7-flash
-    api_base: https://api.supertoken.id/v1
-    api_key: os.environ/SUPERTOKEN_API_KEY
-    use_chat_completions_api: true
 - model_name: amd-token-factory/MiMo-V2.6-Flash
   litellm_params:
     model: openai/MiMo-V2.6-Flash
@@ -1409,6 +1402,18 @@ model_list:
     model: openai/sarvam-105b
     api_base: https://api.sarvam.ai/v1
     api_key: os.environ/SARVAM_API_KEY
+    use_chat_completions_api: true
+- model_name: wireseal/liquid/lfm-3-1.7b:free
+  litellm_params:
+    model: openai/liquid/lfm-3-1.7b:free
+    api_base: https://api.wireseal.dev/v1
+    api_key: os.environ/WIRESEAL_API_KEY
+    use_chat_completions_api: true
+- model_name: wireseal/prime-intellect/intellect-4:free
+  litellm_params:
+    model: openai/prime-intellect/intellect-4:free
+    api_base: https://api.wireseal.dev/v1
+    api_key: os.environ/WIRESEAL_API_KEY
     use_chat_completions_api: true
 - model_name: zro/deepseek-v4.1-flash
   litellm_params:
@@ -1794,12 +1799,6 @@ model_list:
 - model_name: beatapi/hy4.1-flash-free
   litellm_params:
     model: openai/hy4.1-flash-free
-    api_base: https://direct.beatapi.io/v1
-    api_key: os.environ/BEATAPI_API_KEY
-    use_chat_completions_api: true
-- model_name: beatapi/kimi-k3.2-flash-free
-  litellm_params:
-    model: openai/kimi-k3.2-flash-free
     api_base: https://direct.beatapi.io/v1
     api_key: os.environ/BEATAPI_API_KEY
     use_chat_completions_api: true

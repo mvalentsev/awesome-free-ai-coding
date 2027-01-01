@@ -3,7 +3,7 @@ layout: default
 title: 'SuperToken free tier: limits, free models, verified 2026-12-28'
 description: Free chat models with a private API key for registered accounts. Sign in with Google or Telegram. Free Models use a daily allowance per account. The separate Free Tier pool is shared across users. Use the access label and quota multiplier in the live list. The ID prefix alone can be misleading…
 permalink: /providers/supertoken/
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 crumb: SuperToken
 ---
 
@@ -34,16 +34,14 @@ The vendor names no country it keeps the offer from ([source](https://supertoken
 - Base URL: `https://api.supertoken.id/v1`
 - Key: `SUPERTOKEN_API_KEY` — get one at <https://supertoken.id/login>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://api.supertoken.id`
-- Callable ids: `supertoken/step-3.7-flash`
-- Note: Create a private key under Dashboard → API keys. Copy the full ID from the Free Models list. A similar name can require prepaid credit.
+- Callable ids: none listed — SuperToken currently reports degraded service for all models in the per-account free list.
+- Note: Create a private key under Dashboard → API keys. Check the status on the Free Models list and copy the full ID. A similar name can require prepaid credit.
 
-Try it from your terminal with your key in `SUPERTOKEN_API_KEY` — it goes from your machine to the vendor and nowhere else:
+Check your key from your terminal — with it in `SUPERTOKEN_API_KEY`, the vendor's catalog lists the models it can call:
 
 ```sh
-curl -s https://api.supertoken.id/v1/chat/completions \
-  -H "Authorization: Bearer $SUPERTOKEN_API_KEY" \
-  -H 'Content-Type: application/json' \
-  -d '{"model":"supertoken/step-3.7-flash","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+curl -s https://api.supertoken.id/v1/models \
+  -H "Authorization: Bearer $SUPERTOKEN_API_KEY"
 ```
 
 ## Evidence

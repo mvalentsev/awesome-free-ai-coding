@@ -12,7 +12,7 @@ def environments(versions: list[str], paths: list[str] | None) -> tuple[list[str
     """Locked interpreters (writer first) and whether to exercise dependency floors."""
     if paths is None or any(
         path in {"pyproject.toml", "uv.lock", "src/freetier_radar/ci.py", "src/freetier_radar/git.py"}
-        or path.startswith((".github/workflows/", ".githooks/"))
+        or path.startswith((".github/workflows/", ".github/actions/", ".githooks/"))
         for path in paths
     ):
         return versions, True

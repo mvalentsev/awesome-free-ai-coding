@@ -64,13 +64,8 @@ jobs:
           ref: ${{ github.ref }}
           fetch-depth: 0
 
-      # Exact by necessity — see the note in ci.yml.
-      - &setup-uv
-        uses: astral-sh/setup-uv@v10.4.2
-        with:
-          python-version: "3.12"
-
-      - run: uv sync
+      - uses: ./.github/actions/setup-uv
+      - run: uv sync --locked
 
       # GitHub's GITHUB_ENV makes this value available to later steps of the
       # job (workflow commands documentation, checked 2026-11-26).
@@ -313,9 +308,8 @@ jobs:
           fi
           test "$(git rev-parse HEAD)" = "$EXPECTED"
 
-      - *setup-uv
-
-      - run: uv sync
+      - uses: ./.github/actions/setup-uv
+      - run: uv sync --locked
 
       - name: Scout (web discovery + LLM proposals)
         id: scout

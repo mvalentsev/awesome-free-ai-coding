@@ -28,7 +28,7 @@ from .announce import MAX_AGE_DAYS, POSTS_PER_RUN
 from .bars import BAR_DAYS
 from .gate import EARNED
 from .history import EventType
-from .layout import BROWSE_PAGE, CI_WORKFLOW, CONFIGS_README, INDEXNOW_WORKFLOW, MAP, PROJECT_FILE, Kind
+from .layout import BROWSE_PAGE, CI_WORKFLOW, CONFIGS_README, INDEXNOW_WORKFLOW, MAP, PROJECT_FILE, UV_ACTION, Kind
 from .models import ApiInfo, ArchiveReview, CatalogCondition, Category, ClientLane, FreeAccess, RemainingFree, ModelBinding, ModelCards, ModelFamily, ModelLimits, ModelPlanTable, ModelTableExclusion, Newcomer, OPENCODE_OUTPUT_FIELD, OPENCODE_LEGACY_OUTPUT_FIELD, PageModel, Probe, ProseModelAccess, SessionEligibility, utc_today
 from .page_dates import MODIFIED
 from .models import (ANCHOR_PHRASE_WORDS, ARCHIVE_AFTER_DAYS, ARCHIVE_AFTER_FAILURES, AvailableThrough, CatalogRead, CodexRoute,
@@ -169,6 +169,27 @@ def _ci_versions(root: Path) -> list[str]:
     return [f"3.{minor}" for minor in range(start, end + 1)]
 
 
+def _uv_setup(root: Path) -> tuple[str, ...]:
+    """Resolve the Python selected by each workflow that installs the project."""
+    action = yaml.safe_load((root / UV_ACTION).read_text(encoding="utf-8"))
+    step, = action["runs"]["steps"]
+    if (not step["uses"].startswith("astral-sh/setup-uv@")
+            or step["with"]["python-version"] != "${{ inputs.python-version }}"):
+        return ()
+    local = "./" + str(Path(UV_ACTION).parent)
+    for workflow in (root / ".github/workflows").glob("*.yml"):
+        jobs = yaml.safe_load(workflow.read_text(encoding="utf-8"))["jobs"]
+        for name, job in jobs.items():
+            steps = job.get("steps", [])
+            if not any(s.get("run", "").startswith("uv sync") for s in steps):
+                continue
+            expected = {"python-version": "${{ matrix.python }}"} if (
+                workflow == root / CI_WORKFLOW and name == "test") else {}
+            if [s.get("with", {}) for s in steps if s.get("uses") == local] != [expected]:
+                return ()
+    return UV_ACTION, PROJECT_FILE
+
+
 def _ci_coverage(root: Path) -> tuple[str, ...]:
     from .ci import environments
 
@@ -182,7 +203,7 @@ def _ci_coverage(root: Path) -> tuple[str, ...]:
     if (environments(versions, ["registry.yaml", "CONTRIBUTING.md"]) != (versions[:1], False)
             or environments(versions, ["src/freetier_radar/models.py"]) != (edges, True)
             or any(environments(versions, paths) != (versions, True)
-                   for paths in (None, [PROJECT_FILE], ["uv.lock"], [CI_WORKFLOW]))):
+                   for paths in (None, [PROJECT_FILE], ["uv.lock"], [CI_WORKFLOW], [UV_ACTION]))):
         return ()
     return ("main", "oldest", "newest", PROJECT_FILE, "uv.lock")
 
@@ -1312,9 +1333,11 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           r"[^#]*?Python code and test changes also run the suite on the (newest) Python"
           r"[^#]*?Changes to `(pyproject\.toml)`, `(uv\.lock)`[^#]*?run every supported Python",
           _ci_coverage, "ci.environments, CI triggers and range tests in tests/test_layout.py"),
-    *(Claim(node.path, r'(?m)^[ \t]+python-version: "(\d+\.\d+)"$',
-            lambda root: (_python_floor(root),), "pyproject.toml requires-python", generated=True)
-      for node in MAP if node.path.startswith(".github/workflows/") and PROJECT_FILE in node.made_from),
+    Claim("CONTRIBUTING.md", r"workflows share the uv pin in `([^`]+)`\.\s+"
+          r"The renderer derives its default Python from `requires-python` in `([^`]+)`\.\s+"
+          r"Only the CI matrix overrides that default", _uv_setup, "workflow calls and shared uv action"),
+    Claim(UV_ACTION, r'(?m)^    default: "(\d+\.\d+)"$',
+          lambda root: (_python_floor(root),), "pyproject.toml requires-python", generated=True),
     Claim("CONTRIBUTING.md", r"`conformance` workflow runs them every (\w+)",
           _cron_day(".github/workflows/conformance.yml"),
           ".github/workflows/conformance.yml's cron", generated=True),

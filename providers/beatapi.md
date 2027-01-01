@@ -3,7 +3,7 @@ layout: default
 title: 'BeatAPI (free models) free tier: limits, free models, verified 2026-12-31'
 description: 'A no-top-up API for free text-model variants. Free models: deepseek-v4.1-flash, glm-5.3-flash. Only successful calls count. Free requests have a separate counter, but reaching the ordinary account limit can also block them. On HTTP 429, wait for `Retry-After`. The paid versions have different…'
 permalink: /providers/beatapi/
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-01
 crumb: BeatAPI (free models)
 model_sort: true
 ---
@@ -24,9 +24,9 @@ A no-top-up API for free text-model variants
 
 ## Limits, in the vendor's words
 
-1 request/minute per account (before the first top-up)
+1 request/minute per account (Before the first top-up)
 
-10 requests/minute per account (after any top-up)
+10 requests/minute per account (After any top-up)
 
 Possible daily cap: Daily requests allowance: amount not published per account
 
@@ -40,8 +40,8 @@ The vendor names no country it keeps the offer from ([source](https://beatapi.io
 
 - Base URL: `https://direct.beatapi.io/v1`
 - Key: `BEATAPI_API_KEY` — get one at <https://beatapi.io/dashboard/apikeys>
-- Callable ids: `deepseek-v4.1-flash-free`, `glm-5.3-flash-free`, `hy4.1-flash-free`, `kimi-k3.2-flash-free`
-- Note: Use Chat Completions with a key in the default `auto` group, even at zero balance. Keep the `-free` suffix. Hunyuan and Kimi use part of the output budget for reasoning. BeatAPI recommends setting `max_tokens` to “2000 or more” for those models.
+- Callable ids: `deepseek-v4.1-flash-free`, `glm-5.3-flash-free`, `hy4.1-flash-free`
+- Note: Use Chat Completions with a key in the default `auto` group, even at zero balance. Keep the `-free` suffix. Hunyuan counts reasoning toward the output budget. BeatAPI recommends setting `max_tokens` to “2000 or more” for it.
 
 Try it from your terminal with your key in `BEATAPI_API_KEY` — it goes from your machine to the vendor and nowhere else:
 
@@ -54,7 +54,7 @@ curl -s https://direct.beatapi.io/v1/chat/completions \
 
 ## Evidence
 
-- Probe: the page at <https://docs.beatapi.io/free-models>, anchored on `A zero balance is fine, and so is an account that has never topped up`, `glm-5.3-flash-free`, `deepseek-v4.1-flash-free`, `hy4.1-flash-free`, `kimi-k3.2-flash-free`; ids checked in <https://api.beatapi.io/v1/text/models>
+- Probe: the page at <https://docs.beatapi.io/free-models>, anchored on `A zero balance is fine, and so is an account that has never topped up`, `glm-5.3-flash-free`, `deepseek-v4.1-flash-free`, `hy4.1-flash-free`; ids checked in <https://api.beatapi.io/v1/text/models>
 - Source: <https://beatapi.io/pricing>
 - Source: <https://beatapi.io/terms-of-service>
 - Source: <https://docs.beatapi.io/free-models>

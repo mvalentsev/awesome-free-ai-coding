@@ -779,11 +779,7 @@
         "baseURL": "https://api.supertoken.id/v1",
         "apiKey": "{env:SUPERTOKEN_API_KEY}"
       },
-      "models": {
-        "supertoken/step-3.7-flash": {
-          "name": "supertoken/step-3.7-flash"
-        }
-      }
+      "models": {}
     },
     "vlm-run-gateway": {
       "npm": "@ai-sdk/openai-compatible",
@@ -1127,6 +1123,22 @@
       "models": {
         "sarvam-105b": {
           "name": "sarvam-105b"
+        }
+      }
+    },
+    "wireseal": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Wireseal",
+      "options": {
+        "baseURL": "https://api.wireseal.dev/v1",
+        "apiKey": "{env:WIRESEAL_API_KEY}"
+      },
+      "models": {
+        "liquid/lfm-3-1.7b:free": {
+          "name": "liquid/lfm-3-1.7b:free"
+        },
+        "prime-intellect/intellect-4:free": {
+          "name": "prime-intellect/intellect-4:free"
         }
       }
     },
@@ -1579,9 +1591,6 @@
         },
         "hy4.1-flash-free": {
           "name": "hy4.1-flash-free"
-        },
-        "kimi-k3.2-flash-free": {
-          "name": "kimi-k3.2-flash-free"
         }
       }
     },

@@ -52,9 +52,9 @@ A no-top-up API for free text-model variants
 <details markdown="block">
 <summary>Provider-wide limits</summary>
 
-- Limits, in the vendor's words: 1 request/minute per account (before the first top-up)
+- Limits, in the vendor's words: 1 request/minute per account (Before the first top-up)
 
-10 requests/minute per account (after any top-up)
+10 requests/minute per account (After any top-up)
 
 Possible daily cap: Daily requests allowance: amount not published per account
 

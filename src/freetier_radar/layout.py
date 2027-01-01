@@ -83,6 +83,7 @@ CONFIGS_README = f"{CONFIGS_DIR}/README.md"
 CODEX_DIR = f"{CONFIGS_DIR}/codex"
 PROJECT_FILE = "pyproject.toml"
 CI_WORKFLOW = ".github/workflows/ci.yml"
+UV_ACTION = ".github/actions/setup-uv/action.yml"
 INDEXNOW_WORKFLOW = ".github/workflows/indexnow.yml"
 INDEXNOW_KEY = "eb68c254f1e03877b906ccc800002691"
 INDEXNOW_KEY_FILE = f"{INDEXNOW_KEY}.txt"
@@ -207,21 +208,21 @@ MAP: tuple[Node, ...] = (
          "uploaded to GitHub"),
     Node(".githooks/*", Kind.CONFIG,
          "the git hooks that run freetier-gate — `git config core.hooksPath .githooks`"),
+    Node(UV_ACTION, Kind.CONFIG, "the shared uv version and default Python",
+         made_from=_PYTHON_PROJECTION, written_by=("freetier-render",)),
+    Node(CI_WORKFLOW, Kind.CONFIG, "registry, generated output and package compatibility checks",
+         made_from=_PYTHON_PROJECTION, written_by=("freetier-render",)),
     Node(INDEXNOW_WORKFLOW, Kind.CONFIG,
          "IndexNow after publication; its push filter follows the published files and Pages inputs",
-         made_from=("src/freetier_radar/layout.py", *_PYTHON_PROJECTION),
+         made_from=("src/freetier_radar/layout.py", "src/freetier_radar/claims.py"),
          written_by=("freetier-render",)),
     Node(".github/workflows/update.yml", Kind.CONFIG,
          "scheduled verification, model measurements and scouting; the cron rule is generated from the shared schedule",
-         made_from=("src/freetier_radar/models.py", *_PYTHON_PROJECTION),
+         made_from=("src/freetier_radar/models.py", "src/freetier_radar/claims.py"),
          written_by=("freetier-render",)),
-    *(Node(f".github/workflows/{name}.yml", Kind.CONFIG, about,
-          made_from=_PYTHON_PROJECTION, written_by=("freetier-render",)) for name, about in (
-        ("ci", "registry, generated output and package compatibility checks"),
-        ("conformance", "client compatibility on the generated configs"),
-        ("expire", "publish only model promotions whose deadlines have passed"),
-        ("read-page", "read primary pages with the project HTTP client"),
-    )),
+    Node(".github/workflows/conformance.yml", Kind.CONFIG, "client compatibility on the generated configs"),
+    Node(".github/workflows/expire.yml", Kind.CONFIG, "publish only model promotions whose deadlines have passed"),
+    Node(".github/workflows/read-page.yml", Kind.CONFIG, "read primary pages with the project HTTP client"),
     Node(".github/dependabot.yml", Kind.CONFIG,
          "the watcher of the pinned actions and of uv.lock"),
     Node(".github/ISSUE_TEMPLATE/*.yml", Kind.CONFIG, "the suggest-a-service form"),

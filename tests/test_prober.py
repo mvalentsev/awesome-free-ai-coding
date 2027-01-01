@@ -2393,6 +2393,10 @@ async def test_page_catalog_gap_does_not_verify_named_free_access(free_part, ava
      ProbeStatus.INCONCLUSIVE, 'chat_only'),
     ([{'id': 'published'}, {'id': 'published', 'access_tier': 'pro'}], ['published'],
      ProbeStatus.INCONCLUSIVE, 'access_tier'),
+    ([{'id': 'published'}, {'id': 'published', 'available': False}], ['published'],
+     ProbeStatus.INCONCLUSIVE, 'unavailable'),
+    ([{'id': 'published'}, {'id': 'published', 'endpoints': ['responses']}], ['published'],
+     ProbeStatus.INCONCLUSIVE, 'responses'),
     ([{'id': 'published', 'access_tier': 'premium'}, {'id': 'peer'}], ['published', 'peer'],
      ProbeStatus.STALE_IDS, 'access_tier'),
 ])
@@ -2435,7 +2439,7 @@ async def test_page_catalog_reports_new_matching_routes_without_verifying_a_miss
     entry.api.ignored_ids = ['reviewed']
     live = {'tools': {'enabled': True}, 'routes': [{'pool': 'free', 'live': True}]}
     split = {'routes': [{'pool': 'free', 'live': False}, {'pool': 'paid', 'live': True}]}
-    items = [dict(live, id=mid) for mid in ('new', 'reviewed', 'conflict')]
+    items = [dict(live, id=mid) for mid in ('new', 'reviewed', 'conflict', 'down')]
     items.extend([dict(split, id='conflict'), dict(live, id='down', available=False),
                   dict(live, id='wrong-tools', tools={'enabled': 1}), dict(live, id='split', **split)])
     respx.get(entry.probe.endpoint).respond(200, text=PAGE_OK)

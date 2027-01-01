@@ -1,0 +1,13 @@
+name: Set up uv and Python
+description: Install uv with the project minimum Python unless the test matrix selects another version.
+inputs:
+  python-version:
+    description: Python version for uv
+    required: false
+    default: "3.12"
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v10.4.2
+      with:
+        python-version: ${{ inputs.python-version }}

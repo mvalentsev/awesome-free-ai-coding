@@ -32,12 +32,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Exact by necessity — see the note in ci.yml.
-      - uses: astral-sh/setup-uv@v10.4.2
-        with:
-          python-version: "3.12"
-
-      - run: uv sync
+      - uses: ./.github/actions/setup-uv
+      - run: uv sync --locked
 
       # The inputs travel as environment variables and never as text spliced
       # into this script: a workflow_dispatch input is still a string somebody
