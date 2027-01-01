@@ -703,6 +703,22 @@ async def test_an_unpublished_amount_expires_for_review_without_becoming_zero():
     assert 'amount not published' in quota_summary(e) and '0 requests' not in quota_summary(e)
 
 
+def test_unpublished_windows_share_one_review_only_within_the_same_plan(tmp_path):
+    from freetier_radar.models import load_registry, save_registry
+
+    common = dict(source=QUOTA['source'], scope='account', unit='usage', reviewed_on='2026-10-01',
+                  quote='Daily and weekly allowances')
+    quotas = [dict(common, period=p) for p in ('day', 'week')]
+    quotas.append(dict(common, period='day', label='Separate plan'))
+    entry = Entry.model_validate({**BASE, 'quotas': quotas})
+    path = tmp_path / 'registry.yaml'
+    save_registry(path, [entry])
+    assert load_registry(path) == [entry]
+    path.write_text(path.read_text().replace('2026-10-01', '2026-10-02', 1))
+    updated, = load_registry(path)
+    assert [q.reviewed_on.day for q in updated.quotas] == [2, 2, 1]
+
+
 def test_shared_short_paragraph_is_shown_once_in_the_existing_fold():
     from freetier_radar.render import _site_fold
     lead='200 requests/hour per IP'

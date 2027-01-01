@@ -435,8 +435,9 @@ async def test_catalog_rechecks_limits_used_by_generated_clients(catalog_limits,
     }
     model = {**FREE_QWEN, **catalog_limits}
     model[id_field] = model.pop("id")
-    respx.get(row["probe"]["endpoint"]).mock(return_value=httpx.Response(
-        200, json={"data": [{"id": []}, model]}))
+    # A matching first occurrence must not hide a tighter or missing limit.
+    matching = {**FREE_QWEN, "context_length": 131042, "max_output_tokens": 16384}
+    respx.get(row["probe"]["endpoint"]).respond(200, json={"data": [{"id": []}, matching, model]})
     async with httpx.AsyncClient() as client:
         result = await probe_entry(client, Entry.model_validate(row), backoff=0)
     assert result.status is (ProbeStatus.STALE_IDS if detail else ProbeStatus.PASS)
@@ -516,8 +517,9 @@ async def test_client_budget_respects_each_published_output_limit(limits):
     row = zero_price_entry().model_dump()
     row["api"] = {"base_url": "https://api.x.ai/v1", "model_ids": [FREE_QWEN["id"]],
                   "opencode_output_tokens": {FREE_QWEN["id"]: 8000}}
+    model = {**FREE_QWEN, "supported_parameters": ["max_tokens", "max_completion_tokens"]}
     respx.get(row["probe"]["endpoint"]).respond(200, json={"data": [
-        {**FREE_QWEN, **limits, "supported_parameters": ["max_tokens", "max_completion_tokens"]}]})
+        {**model, "max_output_tokens": 16000}, {**model, **limits}]})
     async with httpx.AsyncClient() as client:
         result = await probe_entry(client, Entry.model_validate(row), backoff=0)
     assert result.status is ProbeStatus.STALE_IDS

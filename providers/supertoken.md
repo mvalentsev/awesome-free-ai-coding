@@ -34,7 +34,7 @@ The vendor names no country it keeps the offer from ([source](https://supertoken
 - Base URL: `https://api.supertoken.id/v1`
 - Key: `SUPERTOKEN_API_KEY` — get one at <https://supertoken.id/login>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://api.supertoken.id`
-- Callable ids: none listed — SuperToken currently reports degraded service for all models in the per-account free list.
+- Callable ids: none listed — No model in the per-account free list currently passes the gateway’s health check.
 - Note: Create a private key under Dashboard → API keys. Check the status on the Free Models list and copy the full ID. A similar name can require prepaid credit.
 
 Check your key from your terminal — with it in `SUPERTOKEN_API_KEY`, the vendor's catalog lists the models it can call:

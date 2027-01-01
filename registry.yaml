@@ -995,7 +995,7 @@ entries:
       for your plan does not count against your quota
     source: *windsurf-source-2
     quote: &windsurf-quota-1-quote daily and weekly allowances
-    reviewed_on: '2026-12-30'
+    reviewed_on: &windsurf-quota-1-reviewed '2026-12-30'
   - unit: usage
     period: week
     scope: account
@@ -1004,7 +1004,7 @@ entries:
     condition_quote: *windsurf-quota-1-condition_quote
     source: *windsurf-source-2
     quote: *windsurf-quota-1-quote
-    reviewed_on: '2026-12-30'
+    reviewed_on: *windsurf-quota-1-reviewed
   - unit: completions
     scope: account
     state: unmetered
@@ -6615,7 +6615,7 @@ entries:
     label: Free API
     source: *nous-portal-source-7
     quote: &nous-portal-quota-1-quote '- **Free**: 50 RPM, 500,000 TPM'
-    reviewed_on: &nous-portal-quota-1-reviewed '2026-12-26'
+    reviewed_on: &nous-portal-quota-1-reviewed '2027-01-01'
   - amount_from_quote: true
     unit: tokens
     period: minute
@@ -13917,6 +13917,7 @@ entries:
     - qwen/qwen4-35b-a3b
     - nvidia/nemotron-3-ultra-550b-a55b
     - thinkingmachines/inkling-2-small
+    - z-ai/glm-5.3-flash
     anthropic_base_url: https://api.inferall.ai
     exact_routing_header: 'X-Inferall-Routing: exact'
     note: By default the gateway may switch models. The generated configurations disable
@@ -13967,8 +13968,8 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids: []
-    no_ids: SuperToken currently reports degraded service for all models in the per-account
-      free list.
+    no_ids: No model in the per-account free list currently passes the gateway’s health
+      check.
     anthropic_base_url: https://api.supertoken.id
     note: Create a private key under Dashboard → API keys. Check the status on the
       Free Models list and copy the full ID. A similar name can require prepaid credit.
@@ -14093,12 +14094,12 @@ entries:
     quote: &omi-cli-quota-1-quote Every plan, Free included, has one usage for all
       four products, with a 5-hour limit and a weekly limit.
     period_quote: 5-hour
-    reviewed_on: '2026-12-31'
+    reviewed_on: &omi-cli-quota-1-reviewed '2026-12-31'
   - unit: usage
     period: week
     scope: account
     quote: *omi-cli-quota-1-quote
-    reviewed_on: '2026-12-31'
+    reviewed_on: *omi-cli-quota-1-reviewed
   free_part: sum
   models: []
   data_use:
@@ -14745,8 +14746,11 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - liquid/lfm-3-1.7b:free
-    - prime-intellect/intellect-4:free
+    - nvidia/nemotron-3.5-lightning:free
+    - recursive/flint-v1.1:free
+    - &wireseal-model-3 stealth/glyph-cluster
+    no_family_ids:
+    - *wireseal-model-3
     anthropic_base_url: https://api.wireseal.dev
     codex:
       source: *wireseal-source-6
@@ -14912,3 +14916,50 @@ entries:
   probe_failures: 0
   provisional: true
   rank: 94
+- id: sparrowcodes
+  name: SparrowCodes
+  category: agent-cli
+  url: &sparrowcodes-source-2 https://sparrowcodes.com/cli
+  source_urls:
+  - &sparrowcodes-source-1 https://sparrowcodes.com/pricing
+  - *sparrowcodes-source-2
+  - https://sparrowcodes.com/vscode
+  - https://sparrowcodes.com/faq
+  - https://sparrowcodes.com/privacy
+  - &sparrowcodes-source-6 https://sparrowcodes.com/terms
+  card_required: false
+  offering: A coding agent that edits files and runs tests in your terminal or VS
+    Code.
+  limits: Sign in with your browser to use SparrowCodes Free. In the CLI, run `sparrowcodes`
+    in your project and type `/login`. In VS Code, open SparrowCodes and approve the
+    displayed code. API keys spend prepaid credits. “Up to 64K tokens of context per
+    request”. The model provider may retain requests, including files and command
+    output. Keep secrets out of the project.
+  quotas:
+  - amount_from_quote: true
+    unit: requests
+    period: day
+    scope: account
+    quote: &sparrowcodes-quota-1-quote 50 requests a day with SparrowCodes Free
+  free_part: unnamed
+  models: []
+  border:
+    left_out: []
+    'on': '2027-01-01'
+    source: *sparrowcodes-source-6
+  probe:
+    type: page-keywords
+    endpoint: *sparrowcodes-source-1
+    keywords:
+    - *sparrowcodes-quota-1-quote
+    - For the CLI and VS Code, no card needed
+    - API keys use credits
+    - Free models may keep request data
+    free_marker: ''
+    require_zero_price: false
+    machinery_keywords: []
+  first_seen: '2027-01-01'
+  last_verified: '2027-01-01'
+  probe_failures: 0
+  provisional: true
+  rank: 80

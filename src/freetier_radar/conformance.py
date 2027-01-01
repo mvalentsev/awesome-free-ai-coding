@@ -218,11 +218,16 @@ def record_opencode_output_budget(base_url: str, model: str, tokens: int | None,
             if not self.path.startswith(prefix + "/"):
                 self.send_error(404)
                 return
-            if limited.is_set():
-                self.send_error(429, "No further upstream requests after a rate limit")
-                return
             try:
-                body = self.rfile.read(int(self.headers.get("Content-Length", 0)))
+                # Closing with unread POST data can reset the connection before
+                # the client receives the local 429 (RFC 9112, section 9.6).
+                length = int(self.headers.get("Content-Length", 0))
+                if length < 0:
+                    raise ValueError("invalid content length")
+                body = self.rfile.read(length)
+                if limited.is_set():
+                    self.send_error(429, "No further upstream requests after a rate limit")
+                    return
                 payload = json.loads(body)
                 if not isinstance(payload, dict):
                     raise ValueError("request JSON must be an object")

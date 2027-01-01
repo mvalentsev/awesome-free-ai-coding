@@ -28,7 +28,7 @@ from .models import (
     API_MODELS_PATH, CatalogRequirement, KEYLESS_CLIENT_TOKEN, ModelPlanList, chat_completions_url,
     utc_today,
     CHALLENGE_MARKERS, DEAD_MARKERS, OPENCODE_OUTPUT_FIELDS,
-    Entry, Follow, ModelFamily, Probe, ProbeType,
+    ApiInfo, Entry, Follow, ModelFamily, Probe, ProbeType,
     Border, FreePart, _id_squash, _squash, names_family, is_archived_for_good, entry_id_family, lane_ids, load_registry,
     notice_holds, save_registry,
 )
@@ -2539,7 +2539,7 @@ def _matches_catalog_requirement(actual: object, expected: CatalogRequirement) -
 
 @dataclass(frozen=True)
 class _CatalogAvailability:
-    rows: dict[str, dict]
+    rows: dict[str, list[dict]]
     dead: list[str]
     backed: set[str]
     arrivals: list[str]
@@ -2550,7 +2550,7 @@ def _catalog_availability(items: list[dict], entry: Entry) -> _CatalogAvailabili
     lane = lane_ids(entry)
     if lane is None:
         return _CatalogAvailability({}, [], set(), [])
-    catalog: dict[str, dict] = {}
+    catalog: dict[str, list[dict]] = {}
     probe = entry.probe
     configured = set(lane.model_ids)
     known = configured | set(lane.ignored_ids)
@@ -2578,13 +2578,12 @@ def _catalog_availability(items: list[dict], entry: Entry) -> _CatalogAvailabili
                     return f"{mid} is served at {', '.join(paths)} only, not chat completions"
         return ""
 
-    # Keep one representative for metadata and spelling hints. Every occurrence
-    # must support access, regardless of which duplicate the catalog sends first.
+    # Every occurrence must support access and the published client settings.
     for model in items:
         mid = _model_id(model)
         if not mid:
             continue
-        catalog.setdefault(mid, model)
+        catalog.setdefault(mid, []).append(model)
         if mid in configured or (discover and mid not in known):
             if reason := issue(mid, model):
                 issues.setdefault(mid, reason)
@@ -2690,48 +2689,52 @@ def _catalog_ids(catalog: httpx.Response, entry: Entry) -> _CatalogIds:
     notes = []
     if availability.dead or availability.arrivals:
         notes.append(_stale_ids_detail(availability.dead, availability.arrivals, entry))
-    if entry.api and (entry.api.model_limits or entry.api.opencode_output_tokens):
-        for mid, limits in entry.api.model_limits.items():
-            if mid not in entry.api.model_ids or mid not in rows or limits.read != "catalog":
-                continue
-            row = rows[mid]
-            top = row.get("top_provider")
-            contexts = [row.get("context_length"), row.get("context_window"),
-                        top.get("context_length") if isinstance(top, dict) else None]
-            context = min((value for value in contexts if type(value) is int and value > 0),
-                          default=None)
-            values = {"context_tokens": context,
-                      "output_tokens": _catalog_output_limit(row)}
-            changed = []
-            for field, value in values.items():
-                if type(value) is not int or value <= 0:
-                    changed.append(f"{field} unavailable")
-                elif value != (recorded := getattr(limits, field)):
-                    changed.append(f"{field}={value} (recorded {recorded})")
-            if changed:
-                notes.append(f"api.model_limits {mid}: " + ", ".join(changed))
-        for mid, budget in entry.api.opencode_output_tokens.items():
-            if mid not in entry.api.model_ids or mid not in rows:
-                continue
-            parameters = rows[mid].get("supported_parameters")
-            supported = parameters if isinstance(parameters, list) else []
-            source = entry.api.opencode_output_sources.get(mid)
-            missing = [field for field in OPENCODE_OUTPUT_FIELDS if field not in supported]
-            # An explicit API-wide equivalence can fill an omitted field.
-            # An incomplete, malformed or empty parameter list still disagrees.
-            if source and source.alias_quote and "supported_parameters" not in rows[mid]:
-                missing.clear()
-            elif len(missing) == 1 and entry.api.paired_output_minimum(mid) is not None:
-                missing.clear()
-            notes.extend(f"api.opencode_output_tokens {mid}: {field} unavailable" for field in missing)
-            maximum = _catalog_output_limit(rows[mid])
-            if maximum is not None and maximum < budget:
-                notes.append(f"api.opencode_output_tokens {mid}: budget {budget} exceeds output limit {maximum}")
+    api = entry.api
+    if api and (api.model_limits or api.opencode_output_tokens):
+        for mid in api.model_ids:
+            notes.extend(dict.fromkeys(
+                note for row in rows.get(mid, ()) for note in _client_limit_notes(api, mid, row)))
     lane = lane_ids(entry)
     return _CatalogIds(" | ".join(notes), availability.backed, bool(lane and rows.keys() & set(lane.model_ids)))
 
 
-def _successor_hint(wanted: str, catalog: dict[str, dict]) -> str:
+def _client_limit_notes(api: ApiInfo, mid: str, row: dict) -> Iterator[str]:
+    limits = api.model_limits.get(mid)
+    budget = api.opencode_output_tokens.get(mid)
+    if not budget and not (limits and limits.read == "catalog"):
+        return
+    maximum = _catalog_output_limit(row)
+    if limits and limits.read == "catalog":
+        top = row.get("top_provider")
+        contexts = [row.get("context_length"), row.get("context_window"),
+                    top.get("context_length") if isinstance(top, dict) else None]
+        context = min((v for v in contexts if type(v) is int and v > 0), default=None)
+        changed = []
+        for field, value in (("context_tokens", context), ("output_tokens", maximum)):
+            if value is None:
+                changed.append(f"{field} unavailable")
+            elif value != (recorded := getattr(limits, field)):
+                changed.append(f"{field}={value} (recorded {recorded})")
+        if changed:
+            yield f"api.model_limits {mid}: " + ", ".join(changed)
+    if budget:
+        parameters = row.get("supported_parameters")
+        supported = parameters if isinstance(parameters, list) else []
+        source = api.opencode_output_sources.get(mid)
+        missing = [field for field in OPENCODE_OUTPUT_FIELDS if field not in supported]
+        # An explicit API-wide equivalence can fill an omitted field.
+        # An incomplete, malformed or empty parameter list still disagrees.
+        if source and source.alias_quote and "supported_parameters" not in row:
+            missing.clear()
+        elif len(missing) == 1 and api.paired_output_minimum(mid) is not None:
+            missing.clear()
+        for field in missing:
+            yield f"api.opencode_output_tokens {mid}: {field} unavailable"
+        if maximum is not None and maximum < budget:
+            yield f"api.opencode_output_tokens {mid}: budget {budget} exceeds output limit {maximum}"
+
+
+def _successor_hint(wanted: str, catalog: Iterable[str]) -> str:
     """The catalog ids a missing one may have turned into, when a vendor
     re-versioned or renamed the row instead of withdrawing it: a withdrawal and
     a rename want opposite edits.

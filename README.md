@@ -3,7 +3,7 @@
 
 <picture>
   <source media="(max-width: 600px)" srcset="assets/readme/hero-narrow.svg">
-  <img alt="awesome-free-ai-coding — 139 live offers, 133 need no card, 142 free models, 96 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
+  <img alt="awesome-free-ai-coding — 140 live offers, 134 need no card, 142 free models, 96 OpenAI-compatible; every offer probed twice a week; one dot per live offer" src="assets/readme/hero.svg" width="860">
 </picture>
 
 [![pipeline](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml/badge.svg)](https://github.com/mvalentsev/awesome-free-ai-coding/actions/workflows/update.yml)
@@ -16,7 +16,7 @@
 
 > Verified dates cover the offer. A listed model can still fail in your client. Live probes check every row against the vendor's API or pricing page twice a week. Ended offers move to the [Archive](#-archive); verified dates link to the evidence.
 
-🆕 **New this week:** [AI Horde][p:ai-horde] · [Modelis][p:modelis] · [Wireseal][p:wireseal] · [hackrouter][p:hackrouter] · [Heli][p:heli] · [AbliteratedAI][p:abliteratedai] · [Reflection API][p:reflection] · [YingSuan AI][p:yingsuan] · [Vortex by Mergestorm][p:vortex] · [Arka API][p:arka] · [Omi CLI][p:omi-cli]
+🆕 **New this week:** [SparrowCodes][p:sparrowcodes] · [AI Horde][p:ai-horde] · [Modelis][p:modelis] · [Wireseal][p:wireseal] · [hackrouter][p:hackrouter] · [Heli][p:heli] · [AbliteratedAI][p:abliteratedai] · [Reflection API][p:reflection] · [YingSuan AI][p:yingsuan] · [Vortex by Mergestorm][p:vortex] · [Arka API][p:arka] · [Omi CLI][p:omi-cli]
 
 ## 🚀 Start here
 
@@ -81,10 +81,10 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 ## 📋 The list
 
-<sub>**💳** — card required: 6 of 139 · **👁** — what you send may be used to train models · **🧪** — provisional for two weeks of probes · **verified** — latest probe date; opens limits, evidence and history</sub>
+<sub>**💳** — card required: 6 of 140 · **👁** — what you send may be used to train models · **🧪** — provisional for two weeks of probes · **verified** — latest probe date; opens limits, evidence and history</sub>
 
 ### 🤖 Coding agents & CLIs
-<sub>**36** live · not one of them asks for a card · sorted by how much work you can get done for free</sub>
+<sub>**37** live · not one of them asks for a card · sorted by how much work you can get done for free</sub>
 
 - **[GitHub Copilot Free](https://github.com/features/copilot)** 👁 — Free Copilot plan for individual developers in VS Code, JetBrains, Visual Studio and CLI; completions, limited chat and agent usage<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/github-copilot-free/)</sub>
 - **[opencode](https://opencode.ai)** 👁 — Open-source coding agent whose opencode Zen gateway prices a rotating set of models at zero — inside OpenCode only, no sign-in; any provider via BYOK<br><sub>[verified 2026-12-31][p:opencode] · [`deepseek-v4.1-flash-1214`][] · [`muse-ember-1.1`][] · [`nemotron-3.5-super-vl-120b-a12b`][] · `big-pickle` · [`mimo-v2.6-flash`][] · [`nemotron-3.5-lightning`][]</sub>
@@ -107,6 +107,7 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 - **[Baidu Comate (文心快码)](https://comate.baidu.com)** — Baidu's coding assistant for VS Code, JetBrains, Visual Studio and Xcode, with its own IDE and CLI; the free Personal Standard plan includes code completion and a one-time 5,000-point grant valid for seven days<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/baidu-comate/)</sub>
 - **[Mistral Vibe and Studio](https://mistral.ai)** 👁 — Free monthly usage for Vibe for Code in your terminal.<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/mistral-free/)</sub>
 - **[TRAE (TraeCode)](https://www.trae.ai)** 👁 — Free plan of TRAE's AI IDE, TraeCode: Auto mode only, a one-time Basic usage allowance and limited autocompletion<br><sub>[verified 2026-12-28](https://mvalentsev.github.io/awesome-free-ai-coding/providers/trae/)</sub>
+- **[SparrowCodes](https://sparrowcodes.com/cli)** 🧪 — A coding agent that edits files and runs tests in your terminal or VS Code.<br><sub>[verified 2027-01-01][p:sparrowcodes]</sub>
 - **[Destiny](https://nandai.org/ai)** — Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/destiny/) · `lfm2-8b-a1b` · [`qwen4-35b-a3b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/qwen4-35b-a3b/)</sub>
 - **[WorkBuddy (Tencent)](https://www.workbuddy.ai/)** — WorkBuddy desktop agent and WorkBuddy Code with monthly credits and optional check-in rewards<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/codebuddy/)</sub>
 - **[Qoder CN (formerly Lingma)](https://qoder.cn)** — Alibaba Cloud's coding apps for China, formerly Tongyi Lingma, with limited free usage and an introductory Pro trial<br><sub>[verified 2026-12-31](https://mvalentsev.github.io/awesome-free-ai-coding/providers/qoder-cn/)</sub>
@@ -246,11 +247,11 @@ curl -s https://api.kilo.ai/api/gateway/chat/completions \
 
 | When | What | Details |
 |---|---|---|
+| `2027-01-01` | ➕ Added **[SparrowCodes](https://sparrowcodes.com/cli)** | <sub>A coding agent that edits files and runs tests in your terminal or VS Code.</sub> |
 | `2027-01-01` | 🔄 Free models changed **[Google Antigravity](https://antigravity.google)** | <sub>added gemini-helium</sub> |
 | `2027-01-01` | 📦 Archived **[Tencent Cloud TokenHub](https://mvalentsev.github.io/awesome-free-ai-coding/providers/tencent-tokenhub/)** | <sub>vendor announced availability through 2026-12-31</sub> |
 | `2027-01-01` | 🔄 Free models changed **[WorkBuddy (Tencent)](https://www.workbuddy.ai/)** | <sub>dropped deepseek-v4.1-flash-1214</sub> |
 | `2026-12-31` | 🔄 Free models changed **[CrowLLM (free models)](https://crowllm.com)** | <sub>dropped glm-4.6v-flash</sub> |
-| `2026-12-31` | 📦 Archived **[Inferaft](https://mvalentsev.github.io/awesome-free-ai-coding/providers/inferaft/)** | <sub>delisted on 2026-12-31: the free daily text allowance ended early and new text requests require credits, a paid plan or an eligible pass</sub> |
 
 <sub>Arrivals, departures and free-model changes. Full log: [`history.jsonl`](history.jsonl); updates: <a href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml">Atom feed</a>.</sub>
 
@@ -417,6 +418,7 @@ Know a legal free offer that's missing? **[Suggest a service](../../issues/new?t
 [p:reflection]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/reflection/
 [p:regolo]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/regolo/
 [p:siliconflow-cn]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/siliconflow-cn/
+[p:sparrowcodes]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/sparrowcodes/
 [p:vortex]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/vortex/
 [p:wireseal]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/wireseal/
 [p:yingsuan]: https://mvalentsev.github.io/awesome-free-ai-coding/providers/yingsuan/

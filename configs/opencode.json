@@ -769,6 +769,9 @@
         },
         "thinkingmachines/inkling-2-small": {
           "name": "thinkingmachines/inkling-2-small"
+        },
+        "z-ai/glm-5.3-flash": {
+          "name": "z-ai/glm-5.3-flash"
         }
       }
     },
@@ -1134,11 +1137,14 @@
         "apiKey": "{env:WIRESEAL_API_KEY}"
       },
       "models": {
-        "liquid/lfm-3-1.7b:free": {
-          "name": "liquid/lfm-3-1.7b:free"
+        "nvidia/nemotron-3.5-lightning:free": {
+          "name": "nvidia/nemotron-3.5-lightning:free"
         },
-        "prime-intellect/intellect-4:free": {
-          "name": "prime-intellect/intellect-4:free"
+        "recursive/flint-v1.1:free": {
+          "name": "recursive/flint-v1.1:free"
+        },
+        "stealth/glyph-cluster": {
+          "name": "stealth/glyph-cluster"
         }
       }
     },

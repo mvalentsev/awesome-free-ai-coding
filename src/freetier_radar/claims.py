@@ -580,11 +580,15 @@ def _shared_quota_quote(root: Path) -> tuple[str, ...]:
     plan = {"script_id": "plan-data", "collection": "products", "where": {"name": "Starter"}}
     mid = "vendor/chat-v1"
     reset, condition = "Resets at noon", "with caching"
+    review = "2026-10-01"
     row = {"id": "sample", "source_urls": [], "api": {"model_ids": [mid]},
            "probe": {"type": "page-keywords", "keywords": [quote]},
            "quotas": [{"quote": quote, "value_phrase": quote, "reset": reset,
                        "condition": condition, "condition_quote": condition},
                       {"quote": quote, "reset": reset},
+                      *[{"quote": "Daily and weekly allowances", "reviewed_on": review,
+                         "unit": "usage", "scope": "account", "period": period}
+                        for period in ("day", "week")],
                       *[{"model_ids": [mid], "read": "table", "quote": column,
                          "table": {"headers": ["Model", "RPM", "RPD"],
                                    "column": column, "rows": [mid]}} for column in ("RPM", "RPD")],
@@ -592,9 +596,9 @@ def _shared_quota_quote(root: Path) -> tuple[str, ...]:
                          "script_field": {**plan, "field": field}} for field in ("tasks", "calls")]]}
     _link_evidence(row)
     text = yaml.dump(row, Dumper=_RegistryDumper, sort_keys=False)
-    once = (quote, reset, condition, mid, "Model", "RPM", "RPD", "plan-data", "products", "Starter")
+    once = (quote, reset, condition, review, mid, "Model", "RPM", "RPD", "plan-data", "products", "Starter")
     if all(text.count(x) == 1 for x in once) and yaml.safe_load(text) == row:
-        return ("value_phrase", "quote", "reset", "condition_quote", "probe.keywords",
+        return ("value_phrase", "quote", "reset", "condition_quote", "reviewed_on", "probe.keywords",
                 "model_ids", "api.model_ids", "header list", *plan)
     return ()
 
@@ -1028,6 +1032,7 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
           "models.save_registry, _link_evidence and the provider isolation test"),
     Claim("CONTRIBUTING.md", r"links an identical `(value_phrase)` to its `(quote)` with a YAML"
           r"[^#]*?including (reset) wording[^#]*?shares its text with `(condition_quote)`"
+          r"[^#]*?shares an identical `(reviewed_on)` date"
           r"[^#]*?identical entry in `(probe\.keywords)`\. Quota `(model_ids)` refer to matching\s+"
           r"active IDs in `(api\.model_ids)`[^#]*?same direct source and tab share an identical ordered\s+(header list)"
           r"[^#]*?same direct source and plan share `(script_id)`, `(collection)` and\s+`(where)`",

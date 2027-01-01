@@ -626,3 +626,4 @@
 {"ts": "2027-01-01T01:32:26.733201Z", "event": "models", "id": "codebuddy", "name": "WorkBuddy (Tencent)", "url": "https://www.workbuddy.ai/", "models": [], "detail": "dropped deepseek-v4.1-flash-1214"}
 {"ts": "2027-01-01T01:42:29.210513Z", "event": "models", "id": "antigravity", "name": "Google Antigravity", "url": "https://antigravity.google", "models": ["gemini-helium", "gemini-4-hydrogen"], "detail": "added gemini-helium"}
 {"ts": "2027-01-01T01:42:29.210513Z", "event": "archived", "id": "tencent-tokenhub", "name": "Tencent Cloud TokenHub", "url": "https://cloud.tencent.com/document/product/1823", "models": [], "detail": "vendor announced availability through 2026-12-31"}
+{"ts": "2027-01-01T21:14:44.904407Z", "event": "added", "id": "sparrowcodes", "name": "SparrowCodes", "url": "https://sparrowcodes.com/cli", "models": [], "detail": "A coding agent that edits files and runs tests in your terminal or VS Code."}

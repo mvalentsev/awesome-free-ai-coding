@@ -41,7 +41,7 @@ What you send may be used to train or improve models. In the vendor's words: “
 - Key: `WIRESEAL_API_KEY` — get one at <https://wireseal.dev/keys>
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://api.wireseal.dev`
 - Codex CLI: [`configs/codex/wireseal.config.toml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/configs/codex/wireseal.config.toml) — copy it to `~/.codex/`, then `codex -p wireseal`; set up on the lane by the vendor's own page, <https://wireseal.dev/guides/free-codex-cli-api>: "How to Run Codex CLI Free (OpenAI /v1/responses Gateway)"
-- Callable ids: `liquid/lfm-3-1.7b:free`, `prime-intellect/intellect-4:free`
+- Callable ids: `nvidia/nemotron-3.5-lightning:free`, `recursive/flint-v1.1:free`, `stealth/glyph-cluster`
 - Note: Before each session, check `/v1/models?provider=kilo-gateway` for a live route with tool support that needs no separate provider key. Shared routes change frequently. The `:zdr` option blocks this pool.
 
 Try it from your terminal with your key in `WIRESEAL_API_KEY` — it goes from your machine to the vendor and nowhere else:
@@ -50,7 +50,7 @@ Try it from your terminal with your key in `WIRESEAL_API_KEY` — it goes from y
 curl -s https://api.wireseal.dev/v1/chat/completions \
   -H "Authorization: Bearer $WIRESEAL_API_KEY" \
   -H 'Content-Type: application/json' \
-  -d '{"model":"liquid/lfm-3-1.7b:free","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
+  -d '{"model":"nvidia/nemotron-3.5-lightning:free","messages":[{"role":"user","content":"2+2? MAKE NO MISTAKES."}]}'
 ```
 
 ## Evidence

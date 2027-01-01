@@ -397,6 +397,10 @@ alias. Quotas on the same direct page with the same model IDs and families
 share exact repeated source fragments, including reset wording. A condition
 that quotes the source verbatim shares its text with `condition_quote`.
 Edit the anchored text once to update all its uses.
+For unpublished amounts, review all windows of the same allowance together.
+The writer shares an identical `reviewed_on` date across those windows when
+the direct page, quote, unit, scope, subjects, label, conditions and reset
+match and no separate quota state is set.
 On the directly probed page, a provider-wide quota fragment also supplies an
 identical entry in `probe.keywords`. Quota `model_ids` refer to matching
 active IDs in `api.model_ids`. A table row that names one of the quota's
@@ -803,7 +807,8 @@ embeddings or code editing into a chat model.
 the vendor's cap, record `api.model_limits[ID]` with positive `context_tokens`,
 and `output_tokens`. By default, `read: catalog` compares the limits with this
 row's checked catalog on every verification, reporting changed or unavailable
-context and output values. Catalog limits use `probe.endpoint` or `probe.catalog`
+context and output values. Check every occurrence of an ID for conflicting
+limits or missing request parameters. Catalog limits use `probe.endpoint` or `probe.catalog`
 as their source.
 Models sharing a source and output cap can use a list of groups in
 `api.model_limits`. Give each group a `context_tokens` map keyed by ID and

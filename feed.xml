@@ -5,8 +5,15 @@
   <id>https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml</id>
   <link rel="self" href="https://mvalentsev.github.io/awesome-free-ai-coding/feed.xml"/>
   <link rel="alternate" href="https://github.com/mvalentsev/awesome-free-ai-coding"/>
-  <updated>2027-01-01T01:42:29Z</updated>
+  <updated>2027-01-01T21:14:44Z</updated>
   <author><name>freetier-radar</name></author>
+  <entry>
+    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/added/sparrowcodes/20270101T211444Z</id>
+    <title>Added: SparrowCodes</title>
+    <link rel="alternate" href="https://sparrowcodes.com/cli"/>
+    <updated>2027-01-01T21:14:44Z</updated>
+    <summary type="text">A coding agent that edits files and runs tests in your terminal or VS Code.</summary>
+  </entry>
   <entry>
     <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/models/antigravity/20270101T014229Z</id>
     <title>Free models changed: Google Antigravity</title>
@@ -349,12 +356,5 @@
     <link rel="alternate" href="https://opencode.ai"/>
     <updated>2026-12-22T00:02:24Z</updated>
     <summary type="text">added muse-ember-1.1 · free models: big-pickle, nemotron-3.5-lightning, mimo-v2.6-flash, deepseek-v4.1-flash-1214, nemotron-3.5-super-vl-120b-a12b, hy4-flash, subq-savant-1.4, muse-ember-1.1</summary>
-  </entry>
-  <entry>
-    <id>tag:mvalentsev.github.io,2026:awesome-free-ai-coding/archived/evot/20261221T232742Z</id>
-    <title>Archived: Evot</title>
-    <link rel="alternate" href="https://mvalentsev.github.io/awesome-free-ai-coding/providers/evot/"/>
-    <updated>2026-12-21T23:27:42Z</updated>
-    <summary type="text">delisted on 2026-12-21: the terms now list only your own keys or local models and paid access through Evot Premium</summary>
   </entry>
 </feed>

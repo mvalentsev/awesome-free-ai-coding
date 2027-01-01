@@ -3672,13 +3672,15 @@ def _link_evidence(row: dict) -> None:
         if shared_cell:
             scope = (quota["table"].anchor, tuple(quota.get("model_ids", [])),
                      tuple(quota.get("families", [])))
-        # One cell or one unresolved page scope can cover multiple periods.
-        # Keep independent reviews for different plans, conditions and subjects.
-        if ((shared_cell or (page and quota.get("scope") == "unspecified"))
-                and quota.get("amount_from_quote") and quota.get("period")
-                and quota.get("reviewed_on") and not quota.get("state")):
-            day = quota["reviewed_on"]
-            key = (scope, quota["scope"], quota["quote"], quota.get("label"), quota.get("condition"), day)
+        # A plan may describe several windows in one sentence without giving
+        # their amounts. Keep those reviews separate across units and plans.
+        rate = quota.get("amount_from_quote")
+        shared_rate = rate and (shared_cell or (page and quota.get("scope") == "unspecified"))
+        unpublished = page and not rate and "amount" not in quota
+        if ((shared_rate or unpublished) and quota.get("period") and not quota.get("state")
+                and (day := quota.get("reviewed_on"))):
+            key = (scope, quota["scope"], quota["quote"], quota.get("label"), quota.get("condition"),
+                   quota.get("condition_quote"), quota.get("reset"), quota["unit"] if unpublished else None, day)
             quota["reviewed_on"] = fragments.setdefault(
                 key, _EvidenceText(day, f"{row['id']}-quota-{number}-reviewed"))
         for field in ("quote", "condition_quote", "period_quote", "reset"):

@@ -206,7 +206,8 @@
       "Heli",
       "Wireseal",
       "Modelis",
-      "AI Horde"
+      "AI Horde",
+      "SparrowCodes"
     ],
     "sections": [
       {
@@ -11927,7 +11928,7 @@
           "source": "https://portal.nousresearch.com/api/openapi",
           "quote": "- **Free**: 50 RPM, 500,000 TPM",
           "value_phrase": "50 RPM",
-          "reviewed_on": "2026-12-26"
+          "reviewed_on": "2027-01-01"
         },
         {
           "amount": 500000.0,
@@ -11938,7 +11939,7 @@
           "source": "https://portal.nousresearch.com/api/openapi",
           "quote": "- **Free**: 50 RPM, 500,000 TPM",
           "value_phrase": "500,000 TPM",
-          "reviewed_on": "2026-12-26"
+          "reviewed_on": "2027-01-01"
         }
       ],
       "free_part": "models",
@@ -23234,7 +23235,8 @@
           "thinkingmachines/inkling-2-mini",
           "qwen/qwen4-35b-a3b",
           "nvidia/nemotron-3-ultra-550b-a55b",
-          "thinkingmachines/inkling-2-small"
+          "thinkingmachines/inkling-2-small",
+          "z-ai/glm-5.3-flash"
         ],
         "anthropic_base_url": "https://api.inferall.ai",
         "exact_routing_header": "X-Inferall-Routing: exact",
@@ -23275,7 +23277,8 @@
           "thinkingmachines/inkling-2-mini",
           "qwen/qwen4-35b-a3b",
           "nvidia/nemotron-3-ultra-550b-a55b",
-          "thinkingmachines/inkling-2-small"
+          "thinkingmachines/inkling-2-small",
+          "z-ai/glm-5.3-flash"
         ],
         "what": "Open models hosted on NVIDIA NIM with a shared daily allowance and an account API key.",
         "limits": "Free without payment: 25 requests/day per account. The daily count starts at 00:00 UTC and includes any trial calls made that day.\n\nChat: 50 requests/day per account (After the $5 starter pack)\n\nThe daily allowance is shared across keys and models. Burst and shared-network limits also apply. Starting checkout can interrupt free access. An optional starter purchase becomes spendable credit. The gateway logs metadata and has not confirmed how long request content is retained.",
@@ -23319,7 +23322,7 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [],
-        "no_ids": "SuperToken currently reports degraded service for all models in the per-account free list.",
+        "no_ids": "No model in the per-account free list currently passes the gateway’s health check.",
         "anthropic_base_url": "https://api.supertoken.id",
         "note": "Create a private key under Dashboard → API keys. Check the status on the Free Models list and copy the full ID. A similar name can require prepaid credit."
       },
@@ -24488,8 +24491,12 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "liquid/lfm-3-1.7b:free",
-          "prime-intellect/intellect-4:free"
+          "nvidia/nemotron-3.5-lightning:free",
+          "recursive/flint-v1.1:free",
+          "stealth/glyph-cluster"
+        ],
+        "no_family_ids": [
+          "stealth/glyph-cluster"
         ],
         "anthropic_base_url": "https://api.wireseal.dev",
         "codex": {
@@ -24558,8 +24565,9 @@
         "name": "Wireseal",
         "models": [],
         "ids": [
-          "liquid/lfm-3-1.7b:free",
-          "prime-intellect/intellect-4:free"
+          "nvidia/nemotron-3.5-lightning:free",
+          "recursive/flint-v1.1:free",
+          "stealth/glyph-cluster"
         ],
         "what": "Shared Kilo Gateway chat and tools",
         "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nCapacity estimates do not guarantee a personal allowance. Use only public examples.",
@@ -24764,6 +24772,80 @@
         ]
       },
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/ai-horde/"
+    },
+    {
+      "id": "sparrowcodes",
+      "name": "SparrowCodes",
+      "category": "agent-cli",
+      "url": "https://sparrowcodes.com/cli",
+      "source_urls": [
+        "https://sparrowcodes.com/pricing",
+        "https://sparrowcodes.com/cli",
+        "https://sparrowcodes.com/vscode",
+        "https://sparrowcodes.com/faq",
+        "https://sparrowcodes.com/privacy",
+        "https://sparrowcodes.com/terms"
+      ],
+      "card_required": false,
+      "offering": "A coding agent that edits files and runs tests in your terminal or VS Code.",
+      "limits": "50 requests/day per account\n\nSign in with your browser to use SparrowCodes Free. In the CLI, run `sparrowcodes` in your project and type `/login`. In VS Code, open SparrowCodes and approve the displayed code. API keys spend prepaid credits. “Up to 64K tokens of context per request”. The model provider may retain requests, including files and command output. Keep secrets out of the project.",
+      "quotas": [
+        {
+          "amount": 50.0,
+          "unit": "requests",
+          "period": "day",
+          "scope": "account",
+          "source": "https://sparrowcodes.com/pricing",
+          "quote": "50 requests a day with SparrowCodes Free"
+        }
+      ],
+      "free_part": "unnamed",
+      "models": [],
+      "border": {
+        "left_out": [],
+        "on": "2027-01-01",
+        "source": "https://sparrowcodes.com/terms",
+        "quote": "",
+        "read": "page",
+        "also_named": []
+      },
+      "probe": {
+        "type": "page-keywords",
+        "endpoint": "https://sparrowcodes.com/pricing",
+        "keywords": [
+          "50 requests a day with SparrowCodes Free",
+          "For the CLI and VS Code, no card needed",
+          "API keys use credits",
+          "Free models may keep request data"
+        ],
+        "free_marker": "",
+        "require_zero_price": false,
+        "machinery_keywords": []
+      },
+      "first_seen": "2027-01-01",
+      "last_verified": "2027-01-01",
+      "probe_failures": 0,
+      "provisional": true,
+      "rank": 80,
+      "no_account": false,
+      "archived": false,
+      "search": {
+        "name": "SparrowCodes",
+        "models": [],
+        "ids": [],
+        "what": "A coding agent that edits files and runs tests in your terminal or VS Code.",
+        "limits": "50 requests/day per account\n\nSign in with your browser to use SparrowCodes Free. In the CLI, run `sparrowcodes` in your project and type `/login`. In VS Code, open SparrowCodes and approve the displayed code. API keys spend prepaid credits. “Up to 64K tokens of context per request”. The model provider may retain requests, including files and command output. Keep secrets out of the project.",
+        "why": "",
+        "access": "",
+        "modelAccess": {},
+        "section": {
+          "id": "agent-cli"
+        },
+        "flags": [
+          "nocard"
+        ]
+      },
+      "page": "https://mvalentsev.github.io/awesome-free-ai-coding/providers/sparrowcodes/"
     }
   ],
   "countries": [

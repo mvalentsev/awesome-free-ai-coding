@@ -107,7 +107,10 @@ def test_output_budget_recorder_preserves_requests_and_honors_upstream_waits(sta
                 response = client.post(base + "/chat/completions", content=body)
                 assert response.status_code == status
                 assert response.headers.get("retry-after") == retry_after
-                assert client.post(base + "/chat/completions", content=body).status_code == (429 if deferred else 200)
+                # A refused follow-up can exceed the server's header read buffer.
+                follow_up = body + b" " * 65536 if deferred else body
+                response = client.post(base + "/chat/completions", content=follow_up)
+                assert response.status_code == (429 if deferred else 200)
         expected_requests = 2 if deferred else 3
         assert received == [("/v1/chat/completions", body)] * expected_requests
         assert result["passed"] is (not deferred)
