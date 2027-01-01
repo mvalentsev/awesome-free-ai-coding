@@ -761,9 +761,6 @@
         "thinkingmachines/inkling-2-mini": {
           "name": "thinkingmachines/inkling-2-mini"
         },
-        "qwen/qwen4-35b-a3b": {
-          "name": "qwen/qwen4-35b-a3b"
-        },
         "nvidia/nemotron-3-ultra-550b-a55b": {
           "name": "nvidia/nemotron-3-ultra-550b-a55b"
         },

@@ -1012,14 +1012,6 @@ model_list:
     use_chat_completions_api: true
     extra_headers:
       X-Inferall-Routing: exact
-- model_name: inferall/qwen/qwen4-35b-a3b
-  litellm_params:
-    model: openai/qwen/qwen4-35b-a3b
-    api_base: https://api.inferall.ai/v1
-    api_key: os.environ/INFERALL_API_KEY
-    use_chat_completions_api: true
-    extra_headers:
-      X-Inferall-Routing: exact
 - model_name: inferall/nvidia/nemotron-3-ultra-550b-a55b
   litellm_params:
     model: openai/nvidia/nemotron-3-ultra-550b-a55b

@@ -135,7 +135,7 @@ claude-token-harbor() {
 }
 
 # ── InferAll · get a key: https://inferall.ai/keys
-#    callable ids: nvidia/nemotron-3.5-super-vl-120b-a12b, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, nvidia/nemotron-3.5-lightning-30b-a3b, poolside/laguna-xs-2.1, thinkingmachines/inkling-2-mini, qwen/qwen4-35b-a3b, nvidia/nemotron-3-ultra-550b-a55b, thinkingmachines/inkling-2-small, z-ai/glm-5.3-flash
+#    callable ids: nvidia/nemotron-3.5-super-vl-120b-a12b, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, nvidia/nemotron-3.5-lightning-30b-a3b, poolside/laguna-xs-2.1, thinkingmachines/inkling-2-mini, nvidia/nemotron-3-ultra-550b-a55b, thinkingmachines/inkling-2-small, z-ai/glm-5.3-flash
 claude-inferall() {
   if [ -z "${INFERALL_API_KEY:-}" ]; then
     echo "claude-inferall: set INFERALL_API_KEY first (configs/free-llm.env.example)" >&2

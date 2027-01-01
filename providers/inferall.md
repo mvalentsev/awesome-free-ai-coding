@@ -39,7 +39,7 @@ The vendor names no country it keeps the offer from ([source](https://inferall.a
 - Key: `INFERALL_API_KEY` — get one at <https://inferall.ai/keys>
 - Routing header: `X-Inferall-Routing: exact` to prevent model substitution
 - Anthropic-format base (Claude Code's `ANTHROPIC_BASE_URL`): `https://api.inferall.ai`
-- Callable ids: `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-lightning-30b-a3b`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `poolside/laguna-xs-2.1`, `qwen/qwen4-35b-a3b`, `thinkingmachines/inkling-2-mini`, `thinkingmachines/inkling-2-small`, `z-ai/glm-5.3-flash`
+- Callable ids: `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`, `nvidia/nemotron-3-ultra-550b-a55b`, `nvidia/nemotron-3.5-lightning-30b-a3b`, `nvidia/nemotron-3.5-super-vl-120b-a12b`, `poolside/laguna-xs-2.1`, `thinkingmachines/inkling-2-mini`, `thinkingmachines/inkling-2-small`, `z-ai/glm-5.3-flash`
 - Note: By default the gateway may switch models. The generated configurations disable substitution. If a request fails, retry later or choose another free ID.
 
 Try it from your terminal with your key in `INFERALL_API_KEY` — it goes from your machine to the vendor and nowhere else:
