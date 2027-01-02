@@ -135,7 +135,7 @@ claude-token-harbor() {
 }
 
 # ── InferAll · get a key: https://inferall.ai/keys
-#    callable ids: nvidia/nemotron-3.5-super-vl-120b-a12b, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, nvidia/nemotron-3.5-lightning-30b-a3b, poolside/laguna-xs-2.1, thinkingmachines/inkling-2-mini, nvidia/nemotron-3-ultra-550b-a55b, thinkingmachines/inkling-2-small, z-ai/glm-5.3-flash
+#    callable ids: nvidia/nemotron-3.5-super-vl-120b-a12b, nvidia/nemotron-3-nano-omni-30b-a3b-reasoning, nvidia/nemotron-3.5-lightning-30b-a3b, poolside/laguna-xs-2.1, thinkingmachines/inkling-2-mini, nvidia/nemotron-3-ultra-550b-a55b, thinkingmachines/inkling-2-small, qwen/qwen4-35b-a3b
 claude-inferall() {
   if [ -z "${INFERALL_API_KEY:-}" ]; then
     echo "claude-inferall: set INFERALL_API_KEY first (configs/free-llm.env.example)" >&2
@@ -249,7 +249,7 @@ claude-moark() {
 }
 
 # ── Wireseal · get a key: https://wireseal.dev/keys
-#    callable ids: nvidia/nemotron-3.5-lightning:free, recursive/flint-v1.1:free, stealth/glyph-cluster
+#    callable ids: nvidia/nemotron-3-ultra-550b-a55b:free, reflection/beam-contributor
 claude-wireseal() {
   if [ -z "${WIRESEAL_API_KEY:-}" ]; then
     echo "claude-wireseal: set WIRESEAL_API_KEY first (configs/free-llm.env.example)" >&2
@@ -258,7 +258,7 @@ claude-wireseal() {
   ANTHROPIC_BASE_URL="https://api.wireseal.dev" \
   ANTHROPIC_AUTH_TOKEN="$WIRESEAL_API_KEY" \
   ANTHROPIC_API_KEY="" \
-  ANTHROPIC_MODEL="nvidia/nemotron-3.5-lightning:free" \
+  ANTHROPIC_MODEL="nvidia/nemotron-3-ultra-550b-a55b:free" \
   claude "$@"
 }
 

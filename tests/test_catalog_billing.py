@@ -147,8 +147,20 @@ async def test_unreadable_authoritative_billing_lines_cannot_confirm_free_access
     ({"input_token_price_per_m": 0}, False),
     ({"input_token_price_per_m": 0, "output_token_price_per_m": None}, False),
     ({"input_token_price_per_m": False, "output_token_price_per_m": 0}, False),
+    ({"pricing": {"prompt": "0", "request": "0"}}, False),
+    ({"pricing": {"output": {"price": 0}}}, False),
+    ({"pricing": {"prompt": 0, "output": 0}}, False),
+    ({"pricing": [{"input_price": 0, "output_price": 0}, {"input_price": 0}]}, False),
+    ({"pricing": [{"input_price": 0, "output_price": 0}, {}]}, False),
+    ({"price_sc_input": 0, "price_sc_output": 0, "min_prompt_price": 0, "min_completion_price": 1}, False),
+    ({"min_prompt_price": 0, "min_completion_price": 0, "pricing": {"input": 0, "output": 1}}, False),
+    ({"min_prompt_price": 0, "min_completion_price": 0, "pricing": {"input": 0, "output": 0}}, True),
+    ({"type": "embedding", "pricing": {"input": 0}}, True),
+    ({"type": "speech", "pricing": {"input": 0, "speech_input_character_cost": 0}}, True),
+    ({"type": "speech", "pricing": {"input": 0, "speech_input_character_cost": 1}}, False),
+    ({"type": "speech", "pricing": {"input": 0}}, False),
 ])
-async def test_per_million_token_catalog_prices_require_both_rates(prices, free):
+async def test_catalog_token_prices_require_complete_zero_pairs(prices, free):
     model = {"id": "qwen3-coder", "status": 1, **prices}
     transport = httpx.MockTransport(lambda request: httpx.Response(200, json={"data": [model]}))
     async with httpx.AsyncClient(transport=transport) as client:

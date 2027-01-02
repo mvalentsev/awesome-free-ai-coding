@@ -3,7 +3,7 @@ layout: default
 title: 'gemma-4-31b free: 6 providers, limits and ids, provider probes 2026-12-31'
 description: gemma-4-31b is served free by OpenRouter (free models), Requesty, AIHubMix (free models), Regolo AI, AMD Radeon Cloud Token Factory and Opper. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemma-4-31b/
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-02
 crumb: gemma-4-31b
 ---
 
@@ -139,7 +139,7 @@ Google Cloud hosts both Gemma routes in the US and retains content for abuse mon
 
 ## Related models
 
-- [`gemma-4-26b-a4b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-26b-a4b/) — free at OpenRouter (free models), AIHubMix (free models) and Kiosapi.id
+- [`gemma-4-26b-a4b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-26b-a4b/) — free at OpenRouter (free models), AIHubMix (free models), Vaaya and Kiosapi.id
 
 ---
 

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: 'gpt-oss-120b free: 3 providers, limits and ids, provider probes 2026-12-31'
-description: gpt-oss-120b is served free by Groq, Regolo AI and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
+title: 'gpt-oss-120b free: 4 providers, limits and ids, provider probes 2026-12-31'
+description: gpt-oss-120b is served free by Groq, Vaaya, Regolo AI and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gpt-oss-120b/
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-02
 crumb: gpt-oss-120b
 ---
 
@@ -11,7 +11,7 @@ crumb: gpt-oss-120b
 
 # Where gpt-oss-120b is free
 
-**3 rows on the list serve `gpt-oss-120b` free:** Groq, Regolo AI and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. The providers' last scheduled probes were on 2026-12-31; their offers are rechecked twice a week.
+**4 rows on the list serve `gpt-oss-120b` free:** Groq, Vaaya, Regolo AI and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. The providers' last scheduled probes were on 2026-12-31; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -36,6 +36,28 @@ Fast inference against a free plan Groq publishes as a per-model rate table
 - Key: `GROQ_API_KEY` — get one at <https://console.groq.com/keys>
 - Callable ids: `openai/gpt-oss-120b`
 - What you send is not used to train models ([the vendor's words](https://console.groq.com/docs/legal/services-agreement)).
+
+### [Vaaya](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vaaya/)
+
+🧭 Aggregators (one key, many providers) · no card · not offered in mainland China · provisional since 2026-12-19 · last probe 2026-12-31 · listed since 2027-01-02
+
+OpenAI-compatible chat with a shared daily allowance for open models
+
+<details markdown="block">
+<summary>Provider-wide limits</summary>
+
+- Limits, in the vendor's words: 200,000 tokens/day per account. Resets at midnight IST
+
+30 requests/minute per account
+
+Connect GitHub to activate Free. “One free key per GitHub account. The account must be at least 90 days old. A newer one works after a one-time payment of ₹99 by UPI or $1 by card, which stays in your balance as credit for paid models.” The daily allowance covers all free chat models. At the daily cap, calls return HTTP 429 by default. Leave “Keep going on credit” off to avoid spending prepaid credit on the same model. Vaaya logs request metadata, a hash of the system prompt and “the first 200 characters of your first message with emails, phone numbers and keys removed”. “Full requests are kept only for accounts flagged for abuse, and deleted after 7 days.”
+
+</details>
+
+- Base URL: `https://vaaya.ai/api/llm/v1`
+- Key: `VAAYA_API_KEY` — get one at <https://vaaya.ai/free-llm-api/key>
+- Callable ids: `openai/gpt-oss-120b:free`
+- What you send is not used to train models ([the vendor's words](https://vaaya.ai/free-llm-api)).
 
 ### [Regolo AI](https://mvalentsev.github.io/awesome-free-ai-coding/providers/regolo/)
 
@@ -78,7 +100,7 @@ The documentation attributes the anonymous cap to IP and model. Tests on 2026-09
 ## Related models
 
 - [`gpt-6-luna`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-6-luna/) — free at Codex (ChatGPT Free)
-- [`gpt-oss-20b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-20b/) — free at Groq and Regolo AI
+- [`gpt-oss-20b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-20b/) — free at Groq, Vaaya and Regolo AI
 
 ---
 

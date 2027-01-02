@@ -767,8 +767,8 @@
         "thinkingmachines/inkling-2-small": {
           "name": "thinkingmachines/inkling-2-small"
         },
-        "z-ai/glm-5.3-flash": {
-          "name": "z-ai/glm-5.3-flash"
+        "qwen/qwen4-35b-a3b": {
+          "name": "qwen/qwen4-35b-a3b"
         }
       }
     },
@@ -1134,14 +1134,11 @@
         "apiKey": "{env:WIRESEAL_API_KEY}"
       },
       "models": {
-        "nvidia/nemotron-3.5-lightning:free": {
-          "name": "nvidia/nemotron-3.5-lightning:free"
+        "nvidia/nemotron-3-ultra-550b-a55b:free": {
+          "name": "nvidia/nemotron-3-ultra-550b-a55b:free"
         },
-        "recursive/flint-v1.1:free": {
-          "name": "recursive/flint-v1.1:free"
-        },
-        "stealth/glyph-cluster": {
-          "name": "stealth/glyph-cluster"
+        "reflection/beam-contributor": {
+          "name": "reflection/beam-contributor"
         }
       }
     },

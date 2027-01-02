@@ -1,10 +1,11 @@
 ---
 layout: default
 title: 'Vaaya free tier: limits, free models, verified 2026-12-31'
-description: OpenAI-compatible chat with a shared daily allowance for open models. Connect GitHub to activate Free. “One free key per GitHub account. The account must be at least 90 days old. A newer one works after a one-time payment of ₹99 by UPI or $1 by card, which stays in your balance as credit for paid…
+description: 'OpenAI-compatible chat with a shared daily allowance for open models. Free models: gemma-4-26b-a4b, gpt-oss-20b, gpt-oss-120b. Connect GitHub to activate Free. “One free key per GitHub account. The account must be at least 90 days old. A newer one works after a one-time payment of ₹99 by UPI or $1…'
 permalink: /providers/vaaya/
-last_modified_at: 2026-12-31
+last_modified_at: 2027-01-02
 crumb: Vaaya
+model_sort: true
 ---
 
 {% raw %}
@@ -19,7 +20,7 @@ OpenAI-compatible chat with a shared daily allowance for open models
 
 ## Free models
 
-No free model family is currently listed here; callable ids, where the row has them, are under Connect.
+<span data-model-sort-inline><span data-model-family="gemma-4-26b-a4b">[`gemma-4-26b-a4b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-26b-a4b/)</span>, <span data-model-family="gpt-oss-20b">[`gpt-oss-20b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-20b/)</span>, <span data-model-family="gpt-oss-120b">[`gpt-oss-120b`](https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-120b/)</span></span>
 
 ## Limits, in the vendor's words
 
@@ -41,7 +42,7 @@ What you send is not used to train models. In the vendor's words: “Prompts are
 
 - Base URL: `https://vaaya.ai/api/llm/v1`
 - Key: `VAAYA_API_KEY` — get one at <https://vaaya.ai/free-llm-api/key>
-- Callable ids: `deepseek/deepseek-v4.1-flash:free`, `google/gemma-4-26b-a4b-it:free`, `openai/gpt-oss-120b:free`, `openai/gpt-oss-20b:free`
+- Callable ids: `google/gemma-4-26b-a4b-it:free`, `openai/gpt-oss-20b:free`, `openai/gpt-oss-120b:free`, `deepseek/deepseek-v4.1-flash:free`
 - Note: Use Chat Completions and keep the `:free` suffix. Unsuffixed IDs can spend prepaid credit on the same key.
 
 Try it from your terminal with your key in `VAAYA_API_KEY` — it goes from your machine to the vendor and nowhere else:
@@ -65,6 +66,7 @@ curl -s https://vaaya.ai/api/llm/v1/chat/completions \
 
 Each line is a change to what this page publishes, dated the day it reached the list, in UTC.
 
+- `2027-01-02` — Free models changed: added gemma-4-26b-a4b, gpt-oss-120b, gpt-oss-20b
 - `2026-12-19` — Added: OpenAI-compatible chat with a shared daily allowance for open models
 
 ---

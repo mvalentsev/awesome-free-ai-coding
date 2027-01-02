@@ -313,8 +313,11 @@ def _unpriced_catalog_tier(root: Path) -> tuple[str, ...]:
     if (_is_free({'tier': 'free'})
             and not _is_free({'tier': 'free', 'pricing': {'prompt': 1, 'completion': 1}})
             and not _is_free({'tier': 'free', 'pricing': {'prompt': 'unknown'}})
-            and not _is_free({'tier': 'paid'})):
-        return ('free',)
+            and not _is_free({'tier': 'paid'})
+            and _is_free({'pricing': {'prompt': 0, 'completion': 0}})
+            and not _is_free({'pricing': {'prompt': 0}})
+            and not _is_free({'pricing': [{'input_price': 0, 'output_price': 0}, {'input_price': 0}]})):
+        return ('free', 'both input and output')
     return ()
 
 
@@ -1349,9 +1352,9 @@ CLAIMS: tuple[Claim[Path] | RegistryClaim, ...] = (
     Claim("CONTRIBUTING.md", r"The (verification) and (expiry) writers explicitly dispatch this workflow",
           _bot_conformance_dispatch,
           "conformance.dispatch and both bot writers; path, dispatch and exact-commit controls in tests/test_conformance_dispatch.py"),
-    Claim("CONTRIBUTING.md", r"An unpriced catalog may use `tier: (free)`",
+    Claim("CONTRIBUTING.md", r"An unpriced catalog may use `tier: (free)`[^#]*?check (both input and output)\s+in every published pair and every usage tier",
           _unpriced_catalog_tier,
-          "prober._is_free; current HTTP and stale-price controls in tests/test_prober.py"),
+          "prober._is_free and _token_prices; HTTP controls in tests/test_prober.py and tests/test_catalog_billing.py"),
     RegistryClaim("CONTRIBUTING.md", r"(No) row sets\s+the field today",
                   _no_row_sets("session_header"), "the rows that set api.session_header"),
     Claim("CONTRIBUTING.md", r"countries under comprehensive US embargo — ([^—]+?)\s+—",

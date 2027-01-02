@@ -4016,3 +4016,15 @@ watched:
     reopen_if: >-
       Inferaft announces a new free API allowance or a publicly available
       no-card pass and documents the eligible models and limits.
+  - domains: [jarbird.com]
+    name: Jarbird
+    checked_on: '2027-01-02'
+    reason: >-
+      https://jarbird.com/pricing/ offers $1 in starter credit to new users
+      who sign in with Google and apply within seven days of signup.
+      Applicants submit a project note (https://jarbird.com/privacy/).
+      Jarbird reviews each claim and caps the daily pool. All chat models
+      listed at https://jarbird.com/api/v1/models have metered rates.
+    reopen_if: >-
+      Jarbird offers a no-card starter allowance without project approval
+      or publishes a free API model with usage limits.

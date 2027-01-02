@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
   "site": "https://mvalentsev.github.io/awesome-free-ai-coding",
   "model_sort": {
@@ -22623,7 +22623,20 @@
         }
       ],
       "free_part": "models",
-      "models": [],
+      "models": [
+        {
+          "family": "gemma-4-26b-a4b",
+          "aa_model": "gemma-4-26b-a4b"
+        },
+        {
+          "family": "gpt-oss-20b",
+          "aa_model": "gpt-oss-20b"
+        },
+        {
+          "family": "gpt-oss-120b",
+          "aa_model": "gpt-oss-120b"
+        }
+      ],
       "api": {
         "base_url": "https://vaaya.ai/api/llm/v1",
         "key_url": "https://vaaya.ai/free-llm-api/key",
@@ -22705,7 +22718,11 @@
       "archived": false,
       "search": {
         "name": "Vaaya",
-        "models": [],
+        "models": [
+          "gemma-4-26b-a4b",
+          "gpt-oss-120b",
+          "gpt-oss-20b"
+        ],
         "ids": [
           "openai/gpt-oss-120b:free",
           "deepseek/deepseek-v4.1-flash:free",
@@ -22716,7 +22733,11 @@
         "limits": "200,000 tokens/day per account. Resets at midnight IST\n\n30 requests/minute per account\n\nConnect GitHub to activate Free. “One free key per GitHub account. The account must be at least 90 days old. A newer one works after a one-time payment of ₹99 by UPI or $1 by card, which stays in your balance as credit for paid models.” The daily allowance covers all free chat models. At the daily cap, calls return HTTP 429 by default. Leave “Keep going on credit” off to avoid spending prepaid credit on the same model. Vaaya logs request metadata, a hash of the system prompt and “the first 200 characters of your first message with emails, phone numbers and keys removed”. “Full requests are kept only for accounts flagged for abuse, and deleted after 7 days.”",
         "why": "",
         "access": "",
-        "modelAccess": {},
+        "modelAccess": {
+          "gemma-4-26b-a4b": "",
+          "gpt-oss-120b": "",
+          "gpt-oss-20b": ""
+        },
         "section": {
           "id": "aggregator"
         },
@@ -23235,7 +23256,7 @@
           "thinkingmachines/inkling-2-mini",
           "nvidia/nemotron-3-ultra-550b-a55b",
           "thinkingmachines/inkling-2-small",
-          "z-ai/glm-5.3-flash"
+          "qwen/qwen4-35b-a3b"
         ],
         "anthropic_base_url": "https://api.inferall.ai",
         "exact_routing_header": "X-Inferall-Routing: exact",
@@ -23276,7 +23297,7 @@
           "thinkingmachines/inkling-2-mini",
           "nvidia/nemotron-3-ultra-550b-a55b",
           "thinkingmachines/inkling-2-small",
-          "z-ai/glm-5.3-flash"
+          "qwen/qwen4-35b-a3b"
         ],
         "what": "Open models hosted on NVIDIA NIM with a shared daily allowance and an account API key.",
         "limits": "Free without payment: 25 requests/day per account. The daily count starts at 00:00 UTC and includes any trial calls made that day.\n\nChat: 50 requests/day per account (After the $5 starter pack)\n\nThe daily allowance is shared across keys and models. Burst and shared-network limits also apply. Starting checkout can interrupt free access. An optional starter purchase becomes spendable credit. The gateway logs metadata and has not confirmed how long request content is retained.",
@@ -24489,13 +24510,17 @@
         "auth": "api-key",
         "openai_compatible": true,
         "model_ids": [
-          "nvidia/nemotron-3.5-lightning:free",
-          "recursive/flint-v1.1:free",
-          "stealth/glyph-cluster"
+          "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "reflection/beam-contributor"
         ],
-        "no_family_ids": [
-          "stealth/glyph-cluster"
-        ],
+        "model_bindings": {
+          "reflection/beam-contributor": {
+            "family": "beam-1.0",
+            "source": "https://api.wireseal.dev/v1/models",
+            "quote": "Reflection Beam 1.0 (501B)",
+            "read": "catalog"
+          }
+        },
         "anthropic_base_url": "https://api.wireseal.dev",
         "codex": {
           "base_url": "https://api.wireseal.dev/v1",
@@ -24563,9 +24588,8 @@
         "name": "Wireseal",
         "models": [],
         "ids": [
-          "nvidia/nemotron-3.5-lightning:free",
-          "recursive/flint-v1.1:free",
-          "stealth/glyph-cluster"
+          "nvidia/nemotron-3-ultra-550b-a55b:free",
+          "reflection/beam-contributor"
         ],
         "what": "Shared Kilo Gateway chat and tools",
         "limits": "Shared Kilo Gateway pool: Requests allowance: amount not published (period not published) per IP\n\nCapacity estimates do not guarantee a personal allowance. Use only public examples.",
@@ -26508,6 +26532,7 @@
       "rows": [
         "openrouter-free",
         "aihubmix",
+        "vaaya",
         "kiosapi-id"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gemma-4-26b-a4b/"
@@ -26626,6 +26651,7 @@
       "family": "gpt-oss-20b",
       "rows": [
         "groq-free",
+        "vaaya",
         "regolo"
       ],
       "page": "https://mvalentsev.github.io/awesome-free-ai-coding/models/gpt-oss-20b/"
@@ -26634,6 +26660,7 @@
       "family": "gpt-oss-120b",
       "rows": [
         "groq-free",
+        "vaaya",
         "regolo",
         "ovh-ai-endpoints"
       ],
@@ -30289,6 +30316,16 @@
       "checked_on": "2026-12-31",
       "reason": "The pricing FAQ at https://inferaft.com/pricing and the API guide at https://inferaft.com/llms.txt confirm that daily free text tokens ended before the advertised deadline. Plans and prepaid credits are paid. The site lists no generally available free pass for new accounts.",
       "reopen_if": "Inferaft announces a new free API allowance or a publicly available no-card pass and documents the eligible models and limits.",
+      "current": true
+    },
+    {
+      "domains": [
+        "jarbird.com"
+      ],
+      "name": "Jarbird",
+      "checked_on": "2027-01-02",
+      "reason": "https://jarbird.com/pricing/ offers $1 in starter credit to new users who sign in with Google and apply within seven days of signup. Applicants submit a project note (https://jarbird.com/privacy/). Jarbird reviews each claim and caps the daily pool. All chat models listed at https://jarbird.com/api/v1/models have metered rates.",
+      "reopen_if": "Jarbird offers a no-card starter allowance without project approval or publishes a free API model with usage limits.",
       "current": true
     }
   ]

@@ -3,15 +3,16 @@ layout: default
 title: Services checked and not listed on the free AI coding list
 description: Every service this list checked and did not list, with the reason on the date it was read and what would change the answer.
 permalink: /providers/checked/
-last_modified_at: 2027-01-01
+last_modified_at: 2027-01-02
 ---
 
 {% raw %}
 
 # Checked and not listed
 
-279 services whose free tier [the list](https://mvalentsev.github.io/awesome-free-ai-coding/) could not find or could not verify on the date checked. Nothing here is disqualified — domains rejected for cause are in [`blocklist.yaml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/blocklist.yaml) — and each verdict expires after 90 days and is asked again. The records live in [`watchlist.yaml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/watchlist.yaml).
+280 services whose free tier [the list](https://mvalentsev.github.io/awesome-free-ai-coding/) could not find or could not verify on the date checked. Nothing here is disqualified — domains rejected for cause are in [`blocklist.yaml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/blocklist.yaml) — and each verdict expires after 90 days and is asked again. The records live in [`watchlist.yaml`](https://github.com/mvalentsev/awesome-free-ai-coding/blob/main/watchlist.yaml).
 
+- **Jarbird**, checked `2027-01-02` — https://jarbird.com/pricing/ offers $1 in starter credit to new users who sign in with Google and apply within seven days of signup. Applicants submit a project note (https://jarbird.com/privacy/). Jarbird reviews each claim and caps the daily pool. All chat models listed at https://jarbird.com/api/v1/models have metered rates. <sub>**Reopens if:** Jarbird offers a no-card starter allowance without project approval or publishes a free API model with usage limits.</sub>
 - **Tencent Cloud TokenHub (international)**, checked `2027-01-01` — The published campaign ended in December. Already claimed language model packages last one year from the claim. The billing guide requires enough balance or credit for a hold of $30 for Hunyuan or $10 for other language models. Delete all endpoints for that model to release the hold. See https://indonesia.tencentcloud.com/document/product/1300/80423 and https://indonesia.tencentcloud.com/document/product/1300/78936. <sub>**Reopens if:** Tencent announces a new claim window or another free allowance. Check the terms for each model and any balance or credit requirement.</sub>
 - **Inferaft**, checked `2026-12-31` — The pricing FAQ at https://inferaft.com/pricing and the API guide at https://inferaft.com/llms.txt confirm that daily free text tokens ended before the advertised deadline. Plans and prepaid credits are paid. The site lists no generally available free pass for new accounts. <sub>**Reopens if:** Inferaft announces a new free API allowance or a publicly available no-card pass and documents the eligible models and limits.</sub>
 - **co.new (formerly cto.new)**, checked `2026-12-29` — The old site and documentation redirect to co.new. The Free plan at https://co.new/pricing includes a business builder and integrations. The GitHub guide at https://docs.co.new/integrations/API.md explains how to share repositories. Neither page confirms free access to the former coding CLI or a model API for external coding agents. <sub>**Reopens if:** The operator documents a coding agent or a model API included in the Free plan.</sub>

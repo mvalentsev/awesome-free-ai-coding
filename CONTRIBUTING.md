@@ -573,7 +573,11 @@ own account: its `isFree`/`free` flag where the row carries one, otherwise every
 published price is zero. A zero per token beside a charge per request or per
 second of audio is a price. Where a catalog publishes `available`, the probe
 reads it too; a vendor-marked unavailable model is not a free lane. An unpriced catalog may use `tier: free`. Published prices take precedence over that label;
-an unreadable price does not become free. Native speech transcription and audio generation use mandatory billing lines even beside zero token summaries;
+an unreadable price does not become free.
+When chat eligibility depends on token prices, check both input and output
+in every published pair and every usage tier. A missing output rate or a
+second, paid rate rules out a zero-price match.
+Native speech transcription and audio generation use mandatory billing lines even beside zero token summaries;
 optional audio input does not price a free text lane.
 
 **A vendor can list its free lane under a key of its own.** Set `probe.lane` to

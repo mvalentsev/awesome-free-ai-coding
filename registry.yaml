@@ -13503,7 +13503,13 @@ entries:
     source: *vaaya-source-2
     quote: *vaaya-quota-1-quote
   free_part: models
-  models: []
+  models:
+  - family: gemma-4-26b-a4b
+    aa_model: gemma-4-26b-a4b
+  - family: gpt-oss-120b
+    aa_model: gpt-oss-120b
+  - family: gpt-oss-20b
+    aa_model: gpt-oss-20b
   api:
     base_url: https://vaaya.ai/api/llm/v1
     key_url: https://vaaya.ai/free-llm-api/key
@@ -13916,7 +13922,7 @@ entries:
     - thinkingmachines/inkling-2-mini
     - nvidia/nemotron-3-ultra-550b-a55b
     - thinkingmachines/inkling-2-small
-    - z-ai/glm-5.3-flash
+    - qwen/qwen4-35b-a3b
     anthropic_base_url: https://api.inferall.ai
     exact_routing_header: 'X-Inferall-Routing: exact'
     note: By default the gateway may switch models. The generated configurations disable
@@ -14745,11 +14751,13 @@ entries:
     auth: api-key
     openai_compatible: true
     model_ids:
-    - nvidia/nemotron-3.5-lightning:free
-    - recursive/flint-v1.1:free
-    - &wireseal-model-3 stealth/glyph-cluster
-    no_family_ids:
-    - *wireseal-model-3
+    - nvidia/nemotron-3-ultra-550b-a55b:free
+    - &wireseal-model-2 reflection/beam-contributor
+    model_bindings:
+      *wireseal-model-2:
+        family: beam-1.0
+        quote: Reflection Beam 1.0 (501B)
+        read: catalog
     anthropic_base_url: https://api.wireseal.dev
     codex:
       source: *wireseal-source-6

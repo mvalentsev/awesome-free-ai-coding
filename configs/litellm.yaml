@@ -1028,9 +1028,9 @@ model_list:
     use_chat_completions_api: true
     extra_headers:
       X-Inferall-Routing: exact
-- model_name: inferall/z-ai/glm-5.3-flash
+- model_name: inferall/qwen/qwen4-35b-a3b
   litellm_params:
-    model: openai/z-ai/glm-5.3-flash
+    model: openai/qwen/qwen4-35b-a3b
     api_base: https://api.inferall.ai/v1
     api_key: os.environ/INFERALL_API_KEY
     use_chat_completions_api: true
@@ -1403,21 +1403,15 @@ model_list:
     api_base: https://api.sarvam.ai/v1
     api_key: os.environ/SARVAM_API_KEY
     use_chat_completions_api: true
-- model_name: wireseal/nvidia/nemotron-3.5-lightning:free
+- model_name: wireseal/nvidia/nemotron-3-ultra-550b-a55b:free
   litellm_params:
-    model: openai/nvidia/nemotron-3.5-lightning:free
+    model: openai/nvidia/nemotron-3-ultra-550b-a55b:free
     api_base: https://api.wireseal.dev/v1
     api_key: os.environ/WIRESEAL_API_KEY
     use_chat_completions_api: true
-- model_name: wireseal/recursive/flint-v1.1:free
+- model_name: wireseal/reflection/beam-contributor
   litellm_params:
-    model: openai/recursive/flint-v1.1:free
-    api_base: https://api.wireseal.dev/v1
-    api_key: os.environ/WIRESEAL_API_KEY
-    use_chat_completions_api: true
-- model_name: wireseal/stealth/glyph-cluster
-  litellm_params:
-    model: openai/stealth/glyph-cluster
+    model: openai/reflection/beam-contributor
     api_base: https://api.wireseal.dev/v1
     api_key: os.environ/WIRESEAL_API_KEY
     use_chat_completions_api: true

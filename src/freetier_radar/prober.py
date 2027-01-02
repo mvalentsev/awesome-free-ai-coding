@@ -1468,22 +1468,38 @@ def _price_row(value: object) -> float | None:
     return _number(value)
 
 
-def _tiered_price_of(tiers: list) -> list[float] | None:
-    """Requesty publishes one price row per usage tier, as a list of
-    `{prompt_tokens_threshold, input_price, output_price}` rather than a single
-    pricing object. Every tier is read: a lane that costs nothing below a
-    threshold and bills above it is a discount, not a free model."""
+# Flat rates override generic free labels. Haimaker also publishes flat
+# rates, but its active promotion is a separate mode (see _free_flag).
+# https://api.novita.ai/openai/v1/models, checked 2026-11-10.
+# https://simplellm.eu/api/models, https://llm.onerouter.pro/v1/models
+# and https://api.haimaker.ai/public/model_hub, checked 2027-01-02.
+_FLAT_TOKEN_PRICE_PAIRS = (
+    ("price_sc_input", "price_sc_output"),
+    ("min_prompt_price", "min_completion_price"),
+    ("input_token_price_per_m", "output_token_price_per_m"),
+)
+_HUB_TOKEN_PRICES = ("input_cost_per_token", "output_cost_per_token")
+_MULTIPLIER_FIELDS = ("quota_type", "model_price", "model_ratio", "completion_ratio")
+_CHAT_PRICE_PAIRS = (("prompt", "completion"), ("input", "output"))
+# Vercel lists input alone for vectors and ranking, or with a separate
+# media rate. https://ai-gateway.vercel.sh/v1/models, checked 2027-01-02.
+_MEDIA_RATES = {"speech": "speech_input_character_cost",
+                "transcription": "transcription_duration_cost_per_second"}
+
+
+def _token_prices(row: dict, groups: tuple[tuple[str, ...], ...],
+                  read: Callable[[object], float | None] = _price_row) -> list[float] | None:
+    """No fields gives []. Reject a group if any of its rates is missing or unreadable."""
     prices = []
-    for tier in tiers:
-        if not isinstance(tier, dict):
-            return None
-        for key in ("input_price", "output_price"):
-            price = _price_row(tier.get(key))
-            if price is not None:
-                prices.append(price)
-            elif key in tier:
+    for group in groups:
+        if not any(key in row for key in group):
+            continue
+        for key in group:
+            price = read(row.get(key))
+            if price is None:
                 return None
-    return prices or None
+            prices.append(price)
+    return prices
 
 
 def _billable_text_prices(rows: list) -> list[float] | None:
@@ -1512,36 +1528,38 @@ def _price_of(model: dict) -> list[float] | None:
     the new-api family publishes multipliers instead (see _multiplier_price_of).
     Of a pricing object only the token rows are read; a per-call charge is
     _charges_elsewhere's question."""
-    # SC is a currency, not a free-tier flag. Both ordinary token sides must
-    # be published; cached-input pricing is optional. Public contract:
-    # https://simplellm.eu/docs/models.md, checked 2026-10-14.
-    # Infron's catalog publishes minimum ordinary token rates flat; its
-    # display-only cards and per-request prices are checked separately below.
-    # https://llm.onerouter.pro/v1/models, checked 2026-10-31.
-    for fields in _FLAT_TOKEN_PRICE_PAIRS:
-        if any(key in model for key in fields):
-            prices = [_number(model.get(key)) for key in fields]
-            return prices if all(p is not None for p in prices) else None
-    # The public Haimaker catalog publishes both ordinary token sides flat:
-    # https://api.haimaker.ai/public/model_hub, checked 2026-10-30.
-    token_fields = ("input_cost_per_token", "output_cost_per_token")
-    if any(key in model for key in token_fields):
-        prices = [_number(model.get(key)) for key in token_fields]
-        return prices if all(p is not None for p in prices) else None
+    prices = _token_prices(model, (*_FLAT_TOKEN_PRICE_PAIRS, _HUB_TOKEN_PRICES), _number)
+    if prices is None:
+        return None
     pricing = model.get("pricing")
     if isinstance(pricing, list):
         if any(isinstance(row, dict) and 'billable' in row for row in pricing):
-            return _billable_text_prices(pricing)
-        return _tiered_price_of(pricing)
-    if not isinstance(pricing, dict):
-        return _multiplier_price_of(model)
-    prices = []
-    for key in ("prompt", "completion", "input", "output"):
-        price = _price_row(pricing.get(key))
-        if price is not None:
-            prices.append(price)
-        elif key in pricing:
+            text = _billable_text_prices(pricing)
+            return prices + text if text else None
+        # Requesty lists rates at each usage threshold. A free first tier
+        # cannot vouch for a later one. https://router.requesty.ai/v1/models, 2027-01-02.
+        if not pricing:
             return None
+        for tier in pricing:
+            if not isinstance(tier, dict):
+                return None
+            pair = _token_prices(tier, (("input_price", "output_price"),))
+            if not pair:
+                return None
+            prices.extend(pair)
+    elif isinstance(pricing, dict):
+        kind = model.get("type")
+        groups = _CHAT_PRICE_PAIRS
+        if (isinstance(kind, str) and "input" in pricing
+                and pricing.keys().isdisjoint(("prompt", "completion", "output"))
+                and (kind in ("embedding", "reranking") or _MEDIA_RATES.get(kind) in pricing)):
+            groups = (("input",),)
+        nested = _token_prices(pricing, groups)
+        if nested is None:
+            return None
+        prices.extend(nested)
+    elif not prices:
+        return _multiplier_price_of(model)
     return prices or None
 
 
@@ -1663,11 +1681,11 @@ def _price_note(model: dict, listed: bool = False) -> str:
         return (f"{mid} is not marked free on the free list" if listed
                 else f"{mid} is marked not free by the catalog")
     prices = _price_of(model)
-    if prices is None:
-        return f"{mid} publishes no price"
-    note = f"{mid} priced {'/'.join(f'{p:g}' for p in prices)}"
     extra = [f"{key} {price:g}" if price is not None else f"{key} unreadable"
              for key, price in _additional_prices(model) if price != 0]
+    if prices is None:
+        return f"{mid} priced {', '.join(extra)}" if extra else f"{mid} publishes no price"
+    note = f"{mid} priced {'/'.join(f'{p:g}' for p in prices)}"
     return note + (" plus " + ", ".join(extra) if extra else "")
 
 
@@ -1993,11 +2011,6 @@ def _check_api_models(resp: httpx.Response, entry: Entry, *, check_routers: bool
 
 
 _FREE_FLAGS = ("isFree", "is_free", "free")
-# Novita publishes both ordinary token rates per million:
-# https://api.novita.ai/openai/v1/models, checked 2026-11-10.
-_FLAT_TOKEN_PRICE_PAIRS = (("price_sc_input", "price_sc_output"),
-                         ("min_prompt_price", "min_completion_price"),
-                         ("input_token_price_per_m", "output_token_price_per_m"))
 
 
 def _free_flag(model: dict) -> bool | None:
@@ -2047,7 +2060,7 @@ def _additional_prices(model: dict) -> list[tuple[str, float | None]]:
     pricing = model.get("pricing")
     if isinstance(pricing, dict):
         prices.extend((key, _price_row(value)) for key, value in pricing.items()
-                      if key.lower() in _PER_CALL_KEYS
+                      if key.lower() in _PER_CALL_KEYS or key.lower() in _MEDIA_RATES.values()
                       or any(m in key.lower() for m in _PER_UNIT_MARKERS))
     # The billing configuration can carry the real token rates beside zero
     # summaries: https://aihubmix.com/api/v1/models, checked 2026-11-07.
@@ -2083,36 +2096,32 @@ def _is_free(model: dict) -> bool:
     flag = _free_flag(model)
     # The SC catalog's tier label is not its billing contract: its two prices
     # are. Do not let a stale free label hide a newly metered input or output.
-    if any(key in model for pair in _FLAT_TOKEN_PRICE_PAIRS for key in pair):
-        prices = _price_of(model)
-        return (flag is not False and prices is not None and all(p == 0 for p in prices)
-                and not _charges_elsewhere(model))
-    if flag is not None:
-        return flag
+    if flag is False:
+        return False
+    flat = any(key in model for pair in _FLAT_TOKEN_PRICE_PAIRS for key in pair)
+    pricing = model.get("pricing")
     # NovAI explicitly labels free rows, leaving paid rows unpriced:
     # https://aiapi-pro.com/v1/models (checked 2026-10-22).
-    if model.get("pricing") == "free":
+    if not flat and (flag is True or pricing == "free"):
         return True
+    if _charges_elsewhere(model):
+        return False
     prices = _price_of(model)
     if prices is not None:
-        return all(p == 0 for p in prices) and not _charges_elsewhere(model)
+        return all(p == 0 for p in prices)
+    if flat or any(key in model for key in _HUB_TOKEN_PRICES):
+        return False  # an incomplete token pair cannot fall back to a tier or request price
     # A complete request-only price means the whole call is free at zero:
     # https://docs.orcarouter.ai/routing/free-models.md, checked 2026-11-08.
-    pricing = model.get("pricing")
     if isinstance(pricing, dict) and set(pricing) == {"request"}:
-        if any(key in model for key in ("input_cost_per_token", "output_cost_per_token")):
-            return False  # the ordinary token price above was unreadable
-        multiplier_fields = ("quota_type", "model_price", "model_ratio", "completion_ratio")
-        factors = _multiplier_price_of(model) if any(key in model for key in multiplier_fields) else []
-        return (_price_row(pricing["request"]) == 0 and factors is not None
-                and all(p == 0 for p in factors) and not _charges_elsewhere(model))
+        # The request charge has already passed _charges_elsewhere.
+        factors = _multiplier_price_of(model) if any(key in model for key in _MULTIPLIER_FIELDS) else []
+        return factors is not None and all(p == 0 for p in factors)
     # Kiosapi labels unpriced rows tier=free/paid:
     # https://api.kiosapi.id/v1/models, checked 2026-11-02. A tier cannot
     # override published prices or make an unreadable price free.
-    price_fields = ("pricing", "price", "prices", "cost", "input_cost_per_token", "output_cost_per_token",
-                    "min_request_price", "quota_type", "model_price", "model_ratio", "completion_ratio")
-    return (model.get("tier") == "free" and not any(key in model for key in price_fields)
-            and not _charges_elsewhere(model))
+    price_fields = ("pricing", "price", "prices", "cost", "min_request_price", *_MULTIPLIER_FIELDS)
+    return model.get("tier") == "free" and not any(key in model for key in price_fields)
 
 
 def challenge_marker_hit(text: str) -> str | None:
