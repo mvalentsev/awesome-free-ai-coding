@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'gemma-4-26b-a4b free: 4 providers, limits and ids, provider probes 2026-12-31'
+title: 'gemma-4-26b-a4b free: 4 providers, limits and ids, provider probes 2026-12-31 or later'
 description: gemma-4-26b-a4b is served free by OpenRouter (free models), AIHubMix (free models), Vaaya and Kiosapi.id. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gemma-4-26b-a4b/
 last_modified_at: 2027-01-02
@@ -11,7 +11,7 @@ crumb: gemma-4-26b-a4b
 
 # Where gemma-4-26b-a4b is free
 
-**4 rows on the list serve `gemma-4-26b-a4b` free:** OpenRouter (free models), AIHubMix (free models), Vaaya and Kiosapi.id. None asks for a card. The providers' last scheduled probes were on 2026-12-31; their offers are rechecked twice a week.
+**4 rows on the list serve `gemma-4-26b-a4b` free:** OpenRouter (free models), AIHubMix (free models), Vaaya and Kiosapi.id. None asks for a card. The providers' last scheduled probes were on 2026-12-31 or later; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -64,7 +64,7 @@ OpenAI-compatible model gateway with zero-priced routes and an Anthropic-format 
 
 ### [Vaaya](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vaaya/)
 
-🧭 Aggregators (one key, many providers) · no card · not offered in mainland China · provisional since 2026-12-19 · last probe 2026-12-31 · listed since 2027-01-02
+🧭 Aggregators (one key, many providers) · no card · not offered in mainland China · last probe 2027-01-02 · listed since 2027-01-02
 
 OpenAI-compatible chat with a shared daily allowance for open models
 

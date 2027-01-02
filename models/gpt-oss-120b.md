@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'gpt-oss-120b free: 4 providers, limits and ids, provider probes 2026-12-31'
+title: 'gpt-oss-120b free: 4 providers, limits and ids, provider probes 2026-12-31 or later'
 description: gpt-oss-120b is served free by Groq, Vaaya, Regolo AI and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gpt-oss-120b/
 last_modified_at: 2027-01-02
@@ -11,7 +11,7 @@ crumb: gpt-oss-120b
 
 # Where gpt-oss-120b is free
 
-**4 rows on the list serve `gpt-oss-120b` free:** Groq, Vaaya, Regolo AI and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. The providers' last scheduled probes were on 2026-12-31; their offers are rechecked twice a week.
+**4 rows on the list serve `gpt-oss-120b` free:** Groq, Vaaya, Regolo AI and OVHcloud AI Endpoints. None asks for a card; OVHcloud AI Endpoints answers with no account at all. The providers' last scheduled probes were on 2026-12-31 or later; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -39,7 +39,7 @@ Fast inference against a free plan Groq publishes as a per-model rate table
 
 ### [Vaaya](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vaaya/)
 
-🧭 Aggregators (one key, many providers) · no card · not offered in mainland China · provisional since 2026-12-19 · last probe 2026-12-31 · listed since 2027-01-02
+🧭 Aggregators (one key, many providers) · no card · not offered in mainland China · last probe 2027-01-02 · listed since 2027-01-02
 
 OpenAI-compatible chat with a shared daily allowance for open models
 

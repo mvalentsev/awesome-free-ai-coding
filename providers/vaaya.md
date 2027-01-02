@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'Vaaya free tier: limits, free models, verified 2026-12-31'
+title: 'Vaaya free tier: limits, free models, verified 2027-01-02'
 description: 'OpenAI-compatible chat with a shared daily allowance for open models. Free models: gemma-4-26b-a4b, gpt-oss-20b, gpt-oss-120b. Connect GitHub to activate Free. “One free key per GitHub account. The account must be at least 90 days old. A newer one works after a one-time payment of ₹99 by UPI or $1…'
 permalink: /providers/vaaya/
 last_modified_at: 2027-01-02
@@ -12,7 +12,7 @@ model_sort: true
 
 # Vaaya free tier
 
-🧭 Aggregators (one key, many providers) · no card · not offered in mainland China · provisional — added on 2026-12-19, a regular row from the first probe it passes on or after 2027-01-02 · **live** — last verified by a probe on 2026-12-31 · [vaaya.ai](https://vaaya.ai/free-llm-api) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
+🧭 Aggregators (one key, many providers) · no card · not offered in mainland China · **live** — last verified by a probe on 2027-01-02 · [vaaya.ai](https://vaaya.ai/free-llm-api) · [back to the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
 ## What you get
 

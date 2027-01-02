@@ -13556,9 +13556,9 @@ entries:
     require_zero_price: true
     machinery_keywords: []
   first_seen: '2026-12-19'
-  last_verified: '2026-12-31'
+  last_verified: '2027-01-02'
   probe_failures: 0
-  provisional: true
+  provisional: false
   rank: 55
 - id: freeai
   name: FreeAI.com

@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 'gpt-oss-20b free: 3 providers, limits and ids, provider probes 2026-12-31'
+title: 'gpt-oss-20b free: 3 providers, limits and ids, provider probes 2026-12-31 or later'
 description: gpt-oss-20b is served free by Groq, Vaaya and Regolo AI. None asks for a card. Each one's limits in the vendor's words, the ids to call and the provider's last probe date.
 permalink: /models/gpt-oss-20b/
 last_modified_at: 2027-01-02
@@ -11,7 +11,7 @@ crumb: gpt-oss-20b
 
 # Where gpt-oss-20b is free
 
-**3 rows on the list serve `gpt-oss-20b` free:** Groq, Vaaya and Regolo AI. None asks for a card. The providers' last scheduled probes were on 2026-12-31; their offers are rechecked twice a week.
+**3 rows on the list serve `gpt-oss-20b` free:** Groq, Vaaya and Regolo AI. None asks for a card. The providers' last scheduled probes were on 2026-12-31 or later; their offers are rechecked twice a week.
 
 [Every free model](https://mvalentsev.github.io/awesome-free-ai-coding/models/) · [the whole list](https://mvalentsev.github.io/awesome-free-ai-coding/)
 
@@ -39,7 +39,7 @@ Fast inference against a free plan Groq publishes as a per-model rate table
 
 ### [Vaaya](https://mvalentsev.github.io/awesome-free-ai-coding/providers/vaaya/)
 
-🧭 Aggregators (one key, many providers) · no card · not offered in mainland China · provisional since 2026-12-19 · last probe 2026-12-31 · listed since 2027-01-02
+🧭 Aggregators (one key, many providers) · no card · not offered in mainland China · last probe 2027-01-02 · listed since 2027-01-02
 
 OpenAI-compatible chat with a shared daily allowance for open models
 
